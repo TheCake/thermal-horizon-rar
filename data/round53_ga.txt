@@ -1,0 +1,38 @@
+ROUND 53 GA (blind half; committed pre-report; protocol #19)
+
+-- GA-1 map-only dipole re-derivation (own WLS + own aggregation) --
+  leg A: |A| = 0.0763 toward (339.1, -33.9), 53 units, s_pop 0.1907  vs printed (0.0763, (339.1, -33.9), 53) -> PASS
+  leg F: |A| = 0.1490 toward (204.6, 25.7), 71 units, s_pop 0.0994  vs printed (0.1490, (204.6, 25.7), 71) -> PASS
+  leg R: |A| = 0.0999 toward (256.5, -18.3), 124 units, s_pop 0.1557  vs printed (0.0999, (256.5, -18.3), 124) -> PASS
+
+-- GA-2 own-stream permutation p (2000 perms, seed 424242) --
+  leg A: p_own = 0.8076 vs printed 0.7982 (3-sigma band 0.0279) -> PASS
+  leg F: p_own = 0.4178 vs printed 0.4115 (3-sigma band 0.0340) -> PASS
+  leg R: p_own = 0.3453 vs printed 0.3609 (3-sigma band 0.0332) -> PASS
+
+-- GA-3 start battery on the Zhou-axis half fits --
+  leg A plus : parent-start fun -4978.6131; best-of-6 fun -4978.6131; gap 0.00e+00; |d la0| = 0.00e+00 -> PASS (no materially better optimum)
+  leg A minus: parent-start fun -955.1705; best-of-6 fun -955.1705; gap 4.39e-06; |d la0| = 1.19e-06 -> PASS (no materially better optimum)
+  leg A: Delta from battery baseline = +0.1490 vs printed +0.1490 -> PASS
+  leg R plus : parent-start fun -9710.1896; best-of-6 fun -9710.1896; gap 2.61e-05; |d la0| = 2.93e-07 -> PASS (no materially better optimum)
+  leg R minus: parent-start fun -2454.3702; best-of-6 fun -2454.3702; gap 2.95e-06; |d la0| = 8.55e-08 -> PASS (no materially better optimum)
+  leg R: Delta from battery baseline = +0.2106 vs printed +0.2106 -> PASS
+
+-- GA-4 replication-level arithmetic + independent 95th --
+  level(Delta = +0.2106) = 0.476 vs printed 0.476 -> PASS
+  own 95th from the D2-regenerated R null (200 axes) = 0.355 vs printed 0.355 -> PASS
+
+-- GA-5 SS8 letter grammar, mechanical, from printed p's --
+  primaries: p_A(A) = 0.7982, p_A(F) = 0.4115 (both >= 0.05)
+  x8 family (registered projections + filters): min p = 0.0295 -> x8 = 0.236 (none survive)
+  hemisphere sub-family (A-CMB 0.2189, A-Zhou 0.01, R-Zhou 0.0199):
+    x1 (pre-named single axis): A-Zhou -> 0.010 (SURVIVES 0.05)
+    x3 (hemisphere sub-family): A-Zhou -> 0.030 (SURVIVES 0.05)
+    x11 (fold ALL co-reads; contradicts the prereg x8 label): A-Zhou -> 0.110 (does not survive)
+  grammar evaluation (x3 accounting): Z-MIXED; under x1 also Z-MIXED; under the x11 fold it would read Z-ISO-FLOOR
+  stage printed 'Z-ISO-FLOOR'; registered grammar (x1 or x3) evaluates to 'Z-MIXED' -> the disclosed defect is CONFIRMED mechanically -> PASS
+
+-- GA-6 Part-0 regression spot (seed 11, OLD config) --
+  seed 11 recomputed: -3.49 vs printed -3.49 (archived -3.49) -> PASS
+
+GA: ALL OK [1.4 min]
