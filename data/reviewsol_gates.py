@@ -37,7 +37,12 @@ ok2 = (w_meas and abs(float(w_meas.group(2)) - 73.8) < 0.3
        and w_bk and abs(float(w_bk.group(2)) - 63.4) < 0.3
        and "removes 74% of the naive per-companion wobble variance" in P1
        and "49–63% for the published population inputs" in P1
-       and "about 1.3 times the per-companion wobble variance" in P1)
+       # baseline advanced 2026-09-28 (P1 0.14 text-integrity pass):
+       # the ratio now names its construction and quotes the pinned
+       # output's exact 1.26x/1.30x values instead of "about 1.3".
+       and "carry 1.26–1.30 times the per-companion wobble variance" in P1
+       and "E[ac^2] P&S-pop  / E[ac^2] twin-t5-pop = 1.26x" in W
+       and "E[ac^2] Banik-pop/ E[ac^2] twin-t5-pop = 1.30x" in W)
 gate("G-SOL-2", ok2, f"(txt: {w_meas.group(2) if w_meas else '?'} / {w_ps.group(2) if w_ps else '?'}-{w_bk.group(2) if w_bk else '?'})")
 
 # G-SOL-3
