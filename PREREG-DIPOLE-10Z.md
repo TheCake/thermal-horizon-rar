@@ -316,7 +316,29 @@ provenance-pull-geometry structure). SUPPLEMENTARY DIAGNOSTICS (not
 letter-bearing): the UMa-excluded singleton permutation (field
 galaxies only) and the drop-UMa jackknife already registered in §8.
 
-## 13. Registration-time feasibility census (fit-free, disclosed)
+## 13. Amendment A2 (2026-09-27, pre-gates, pre-quote — no gate has
+run, no sky statistic exists; operationalizations caught at build)
+
+- (i) GZ-1's flow clause references a non-existent archive: leg B
+  was published POWER-LIMITED and no flow-leg H0 baseline exists to
+  reproduce. REPLACED: leg-F cold-start = warm-start fit_deep(BE)
+  identity to <= 0.2 km/s/Mpc in H0-equivalent (the 10T cold=warm
+  pattern). The leg-A clause (65.36 +- 0.05) is untouched.
+- (ii) GZ-2 spot-checks: single-route (NED-only) rows are checked
+  against the resolving service's own page — SIMBAD cannot resolve
+  them by construction; the spot-check set still spans classes and
+  includes at least one NED-only F-name.
+- (iii) GZ-3(b) recovery bar was physics-blind: a thin galaxy whose
+  own profile width sigma_g exceeds the injected offset cannot
+  recover it to 20%. REPLACED: |recovered - injected| <= max(0.2 x
+  |offset|, 1.0 x sigma_g), per galaxy; the 12-galaxy set still
+  spans depth and point count.
+- (iv) Part-4 detection granularity pinned: 400 rotations per rep;
+  "p <= 0.005" detection = the rep's statistic ranks above all but
+  <= 2 of its own 400 rotations (granularity disclosed with the
+  power table).
+
+## 14. Registration-time feasibility census (fit-free, disclosed)
 
 What sky-side information existed when these bars were signed:
 coordinates and counts ONLY (scratchpad feas10z.py; no pull, dipole,
