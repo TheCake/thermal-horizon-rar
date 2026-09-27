@@ -2937,7 +2937,10 @@ fire-and-forget, compatible with heads-down mode) — PRACTICAL
 CORRECTION 2026-09-20: OJAp is an arXiv OVERLAY journal (submission =
 an arXiv ID) so it sits BEHIND the unpassed endorsement gate; the
 realistic direct route is MNRAS (direct submission, no arXiv needed,
-no page charges, independent authors accepted); submission prep =
+no page charges [CORRECTED 2026-09-27: STALE — MNRAS is now fully
+open access, APC £2,356/paper; discretionary waivers for authors
+without funds via jnls.author.support@oup.com = a named prep item],
+independent authors accepted); submission prep =
 MNRAS LaTeX conversion + a plain cover letter, hammering-compatible; the early-Oct DR4
 credence-map pre-sign session is CALENDAR-IMMOVABLE (hard deadline
 2026-12-02; it is itself data work); Boufourou/Tuveri trigger rules
