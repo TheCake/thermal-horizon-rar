@@ -1,0 +1,49 @@
+STAGE 10Z DIPOLE -- mode = gates   (prereg 1bd7a59 + A1 + A2)
+legs: A=78  F=71  R=149
+
+-- GZ-1 engine identity --
+parent leg A: la0 -9.99540 (H0-equiv 65.36) f 1.050 s_int 0.0324 u -0.0211  fun -5908.37 [2s]
+GZ-1a leg A vs archived 65.36: d = -0.001 -> PASS
+parent leg F cold: la0 -9.95343 (H0-equiv 71.99) f 1.426 s_int 0.0509 u -0.0000  fun -6313.83 [2s]
+GZ-1b leg F cold=warm: d = 0.0000 km/s/Mpc -> PASS  (A2-i operationalization)
+parent leg R: la0 -9.98212 (H0-equiv 67.39) f 1.221 s_int 0.0445 u -0.0414  fun -12078.15 [5s]
+
+-- GZ-2 coordinates (A2-ii + A3-ii: refs FETCHED at gate time, third route first) --
+census: 149/149 leg members in the CSV; single-route rows are census-flagged (header)
+spot-checks (6, class-spanning, live refs, < 120 arcsec per A4 -- extended-galaxy centroid conventions):
+  NGC3198      sep =   32.3 arcsec (csv both, ref V:'NGC3198', third-DB) -> PASS
+  UGC07524     sep =   57.2 arcsec (csv both, ref V:'UGC07524', third-DB) -> PASS
+  ESO444-G084  sep =    0.0 arcsec (csv both, ref S:'ESO444-G084', same-DB join-integrity) -> PASS
+  F568-3       sep =    0.0 arcsec (csv ned, ref N:'F568-3', same-DB join-integrity) -> PASS
+  D631-7       sep =    0.0 arcsec (csv ned, ref N:'D631-7', same-DB join-integrity) -> PASS
+  NGC3953      sep =    7.8 arcsec (csv both, ref V:'NGC3953', third-DB) -> PASS
+GZ-2: PASS
+
+-- GZ-3 pull machinery (self-world + injections, A2-iii) --
+  self-world NGC6789      ( 1 pts): pull -0.00028 -> PASS
+  self-world NGC3953      ( 8 pts): pull -0.00031 -> PASS
+  self-world UGC12632     (13 pts): pull -0.00015 -> PASS
+  self-world NGC2976      (21 pts): pull -0.00037 -> PASS
+  self-world NGC2403      (72 pts): pull -0.00004 -> PASS
+  inject +0.05 dex on 12: PASS
+  inject -0.05 dex on 12: PASS
+  inject +0.15 dex on 12: PASS
+GZ-3: PASS
+
+-- GZ-4 dipole wiring (synthetic; A3 unit-permutation null) --
+  planted |A|=0.05: recovered within 3 SE in 25/25 -> PASS
+  planted |A|=0.15: recovered within 3 SE in 25/25 -> PASS
+  iso null p-uniformity: KS D = 0.0704, p ~ 0.275 -> PASS
+GZ-4: PASS
+
+-- GZ-5 hemisphere wiring --
+  duplicated-leg determinism: fun d = 0.00e+00, x equal = True -> PASS
+
+-- GZ-7 pool certificate --
+  data/fitpool_gate.txt: GATE PASS found
+  2-task spot re-check: |fun pool-serial| = 0.00e+00, workers agree = True -> PASS
+GZ-7: PASS
+
+GZ-6 (path equivalence) and GZ-8 (Part-0 dependency) are evaluated in sky mode BEFORE any sky statistic (prereg SS11 order); their bars are unchanged.
+GATES: GZ-1 PASS  GZ-2 PASS  GZ-3 PASS  GZ-4 PASS  GZ-5 PASS  GZ-7 PASS
+ALL GATES GREEN [0.5 min]

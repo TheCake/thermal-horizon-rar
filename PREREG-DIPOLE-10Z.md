@@ -382,7 +382,24 @@ computed on sky data)
 - (iv) GZ-7 wiring: the pool engine's member key is 'BE', not 'be'
   (KeyError at the spot re-check; wiring only, no bar content).
 
-## 15. Registration-time feasibility census (fit-free, disclosed)
+## 15. Amendment A4 (2026-09-27, post-gates-RUN-2, pre-sky; run 2
+preserved as data/stage10z_gates_r2.txt; still no sky statistic)
+
+GZ-2's 30-arcsec bar was set at point-source grade for a gate whose
+failure mode lives at arcminutes-to-degrees. Run 2 (with A3-ii live
+references) measured the natural cross-database CENTROID scatter of
+big nearby disks: NGC3198 32.3 arcsec and UGC07524 (= NGC 4395, a
+~13-arcmin LSB disk) 57.2 arcsec against the VizieR third route,
+while every true wrong-object catch in run 1 sat at 275-6557 arcsec.
+BAR CORRECTED: 30 -> 120 arcsec, matching the CSV's own two-route
+cross-gate. Safety argument: a 120-arcsec position error is 0.03 deg
+on the sphere — nil against hemisphere and dipole geometry — and
+positions are the DESIGN side of every statistic, so loosening this
+bar cannot manufacture sky signal. The join-integrity purpose is
+unchanged and run 2 already demonstrates the gate firing correctly
+on true errors (run 1) and only on centroid conventions here.
+
+## 16. Registration-time feasibility census (fit-free, disclosed)
 
 What sky-side information existed when these bars were signed:
 coordinates and counts ONLY (scratchpad feas10z.py; no pull, dipole,
