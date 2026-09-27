@@ -1,0 +1,63 @@
+STAGE 10Z DIAGNOSTIC D7 -- hemisphere-cell galaxy bootstrap (post-hoc, round-53 input)
+C5 machinery: 200 reps, UMa-blocked, seed 5151; within-half unit resampling, split axis FIXED (Zhou)
+
+leg A: split 67/11; units 42/11 (UMa block on the plus side: True)
+  Delta_sky = +0.1490; boot mean +0.1310, SD 0.0863
+  percentiles: 5th -0.0343  16th +0.0471  50th +0.1279  84th +0.2139  95th +0.2696
+  P_boot(Delta > 0) = 0.920  (C5-style sign bar for ESTABLISHED-grade positives is >= 0.95)
+  [2.0 min]
+
+leg R: split 120/29; units 95/29 (UMa block on the plus side: True)
+  Delta_sky = +0.2106; boot mean +0.2077, SD 0.0611
+  percentiles: 5th +0.1062  16th +0.1520  50th +0.2085  84th +0.2705  95th +0.3068
+  P_boot(Delta > 0) = 1.000  (C5-style sign bar for ESTABLISHED-grade positives is >= 0.95)
+  [5.3 min]
+
+== D8 named-axis nulls (membership frozen; labels permuted) ==
+   (the outside reviewer's demanded primary; also the prereg's
+    own pre-A1 SS6 hemisphere null construction)
+leg A: sky Delta +0.1490 (67/11); UMa frozen to plus (block of 26 cannot fit minority 11)
+  pull-level [1/sig^2                     ]: contrast +0.1880, named-axis perm p = 0.0288
+  pull-level [robust 1/(sig^2+0.166^2)    ]: contrast +0.0920, named-axis perm p = 0.2450
+  pull-level [unweighted                  ]: contrast -0.0605, named-axis perm p = 0.4885
+  polar restriction |mu| > 0.3: 21 vs 2 galaxies, IVW contrast -0.4599 (full-split IVW +0.1880)
+  top minority IVW carrier = NGC4559; drop -> IVW contrast +0.1809
+  REFIT label-permutation null (seed 6363): mean +0.0082 SD 0.0951; two-sided p = 0.1147 (exceedances 45/400)  [8.7 min]
+  D9 SS6 max-over-axes re-grade (pull-proxy, 500-axis scan, 1000 unit-perms):
+     sky max level = 0.383; null E[max] = 0.600, null 95th of max = 0.816  (Zhou claim 0.37; single-axis null 95th printed 0.355)
+  D10 frozen-nuisance half profile: Delta_frozen = +0.1398 vs free-refit +0.1490 (free/frozen ratio 1.07; > 1 would mean the free nuisances INFLATE the contrast)
+  D12 W-ZHOU fixed-axis hemisphere row (kappa = 1.000): Delta mean +0.1617 SD 0.0426; P(|D| >= sky +0.1490) = 0.5871  (injected step gives field Delta = +0.1626)  [10.4 min]
+  D12 W-ZHOU fixed-axis hemisphere row (kappa = 1.285): Delta mean +0.1600 SD 0.0593; P(|D| >= sky +0.1490) = 0.5771  (injected step gives field Delta = +0.1626)  [12.1 min]
+
+leg R: sky Delta +0.2106 (120/29); UMa frozen to plus (block of 26 cannot fit minority 29)
+  pull-level [1/sig^2                     ]: contrast +0.1523, named-axis perm p = 0.0343
+  pull-level [robust 1/(sig^2+0.148^2)    ]: contrast +0.0718, named-axis perm p = 0.1994
+  pull-level [unweighted                  ]: contrast +0.0478, named-axis perm p = 0.4336
+  polar restriction |mu| > 0.3: 55 vs 9 galaxies, IVW contrast +0.0336 (full-split IVW +0.1523)
+  top minority IVW carrier = UGC09133; drop -> IVW contrast +0.1229
+  REFIT label-permutation null (seed 6363): mean +0.0141 SD 0.1038; two-sided p = 0.0424 (exceedances 16/400)  [18.7 min]
+  D9 SS6 max-over-axes re-grade (pull-proxy, 500-axis scan, 1000 unit-perms):
+     sky max level = 0.346; null E[max] = 0.541, null 95th of max = 0.737  (Zhou claim 0.37; single-axis null 95th printed 0.355)
+  D10 frozen-nuisance half profile: Delta_frozen = +0.1951 vs free-refit +0.2106 (free/frozen ratio 1.08; > 1 would mean the free nuisances INFLATE the contrast)
+
+== D11 leg-A provenance x hemisphere + UMa-block audit ==
+  fd code x Zhou side (fd = SPARC distance-method flag, printed as-is):
+    fd = 2: plus  37  minus 10
+    fd = 3: plus   3  minus  0
+    fd = 4: plus  26  minus  0
+    fd = 5: plus   1  minus  1
+  IVW Zhou contrast [all-78]: +0.1880 (67/11)
+  IVW Zhou contrast [non-UMa 52]: +0.1957 (41/11)
+  IVW Zhou contrast [non-UMa, fd!=1 (true-ladder candidate set IF fd==1 marks the 11 reclassified; count above)]: +0.1957 (41/11)
+  operative UMa block (ISUMA = fd==4): 26 members, D = [18.0]
+  prereg SS16 box audit (l 138.5-155.4, b 60.1-71.7) over leg A:
+    in-box 27 (of which ISUMA 23); ISUMA members OUTSIDE the box: ['NGC3972', 'NGC4157', 'NGC4183']
+    NGC3992  : fd = 5  D = 23.70  l  140.1 b +61.9  ISUMA = False  side = plus
+    NGC3972  : fd = 4  D = 18.00  l  138.8 b +60.1  ISUMA = True  side = plus
+    NGC4157  : fd = 4  D = 18.00  l  138.5 b +65.4  ISUMA = True  side = plus
+    NGC4183  : fd = 4  D = 18.00  l  145.4 b +71.7  ISUMA = True  side = plus
+    NGC4068  : fd = 2  D =  4.37  l  138.9 b +63.0  ISUMA = False  side = plus
+    UGC07151 : fd = 2  D =  6.87  l  143.2 b +69.0  ISUMA = False  side = plus
+    UGC07323 : fd = 2  D =  8.00  l  140.8 b +70.3  ISUMA = False  side = plus
+
+status: post-hoc diagnostic; the round weighs it; no letter authority
