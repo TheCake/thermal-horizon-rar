@@ -293,7 +293,30 @@ gate record) -> Part 0 C11 -> Part 1 census -> Part 4 worlds/power
 committed pre-report -> fresh review session. Fits budget ~1,500
 (pool-carried); wall-clock hours, tonight.
 
-## 12. Registration-time feasibility census (fit-free, disclosed)
+## 12. Amendment A1 (2026-09-27, pre-gates, pre-quote — no sky
+statistic exists)
+
+Caught at build time: the §6 "position permutation with UMa as one
+exchangeable unit" is SIZE-INFEASIBLE — a 26-member block cannot be
+exchanged with singleton blocks, so the registered null cannot be
+constructed (trap-#16 family: a null that cannot run). CORRECTED,
+same intent (the UMa block must move as one and carry its internal
+correlation): the null for EVERY position statistic is the RIGID
+ROTATION null — the entire position set is rotated by a uniform
+random SO(3) element (10,000 draws pull-level, seed 2727; 200 draws
+refit-level, seed 4343), so co-located galaxies stay co-located and
+correlated pulls stay attached to their geometry; the statistic's
+null distribution is its distribution over orientations. Fixed-axis
+projections inherit the same rotation draws. Hemisphere-refit nulls
+= uniformly drawn split axes with a min-side >= 8 rejection rule
+(redraw; count printed; every sky axis satisfies it at the §12
+census counts). Leg R's provenance stratification concern is
+conditioned on automatically (rotation preserves the joint
+provenance-pull-geometry structure). SUPPLEMENTARY DIAGNOSTICS (not
+letter-bearing): the UMa-excluded singleton permutation (field
+galaxies only) and the drop-UMa jackknife already registered in §8.
+
+## 13. Registration-time feasibility census (fit-free, disclosed)
 
 What sky-side information existed when these bars were signed:
 coordinates and counts ONLY (scratchpad feas10z.py; no pull, dipole,
