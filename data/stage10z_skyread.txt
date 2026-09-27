@@ -1,0 +1,174 @@
+STAGE 10Z DIPOLE -- mode = sky   (prereg 1bd7a59 + A1 + A2)
+legs: A=78  F=71  R=149
+
+== SKY MODE (order: GZ-8 check, census, Part 4 worlds, ==
+==           Part 2 pulls, Part 3 statistics, letter)       ==
+GZ-8 Part-0 dependency: PASS
+
+-- parents --
+parent leg A: la0 -9.99540 (H0-equiv 65.36) f 1.050 s_int 0.0324 u -0.0211  fun -5908.37 [2s]
+parent leg F: la0 -9.95343 (H0-equiv 71.99) f 1.426 s_int 0.0509 u -0.0000  fun -6313.83 [2s]
+parent leg R: la0 -9.98212 (H0-equiv 67.39) f 1.221 s_int 0.0445 u -0.0414  fun -12078.15 [5s]
+
+-- Part 1 census --
+leg A: N=78  |<n>| = 0.643  single-route = 2 (D564-8, D631-7)
+    axis CMB     : 61/17
+    axis Zhou17  : 67/11
+    axis Chang18 : 62/16
+    axis Migkas  : 13/65
+    axis CF4flow : 10/68
+leg F: N=71  |<n>| = 0.529  single-route = 10 (D512-2, F565-V2, F568-3, F568-V1, F571-8, F571-V1, F574-1, F583-1, F583-4, KK98-251)
+    axis CMB     : 46/25
+    axis Zhou17  : 53/18
+    axis Chang18 : 44/27
+    axis Migkas  : 10/61
+    axis CF4flow : 9/62
+leg R: N=149  |<n>| = 0.587  single-route = 12 (D512-2, D564-8, D631-7, F565-V2, F568-3, F568-V1, F571-8, F571-V1, F574-1, F583-1, F583-4, KK98-251)
+    axis CMB     : 107/42
+    axis Zhou17  : 120/29
+    axis Chang18 : 106/43
+    axis Migkas  : 23/126
+    axis CF4flow : 19/130
+UMa block: 26 members (positions move rigidly under the A1 rotation null by construction)
+
+-- Part 4 worlds/power (C11-licensed tier 1.7; A3 granularity 400 unit-perms/rep) --
+    ... W-ISO leg A 50/200 [4.9 min]
+    ... W-ISO leg A 100/200 [9.8 min]
+    ... W-ISO leg A 150/200 [14.7 min]
+    ... W-ISO leg A 200/200 [19.5 min]
+  W-ISO leg A: P(p<=0.005) = 0.000  P(p<=0.05) = 0.070  |A| med 0.0691  pull SD 0.2161 (trap-#34 row)
+    ... W-ZHOU leg A 50/200 [4.9 min]
+    ... W-ZHOU leg A 100/200 [9.8 min]
+    ... W-ZHOU leg A 150/200 [14.7 min]
+    ... W-ZHOU leg A 200/200 [19.5 min]
+  W-ZHOU leg A: P(p<=0.005) = 0.115  P(p<=0.05) = 0.310  |A| med 0.1256  pull SD 0.2178 (trap-#34 row)
+    ... W-CHANG leg A 50/200 [4.9 min]
+    ... W-CHANG leg A 100/200 [9.8 min]
+    ... W-CHANG leg A 150/200 [14.6 min]
+    ... W-CHANG leg A 200/200 [19.5 min]
+  W-CHANG leg A: P(p<=0.005) = 0.120  P(p<=0.05) = 0.365  |A| med 0.1253  pull SD 0.2181 (trap-#34 row)
+    ... W-FLOW leg F 50/200 [4.5 min]
+    ... W-FLOW leg F 100/200 [9.0 min]
+    ... W-FLOW leg F 150/200 [13.5 min]
+    ... W-FLOW leg F 200/200 [18.0 min]
+  W-FLOW leg F: P(p<=0.005) = 0.015  P(p<=0.05) = 0.155  |A| med 0.0797  pull SD 0.3070 (trap-#34 row)
+    ... W-ISO leg F 50/200 [4.5 min]
+    ... W-ISO leg F 100/200 [9.1 min]
+    ... W-ISO leg F 150/200 [13.8 min]
+    ... W-ISO leg F 200/200 [18.4 min]
+  W-ISO leg F: P(p<=0.005) = 0.015  P(p<=0.05) = 0.100  |A| med 0.0694  pull SD 0.3005 (trap-#34 row)
+    ... W-VOID leg A amp 0.01 50/100 [5.0 min]
+    ... W-VOID leg A amp 0.01 100/100 [9.9 min]
+  W-VOID leg A amp 0.01: P(p<=0.005) = 0.000  P(p<=0.05) = 0.030  |A| med 0.0623  pull SD 0.2136 (trap-#34 row)
+    ... W-VOID leg A amp 0.05 50/100 [5.0 min]
+    ... W-VOID leg A amp 0.05 100/100 [10.0 min]
+  W-VOID leg A amp 0.05: P(p<=0.005) = 0.000  P(p<=0.05) = 0.030  |A| med 0.0676  pull SD 0.2133 (trap-#34 row)
+
+  min-detectable-amplitude scan (Chang-shape, leg A, 100 reps/point, p<=0.005 bar):
+    ...   scan amp 0.02 50/100 [4.9 min]
+    ...   scan amp 0.02 100/100 [9.8 min]
+    scan amp 0.02: P(p<=0.005) = 0.010  P(p<=0.05) = 0.060  |A| med 0.0667  pull SD 0.2094 (trap-#34 row)
+    ...   scan amp 0.04 50/100 [4.9 min]
+    ...   scan amp 0.04 100/100 [9.7 min]
+    scan amp 0.04: P(p<=0.005) = 0.020  P(p<=0.05) = 0.100  |A| med 0.0792  pull SD 0.2132 (trap-#34 row)
+    ...   scan amp 0.06 50/100 [4.9 min]
+    ...   scan amp 0.06 100/100 [9.8 min]
+    scan amp 0.06: P(p<=0.005) = 0.050  P(p<=0.05) = 0.160  |A| med 0.0888  pull SD 0.2118 (trap-#34 row)
+    ...   scan amp 0.08 50/100 [4.9 min]
+    ...   scan amp 0.08 100/100 [9.7 min]
+    scan amp 0.08: P(p<=0.005) = 0.030  P(p<=0.05) = 0.150  |A| med 0.0847  pull SD 0.2145 (trap-#34 row)
+    ...   scan amp 0.11 50/100 [4.9 min]
+    ...   scan amp 0.11 100/100 [9.8 min]
+    scan amp 0.11: P(p<=0.005) = 0.060  P(p<=0.05) = 0.260  |A| med 0.1159  pull SD 0.2131 (trap-#34 row)
+    ...   scan amp 0.16 50/100 [4.9 min]
+    ...   scan amp 0.16 100/100 [9.8 min]
+    scan amp 0.16: P(p<=0.005) = 0.320  P(p<=0.05) = 0.640  |A| med 0.1660  pull SD 0.2130 (trap-#34 row)
+
+trap-#35 branch power: P(Z-ANISO fires | W-CHANG) = 0.120; P(Z-FLOW-IMPRINT fires | W-FLOW) = 0.015
+demotion rule: ['Z-ANISO-CANDIDATE', 'Z-FLOW-IMPRINT']
+
+-- GZ-6 path equivalence (10 W-ZHOU spot injections, hemisphere refits vs pull prediction) --
+  [gz6] 20 tasks -> 14 workers
+  [gz6] 17/20 done [0.1 min]
+  [gz6] complete in 0.2 min
+GZ-6: refit-vs-pull slope = 0.982 (10 spots) -> PASS
+
+-- Part 2: sky pulls --
+  leg A:
+    ... pulls A 25/78 [2s]
+    ... pulls A 50/78 [4s]
+    ... pulls A 75/78 [6s]
+  leg A: pull SD 0.2777 dex, med sigma_g 0.1522, s_pop 0.1657, flagged 19/78
+  trap-#34: sky pull SD 0.2777 vs world-realized A-ISO 0.2161
+  leg F:
+    ... pulls F 25/71 [2s]
+    ... pulls F 50/71 [4s]
+  leg F: pull SD 0.3095 dex, med sigma_g 0.3481, s_pop 0.0994, flagged 26/71
+  trap-#34: sky pull SD 0.3095 vs world-realized F-ISO 0.3005
+  leg R:
+    ... pulls R 25/149 [1s]
+    ... pulls R 50/149 [4s]
+    ... pulls R 75/149 [6s]
+    ... pulls R 100/149 [8s]
+    ... pulls R 125/149 [9s]
+  leg R: pull SD 0.2911 dex, med sigma_g 0.2097, s_pop 0.1484, flagged 42/149
+  trap-#34: sky pull SD 0.2911 vs world-realized A-ISO 0.2161
+  map written: data/stage10z_map.csv
+
+-- Part 3: statistics (A3 unit-permutation nulls; hemispheres: random axes) --
+PRIMARY free-direction dipole (Bonferroni x3 across legs):
+  leg A: |A| = 0.0763 dex toward (l,b) = (339.1, -33.9); p_perm = 0.7982  (53 units; null med 0.1198 / 95th 0.2330; s_pop 0.1907)
+    axis CMB     : A.d = -0.0208  p = 0.7353
+    axis Zhou17  : A.d = -0.0555  p = 0.6107
+    axis Chang18 : A.d = -0.0484  p = 0.6485
+    axis Migkas  : A.d = +0.0425  p = 0.5691
+    axis CF4flow : A.d = +0.0532  p = 0.4730
+  leg F: |A| = 0.1490 dex toward (l,b) = (204.6, 25.7); p_perm = 0.4115  (71 units; null med 0.1347 / 95th 0.2457; s_pop 0.0994)
+    axis CMB     : A.d = +0.0937  p = 0.1466
+    axis Zhou17  : A.d = +0.1093  p = 0.2673
+    axis Chang18 : A.d = +0.0911  p = 0.3410
+    axis Migkas  : A.d = +0.0159  p = 0.8843
+    axis CF4flow : A.d = -0.0170  p = 0.8744
+  leg R: |A| = 0.0999 dex toward (l,b) = (256.5, -18.3); p_perm = 0.3609  (124 units; null med 0.0845 / 95th 0.1603; s_pop 0.1557)
+    axis CMB     : A.d = +0.0392  p = 0.3761
+    axis Zhou17  : A.d = +0.0182  p = 0.7928
+    axis Chang18 : A.d = +0.0159  p = 0.8156
+    axis Migkas  : A.d = +0.0921  p = 0.1107
+    axis CF4flow : A.d = +0.0747  p = 0.2004
+
+profile filters (co-reads):
+  leg F q=-1: |A| = 0.0787 dex toward (l,b) = (192.3, 12.4); p_perm = 0.0295  (71 units; null med 0.0391 / 95th 0.0729; s_pop 0.0994)
+  leg A q=+1: |A| = 0.5644 dex toward (l,b) = (299.2, -56.8); p_perm = 0.1198  (53 units; null med 0.3506 / 95th 0.6695; s_pop 0.1907)
+
+UMa diagnostics (A1 supplementary, not letter-bearing):
+  leg A drop-UMa: |A| = 0.0784 dex toward (l,b) = (338.7, -34.0); p_perm = 0.8023  (52 units; null med 0.1226 / 95th 0.2394; s_pop 0.1935)
+
+hemisphere refits (null = 200 random axes, min-side >= 8):
+  A: 404 fits (0 redraws) ...
+  [hemiA] 404 tasks -> 14 workers
+  [hemiA] 21/404 done [0.1 min]
+  [hemiA] 210/404 done [0.6 min]
+  [hemiA] 396/404 done [1.1 min]
+  [hemiA] complete in 1.2 min
+  A axis CMB: Delta_la0 = -0.0872 (61/17); H0-equiv 62.6 vs 76.5 (subset diagnostics, NOT meter readings); p_rot = 0.2189 (null SD 0.0621)
+  A axis Zhou17: Delta_la0 = +0.1490 (67/11); H0-equiv 69.6 vs 49.4 (subset diagnostics, NOT meter readings); p_rot = 0.0100 (null SD 0.0621)
+  R: 402 fits (0 redraws) ...
+  [hemiR] 402 tasks -> 14 workers
+  [hemiR] 8/402 done [0.1 min]
+  [hemiR] 114/402 done [0.6 min]
+  [hemiR] 217/402 done [1.1 min]
+  [hemiR] 320/402 done [1.6 min]
+  [hemiR] 401/402 done [2.1 min]
+  [hemiR] complete in 2.2 min
+  R axis Zhou17: Delta_la0 = +0.2106 (120/29); H0-equiv 75.3 vs 46.4 (subset diagnostics, NOT meter readings); p_rot = 0.0199 (null SD 0.0831)
+
+replication read (leg R at Zhou axis, their (max-min)/mean convention):
+  our level at their axis = 0.476 (their claim 0.37 +- 0.04); random-axis-null 95th pct = 0.355
+  order-statistic re-grade: our leg-R free-direction dipole |A| = 0.0999 vs permutation-null median 0.0845 / 95th 0.1603
+
+-- LETTER (SS8; demotions applied: ['Z-ANISO-CANDIDATE', 'Z-FLOW-IMPRINT']) --
+letter branch: Z-ISO-FLOOR
+  leg A p_A = 0.7982; leg F p_A = 0.4115; leg R p_A = 0.3609 (Bonferroni x3: multiply by 3)
+  power floors (Chang-shape, leg A, p<=0.005): 0.02->0.01, 0.04->0.02, 0.06->0.05, 0.08->0.03, 0.11->0.06, 0.16->0.32
+  W-ZHOU detection 0.12, W-CHANG 0.12, W-FLOW 0.01, W-VOID lo/hi 0.00/0.00
+[sky mode done, 178.6 min; letter grammar finalized in the verdict after C5/carrier computations if a positive fired]
