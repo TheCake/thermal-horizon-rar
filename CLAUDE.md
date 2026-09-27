@@ -3513,3 +3513,47 @@ session Fri/Sat 2026-10-03/04 (hard deadline 2026-12-02) · R50-C11
 sky-matched injection re-run (booked) · the a0-dipole instrument
 (fresh session) · reproduction package second half (CI + shared
 loaders) UNBLOCKED post-send.**
+
+**THE KROUPA DECLINE + THE DIPOLE NIGHT (2026-09-27 late): Kroupa
+replied in ~2 h — polite DECLINE, no content engagement ("My brief
+scan suggests they have been generated with the help of AI, which
+you indeed write below"), endorses ONLY journal-accepted manuscripts
+(= a STANDING CONDITIONAL OFFER post-acceptance), advises journal
+submission, links Universe 11, 367 (dynamical-friction vs DM halos;
+primary read owed before citing). **THE MNRAS DECLINE-TRIGGER FIRED:
+P1 → MNRAS this week** (LaTeX conversion + plain cover letter + the
+queued register/naturalness adoptions; TWO AUTHOR-CONFIRM items ride
+along: §6.3 "pedestal" cross-ref, §6.1 "companion arm" referent).
+**OUTREACH IS MEASURED SPENT: 6 sends / 2 replies / 0 content
+engagements — no further cold letters until a journal stamp exists**
+(Bílek stays unsent; Boufourou deferral unchanged; the AI disclosure
+STAYS — routing changed, not honesty; never argue with a brush-off).
+Reply drafted in OUTREACH-DRAFTS §9-R (five sentences, gracious, no
+AI defense, no re-sell; cold-read; ship via paste artifact; author
+clicks, Monday morning recommended). SAME NIGHT: **STAGE 10Z (a0
+dipole/hemisphere first execution) + Part 0 = R50-C11**, on the
+author's overnight blanket go — prereg PREREG-DIPOLE-10Z.md
+(1bd7a59; A1 rotation nulls d50d033; A2 operationalizations 41a32cc;
+A3 6b44d08 = gates run 1 fired FOUR self-catches incl. the A1
+rotation null being EXACTLY invariant for |A| (trap #16 inside my
+own amendment; replaced by unit permutation with UMa aggregated) and
+hand-typed verifier coordinates (trap #23 in a gate); A4 = spot bar
+re-graded to extended-galaxy centroid scale 120"). Prior art owned:
+Zhou+17 (1707.00417) claimed a0 anisotropy 0.37±0.04 at (l,b)=
+(175.5,−6.5); Chang+18 (1803.08344) dipole 0.25±0.04; NO published
+re-test or flow-confound study exists (scout, IDs verified) — 10Z =
+the first re-test + the first flow-circularity test (97 cz/73
+distances transduce the local velocity field into fake a0 dipoles;
+leg A is immune by construction). data/sparc_coords.csv committed
+(two-route, 175/175, 0 conflicts). Gates run 3 ALL GREEN. **C11
+DISCHARGED** (data/stage10z_part0.txt: regression cell reproduces
+the archived 10T row to the digit; 3×3 sky-matched bias table all
+inside bars; validity clause NOT fired — the 62–75 domain survives;
+the phrase "injection-validated" is licensed again ONLY with this
+table quoted). Sky mode (census → worlds/power → pull map →
+statistics → letter) IN FLIGHT at handoff; every letter branch
+pre-signed HOLD 53/8; the F2 discriminant direction+band signed in
+the prereg; round + ledger row + PREDICTIONS F2 annotation at close.
+NEXT FORK: MNRAS prep (the week's head item) · 10Z close + review
+round (tell the author first) · DR4 pre-sign Fri/Sat 2026-10-03/04
+(IMMOVABLE; draft map to Grok first) · the P1 reply click.**
