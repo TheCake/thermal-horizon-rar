@@ -25,11 +25,19 @@ def gate(name, cond, msg=""):
 
 # G1 needle updated 2026-09-04 (R44-F3: the two estimators de-conflated and
 # the statistical-only qualifier restored; the 16-sigma now quotes DlnL=129).
+# G1 needle updated again 2026-09-28 (P1 0.15): Boufourou's own repository
+# correction of 2026-09-08 identifies his analysed catalogue as a published
+# Newtonian simulation and withdraws the observational interpretation and
+# gravity-exclusion claims; Sec 9.4 now carries the dated withdrawal (the
+# simulation-forensics demonstration kept; the error-inflation disagreement
+# re-scoped to the two frozen DR4 protocols). The old 1.045/DlnL=129 needles
+# are retired with the withdrawn measurement.
 gate("G1", "Boufourou (2026)" in P1 and "arXiv:2608.24556" in P1
      and "recovers boost factors of 1.08–1.13" in P1
-     and "√2-truncated estimator measures 1.045" in P1
-     and "rejecting the claimed 1.4 at ΔlnL = 129" in P1
-     and "statistical-only label" in P1)
+     and "repository correction dated 2026-09-08" in P1
+     and "numerically identified as a published Newtonian simulation" in P1
+     and "withdraws the affected observational interpretation and gravity-exclusion claims" in P1
+     and "simulation-forensics demonstration is unaffected" in P1)
 gate("G2", "We do not convert his fitted boost parameter into our median-ratio convention" in P1
      and "differently weighted moments" in P1)
 gate("G3", "applies no inflation to the formal Gaia errors" in P1
@@ -43,7 +51,10 @@ gate("G5", "Rostami, Rezazadeh & Rostampour" in P3 and "arXiv:2511.05632" in P3
 # P1 head 0.13, P2 head 0.11; earlier lines persist without the asterisk.
 # G6 baseline advanced again 2026-09-28 (P1 0.14 text-integrity pass
 # after the adversarial cold read; P2/P3 heads unchanged).
-gate("G6", "*Draft 0.14 (2026-09-28)" in P1 and "Draft 0.13 (2026-09-18)" in P1
+# G6 baseline advanced again 2026-09-28 second pass (P1 0.15: the
+# Boufourou-withdrawal absorb + the process-vocabulary sweep).
+gate("G6", "*Draft 0.15 (2026-09-28" in P1 and "Draft 0.14 (2026-09-28)" in P1
+     and "Draft 0.13 (2026-09-18)" in P1
      and "Draft 0.12 (2026-09-04)" in P1
      and "Draft 0.9 (2026-09-01)" in P1
      and "*Draft 0.11 (2026-09-18)" in P2 and "Draft 0.10 (2026-09-03)" in P2
