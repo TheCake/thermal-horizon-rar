@@ -1,0 +1,35 @@
+REVIEWGROK BATTERY READS (free half; archived cubes only; 2026-09-28 overnight)
+
+operative anchor = LANDED-CONV (v2c = True); ln pi(fcomp) = [-4886.95, -0.96, -0.43, -0.29, -4.97, -153.72]
+
+-- gate: reproduce stage7jz_read.txt D2 rows (photow/photo cubes) --
+  [simple 31] photo 109.1 / photow 153.3 / sq-gain +44.2 vs printed (109.1/153.3/+44.2) -> PASS
+  [simple 101] photo 95.4 / photow 135.2 / sq-gain +39.8 vs printed (95.4/135.2/+39.8) -> PASS
+  [BE 31] photo 111.6 / photow 153.4 / sq-gain +41.8 vs printed (111.6/153.4/+41.8) -> PASS
+  [BE 101] photo 95.4 / photow 134.8 / sq-gain +39.4 vs printed (95.4/134.8/+39.4) -> PASS
+gate: PASS (axis map certified against the committed reader)
+
+-- READ A: alpha_marg and dN vs the fpm node (photow3, anchor LANDED-CONV, seed-mean per law) --
+   (the clean-strata fixed-fpm ladder = stage9k cap reruns, GPU, separate)
+  simple: free-fpm reference a_marg = 0.68, dN = +14.5 (seeds [np.float64(0.63), np.float64(0.74)])
+    fpm = 1.2: a_marg = 0.74 (seed spread 0.13), dN = +41.0
+    fpm = 1.5: a_marg = 0.75 (seed spread 0.05), dN = +37.8
+    fpm = 1.8: a_marg = 0.80 (seed spread 0.00), dN = +35.7
+    fpm = 2.1: a_marg = 0.73 (seed spread 0.05), dN = +28.6
+    fpm = 2.4: a_marg = 0.73 (seed spread 0.06), dN = +23.2
+    fpm = 3.0: a_marg = 0.69 (seed spread 0.15), dN = +13.4
+  BE: free-fpm reference a_marg = 0.67, dN = +16.1 (seeds [np.float64(0.75), np.float64(0.59)])
+    fpm = 1.2: a_marg = 0.80 (seed spread 0.00), dN = +36.1
+    fpm = 1.5: a_marg = 0.74 (seed spread 0.01), dN = +34.8
+    fpm = 1.8: a_marg = 0.76 (seed spread 0.09), dN = +32.4
+    fpm = 2.1: a_marg = 0.78 (seed spread 0.12), dN = +25.1
+    fpm = 2.4: a_marg = 0.69 (seed spread 0.12), dN = +23.2
+    fpm = 3.0: a_marg = 0.67 (seed spread 0.17), dN = +16.0
+
+-- READ B: PROF-grade lnL cost of forcing fcomp = 0.70 (Banik's free fit), cancelled law, likelihood + eta only --
+  photow3 simple: cost(fcomp=0.70) = 955.6 / 920.1 lnL (seeds 31/101); alpha at the forced cell's own optimum = 0.0 / 0.0
+  photow3 BE: cost(fcomp=0.70) = 952.1 / 927.3 lnL (seeds 31/101); alpha at the forced cell's own optimum = 0.0 / 0.0
+  photo    simple: cost(fcomp=0.70) = 904.9 / 880.3 lnL (seeds 31/101); alpha at the forced cell's own optimum = 0.0 / 0.0
+  photo    BE: cost(fcomp=0.70) = 907.5 / 880.3 lnL (seeds 31/101); alpha at the forced cell's own optimum = 0.0 / 0.0
+
+READ-B CONTEXT (for the P1 line 'roughly 2000 log-likelihood units ... even under their own amplitude law'): the ~2000 traces to 7J Part A's AS-PUBLISHED-law forcing cost (-486..-2010), a different object from the cancelled-law kinematic cost above; correction #20 made the cancelled law the operative 'their own' law. Sentence re-scope decision = the author's, at the next P1 touch, with these numbers on the table.
