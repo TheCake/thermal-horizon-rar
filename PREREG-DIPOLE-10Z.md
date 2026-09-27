@@ -338,7 +338,51 @@ run, no sky statistic exists; operationalizations caught at build)
   <= 2 of its own 400 rotations (granularity disclosed with the
   power table).
 
-## 14. Registration-time feasibility census (fit-free, disclosed)
+## 14. Amendment A3 (2026-09-27, post-gates-RUN-1, pre-sky — all
+four catches are the instrument catching itself; run 1 preserved as
+data/stage10z_gates_r1.txt; NO sky statistic exists: GZ-1's parents
+are published baselines and no pull, dipole or hemisphere number was
+computed on sky data)
+
+- (i) THE A1 ROTATION NULL IS VACUOUS FOR AMPLITUDES (GZ-4 fired as
+  designed): a rigid rotation maps the fitted dipole exactly A ->
+  R.A, so |A| is rotation-INVARIANT and its "null" is float-noise
+  tie-breaking — trap-#16 family, second occurrence in this prereg
+  (A1's cure carried the disease for the amplitude statistic).
+  REPLACED for ALL pull-level statistics (free amplitude, fixed-axis
+  projections, q-profile filters): the UNIT-PERMUTATION null. The
+  UMa members aggregate to ONE unit (inverse-variance mean pull,
+  sigma_unit^2 = 1/sum(1/sigma_g^2); unit position = normalized
+  inverse-variance mean direction; q-profile design vectors
+  aggregated the same way); every other galaxy is a singleton unit;
+  units are then EQUAL-STATUS exchangeable objects and the null
+  permutes (pull, sigma) pairs across unit position-slots (10,000
+  perms, seed 2727; Part-4 reps use 400 perms each, superseding
+  A2-iv's "rotations" wording at the same granularity). s_pop is
+  estimated at UNIT level (aggregate first, then moments). Sky
+  statistics are computed on the same aggregated units — statistic
+  and null share one estimator. This also discharges the ORIGINAL
+  §6 intent (UMa as one exchangeable unit) at equal sizes.
+  HEMISPHERE-REFIT nulls are unaffected (random split axes carry no
+  invariance degeneracy; an axis assigns the UMa clump whole by its
+  geometry).
+- (ii) GZ-2 run 1 typed reference coordinates from memory into the
+  verifier — 3 of 6 were wrong while the CSV's two-database
+  agreement stood (the never-retype rule applies to verifiers;
+  trap #23). REPLACED: reference positions are FETCHED at gate time
+  from a third resolver route (Sesame backends, fallback order
+  VizieR -> SIMBAD -> NED, backend printed per name; single-route
+  rows are thereby join-integrity-grade checks, disclosed). Bar
+  unchanged (< 30 arcsec).
+- (iii) GZ-3 run 1 warm-carried (dv, dml) across the la0 grid —
+  scan-direction hysteresis biased self-world pulls to −0.016 (the
+  10W zero-re-init lesson, now found inside the pull profiler).
+  FIXED: cold-start per grid point, alternate to |d obj| <= 1e-9
+  (max 25 rounds). Bars unchanged.
+- (iv) GZ-7 wiring: the pool engine's member key is 'BE', not 'be'
+  (KeyError at the spot re-check; wiring only, no bar content).
+
+## 15. Registration-time feasibility census (fit-free, disclosed)
 
 What sky-side information existed when these bars were signed:
 coordinates and counts ONLY (scratchpad feas10z.py; no pull, dipole,

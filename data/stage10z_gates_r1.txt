@@ -1,0 +1,103 @@
+STAGE 10U PIN-THE-NU-FORM -- mode = gates (sky-blind gates)
+
+CF4 parse checks: M31 ceph/trgb/sbf -> PASS; NGC4258 DMmas -> PASS
+census: reclass table = 12 on paper (frozen 12) -> PASS
+world: primary leg A = 78 (41 anchored + 26 UMa + 11 reclassified; LT inert), flow = 71
+STAGE 10Z DIPOLE -- mode = gates   (prereg 1bd7a59 + A1 + A2)
+legs: A=78  F=71  R=149
+
+-- GZ-1 engine identity --
+parent leg A: la0 -9.99540 (H0-equiv 65.36) f 1.050 s_int 0.0324 u -0.0211  fun -5908.37 [2s]
+GZ-1a leg A vs archived 65.36: d = -0.001 -> PASS
+parent leg F cold: la0 -9.95343 (H0-equiv 71.99) f 1.426 s_int 0.0509 u -0.0000  fun -6313.83 [2s]
+GZ-1b leg F cold=warm: d = 0.0000 km/s/Mpc -> PASS  (A2-i operationalization)
+parent leg R: la0 -9.98212 (H0-equiv 67.39) f 1.221 s_int 0.0445 u -0.0414  fun -12078.15 [5s]
+
+-- GZ-2 coordinates (A2-ii) --
+census: 149/149 leg members in the CSV; single-route rows are census-flagged (header)
+spot-checks (6, class-spanning, vs resolver pages, < 30 arcsec):
+  NGC3198      sep =   0.9 arcsec (both) -> PASS
+  UGC07524     sep = 275.4 arcsec (both) -> FAIL
+  ESO444-G084  sep = 6314.7 arcsec (both) -> FAIL
+  F568-3       sep = 6556.3 arcsec (ned) -> FAIL
+  D631-7       sep =   0.0 arcsec (ned) -> PASS
+  NGC3953      sep =   0.5 arcsec (both) -> PASS
+GZ-2: FAIL
+
+-- GZ-3 pull machinery (self-world + injections, A2-iii) --
+  self-world NGC6789      ( 1 pts): pull -0.00028 -> PASS
+  self-world NGC3953      ( 8 pts): pull -0.00838 -> FAIL
+  self-world UGC12632     (13 pts): pull -0.00007 -> PASS
+  self-world NGC2976      (21 pts): pull -0.01625 -> FAIL
+  self-world NGC2403      (72 pts): pull +0.00121 -> PASS
+  inject +0.05 dex on 12: PASS
+  inject -0.05 dex on 12: PASS
+  inject +0.15 dex on 12: PASS
+GZ-3: FAIL
+
+-- GZ-4 dipole wiring (synthetic) --
+  planted |A|=0.05: recovered within 3 SE in 25/25 -> PASS
+  planted |A|=0.15: recovered within 3 SE in 25/25 -> PASS
+  iso null p-uniformity: KS D = 0.1786, p ~ 0.000 -> FAIL
+GZ-4: FAIL
+
+-- GZ-5 hemisphere wiring --
+  duplicated-leg determinism: fun d = 0.00e+00, x equal = True -> PASS
+
+-- GZ-7 pool certificate --
+  data/fitpool_gate.txt: GATE PASS found
+Traceback (most recent call last):
+  File "C:\Users\hfili\Projects\PhysicsResearch\calcs\stage10z_dipole.py", line 494, in <module>
+    res = run_tasks(tk, {'s': subfull}, nworkers=2, tag='gz7',
+                    log=lambda s: None)
+  File "C:\Users\hfili\Projects\PhysicsResearch\calcs\fitpool.py", line 161, in run_tasks
+    raise RuntimeError(
+        f"[{tag}] {len(bad)} worker(s) failed (tmp kept: {tmp})\n"
+        + "\n".join(bad))
+RuntimeError: [gz7] 2 worker(s) failed (tmp kept: C:\Users\hfili\AppData\Local\Temp\fitpool_gz7_7pxxsvcp)
+worker 0 rc=1 out=MISSING
+--- log tail ---
+STAGE 10U PIN-THE-NU-FORM -- mode = gates (sky-blind gates)
+
+CF4 parse checks: M31 ceph/trgb/sbf -> PASS; NGC4258 DMmas -> PASS
+census: reclass table = 12 on paper (frozen 12) -> PASS
+world: primary leg A = 78 (41 anchored + 26 UMa + 11 reclassified; LT inert), flow = 71
+STAGE 10V STRATIFICATION -- mode = gates (sky-blind gates)
+
+[worker] engine loaded in 0.5s; 1 tasks
+Traceback (most recent call last):
+  File "C:\Users\hfili\Projects\PhysicsResearch\calcs\fitpool.py", line 270, in <module>
+    worker_main(sys.argv[2], sys.argv[3], sys.argv[4])
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hfili\Projects\PhysicsResearch\calcs\fitpool.py", line 91, in worker_main
+    out[t['key']] = exec_task(ns, t, subs)
+                    ~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\hfili\Projects\PhysicsResearch\calcs\fitpool.py", line 71, in exec_task
+    bf = ns['fit_deep'](sub, ns['FAMS'][m], th0=list(task['th0']))
+                             ~~~~~~~~~~^^^
+KeyError: 'be'
+
+worker 1 rc=1 out=MISSING
+--- log tail ---
+STAGE 10U PIN-THE-NU-FORM -- mode = gates (sky-blind gates)
+
+CF4 parse checks: M31 ceph/trgb/sbf -> PASS; NGC4258 DMmas -> PASS
+census: reclass table = 12 on paper (frozen 12) -> PASS
+world: primary leg A = 78 (41 anchored + 26 UMa + 11 reclassified; LT inert), flow = 71
+STAGE 10V STRATIFICATION -- mode = gates (sky-blind gates)
+
+[worker] engine loaded in 0.5s; 1 tasks
+Traceback (most recent call last):
+  File "C:\Users\hfili\Projects\PhysicsResearch\calcs\fitpool.py", line 270, in <module>
+    worker_main(sys.argv[2], sys.argv[3], sys.argv[4])
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hfili\Projects\PhysicsResearch\calcs\fitpool.py", line 91, in worker_main
+    out[t['key']] = exec_task(ns, t, subs)
+                    ~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\hfili\Projects\PhysicsResearch\calcs\fitpool.py", line 71, in exec_task
+    bf = ns['fit_deep'](sub, ns['FAMS'][m], th0=list(task['th0']))
+                             ~~~~~~~~~~^^^
+KeyError: 'be'
+
+
+[exited with code 1]
