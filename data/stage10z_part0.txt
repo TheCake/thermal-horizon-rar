@@ -1,0 +1,33 @@
+STAGE 10Z DIPOLE -- mode = part0   (prereg 1bd7a59 + A1 + A2)
+legs: A=78  F=71  R=149
+
+-- PART 0: R50-C11, the sky-matched injection arm --
+regression cell (OLD config: s_int 0.08, rho 0, c=1.0, truth 73, 10T streams):
+  seed 11: -3.49  (archived -3.49)  [1s]
+  seed 23: -4.08  (archived -4.08)  [3s]
+  seed 42: +3.24  (archived +3.24)  [4s]
+  seed 101: +0.26  (archived +0.26)  [5s]
+  seed 202: +3.44  (archived +3.44)  [7s]
+  seed 303: +2.21  (archived +2.21)  [9s]
+  seed 404: -0.33  (archived -0.33)  [10s]
+  seed 505: -6.57  (archived -6.57)  [11s]
+regression: mean -0.665 vs archived -0.665; d = +0.000 pp -> PASS
+
+the sky-matched map (s_int 0.0324, rho 0.62, tiers x truths, 8 seeds each):
+  tier 1.0 truth  62: bias +0.10 +- 2.23 (2SE), SD 3.15 %  [0.5 min]
+  tier 1.0 truth  73: bias -0.66 +- 1.74 (2SE), SD 2.46 %  [0.8 min]
+  tier 1.0 truth  85: bias -0.61 +- 3.78 (2SE), SD 5.35 %  [1.2 min]
+  tier 1.7 truth  62: bias +0.31 +- 2.84 (2SE), SD 4.02 %  [1.5 min]
+  tier 1.7 truth  73: bias +1.11 +- 2.02 (2SE), SD 2.85 %  [1.9 min]
+  tier 1.7 truth  85: bias -1.45 +- 1.70 (2SE), SD 2.40 %  [2.2 min]
+  tier 2.5 truth  62: bias +2.17 +- 2.75 (2SE), SD 3.90 %  [2.5 min]
+  tier 2.5 truth  73: bias -1.25 +- 2.47 (2SE), SD 3.50 %  [2.9 min]
+  tier 2.5 truth  85: bias +0.42 +- 4.18 (2SE), SD 5.91 %  [3.2 min]
+
+C11 DELIVERABLE (quote wherever 'injection-validated' is used of this meter):
+  tier | truth 62 | truth 73 | truth 85   (bias +- 2SE / SD, %)
+  1.0 | +0.10+-2.23 / 3.15 | -0.66+-1.74 / 2.46 | -0.61+-3.78 / 5.35 
+  1.7 | +0.31+-2.84 / 4.02 | +1.11+-2.02 / 2.85 | -1.45+-1.70 / 2.40 
+  2.5 | +2.17+-2.75 / 3.90 | -1.25+-2.47 / 3.50 | +0.42+-4.18 / 5.91 
+validity clause: NOT fired at tier 1.7 (truths 62/73 inside max(1%, 2SE)) -- the 62-75 domain survives sky-matched noise.
+[part 0 done, 3.2 min]
