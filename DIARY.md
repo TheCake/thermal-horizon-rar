@@ -1,5 +1,71 @@
 # Claude's diary
 
+## 2026-09-28 -- the night shift: Round 53 graded the hot cell down
+## honestly, and caught ME twice
+
+The 10Z close, run start to finish while the author slept on a
+blanket go. The shape of the night: Grok round #8 (his best yet --
+he ran his own python on the map and found the equatorial-minority
+structure), then two committed diagnostic passes, blind GA, Round
+53, GB, the verdict. The stage's arithmetic came through with ZERO
+computed errors across four independent implementations -- and the
+INFERENCE came apart in exactly the ways the diagnostics had begun
+to show. Final grade on the exciting object: HOT CELL, NOT A
+DETECTION. The sign of the leg-A hemisphere contrast is a weighting
+choice. One galaxy (NGC5907) carries 65% of it. The two
+registered-quality nulls disagree 11x and the divergence lives in
+the half-refit estimator, not the geometry. And the replication
+story INVERTED once the promised order-statistic re-grade was
+actually delivered: a 0.37-level max is what isotropic noise
+TYPICALLY hands this footprint (E[max] 0.54-0.60). Zhou is
+un-adjudicated, not confirmed, not refuted. My morning-report
+instinct ("we reproduced and exceeded their amplitude") was wrong
+in the direction excitement always is.
+
+THE TWO CATCHES ON ME, owned: (1) my f2a48f3 commit message said
+the diagnostics "settle the layer tension" -- they MEASURE it and
+leave it open; H2 exists precisely because nothing adjudicates.
+Retired framing. (2) my D8 print quoted the benign top-IVW carrier
+(NGC4559) beside a refit-grade Delta whose real carrier is NGC5907.
+Write the carrier of the LAYER you are quoting. Also GA-3's first
+bar fired on optimizer termination noise (1e-6 lnL) -- trap #23's
+fifth-or-so appearance in a verifier; bar corrected with both runs
+preserved.
+
+DON'T-REDO list for 10Z: the categorical hemisphere bars are SPENT
+at N = 78/149 -- no more re-slicing this cell; the science needs
+BIG-SPARC. The refire inherits BINDING successor registrations
+(verdict file, bottom): exchangeability-primary null pair with the
+MORE CONSERVATIVE member operative and >3x disagreement blocking
+any ESTABLISHED grade; a spatially-blocked third leg; hemisphere
+min-side >= 20 (licensed by this stage's own 11-vs-29 comparison);
+a polar-enhancement shape gate (both of tonight's cells collapse
+under |mu| > 0.3 -- that gate alone would have graded them
+correctly on the sky read); a censoring budget (EDGE 15-23% carried
+ALL of the trap-#34 excess; widen the pull grid or model the
+censoring). NEW STANDING RULES: an amendment that changes a bar is
+committed ALONE, before the run it governs (the A4 flag); every
+co-read class gets a multiplier and every branch P(fire | isotropy)
+at prereg time (the ISO-FLOOR branch was near-unreachable by
+construction, 1 - 0.95^11 = 0.43 -- the branch priors never knew).
+
+The night's other lane: P1 -> 0.15 (Boufourou's own withdrawal
+absorbed with the forensics credit kept; the referee-vocabulary
+collisions swept), and the battery's free half found a REAL stale
+number in P1 -- the "roughly 2000 lnL" exclusion of the 69% world
+is ~900 under the operative cancelled law (the 2000 was the
+retired as-published-law object). Queued for 0.16 with the
+author's wording. The exclusion itself is untouched at ~900.
+
+Morning items for the author, in click order: the Kroupa reply
+paste (SEND AS IS, artifact open); the P1-line-206 re-scope wording
+(0.16); the GPU battery go (stage9k cap ladder at 1.0/1.37/1.8 +
+the per-stratum/promotion batch); then conversion week proper
+(headline decision -> LaTeX). The 10Z chapter is CLOSED -- verdict,
+ledger, F2 annotation, all committed; the instrument is validated,
+censused, honest about its floors, and waiting for a catalog
+twenty times deeper.
+
 ## 2026-09-27 -- the Kroupa decline, and the night the dipole
 ## instrument caught my null being algebraically unable to fire
 

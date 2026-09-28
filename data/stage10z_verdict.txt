@@ -1,0 +1,262 @@
+================================================================================
+STAGE 10Z -- THE a0 DIPOLE / HEMISPHERE INSTRUMENT: OPERATIVE VERDICT
+(Round-53 adjudicated, adopted 2026-09-28)
+This file supersedes the letter block of the as-fired sky read
+(data/stage10z_skyread.txt, preserved verbatim at commit 7f044be; its
+"letter branch: Z-ISO-FLOOR" print is RETIRED -- see H1 below).
+Chain: prereg PREREG-DIPOLE-10Z.md 1bd7a59 + A1 d50d033 + A2 41a32cc +
+A3 6b44d08 + A4 (in e3172a3; protocol flag under H-integrity below) ->
+gates run 3 ALL GREEN e3172a3 (runs 1-2 preserved) -> Part 0 = R50-C11
+DISCHARGED fba6703 -> sky 7f044be -> post-hoc diagnostics ea69359 +
+f2a48f3 (disclosed post-sky, no letter authority) -> blind GA
+7582f12 (pre-report; protocol execution #19; ALL OK) -> ROUND 53
+(REVIEW-ROUND53-OPUS.md, uncommitted; fresh session; ZERO
+computational errors found; hole YES x3 scoped; 15 conditions; 13
+never-quotes) -> GB 96bbfba (31/32 reviewer numbers confirmed; 1
+adjudicated construction difference, recorded in data/round53_gb.txt).
+================================================================================
+
+THE LETTER (Round-53 block, adopted verbatim with two GB-adjudicated
+touches marked [GB]):
+
+STAGE 10Z -- OPERATIVE LETTER (round-53 adjudicated; supersedes the
+as-fired branch print in data/stage10z_skyread.txt)
+
+LETTER: Z-MIXED (descriptive; no attribution word, per SS8).
+  "Z-ISO-FLOOR" as printed by the stage is a RETIRED STRING: SS8's
+  ISO-FLOOR requires that no fixed-axis co-read survive its family
+  correction, and the leg-A Zhou-axis hemisphere refit survives at
+  the registered hemisphere-family count (p_rot 0.0100 x3 = 0.030).
+  The branch-selection code keyed only off the pull-layer p's; the
+  defect was found by the stage author's own post-run read, confirmed
+  mechanically by the blind GA-5, and reconfirmed by round 53.
+
+GRADE: Z-MIXED (ACCOUNTING-CONTINGENT; NULL-UNADJUDICATED;
+POWER-LIMITED AGAINST THE PUBLISHED AMPLITUDES).
+
+ROW 1 -- the pull layer (registered primary, Bonferroni x3 across legs).
+  Free-direction dipole: leg A |A| = 0.0763 dex toward (339.1, -33.9),
+  p = 0.7982; leg F 0.1490 toward (204.6, 25.7), p = 0.4115; leg R
+  0.0999 toward (256.5, -18.3), p = 0.3609. All three isotropy-
+  consistent. This statement is EMPTY without its floor: the same
+  statistic detects Chang+18's published 0.25 dipole (= 0.1086 dex) in
+  0.120 of realizations at the registered p <= 0.005 bar and 0.365 at
+  p <= 0.05, and the SS7-registered 95%-detection floor WAS NEVER
+  REACHED (scan maximum 0.32 at 0.16 dex). The pull-layer nulls
+  therefore carry no weight against Zhou+17 or Chang+18.
+  Registered co-read family (x8 = 6 projections + 2 filters): minimum
+  p = 0.0295 (leg F, q = -1, the flow-artifact matched filter) -> x8 =
+  0.236. None survives.
+
+ROW 2 -- the hemisphere co-read at Zhou+17's axis (175.5, -6.5).
+  Anchored leg Delta_la0 = +0.1490 (67/11); full census +0.2106
+  (120/29). Registered random-axis null: p_rot = 0.0100 and 0.0199
+  (1 and 3 exceedances of 200 axes; x3 hemisphere-family 0.030 and
+  0.060; the leg-A value's own Clopper-Pearson MC interval is
+  [0.015, 0.097] after x3, so its survival of the corrected bar is
+  NOT RESOLVED by the null's own resolution, and the reference set
+  holds only 147 distinct Delta values).
+  Exact exchangeability null (geometry frozen, labels permuted -- the
+  null of the anisotropy hypothesis itself, and this prereg's own
+  pre-A1 SS6 construction): p = 0.1147 (independently 0.1262) and
+  0.0424; x3 -> 0.34 and 0.13. NEITHER CELL SURVIVES THIS NULL.
+  The two nulls disagree by a factor 11 on the anchored leg. The
+  divergence is a property of the half-refit estimator, not of the
+  reference geometry: at pull level the two nulls have the same spread
+  (0.0775 vs 0.0736, GB: 0.0777 vs 0.0768), at refit level the
+  rotation null is 35% narrower (0.0621 vs 0.0951 / 0.0976, two
+  implementations). No diagnostic in this stage adjudicates between
+  them; the cell is NULL-UNADJUDICATED.
+  Anchored-cell fragilities, all measured: the registered C5 sign
+  co-requirement FAILS (P_boot = 0.920 own stream / 0.880 independent;
+  bar 0.95; Delta / SD_boot = 1.5-1.7); NGC5907 alone carries 65% of
+  Delta (dropping it leaves +0.0526); the contrast CHANGES SIGN with
+  the weighting convention (+0.1880 inverse-variance, +0.08..0.09 under
+  the registered primary's own s_pop weighting, -0.0605 unweighted, and
+  the free dipole's projection on the same axis with the same pulls is
+  -0.0555); it is NOT dipole-coherent (its own fitted dipole predicts
+  -0.024 to +0.039 against an observed +0.188 [GB: range widened to
+  cover both implementations], on a split whose geometric lever is
+  0.445 of a possible 2.0); nine of its eleven minority galaxies lie
+  within |mu| < 0.15 of the dividing plane and the only two polar
+  members are grid-censored at +0.5 with the wrong sign; and applying
+  this prereg's own group-blocking logic to the Sculptor trio (20.3%
+  of the minority weight, 3-10 deg apart) plus removing the censored
+  pulls carries the pull-level exchangeability p from 0.031 to 0.045
+  to 0.063.
+  Census-cell fragilities: the contrast collapses from +0.1523 to
+  +0.0336 under the polar restriction (55 vs 9 galaxies, uncensored),
+  where a directional signal should be STRONGEST; the balance-matched
+  conditional rotation p is 0.0588. Its provenance mix is NOT the
+  carrier (A-members +0.1484, F-members +0.1586, zero-points removed
+  +0.1471; the mix term is -0.0075 count-weighted / +0.0052 by direct
+  zero-point removal [GB adjudication: construction-dependent sign,
+  <= 3% of the contrast either way]).
+  VERDICT ON THE CELL: a HOT CELL, NOT A DETECTION. Not ESTABLISHED at
+  any grade this prereg defines.
+
+ROW 3 -- replication. Our two cells give levels 0.340 (anchored) and
+  0.476 (census) in Zhou+17's (max-min)/mean convention, bracketing
+  their 0.37 +- 0.04 (their own printed pair 1.10 / 0.76 e-10 reduces
+  to 0.366). Their statistic is a MAXIMUM OVER AXES and ours is
+  directed at their axis, so the two are not comparable as printed.
+  Re-graded as the SS6-promised order statistic (pull-proxy grade,
+  500-axis scan): our sky maximum is 0.383 (anchored) / 0.346 (census)
+  against an isotropic E[max] of 0.600 / 0.541 and a 95th-of-max of
+  0.816 / 0.737 -- in our data and our calibration a 0.37-level
+  maximum is UNREMARKABLE. Neither of the two pre-registered
+  replication sentences fired ("not reproduced at face value" needs
+  level + 2 sigma_perm < 0.29; "consistent with isotropy at leg-R
+  grade" needs p_rot >= 0.05). Zhou+17 and Chang+18 are
+  UN-ADJUDICATED by this instrument.
+
+ROW 4 -- the two-leg contrast (SS6's attribution object). The Zhou-axis
+  pull contrast is present in ALL THREE legs at comparable amplitude
+  (leg A +0.1880, leg F +0.1553, leg R +0.1523) and the CMB-axis
+  contrast is coherently negative in all three (-0.1236 / -0.0997 /
+  -0.0833), so the pattern is NOT flow-exclusive. Leg F's is the only
+  one that is dipole-coherent (82% predicted by its own fitted dipole
+  vs 20% for leg A). Recorded as a measured asymmetry; NOT an
+  attribution. Note that SS6 registered no leg-F hemisphere refit, so
+  the decisive two-leg refit comparison was never run.
+
+ROW 5 -- worlds and power (C11-licensed, tier 1.7).
+  W-CHANG leg A 0.120 / W-ZHOU leg A 0.115 / W-ISO leg A 0.000 at the
+  p <= 0.005 bar: real but small separation.
+  W-FLOW leg F 0.015 = W-ISO leg F 0.015: the Z-FLOW-IMPRINT branch has
+  ZERO ROC SEPARATION at its own registered bar. Trap #35 demoted it
+  for P(fire) < 0.5; the honest statement is that the branch could not
+  have fired informatively at all.
+  W-VOID leg A 0.000 / 0.030 at BOTH registered band edges (0.01 and
+  0.05 dex per 50 Mpc) against a W-ISO false-alarm rate of 0.000 /
+  0.070 at the same bars: the world-V channel is detected LESS OFTEN
+  than the null world false-alarms. THE PREDICTIONS-F2 DISCRIMINANT IS
+  POWER-DEAD ON ITS FIRST EXECUTION and bounds NOTHING. SS16 predicted
+  the short lever arm; this is its measurement. No flip, no bound.
+  The SS7-registered 95% MDA was NOT DELIVERED on any statistic or leg
+  (C14 option adopted: the power spec is stated undelivered; only the
+  measured detection points are quotable; no extrapolated floor).
+
+ROW 6 -- the instrument's own limits, for the successor.
+  12 / 78 (leg A), 16 / 71 (leg F), 25 / 149 (leg R) pulls are GRID-
+  CENSORED at +-0.5 dex with sigma = 0.5, and they carry the ENTIRE
+  trap-#34 overdispersion (leg A SD 0.2777 -> 0.2156 without them, vs
+  the world's 0.2161). The world generator never produces such
+  galaxies, so the D4 / D12 world p's are MODEL-NULL p's with a known
+  unmodelled tail, and the kappa matching (uniform noise inflation) is
+  a mis-specified repair for a 12-outlier excess (matched realized SD
+  0.2581 still short of 0.2777). The minority halves fit with u
+  UNIDENTIFIED (no UMa member; u = +-1e-6 from either start), so Delta
+  is a 4-parameter-vs-3-parameter difference.
+
+METER: UNTOUCHED BY CONSTRUCTION. The leg-A parent reproduces the
+  archived central (la0 -9.99540, H0-equivalent 65.36, GZ-1a d =
+  -0.001). Primary 65.4 +- 5.0 +- 0.5, nu-form band 65.4-70.4,
+  validity 62-75: ALL UNCHANGED. No hemisphere, subset, or non-primary
+  leg value is a meter reading.
+
+CREDENCES: anomaly-real 53 / bath-mechanism conditional 8, both HELD.
+  Every SS8 branch was pre-signed HOLD/HOLD and Z-MIXED is one of them.
+  Round 53 confirms: no excursion, no world-table row change.
+
+--------------------------------------------------------------------
+HOLE RULING (round 53): UNPATCHED HOLE YES, three scoped.
+  H1 letter grammar (author-disclosed pre-round; patched = this file).
+  H2 null adjudication: registered p 0.0100 vs exchangeability
+     0.1147/0.1262 (~11x), divergence estimator-made; no in-stage
+     adjudicator exists; the letter carries it (NULL-UNADJUDICATED).
+  H3 power spec: the SS7 95% MDA never delivered; Z-FLOW-IMPRINT's
+     bar has zero ROC separation; the F2/world-V filter is power-dead.
+
+INTEGRITY (round 53): amendment chain monotonic, no outcome-tuning;
+  A1/A2/A3 independently pre-quote with failed runs preserved (two
+  self-catches against interest); stage script single-commit,
+  byte-unmodified through every product; Part-0 anchors genuinely
+  archival. ONE FLAG: A4's text was committed together with the run-3
+  record that passes under its new bar (e3172a3) -- substance accepted
+  (design-side, 0.03 deg scale), protocol not pre-quote. NEW STANDING
+  RULE (C10): an amendment that changes a bar is committed ALONE,
+  before the run it governs.
+  TWO FRAMING OVERREACHES owned by the stage author (round-called):
+  the f2a48f3 commit message's "settle the layer tension" (they
+  measure it; H2 is that it is NOT settled) and D8's benign top-IVW
+  carrier line (NGC4559) printed beside a refit-grade Delta whose
+  carrier is NGC5907 (65%).
+
+NEVER-QUOTE (round-53 additions; inherited SS10 list stands):
+  1  "Z-ISO-FLOOR" as this stage's letter (retired string).
+  2  "our level 0.476 exceeds their 0.37" in any phrasing incl. bare
+     juxtaposition; use the ROW-3 replacement form.
+  3  any p_rot without its exchangeability companion (and its MC
+     interval when weighed against a corrected bar).
+  4  the leg-A Delta +0.1490 (or level 0.340) without the NGC5907
+     drop co-quote (+0.0526, 65%) and the C5 failure (P_boot 0.920).
+  5  the +0.1880 IVW contrast as "the" contrast (one of three
+     weightings spanning a sign change).
+  6  hemisphere H0-equivalents 69.6/49.4/75.3/46.4 as any reading
+     (all but one outside the validity domain 62-75).
+  7  the leg-F and leg-R PARENT H0-equivalents (71.99, 67.39) as
+     readings of anything (leg F = cz/73 circular by construction;
+     leg R = provenance mix) -- NEW, beyond the SS10 list.
+  8  "P(Z-FLOW-IMPRINT fires | W-FLOW) = 0.015" as a power figure
+     (it equals the false-alarm rate; quote as zero separation).
+  9  any world-V / F2 bound from this stage.
+  10 "the pull layer is isotropy-consistent" without the power rows.
+  11 "the exchangeability null and the order-statistic re-grade
+     settle the layer tension" (retired framing; they leave it open).
+  12 D8's "top minority IVW carrier = NGC4559" as the carrier test
+     for a refit-grade Delta (the refit carrier is NGC5907).
+  13 collision hazard: 0.1490 is BOTH leg F's dipole |A| (p 0.4115)
+     AND leg A's hemisphere Delta (p_rot 0.0100) -- every printing
+     names the object and the leg.
+
+CONDITIONS: C1-C15 adopted. Executed at close: C1 (this file), C2/C3
+  (wiring: the weighting family, exchangeability companion and MC
+  interval are printed in ROW 2 and bound by never-quotes 3-5), C4
+  (family accounting in ROW 1/2 + the ledger row), C5/C6/C9/C10
+  (dated prereg annotation SS17, incl. the branch-prior
+  mis-calibration record; C6's exact W-ISO branch-set scoring is
+  BOOKED for the successor prereg -- the per-rep co-read maps were
+  not archived by this stage), C7 (blocking rule recorded; measured
+  Sculptor effect quoted in ROW 2), C8 (ROW 6), C11 (ROW 6 + GB-8),
+  C12 (PREDICTIONS F2 annotation), C13 (ROW 5), C14 (ROW 5, option
+  B: undelivered, no extrapolated floor), C15 (ledger row
+  cos-10z-dipole).
+
+SUCCESSOR REGISTRATIONS (round-53 G, adopted; binding on any 10Z
+  successor / BIG-SPARC refire):
+  - the pull-level named-axis EXCHANGEABILITY test is the PRIMARY
+    named-axis statistic; the axis-scan null is a labelled secondary;
+    the MORE CONSERVATIVE of the two is operative; disagreement > 3x
+    in p is itself a reportable outcome that BLOCKS any ESTABLISHED
+    grade; a spatially-BLOCKED permutation (group-level units) is the
+    third leg.
+  - hemisphere refits inherit a MIN-SIDE FLOOR >= 20 (licensed by this
+    stage's own 11-vs-29 comparison: at 11, one galaxy carries 65%,
+    u is unidentified, s_int rides 11 galaxies; at 29, jackknife
+    <= 12% and the sign bar passes).
+  - a POLAR-ENHANCEMENT SHAPE GATE: a directional claim must survive
+    or strengthen under |mu| > 0.3 restriction (both of this stage's
+    cells collapse under it).
+  - a CENSORING BUDGET: widen the pull grid until the EDGE fraction
+    is < ~2% (here 15-23%) or model the censoring explicitly.
+  - every co-read class carries an explicit multiplier and every
+    branch a P(fire | isotropy) computed pre-sky (C6).
+
+Honest summary sentence (house grade): the instrument's first
+execution returns Z-MIXED -- pull-layer isotropy-consistent rows that
+are near-vacuous against the published claims (power 0.12 at the
+Chang amplitude), one hot hemisphere cell at the pre-named Zhou axis
+that no defensible null grades as a detection (null-unadjudicated,
+weighting-contingent sign, single-galaxy-carried on the anchored
+leg), a replication read that lands as "un-adjudicated" once the
+order-statistic promise is kept, and a world-V discriminant measured
+power-dead across its registered band. The durable products are the
+committed pull map, the measured power rows, the null-pair lesson,
+and the successor registrations above. BIG-SPARC (~4000 galaxies) is
+the refire instrument.
+
+PLAIN VERDICT: NEEDS DIFFERENT DATA (instrument validated, censused
+and honest about its floors; the science question is out of reach at
+N = 78/149).
+================================================================================

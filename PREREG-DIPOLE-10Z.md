@@ -415,3 +415,49 @@ CF4flow axes are projection co-reads ONLY (never hemisphere refits);
 the permutation nulls price the lopsided coverage by construction;
 the leg-A D-weighted (world-V) filter has a short lever arm — its
 honest power lands in the §7 spec, not in a promise.
+
+## 17. Dated post-round annotations (2026-09-28, Round 53; append-only
+— nothing above is edited; the operative letter is
+data/stage10z_verdict.txt)
+
+- (C5) THE §16 UMa BOX IS PROSE, NOT THE OPERATIVE BLOCK. The
+  operative block is ISUMA = (SPARC f_D == 4), 26 members all at
+  D = 18.0 Mpc. Three block members (NGC3972, NGC4157, NGC4183) lie
+  just OUTSIDE the §16 box on 0.03-degree edges, and NGC3992 (= M109,
+  the dominant UMa cluster galaxy, f_D = 5, D = 23.70) lies INSIDE
+  the box as a separate singleton unit. Materiality: nil (all on the
+  plus side of every fired split; the IVW aggregation is
+  weight-exact). Recorded because the box wording could mislead a
+  reader reconstructing the block.
+- (C6) THE LETTER GRAMMAR LEFT A MULTIPLIER UNASSIGNED, AND THE
+  BRANCH SET WAS NOT CALIBRATED AGAINST ITS OWN FIRING PROBABILITIES.
+  §6 enumerates the co-read family ×8 (6 projections + 2 filters) and
+  assigns the three hemisphere refits NO multiplier; §8's ISO-FLOOR
+  clause turns on that unassigned multiplier (×3 → Z-MIXED, a fold
+  ×11 → Z-ISO-FLOOR). Under isotropy and independence, P(at least
+  one of 11 registered co-reads lands under 0.05) = 1 − 0.95^11 =
+  0.43 (lower with the co-reads' correlations — the Zhou and Chang
+  axes are 9.8 degrees apart), so the §1 branch priors (ISO-FLOOR
+  ~55%, MIXED ~20%) were mis-calibrated: MIXED was close to certain
+  by construction. DESIGN RULE going forward (trap-#31/#33
+  extension): every co-read class carries an explicit multiplier at
+  registration, and every letter branch gets P(fire | isotropy)
+  computed from the registered family BEFORE the sky is read. The
+  exact W-ISO branch-set scoring for THIS stage is booked to the
+  successor prereg (this stage did not archive per-rep co-read maps).
+- (C9) THE LEG-R TRAP-#34 PRINT COMPARES TO THE WRONG WORLD. The sky
+  read's line "leg R: sky pull SD 0.2911 vs world-realized A-ISO
+  0.2161" uses the leg-A world (code: tag != 'F' selects ISO_A). The
+  correct comparator is the leg-R world pilot (realized SD 0.2623,
+  data/stage10z_diag.txt), giving +11%, not +35% — and leg R's
+  UNCENSORED pull SD (0.2340, EDGE rows removed) is BELOW its own
+  world. The excess everywhere is the grid-censored pulls (verdict
+  ROW 6), not broad-band overdispersion.
+- (C10) AMENDMENT A4 IS NOT INDEPENDENTLY PRE-QUOTE. Its text (GZ-2
+  bar 30 → 120 arcsec) entered in commit e3172a3 TOGETHER with the
+  run-3 gate record that passes under the new bar. The substance is
+  accepted (measured centroid conventions of extended disks;
+  design-side; 0.03-degree scale cannot manufacture sky signal), but
+  the protocol claim "each amendment pre-quote with failed runs
+  preserved" holds only for A1–A3. NEW STANDING RULE: an amendment
+  that changes a bar is committed ALONE, before the run it governs.

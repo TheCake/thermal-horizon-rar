@@ -3560,3 +3560,88 @@ the prereg; round + ledger row + PREDICTIONS F2 annotation at close.
 NEXT FORK: MNRAS prep (the week's head item) · 10Z close + review
 round (tell the author first) · DR4 pre-sign Fri/Sat 2026-10-03/04
 (IMMOVABLE; draft map to Grok first) · the P1 reply click.**
+
+**THE 10Z CLOSE + ROUND 53 + THE NIGHT SHIFT (2026-09-28 overnight,
+the author's blanket go; full chain committed 7f044be → ea69359 →
+7582f12 → f2a48f3 → cce43ca → 3dd73ab → 96bbfba → the close):
+OPERATIVE = data/stage10z_verdict.txt. LETTER: Z-MIXED
+(ACCOUNTING-CONTINGENT; NULL-UNADJUDICATED; POWER-LIMITED AGAINST
+THE PUBLISHED AMPLITUDES); "Z-ISO-FLOOR" = RETIRED STRING (the
+as-fired branch print; author-caught pre-round, GA-5 + Round 53
+confirmed). ROUND 53 (fresh session; REVIEW-ROUND53-OPUS.md
+uncommitted; ZERO computational errors anywhere): hole YES ×3 — H1
+the disclosed grammar defect; H2 the null pair (registered
+rotation p 0.0100/0.0199 vs exchangeability 0.1147/0.0424, ~11×
+on leg A, divergence ESTIMATOR-made — pull-level spreads equal —
+and unadjudicated by any in-stage diagnostic); H3 the §7 95% power
+floor NEVER DELIVERED (scan max 0.32 at 0.16 dex) + Z-FLOW-IMPRINT
+zero ROC separation (W-FLOW 0.015 = W-ISO 0.015) + THE F2/WORLD-V
+FILTER POWER-DEAD (0.000/0.030 at both band edges, BELOW the ISO
+false-alarm 0.070 — no world-V bound exists; PREDICTIONS F2 carries
+the dated power-dead annotation, NO flip). THE HEMISPHERE CELL =
+HOT CELL, NOT A DETECTION: leg-A sign is a WEIGHTING CHOICE
+(+0.188 IVW / +0.08..0.09 s_pop / −0.061 unweighted); NGC5907
+carries 65% (drop → +0.0526); C5 sign bar FAILS (P_boot 0.920/0.880
+vs 0.95); not dipole-coherent (pred −0.024..+0.039 vs +0.188; lever
+0.445/2.0; 9/11 minority within |μ|<0.15, both polar members
+EDGE-censored wrong-sign); Sculptor blocking + censoring drops
+carry the pull-level p 0.031→0.063; leg R polar restriction
+collapses +0.152→+0.034. REPLICATION: our legs BRACKET their 0.37
+(0.340/0.476); the §6-promised order-statistic re-grade (delivered
+post-hoc, D9) puts a 0.37-level max INSIDE the isotropic E[max]
+0.54–0.60 → Zhou+17/Chang+18 UN-ADJUDICATED; never quote "exceeds".
+The trap-#34 overdispersion = EXACTLY the grid-censored pulls
+(12/78, 16/71, 25/149; leg-A SD 0.2777→0.2156 vs world 0.2161) —
+D4/D12 world p's are model-null; the κ matching mis-specified.
+Verification: blind GA 7582f12 pre-report (protocol #19, ALL OK;
+GA-3 bar corrected after r1 fired on optimizer noise, runs
+preserved) + GB 96bbfba (31/32 reviewer numbers CONFIRMED; GB-4mix
+= adjudicated construction difference, both ≤3%). 15 conditions
+executed (verdict file lists them; C6's exact W-ISO branch-set
+scoring BOOKED to the successor prereg); 13 never-quotes incl. the
+F/R PARENT H0-equivalents 71.99/67.39 (leg F = cz/73 circular) and
+the 0.1490 collision hazard (leg-F |A| vs leg-A Δ). Prereg §17
+dated annotations (UMa box prose ≠ block; the unassigned co-read
+multiplier + branch priors mis-calibrated, 1−0.95¹¹ = 0.43; leg-R
+trap-#34 comparator; A4 same-commit flag). NEW STANDING RULES: an
+amendment that changes a bar is COMMITTED ALONE before the run it
+governs; co-read multipliers + P(fire|iso) at prereg; successor
+registrations BINDING on the BIG-SPARC refire (exchangeability-
+primary null pair, more-conservative-operative, >3× disagreement
+blocks ESTABLISHED, spatially-blocked third leg; hemisphere
+min-side ≥ 20; polar-enhancement gate; censoring budget). TWO of
+my framing overreaches round-called and OWNED (the f2a48f3
+"settle" message = retired framing; the D8 NGC4559 carrier line).
+Grok round #8 archived in REVIEW-GROK-2026-09.md with dispositions
+(his conditioning prediction REFUTED on leg A / upheld on leg R at
+0.0588; his carrier + EDGE + special-pleading + missing-re-grade
+claims CONFIRMED; his leg-R mix claim REFUTED with numbers).
+Ledger cos-10z-dipole + the R50-C11 note on the 10T row (226 rows
+six gates PASS). Credences 53/8 pre-signed HOLD, round-confirmed.
+Plain verdict: NEEDS DIFFERENT DATA (instrument validated and
+honest about its floors; the science needs BIG-SPARC ~4000).
+SAME NIGHT, the P1 lane: P1 → 0.15 (cce43ca; the Boufourou
+repository-withdrawal of 2026-09-08 absorbed into §9.4 — his 1.045
+measurement and 16σ rejection removed as standing results, the
+simulation-forensics kinship KEPT, the noise disagreement re-scoped
+to the two frozen DR4 protocols; + the process-vocabulary sweep at
+five sites: "our referee process"/"external review" phrasings out
+of the abstract, §6.3, §9.4, Conclusion 1, one App-A bullet; the
+vetted acknowledgments + App-A vocabulary note untouched; NINE
+suites PASS, abstract 250 exact). THE BATTERY'S FREE HALF (3dd73ab,
+identity-gated cube reads): α_marg FLAT 0.67–0.80 across fixed fpm
+1.2–3.0 (only dN drains +36..+41 → +13..+16; the fpm=1.8 row
+matches the PHYS-envelope row) and THE CATCH — P1 line 206's
+"roughly 2000 log-likelihood units … even under their own amplitude
+law" is a STALE REFERENT: the operative cancelled-law cost of the
+69% cell is 880–956 lnL (the ~2000 was the retired
+as-published-law object; exclusion stands at ~900) → RE-SCOPE AT
+0.16, the author's wording call (plan + numbers in
+REVIEW-REGISTER-2026-09.md). MORNING CLICKS (author): the Kroupa
+reply paste (SEND AS IS, artifact staged); the 0.16 wording; the
+GPU battery go (stage9k cap ladder {1.0, 1.37, 1.8} + the
+per-stratum/promotion batch, bars written before running); then
+conversion week (headline decision → mnras.cls LaTeX + cover letter
++ waiver email; naturalness read folds in at conversion). DR4
+pre-sign Fri/Sat 2026-10-03/04 IMMOVABLE (draft map to Grok
+first).**

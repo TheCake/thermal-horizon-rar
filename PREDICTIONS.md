@@ -867,3 +867,26 @@ Banik & Kroupa KBC-void paper is arXiv:2009.11292 = MNRAS 499, 2845
 independent fetches; the wrong ID entered at F2's registration from
 memory). Use 2009.11292 everywhere; the registered physics content of
 F2 is untouched.*
+
+*Annotation 2026-09-28 (F2 FIRST EXECUTION, append-only, NO FLIP —
+stage 10Z, prereg 1bd7a59 + amendments; operative record
+data/stage10z_verdict.txt; Round 53 adjudicated): the named executor
+ran. The registered discriminant (the leg-A q = +1 distance-weighted
+filter, direction free, amplitude band 0.01–0.05 dex per 50 Mpc)
+came back POWER-DEAD across its entire registered band: injected
+world-V gradients at both band edges are detected in 0.000/0.030 of
+realizations at the p ≤ 0.005/0.05 bars, BELOW the isotropic world's
+own false-alarm rate (0.000/0.070) — the sky co-read (p = 0.1198) is
+therefore uninformative and NO BOUND on world V exists from this
+execution. This is the §16-predicted short lever arm, now measured.
+The hemisphere/dipole layers likewise carry no weight against the
+published Zhou+17/Chang+18 claims (12% detection at the Chang
+amplitude; the stage's one hot cell at the Zhou axis is graded "hot
+cell, not a detection" — null-unadjudicated, weighting-contingent,
+single-galaxy-carried on the anchored leg). F2's discriminant
+remains registered and untested at constraint grade; the refire
+instrument is BIG-SPARC (~4000 galaxies), inheriting the Round-53
+successor registrations (exchangeability-primary null pair,
+min-side ≥ 20, polar-enhancement gate, censoring budget). World V's
+standing vs the meter is unchanged from the 2026-09-20/23
+annotations.*
