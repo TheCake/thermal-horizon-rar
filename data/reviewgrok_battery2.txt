@@ -1,0 +1,90 @@
+REVIEWGROK BATTERY, SECOND HALF (2026-09-28; bars in docstring; free half = commit 3dd73ab)
+
+====================================================================
+PART C -- per-stratum companion accounting (9I/9J stratified tables; per-stratum lnL blocks, combiner reads only)
+G-C1 analytic combiner unit check -> PASS
+G-C2 fcomp-constant identity (shared == independent) -> PASS
+G-C0 lineage (24 archived a_marg rows, <= 0.002) -> PASS
+
+R1 -- joint accounting, INDEPENDENT per-stratum fcomp (LNPI each) vs archived shared:
+  [simple 31] M-DROP: shared 0.104 -> indep-LNPI 0.104 -> indep-UNIFORM 0.664
+  [simple 31] M-STD: shared 0.785 -> indep-LNPI 0.138 -> indep-UNIFORM 0.633
+  [simple 101] M-DROP: shared 0.186 -> indep-LNPI 0.186 -> indep-UNIFORM 0.299
+  [simple 101] M-STD: shared 0.385 -> indep-LNPI 0.292 -> indep-UNIFORM 0.349
+  [BE 31] M-DROP: shared 0.274 -> indep-LNPI 0.274 -> indep-UNIFORM 0.382
+  [BE 31] M-STD: shared 0.723 -> indep-LNPI 0.297 -> indep-UNIFORM 0.661
+  [BE 101] M-DROP: shared 0.138 -> indep-LNPI 0.138 -> indep-UNIFORM 0.400
+  [BE 101] M-STD: shared 0.399 -> indep-LNPI 0.358 -> indep-UNIFORM 0.401
+
+R2 -- per-stratum fcomp profiles (everything else free; PROF grade) + independence gain:
+  [simple 31] Q1: prof fcomp_q = 0.00 (curve rel [0.0, -10.7, -56.5, -160.0, -289.6, -491.7]); alpha=0-forced fcomp_q = 0.00
+  [simple 31] Q2: prof fcomp_q = 0.00 (curve rel [0.0, -5.9, -44.6, -139.8, -266.4, -458.0]); alpha=0-forced fcomp_q = 0.00
+  [simple 31] Q3: prof fcomp_q = 0.00 (curve rel [0.0, -8.8, -33.7, -101.4, -203.8, -372.8]); alpha=0-forced fcomp_q = 0.10
+  [simple 31] Q4: prof fcomp_q = 0.35 (curve rel [-100.7, -42.6, -19.1, 0.0, -7.0, -63.3]); alpha=0-forced fcomp_q = 0.50
+  [simple 31] prof lnL gain of fcomp independence = +68.03
+  [simple 101] Q1: prof fcomp_q = 0.00 (curve rel [0.0, -11.9, -53.2, -154.0, -281.3, -483.5]); alpha=0-forced fcomp_q = 0.00
+  [simple 101] Q2: prof fcomp_q = 0.00 (curve rel [0.0, -9.4, -45.0, -137.6, -256.7, -449.7]); alpha=0-forced fcomp_q = 0.00
+  [simple 101] Q3: prof fcomp_q = 0.00 (curve rel [0.0, -6.4, -30.4, -97.1, -195.1, -363.1]); alpha=0-forced fcomp_q = 0.10
+  [simple 101] Q4: prof fcomp_q = 0.35 (curve rel [-101.1, -45.2, -19.2, 0.0, -7.0, -60.5]); alpha=0-forced fcomp_q = 0.50
+  [simple 101] prof lnL gain of fcomp independence = +72.83
+  [BE 31] Q1: prof fcomp_q = 0.00 (curve rel [0.0, -11.3, -56.2, -159.8, -289.4, -491.4]); alpha=0-forced fcomp_q = 0.00
+  [BE 31] Q2: prof fcomp_q = 0.00 (curve rel [0.0, -7.0, -46.0, -139.0, -265.5, -457.5]); alpha=0-forced fcomp_q = 0.00
+  [BE 31] Q3: prof fcomp_q = 0.00 (curve rel [0.0, -5.3, -29.0, -96.7, -199.1, -368.1]); alpha=0-forced fcomp_q = 0.10
+  [BE 31] Q4: prof fcomp_q = 0.35 (curve rel [-116.4, -50.7, -23.0, 0.0, -5.5, -63.3]); alpha=0-forced fcomp_q = 0.50
+  [BE 31] prof lnL gain of fcomp independence = +74.32
+  [BE 101] Q1: prof fcomp_q = 0.00 (curve rel [0.0, -13.2, -53.1, -153.9, -281.1, -483.4]); alpha=0-forced fcomp_q = 0.00
+  [BE 101] Q2: prof fcomp_q = 0.00 (curve rel [0.0, -6.7, -42.4, -134.9, -254.0, -447.1]); alpha=0-forced fcomp_q = 0.00
+  [BE 101] Q3: prof fcomp_q = 0.00 (curve rel [0.0, -5.0, -28.2, -96.6, -192.8, -360.8]); alpha=0-forced fcomp_q = 0.10
+  [BE 101] Q4: prof fcomp_q = 0.35 (curve rel [-114.1, -48.1, -20.6, 0.0, -3.9, -55.3]); alpha=0-forced fcomp_q = 0.50
+  [BE 101] prof lnL gain of fcomp independence = +72.93
+
+R3 -- the Q-alone alpha ladder under three fcomp accountings (archived shared-grid / own-LNPI / own-UNIFORM):
+  [simple 31] Q1: 0.153 / 0.153 / 0.710
+  [simple 31] Q2: 0.109 / 0.109 / 0.280
+  [simple 31] Q3: 0.673 / 0.673 / 0.730
+  [simple 31] Q4: 0.972 / 0.972 / 0.972
+  [simple 31] own-UNIFORM ladder order (asc) = Q2Q1Q3Q4, top-minus-bottom = 0.692
+  [simple 101] Q1: 0.122 / 0.122 / 0.294
+  [simple 101] Q2: 0.077 / 0.077 / 0.253
+  [simple 101] Q3: 0.792 / 0.792 / 0.852
+  [simple 101] Q4: 1.037 / 1.037 / 1.036
+  [simple 101] own-UNIFORM ladder order (asc) = Q2Q1Q3Q4, top-minus-bottom = 0.783
+  [BE 31] Q1: 0.204 / 0.204 / 0.430
+  [BE 31] Q2: 0.114 / 0.114 / 0.350
+  [BE 31] Q3: 0.647 / 0.647 / 0.920
+  [BE 31] Q4: 1.051 / 1.051 / 1.049
+  [BE 31] own-UNIFORM ladder order (asc) = Q2Q1Q3Q4, top-minus-bottom = 0.699
+  [BE 101] Q1: 0.263 / 0.263 / 0.395
+  [BE 101] Q2: 0.048 / 0.048 / 0.172
+  [BE 101] Q3: 0.404 / 0.404 / 0.979
+  [BE 101] Q4: 0.896 / 0.896 / 0.889
+  [BE 101] own-UNIFORM ladder order (asc) = Q2Q1Q4Q3, top-minus-bottom = 0.807
+
+====================================================================
+PART K -- fixed-noise-scale consolidated record (demand a; archived, no new compute; scope call 1 in the docstring)
+  9K clean-strata caps 1.2/1.5/1.8: 12 archived rows present (DROP a_marg spans 0.10-0.36; direction: lower cap -> higher alpha, the conservative side)
+  free-half photow3 node slices 1.2/1.5/1.8: 6 rows present (alpha_marg 0.67-0.80 flat; only dN drains)
+  BRACKET STATEMENT for the literal 1.00/1.37 request: 1.37 is interior to the archived 1.2/1.5 nodes (alpha flat across them); 1.00 sits 0.2 below the archived floor where the trend is flat and the direction of any extrapolated shift is TOWARD higher alpha (conservative for the exclusion). A dedicated grid extension is not run; revive on referee demand.
+
+====================================================================
+PART T -- R9-5 tight-inner-orbit smeared-wobble bound (instrumented draw; BIT-identity gate)
+  G-T0 instrumented-draw BIT-identity (w, mh; legacy) -> PASS
+  G-T1 kernel small-u series (6.1e-12) -> PASS
+G8Lb-2 kernel magnitude (slot-1 draws): L q25/50/75/90 = [0.895, 1.0, 1.0, 1.0] vs S_legacy [0.478, 1.0, 1.0, 1.0]; mean L/S at P 3-18 yr = 1.66
+  catalog formal sigma_v percentiles (km/s, all rows) = [0.292, 0.666, 1.094]
+  [legacy] a_in pct (valid) = [0.1, 1.0, 5.9, 22.6, 76.7] AU; P pct = [1.0, 14.0, 104.4] yr; tight (a<40 AU) share of valid = 0.86
+  [legacy] slot 1: w_lost km/s pct (valid) = [0.2886, 5.0428, 14.3314, 26.0272]; w_kept pct = [0.7289, 1.4291, 2.2044, 2.7228]
+  [legacy] slot 2: w_lost km/s pct (valid) = [0.2789, 5.0287, 14.4225, 26.1744]; w_kept pct = [0.7315, 1.4315, 2.1992, 2.7175]
+  [legacy] per-pair smeared RMS at fcomp = 0.20: 9.0691 km/s = 13.61 x median formal sigma_v
+  [legacy] per-pair smeared RMS at fcomp = 0.30: 11.1074 km/s = 16.67 x median formal sigma_v
+  [8L-b] a_in pct (valid) = [0.1, 1.0, 5.9, 22.6, 76.7] AU; P pct = [1.0, 14.0, 104.4] yr; tight (a<40 AU) share of valid = 0.86
+  [8L-b] slot 1: w_lost km/s pct (valid) = [0.0824, 5.0327, 14.4765, 26.0732]; w_kept pct = [0.8118, 1.756, 2.7916, 3.4842]
+  [8L-b] slot 2: w_lost km/s pct (valid) = [0.0811, 5.0193, 14.5601, 26.2276]; w_kept pct = [0.8165, 1.7575, 2.7845, 3.4791]
+  [8L-b] per-pair smeared RMS at fcomp = 0.20: 9.0733 km/s = 13.61 x median formal sigma_v
+  [8L-b] per-pair smeared RMS at fcomp = 0.30: 11.1124 km/s = 16.67 x median formal sigma_v
+
+  positional counterpart (SAMPLE median plx = 9.48 mas; theta_wob = wfac * a_in * plx, mas, reading-grade):
+    theta pct (valid) = [1.5, 9.082, 37.81, 94.113] mas
+    smear-dangerous subset (w_lost > 0.5 x median sigma_v): 0.43 of valid; their theta pct = [0.063, 0.298, 1.251, 3.542] mas; fraction with theta < 0.1 / 0.1-0.5 / > 0.5 mas = 0.133 / 0.194 / 0.673
+
+PART-T READING (the R9-5 closure argument, drafted for the conversion; reading-grade, quotes the numbers above): the tight-unresolved-companion channel splits three ways by its epoch-position amplitude theta against Gaia's ~0.2-0.4 mas per-epoch precision. (i) theta << sigma_AL (the sub-AU, velocity-loud tail): contributes neither coherent proper-motion signal (kernel-suppressed) nor meaningful jitter (inflation ~ sqrt(1+(theta/sigma_AL)^2) - 1 < ~2%) -- harmless. (ii) theta ~ sigma_AL: contributes bounded jitter; the RUWE < 1.4 survival cut caps the per-star epoch-scatter excess at ~1.4x formal, BELOW the 2-3x the sky's joint fits demand -- so this sub-channel cannot supply the observed width for catalog survivors. (iii) theta >> sigma_AL: RUWE-culled from the catalog. The coherent channel is already modeled (kernel-weighted) and priced by the fcomp sector. Conclusion: the configuration Boufourou's files license does not open a path to the sky's 54-97% posterior mass at the extended noise edge; the Sec-4.2 mock-sky argument stands with this stated ceiling.
