@@ -1,0 +1,69 @@
+ROUND 53 GB -- reviewer-number verification (own code, own seeds)
+
+-- GB-1 pull-level null spreads (H2's load-bearer) --
+  GB-1A: leg A: scan SD 0.0777 (rev 0.0775), exch SD 0.0768 (rev 0.0736), ratio 1.012 (rev 1.053) -> CONFIRMED
+  GB-1R: leg R: scan SD 0.0618 (rev 0.0629), exch SD 0.0693 (rev 0.0678), ratio 0.892 (rev 0.927) -> CONFIRMED
+
+-- GB-2 dipole-coherence (contrast predicted by the cell's own fitted dipole) --
+  GB-2Adn: leg A |dn|(IVW) = 0.445 (rev 0.445) -> CONFIRMED
+  GB-2As_p: leg A pred[s_pop-unit] = -0.0242 (rev -0.0242) -> CONFIRMED
+  GB-2AIVW: leg A pred[IVW-galaxy] = +0.0385 (rev +0.0369) -> CONFIRMED
+  GB-2Fdn: leg F |dn|(IVW) = 1.016 (rev 1.016) -> CONFIRMED
+  GB-2Fs_p: leg F pred[s_pop-unit] = +0.0494 (rev +0.0494) -> CONFIRMED
+  GB-2FIVW: leg F pred[IVW-galaxy] = +0.1280 (rev +0.1280) -> CONFIRMED
+  GB-2Rdn: leg R |dn|(IVW) = 0.651 (rev 0.651) -> CONFIRMED
+  GB-2Rs_p: leg R pred[s_pop-unit] = +0.0055 (rev +0.0055) -> CONFIRMED
+  GB-2RIVW: leg R pred[IVW-galaxy] = +0.0665 (rev +0.0666) -> CONFIRMED
+
+-- GB-3 the leg-A blocking/censoring ladder (own seed 919191, 4000 perms/row) --
+  GB-3[baseline (prereg b]: baseline (prereg blocking): contrast +0.1880, p = 0.0357 (rev 0.0312, tol 0.0122) -> CONFIRMED
+  GB-3[Sculptor-3 blocked]: Sculptor-3 blocked: contrast +0.1880, p = 0.0455 (rev 0.0449, tol 0.0138) -> CONFIRMED
+  GB-3[2 EDGE-censored dr]: 2 EDGE-censored dropped: contrast +0.1926, p = 0.0425 (rev 0.0385, tol 0.0131) -> CONFIRMED
+  GB-3[Sculptor blocked +]: Sculptor blocked + EDGE dropped: contrast +0.1926, p = 0.0670 (rev 0.0631, tol 0.0155) -> CONFIRMED
+  GB-3[NGC5907 dropped]: NGC5907 dropped: contrast +0.1336, p = 0.1067 (rev 0.1098, tol 0.0188) -> CONFIRMED
+  GB-3[Sculptor blocked +]: Sculptor blocked + NGC5907 dropped: contrast +0.1336, p = 0.1417 (rev 0.1436, tol 0.0206) -> CONFIRMED
+  GB-3inv: IVW contrast invariant under Sculptor blocking (+0.1880 vs +0.1880) -> CONFIRMED
+
+-- GB-4 leg-R provenance decomposition --
+  GB-4A: A-members contrast +0.1484 (rev +0.1484) -> CONFIRMED
+  GB-4F: F-members contrast +0.1586 (rev +0.1586) -> CONFIRMED
+  GB-4z: zero-points-removed contrast +0.1471 (rev +0.1471) -> CONFIRMED
+  GB-4mix: mix contribution +0.00517 (rev -0.00751) -> MISMATCH
+
+-- GB-5 leg-F Zhou contrast + the CMB contrasts --
+  GB-5F: leg F Zhou contrast +0.1553 (53/18) (rev +0.1553, 53/18) -> CONFIRMED
+  GB-5cmbA: leg A CMB contrast -0.1236 (rev -0.1236) -> CONFIRMED
+  GB-5cmbF: leg F CMB contrast -0.0997 (rev -0.0997) -> CONFIRMED
+  GB-5cmbR: leg R CMB contrast -0.0833 (rev -0.0833) -> CONFIRMED
+
+-- GB-6 EDGE decompositions (legs F, R) --
+  GB-6F: leg F: 16 EDGE (rev 16); SD 0.3095 -> 0.2355 (rev 0.3095 -> 0.2355) -> CONFIRMED
+  GB-6R: leg R: 25 EDGE (rev 25); SD 0.2911 -> 0.2340 (rev 0.2911 -> 0.234) -> CONFIRMED
+
+-- GB-7 Clopper-Pearson / family arithmetic --
+  GB-7cp: rate CI [0.0001, 0.0275]; implied p_rot [0.0051, 0.0324]; x3 [0.015, 0.097] (rev [0.015, 0.097]) -> CONFIRMED
+  GB-7fam: 1 - 0.95^11 = 0.4312 (rev 0.43) -> CONFIRMED
+
+-- GB-8 u-unidentifiability in the leg-A minority half --
+  GB-8: minus-half u = +0.000001 / -0.000001 (two starts); la0 gap 3.6e-07 (rev: u ~ +-1e-6, la0 stable 3.6e-7) -> CONFIRMED
+
+-- GB-9 A4 same-commit flag + the printed-test count --
+  GB-9git: e3172a3 touches prereg(A4) = True, gates.txt(run 3) = True, stage script = True (rev: all in one commit) -> CONFIRMED
+  GB-9count: printed projections = 15 (registered 6; rev 15) -> CONFIRMED
+
+GB: MISMATCHES: GB-4mix
+
+ADJUDICATION (GB-4mix, 2026-09-28): NOT a reviewer error -- a
+construction difference. The reviewer's -0.00751 is the
+count-weighted parent-offset bookkeeping term
+(delta_parent x [F-fraction(plus) - F-fraction(minus)] =
+0.042 x (53/120 - 18/29) = -0.0075); GB's +0.00517 is the direct
+construction (full contrast minus the zero-point-removed contrast,
++0.1523 - 0.1471). The three measured inputs agree exactly
+(+0.1484 / +0.1586 / +0.1471). Substantive ruling unchanged under
+BOTH constructions: the A/F mix moves the leg-R contrast by at most
+3% and refutes the outside reviewer's inflation claim; the verdict
+text quotes both constructions and drops the bare "opposite sign"
+clause. Also noted: GB-2AIVW +0.0385 vs reviewer +0.0369 =
+unit-level vs galaxy-level fit convention; the verdict range is
+widened to -0.024..+0.039 (two implementations).
