@@ -56,7 +56,10 @@ gate("G5", "Rostami, Rezazadeh & Rostampour" in P3 and "arXiv:2511.05632" in P3
 # G6 baseline advanced again 2026-09-29 (P1 0.16: the verification
 # battery absorbed -- Sec 9.1 re-scope to the cancelled-law ~900,
 # Sec 4.2/6.1/6.3/7 additions, Sec 9.4 round-9 primary-file fixes).
-gate("G6", "*Draft 0.16 (2026-09-29" in P1 and "Draft 0.15 (2026-09-28" in P1
+# G6 baseline advanced again 2026-09-29 second pass (P1 0.17:
+# cold-read adoptions -- three cross-consistency fixes + wording).
+gate("G6", "*Draft 0.17 (2026-09-29" in P1 and "Draft 0.16 (2026-09-29" in P1
+     and "Draft 0.15 (2026-09-28" in P1
      and "Draft 0.14 (2026-09-28)" in P1
      and "Draft 0.13 (2026-09-18)" in P1
      and "Draft 0.12 (2026-09-04)" in P1
