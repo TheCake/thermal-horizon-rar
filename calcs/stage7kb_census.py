@@ -12,7 +12,15 @@ P >= 0.01 / GRAY.  Plus the wobble-lite unconditional per-pair bounds
 Output: data/stage7kb_census.txt
 """
 import csv
-import numpy as np, time
+import numpy as np
+# correction #22 (PREREG-FIX2223.md): the model-side selection ceiling is
+# the EBRH21 construction cut -- circular 5-Msun form (measured catalog
+# edge 2.106 km/s kAU^0.5) + 2*sigma_projected (= pool sigma/sqrt(2)).
+# SEL_LEGACY=1 restores the retired escape form (identity gate only).
+import os as _os_sel
+V0_CEIL = 2.978 if _os_sel.environ.get('SEL_LEGACY') == '1' else 2.106
+CS_CEIL = 2.8284 if _os_sel.environ.get('SEL_LEGACY') == '1' else 1.4142
+import time
 from astropy.io import fits
 from scipy.stats import poisson
 
@@ -222,8 +230,8 @@ def band_mu(p, o, fcm, kw, fpm, sq):
         vp_n = (vpar[idx]+kw*cvp)*boost + p['gn1'][idx]*sg0*fpm
         vq_n = (vper[idx]+kw*cvq)*boost + p['gn2'][idx]*sg0*fpm
         vmag = np.hypot(vp_n, vq_n)
-        keep = vmag*4.74047 <= (2.978/np.sqrt(s_kau[idx])
-                                + 2.8284*sg0*4.74047)
+        keep = vmag*4.74047 <= (V0_CEIL/np.sqrt(s_kau[idx])
+                                + CS_CEIL*sg0*4.74047)
         vtn = (vmag/vc)[keep]
         gmn = np.degrees(np.arccos(np.clip(
             np.abs(vp_n[keep])/np.maximum(vmag[keep],1e-12), 0, 1)))

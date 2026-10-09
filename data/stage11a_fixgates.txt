@@ -4,3 +4,54 @@
   7J CPU path: n=14071 pairs, templates (4, 20, 6)
   9I CPU path: n=14071 pairs, templates (4, 20, 6)
   saved data/stage11a_ref.npz
+
+==== stage11a verify (POST-EDIT) ==== 2026-10-09 23:12
+  G-ID-K[mode1]: PASS bit-exact
+  G-ID-K[mode0]: FAIL not bit-exact; max rel 1.78e+26 (VETO)
+
+==== stage11a recapkernel (A1) ==== 2026-10-09 23:16
+  kernel ref rebuilt from committed source: N=2046, modes 1+0
+
+==== stage11a verify (POST-EDIT) ==== 2026-10-09 23:16
+  G-ID-K[mode1]: PASS bit-exact
+  G-ID-K[mode0]: PASS bit-exact
+  G-ID-S[7J]: PASS legacy env reproduces capture bit-exact
+  G-ID-S[9I]: PASS legacy env reproduces capture bit-exact
+  G-CONST: PASS wave-1 constants uniform (8 files)
+  new constants in code: V0_CEIL=2.106, CS_CEIL=1.4142
+  G-CONT[contain]: PASS 0 of 14071 pairs outside 1.015x the new window
+  G-CONT[saturate]: PASS max (dV - 2sig_proj)*sqrt(s) = 2.1269 (bar [2.00, 2.14])
+  G-EN ladder (adaptive, spo=2500, 8 orbits, Newton):
+    e=0.500: med 7.18e-11  p99 7.19e-11  unbound 0
+    e=0.900: med 1.36e-06  p99 1.36e-06  unbound 0
+    e=0.950: med 5.10e-06  p99 5.10e-06  unbound 0
+    e=0.970: med 2.02e-05  p99 2.02e-05  unbound 0
+    e=0.980: med 3.57e-05  p99 3.57e-05  unbound 0
+    e=0.990: med 7.40e-05  p99 7.40e-05  unbound 0
+    e=0.995: med 1.45e-04  p99 1.45e-04  unbound 0
+  G-EN: FAIL median+p99 |dE/E| <= 1e-4, unbound = 0, through e=0.995
+  G-CONV: PASS med rmax/a rel 3.34e-06; vtilde quartile max rel 1.52e-04
+
+STAGE11A VERIFY: FAILED: ['G-EN']
+
+==== stage11a verify (POST-EDIT) ==== 2026-10-09 23:19
+  G-ID-K[mode1]: PASS bit-exact
+  G-ID-K[mode0]: PASS bit-exact
+  G-ID-S[7J]: PASS legacy env reproduces capture bit-exact
+  G-ID-S[9I]: PASS legacy env reproduces capture bit-exact
+  G-CONST: PASS wave-1 constants uniform (8 files)
+  new constants in code: V0_CEIL=2.106, CS_CEIL=1.4142
+  G-CONT[contain]: PASS 0 of 14071 pairs outside 1.015x the new window
+  G-CONT[saturate]: PASS max (dV - 2sig_proj)*sqrt(s) = 2.1269 (bar [2.00, 2.14])
+  G-EN ladder (adaptive, spo=2500, 8 orbits, Newton):
+    e=0.500: med 7.18e-11  p99 7.19e-11  unbound 0
+    e=0.900: med 1.36e-06  p99 1.36e-06  unbound 0
+    e=0.950: med 2.16e-06  p99 2.16e-06  unbound 0
+    e=0.970: med 5.17e-06  p99 5.17e-06  unbound 0
+    e=0.980: med 7.91e-06  p99 7.91e-06  unbound 0
+    e=0.990: med 1.89e-05  p99 1.89e-05  unbound 0
+    e=0.995: med 3.77e-05  p99 3.77e-05  unbound 0
+  G-EN: PASS median+p99 |dE/E| <= 1e-4, unbound = 0, through e=0.995
+  G-CONV: PASS med rmax/a rel 8.80e-07; vtilde quartile max rel 6.77e-04
+
+STAGE11A VERIFY: ALL PASS
