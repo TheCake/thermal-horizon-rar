@@ -139,6 +139,15 @@ lines); repaired before run 2; G-ID-S unchanged and must prove the
 repairs numerically. Instrument lesson for the round file: a
 fixed-count identity harness asserts equal lengths on every input.
 
+A2 (2026-10-09, pre-quote, before verify run 3): run 2 passed every
+identity, containment and convergence gate (mode0 bit-exact -- the A1
+OOB diagnosis confirmed) and missed G-EN at the single extreme point
+e = 0.995: |dE/E| = 1.45e-4 vs the 1e-4 bar (all e <= 0.99 within
+bar). Instrument-side tuning, no sky read anywhere yet: the msub
+coefficient rises 112.5 -> 150.0 (RK4 is 4th order; the 33% substep
+increase gives a ~3.2x error margin at the failing point, cost limited
+to the e >~ 0.97 threads). The G-EN bar is UNCHANGED.
+
 ## Bookkeeping
 
   - Credences FROZEN at 53/8 through this arc. The map question goes

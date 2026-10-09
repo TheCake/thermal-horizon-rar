@@ -6,6 +6,7 @@ p = 0.443, a0 = 1.03e-10 m/s^2 (Stage 1); in-plane external field of magnitude
 gext*f_ip rotating with the galactic period. Snapshot after burn-in at random
 phase -> orientation statistic + v-tilde, vs a Newtonian twin population.
 """
+import os
 import time
 import numpy as np
 import cupy as cp
@@ -17,7 +18,7 @@ void evolve(const double* a_, const double* e_, const double* psi0_,
             const double* vp_, const double* tab_,
             double a0, double pscr, double gext, double om_rot,
             double lny0, double dlny, int ntab,
-            int n_orbits, int spo, int newton, int N,
+            int n_orbits, int spo, int newton, int adapt, int N,
             double* out)   // per binary: x,y,vx,vy,phi_field,rmin,rmax
 {
     int i = blockDim.x*blockIdx.x + threadIdx.x;
@@ -33,8 +34,23 @@ void evolve(const double* a_, const double* e_, const double* psi0_,
     double vx = -vp*sin(psi), vy = vp*cos(psi);
     double t = 0.0, rmin = 1e30, rmax = 0.0;
     double ge = gext*fip;
+    // correction #23 (PREREG-FIX2223.md): fixed dt = P/spo under-resolves
+    // pericenter for e >~ 0.95 (energy blow-up measured in
+    // reviewgrok_battery3); substep so the pericenter dynamical time
+    // stays resolved. adapt=0 = the retired fixed step (identity gate).
+    int msub = 1;
+    if (adapt == 1) {
+        double om1 = 1.0 - e;
+        if (om1 < 1e-6) om1 = 1e-6;
+        double ms = 150.0*pow(om1, -1.5)/(double)spo;
+        msub = (int)ceil(ms);
+        if (msub < 1) msub = 1;
+        if (msub > 8192) msub = 8192;
+    }
+    double dts = dt/(double)msub;
     long long nsteps = (long long)n_orbits*spo + (long long)(uphase_[i]*spo);
     for (long long s = 0; s < nsteps; s++) {
+      for (int ms_ = 0; ms_ < msub; ms_++) {
         // RK4 on (x,y,vx,vy)
         double kx[4], ky[4], kvx[4], kvy[4];
         double cx = x, cy = y, cvx = vx, cvy = vy;
@@ -113,20 +129,21 @@ void evolve(const double* a_, const double* e_, const double* psi0_,
                 ax = nu*gsx; ay = nu*gsy;
             }
             kx[k] = cvx; ky[k] = cvy; kvx[k] = ax; kvy[k] = ay;
-            double h = (k == 0 || k == 1) ? 0.5*dt : dt;
+            double h = (k == 0 || k == 1) ? 0.5*dts : dts;
             if (k < 3) {
                 cx = x + h*kx[k];  cy = y + h*ky[k];
                 cvx = vx + h*kvx[k]; cvy = vy + h*kvy[k];
             }
         }
-        x  += dt/6.0*(kx[0] + 2.0*kx[1] + 2.0*kx[2] + kx[3]);
-        y  += dt/6.0*(ky[0] + 2.0*ky[1] + 2.0*ky[2] + ky[3]);
-        vx += dt/6.0*(kvx[0] + 2.0*kvx[1] + 2.0*kvx[2] + kvx[3]);
-        vy += dt/6.0*(kvy[0] + 2.0*kvy[1] + 2.0*kvy[2] + kvy[3]);
-        t  += dt;
+        x  += dts/6.0*(kx[0] + 2.0*kx[1] + 2.0*kx[2] + kx[3]);
+        y  += dts/6.0*(ky[0] + 2.0*ky[1] + 2.0*ky[2] + ky[3]);
+        vx += dts/6.0*(kvx[0] + 2.0*kvx[1] + 2.0*kvx[2] + kvx[3]);
+        vy += dts/6.0*(kvy[0] + 2.0*kvy[1] + 2.0*kvy[2] + kvy[3]);
+        t  += dts;
         double r = sqrt(x*x + y*y);
         if (r < rmin) rmin = r;
         if (r > rmax) rmax = r;
+      }
     }
     out[7*i+0] = x;  out[7*i+1] = y;
     out[7*i+2] = vx; out[7*i+3] = vy;
@@ -149,6 +166,7 @@ def run(a, e, psi0, fip, M, uph, n_orbits, spo, newton, a0=A0, pscr=P_SCR,
     if vp is None: vp = np.zeros(N)
     if tab is None: tab = np.ones(2)
     ntab = len(tab)
+    adapt = int(os.environ.get('ADAPT', '1'))   # correction #23; 0 = legacy
     dev = [cp.asarray(np.ascontiguousarray(v, dtype=np.float64))
            for v in (a, e, psi0, fip, M, uph, vp, tab)]
     out = cp.zeros(7*N, dtype=cp.float64)
@@ -157,7 +175,7 @@ def run(a, e, psi0, fip, M, uph, n_orbits, spo, newton, a0=A0, pscr=P_SCR,
            (*dev, np.float64(a0), np.float64(pscr), np.float64(gext),
             np.float64(om_rot), np.float64(lny0), np.float64(dlny),
             np.int32(ntab), np.int32(n_orbits), np.int32(spo),
-            np.int32(newton), np.int32(N), out))
+            np.int32(newton), np.int32(adapt), np.int32(N), out))
     cp.cuda.Stream.null.synchronize()
     return cp.asnumpy(out).reshape(N, 7)
 
