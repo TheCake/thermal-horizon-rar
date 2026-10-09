@@ -1,0 +1,143 @@
+# PREREG-FIX2223 — corrections #22 (selection ceiling) + #23 (integrator)
+
+Registered 2026-10-09, author's go on the Grok round-10 findings, both
+independently confirmed in calcs/reviewgrok_battery3.py (commit 2ee9eb8).
+This file is committed BEFORE any fix code is written. Bars and claim
+maps below are binding; amendments follow the standing pre-quote rule.
+Grok's own refit numbers (audit12_report.md) are NOT adopted anywhere;
+the rebuild below produces the operative numbers.
+
+## FIX-22: the model-side selection ceiling
+
+Defect: every operative binary stage keeps model pairs under
+  v <= 2.978/sqrt(s_kAU) + 2.8284*sigma_pool   [escape form, 5 Msun]
+while the EBRH21 catalog was constructed with the circular form
+(published 0.44 mas/yr; measured construction edge over 1.82M rows =
+2.106 km/s kAU^0.5 = v_circ(5 Msun) with zero occupancy beyond it;
+battery3 PART B). The model window overhangs the real selection by
+~41% in the first term and sqrt(2) in the sigma term.
+
+Fix (module constants, env-switchable for the identity gate only):
+  V0_CEIL = 2.106 km/s kAU^0.5   (the measured construction edge,
+            = exact v_circ of 5 Msun at 1 kAU; brackets the published
+            rounded 0.44 = 2.0858 within +1.0%)
+  CS_CEIL = 1.4142               (2*sigma_projected, with
+            sigma_projected = sigma_pool/sqrt(2) under per-star
+            isotropy; replaces 2.8284 = 2*sqrt(2)*sigma_pool)
+  SEL_LEGACY=1 env restores (2.978, 2.8284) -- identity gate only.
+The cut continues to apply to the NOISED model velocity with the
+FORMAL pool sigma in the ceiling (never fpm-inflated), mirroring the
+construction, exactly as the legacy code did.
+
+Edit sites, wave 1 (the rebuild set): stage7j_marginal.py,
+stage9i_finealpha.py, stage9j_stdext.py, stage7kb_census.py,
+stage7ka_median.py, stage8m_jointcensus.py, stage7jz6_widthshape.py,
+paper1_figures.py. Wave 2 (spot-check reruns only, edited when their
+rerun is prepared): stage9l_nullinj.py, stage9lb/9lc, stage7jz8.
+All other stages carrying the legacy constant are ARCHIVE-FROZEN
+byte-for-byte (their outputs are superseded, not regenerated).
+PAPER.md:249 ("El-Badry's 5-Msun cut at ~3.0") is frozen-record: it
+gets erratum E5 in the ERRATA block at the paper pass, body untouched.
+
+## FIX-23: the orbit integrator
+
+Defect: stage2b_population.py fixed-step RK4 (dt = P/spo, operative
+spo = 2500) under-resolves pericenter for e >~ 0.95; measured: e=0.98
+is 99.9% spuriously unbound, e=0.97 spuriously collapses, e=0.95
+carries 1.2e-2 median energy error (battery3 PART C). The e>0.95
+radial arm entered in 3N; the 2B validation gate only ever ran e=0.5.
+
+Fix (inside the CUDA kernel, per-thread): substep the macro-step so
+the pericenter dynamical time stays resolved,
+  msub = ceil(112.5 * (1-e)^(-3/2) / spo), capped at 8192, dts = dt/msub
+(the coefficient reproduces the substep density Grok validated to
+|dE/E| ~ 2e-5; msub = 1 for e <= ~0.93 at spo = 2500, so the thermal
+bulk costs nothing). ADAPT=0 env forces msub = 1 = the legacy stepper
+for the identity gate. Field phase and t advance per substep (identical
+sequence at msub = 1).
+
+## Gates (all must pass BEFORE any rebuild output is read)
+
+  G-ID-K  (kernel identity): pre-edit reference batch (fixed seed,
+          N=2048, e in {0.5,0.9,0.95,0.97,0.98,0.995}, modes 1 and 0,
+          spo=2500, n_orbits=8) captured BEFORE the edit; post-edit
+          ADAPT=0 run reproduces it BIT-EXACT (fallback: <=1e-12
+          relative with the cause named and disclosed; a miss beyond
+          that VETOES the kernel edit).
+  G-ID-S  (ceiling identity): the stages' CPU data paths (cutp vectors
+          and acceptance templates) under SEL_LEGACY=1 reproduce the
+          pre-edit capture bit-exact on stage7j_marginal and
+          stage9i_finealpha.
+  G-CONT  (containment + saturation): under the new ceiling, 100% of
+          the 14,071 observed pairs satisfy the model window at their
+          own (s, sigma) within 1.5% tolerance at the edge, AND the
+          sample's max (dV - 2*sigma_proj)*sqrt(s) lies in [2.00, 2.14]
+          (the window neither overhangs nor floats off the data edge).
+  G-EN    (energy): corrected integrator at spo=2500, Newton, e-ladder
+          up to 0.995: median AND 99th-pct |dE/E| <= 1e-4, unbound = 0.
+  G-CONV  (law convergence): mode-5 (BE table) snapshot statistics,
+          adaptive spo=2500 vs adaptive spo=20000: rmax/a and vtilde
+          quartiles agree within 0.5%.
+
+## The rebuild (order; seeds 31+101, laws simple+BE wherever the
+## archive had them; no seed or law dropped; any split reported)
+
+  R1  9I STD tables + 9J STDX  -> M-DROP, Q-ladder, Table 3, Sec 6.3
+  R2  7J photow cubes (operative joint read + PHYS-envelope read)
+  R3  7KB census (+ 8M joint census)  -> Sec 7.2
+  R4  7K-a forward median  -> the accounting sentence
+  R5  Arm suite re-validation at the corrected machinery (bars
+      INHERITED VERBATIM from f6916e0 + the battery2 PART P promotion
+      bars; ARM-A null must stay alpha_marg <= 0.1)
+  R6  9L-b / 9L-c powerlessness spot-checks (expected machinery-
+      independent; any flip reported)
+  R7  paper1_figures regeneration + gate suites
+
+Nuisance grids are re-profiled exactly as each stage's archived run
+profiled them; no grid is narrowed; if a corrected template pushes a
+nuisance to a grid edge, the standing grid-edge rule applies (extend
+before reading a verdict).
+
+## Claim maps (pre-stated; the paper sentence follows the cell)
+
+  B1 clean-strata exclusion (alpha >= 0.5): stands as "excluded" iff
+     the drop is >= 5 lnL per clean stratum, both laws, both seeds;
+     2-5 -> downgraded to "disfavored"; < 2 -> withdrawn.
+  B2 joint fit (operative read): dN(alpha free vs 0) <= +2 both laws
+     -> Sec 6.3 resolves to "consistent with alpha = 0" (clean upper-
+     limit form); +2..+10 with interior alpha-hat -> "weak interior
+     lean" at stated grade; >= +10 with interior alpha-hat AND
+     P(fpm=3.0) < 0.1 -> the lean SURVIVED the fix; reported exactly
+     so. PHYS-envelope co-quote continues in every cell.
+  B3 census: min joint P over the archived config set, corrected
+     ceiling. >= 0.01 -> the (9,2) anomaly statistic is WITHDRAWN
+     (Sec 7.2 becomes selection accounting; the pair stays as a
+     descriptive row). < 1e-3 -> it survives. Between -> "marginal,
+     selection-dominated".
+  B4 w_rad / eta: re-fit values reported; a move of > 1 grid step
+     from the archived MAP updates Table 2 and the population text,
+     and the Hwang+22 consistency sentence is re-evaluated either way.
+  B5 noise hunger: P(fpm=3.0) at the corrected machinery. <= 0.10
+     both laws -> the width-shape object is RESOLVED as this
+     selection/integrator artifact (ledger rows get their close);
+     >= 0.5 -> it SURVIVES the fix and is reported as such.
+
+## Bookkeeping
+
+  - Credences FROZEN at 53/8 through this arc. The map question goes
+    to the author WITH the rebuilt numbers and an advisory; the move
+    (any direction, including none) is his.
+  - Corrections #22/#23 enter P1 Appendix A at the paper pass; P1 ->
+    0.18; superseded numbers (census P, joint alpha as operative)
+    flip per ledger rules (CO-QUOTED/SUPERSEDED, never deleted).
+  - P2 wave (CPU, independent, after R1 launches): 4z bootstrap to
+    convergence (tol |d(-2lnL)| < 0.01, cap 40), 5m max_rounds -> 60
+    with profile errors, 4s lambda box widened or edge fraction
+    reported, 8S scan-edge artifact check, GD f-bound disclosure runs,
+    MANIFEST/LF + lker-cube + encoding repro fixes. Bars: these are
+    number corrections and disclosures; any CONCLUSION-grade change
+    (sign flip lost, positivity < 0.5) escalates to its own prereg.
+  - New standing gate born of this arc: any stage that draws orbits
+    adds the e-ladder energy gate; any stage whose model mirrors a
+    catalog construction rule gates that rule against the catalog's
+    measured edge, not against a docstring.
