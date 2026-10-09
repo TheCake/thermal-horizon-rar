@@ -122,6 +122,23 @@ before reading a verdict).
      selection/integrator artifact (ledger rows get their close);
      >= 0.5 -> it SURVIVES the fix and is reported as such.
 
+## Amendments
+
+A1 (2026-10-09, pre-quote, before verify run 2): verify run 1 (preserved
+in data/stage11a_fixgates.txt) failed G-ID-K[mode0] at max rel 1.78e26
+while mode1 was bit-exact. Diagnosis: a HARNESS bug, not the kernel --
+kernel_batch built the e array 2046 long against 2048 for the others,
+so the kernel read two out-of-bounds eccentricities (undefined,
+allocation-layout-dependent, mode-dependent). Fix: all batch arrays
+share one length; the kernel reference is REBUILT from the committed
+pre-edit stage2b source (git show HEAD:...) by the recapkernel mode.
+The G-ID-K bar itself is UNCHANGED (bit-exact, else <=1e-12 disclosed,
+else veto). Run 1 also caught six dangling-import corruptions from the
+constants insertion (prefix-anchored edit on `import numpy as np, X`
+lines); repaired before run 2; G-ID-S unchanged and must prove the
+repairs numerically. Instrument lesson for the round file: a
+fixed-count identity harness asserts equal lengths on every input.
+
 ## Bookkeeping
 
   - Credences FROZEN at 53/8 through this arc. The map question goes

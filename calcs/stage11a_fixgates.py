@@ -44,11 +44,16 @@ def exec_stage2b():
 
 def kernel_batch(run, mode, tab=None, lny0=0.0, dlny=1.0, a0=None,
                  spo=2500):
+    # A1 (2026-10-09): run-1 harness bug -- e was built 2046 long vs 2048
+    # for the other arrays, so the kernel read two out-of-bounds e values
+    # (undefined, allocation-layout-dependent); every array now shares
+    # NE_ACT. Kernel reference rebuilt via the recapkernel mode from the
+    # COMMITTED pre-edit stage2b source (git show HEAD:...).
     ELAD = [0.5, 0.9, 0.95, 0.97, 0.98, 0.995]
-    NE = 2048
-    per = NE // len(ELAD)
+    per = 341
+    NE = per * len(ELAD)
     rng = np.random.default_rng(424242)
-    e = np.repeat(ELAD, per)[:NE]
+    e = np.repeat(ELAD, per)
     a = np.full(NE, 1.0e4); M = np.full(NE, 1.2)
     psi0 = rng.random(NE) * 2 * np.pi
     fip = np.full(NE, 0.7)          # rotating-field path exercised
@@ -82,6 +87,25 @@ def stage_pack(ns):
 
 ARGV_7J = ['stage7j_marginal.py', 'full', 'photow', '31']
 ARGV_9I = ['stage9i_finealpha.py']
+
+# ---- recapkernel: rebuild the kernel reference from the COMMITTED
+# pre-edit stage2b (A1); the 7J/9I stage captures are kept unchanged ----
+if MODE == 'recapkernel':
+    import subprocess
+    P('\n==== stage11a recapkernel (A1) ====', time.strftime('%Y-%m-%d %H:%M'))
+    src = subprocess.run(
+        ['git', 'show', 'HEAD:calcs/stage2b_population.py'],
+        capture_output=True, text=True, encoding='utf-8', check=True).stdout
+    assert 'int adapt' not in src, 'HEAD stage2b already edited -- wrong ref'
+    ns = {}
+    exec(src.split('# ---------- validation')[0], ns)
+    e, a, M, o1 = kernel_batch(ns['run'], 1)
+    _, _, _, o0 = kernel_batch(ns['run'], 0)
+    old = dict(np.load(REF))
+    old.update(ker_e=e, ker_o1=o1, ker_o0=o0)
+    np.savez_compressed(REF, **old)
+    P(f'  kernel ref rebuilt from committed source: N={len(e)}, modes 1+0')
+    OUT.close(); sys.exit(0)
 
 # ---- capture --------------------------------------------------------
 if MODE == 'capture':
