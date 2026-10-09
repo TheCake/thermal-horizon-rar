@@ -1,0 +1,68 @@
+reviewgrok_battery3 -- run 2026-10-09 21:58
+========================================================================
+
+PART A: the code census (grep-grade, recorded for the file)
+  model acceptance constant 2.978/sqrt(s) + 2.8284*sigma found in:
+    stage3o/3p/3q/3s (v7 lineage), stage7j_marginal, stage7jz6/z8,
+    stage7ka_median, stage7kb_census, stage7l_step, stage8h/i/j/la/lb/
+    m/n/r/t/u, stage9a, stage9d, stage9f, stage9i, stage9j, stage9l*,
+    stage9p, paper1_figures  (Grok named 7J/7KB/9F/9I/9L/8M: CONFIRMED,
+    and the census is wider than his list)
+  stage3o_v7fit.py:87-89 asserts the cut is ESCAPE of 5 Msun ("El-Badry
+    Dmu_orbit cut: escape velocity of an assumed 5 Msun pair").
+  dr4_dryrun_adql.py:300-304 derives 0.444 from v=29.8*sqrt(M/s), the
+    CIRCULAR speed, and notes it "reproduces the El-Badry & Rix 2018
+    coefficient independently". The two readings are inconsistent;
+    PART B asks the catalog itself.
+  integrator: stage2b_population.py fixed-step RK4, dt = P/spo; the
+    operative calls are (n_orbits=8, spo=2500) in stage3o:236,
+    stage7j_marginal:837/890/894/924/928/1050, stage9i_finealpha:459.
+    stage2b validation block tests e = 0.5 ONLY; production 2B pop
+    capped e at 0.95; the e>0.95 radial arm arrived later (3N).
+
+PART B: the EBRH21 catalog edge (the construction cut, measured)
+  rows: 1817594  (load 11 s)
+  [sigma=FULL-QUAD]
+    R_circ pct 50:0.3673 90:0.6795 99:0.8527 99.9:0.9514 99.99:1.0158 100:1.1869
+    R_esc  pct 50:0.3058 90:0.6130 99:0.7263 99.9:0.7906 99.99:0.8390 100:0.9482
+    frac R_circ > 1.00: 1.57e-04   (count 285)
+    frac R_circ > 1.01: 1.19e-04   (count 217)
+    frac R_circ > 1.02: 9.08e-05   (count 165)
+    frac R_circ > 1.05: 4.68e-05   (count 85)
+    frac R_circ > 1.10: 1.87e-05   (count 34)
+    frac R_circ > 1.20: 0.00e+00   (count 0)
+  [sigma=PROJECTED]
+    R_circ pct 50:0.4318 90:0.8642 99:0.9896 99.9:1.0257 99.99:1.1104 100:1.2934
+    R_esc  pct 50:0.3501 90:0.7774 99:0.9397 99.9:0.9687 99.99:0.9808 100:1.0498
+    frac R_circ > 1.00: 5.27e-03   (count 9572)
+    frac R_circ > 1.01: 2.59e-03   (count 4706)
+    frac R_circ > 1.02: 1.34e-03   (count 2428)
+    frac R_circ > 1.05: 4.32e-04   (count 785)
+    frac R_circ > 1.10: 1.21e-04   (count 220)
+    frac R_circ > 1.20: 2.04e-05   (count 37)
+  low-sigma subset (2*sig < 0.1*mu_circ): n=127493
+    R_circ pct 50:0.2840 99:0.9035 99.9:0.9756 100:1.0218
+    frac > 1.02: 7.84e-06   frac in (1.05, 1.45): 0.00e+00
+  dead-zone occupancy, all rows, R_circ in (1.05, 1.40): 4.68e-05
+  VERDICT B: CONSTRUCTION = CIRCULAR FORM (Grok CONFIRMED)
+
+PART C: the integrator at the operative step policy (GPU, Newton)
+  a=10 kAU, M=1.2 Msun, N=4000/point; call = run(..., 8, spo, newton=1)
+  e      spo=2500: unbound  med|dE|/|E0|  med rmax/a   spo=60000: unbound  med rmax/a
+  0.900          0.000    3.72e-05       1.90              0.000       1.90
+  0.930          0.000    7.31e-04       1.93              0.000       1.93
+  0.950          0.000    1.22e-02       1.95              0.000       1.95
+  0.960          0.000    8.66e-02       1.94              0.000       1.96
+  0.970          0.000    1.78e+00       1.81              0.000       1.97
+  0.980          0.999    5.11e+02    1122.19              0.000       1.98
+  0.990          1.000    4.74e+01     364.09              0.000       1.99
+  0.995          1.000    5.91e+02    1298.51              0.000       1.89
+  VERDICT C: INTEGRATOR BREAKS AT OPERATIVE SETTINGS (Grok CONFIRMED)
+
+PART C2: exposure of the operative population draw (w_rad=0.20)
+  N=200000: unbound 0.0463; rmax beyond 1.5x apoapsis 0.0464; either 0.0464
+  e>=0.95 share of draw: 0.0952; unbound within e>=0.95: 0.4865
+  (Grok claim for comparison: ~15% of the 9I population with badly
+   inflated separations)
+
+done.
