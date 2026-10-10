@@ -204,6 +204,19 @@ sharpens: invalidate every RESUME KEY (outputs, caches, row files) of
 the changed physics, and treat a suspiciously short rebuild as a FAIL
 until the build log shows the build loop ran.
 
+A5-CORRECTION (2026-10-10 14:5x, dated): A5's reconstruction of
+attempt 1 ("2.4 h/seed in build_pop, cubes resurrected and re-saved")
+was WRONG -- it rested on misread file timestamps (%H:%M display of
+OLD dates taken as same-day saves). The wall clock shows both earlier
+attempts completed within minutes: BOTH were full skips (have_rows on
+the archived OUT rows), and no pre-fix cube was ever re-saved. The A4/
+A5 ACTIONS (invalidate cubes + OUT files, relaunch) were correct and
+sufficient; only the narrative is corrected here. Attempt 3 (python
+start 14:26:41, post-invalidation) is the first run that can reach the
+build loop. Instrument lesson: timestamps get read with DATES
+(--time-style full-iso), and "it ran long" is established from process
+accounting, never from conversation pacing.
+
 ## Bookkeeping
 
   - Credences FROZEN at 53/8 through this arc. The map question goes
