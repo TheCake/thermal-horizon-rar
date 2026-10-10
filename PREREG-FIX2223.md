@@ -148,6 +148,19 @@ coefficient rises 112.5 -> 150.0 (RK4 is 4th order; the 33% substep
 increase gives a ~3.2x error margin at the failing point, cost limited
 to the e >~ 0.97 threads). The G-EN bar is UNCHANGED.
 
+A3 (2026-10-10, pre-quote, before verify run 4): the R1 relaunch at the
+A2 kernel ran at GPU 100% but ~>=3x the archived block cadence with no
+table saved in 45 min -- the adaptive substep count rides e while
+threads launch in RANDOM e order, so each 32-thread warp pays close to
+its slowest member (~22-60 substeps) instead of the ~4x population
+mean; projected 18-28 h for the four blocks. Fix: run() sorts the
+launch order by e (descending) and scatters outputs back to caller
+order. Per-pair arithmetic is thread-independent, so this is a pure
+schedule change with identical outputs; G-ID-K re-certifies it
+bit-exactly against the UNSORTED pre-edit capture (the gate now proves
+the scatter too). No bar changes; the partial R1 run is discarded
+unread (no table was produced).
+
 ## Bookkeeping
 
   - Credences FROZEN at 53/8 through this arc. The map question goes

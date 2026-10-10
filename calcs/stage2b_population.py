@@ -167,6 +167,15 @@ def run(a, e, psi0, fip, M, uph, n_orbits, spo, newton, a0=A0, pscr=P_SCR,
     if tab is None: tab = np.ones(2)
     ntab = len(tab)
     adapt = int(os.environ.get('ADAPT', '1'))   # correction #23; 0 = legacy
+    # A3 (PREREG-FIX2223.md): e-sorted launch order. The adaptive substep
+    # count rides e and a warp pays its slowest thread, so random e order
+    # costs ~max-of-warp per warp; sorting makes warps e-homogeneous.
+    # Per-pair arithmetic is thread-independent, so outputs are identical;
+    # only the schedule changes. Results are scattered back to caller order
+    # (G-ID-K certifies this bit-exactly against the unsorted capture).
+    order = np.argsort(np.asarray(e, dtype=np.float64))[::-1].copy()
+    a, e, psi0, fip, M, uph, vp = (np.asarray(v, dtype=np.float64)[order]
+                                   for v in (a, e, psi0, fip, M, uph, vp))
     dev = [cp.asarray(np.ascontiguousarray(v, dtype=np.float64))
            for v in (a, e, psi0, fip, M, uph, vp, tab)]
     out = cp.zeros(7*N, dtype=cp.float64)
@@ -177,7 +186,9 @@ def run(a, e, psi0, fip, M, uph, n_orbits, spo, newton, a0=A0, pscr=P_SCR,
             np.int32(ntab), np.int32(n_orbits), np.int32(spo),
             np.int32(newton), np.int32(adapt), np.int32(N), out))
     cp.cuda.Stream.null.synchronize()
-    return cp.asnumpy(out).reshape(N, 7)
+    res = cp.asnumpy(out).reshape(N, 7)
+    inv = np.empty(N, dtype=np.int64); inv[order] = np.arange(N)
+    return res[inv]
 
 # ---------- validation vs CPU integrator ----------
 print("validation vs CPU (10 kAU, e=0.5, M=2, p=0.5, a0 canonical, static field)")
