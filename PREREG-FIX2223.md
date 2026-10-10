@@ -161,6 +161,31 @@ bit-exactly against the UNSORTED pre-edit capture (the gate now proves
 the scatter too). No bar changes; the partial R1 run is discarded
 unread (no table was produced).
 
+A4 (2026-10-10, pre-quote, before the R2 re-run): the first R2 runs
+(seeds 31+101, 2.4 h each, exit 0) produced cubes whose shared-grid
+content is bit-identical to the pre-fix archive -- stage7j_marginal
+line ~1009 LOADS an existing cube and SKIPS the build when the file
+exists (the stage's own docstring names this the 7D stale-table
+hazard; the guard existed for some tags, not for the full_photow*
+set). The alarm that caught it: GE0 PASSING on the "rebuilt" cubes --
+a regression gate against the pre-fix shipped numbers that MUST fail
+under changed physics. Both reads from those runs are VOID (the
+canonical txt outputs restored from git; the void console records
+kept as data/stage7jz_read_rebuild.txt / stage7jz5_eread_rebuild.txt).
+Action: delete the 20 operative sky-cube files (cube+cubevt for
+full_photow3 and full_photow, cube for full_photo, seeds 31+101, laws
+simple+BE -- all git-tracked, restorable), then rebuild in one
+sequential chain: photo 31, photo 101, photow 31, photow 101,
+photow3 31, photow3 101. The 16-function photow3 zoo (amb/gm/lam*/
+rb*/p065/boot/dwf/resn) and the arm-seed photo cubes (202-505) stay
+ARCHIVED-STALE, disclosed: they feed no P1 0.18 sentence; any future
+use requires rebuild-first. GE0's comparator inverts for the
+corrected world: on the rebuilt cubes GE0-as-shipped MUST FAIL, and
+the E-arm reader's regression role is retired for this read (noted
+for the review round). NEW STANDING RULE: a physics-changing fix arc
+DELETES every derived artifact of the changed physics before
+re-running -- an exists-check cache is part of the instrument.
+
 ## Bookkeeping
 
   - Credences FROZEN at 53/8 through this arc. The map question goes
