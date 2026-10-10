@@ -186,6 +186,24 @@ for the review round). NEW STANDING RULE: a physics-changing fix arc
 DELETES every derived artifact of the changed physics before
 re-running -- an exists-check cache is part of the instrument.
 
+A5 (2026-10-10, pre-quote, before the R2 re-re-run): the stage has a
+SECOND resume layer above the cube cache -- the driver skips run_seed
+for any seed whose MARG/PROF rows already sit in the mode's OUT txt
+(have_rows, stage7j_marginal:1355-1359). Reconstruction of both failed
+attempts: attempt 1 ran (the archived photow3 txt had no PROF rows),
+spent 2.4 h/seed in build_pop under the corrected integrator, then
+RESURRECTED the archived cubes at the inner exists-check and APPENDED
+PROF rows computed from them; attempt 2 (cubes deleted) was then
+skipped entirely BY THOSE ROWS. Invalidation extends to the three OUT
+files (data/stage7j_full_photo.txt, _photow.txt, _photow3.txt; all
+git-tracked; the archived 6-seed photo rows live on in git and the
+rebuilt files carry seeds 31+101 only, disclosed). Chain REORDERED
+photow3-first so the binding B2/B5 read lands earliest. GE0's
+shipped-comparator role stays retired per A4. The standing rule
+sharpens: invalidate every RESUME KEY (outputs, caches, row files) of
+the changed physics, and treat a suspiciously short rebuild as a FAIL
+until the build log shows the build loop ran.
+
 ## Bookkeeping
 
   - Credences FROZEN at 53/8 through this arc. The map question goes
