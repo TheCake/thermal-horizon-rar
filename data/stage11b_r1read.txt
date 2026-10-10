@@ -1,0 +1,65 @@
+stage11b R1 read -- 2026-10-10 14:15
+======================================================================
+guard: all eight rebuilt tables are newer than the fix commit
+G-R1-U combiner unit checks -> PASS
+
+  archive data/stage9i_tables_31_simple.npz @ 1fa7c056f
+  archive data/stage9j_tables_31_simple.npz @ d65d95e82
+  archive data/stage9i_tables_101_simple.npz @ 1fa7c056f
+  archive data/stage9j_tables_101_simple.npz @ d65d95e82
+  archive data/stage9i_tables_31_BE.npz @ 1fa7c056f
+  archive data/stage9j_tables_31_BE.npz @ d65d95e82
+  archive data/stage9i_tables_101_BE.npz @ 1fa7c056f
+  archive data/stage9j_tables_101_BE.npz @ d65d95e82
+G-R1-0 archive lineage (16 rows vs archived txt, <=0.002) -> PASS
+
+R1-A  per-quartile lnZ(0.5)-lnZ(0), Q-alone (B1; bar: <= -5 per clean stratum Q1-Q3, both laws+seeds, for "excluded")
+  [simple 31] new  Q1:  -4.39 Q2: -10.89 Q3:  -5.19 Q4:  +4.72  M-DROP joint   -22.12
+  [simple 31] arch Q1:  -5.76 Q2:  -9.83 Q3:  +2.59 Q4:  +6.84  M-DROP joint   -13.23
+  [simple 101] new  Q1:  -5.49 Q2: -15.79 Q3:  -6.94 Q4:  +4.32  M-DROP joint   -34.48
+  [simple 101] arch Q1:  -3.91 Q2: -15.01 Q3:  +1.96 Q4: +12.61  M-DROP joint   -18.31
+  [BE 31] new  Q1:  -1.07 Q2:  -3.87 Q3:  -2.52 Q4:  +5.49  M-DROP joint   -12.65
+  [BE 31] arch Q1:  -2.19 Q2:  -7.26 Q3:  -1.41 Q4:  +8.72  M-DROP joint   -11.96
+  [BE 101] new  Q1:  -6.02 Q2: -10.44 Q3:  -1.51 Q4:  +5.45  M-DROP joint   -26.54
+  [BE 101] arch Q1:  -4.74 Q2:  -9.73 Q3:  +1.99 Q4: +11.37  M-DROP joint   -13.03
+  B1 MAP CELL: NOT EXCLUDED at bar (max -1.07) -- per-stratum table above is the record
+
+R1-B  all-strata M-STD lnZ(0.5)-lnZ(0) (the archived "+9.4-class" object), shared / indep-LNPI
+  [simple 31] new shared   -15.83  new indep   -18.38  arch shared    +9.43
+  [simple 101] new shared   -26.58  new indep   -24.86  arch shared    +6.37
+  [BE 31] new shared    -4.48  new indep    -3.55  arch shared    +5.22
+  [BE 101] new shared   -14.81  new indep   -13.52  arch shared    +6.04
+
+R1-C  alpha_marg (13-pt), M-DROP / M-STD, new vs arch
+  [simple 31] M-DROP: new 0.036  arch 0.104
+  [simple 31] M-STD: new 0.116  arch 0.785
+  [simple 101] M-DROP: new 0.000  arch 0.186
+  [simple 101] M-STD: new 0.087  arch 0.385
+  [BE 31] M-DROP: new 0.027  arch 0.274
+  [BE 31] M-STD: new 0.106  arch 0.723
+  [BE 101] M-DROP: new 0.001  arch 0.138
+  [BE 101] M-STD: new 0.069  arch 0.399
+
+R1-D  Q-alone alpha_marg ladder (Table-3 feed), new vs arch
+  [simple 31] new  Q1:0.149 Q2:0.118 Q3:0.114 Q4:0.679
+  [simple 31] arch Q1:0.153 Q2:0.109 Q3:0.673 Q4:0.972
+  [simple 101] new  Q1:0.052 Q2:0.022 Q3:0.174 Q4:0.785
+  [simple 101] arch Q1:0.122 Q2:0.077 Q3:0.792 Q4:1.037
+  [BE 31] new  Q1:0.213 Q2:0.101 Q3:0.164 Q4:0.892
+  [BE 31] arch Q1:0.204 Q2:0.114 Q3:0.647 Q4:1.051
+  [BE 101] new  Q1:0.096 Q2:0.062 Q3:0.212 Q4:0.864
+  [BE 101] arch Q1:0.263 Q2:0.048 Q3:0.404 Q4:0.896
+
+R1-E  EARLY INDICATOR (non-binding; B5 binds at the 7J rebuild): P(fpm = 3.0), STD all-strata
+  [simple 31] new P(fpm=3.0) = 0.998   arch = 0.181
+  [simple 101] new P(fpm=3.0) = 1.000   arch = 0.336
+  [BE 31] new P(fpm=3.0) = 0.998   arch = 0.999
+  [BE 101] new P(fpm=3.0) = 1.000   arch = 0.161
+
+R1-F  stage-chosen (eta, w_rad) MAP (B4 indicator)
+  [simple 31] new (eta, wr) = (1.05, 0.30)   arch = (1.05, 0.30)
+  [simple 101] new (eta, wr) = (1.05, 0.30)   arch = (1.05, 0.30)
+  [BE 31] new (eta, wr) = (1.05, 0.30)   arch = (1.05, 0.30)
+  [BE 101] new (eta, wr) = (1.05, 0.30)   arch = (1.05, 0.30)
+
+done. Credences untouched (prereg: frozen 53/8 through the arc).
