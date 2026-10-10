@@ -189,7 +189,13 @@ for k in range(100):
         return m2h(t[1:], lam, dml_b, w, S_ML)
     dml_b = np.zeros(NGal)
     best = None
-    for rd in range(2):
+    # P2 wave (PREREG-FIX2223.md, round-10 BUG-3): the alternation ran
+    # exactly 2 rounds per replicate and does not converge there; now
+    # iterate to |d(-2lnL)| < 0.01 between rounds, cap 40. The main-fit
+    # fit_node(rounds=3) truncation is a DISCLOSED residual for the P2
+    # round to grade (the committed profile row reproduced externally).
+    prevf = None
+    for rd in range(40):
         bb = None
         for t0 in ([best.x.tolist()] if best is not None else []) + \
                   [[lam_hat, math.log10(A0_FID), 1.0, 0.08, 0.0],
@@ -210,6 +216,9 @@ for k in range(100):
                 return w[gi2]*(np.sum(rr*rr/s2) + dl*dl/(S_ML*S_ML))
             dml_b[gi2] = minimize_scalar(od, bounds=(-0.7, 0.7),
                                          method='bounded').x
+        if prevf is not None and abs(prevf - best.fun) < 0.01:
+            break
+        prevf = best.fun
     lam_b.append(best.x[0])
 lam_b = np.array(lam_b)
 p16, p50, p84 = np.percentile(lam_b, [16, 50, 84])
