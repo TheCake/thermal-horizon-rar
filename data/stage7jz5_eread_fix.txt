@@ -1,0 +1,9 @@
+operative anchor (LANDED-CONV): [-4886.95, -0.96, -0.43, -0.29, -4.97, -153.72]
+[simple 31] GE0 0.44/+4.0 vs shipped 0.74/+24.4 FAIL | EXT: a_marg=0.00 dN=+0.0 P(fpm)=[0.0, 0.0, 0.0, 0.0, 0.0, 1.0] | Dwob=+85.5
+[simple 101] GE0 0.61/+12.8 vs shipped 0.74/+23.2 FAIL | EXT: a_marg=0.47 dN=+3.6 P(fpm)=[0.01, 0.0, 0.02, 0.81, 0.13, 0.03] | Dwob=+87.1
+[BE 31] GE0 0.50/+6.5 vs shipped 0.75/+24.1 FAIL | EXT: a_marg=0.31 dN=+1.5 P(fpm)=[0.0, 0.0, 0.01, 0.0, 0.0, 0.99] | Dwob=+87.2
+[BE 101] GE0 0.75/+10.9 vs shipped 0.65/+22.4 FAIL | EXT: a_marg=0.53 dN=+7.8 P(fpm)=[0.0, 0.0, 0.0, 0.0, 0.0, 1.0] | Dwob=+88.0
+
+GATES: GE0 FAIL -- do not quote
+
+saved: data/stage7jz5_eread.txt
