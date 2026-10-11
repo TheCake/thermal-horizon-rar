@@ -263,6 +263,73 @@ joint P < 1e-3 -> THE CENSUS PAIR STATISTIC SURVIVES the fixes as a
 misfit marker; its interpretation is coupled to B5 (the same
 near-edge width residual seen twice).
 
+A8 (2026-10-11, the ROUND-54 adoption, committed ALONE before any run
+it governs; verification calcs/round54_gb.py -> data/round54_gb.txt,
+GB-1..6 all confirmed at the stated grades):
+  (1) The A7 census-divergence diagnosis is RETRACTED IN FULL. The
+      2.3x gap decomposes as fcomp 0.10->0.20 (x2.01) times kw
+      0.7->1.0 (x1.13); three independent implementations agree at
+      their respective configs; G-CONT was not a valid tiebreaker.
+  (2) B3 regrades to the middle branch: MARGINAL, COMPANION-DOMINATED.
+      The registered min-over-configs statistic has the wrong sense
+      for the claim (needs max); the corrected config set lost the
+      archived lowest-fcomp cell. The census ships with its fcomp
+      axis (max-joint-P vs fcomp curve; legs 0.10/0.20/0.35, both
+      seeds -- stage11d).
+  (3) "THE MULTIPLICITY TENSION DISSOLVES" is RETRACTED. The cost at
+      the measured rate is 29.3-36.1 lnL (GB-4; from 131-153); the
+      amplitude lean and the tension are ONE OBJECT on the fcomp
+      axis: alpha is exactly 0.000 at fcomp = 0.35 in all four cells,
+      0.72-0.91 at +27-33 at fcomp = 0.10 (GB-3).
+  (4) CS_CEIL 1.4142 -> 2.0 (H4): sig_c carries the 0.5 factor in
+      code = per-axis sigma (GB-2); the prereg FIX-22 derivation
+      sentence is corrected accordingly. Identity gates re-run after
+      the edit; measured-impact row (<= 2% census / <= 0.003 on the
+      2C ratio per the round; one CS=2.0 rebuild leg to confirm)
+      ships with the record; NO re-verdict (round-sanctioned).
+  (5) fixn is VOID (byte-identical to fixa, GB-1); the R5 sentence
+      becomes "one null arm, one realization, one seed"; the arm
+      reader gains a duplicate-checksum abort.
+  (6) B5 regrades to "NOT MANUFACTURED AT TRUTHS 1.0 AND 1.8" pending
+      the decisive arms fixd31/fixd101: WTRUTH =
+      'simple,0.00,0.20,1.8,0.1,0.015,0.0' at seeds 31 AND 101, A7
+      comparator bars UNCHANGED (arm P(fpm=3.0) <= 0.10 -> sky-real;
+      >= 0.5 -> mechanical; between -> unresolved-carried). These
+      bars predate the runs; the A7-bundling defect is recorded and
+      the sky values were in hand when A7 was written (disclosed).
+  (7) B1 ships in the round's Sec-3.2 form (pooled strengthened 4/4,
+      -12.65..-34.48, negative in 4/4 conventions; the registered
+      per-stratum bar fired its withdrawal branch at -1.07 and that
+      is said in the same breath). B2 ships with the two fpm grids
+      separated (honest span +0.0..+12.8) and the fcomp-pinned table;
+      never pair "fcomp at 0.35" with the 0.52/0.63 amplitudes.
+  (8) R4 ships as R = 1.006-1.019 (two seeds), excess +0.059..+0.069
+      raw and +0.042..+0.046 net of the scale-free control; the
+      a_s-prior truncation (0.15/60 kAU) is the named repair
+      (successor: widen the prior).
+  (9) Correction #23 is SCOPED to energy and orbit shape; the
+      8-period phase-closure error (order r_p at e=0.995: 1.63 r_p
+      in GB-6's convention, ~4.6 in the round's; grows steeply with
+      e) is recorded; epoch-resolved or per-system use above
+      e ~ 0.97 must not reuse this kernel.
+  (10) Lineage comparators get INVERTED IN CODE (9I G9I-0/G9I-3,
+      eread GE0: assert pre-fix disagreement EXCEEDS a bar -- the A6
+      banked 5.1-5.5e2 is the bar) so no operative record prints
+      "do not quote" beside quoted numbers; GB0w/GB0e coverage is
+      restored by a post-hoc cross-mode identity check on the
+      rebuilt cubes (photow3 5-node slice vs rebuilt photow; photow
+      sq=0 vs photo) -- stage11e.
+  (11) The 9O anchoring ladder (13-61) is LABELED SUPERSEDED pending
+      an optional corrected re-run; R1-E's archived-column estimator
+      is withdrawn (axis swap) and the favourable closure stands (the
+      archived world already pinned at cube grade -- the corrections
+      did not manufacture the noise demand; say so in B5).
+  (12) The arc letter adopts the round's Sec-7 wording verbatim:
+      FIX-CLOSED-TWO-SIDED (COMPANION-CONDITIONAL).
+  (13) Process rules adopted: bar amendments committed alone before
+      the governed run; gate logs timestamped to the second; an
+      amendment written with a sky value in hand says so.
+
 ## Bookkeeping
 
   - Credences FROZEN at 53/8 through this arc. The map question goes
