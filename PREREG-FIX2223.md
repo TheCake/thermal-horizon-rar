@@ -217,6 +217,21 @@ build loop. Instrument lesson: timestamps get read with DATES
 (--time-style full-iso), and "it ran long" is established from process
 accounting, never from conversation pacing.
 
+A6 (2026-10-11, pre-quote, before the binding reads): GB0p (photo-mode
+cross-regression against the RAW-mode cube at fcomp=0) fired FAIL/ABORT
+on every rebuilt photo leg -- the raw cubes are pre-fix archive (never
+in the A4 list; raw mode is not being rebuilt), so GB0p is a
+legacy-identity comparator of the A4 class and its failure is REQUIRED.
+Banked as a measurement: max|photo-raw| at fcomp=0 = 5.1-5.5e2 lnL =
+the pure ceiling+integrator effect on the companion-free base model
+(coheres with G9I-3's ~1e3 full-grid scale). Consequences: the photo
+OUT carries no MARG rows (abort-skipped, disclosed; the binding readers
+consume cubes, not rows); the raw-mode cubes join the ARCHIVED-STALE
+set (rebuild-first on any future raw-mode use). GE0 in stage7jz5_eread
+is expected to FAIL likewise on the rebuilt photow3 cubes; if that
+reader hard-aborts, the EXT read is lifted into a stage11c reader with
+the GE0 comparator retired (per A4), changing no read logic.
+
 ## Bookkeeping
 
   - Credences FROZEN at 53/8 through this arc. The map question goes
