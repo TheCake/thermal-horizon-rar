@@ -1,0 +1,18 @@
+round54 GB -- 2026-10-11 20:26
+GB-1 fixa/fixn simple identical: True; BE identical: True  -> reviewer claim CONFIRMED
+GB-2 sigma definition lines (stage7j_marginal):
+   sig_c = ((4.74047/plx)*np.sqrt(0.5*(e_vx**2+e_vy**2)))
+   sig_ok = sig_c[ok]
+   [reviewer edge file] ratio  median(sig_proj/sig_pool) = 1.00381   mean = 1.00583
+   [reviewer edge file] max (dV - 2.8284* sig_pool)*sqrt(s) = 2.0933 km/s kAU^0.5   [/2.0858 = 1.0036; /2.106 = 0.9940]
+GB-3 fcomp-pinned amplitude table (rebuilt photow3 sky cubes):
+  [simple 31] f=0.10: a=0.84/+30.6  f=0.20: a=0.00/+0.0  f=0.35: a=0.00/+0.0   D2(0.35) = +34.4
+  [simple 101] f=0.10: a=0.91/+32.7  f=0.20: a=0.47/+3.6  f=0.35: a=0.00/+0.0   D2(0.35) = +29.3
+  [BE 31] f=0.10: a=0.85/+31.0  f=0.20: a=0.31/+1.5  f=0.35: a=0.00/+0.0   D2(0.35) = +36.1
+  [BE 101] f=0.10: a=0.72/+27.3  f=0.20: a=0.53/+7.8  f=0.35: a=0.00/+0.0   D2(0.35) = +33.6
+GB-4 D2 cost at measured rate, range: +29.3 .. +36.1  (reviewer 29-36)
+GB-5 spot timestamps:
+   7ac7a34 10-11 13:58:00 FIX2223 amendment A7: the R5 arm set (fixa/fixb/fixn) with bars incl. the B5 comparator; B3 graded -- the census pair statistic SURVIVES the fixes (band/cliff flood 27-34/17-24 vs 9/2, P <= 5e-6 every config); the 2.3x census divergence from the round-10 port registered for the review round.
+   6414bc5 10-10 12:27:34 stage11b: the R1 reader, committed before the rebuilt tables are complete -- combiners lifted verbatim from battery2, archive comparators pulled from the pre-fix commits via git, reads mapped to the prereg B1/B4 cells plus the Table-3 and Sec-6.3 feeds; guard refuses stale tables.
+   70df16b 10-11 13:48:52 R2 rebuilt and read: the joint band collapses from alpha 0.68-0.74 @ +14.5-23.8 to 0.0-0.6 @ +0-9 (seed-realization-dominated); D2 multiplicity cost 135-153 -> 27-35 (the tension dissolves; LANDED fcomp sits at the measured 0.35); sq demand halves to 0.1; P(fpm=3.0) pins in 3/4 extended cells (arms-conditional, R5 decides); anchor curve FLAT-PRESERVED; GE0/GB0p legacy comparators FAIL-as-required.
+GB-6 phase closure e=0.995, 8 periods: displacement(2500 vs 80000) median 1.63 r_p, max 1.63 r_p (reviewer ~4.6 r_p); energy both legs fine per G-EN
