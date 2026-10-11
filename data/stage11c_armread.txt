@@ -1,0 +1,25 @@
+stage11c R5 arm read -- 2026-10-11 19:38
+operative anchor (LANDED-CONV): [-4886.95, -0.96, -0.43, -0.29, -4.97, -153.72]
+
+ARM rows (operative anchor, extended grid):
+  [fixa simple] a_marg=0.00 dN=+0.0 P(fpm)=[0.04, 0.03, 0.0, 0.93, 0.0, 0.0]  P(fpm=3.0)=0.000
+  [fixa BE] a_marg=0.00 dN=+0.0 P(fpm)=[0.04, 0.03, 0.0, 0.93, 0.0, 0.0]  P(fpm=3.0)=0.000
+  [fixb simple] a_marg=0.75 dN=+21.3 P(fpm)=[0.0, 0.47, 0.16, 0.03, 0.32, 0.02]  P(fpm=3.0)=0.017
+  [fixb BE] a_marg=0.67 dN=+23.6 P(fpm)=[0.0, 0.0, 0.0, 0.7, 0.09, 0.21]  P(fpm=3.0)=0.210
+  [fixn simple] a_marg=0.00 dN=+0.0 P(fpm)=[0.04, 0.03, 0.0, 0.93, 0.0, 0.0]  P(fpm=3.0)=0.000
+  [fixn BE] a_marg=0.00 dN=+0.0 P(fpm)=[0.04, 0.03, 0.0, 0.93, 0.0, 0.0]  P(fpm=3.0)=0.000
+
+SKY comparator rows (rebuilt cubes, same machinery):
+  [sky simple 31] a_marg=0.00 dN=+0.0 P(fpm=3.0)=0.995
+  [sky simple 101] a_marg=0.47 dN=+3.6 P(fpm=3.0)=0.032
+  [sky BE 31] a_marg=0.31 dN=+1.5 P(fpm=3.0)=0.989
+  [sky BE 101] a_marg=0.53 dN=+7.8 P(fpm=3.0)=0.995
+
+A7 BARS:
+  fixa: null alpha bar (<= 0.1): max a_marg = 0.00 -> PASS
+  fixa: B5 comparator max P(fpm=3.0) = 0.000 -> SKY-PINNING-REAL
+  fixn: null alpha bar (<= 0.1): max a_marg = 0.00 -> PASS
+  fixn: B5 comparator max P(fpm=3.0) = 0.000 -> SKY-PINNING-REAL
+  fixb: truth 0.74 recovered as 0.75 (simple row) -> PASS (+/- 0.25)
+
+R5: BARS MET; sky P(fpm=3.0) range 0.03-1.00
