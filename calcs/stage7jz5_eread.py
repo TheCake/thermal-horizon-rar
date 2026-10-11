@@ -76,7 +76,10 @@ for law in ('simple', 'BE'):
         # GE0: truncated-grid identity vs the shipped anchored read
         am5, dn5, _ = read6(cb9[:, :, :, :, :, :, :5])
         sa, sd = SHIP[(law, seed)]
-        ok0 = abs(am5-sa) <= 0.01 and abs(dn5-sd) <= 0.1
+        # A8 cond-15 inversion: SHIP holds the PRE-FIX shipped read;
+        # under corrections #22/#23 the corrected cubes must BREAK
+        # from it (bar: |ddN| >= 2.0; measured 11-20).
+        ok0 = abs(dn5-sd) >= 2.0
         g_ok &= ok0
         # extended-grid operative read
         am6, dn6, pf6 = read6(cb9)
@@ -86,13 +89,13 @@ for law in ('simple', 'BE'):
             sl = cb9[:, :, :, :, :, :, :, ki:ki+1, :]
             cks.append(float(np.nanmax(sl) - np.nanmax(sl[:, :, :, 3:])))
         rows.append((law, seed, am6, dn6, pf6, cks[1]-cks[0]))
-        P(f"[{law} {seed}] GE0 {am5:.2f}/{dn5:+.1f} vs shipped "
+        P(f"[{law} {seed}] GE0(lineage-BREAK) {am5:.2f}/{dn5:+.1f} vs shipped "
           f"{sa}/{sd:+.1f} {'PASS' if ok0 else 'FAIL'} | EXT: "
           f"a_marg={am6:.2f} dN={dn6:+.1f} "
           f"P(fpm)={np.round(pf6, 2).tolist()} | Dwob={cks[1]-cks[0]:+.1f}")
 
 P("")
-P(f"GATES: {'GE0 ALL PASS' if g_ok else 'GE0 FAIL -- do not quote'}")
+P(f"GATES: {'GE0 lineage-BREAK ALL PASS (corrected world differs from the pre-fix shipped read, as required)' if g_ok else 'GE0 FAIL -- the corrected cubes do NOT differ from the pre-fix read; do not quote'}")
 if g_ok:
     for law in ('simple', 'BE'):
         rs = [r for r in rows if r[0] == law]

@@ -20,11 +20,12 @@ import math, re
 import numpy as np
 # correction #22 (PREREG-FIX2223.md): the model-side selection ceiling is
 # the EBRH21 construction cut -- circular 5-Msun form (measured catalog
-# edge 2.106 km/s kAU^0.5) + 2*sigma_projected (= pool sigma/sqrt(2)).
+# edge 2.106 km/s kAU^0.5) + 2*sigma per axis (A8/H4: the sig pool
+# carries the 0.5 factor in code and IS the per-axis sigma).
 # SEL_LEGACY=1 restores the retired escape form (identity gate only).
 import os as _os_sel
 V0_CEIL = 2.978 if _os_sel.environ.get('SEL_LEGACY') == '1' else 2.106
-CS_CEIL = 2.8284 if _os_sel.environ.get('SEL_LEGACY') == '1' else 1.4142
+CS_CEIL = 2.8284 if _os_sel.environ.get('SEL_LEGACY') == '1' else 2.0
 import time
 from astropy.io import fits
 from scipy.special import logsumexp
@@ -498,10 +499,14 @@ for seed in SEEDS:
                                      SQ_GRID)
                 sl = np.squeeze(c9[bx[0], bx[1], bx[2]], axis=1)
                 dmax = float(np.max(np.abs(blk_u[..., 0] - sl)))
-                ok3 = dmax <= 1e-9
+                # A8 cond-15 inversion: the comparator cube is the
+                # PRE-FIX archive; under corrections #22/#23 the
+                # corrected world must DIFFER (bar 100, measured ~1e3).
+                ok3 = dmax >= 100.0
                 g3_ok &= ok3
-                P(f"[{law} {seed}] G9I-3 cube identity: max|d| = "
-                  f"{dmax:.2e} -> {'PASS' if ok3 else 'FAIL'}")
+                P(f"[{law} {seed}] G9I-3 cube lineage-BREAK vs pre-fix "
+                  f"archive: max|d| = {dmax:.2e} (bar >= 1e2) -> "
+                  f"{'PASS' if ok3 else 'FAIL'}")
             prj_by_ai[ai] = prj
         # synthetic tables at every alpha (Q1-Q3)
         for ai in range(NA):
@@ -511,14 +516,16 @@ for seed in SEEDS:
                     syn_D2[qi], STRATA[qi][1], STRATA[qi][2],
                     STRATA[qi][3], FPM_GRID, SQ_GRID)
         del prj_by_ai
-        # G9I-0 lineage bit-identity at shared alphas
+        # G9I-0, A8 cond-15 inversion: the 9F tables are PRE-FIX
+        # archive; corrections #22/#23 require a lineage BREAK
+        # (bar 100 at both shared alphas; measured ~3.2e2).
         d00 = float(np.max(np.abs(STD[0] - STD9F[0])))
         d05 = float(np.max(np.abs(STD[5] - STD9F[1])))
-        ok0 = (d00 == 0.0) and (d05 == 0.0)
+        ok0 = (d00 >= 100.0) and (d05 >= 100.0)
         g0_ok &= ok0
-        P(f"[{law} {seed}] G9I-0 lineage bit-identity: d(a=0.0) = "
-          f"{d00:.2e}, d(a=0.5) = {d05:.2e} -> "
-          f"{'PASS' if ok0 else 'FAIL'}  "
+        P(f"[{law} {seed}] G9I-0 lineage-BREAK vs 9F archive: "
+          f"d(a=0.0) = {d00:.2e}, d(a=0.5) = {d05:.2e} (bar >= 1e2) "
+          f"-> {'PASS' if ok0 else 'FAIL'}  "
           f"({(time.time()-t0)/60:.1f} min)")
         np.savez(f'data/stage9i_tables_{seed}_{law}.npz',
                  STD=STD, SYN=SYN, A_FINE=A_FINE, LNPI=LNPI,

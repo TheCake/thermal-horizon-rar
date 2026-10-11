@@ -71,12 +71,34 @@ P('')
 P('ARM rows (operative anchor, extended grid):')
 fails = []
 res = {}
-for tag in ('fixa', 'fixb', 'fixn'):
+# A8 cond-12: duplicate-injection abort -- two ARMTAGs with identical
+# cube bytes are ONE arm (the fixa/fixn lesson: at alpha=0 the law tag
+# is vacuous).
+import hashlib as _hl
+_seen = {}
+TAGS = ['fixa', 'fixb', 'fixn'] + (
+    ['fixd'] if os.path.exists(
+        'data/stage7j_cube_fullarmw_photow3_fixd_31_simple.npy') else [])
+for tag in TAGS:
     for law in ('simple', 'BE'):
-        am, dn, pf = row(f'data/stage7j_cube_fullarmw_photow3_{tag}_31_{law}.npy')
-        res[(tag, law)] = (am, dn, float(pf[-1]))
-        P(f'  [{tag} {law}] a_marg={am:.2f} dN={dn:+.1f} '
-          f'P(fpm)={np.round(pf, 2).tolist()}  P(fpm=3.0)={pf[-1]:.3f}')
+        p = f'data/stage7j_cube_fullarmw_photow3_{tag}_31_{law}.npy'
+        if not os.path.exists(p):
+            continue
+        h = _hl.sha256(open(p, 'rb').read()).hexdigest()
+        if h in _seen:
+            P(f'  [{tag} {law}] VOID -- byte-identical to {_seen[h]} '
+              f'(duplicate injection; not counted)')
+        _seen[h] = f'{tag} {law}'
+for tag in [t for t in TAGS if t != 'fixn']:
+    for seed in (31, 101):
+        for law in ('simple', 'BE'):
+            p = f'data/stage7j_cube_fullarmw_photow3_{tag}_{seed}_{law}.npy'
+            if not os.path.exists(p):
+                continue
+            am, dn, pf = row(p)
+            res[(tag, seed, law)] = (am, dn, float(pf[-1]))
+            P(f'  [{tag} {seed} {law}] a_marg={am:.2f} dN={dn:+.1f} '
+              f'P(fpm)={np.round(pf, 2).tolist()}  P(fpm=3.0)={pf[-1]:.3f}')
 
 P('')
 P('SKY comparator rows (rebuilt cubes, same machinery):')
@@ -89,10 +111,12 @@ for law in ('simple', 'BE'):
           f'P(fpm=3.0)={pf[-1]:.3f}')
 
 P('')
-P('A7 BARS:')
-for tag in ('fixa', 'fixn'):
-    amx = max(res[(tag, l)][0] for l in ('simple', 'BE'))
-    p3x = max(res[(tag, l)][2] for l in ('simple', 'BE'))
+P('A7/A8 BARS (fixn VOID per A8; fixd = the decisive truth-1.8 null):')
+null_tags = [t for t in ('fixa', 'fixd') if any(k[0] == t for k in res)]
+for tag in null_tags:
+    cells = [v for k, v in res.items() if k[0] == tag]
+    amx = max(v[0] for v in cells)
+    p3x = max(v[2] for v in cells)
     ok_a = amx <= 0.1
     P(f'  {tag}: null alpha bar (<= 0.1): max a_marg = {amx:.2f} -> '
       f'{"PASS" if ok_a else "FAIL"}')
@@ -100,7 +124,7 @@ for tag in ('fixa', 'fixn'):
     cell = ('SKY-PINNING-REAL' if p3x <= 0.10 else
             'MECHANICAL' if p3x >= 0.5 else 'UNRESOLVED-CARRIED')
     P(f'  {tag}: B5 comparator max P(fpm=3.0) = {p3x:.3f} -> {cell}')
-amb = res[('fixb', 'simple')][0]
+amb = res[('fixb', 31, 'simple')][0]
 okb = abs(amb - 0.74) <= 0.25
 P(f'  fixb: truth 0.74 recovered as {amb:.2f} (simple row) -> '
   f'{"PASS" if okb else "FAIL"} (+/- 0.25)')

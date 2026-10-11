@@ -15,11 +15,12 @@ import math, re
 import numpy as np
 # correction #22 (PREREG-FIX2223.md): the model-side selection ceiling is
 # the EBRH21 construction cut -- circular 5-Msun form (measured catalog
-# edge 2.106 km/s kAU^0.5) + 2*sigma_projected (= pool sigma/sqrt(2)).
+# edge 2.106 km/s kAU^0.5) + 2*sigma per axis (A8/H4: the sig pool
+# carries the 0.5 factor in code and IS the per-axis sigma).
 # SEL_LEGACY=1 restores the retired escape form (identity gate only).
 import os as _os_sel
 V0_CEIL = 2.978 if _os_sel.environ.get('SEL_LEGACY') == '1' else 2.106
-CS_CEIL = 2.8284 if _os_sel.environ.get('SEL_LEGACY') == '1' else 1.4142
+CS_CEIL = 2.8284 if _os_sel.environ.get('SEL_LEGACY') == '1' else 2.0
 import time
 from astropy.io import fits
 from scipy.special import logsumexp

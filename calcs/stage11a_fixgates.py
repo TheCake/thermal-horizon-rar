@@ -165,7 +165,7 @@ WAVE1 = ['stage7j_marginal.py', 'stage9i_finealpha.py', 'stage9j_stdext.py',
          'stage7kb_census.py', 'stage7ka_median.py', 'stage8m_jointcensus.py',
          'stage7jz6_widthshape.py', 'paper1_figures.py']
 badc = [f for f in WAVE1
-        if not (lambda s: ('else 2.106' in s and 'else 1.4142' in s
+        if not (lambda s: ('else 2.106' in s and 'else 2.0' in s
                            and '2.978/np.sqrt' not in s
                            and '2.8284*' not in s))(
             io.open(f'calcs/{f}', encoding='utf-8').read())]
