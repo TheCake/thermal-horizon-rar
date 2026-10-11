@@ -1,0 +1,44 @@
+C:\Users\hfili\AppData\Local\Programs\Python\Python313\Lib\site-packages\cupy\_environment.py:284: UserWarning: CUDA path could not be detected. Set CUDA_PATH environment variable if CuPy fails to load.
+  warnings.warn(
+STAGE 7K-b: data N per bin = [9950, 2684, 1223, 214]
+observed census: corrected n_obs = 9 (raw-sn3 11); observed overshoot [1.67, 2.2) at gamma>=75: 2
+  pair s= 34.22: need 0.1869, wobble-max 26.0220 -> VULNERABLE
+  pair s=  6.56: need 0.1935, wobble-max 8.6926 -> VULNERABLE
+  pair s=  8.82: need 0.1762, wobble-max 13.3029 -> VULNERABLE
+  pair s= 39.55: need 0.1781, wobble-max 21.4705 -> VULNERABLE
+  pair s=  7.26: need 0.1336, wobble-max 12.1030 -> VULNERABLE
+  pair s=  9.83: need 0.1270, wobble-max 11.8911 -> VULNERABLE
+  pair s=  8.39: need 0.1164, wobble-max 13.0740 -> VULNERABLE
+  pair s= 19.66: need 0.1044, wobble-max 18.7413 -> VULNERABLE
+  pair s= 44.40: need 0.0764, wobble-max 30.1310 -> VULNERABLE
+wobble-lite: 0/9 SAFE (not licensed); hidden-mass channel NOT boundable without photometry (disclosed)
+
+== seed 31 ==
+newton-best  (fpm=3.0, sq=0.1): mu_band = 30.40, P(>=9) = 1.00e+00 -> NULL-BROKEN  [overshoot mu = 19.83, P(<=2 obs | mu) = 5.32e-07]
+fcomp=0.2    (fpm=3.0, sq=0.1): mu_band = 30.40, P(>=9) = 1.00e+00 -> NULL-BROKEN  [overshoot mu = 19.83, P(<=2 obs | mu) = 5.32e-07]
+kw=1.4       (fpm=3.0, sq=0.1): mu_band = 33.83, P(>=9) = 1.00e+00 -> NULL-BROKEN  [overshoot mu = 24.08, P(<=2 obs | mu) = 1.10e-08]
+seed 31 category (weakest of variants): NULL-BROKEN
+POST-HOC PHYS fpm=1.5: mu_band = 29.33, P(>=9) = 1.00e+00  [overshoot mu = 19.94, P(<=2 obs) = 4.81e-07]
+POST-HOC PHYS fpm=1.8: mu_band = 29.68, P(>=9) = 1.00e+00  [overshoot mu = 20.01, P(<=2 obs) = 4.52e-07]
+POST-HOC Newton sq=0 fpm=1.5: mu_band = 28.20, P(>=9) = 1.00e+00  [overshoot mu = 18.27]
+POST-HOC Newton sq=0 fpm=3.0: mu_band = 28.57, P(>=9) = 1.00e+00  [overshoot mu = 18.77]
+boost simple (alpha=0.0): mu_band = 30.40 vs obs 9; overshoot [1.67,2.2) mu = 19.83
+POST-HOC boost simple sq=0 fpm=1.5: mu_band = 28.20 (obs 9), overshoot mu = 18.27 (obs 2) [P(>=9)=1.00e+00, P(<=2)=2.16e-06]
+boost BE (alpha=0.5): mu_band = 31.44 vs obs 9; overshoot [1.67,2.2) mu = 18.80
+POST-HOC boost BE sq=0 fpm=1.5: mu_band = 28.63 (obs 9), overshoot mu = 18.18 (obs 2) [P(>=9)=1.00e+00, P(<=2)=2.35e-06]
+
+== seed 101 ==
+newton-best  (fpm=3.0, sq=0.1): mu_band = 29.08, P(>=9) = 1.00e+00 -> NULL-BROKEN  [overshoot mu = 18.96, P(<=2 obs | mu) = 1.17e-06]
+fcomp=0.2    (fpm=3.0, sq=0.1): mu_band = 29.08, P(>=9) = 1.00e+00 -> NULL-BROKEN  [overshoot mu = 18.96, P(<=2 obs | mu) = 1.17e-06]
+kw=1.4       (fpm=3.0, sq=0.1): mu_band = 32.17, P(>=9) = 1.00e+00 -> NULL-BROKEN  [overshoot mu = 23.55, P(<=2 obs | mu) = 1.79e-08]
+seed 101 category (weakest of variants): NULL-BROKEN
+POST-HOC PHYS fpm=1.5: mu_band = 26.98, P(>=9) = 1.00e+00  [overshoot mu = 19.31, P(<=2 obs) = 8.50e-07]
+POST-HOC PHYS fpm=1.8: mu_band = 27.46, P(>=9) = 1.00e+00  [overshoot mu = 19.18, P(<=2 obs) = 9.52e-07]
+POST-HOC Newton sq=0 fpm=1.5: mu_band = 27.30, P(>=9) = 1.00e+00  [overshoot mu = 17.55]
+POST-HOC Newton sq=0 fpm=3.0: mu_band = 26.72, P(>=9) = 1.00e+00  [overshoot mu = 17.97]
+boost simple (alpha=0.5): mu_band = 29.81 vs obs 9; overshoot [1.67,2.2) mu = 19.06
+POST-HOC boost simple sq=0 fpm=1.5: mu_band = 27.42 (obs 9), overshoot mu = 16.88 (obs 2) [P(>=9)=1.00e+00, P(<=2)=7.46e-06]
+boost BE (alpha=0.5): mu_band = 29.64 vs obs 9; overshoot [1.67,2.2) mu = 19.22
+POST-HOC boost BE sq=0 fpm=1.5: mu_band = 27.39 (obs 9), overshoot mu = 17.25 (obs 2) [P(>=9)=1.00e+00, P(<=2)=5.38e-06]
+
+done (5.0 min)

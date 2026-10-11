@@ -232,6 +232,37 @@ is expected to FAIL likewise on the rebuilt photow3 cubes; if that
 reader hard-aborts, the EXT read is lifted into a stage11c reader with
 the GE0 comparator retired (per A4), changing no read logic.
 
+A7 (2026-10-11, pre-quote, before any R5 arm runs): the R5 arm set,
+fresh ARMTAGs (no collision with archived outputs; no invalidation
+needed), seed 31, fullarmw photow FPME=1, truth pop 777 / count draws
+888 as always:
+  ARM-fixa  WTRUTH='simple,0.00,0.20,1.0,0.1,0.015,0.0'
+            (null-alpha, measured-rate companions, NO noise inflation,
+             sq at the rebuilt sky value). BARS: alpha_marg <= 0.1
+            (inherited null bar) AND the B5 comparator: the arm's
+            P(fpm=3.0) <= 0.10 -> the sky's pinning is REAL (B5
+            survives as a sky property); >= 0.5 -> the pinning is
+            MECHANICAL under the corrected window (B5 resolved as
+            accounting); between -> UNRESOLVED-CARRIED.
+  ARM-fixb  WTRUTH='simple,0.74,0.20,1.8,0.2,0.015,0.0'
+            (the inherited own-truth arm, f6916e0 verbatim truth).
+            BAR: recovered alpha_marg = 0.74 +/- 0.25 (machinery
+            validation under the fixes).
+  ARM-fixn  WTRUTH='BE,0.00,0.20,1.0,0.1,0.015,0.0' (the BE-law null
+            twin of fixa; same bars; the sky pinning is strongest on
+            the BE side, so the null comparator must exist there too).
+The census divergence from the round-10 report is REGISTERED here
+before the arms run: our corrected census floods band/cliff (27-34 /
+17-24 vs obs 9/2, P <= 5e-6 every config) where Grok's port reported
+12-25 / 5.7-11.6 and P 0.065-0.077 -- at matched config a ~2.3x gap.
+One implementation's window/noise wiring differs; ours is gated
+against the catalog edge (G-CONT) and identity-gated, so ours is
+operative; the cause goes to the review round (and back to the
+author's Grok session if the round cannot settle it). B3 per the map:
+joint P < 1e-3 -> THE CENSUS PAIR STATISTIC SURVIVES the fixes as a
+misfit marker; its interpretation is coupled to B5 (the same
+near-edge width residual seen twice).
+
 ## Bookkeeping
 
   - Credences FROZEN at 53/8 through this arc. The map question goes
