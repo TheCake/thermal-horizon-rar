@@ -20,6 +20,19 @@ os.chdir(os.path.dirname(HERE))
 src = io.open('calcs/stage7kb_census.py', encoding='utf-8').read()
 ns = {}
 exec(src.split('\nt0 = time.time()')[0], ns)
+# GUARD (2026-10-13, learned the hard way): the 7kb head opens its own
+# output file in 'w' mode at module level, so the exec above TRUNCATES
+# data/stage7kb_census.txt. Close the handle and restore the committed
+# file immediately; this reader writes only its own output.
+import subprocess as _sp
+for _v in ns.values():
+    if hasattr(_v, 'mode') and getattr(_v, 'mode', '') == 'w' \
+            and hasattr(_v, 'close'):
+        try:
+            _v.close()
+        except Exception:
+            pass
+_sp.run(['git', 'checkout', '--', 'data/stage7kb_census.txt'], check=False)
 band_mu, build_pop, e_of, run = \
     ns['band_mu'], ns['build_pop'], ns['e_of'], ns['run']
 E_GRID, WR_GRID, FCOMP_GRID = ns['E_GRID'], ns['WR_GRID'], ns['FCOMP_GRID']

@@ -1,6 +1,6 @@
 6d67d12bf15f6c579e4072aecbb995e8ce13f057ba1dc83115e7046d9c13bacf    1419826533  data/edr3_binaries.fits.gz
 5aa0501f6b0d881fa579030e315e7b5b6ef561a5bd3a07472f9929c7e5728243         28259  data/sparc/SPARC_Lelli2016c.mrt
-090a9f56b5b33da8b5cfa8c3d03d88e64a62345da51caabd799a1ee0fa7ce9a6          4138  data/chae2021_table3.csv
+f0b8a5cf758ac81e75c592474d0295c53034dc89c12c011ad30c09eb3d64a40d          4025  data/chae2021_table3.csv
 d975a59c6df8794d23922c49109e4a701791e06a2394cc008c30f3ec133f874a          8320  data/efe_boost_simple_g1p2.npy
 412bffb442e8d3136612ecec4b6a7f9f19ac8bfc18e0835aedd91d762e4f35fe          8320  data/efe_boost_be_g1p2.npy
 f0557985c7ae637077ffc8243747c63abce6e99643066e32d5ff048e096861ff        345728  data/stage7j_cube_full_lker_31_simple.npy

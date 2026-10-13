@@ -14,3 +14,7 @@
 7J full [photo] verdict (6 seeds): simple a_marg=0.00 dN=+0.0; BE a_marg=0.00 dN=+0.0  ==> COMPANION-WIN
 
 7J strict [photo] verdict (6 seeds): simple a_marg=0.00 dN=+0.0; BE a_marg=0.00 dN=+0.0  ==> COMPANION-CONFIRMED
+
+7J full [photo] verdict (6 seeds): simple a_marg=0.00 dN=+0.0; BE a_marg=0.00 dN=+0.0  ==> COMPANION-WIN
+
+7J full [photo] verdict (6 seeds): simple a_marg=0.00 dN=+0.0; BE a_marg=0.00 dN=+0.0  ==> COMPANION-WIN
