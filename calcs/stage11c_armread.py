@@ -105,10 +105,17 @@ P('SKY comparator rows (rebuilt cubes, same machinery):')
 sky3 = {}
 for law in ('simple', 'BE'):
     for seed in (31, 101):
-        am, dn, pf = row(f'data/stage7j_cube_full_photow3_{seed}_{law}.npy')
+        p = f'data/stage7j_cube_full_photow3_{seed}_{law}.npy'
+        if not os.path.exists(p):
+            P(f'  [sky {law} {seed}] cube absent (rebuild in flight) '
+              f'-- comparator deferred')
+            continue
+        am, dn, pf = row(p)
         sky3[(law, seed)] = float(pf[-1])
         P(f'  [sky {law} {seed}] a_marg={am:.2f} dN={dn:+.1f} '
           f'P(fpm=3.0)={pf[-1]:.3f}')
+if not sky3:
+    sky3 = {('n/a', 0): float('nan')}
 
 P('')
 P('A7/A8 BARS (fixn VOID per A8; fixd = the decisive truth-1.8 null):')

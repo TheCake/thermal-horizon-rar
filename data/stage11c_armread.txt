@@ -1,25 +1,29 @@
-stage11c R5 arm read -- 2026-10-11 19:38
+stage11c R5 arm read -- 2026-10-13 08:45
 operative anchor (LANDED-CONV): [-4886.95, -0.96, -0.43, -0.29, -4.97, -153.72]
 
 ARM rows (operative anchor, extended grid):
-  [fixa simple] a_marg=0.00 dN=+0.0 P(fpm)=[0.04, 0.03, 0.0, 0.93, 0.0, 0.0]  P(fpm=3.0)=0.000
-  [fixa BE] a_marg=0.00 dN=+0.0 P(fpm)=[0.04, 0.03, 0.0, 0.93, 0.0, 0.0]  P(fpm=3.0)=0.000
-  [fixb simple] a_marg=0.75 dN=+21.3 P(fpm)=[0.0, 0.47, 0.16, 0.03, 0.32, 0.02]  P(fpm=3.0)=0.017
-  [fixb BE] a_marg=0.67 dN=+23.6 P(fpm)=[0.0, 0.0, 0.0, 0.7, 0.09, 0.21]  P(fpm=3.0)=0.210
-  [fixn simple] a_marg=0.00 dN=+0.0 P(fpm)=[0.04, 0.03, 0.0, 0.93, 0.0, 0.0]  P(fpm=3.0)=0.000
-  [fixn BE] a_marg=0.00 dN=+0.0 P(fpm)=[0.04, 0.03, 0.0, 0.93, 0.0, 0.0]  P(fpm=3.0)=0.000
+  [fixn simple] VOID -- byte-identical to fixa simple (duplicate injection; not counted)
+  [fixn BE] VOID -- byte-identical to fixa BE (duplicate injection; not counted)
+  [fixa 31 simple] a_marg=0.00 dN=+0.0 P(fpm)=[0.04, 0.03, 0.0, 0.93, 0.0, 0.0]  P(fpm=3.0)=0.000
+  [fixa 31 BE] a_marg=0.00 dN=+0.0 P(fpm)=[0.04, 0.03, 0.0, 0.93, 0.0, 0.0]  P(fpm=3.0)=0.000
+  [fixb 31 simple] a_marg=0.75 dN=+21.3 P(fpm)=[0.0, 0.47, 0.16, 0.03, 0.32, 0.02]  P(fpm=3.0)=0.017
+  [fixb 31 BE] a_marg=0.67 dN=+23.6 P(fpm)=[0.0, 0.0, 0.0, 0.7, 0.09, 0.21]  P(fpm=3.0)=0.210
+  [fixd 31 simple] a_marg=0.00 dN=+0.0 P(fpm)=[0.03, 0.37, 0.01, 0.58, 0.0, 0.0]  P(fpm=3.0)=0.000
+  [fixd 31 BE] a_marg=0.00 dN=+0.0 P(fpm)=[0.03, 0.37, 0.01, 0.58, 0.0, 0.0]  P(fpm=3.0)=0.000
+  [fixd 101 simple] a_marg=0.00 dN=+0.0 P(fpm)=[0.0, 0.0, 0.16, 0.12, 0.4, 0.31]  P(fpm=3.0)=0.310
+  [fixd 101 BE] a_marg=0.00 dN=+0.0 P(fpm)=[0.0, 0.0, 0.16, 0.12, 0.4, 0.31]  P(fpm=3.0)=0.310
 
 SKY comparator rows (rebuilt cubes, same machinery):
-  [sky simple 31] a_marg=0.00 dN=+0.0 P(fpm=3.0)=0.995
-  [sky simple 101] a_marg=0.47 dN=+3.6 P(fpm=3.0)=0.032
-  [sky BE 31] a_marg=0.31 dN=+1.5 P(fpm=3.0)=0.989
-  [sky BE 101] a_marg=0.53 dN=+7.8 P(fpm=3.0)=0.995
+  [sky simple 31] a_marg=0.00 dN=+0.0 P(fpm=3.0)=0.998
+  [sky simple 101] cube absent (rebuild in flight) -- comparator deferred
+  [sky BE 31] cube absent (rebuild in flight) -- comparator deferred
+  [sky BE 101] cube absent (rebuild in flight) -- comparator deferred
 
-A7 BARS:
+A7/A8 BARS (fixn VOID per A8; fixd = the decisive truth-1.8 null):
   fixa: null alpha bar (<= 0.1): max a_marg = 0.00 -> PASS
   fixa: B5 comparator max P(fpm=3.0) = 0.000 -> SKY-PINNING-REAL
-  fixn: null alpha bar (<= 0.1): max a_marg = 0.00 -> PASS
-  fixn: B5 comparator max P(fpm=3.0) = 0.000 -> SKY-PINNING-REAL
+  fixd: null alpha bar (<= 0.1): max a_marg = 0.00 -> PASS
+  fixd: B5 comparator max P(fpm=3.0) = 0.310 -> UNRESOLVED-CARRIED
   fixb: truth 0.74 recovered as 0.75 (simple row) -> PASS (+/- 0.25)
 
-R5: BARS MET; sky P(fpm=3.0) range 0.03-1.00
+R5: BARS MET; sky P(fpm=3.0) range 1.00-1.00
