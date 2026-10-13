@@ -1,0 +1,22 @@
+STAGE 5M vertical-channel disambiguation: 153 galaxies, 2700 points + 12 lensing; sigma_v measured 16/50/84 = [0.046, 0.097, 0.139] dex
+
+G1 sigma_v->0 (BE): -10434.99 (5D -10435.00) -> PASS
+
+Function ladder WITH the measured vertical channel (dv-ON):
+     BE:  -12155.63  (57 rd)  a0=1.054e-10  f_ML=1.20  s_int=0.044  std(dv)=0.107  [G2 nesting vs -10435.00: OK]
+   p065:  -12186.63  (56 rd)  a0=1.134e-10  f_ML=1.33  s_int=0.044  std(dv)=0.107  [G2 nesting vs -10491.38: OK]
+     gm:  -12195.33  (54 rd)  a0=1.059e-10  f_ML=1.35  s_int=0.044  std(dv)=0.106  [G2 nesting vs -10519.78: OK]
+   boot:  -12163.79  (59 rd)  a0=1.081e-10  f_ML=1.45  s_int=0.044  std(dv)=0.106  [G2 nesting vs -10510.60: OK]
+
+Delta vs BE, dv-ON:  gm -39.70 | p065 -31.00 | boot -8.16
+Delta vs BE, dv-OFF: gm -84.78 | p065 -56.38 | boot -75.59
+
+Profile errors on a0 (la0 +/-0.05 dex, 13 pts, nuisances+offsets re-fit per point):
+     BE: a0 = 1.054e-10 +/- 0.0095 dex (= +2.32e-12 / -2.27e-12); curve min offset +0.0000
+   p065: a0 = 1.134e-10 +/- 0.0084 dex (= +2.20e-12 / -2.16e-12); curve min offset +0.0000
+     gm: a0 = 1.059e-10 +/- 0.0084 dex (= +2.07e-12 / -2.03e-12); curve min offset +0.0000
+   boot: a0 = 1.081e-10 +/- 0.0077 dex (= +1.94e-12 / -1.91e-12); curve min offset +0.0000
+
+VERDICT: partial absorption -- the tail vote is vertical-degenerate at SPARC depth; decision needs anchors (O1b).
+
+saved: data/stage5m_hierv.txt

@@ -121,3 +121,55 @@ STAGE11A VERIFY: FAILED: ['G-CONST']
   G-CONV: PASS med rmax/a rel 8.80e-07; vtilde quartile max rel 6.77e-04
 
 STAGE11A VERIFY: ALL PASS
+
+==== stage11a verify (POST-EDIT) ==== 2026-10-13 18:36
+  G-ID-K[mode1]: PASS bit-exact
+  G-ID-K[mode0]: PASS bit-exact
+  G-ID-S[7J]: PASS legacy env reproduces capture bit-exact
+  G-ID-S[9I]: PASS legacy env reproduces capture bit-exact
+  G-CONST: PASS wave-1 constants uniform (8 files)
+  new constants in code: V0_CEIL=2.106, CS_CEIL=2.0
+  G-CONT[contain]: PASS 0 of 14071 pairs outside 1.015x the new window
+  G-CONT[saturate]: PASS max (dV - 2sig_proj)*sqrt(s) = 2.1106 (bar [2.00, 2.14])
+    faithful: (dmu - 2.0*sig_proj)/orb = 1.54593
+    wrong-1:  (dmu - 1.4142*sig_2D)/orb  [the retired CS] = 12.51981
+    wrong-2:  dmu/(sqrt2*orb) - escape form, no sigma = 51.82964
+  G-CONT-PM: FAIL faithful 1.54593 within 2%; wrong conventions 12.520/51.830 visibly off (power shown)
+  G-EN ladder (adaptive, spo=2500, 8 orbits, Newton):
+    e=0.500: med 7.18e-11  p99 7.19e-11  unbound 0
+    e=0.900: med 1.36e-06  p99 1.36e-06  unbound 0
+    e=0.950: med 2.16e-06  p99 2.16e-06  unbound 0
+    e=0.970: med 5.17e-06  p99 5.17e-06  unbound 0
+    e=0.980: med 7.91e-06  p99 7.91e-06  unbound 0
+    e=0.990: med 1.89e-05  p99 1.89e-05  unbound 0
+    e=0.995: med 3.77e-05  p99 3.77e-05  unbound 0
+  G-EN: PASS median+p99 |dE/E| <= 1e-4, unbound = 0, through e=0.995
+  G-CONV: PASS med rmax/a rel 8.80e-07; vtilde quartile max rel 6.77e-04
+
+STAGE11A VERIFY: FAILED: ['G-CONT-PM']
+
+==== stage11a verify (POST-EDIT) ==== 2026-10-13 18:40
+  G-ID-K[mode1]: PASS bit-exact
+  G-ID-K[mode0]: PASS bit-exact
+  G-ID-S[7J]: PASS legacy env reproduces capture bit-exact
+  G-ID-S[9I]: PASS legacy env reproduces capture bit-exact
+  G-CONST: PASS wave-1 constants uniform (8 files)
+  new constants in code: V0_CEIL=2.106, CS_CEIL=2.0
+  G-CONT[contain]: PASS 0 of 14071 pairs outside 1.015x the new window
+  G-CONT[saturate]: PASS max (dV - 2sig_proj)*sqrt(s) = 2.1106 (bar [2.00, 2.14])
+    faithful: (dmu - 2.0*sig_proj)/orb = 1.00016
+    wrong-1:  (dmu - 1.4142*sig_2D)/orb  [the retired CS] = 12.37753
+    wrong-2:  dmu/(sqrt2*orb) - escape form, no sigma = 39.51104
+  G-CONT-PM: PASS faithful 1.00016 within 2%; wrong conventions 12.378/39.511 visibly off (power shown)
+  G-EN ladder (adaptive, spo=2500, 8 orbits, Newton):
+    e=0.500: med 7.18e-11  p99 7.19e-11  unbound 0
+    e=0.900: med 1.36e-06  p99 1.36e-06  unbound 0
+    e=0.950: med 2.16e-06  p99 2.16e-06  unbound 0
+    e=0.970: med 5.17e-06  p99 5.17e-06  unbound 0
+    e=0.980: med 7.91e-06  p99 7.91e-06  unbound 0
+    e=0.990: med 1.89e-05  p99 1.89e-05  unbound 0
+    e=0.995: med 3.77e-05  p99 3.77e-05  unbound 0
+  G-EN: PASS median+p99 |dE/E| <= 1e-4, unbound = 0, through e=0.995
+  G-CONV: PASS med rmax/a rel 8.80e-07; vtilde quartile max rel 6.77e-04
+
+STAGE11A VERIFY: ALL PASS

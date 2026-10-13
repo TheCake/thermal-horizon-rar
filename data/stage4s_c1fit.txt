@@ -10,6 +10,7 @@ G1 series lam=1.0: c1 = +0.5000 (pred +0.5000), c2 = +0.0833 -> OK
 (a) RAW [y<30]: lam_hat = 1.500 (D1 interval 1.5..None) -> c1_hat = 0.750
     Dchi2 at c1=0: +24919.6 | c1=1/4: +12711.4 | c1=1/2: +4861.0   (edge: EDGE)
     raw bootstrap (y<1, 200 reps): lam 16/50/84 = 1.600/1.600/1.600; P(lam>0.5) = 1.000; P(lam>0) = 1.000
+    raw bootstrap at the lam=1.6 box edge: 0.920 of replicates (upper error understated by the box)
 
 (b) MARGINALIZED joint: lam_hat = 0.900 (D1 interval 0.769..1.037) -> c1_hat = 0.450
     D(-2lnL) at c1=0: +56.3 | c1=1/4: +9.7 | c1=1/2: +0.5   (edge: INTERIOR)
@@ -17,6 +18,7 @@ G1 series lam=1.0: c1 = +0.5000 (pred +0.5000), c2 = +0.0833 -> OK
     at lam_hat: c1 = +0.4500, c2 = +0.1000 (BE c2 = +0.0833, simple +0.1250, boot +0.0729)
     joint bootstrap (200 reps): lam 16/50/84 = 0.361/0.854/1.433; P(lam>0.5) = 0.735; P(lam>0) = 0.955
     c1_hat (joint, bootstrap): 0.427 +0.290 -0.246
+    joint bootstrap at the lam=1.6 box edge: 0.130 of replicates (upper error understated by the box)
 
 profile tables (lam, raw chi2 y<1, marginalized -2lnL):
   -0.30   134964.9    -8289.25

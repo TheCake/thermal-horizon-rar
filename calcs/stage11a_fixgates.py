@@ -185,6 +185,41 @@ gate('G-CONT[contain]', viol == 0,
 gate('G-CONT[saturate]', 2.00 <= edge <= 2.14,
      f'max (dV - 2sig_proj)*sqrt(s) = {edge:.4f} (bar [2.00, 2.14])')
 
+# G-CONT-PM (round-54 condition 5): the full-catalog PM-space statistic
+# with POWER -- max over all rows of (dmu - c*sigma_proj) divided by the
+# orbital term 0.4442100 * plx1^1.5 * theta^-0.5. The faithful convention
+# must return ~1.000; the two wrong conventions must sit visibly off
+# (the failing-value table is the gate's record).
+from astropy.io import fits as _f2
+with _f2.open('data/edr3_binaries.fits.gz', memmap=False) as _hd:
+    _d = _hd[1].data
+    _g = lambda n: np.asarray(_d[n], dtype=np.float64)
+    _dra, _dde = _g('pmra1') - _g('pmra2'), _g('pmdec1') - _g('pmdec2')
+    _dmu = np.hypot(_dra, _dde)
+    _p1 = _g('parallax1')
+    _th = _g('pairdistance') * 3600.0   # the catalog's own theta, arcsec
+    _e1a, _e2a = _g('pmra_error1'), _g('pmra_error2')
+    _e1d, _e2d = _g('pmdec_error1'), _g('pmdec_error2')
+_sp = np.sqrt(np.maximum(_dra**2*(_e1a**2+_e2a**2)
+                         + _dde**2*(_e1d**2+_e2d**2), 0)) \
+    / np.maximum(_dmu, 1e-12)
+_s2d = np.sqrt(_e1a**2+_e2a**2+_e1d**2+_e2d**2)
+_orb = 0.4442100 * _p1**1.5 / np.sqrt(np.maximum(_th, 1e-12))
+_okm = np.isfinite(_dmu+_orb+_sp) & (_orb > 0) & (_th > 0) & (_p1 > 0)
+ROWS = [('faithful: (dmu - 2.0*sig_proj)/orb',
+         float(np.nanmax(((_dmu - 2.0*_sp)/_orb)[_okm]))),
+        ('wrong-1:  (dmu - 1.4142*sig_2D)/orb  [the retired CS]',
+         float(np.nanmax(((_dmu - 1.4142*_s2d)/_orb)[_okm]))),
+        ('wrong-2:  dmu/(sqrt2*orb) - escape form, no sigma',
+         float(np.nanmax((_dmu/(np.sqrt(2.0)*_orb))[_okm])))]
+for nm, v in ROWS:
+    P(f'    {nm} = {v:.5f}')
+gate('G-CONT-PM', abs(ROWS[0][1] - 1.0) <= 0.02
+     and all(abs(v - 1.0) > 0.05 for _, v in ROWS[1:]),
+     f'faithful {ROWS[0][1]:.5f} within 2%; wrong conventions '
+     f'{ROWS[1][1]:.3f}/{ROWS[2][1]:.3f} visibly off (power shown)')
+del _d, _dra, _dde, _dmu, _p1, _th, _e1a, _e2a, _e1d, _e2d, _sp, _s2d, _orb, _okm
+
 # G-EN: adaptive energy ladder (Newton, exact invariant)
 ns2b = exec_stage2b()      # ADAPT unset -> adaptive on
 run = ns2b['run']; GM = 4.0 * np.pi**2
