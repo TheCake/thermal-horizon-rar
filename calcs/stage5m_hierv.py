@@ -153,7 +153,11 @@ def m2hv(th, nu, dml, dv, sv, w_g):
     out += np.sum(w_g*dv*dv/(sv*sv))
     return out
 
-def fit_v(nu, sv, tol=0.05, max_rounds=15, th0=None, trace=None):
+def fit_v(nu, sv, tol=0.01, max_rounds=60, th0=None, trace=None):
+    # P2 wave (round-10 RISK-2, adopted at the A8 pass 2026-10-13):
+    # defaults were tol=0.05/max_rounds=15 and all four ladder fits HIT
+    # the cap; now converge (tol 0.01, cap 60). The G1 regression call
+    # keeps its own explicit legacy arguments (its 5D comparator).
     w_g = np.ones(NGal)
     dml = np.zeros(NGal)
     dv = np.zeros(NGal)
@@ -217,11 +221,13 @@ L.append(f"G1 sigma_v->0 (BE): {bg.fun:.2f} (5D -10435.00) -> "
 L.append("")
 
 res = {}
+res3 = {}
 L.append("Function ladder WITH the measured vertical channel (dv-ON):")
 for name in ('BE', 'p065', 'gm', 'boot'):
     tr = []
     b, dml, dv = fit_v(FAMS[name], SIGV, trace=tr)
     res[name] = b
+    res3[name] = (b, dml.copy(), dv.copy())
     la0, f, s_int, dlt = b.x
     nest = b.fun <= COMP_OFF[name] + 0.5
     L.append(f"  {name:>5}: {b.fun:10.2f}  ({len(tr)} rd)  a0={10**la0:.3e}"
@@ -235,6 +241,60 @@ d_bo = res['boot'].fun - res['BE'].fun
 L.append(f"Delta vs BE, dv-ON:  gm {d_gm:+.2f} | p065 {d_p:+.2f} | "
          f"boot {d_bo:+.2f}")
 L.append(f"Delta vs BE, dv-OFF: gm -84.78 | p065 -56.38 | boot -75.59")
+L.append("")
+
+# --- P2 wave (2026-10-13, round-10 RISK-2 adopted): PROFILE ERRORS on
+# the hierarchical a0 values. la0 scanned over +/-0.05 dex (13 points);
+# per point the nuisances (f, s_int, dlt) are re-fit and the per-galaxy
+# offsets re-alternated once from the converged solution; sigma from
+# the Dchi2 = 1 crossing of the quadratic through the minimum.
+L.append("Profile errors on a0 (la0 +/-0.05 dex, 13 pts, nuisances+offsets"
+         " re-fit per point):")
+for name in ('BE', 'p065', 'gm', 'boot'):
+    bmin, dml0, dv0 = res3[name]
+    la0h, fh, sh, dh = bmin.x
+    nu = FAMS[name]
+    scan = np.linspace(la0h-0.05, la0h+0.05, 13)
+    prof = []
+    for la0f in scan:
+        dml = dml0.copy(); dv = dv0.copy()
+        th = [fh, sh, dh]
+        for _ in range(2):
+            r = minimize(lambda t: m2hv([la0f, t[0], t[1], t[2]], nu,
+                                        dml, dv, SIGV, np.ones(NGal)),
+                         th, method='Nelder-Mead',
+                         options=dict(maxiter=3000, xatol=1e-6,
+                                      fatol=1e-6))
+            th = list(r.x)
+            f_, s_, _d = th
+            se2c = s_*s_
+            fac = f_*np.exp(dml[gidx])
+            gN = g_gas + fac*g_dsk + g_bul
+            r0 = lgobs - np.log10(gN*nu(gN/10**la0f))
+            for gi2 in range(NGal):
+                mm = GIDXS[gi2]
+                w = 1.0/(sig2[mm] + se2c)
+                dv[gi2] = np.sum(w*r0[mm])/(np.sum(w) + 1.0/SIGV[gi2]**2)
+            for gi2 in range(NGal):
+                mm = GIDXS[gi2]
+                def od(dl):
+                    fc = f_*math.exp(dl)
+                    gN2 = g_gas[mm] + fc*g_dsk[mm] + g_bul[mm]
+                    rr = (lgobs[mm] - np.log10(gN2*nu(gN2/10**la0f))
+                          - dv[gi2])
+                    s2 = sig2[mm] + se2c
+                    return np.sum(rr*rr/s2) + dl*dl/(S_ML*S_ML)
+                dml[gi2] = minimize_scalar(od, bounds=(-0.7, 0.7),
+                                           method='bounded').x
+        prof.append(m2hv([la0f, th[0], th[1], th[2]], nu, dml, dv, SIGV,
+                         np.ones(NGal)))
+    prof = np.array(prof)
+    c2_, c1_, c0_ = np.polyfit(scan - la0h, prof - prof.min(), 2)
+    sig_dex = math.sqrt(1.0/max(c2_, 1e-9))
+    a0h = 10**la0h
+    L.append(f"  {name:>5}: a0 = {a0h:.3e} +/- {sig_dex:.4f} dex "
+             f"(= +{a0h*(10**sig_dex-1):.2e} / -{a0h*(1-10**-sig_dex):.2e})"
+             f"; curve min offset {scan[int(np.argmin(prof))]-la0h:+.4f}")
 L.append("")
 if d_gm > -15:
     L.append("VERDICT: the tail vote COLLAPSES under the measured vertical "

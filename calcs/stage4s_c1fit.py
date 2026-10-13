@@ -222,6 +222,12 @@ L.append(f"    raw bootstrap (y<1, 200 reps): lam 16/50/84 = "
          f"{np.percentile(lam_raw_b,16):.3f}/{np.percentile(lam_raw_b,50):.3f}/"
          f"{np.percentile(lam_raw_b,84):.3f}; P(lam>0.5) = "
          f"{(lam_raw_b>0.5).mean():.3f}; P(lam>0) = {(lam_raw_b>0).mean():.3f}")
+# P2 wave (round-10 RISK-3, 2026-10-13): report the box-edge pile-up --
+# replicates within 0.01 of the lam box edge (1.6) understate the upper
+# error; quoted wherever this row is quoted.
+L.append(f"    raw bootstrap at the lam=1.6 box edge: "
+         f"{(np.asarray(lam_raw_b) > 1.59).mean():.3f} of replicates "
+         f"(upper error understated by the box)")
 
 # ---------------- (b) marginalized treatment ----------------
 prof, lam_hat, lo, hi, i = profile(lambda lam, th: fit_joint_at(lam, ones, th))
@@ -272,6 +278,9 @@ L.append(f"    c1_hat (joint, bootstrap): "
          f"{np.percentile(lam_j_b,50)/2:.3f} "
          f"+{(np.percentile(lam_j_b,84)-np.percentile(lam_j_b,50))/2:.3f} "
          f"-{(np.percentile(lam_j_b,50)-np.percentile(lam_j_b,16))/2:.3f}")
+L.append(f"    joint bootstrap at the lam=1.6 box edge: "
+         f"{(np.asarray(lam_j_b) > 1.59).mean():.3f} of replicates "
+         f"(upper error understated by the box)")
 
 L.append("")
 L.append("profile tables (lam, raw chi2 y<1, marginalized -2lnL):")
