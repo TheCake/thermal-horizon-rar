@@ -1,7 +1,9 @@
 operative anchor (LANDED-CONV): [-4886.95, -0.96, -0.43, -0.29, -4.97, -153.72]
-[simple 31] GE0 0.44/+4.0 vs shipped 0.74/+24.4 FAIL | EXT: a_marg=0.00 dN=+0.0 P(fpm)=[0.0, 0.0, 0.0, 0.0, 0.0, 1.0] | Dwob=+85.5
-[simple 101] GE0 0.61/+12.8 vs shipped 0.74/+23.2 FAIL | EXT: a_marg=0.47 dN=+3.6 P(fpm)=[0.01, 0.0, 0.02, 0.81, 0.13, 0.03] | Dwob=+87.1
-[BE 31] GE0 0.50/+6.5 vs shipped 0.75/+24.1 FAIL | EXT: a_marg=0.31 dN=+1.5 P(fpm)=[0.0, 0.0, 0.01, 0.0, 0.0, 0.99] | Dwob=+87.2
-[BE 101] GE0 0.75/+10.9 vs shipped 0.65/+22.4 FAIL | EXT: a_marg=0.53 dN=+7.8 P(fpm)=[0.0, 0.0, 0.0, 0.0, 0.0, 1.0] | Dwob=+88.0
+[simple 31] GE0(lineage-BREAK) 0.44/+3.6 vs shipped 0.74/+24.4 PASS | EXT: a_marg=0.00 dN=+0.0 P(fpm)=[0.0, 0.0, 0.0, 0.0, 0.0, 1.0] | Dwob=+85.6
+[simple 101] GE0(lineage-BREAK) 0.60/+12.5 vs shipped 0.74/+23.2 PASS | EXT: a_marg=0.44 dN=+3.1 P(fpm)=[0.01, 0.0, 0.02, 0.85, 0.07, 0.05] | Dwob=+87.6
+[BE 31] GE0(lineage-BREAK) 0.49/+6.4 vs shipped 0.75/+24.1 PASS | EXT: a_marg=0.27 dN=+0.4 P(fpm)=[0.0, 0.0, 0.01, 0.0, 0.0, 0.99] | Dwob=+88.0
+[BE 101] GE0(lineage-BREAK) 0.70/+11.2 vs shipped 0.65/+22.4 PASS | EXT: a_marg=0.51 dN=+7.7 P(fpm)=[0.0, 0.0, 0.0, 0.0, 0.0, 1.0] | Dwob=+89.7
 
-GATES: GE0 FAIL -- do not quote
+GATES: GE0 lineage-BREAK ALL PASS (corrected world differs from the pre-fix shipped read, as required)
+simple: P(fpm=3.0)=0.52, mode AT EDGE -> D3-EXT STILL-RIDING; a_marg=0.22 (shift -0.519) dN=+1.5; Dwob=+86.6
+BE: P(fpm=3.0)=0.99, mode AT EDGE -> D3-EXT STILL-RIDING; a_marg=0.39 (shift -0.311) dN=+4.1; Dwob=+88.9

@@ -1,0 +1,10 @@
+C:\Users\hfili\AppData\Local\Programs\Python\Python313\Lib\site-packages\cupy\_environment.py:284: UserWarning: CUDA path could not be detected. Set CUDA_PATH environment variable if CuPy fails to load.
+  warnings.warn(
+STAGE 7J-B full seeds [101]: wr=[0.1, 0.2, 0.3, 0.4, 0.5], fcomp=[0.0, 0.1, 0.2, 0.35, 0.5, 0.7], fpm=[1.2, 1.5, 1.8, 2.1, 2.4]; ln pi(fcomp) = [-1584.82, -768.17, -268.1, -7.78, -1.06, -42.57]
+GB0p full seed 101 simple: max|photo-raw| at fcomp=0 = 5.47e+02 -> FAIL
+ABORT full seed 101 simple: GB0p failed
+GB0p full seed 101 BE: max|photo-raw| at fcomp=0 = 5.39e+02 -> FAIL
+ABORT full seed 101 BE: GB0p failed
+  seed 101 done (119.5 min)
+
+STAGE 7J-B full pass complete

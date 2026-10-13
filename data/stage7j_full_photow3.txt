@@ -1,16 +1,21 @@
-STAGE 7J-B full seeds [31]: wr=[0.1, 0.2, 0.3, 0.4, 0.5], fcomp=[0.0, 0.1, 0.2, 0.35, 0.5, 0.7], fpm=[1.2, 1.5, 1.8, 2.1, 2.4, 3.0]; ln pi(fcomp) = [-1584.82, -768.17, -268.1, -7.78, -1.06, -42.57]
-GB0w full seed 31 simple: photo cube absent - SKIPPED (disclosed)
-GB0e full seed 31 simple: operative photow cube absent - SKIPPED (disclosed)
-PROF full seed 31 simple: a_hat=0.00 (interior=False), dN=+0.0, wr=0.2, fcomp=0.2, fpm=3.0, sq=0.1
 GB0w full seed 31 BE: photo cube absent - SKIPPED (disclosed)
 GB0e full seed 31 BE: operative photow cube absent - SKIPPED (disclosed)
-PROF full seed 31 BE: a_hat=0.32 (interior=True), dN=+1.7, wr=0.2, fcomp=0.2, fpm=3.0, sq=0.1
-  seed 31 done (136.1 min)
+PROF full seed 31 BE: a_hat=0.27 (interior=True), dN=+0.5, wr=0.2, fcomp=0.2, fpm=3.0, sq=0.1
+  seed 31 done (739.6 min)
 STAGE 7J-B full seeds [101]: wr=[0.1, 0.2, 0.3, 0.4, 0.5], fcomp=[0.0, 0.1, 0.2, 0.35, 0.5, 0.7], fpm=[1.2, 1.5, 1.8, 2.1, 2.4, 3.0]; ln pi(fcomp) = [-1584.82, -768.17, -268.1, -7.78, -1.06, -42.57]
 GB0w full seed 101 simple: photo cube absent - SKIPPED (disclosed)
 GB0e full seed 101 simple: operative photow cube absent - SKIPPED (disclosed)
-PROF full seed 101 simple: a_hat=0.46 (interior=True), dN=+3.9, wr=0.2, fcomp=0.2, fpm=2.1, sq=0.1
+PROF full seed 101 simple: a_hat=0.43 (interior=True), dN=+3.2, wr=0.2, fcomp=0.2, fpm=2.1, sq=0.1
 GB0w full seed 101 BE: photo cube absent - SKIPPED (disclosed)
 GB0e full seed 101 BE: operative photow cube absent - SKIPPED (disclosed)
-PROF full seed 101 BE: a_hat=0.52 (interior=True), dN=+8.3, wr=0.2, fcomp=0.2, fpm=3.0, sq=0.1
-  seed 101 done (112.9 min)
+PROF full seed 101 BE: a_hat=0.49 (interior=True), dN=+8.0, wr=0.2, fcomp=0.2, fpm=3.0, sq=0.1
+  seed 101 done (206.7 min)
+STAGE 7J-B full seeds [31]: wr=[0.1, 0.2, 0.3, 0.4, 0.5], fcomp=[0.0, 0.1, 0.2, 0.35, 0.5, 0.7], fpm=[1.2, 1.5, 1.8, 2.1, 2.4, 3.0]; ln pi(fcomp) = [-1584.82, -768.17, -268.1, -7.78, -1.06, -42.57]
+GB0w full seed 31 simple: max|photow(sq=0)-photo| = 0.00e+00 -> PASS
+GB0e full seed 31 simple: max|photow3(fpm<=2.4)-photow| = 0.00e+00 -> PASS
+PROF full seed 31 simple: a_hat=0.00 (interior=False), dN=+0.0, wr=0.2, fcomp=0.2, fpm=3.0, sq=0.1
+GB0w full seed 31 BE: max|photow(sq=0)-photo| = 0.00e+00 -> PASS
+GB0e full seed 31 BE: max|photow3(fpm<=2.4)-photow| = 0.00e+00 -> PASS
+PROF full seed 31 BE: a_hat=0.27 (interior=True), dN=+0.5, wr=0.2, fcomp=0.2, fpm=3.0, sq=0.1
+  seed 31 done (55.1 min)
+STAGE 7J-B full seeds [101]: wr=[0.1, 0.2, 0.3, 0.4, 0.5], fcomp=[0.0, 0.1, 0.2, 0.35, 0.5, 0.7], fpm=[1.2, 1.5, 1.8, 2.1, 2.4, 3.0]; ln pi(fcomp) = [-1584.82, -768.17, -268.1, -7.78, -1.06, -42.57]
