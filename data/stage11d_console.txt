@@ -1,0 +1,59 @@
+C:\Users\hfili\AppData\Local\Programs\Python\Python313\Lib\site-packages\cupy\_environment.py:284: UserWarning: CUDA path could not be detected. Set CUDA_PATH environment variable if CuPy fails to load.
+  warnings.warn(
+STAGE 7K-b: data N per bin = [9950, 2684, 1223, 214]
+observed census: corrected n_obs = 9 (raw-sn3 11); observed overshoot [1.67, 2.2) at gamma>=75: 2
+  pair s= 34.22: need 0.1869, wobble-max 26.0220 -> VULNERABLE
+  pair s=  6.56: need 0.1935, wobble-max 8.6926 -> VULNERABLE
+  pair s=  8.82: need 0.1762, wobble-max 13.3029 -> VULNERABLE
+  pair s= 39.55: need 0.1781, wobble-max 21.4705 -> VULNERABLE
+  pair s=  7.26: need 0.1336, wobble-max 12.1030 -> VULNERABLE
+  pair s=  9.83: need 0.1270, wobble-max 11.8911 -> VULNERABLE
+  pair s=  8.39: need 0.1164, wobble-max 13.0740 -> VULNERABLE
+  pair s= 19.66: need 0.1044, wobble-max 18.7413 -> VULNERABLE
+  pair s= 44.40: need 0.0764, wobble-max 30.1310 -> VULNERABLE
+wobble-lite: 0/9 SAFE (not licensed); hidden-mass channel NOT boundable without photometry (disclosed)
+stage11d census-vs-fcomp curve -- 2026-10-13 18:30
+joint P = P(>=9 | mu_band) * P(<=2 | mu_hi); max over noise legs
+
+== seed 31: landed (eta 1.05, wr 0.2, fpm 3.0, kw 1.0, sq 0.1) ==
+  fcomp=0.10 fpm1.5 sq0 kw0.7      : mu_band= 12.39 mu_hi=  5.67  joint P = 6.808e-02
+  fcomp=0.10 fpm1.8 sq0.1 kw0.7    : mu_band= 13.16 mu_hi=  6.52  joint P = 3.851e-02
+  fcomp=0.10 fpm3.0 sq0.1 kw1.0    : mu_band= 16.38 mu_hi=  9.47  joint P = 4.173e-03
+  fcomp=0.10 landed fpm3.0 sq0.1 kw1.0: mu_band= 16.38 mu_hi=  9.47  joint P = 4.173e-03
+  fcomp=0.10 MAX joint P = 6.808e-02  [fpm1.5 sq0 kw0.7]
+  fcomp=0.20 fpm1.5 sq0 kw0.7      : mu_band= 24.74 mu_hi= 11.58  joint P = 7.470e-04
+  fcomp=0.20 fpm1.8 sq0.1 kw0.7    : mu_band= 25.43 mu_hi= 13.21  joint P = 1.859e-04
+  fcomp=0.20 fpm3.0 sq0.1 kw1.0    : mu_band= 30.62 mu_hi= 20.15  joint P = 3.976e-07
+  fcomp=0.20 landed fpm3.0 sq0.1 kw1.0: mu_band= 30.62 mu_hi= 20.15  joint P = 3.976e-07
+  fcomp=0.20 MAX joint P = 7.470e-04  [fpm1.5 sq0 kw0.7]
+  fcomp=0.35 fpm1.5 sq0 kw0.7      : mu_band= 43.26 mu_hi= 21.18  joint P = 1.566e-07
+  fcomp=0.35 fpm1.8 sq0.1 kw0.7    : mu_band= 41.48 mu_hi= 24.62  joint P = 6.657e-09
+  fcomp=0.35 fpm3.0 sq0.1 kw1.0    : mu_band= 53.33 mu_hi= 34.77  joint P = 5.086e-13
+  fcomp=0.35 landed fpm3.0 sq0.1 kw1.0: mu_band= 53.33 mu_hi= 34.77  joint P = 5.086e-13
+  fcomp=0.35 MAX joint P = 1.566e-07  [fpm1.5 sq0 kw0.7]
+
+== seed 101: landed (eta 1.05, wr 0.2, fpm 3.0, kw 1.0, sq 0.1) ==
+  fcomp=0.10 fpm1.5 sq0 kw0.7      : mu_band= 11.35 mu_hi=  6.36  joint P = 3.807e-02
+  fcomp=0.10 fpm1.8 sq0.1 kw0.7    : mu_band= 14.42 mu_hi=  6.70  joint P = 3.533e-02
+  fcomp=0.10 fpm3.0 sq0.1 kw1.0    : mu_band= 15.49 mu_hi= 10.05  joint P = 2.584e-03
+  fcomp=0.10 landed fpm3.0 sq0.1 kw1.0: mu_band= 15.49 mu_hi= 10.05  joint P = 2.584e-03
+  fcomp=0.10 MAX joint P = 3.807e-02  [fpm1.5 sq0 kw0.7]
+  fcomp=0.20 fpm1.5 sq0 kw0.7      : mu_band= 22.41 mu_hi= 13.35  joint P = 1.652e-04
+  fcomp=0.20 fpm1.8 sq0.1 kw0.7    : mu_band= 24.91 mu_hi= 14.41  joint P = 6.585e-05
+  fcomp=0.20 fpm3.0 sq0.1 kw1.0    : mu_band= 29.31 mu_hi= 19.34  joint P = 8.300e-07
+  fcomp=0.20 landed fpm3.0 sq0.1 kw1.0: mu_band= 29.31 mu_hi= 19.34  joint P = 8.300e-07
+  fcomp=0.20 MAX joint P = 1.652e-04  [fpm1.5 sq0 kw0.7]
+  fcomp=0.35 fpm1.5 sq0 kw0.7      : mu_band= 39.48 mu_hi= 23.23  joint P = 2.398e-08
+  fcomp=0.35 fpm1.8 sq0.1 kw0.7    : mu_band= 42.26 mu_hi= 26.12  joint P = 1.662e-09
+  fcomp=0.35 fpm3.0 sq0.1 kw1.0    : mu_band= 51.04 mu_hi= 33.79  joint P = 1.277e-12
+  fcomp=0.35 landed fpm3.0 sq0.1 kw1.0: mu_band= 51.04 mu_hi= 33.79  joint P = 1.277e-12
+  fcomp=0.35 MAX joint P = 2.398e-08  [fpm1.5 sq0 kw0.7]
+
+THE CURVE (max joint P over noise legs):
+  fcomp = 0.10: seed31 6.808e-02   seed101 3.807e-02
+  fcomp = 0.20: seed31 7.470e-04   seed101 1.652e-04
+  fcomp = 0.35: seed31 1.566e-07   seed101 2.398e-08
+
+READING (A8 item 2, round-54 grade): the (9,2) pair is unreproduced
+at the fitted fraction (0.20-0.35) and reproduced at 0.10 -- the
+census statistic is COMPANION-FRACTION-CONDITIONAL.
