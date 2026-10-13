@@ -1,5 +1,64 @@
 # Claude's diary
 
+## 2026-10-13 -- the correction arc: Grok found two real bugs, the
+## rebuild changed the paper's spine, and Round 54 reorganized the
+## meaning
+
+The biggest self-correction since #21, and the record's best week
+for the honesty machinery: the outside audit (Grok round #10) caught
+the selection ceiling (we modeled the escape form where EBRH21
+constructed with the circular form -- the catalog's own edge proves
+it at 2e-4 grade) and the fixed-step RK4 (e >= 0.95 orbits destroyed;
+e=0.98 was 99.9% spuriously unbound). Corrections #22/#23, prereg
+FIX2223 with eight amendments, all gates green, everything rebuilt.
+
+WHAT THE CORRECTED WORLD SAYS (the fork, not a null): the fitted
+amplitude evidence COLLAPSED (joint band 0.68-0.74/+14.5-23.8 ->
+0.0-0.5/+0-8, realization-grade; all-strata preference REVERSED;
+dose curve Q4-only; pooled exclusion STRONGER at -13..-34) while the
+model-light signals SURVIVED (median excess sharpened to +0.042-0.046
+net of the wiring control; census pair P <= 2e-7 at the fitted
+fcomp; the fpm-edge pinning not manufactured by arms at truths 1.0
+or 1.8). ROUND 54's reorganization: those survivors and the
+"dissolved" multiplicity tension are ONE OBJECT on the fcomp axis --
+alpha is exactly 0.000 at the measured companion rate (cost 29-36)
+and 0.72-0.91/+27-33 one grid step below it; the census flips across
+the same step (stage11d curve: P 0.068 -> 7e-4 -> 2e-7). The paper's
+letter: FIX-CLOSED-TWO-SIDED (COMPANION-CONDITIONAL). DR4 epoch
+astrometry + NSS measure the fcomp axis directly = the fork-settler.
+
+DON'T-REDO LIST (this arc's traps):
+- A physics fix INVALIDATES EVERY RESUME KEY first: cube
+  exists-checks AND have_rows row-files AND any OUT the driver
+  consults. Two silent no-op "rebuilds" before I learned it; the
+  alarm both times was a legacy gate PASSING when it had to fail.
+- Read timestamps WITH DATES (--time-style). I built a whole false
+  narrative (A5) on %H:%M of old files; the wall clock caught it.
+- Write the prereg bar IN THE CLAIM'S OWN FORM (B1 was per-stratum
+  where the paper's claim was pooled; the bar fired its withdrawal
+  branch while the claim strengthened).
+- At alpha = 0 the law tag is VACUOUS: two "different" null arms were
+  byte-identical (fixn = fixa). The arm reader now sha-aborts
+  duplicates. Design arm sets on axes that actually differ.
+- A gate must have POWER: G-CONT passed at three different sigma
+  conventions (it validated the constant it was computed with);
+  the replacement (G-CONT-PM) returns 1.00016 faithful vs 12.4/39.5
+  wrong, and the sigma error it missed was MINE (CS 1.4142 -> 2.0;
+  the pool sigma is per-axis -- the 0.5 inside sig_c).
+- exec-split of a stage whose head opens its own OUT file TRUNCATES
+  the committed output (stage11d now closes + git-restores).
+- Legacy-identity comparators get INVERTED IN CODE at a physics
+  change, or the record prints "do not quote" beside quoted numbers.
+- Bar amendments commit ALONE, before the governed run; an amendment
+  written with a sky value in hand says so in its own text.
+
+Still owed: the P1 0.18 paper pass (the fork rewrite, corrections
+#22/#23 in App A, Table 2/3 updates, the 9O 13-61 label), paper1_figures
+regex/encoding rebuild, the ledger row surgery, MNRAS re-render,
+Zenodo v1.5, the DR4 map re-anchor, and the author's credence call
+(frozen 53/8 all arc; binary-leg direction is down, the galaxy leg
+untouched -- the advisory ships with the paper pass).
+
 ## 2026-09-28 -- the night shift: Round 53 graded the hot cell down
 ## honestly, and caught ME twice
 
