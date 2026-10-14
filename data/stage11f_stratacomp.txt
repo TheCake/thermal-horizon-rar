@@ -1,0 +1,41 @@
+stage11f per-stratum companion accounting -- 2026-10-14 17:53
+
+== [simple 31] ==
+F1 per-stratum fcomp profile (lnL relative to the stratum best):
+  Q1: best fcomp = 0.10; 0.00:-25.4 0.10:+0.0 0.20:-7.2 0.35:-52.7 0.50:-122.9 0.70:-243.3
+  Q2: best fcomp = 0.10; 0.00:-24.3 0.10:+0.0 0.20:-2.7 0.35:-42.3 0.50:-108.1 0.70:-225.1
+  Q3: best fcomp = 0.20; 0.00:-33.0 0.10:-11.2 0.20:+0.0 0.35:-17.9 0.50:-67.2 0.70:-163.3
+  Q4: best fcomp = 0.70; 0.00:-207.6 0.10:-133.2 0.20:-90.8 0.35:-34.5 0.50:-5.5 0.70:+0.0
+F3 independent per-stratum rates vs one shared rate (profiled): gain = +100.8
+F2 M-DROP: alpha shared 0.036 -> indep-LNPI 0.125 -> indep-UNIFORM 0.127
+F2 M-STD: alpha shared 0.116 -> indep-LNPI 0.154 -> indep-UNIFORM 0.122
+
+== [simple 101] ==
+F1 per-stratum fcomp profile (lnL relative to the stratum best):
+  Q1: best fcomp = 0.10; 0.00:-28.7 0.10:+0.0 0.20:-3.3 0.35:-47.1 0.50:-117.8 0.70:-239.2
+  Q2: best fcomp = 0.20; 0.00:-25.3 0.10:-1.4 0.20:+0.0 0.35:-37.7 0.50:-103.8 0.70:-221.2
+  Q3: best fcomp = 0.20; 0.00:-35.5 0.10:-12.8 0.20:+0.0 0.35:-16.6 0.50:-64.5 0.70:-158.0
+  Q4: best fcomp = 0.70; 0.00:-208.0 0.10:-134.9 0.20:-89.9 0.35:-35.0 0.50:-9.4 0.70:+0.0
+F3 independent per-stratum rates vs one shared rate (profiled): gain = +93.2
+F2 M-DROP: alpha shared 0.000 -> indep-LNPI 0.003 -> indep-UNIFORM 0.004
+F2 M-STD: alpha shared 0.087 -> indep-LNPI 0.093 -> indep-UNIFORM 0.000
+
+== [BE 31] ==
+F1 per-stratum fcomp profile (lnL relative to the stratum best):
+  Q1: best fcomp = 0.10; 0.00:-29.7 0.10:+0.0 0.20:-6.0 0.35:-51.5 0.50:-121.7 0.70:-242.1
+  Q2: best fcomp = 0.10; 0.00:-24.1 0.10:+0.0 0.20:-1.9 0.35:-40.7 0.50:-106.4 0.70:-223.4
+  Q3: best fcomp = 0.20; 0.00:-35.7 0.10:-12.0 0.20:+0.0 0.35:-18.6 0.50:-68.2 0.70:-164.3
+  Q4: best fcomp = 0.70; 0.00:-228.5 0.10:-146.5 0.20:-101.0 0.35:-39.8 0.50:-7.7 0.70:+0.0
+F3 independent per-stratum rates vs one shared rate (profiled): gain = +109.0
+F2 M-DROP: alpha shared 0.027 -> indep-LNPI 0.089 -> indep-UNIFORM 0.092
+F2 M-STD: alpha shared 0.106 -> indep-LNPI 0.116 -> indep-UNIFORM 0.099
+
+== [BE 101] ==
+F1 per-stratum fcomp profile (lnL relative to the stratum best):
+  Q1: best fcomp = 0.10; 0.00:-28.9 0.10:+0.0 0.20:-3.3 0.35:-47.1 0.50:-117.8 0.70:-239.2
+  Q2: best fcomp = 0.20; 0.00:-25.2 0.10:-0.5 0.20:+0.0 0.35:-37.7 0.50:-103.8 0.70:-221.2
+  Q3: best fcomp = 0.20; 0.00:-35.9 0.10:-13.4 0.20:+0.0 0.35:-16.6 0.50:-64.5 0.70:-158.0
+  Q4: best fcomp = 0.70; 0.00:-224.9 0.10:-144.5 0.20:-97.2 0.35:-37.2 0.50:-5.6 0.70:+0.0
+F3 independent per-stratum rates vs one shared rate (profiled): gain = +100.5
+F2 M-DROP: alpha shared 0.001 -> indep-LNPI 0.016 -> indep-UNIFORM 0.020
+F2 M-STD: alpha shared 0.069 -> indep-LNPI 0.122 -> indep-UNIFORM 0.005
