@@ -12,7 +12,16 @@ Bars: RECONCILED-BY-DESIGN boost-step <= 1.11 AND data consistent;
 GENUINE-TENSION predicted >= 1.15 AND data <= 1.05; else GRAY.
 Output: data/stage7l_step.txt
 """
-import numpy as np, time
+import numpy as np
+import time
+# correction #22 (PREREG-FIX2223.md): the model-side selection ceiling is
+# the EBRH21 construction cut -- circular 5-Msun form (measured catalog
+# edge 2.106 km/s kAU^0.5) + 2*sigma per axis (A8/H4: the sig pool
+# carries the 0.5 factor in code and IS the per-axis sigma).
+# SEL_LEGACY=1 restores the retired escape form (identity gate only).
+import os as _os_sel
+V0_CEIL = 2.978 if _os_sel.environ.get('SEL_LEGACY') == '1' else 2.106
+CS_CEIL = 2.8284 if _os_sel.environ.get('SEL_LEGACY') == '1' else 2.0
 from astropy.io import fits
 
 OUT = 'data/stage7l_step.txt'
@@ -222,8 +231,8 @@ def step_of(p, o, fcm, kw, fpm, sq, noise=True):
             vp_n = vp_b*boost
             vq_n = vq_b*boost
         vmag = np.hypot(vp_n, vq_n)
-        keep = vmag*4.74047 <= (2.978/np.sqrt(s_kau_m[idx])
-                                + 2.8284*sg0*4.74047)
+        keep = vmag*4.74047 <= (V0_CEIL/np.sqrt(s_kau_m[idx])
+                                + CS_CEIL*sg0*4.74047)
         vtn = (vmag/vc)[keep]
         if sq != 0.0:
             vtn = vtn*np.exp(sq*p['gs'][idx][keep])
