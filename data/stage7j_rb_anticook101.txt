@@ -1,0 +1,13 @@
+C:\Users\hfili\AppData\Local\Programs\Python\Python313\Lib\site-packages\cupy\_environment.py:284: UserWarning: CUDA path could not be detected. Set CUDA_PATH environment variable if CuPy fails to load.
+  warnings.warn(
+anticook sample: 12877/14071 pairs
+STAGE 7J-B anticook seeds [101]: wr=[0.1, 0.2, 0.3, 0.4, 0.5], fcomp=[0.0, 0.1, 0.2, 0.35, 0.5, 0.7], fpm=[1.2, 1.5, 1.8, 2.1, 2.4, 3.0]; ln pi(fcomp) = [-1584.82, -768.17, -268.1, -7.78, -1.06, -42.57]
+GB0w anticook seed 101 simple: photo cube absent - SKIPPED (disclosed)
+GB0e anticook seed 101 simple: operative photow cube absent - SKIPPED (disclosed)
+PROF anticook seed 101 simple: a_hat=0.53 (interior=True), dN=+9.1, wr=0.2, fcomp=0.2, fpm=2.4, sq=0.1
+GB0w anticook seed 101 BE: photo cube absent - SKIPPED (disclosed)
+GB0e anticook seed 101 BE: operative photow cube absent - SKIPPED (disclosed)
+PROF anticook seed 101 BE: a_hat=0.55 (interior=True), dN=+14.2, wr=0.2, fcomp=0.2, fpm=3.0, sq=0.1
+  seed 101 done (109.9 min)
+
+STAGE 7J-B anticook pass complete
