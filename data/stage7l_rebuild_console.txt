@@ -1,0 +1,19 @@
+C:\Users\hfili\AppData\Local\Programs\Python\Python313\Lib\site-packages\cupy\_environment.py:284: UserWarning: CUDA path could not be detected. Set CUDA_PATH environment variable if CuPy fails to load.
+  warnings.warn(
+STAGE 7L L3: data step (cook mask, vt<2.5, r/rM (1.0, 3.1)/(0.05, 0.5)) = 0.985 (68% CI 0.909-1.060; N = 795/148)
+
+== seed 31 ==
+G0-7L scale-free control: step = 0.998 -> PASS [0.990, 1.010]
+e-run Newton baseline (absorbers off, fpm=1.2): step = 1.003 (the honest zero point)
+newton-best  alpha=0.0: step = 1.010 (fcomp=0.2, fpm=3.0, kw=1.0, sq=0.1)
+boost-simple alpha=0.0: step = 1.010 (fcomp=0.2, fpm=3.0, kw=1.0, sq=0.1)
+boost-BE     alpha=0.5: step = 1.075 (fcomp=0.2, fpm=3.0, kw=1.0, sq=0.1)
+
+== seed 101 ==
+G0-7L scale-free control: step = 1.001 -> PASS [0.990, 1.010]
+e-run Newton baseline (absorbers off, fpm=1.2): step = 1.003 (the honest zero point)
+newton-best  alpha=0.0: step = 1.010 (fcomp=0.2, fpm=3.0, kw=1.0, sq=0.1)
+boost-simple alpha=0.5: step = 1.081 (fcomp=0.2, fpm=2.1, kw=1.0, sq=0.1)
+boost-BE     alpha=0.5: step = 1.079 (fcomp=0.2, fpm=3.0, kw=1.0, sq=0.1)
+
+done (5.5 min)
