@@ -3017,3 +3017,30 @@ hunger that survives the ws floor) smells like a per-pair error-model
 problem (covariances, scan geometry) that DR4 epoch astrometry will
 either dissolve or crystallize. If D2 says the ≈2× is real on narrow
 bins, chase the error model before chasing gravity.
+
+## 2026-10-18 — the 0.18 seal night
+
+The seal ran clean and earned four standing lessons. (1) Verification
+outputs are ROUND RECORDS: a stray re-run during the arc had silently
+overwritten round32_addendum.txt's prose counts with today's P3 state —
+restored from git; never re-run a round's verifier outside its round.
+(2) GATES PIN WORLDS: two review40 needles (26.23/9.8e-5; "17 pairs")
+were PASSING on stale Section-8 text — a green suite can be certifying
+the OLD world. After any physics correction, diff the suites' needles
+against the corrected values; do not just run them. (3) Regression
+comparators must state their cube convention: round54_gb's table was
+pre-A8 (CS 1.4142); the figure gate now binds within the A8-sanctioned
+band and says so in-script, and D2-type differences carry twice the
+per-cell band. (4) The cold read's best find (the fcomp convention
+split: face-value 0.35 vs kinematically effective 0.10–0.15) was
+invisible to every suite because it is a convention, not a number —
+when a claim is convention-sensitive, register a needle that pins the
+convention label, not only the value. The pass's strongest hardening
+was computed, not found: stage11e E4, the clean-strata envelope row —
+exclusion 16–34 with amplitudes moved ≤ 0.04, so the headline limit is
+noise-treatment-robust and the referee's sharpest anticipated demand is
+answered in Table 4. Don't redo: Boufourou's Zenodo deposit question
+(DRAFT v0.95 at 10.5281/zenodo.22073431, freeze announced pre-DR4);
+the Saad & Ting v2 + C3PO primary reads (logged in
+data/lit0814_p1_gates.py); the operative fcomp-pinned table lives in
+data/paper1_figs.txt under gate G-F4 (ledger bin-fix-fcomptrade).
