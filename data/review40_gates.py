@@ -62,14 +62,19 @@ gate("G2 no prose sentence >= 70 words", max(lens) < 70,
 
 # ------------------------------------------------------------ number checks --
 checks = [
-    ("G3 fitted-cell band expectation (M1)", ["26.2"]),
+    # G3 baseline advanced 2026-10-18 (corrections #22/#23): the corrected
+    # fitted-cell band expectations are 30.4 and 29.1.
+    ("G3 fitted-cell band expectation (M1)", ["30.4 and 29.1"]),
     ("G4 model-light Q1 boost (M3)", ["1.1216"]),
     ("G5 model population size (M4)", ["5 × 10⁵"]),
     # G6 baseline advanced 2026-10-18 (corrections #22/#23, the 0.18 pass):
     # the rebuilt stratified fit places the per-stratum posteriors at
     # 2.45-2.98 (fit-internal label unchanged; stage11e E3).
     ("G6 stratified noise posterior (M2)", ["2.45–2.98"]),
-    ("G7 band count P(<=9) (M1)", ["9.8 × 10⁻⁵"]),
+    # G7 baseline advanced 2026-10-18 (corrections #22/#23 + the 0.18 cold
+    # read): the fitted-cell band expectations are 30.4/29.1 in the
+    # corrected world; P(<=9) = 5.35e-6 / 1.37e-5.
+    ("G7 band count P(<=9) (M1)", ["5 × 10⁻⁶ and 1 × 10⁻⁵"]),
     ("G8 differential-noise decomposition (M3)", ["1.155", "1.126"]),
     # G9 baseline superseded 2026-09-03 (correction #21): the 1.77 floor is
     # WITHDRAWN with the calibrator; the gate now pins the withdrawal wording.
@@ -77,7 +82,10 @@ checks = [
      ["a floor of 1.77 was previously quoted",
       "The 1.77 mass-model floor fell with it"]),
     ("G10 R_chance span (m2)", ["7 × 10⁻⁶", "6 × 10⁻³"]),
-    ("G11 overshoot attribution (m3)", ["17 pairs there at the fitted cell"]),
+    # G11 baseline advanced 2026-10-18 (corrections #22/#23 + the 0.18 cold
+    # read): fitted-cell overshoot expectations 19.8/19.0.
+    ("G11 overshoot attribution (m3)", ["20 and 19 pairs there at the "
+                                        "fitted cell"]),
     ("G12 AQUAL field ratio (m7)", ["roughly 65%"]),
     # G13 baseline advanced 2026-10-18 (corrections #22/#23): the extended
     # noise-grid sensitivity band is 0.00-0.51 in the corrected world.

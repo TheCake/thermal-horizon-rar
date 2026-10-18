@@ -96,6 +96,37 @@ for law in ('simple', 'BE'):
         P(f'  [{law} {seed}] ' + '  '.join(rows))
 P('\n(sq node values 0.0/0.1/0.2/0.3; posterior shares in that order)')
 
+# ---- E4: clean-strata (M-DROP) read under the physical envelope ----
+# (added 2026-10-18 for the 0.18 Table-4 bracketing row: the fpm axis of
+# the rebuilt 9I/9J tables restricted to <= 1.8, shared-LNPI combiner,
+# strata Q1-Q3; the operative clean-strata row uses the full axis.)
+P('\nE4  clean-strata M-DROP under the physical envelope (fpm <= 1.8):')
+def marg13_env(ALL, LNPI, strata, fsl, ncell):
+    lnZ = np.zeros(13)
+    for ai in range(13):
+        S = LNPI[:, None, None, None].copy()
+        for qi in strata:
+            S = S + (logsumexp(ALL[ai, qi][:, :, fsl], axis=(2, 4))
+                     - math.log(ncell))
+        lnZ[ai] = logsumexp(S) - math.log(NC_SHR)
+    return lnZ
+for law in ('simple', 'BE'):
+    for seed in (31, 101):
+        zi = np.load(f'data/stage9i_tables_{seed}_{law}.npz')
+        zj = np.load(f'data/stage9j_tables_{seed}_{law}.npz')
+        ALL = np.concatenate([zi['STD'], zj['STDX']], axis=0)
+        A13 = np.concatenate([zi['A_FINE'], np.arange(0.7, 1.21, 0.1)])
+        for tag, fsl, nc in (('envelope fpm<=1.8', slice(0, 3), 3*4),
+                             ('full axis (check)', slice(None), 6*4)):
+            lnZ = marg13_env(ALL, zi['LNPI'], (0, 1, 2), fsl, nc)
+            w = np.exp(lnZ - logsumexp(lnZ))
+            am = float(np.sum(w*A13))
+            i5 = int(np.argmin(np.abs(A13-0.5)))
+            d05 = float(lnZ[i5] - lnZ[0])
+            dn = float(lnZ.max() - lnZ[0])
+            P(f'  [{law} {seed}] {tag}: a_marg={am:.3f} dN={dn:+.1f} '
+              f'lnZ(0.5)-lnZ(0)={d05:+.1f}')
+
 # ---- E3: per-stratum noise posteriors E[fpm] (rebuilt 9I tables) ----
 FPMV = np.array([1.2, 1.5, 1.8, 2.1, 2.4, 3.0])
 P('\nE3  per-stratum E[f_pm] (rebuilt tables; fit-internal label '
