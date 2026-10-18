@@ -3645,3 +3645,82 @@ conversion week (headline decision → mnras.cls LaTeX + cover letter
 + waiver email; naturalness read folds in at conversion). DR4
 pre-sign Fri/Sat 2026-10-03/04 IMMOVABLE (draft map to Grok
 first).**
+
+**THE GROK AUDIT + CORRECTIONS #22/#23 + ROUND 54 + THE P1 0.18 PASS
+(2026-10-10..18; the biggest correction arc in the program's record;
+read PREREG-FIX2223.md + LOG.md + the DIARY 2026-10-13 entry): the
+author ran an outside AI audit over the public repo; TWO real P1 code
+bugs confirmed by independent reproduction (calcs/reviewgrok_battery3.py)
+BEFORE any repair. #22 THE SELECTION WINDOW: the model used the retired
+escape form (2.978/sqrt(s) + 2*sqrt2*sigma_pool) where the catalog's
+construction cut is the CIRCULAR form -- corrected ceiling V0 = 2.106
+km/s kAU^0.5 + 2 sigma PER AXIS (A8/H4: the code's sig pool IS per-axis;
+CS 1.4142 -> 2.0), measured catalog edge statistic 1.00016 (wrong
+conventions 12.4/39.5); SEL_LEGACY=1 restores the retired form for
+identity gates only. #23 THE INTEGRATOR: fixed-step RK4 destroyed
+near-parabolic orbits -- pericenter-adaptive substepping (msub =
+ceil(150*(1-e)^-1.5/spo), cap 8192; ADAPT=0 legacy), e-ladder |dE/E| <=
+1e-4 through 0.995; conserves energy/shape NOT phase (~1.6 r_p at
+e=0.995 over 8 periods). Discipline: PREREG-FIX2223.md committed bars +
+claim maps B1-B5 BEFORE fix code; amendments A1-A8 each pre-quote;
+gates (stage11a) bit-exact identities + G-CONT-PM; EVERY resume key
+invalidated before rebuild (two no-op-rebuild traps caught); legacy
+lineage gates INVERTED in 9I/eread (must BREAK). ROUND 54 (fresh Opus,
+REVIEW-ROUND54-OPUS.md NEVER COMMIT; 981 lines) re-derived every
+load-bearing claim; every reviewer number re-verified in
+calcs/round54_gb.py before adoption; its own catch = the per-axis sigma
+(H4) adopted as A8 with measured impact |d alpha| <= 0.04, |d lnL| <=
+1.5, no re-verdict. REBUILT-WORLD VERDICTS (ledger rows
+bin-corr-operative/-extgrid/-phys, bin-11b-strata, bin-fix-fcomptrade,
+bin-7jg-corr, bin-7ka-corr, bin-7kb-corr, bin-11d-censuscurve,
+bin-7l-corr, bin-11c-arms, bin-anticook-corr, bin-11f-stratacomp,
+meth-fix2223): operative a = 0.52/0.59 @ +8.0/+8.8 five-node (~1/3 of
+pre-fix), extended 0.00-0.51 @ +0.0..+7.7, PHYS 0.54-0.80 @ +12..+21;
+all-strata alpha>=0.5 preference REVERSED (-4..-27); clean strata
+M-DROP 0.00-0.04, pooled exclusion 13-34 (per-stratum B1 bar NOT met,
+max -1.07, disclosed in-paper); THE FORK = the amplitude-companion
+trade (0.70-0.91 @ +27-32 at fcomp 0.10; ZERO at measured 0.35; D2
+31-37) -- the old multiplicity tension became kinematics-photometry
+COHERENCE (clean strata now REQUIRE fcomp 0.10-0.20, zero costs 24-36);
+the vt-only phantom RE-ATTRIBUTED as the window defect's signature
+(corrected window: channels AGREE); census (9,2) companion-fraction-
+conditional (reproduced only at fcomp 0.10: max joint P 0.068/0.038);
+median excess SHARPENS (R_N 1.009/1.019, excess +0.059-0.069 raw);
+Cookson separation ~1.1 sigma; removed subsample 0.4-0.8 @ +3-14;
+E[fpm] 2.45-2.98 fit-internal. CREDENCES FROZEN 53/8 through the arc
+by prereg -- the author adjudicates at the 0.18 read with the advisory
+(direction: binary leg down, galaxy untouched). P1 -> DRAFT 0.18
+(body rewritten in committed waves through d17eb7e; seal part 1 =
+17e8135: figures rebuilt+gated incl. the before/after-window Fig 4 and
+the trade panel Fig 3b -- the figure gates caught two stale pinned
+values in Sec 6.1/Table 4; 0.18 header entry; LEDGER surgery 16 flips +
+14 new rows, six-gate audit PASS 282 tokens + correction-arc banner;
+ALL NINE suites PASS with dated baseline advances; four long sentences
+split). THE 2026-10-18 CLASH SCAN (4 verified web agents): NOTHING
+SCOOPED (5th clean scan); DR4 date CONFIRMED 2026-12-02 w/ NSS + epoch
+astrometry day-one; Guerriero RUWE_lim 1.15 confirmed (MNRAS 548
+stag654); Boufourou protocol = Zenodo 10.5281/zenodo.22073431 (Aug 24,
+DRAFT v0.95, freeze announced pre-DR4; his corrected ms GitHub-only,
+arXiv still v1) -> Sec 9.4 wording matched ("pre-registered", not
+"frozen"); IN-WINDOW literature folded into P1 after my own primary
+reads: Saad & Ting 2026a v2 (gamma 1.00 +0.24/-0.19, OJAp; replaces
+1.12), Saad & Ting 2026b C3PO (OJAp 10-07; 8-15 m/s, 57 pairs,
+canonical a0 tension 1.5-2.5 sigma) added Sec 1 + 9.4, Cookson = MNRAS
+547 stag342; FOR P2 PASS: Alcock MNRAS 551 (2609.38796) = independent
+rising-a0(z) confirmation (gamma 0.78+-0.15, frozen-a0 excluded 5.3
+sigma) -- cite as corroboration; FOR F: Stiskalek/Desmond/Lavaux MNRAS
+546 (no local H0 anisotropy; flow-artifact = the 10Z lesson
+independently) + Haubner 2610.20718 (Apertif 568-gal HI RCs, the
+BIG-SPARC team's first data crack, 10-14) -- primary reads owed at
+those passes. REMAINING ON THE SEAL: the fresh cold read (adoptions)
+-> naturalness pass -> MNRAS re-render + cover-letter v2 re-check ->
+the author's read-through + CREDENCE CALL + Zenodo v1.5 -> MNRAS
+submission (+ waiver email). THEN: P2 0.18-wave pass (bootstrap row
+0.335 +0.344/-0.314 / 86% / P(c1>1/4)=0.61; 5m converged a0 + profile
+errors; 4s edge disclosure; 8S superseded-disclosed; Alcock; count ->
+twenty-three; G-SOL-7 advances again); DR4-CREDENCE-MAP re-anchor to
+the corrected world -> author 15-min pass -> Grok attack -> pre-sign
+(HARD DEADLINE 2026-12-02; propose the weekend 10-24/25). NEVER COMMIT
+additions: REVIEW-GROK-2026-10.md, REVIEW-ROUND54-OPUS.md; the audit
+source = C:\Users\hfili\Downloads\audit12_report.md. No pushes anywhere
+until the author's go.**
