@@ -3712,10 +3712,17 @@ sigma) -- cite as corroboration; FOR F: Stiskalek/Desmond/Lavaux MNRAS
 546 (no local H0 anisotropy; flow-artifact = the 10Z lesson
 independently) + Haubner 2610.20718 (Apertif 568-gal HI RCs, the
 BIG-SPARC team's first data crack, 10-14) -- primary reads owed at
-those passes. REMAINING ON THE SEAL: the fresh cold read (adoptions)
--> naturalness pass -> MNRAS re-render + cover-letter v2 re-check ->
-the author's read-through + CREDENCE CALL + Zenodo v1.5 -> MNRAS
-submission (+ waiver email). THEN: P2 0.18-wave pass (bootstrap row
+those passes. SEAL EXECUTED 2026-10-18 overnight (commits
+17e8135/b2ae388/7b1df7e; LOG entry of that date): cold read adopted
+(6 blocking incl. the fcomp CONVENTION pin face-value-0.35 vs
+effective-0.10-0.15, the Sec-8 stale-flood rebuild 26.2->30.4/29.1
+that two R40 gate needles had been PINNING, and the NEW stage11e E4
+clean-strata envelope row a 0.00-0.04 / exclusion 16-34 =
+noise-treatment-ROBUST); all nine suites PASS; abstract 250; MNRAS
+re-render 16 pp fidelity-gate word-identical; cover letter -> v3.
+REMAINING ON THE SEAL: the author's read-through + CREDENCE CALL +
+Zenodo v1.5 (needs a fresh colleague_package P1 render first) ->
+MNRAS submission (+ waiver email). THEN: P2 0.18-wave pass (bootstrap row
 0.335 +0.344/-0.314 / 86% / P(c1>1/4)=0.61; 5m converged a0 + profile
 errors; 4s edge disclosure; 8S superseded-disclosed; Alcock; count ->
 twenty-three; G-SOL-7 advances again); DR4-CREDENCE-MAP re-anchor to
