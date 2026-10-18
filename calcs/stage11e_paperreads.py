@@ -95,4 +95,27 @@ for law in ('simple', 'BE'):
                         + f' (mode {SQV[int(np.argmax(w))]})')
         P(f'  [{law} {seed}] ' + '  '.join(rows))
 P('\n(sq node values 0.0/0.1/0.2/0.3; posterior shares in that order)')
+
+# ---- E3: per-stratum noise posteriors E[fpm] (rebuilt 9I tables) ----
+FPMV = np.array([1.2, 1.5, 1.8, 2.1, 2.4, 3.0])
+P('\nE3  per-stratum E[f_pm] (rebuilt tables; fit-internal label '
+  'unchanged):')
+for law in ('simple', 'BE'):
+    for seed in (31, 101):
+        zi = np.load(f'data/stage9i_tables_{seed}_{law}.npz')
+        zj = np.load(f'data/stage9j_tables_{seed}_{law}.npz')
+        ALL = np.concatenate([zi['STD'], zj['STDX']], axis=0)
+        LNPI = zi['LNPI']
+        rows = []
+        for q in range(4):
+            lnZ = np.full(6, -np.inf)
+            for pi in range(6):
+                S = LNPI[:, None, None, None] + \
+                    (logsumexp(ALL[:, q][:, :, :, pi:pi+1, :, :, :],
+                               axis=(0, 3, 5)) - math.log(4))
+                lnZ[pi] = logsumexp(S) - math.log(NC_SHR)
+            w = np.exp(lnZ - logsumexp(lnZ))
+            rows.append(float(np.sum(w*FPMV)))
+        P(f'  [{law} {seed}] E[f_pm] by quartile: '
+          + ' '.join(f'Q{q+1}:{v:.2f}' for q, v in enumerate(rows)))
 OUT.close()

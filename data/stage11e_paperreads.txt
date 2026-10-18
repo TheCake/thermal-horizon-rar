@@ -1,4 +1,4 @@
-stage11e paper reads -- 2026-10-14 17:48
+stage11e paper reads -- 2026-10-14 17:54
 
 E1  PHYS-envelope row (photow3 cubes, fpm axis restricted to <=1.8):
   [simple 31] PHYS: a_marg=0.54 dN=+12.4 P(fpm|<=1.8)=[0.9, 0.09, 0.01]
@@ -13,3 +13,9 @@ E2  per-stratum width posteriors P(sq) (rebuilt 9I STD, per-stratum read at the 
   [BE 101] Q1: 0.98/0.02/0.00/0.00 (mode 0.0)  Q2: 0.88/0.12/0.00/0.00 (mode 0.0)  Q3: 0.93/0.07/0.00/0.00 (mode 0.0)  Q4: 0.04/0.96/0.00/0.00 (mode 0.1)
 
 (sq node values 0.0/0.1/0.2/0.3; posterior shares in that order)
+
+E3  per-stratum E[f_pm] (rebuilt tables; fit-internal label unchanged):
+  [simple 31] E[f_pm] by quartile: Q1:2.98 Q2:2.78 Q3:2.80 Q4:2.84
+  [simple 101] E[f_pm] by quartile: Q1:2.96 Q2:2.45 Q3:2.86 Q4:2.73
+  [BE 31] E[f_pm] by quartile: Q1:2.97 Q2:2.46 Q3:2.85 Q4:2.85
+  [BE 101] E[f_pm] by quartile: Q1:2.97 Q2:2.57 Q3:2.82 Q4:2.78

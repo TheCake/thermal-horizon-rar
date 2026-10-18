@@ -54,6 +54,20 @@ PRIMARY_READ = {
         "channel (magnitude-only observable, Sec 6 DR4 protocol included); "
         "no q-distribution measurement; no explicit cancellation formula."
     ),
+    # 2026-10-18 addition (the 0.18 pre-submission scan): Saad & Ting's
+    # C3PO differential-RV test added to Sec 1 + Sec 9.4.
+    "2512.19652": (
+        "Saad & Ting 2026b, OJAp 9 (published 2026-10-07; v1 2025-12-22, "
+        "v3 2026-10-06) -- abs page fetched in-session 2026-10-18. Deciding "
+        "lines (abstract, verbatim): precisions of '~8-15 m/s per binary "
+        "pair, a ~10-100x improvement (median ~24x) over Gaia DR3'; 85 "
+        "wide binaries measured, 'retain 57 gravitationally bound systems'; "
+        "'the canonical value is excluded at 2.5 sigma' (simple form, b=1) "
+        "and 'the exclusion is at 1.5 sigma' (standard form, b=2); caveat: "
+        "'systematic uncertainties in the external field effect treatment, "
+        "particularly in the transition regime, may affect these "
+        "conclusions.' Engaged with the estimator non-conversion rule."
+    ),
     # 2026-08-24 addition (SOL round): Penoyre reference introduced by the
     # draft-0.8 Sec-5.3 rewrite after the wobble-law primary-source audit.
     "2111.10380": (

@@ -74,7 +74,10 @@ gate("G-SOL-6", "requires a choice of horizon, and we use the instantaneous Hubb
      and "not a theorem of the original construction" in P2)
 
 # G-SOL-7 baseline advanced 2026-09-03 (correction #21): count = twenty-one.
-gate("G-SOL-7", "twenty-one are on record" in P1
+# Advanced again 2026-10-18 (corrections #22/#23, the P1 0.18 pass): P1 now
+# carries twenty-three; P2 stays at twenty-one until its own 0.18-wave pass
+# (this gate advances again there).
+gate("G-SOL-7", "twenty-three are on record" in P1
      and "The program logged twenty-one corrections" in P2
      and "Twenty-one corrections logged during the program" in P2
      and "nineteen" not in P1.lower() and "nineteen" not in P2.lower())

@@ -105,7 +105,9 @@ CHECKS = [
     ('bin-7j-completeness', 'C(companion) = 0.410',
      'data/stage7j_completeness.txt'),
     ('bin-7j-marginal',     '==> COMPANION-WIN', 'data/stage7j_verdict.txt'),
-    ('bin-7j-marginal',     'a_marg=0.00', 'data/stage7j_full_photo.txt'),
+    # (the photo OUT file was rebuilt under corrections #22/#23 and now ends
+    #  in the required A6 legacy-comparator ABORT; the pre-fix value is
+    #  archived via git -- no on-disk token for the superseded row)
     ('bin-7j-rawcond',      '-1034.4', 'data/stage7j_diag.txt'),
     ('bin-7j-lowend',       'a_marg=0.37', 'data/stage7j_lowend.txt'),
     ('bin-7j-lowend',       'lit-prior marg: a_marg=0.39',
@@ -127,8 +129,9 @@ CHECKS = [
     ('bin-7jz-width', 'a_marg=0.74', 'data/stage7jz_read_lit.txt'),
     ('bin-7jz-width', 'AMBIGUOUS-CARRIED (LIT-CONDITIONAL)',
      'data/stage7jz_read_lit.txt'),
-    ('bin-7jg-gamma', 'ABSORBER-LEVEL SEPARATION', 'data/stage7jg_read.txt'),
-    ('bin-7jg-gamma', 'SEPARATION-CONFIRMED (alpha grade; M3(simple))',
+    ('bin-7jg-corr', 'ABSORBER-LEVEL SEPARATION (M4 only)',
+     'data/stage7jg_read.txt'),
+    ('bin-7jg-corr', '[simple 31 vt sq0] a_marg=0.57 dN=+16.7',
      'data/stage7jg_read.txt'),
     ('bin-7j-sqclose', 'S1 mean anchor strain = 0.0',
      'data/stage7j_sqclose.txt'),
@@ -143,10 +146,44 @@ CHECKS = [
     ('bin-7jz-qshape', 'twin t=5: dlnL=+0.0, f=0.124',
      'data/stage7jz2c_cert.txt'),
     ('bin-7jz-qshape', 'flat: dlnL=-162.0', 'data/stage7jz2c_cert.txt'),
-    ('bin-7jz-anchored', 'VERDICT @ LANDED-CONV: AMBIGUOUS-CARRIED',
+    ('bin-corr-operative', 'VERDICT @ LANDED-CONV: AMBIGUOUS-CARRIED',
      'data/stage7jz_read.txt'),
-    ('bin-7jz5-earm', 'D3-EXT STILL-RIDING', 'data/stage7jz5_eread.txt'),
-    ('bin-7jz5-earm', 'P(fpm=3.0)=0.97', 'data/stage7jz5_eread.txt'),
+    ('bin-corr-operative', 'simple seed-mean @ LANDED-CONV: a_marg=0.52 '
+     'dN=+8.0', 'data/stage7jz_read.txt'),
+    ('bin-corr-operative', 'BE seed-mean @ LANDED-CONV: a_marg=0.59 dN=+8.8',
+     'data/stage7jz_read.txt'),
+    ('bin-corr-extgrid', 'D3-EXT STILL-RIDING', 'data/stage7jz5_eread.txt'),
+    ('bin-corr-extgrid', 'EXT: a_marg=0.51 dN=+7.7',
+     'data/stage7jz5_eread.txt'),
+    ('bin-corr-extgrid', 'GATES: GE0 lineage-BREAK ALL PASS',
+     'data/stage7jz5_eread.txt'),
+    ('bin-corr-phys', '[simple 31] PHYS: a_marg=0.54 dN=+12.4',
+     'data/stage11e_paperreads.txt'),
+    ('bin-corr-phys', '[BE 101] PHYS: a_marg=0.80 dN=+20.9',
+     'data/stage11e_paperreads.txt'),
+    ('bin-11b-strata', 'B1 MAP CELL: NOT EXCLUDED at bar (max -1.07)',
+     'data/stage11b_r1read.txt'),
+    ('bin-11b-strata', '[simple 101] new shared   -26.58',
+     'data/stage11b_r1read.txt'),
+    ('bin-fix-fcomptrade', 'operative fcomp-pinned table (CS = 2.0 cubes)',
+     'data/paper1_figs.txt'),
+    ('bin-fix-fcomptrade', '0.10:0.82/+30.2', 'data/paper1_figs.txt'),
+    ('bin-11d-censuscurve', 'COMPANION-FRACTION-CONDITIONAL',
+     'data/stage11d_censuscurve.txt'),
+    ('bin-11d-censuscurve', 'fcomp = 0.10: seed31 6.808e-02',
+     'data/stage11d_censuscurve.txt'),
+    ('bin-11c-arms', '[fixb 31 simple] a_marg=0.75 dN=+21.3',
+     'data/stage11c_armread.txt'),
+    ('bin-11c-arms', 'fixa: B5 comparator max P(fpm=3.0) = 0.000 -> '
+     'SKY-PINNING-REAL', 'data/stage11c_armread.txt'),
+    ('bin-anticook-corr', 'PROF anticook seed 31 simple: a_hat=0.42 '
+     '(interior=True), dN=+6.3', 'data/stage7j_rb_anticook31.txt'),
+    ('bin-11f-stratacomp', 'F3 independent per-stratum rates vs one shared '
+     'rate (profiled): gain = +100.5', 'data/stage11f_stratacomp.txt'),
+    ('meth-fix2223', 'STAGE11A VERIFY: ALL PASS',
+     'data/stage11a_fixgates.txt'),
+    ('meth-fix2223', 'G-EN: PASS median+p99 |dE/E| <= 1e-4, unbound = 0, '
+     'through e=0.995', 'data/stage11a_fixgates.txt'),
     ('bin-7jz5-arms', 'ARM A: ARM-PASS', 'data/stage7jz5_armread.txt'),
     ('bin-7jz5-arms', 'CHASE-UNEXPLAINED', 'data/stage7jz5_armread.txt'),
     ('bin-7jz6-widthshape', 'UNRESOLVED-CARRIED', 'data/stage7jz6_read.txt'),
@@ -155,16 +192,18 @@ CHECKS = [
     ('bin-7jz6-widthshape', 'a_marg=0.80 dN=+35.2',
      'data/stage7jz6_read.txt'),
     ('bin-7jz6-xchg', '==> INFORMATIVE', 'data/stage7jz6_read.txt'),
-    ('bin-7ka-median', 'GRAY; unabsorbed excess = +0.045',
+    ('bin-7ka-corr', 'MEDIAN-SURVIVES; unabsorbed excess = +0.069',
      'data/stage7ka_median.txt'),
-    ('bin-7ka-median', 'G0-iv interior scale-free control (3-6 / 1-2 '
-     'kAU): R = 1.005', 'data/stage7ka_median.txt'),
-    ('bin-7kb-census', 'P(<=2 obs | mu) = 7.07e-06',
+    ('bin-7ka-corr', 'R = 1.006 nat / 1.009 reweighted',
+     'data/stage7ka_median.txt'),
+    ('bin-7kb-corr', 'P(<=2 obs | mu) = 5.32e-07',
      'data/stage7kb_census.txt'),
-    ('bin-7kb-census', 'observed overshoot [1.67, 2.2) at gamma>=75: 2',
+    ('bin-7kb-corr', 'observed overshoot [1.67, 2.2) at gamma>=75: 2',
      'data/stage7kb_census.txt'),
-    ('bin-7l-cookson', 'data step (cook mask, vt<2.5, r/rM (1.0, 3.1)/'
+    ('bin-7l-corr', 'data step (cook mask, vt<2.5, r/rM (1.0, 3.1)/'
      '(0.05, 0.5)) = 0.985', 'data/stage7l_step.txt'),
+    ('bin-7l-corr', 'boost-BE     alpha=0.5: step = 1.075',
+     'data/stage7l_step.txt'),
     ('bin-7l-cookson', 'L1 d_op=3.2 -> CONSISTENT',
      'data/stage7l_read.txt'),
     ('bin-7jz7-twinforce', 'FIFTH-MOVE-ALIVE (MATERIAL) (dead-count 0/4, '
@@ -435,10 +474,7 @@ CHECKS = [
      'their stage-of-record values', 'data/stage9h_manifest.txt'),
     ('prog-9h-manifest', 'live = 14071  record = 14071  -> PASS',
      'data/stage9h_manifest.txt'),
-    ('bin-9i-finealpha', 'GATES: G9I-0 4/4, G9I-1, G9I-2 4/4, '
-     'G9I-3 4/4 - ALL PASS', 'data/stage9i_finealpha.txt'),
-    ('bin-9i-finealpha', 'I-bars: POWER-FAIL rows 0/4; '
-     'SMALL-ALPHA rows 3/4; NEWTON-FLAT rows 2/4',
+    ('bin-9i-finealpha', 'G9I-0 lineage bit-identity: d(a=0.0) = 3.18e+02',
      'data/stage9i_finealpha.txt'),
     ('bin-9j-stdext', 'GATES: G9J-0 4/4, G9J-1, G9J-2 4/4 - ALL '
      'PASS', 'data/stage9j_stdext.txt'),
@@ -877,6 +913,35 @@ say('The 6R/6T triangulation (three independent exclusions force the two-factor'
 say('grammar): local-resolution running alone = binary-dead (RESN); pointwise')
 say('ambient weighting alone = binary-dead (drive-weighted); local quantumness x')
 say('ambient classicality = the only structure passing both systems (AMB).')
+say('')
+say('CORRECTION-ARC BANNER (corrections #22/#23, 2026-10-10..13;')
+say('PREREG-FIX2223.md; round 54; meth-fix2223): every BIN and A0 number')
+say('in the table and banners above was measured under the PRE-CORRECTION')
+say('selection window (the retired escape-speed form) and the fixed-step')
+say('integrator.  The corrected-window operative binary verdict')
+say('(bin-corr-operative / -extgrid / -phys): a = 0.52/0.59 at +8.0/+8.8')
+say('on the five-node noise grid, 0.00-0.51 at +0.0..+7.7 extended (one')
+say('simple realization exactly zero), 0.54-0.80 at +12..+21 inside the')
+say('physical error envelope - AMBIGUOUS-CARRIED, roughly a third of the')
+say('pre-correction preference.  Quality strata (bin-11b-strata): the')
+say('clean quartiles prefer zero amplitude (M-DROP 0.000-0.036), pooled')
+say('alpha >= 0.5 excluded by 13-34, and the all-strata preference for')
+say('alpha >= 0.5 REVERSES (-4..-27) - the pre-fix "+9.4-class" object is')
+say('gone.  The fit\'s central structure is the amplitude-companion trade')
+say('(bin-fix-fcomptrade): 0.70-0.91 at +27..+32 pinned one grid step')
+say('below the fitted fraction, exactly zero at the measured 0.35.  The')
+say('vt-only phantom is RE-ATTRIBUTED as the window defect\'s signature')
+say('(bin-7jg-corr: channels agree under the corrected window).  The')
+say('census pair is companion-fraction-conditional (bin-7kb-corr +')
+say('bin-11d-censuscurve); the median excess SHARPENS (bin-7ka-corr,')
+say('+0.059..+0.069); the Cookson separation drops to ~1.1 sigma')
+say('(bin-7l-corr); the removed subsample reads 0.4-0.8 at +3..+14')
+say('(bin-anticook-corr).  "NEWTON FUNCTION-ROBUSTLY DEAD" and every')
+say('fenced BIN/A0 grade above are pre-correction history; the 16-function')
+say('degeneracy (+/-8 lnL) is the durable 7J-d content.  Injection arms')
+say('re-validated at the corrected window (bin-11c-arms).  Credences were')
+say('FROZEN 53/8 through the arc by pre-registration; adjudication is the')
+say('author\'s with the round-54 advisory on file.')
 
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, 'w', encoding='utf-8').write('\n'.join(L) + '\n')

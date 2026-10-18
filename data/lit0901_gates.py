@@ -58,7 +58,12 @@ gate("G5", "Rostami, Rezazadeh & Rostampour" in P3 and "arXiv:2511.05632" in P3
 # Sec 4.2/6.1/6.3/7 additions, Sec 9.4 round-9 primary-file fixes).
 # G6 baseline advanced again 2026-09-29 second pass (P1 0.17:
 # cold-read adoptions -- three cross-consistency fixes + wording).
-gate("G6", "*Draft 0.17 (2026-09-29" in P1 and "Draft 0.16 (2026-09-29" in P1
+# G6 baseline advanced again 2026-10-18 (P1 0.18: corrections #22/#23 --
+# the selection-window and integrator repair, full model-side rebuild,
+# round 54; body, tables, figures, and conclusions rewritten to the
+# corrected world; literature deltas folded in).
+gate("G6", "*Draft 0.18 (2026-10-18)" in P1
+     and "Draft 0.17 (2026-09-29" in P1 and "Draft 0.16 (2026-09-29" in P1
      and "Draft 0.15 (2026-09-28" in P1
      and "Draft 0.14 (2026-09-28)" in P1
      and "Draft 0.13 (2026-09-18)" in P1

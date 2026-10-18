@@ -65,7 +65,10 @@ checks = [
     ("G3 fitted-cell band expectation (M1)", ["26.2"]),
     ("G4 model-light Q1 boost (M3)", ["1.1216"]),
     ("G5 model population size (M4)", ["5 × 10⁵"]),
-    ("G6 stratified noise posterior (M2)", ["1.97–2.25"]),
+    # G6 baseline advanced 2026-10-18 (corrections #22/#23, the 0.18 pass):
+    # the rebuilt stratified fit places the per-stratum posteriors at
+    # 2.45-2.98 (fit-internal label unchanged; stage11e E3).
+    ("G6 stratified noise posterior (M2)", ["2.45–2.98"]),
     ("G7 band count P(<=9) (M1)", ["9.8 × 10⁻⁵"]),
     ("G8 differential-noise decomposition (M3)", ["1.155", "1.126"]),
     # G9 baseline superseded 2026-09-03 (correction #21): the 1.77 floor is
@@ -76,7 +79,9 @@ checks = [
     ("G10 R_chance span (m2)", ["7 × 10⁻⁶", "6 × 10⁻³"]),
     ("G11 overshoot attribution (m3)", ["17 pairs there at the fitted cell"]),
     ("G12 AQUAL field ratio (m7)", ["roughly 65%"]),
-    ("G13 sensitivity band endpoint (m8)", ["0.67–0.74"]),
+    # G13 baseline advanced 2026-10-18 (corrections #22/#23): the extended
+    # noise-grid sensitivity band is 0.00-0.51 in the corrected world.
+    ("G13 sensitivity band endpoint (m8)", ["0.00–0.51"]),
     ("G14 Q1 width value (m10)", ["0.03"]),
     ("G15 heavy-tail class bound (m21)", ["2.7 against the nine"]),
     ("G16 spectroscopic coverage (m20)", ["three of the twenty-two"]),
@@ -120,14 +125,25 @@ SITES = {
     "Table 4 row": [ln for ln in LINES if ln.startswith("| clean strata (Q1–Q3)")][0],
     "Conclusions 5": [ln for ln in LINES if ln.startswith("5. After quality stratification")][0],
 }
+# G26 baseline advanced 2026-10-18 (corrections #22/#23, the 0.18 pass): the
+# alpha sector is now the clean-strata exclusion PLUS the amplitude-companion
+# trade; the pre-correction allowed/interior-lean grammar (0.3-0.5 / 0.1-0.3)
+# is retired with the defective-window world. Each site must carry its
+# exclusion form, the 13-34 magnitude, and (where the site states the full
+# sector) the trade clause.
+SITES26 = {
+    "abstract": ["half the galactic calibration", "13–34", "0.7–0.9",
+                 "companion"],
+    "S1 introduction": ["α ≥ 0.5", "13–34", "0.7–0.9", "companion"],
+    "S6.3 fine scan + closing": ["at or above 0.5", "13 to 34", "0.10–0.20",
+                                 "companion"],
+    "Table 4 row": ["α ≥ 0.5 excluded", "13–34"],
+    "Conclusions 5": ["α ≥ 0.5", "13–34", "0.7–0.9", "companion fraction"],
+}
 for label, chunk in SITES.items():
-    has_excl = ("α ≥ 0.5" in chunk) or ("amplitudes α ≥ 0.5" in chunk)
-    has_allow = "0.3–0.5" in chunk
-    has_interior = "0.1–0.3" in chunk
-    conditioned = any(w in chunk for w in ("low-conversion", "dissolves", "prior"))
-    gate(f"G26 alpha sector consistent [{label}]",
-         has_excl and has_allow and has_interior and conditioned,
-         f"excl={has_excl} allow={has_allow} interior={has_interior} conditioned={conditioned}")
+    missing = [n for n in SITES26[label] if n not in chunk]
+    gate(f"G26 alpha sector consistent [{label}]", not missing,
+         "missing: " + ", ".join(missing) if missing else "ok")
 
 gate("G27 retired flat wording absent",
      "allow, and mildly prefer" not in TXT, "the round-13 re-grade wording")
