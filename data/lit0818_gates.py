@@ -165,6 +165,13 @@ def abstract_of(text):
     return text[i:j]
 
 
+# advanced 2026-10-30 (dated note; the comparison logic is unchanged): P2 0.12
+# changes its abstract intentionally -- positivity 89–96% -> 86–96% and
+# bootstrap 0.4 -> 0.3–0.4 (the converged 4z bootstrap, commit 54ae4ad), a0
+# 1.04 -> 1.05 (the converged 5m fits, commit 65ebdc0), plus the
+# Planck-to-SH0ES clause with two word-count-neutral trims. Because this gate
+# compares to git HEAD, it reports FAIL for paper2 until that draft is
+# committed and PASS from the commit onward; no 2026-08-18 number changed.
 for label, cur, rel in [("paper2", p2, "papers/paper2_rar_coefficients.md"),
                         ("paper3", p3, "papers/paper3_mechanism.md")]:
     head = git_show(rel)

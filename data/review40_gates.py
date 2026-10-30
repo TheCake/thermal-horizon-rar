@@ -64,7 +64,9 @@ gate("G2 no prose sentence >= 70 words", max(lens) < 70,
 checks = [
     # G3 baseline advanced 2026-10-18 (corrections #22/#23): the corrected
     # fitted-cell band expectations are 30.4 and 29.1.
-    ("G3 fitted-cell band expectation (M1)", ["30.4 and 29.1"]),
+    # advanced 2026-10-30 (correction #24, stage11g): matched s >= 6 kAU
+    # expectation 4.2-4.3 band pairs; the 30.4/29.1 were all-separation.
+    ("G3 fitted-cell band expectation (M1)", ["4.2–4.3 band pairs"]),
     ("G4 model-light Q1 boost (M3)", ["1.1216"]),
     ("G5 model population size (M4)", ["5 × 10⁵"]),
     # G6 baseline advanced 2026-10-18 (corrections #22/#23, the 0.18 pass):
@@ -74,7 +76,9 @@ checks = [
     # G7 baseline advanced 2026-10-18 (corrections #22/#23 + the 0.18 cold
     # read): the fitted-cell band expectations are 30.4/29.1 in the
     # corrected world; P(<=9) = 5.35e-6 / 1.37e-5.
-    ("G7 band count P(<=9) (M1)", ["5 × 10⁻⁶ and 1 × 10⁻⁵"]),
+    # advanced 2026-10-30 (correction #24): the matched statistic is an
+    # EXCESS, P(>=9) = 0.027-0.033; the deficit probabilities are retired.
+    ("G7 band count P(>=9) (M1)", ["0.027–0.033"]),
     ("G8 differential-noise decomposition (M3)", ["1.155", "1.126"]),
     # G9 baseline superseded 2026-09-03 (correction #21): the 1.77 floor is
     # WITHDRAWN with the calibrator; the gate now pins the withdrawal wording.
@@ -84,14 +88,16 @@ checks = [
     ("G10 R_chance span (m2)", ["7 × 10⁻⁶", "6 × 10⁻³"]),
     # G11 baseline advanced 2026-10-18 (corrections #22/#23 + the 0.18 cold
     # read): fitted-cell overshoot expectations 19.8/19.0.
-    ("G11 overshoot attribution (m3)", ["20 and 19 pairs there at the "
-                                        "fitted cell"]),
+    # advanced 2026-10-30 (correction #24): matched overshoot 3.4-3.5 vs 2.
+    ("G11 overshoot attribution (m3)", ["3.4–3.5 overshoot pairs"]),
     ("G12 AQUAL field ratio (m7)", ["roughly 65%"]),
     # G13 baseline advanced 2026-10-18 (corrections #22/#23): the extended
     # noise-grid sensitivity band is 0.00-0.51 in the corrected world.
     ("G13 sensitivity band endpoint (m8)", ["0.00–0.51"]),
     ("G14 Q1 width value (m10)", ["0.03"]),
-    ("G15 heavy-tail class bound (m21)", ["2.7 against the nine"]),
+    # advanced 2026-10-30 (correction #24): the adversarial-campaign census
+    # legs share the retracted summation and are labelled, not re-run.
+    ("G15 heavy-tail class bound (m21)", ["census legs are not re-run"]),
     ("G16 spectroscopic coverage (m20)", ["three of the twenty-two"]),
     ("G17 NSS coverage disclosure (m19)", ["Seven of the nine"]),
     ("G18 secular-mixing staleness item (m22)", ["−0.90", "stage10o_p15erode.py"]),

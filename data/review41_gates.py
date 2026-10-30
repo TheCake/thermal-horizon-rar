@@ -63,7 +63,11 @@ gate('G2 no sentence >= 70 words', not long_sent,
      % (len(sentences), counts[:3], long_sent))
 
 # ---------------------------------------------------------------- G3 strings
-required = ['17.6', '3.4', '2403.09555', '2604.22613', '0.735', '0.700',
+# advanced 2026-10-30: the hierarchical P(c1 > 1/4) reads 0.61 (was 0.700) after
+# the 4z galaxy bootstrap was iterated to convergence (commit 54ae4ad; P2 0.12);
+# the needle is phrase-level because '0.61' is a substring of the unchanged '0.617'.
+required = ['17.6', '3.4', '2403.09555', '2604.22613', '0.735',
+            'and 0.61 under the hierarchical one',
             '0.647', '0.617', 'Vokrouhl', 'Ciocan']
 missing = [r for r in required if r not in TEXT]
 window_ok = ('0.21, 0.52' in TEXT) or ('0.21–0.52' in TEXT) \

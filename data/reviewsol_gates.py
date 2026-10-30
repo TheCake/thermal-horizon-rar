@@ -61,10 +61,14 @@ gate("G-SOL-4", "failed its null injection" in P1
      and "the effective pair-level velocity errors are at least 2.1 times" not in P1)
 
 # G-SOL-5: all four P2 sites
-gate("G-SOL-5", "zero excluded at profile grade; bootstrap positivity 89–96%" in P2      # abstract
+# advanced 2026-10-30: the hierarchical galaxy bootstrap now iterates each
+# replicate to convergence (stage4z_hierc1.py, commit 54ae4ad; was a hard
+# two-round truncation), so positivity reads 86.0% (was 89.0%) at the abstract
+# and Figure 2 sites of P2 0.12; the two-grade wording itself is unchanged.
+gate("G-SOL-5", "zero excluded at profile grade; bootstrap positivity 86–96%" in P2      # abstract
      and "excluded at profile grade (see text)" in P2                                    # table 2
      and "at the conservative grade zero is disfavored, not excluded" in P2              # prose
-     and "Zero is excluded at profile grade in both treatments (bootstrap positivity 95.5% and 89.0%)" in P2  # fig 2
+     and "Zero is excluded at profile grade in both treatments (bootstrap positivity 95.5% and 86.0%)" in P2  # fig 2
      and "excluded in every treatment" not in P2
      and "excluded in each row" not in P2
      and "zero excluded everywhere" not in P2)
@@ -77,9 +81,12 @@ gate("G-SOL-6", "requires a choice of horizon, and we use the instantaneous Hubb
 # Advanced again 2026-10-18 (corrections #22/#23, the P1 0.18 pass): P1 now
 # carries twenty-three; P2 stays at twenty-one until its own 0.18-wave pass
 # (this gate advances again there).
-gate("G-SOL-7", "twenty-three are on record" in P1
-     and "The program logged twenty-one corrections" in P2
-     and "Twenty-one corrections logged during the program" in P2
+# advanced 2026-10-30: P2 0.12 (the 0.18-wave pass) absorbs corrections #22/#23
+# -> P2 now carries twenty-three at both sites, matching P1.
+# advanced 2026-10-30 (correction #24): both papers carry twenty-four.
+gate("G-SOL-7", "twenty-four are on record" in P1
+     and "The program logged twenty-four corrections" in P2
+     and "Twenty-four corrections logged during the program" in P2
      and "nineteen" not in P1.lower() and "nineteen" not in P2.lower())
 
 # G-SOL-8

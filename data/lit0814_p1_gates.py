@@ -25,6 +25,21 @@ PAPER = ROOT / "papers" / "paper1_wide_binaries.md"
 # Primary reads performed 2026-08-14 (abstract and/or full text fetched from the
 # source; the deciding line was quoted and checked, not taken from a search snippet).
 PRIMARY_READ = {
+    # 2026-10-30 additions (the revision day, P1 0.19): both abstract pages
+    # fetched verbatim by a web-fetch agent and re-read in the main session.
+    "2610.28220": (
+        "Pasquini et al. 2026b, arXiv:2610.28220 (Orbital parameters for 65 wide "
+        "binary systems) -- primary-read 2026-10-30. Deciding content: 44 + 26 "
+        "systems, bound Newtonian solutions for 65, four unfit pairs already "
+        "identified as likely disrupted, one young-association member; no "
+        "velocity excess in the 28 systems below 1e-9 m/s^2; boost gamma 0.95-1.05 (1 sigma)."
+    ),
+    "2610.40388": (
+        "Chae 2026, arXiv:2610.40388 (On the proper 3D modeling of orbits) -- "
+        "primary-read 2026-10-30. Deciding content: the explicit-a Bayesian MCMC "
+        "is fully equivalent to the implicit-a algorithm on the 36-binary sample; "
+        "the recent Newtonian claim may follow from arbitrarily enlarged errors (hedged)."
+    ),
     # 2026-09-03 additions (correction #21 citation audit): the corrected
     # sources for the single-star underestimation bracket, replacing the
     # Lindegren miscitation (that paper says the opposite).
