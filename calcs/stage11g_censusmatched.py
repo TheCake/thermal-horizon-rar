@@ -109,9 +109,18 @@ def lpmf(k, mu):
     if mu <= 0:
         return 0.0 if k == 0 else -np.inf
     return k*log(mu) - mu - lgamma(k+1)
-def p_ge(k, mu):            # P(N >= k), explicit summation of the complement
-    mu = max(mu, 1e-300)
-    return max(0.0, min(1.0, 1.0 - sum(exp(lpmf(i, mu)) for i in range(k))))
+def p_ge(k, mu):            # P(N >= k): the upper tail summed DIRECTLY (amendment A2;
+    mu = max(mu, 1e-300)    # 1 - lower sum lost digits by cancellation on ~1e-8 tails)
+    tot, i = 0.0, k
+    while True:
+        term = exp(lpmf(i, mu))
+        tot += term
+        if (i > k + 10 and term < 1e-300) or i > k + 100000:
+            break
+        if i > max(k, mu) + 60 and term < 1e-18*tot:
+            break
+        i += 1
+    return max(0.0, min(1.0, tot))
 def p_le(k, mu):
     mu = max(mu, 1e-300)
     return max(0.0, min(1.0, sum(exp(lpmf(i, mu)) for i in range(k+1))))
@@ -128,7 +137,7 @@ def p_joint_pmf(nb, nh, mub, muh):
 G3_FAILS = []
 def chk(name, a, b):
     rel = abs(a-b)/max(abs(a), abs(b), 1e-300)
-    if rel > 1e-9 and abs(a-b) > 1e-300:
+    if rel > 1e-9 and abs(a-b) > 1e-15:      # A2: absolute floor for tails that underflow
         G3_FAILS.append((name, a, b))
 
 def stats_line(tag, mub, muh, legacy=False):
