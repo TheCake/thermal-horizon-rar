@@ -616,6 +616,10 @@ CHECKS = [
      'data/stage10g_collective.txt'),
     ('mech-10g-collective', 'STRIKE AFFIRMED',
      'data/stage10g_addendum.txt'),
+    ('bin-11g-censusmatched', 'mu_band   4.33 mu_hi   3.51',
+     'data/stage11g_censusmatched.txt'),
+    ('bin-11g-censusmatched', 'LETTER: M-LEAN',
+     'data/stage11g_censusmatched.txt'),
 ]
 g5bad = []
 for rid, tok, f in CHECKS:
@@ -942,6 +946,14 @@ say('degeneracy (+/-8 lnL) is the durable 7J-d content.  Injection arms')
 say('re-validated at the corrected window (bin-11c-arms).  Credences were')
 say('FROZEN 53/8 through the arc by pre-registration; adjudication is the')
 say('author\'s with the round-54 advisory on file.')
+say('')
+say('CORRECTION #24 (2026-10-30, PREREG-FIX24.md; bin-11g-censusmatched): the')
+say('census statements above (bin-7kb-corr, bin-11d-censuscurve, 7J-z8 and the')
+say('8-series census legs) compared a wide-only count (s >= 6 kAU) with an')
+say('all-separation model expectation and are RETRACTED/CO-QUOTED; matched, the')
+say('fitted Newton cell expects 4.16-4.33 band pairs vs 9 (P(>=9) 0.03) and 3.35-3.51')
+say('overshoot pairs vs 2 (P(<=2) 0.32-0.35): a mild band excess, no termination')
+say('anomaly, companion-conditional in the direction opposite to the amplitude trade.')
 
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, 'w', encoding='utf-8').write('\n'.join(L) + '\n')

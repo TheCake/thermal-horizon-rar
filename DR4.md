@@ -318,6 +318,9 @@ serve.
 
 ### 5.4 Test 4 — the perpendicular ceiling census
 
+> **Annotation 2026-10-30 (correction #24; PREREG-FIX24.md, stage11g).** The (band, cliff) pair statistic this section inherited from 7K-b compared a wide-only count (s ≥ 6 kAU; 9 and 2) with a model expectation summed over all four separation bins (86-86% / 83-83% of it from the excluded bins) and is RETRACTED. The DR4 test statistic is the matched one: the band count at s ≥ 6 kAU against the fitted model's expectation over the same range under the DR4 error model, with the overshoot count as a co-read. In EDR3 the fitted Newtonian cell expects 4.16-4.33 band pairs (observed 9, P(≥9) = 0.03) and 3.35-3.51 overshoot pairs (observed 2, P(≤2) = 0.32-0.35): a mild excess, no termination anomaly, companion-conditional in the direction OPPOSITE to the amplitude trade (fewer companions → a larger excess). The 'band/cliff ratio' cells of the credence-map draft are rewritten on this basis; the 7K-b and 11d numbers below are historical.
+
+
 **F13 correction adopted: "~10× effective clean sample" is unsourced and is not
 carried into this draft**, and "sharpens if real, dissolves if noise" is **not a
 statistic** — a noise-driven band also grows with N.

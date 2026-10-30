@@ -1,10 +1,10 @@
-STAGE 6Q: ledger audit + world table  (240 ledger rows)
+STAGE 6Q: ledger audit + world table  (241 ledger rows)
 ==============================================================================
 G1 (ids/status/fields): PASS
 G2 (script/output on disk): PASS
 G3 (supersession resolves): PASS
 G4 (current-quantity collisions): PASS
-G5 (value spot-checks, 282 tokens): PASS
+G5 (value spot-checks, 284 tokens): PASS
 
 G6 (world-table provenance): PASS
 
@@ -284,3 +284,11 @@ degeneracy (+/-8 lnL) is the durable 7J-d content.  Injection arms
 re-validated at the corrected window (bin-11c-arms).  Credences were
 FROZEN 53/8 through the arc by pre-registration; adjudication is the
 author's with the round-54 advisory on file.
+
+CORRECTION #24 (2026-10-30, PREREG-FIX24.md; bin-11g-censusmatched): the
+census statements above (bin-7kb-corr, bin-11d-censuscurve, 7J-z8 and the
+8-series census legs) compared a wide-only count (s >= 6 kAU) with an
+all-separation model expectation and are RETRACTED/CO-QUOTED; matched, the
+fitted Newton cell expects 4.16-4.33 band pairs vs 9 (P(>=9) 0.03) and 3.35-3.51
+overshoot pairs vs 2 (P(<=2) 0.32-0.35): a mild band excess, no termination
+anomaly, companion-conditional in the direction opposite to the amplitude trade.

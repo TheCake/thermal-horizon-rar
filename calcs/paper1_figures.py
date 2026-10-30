@@ -163,6 +163,10 @@ perp = (s_d >= 6) & (gam_d >= 75)
 vtp = vt_d[perp]
 n_band = int(np.sum((vtp >= 1.414) & (vtp < 1.67)))
 n_over = int(np.sum((vtp >= 1.67) & (vtp < 2.2)))
+# the all-separation data counts (gamma >= 75 only), for the retired-convention line
+vt_all = vt_d[gam_d >= 75]
+nb_all_s = int(np.sum((vt_all >= 1.414) & (vt_all < 1.67)))
+nh_all_s = int(np.sum((vt_all >= 1.67) & (vt_all < 2.2)))
 rows = list(csv.DictReader(io.open('data/ceiling_pairs.csv',
                                    encoding='utf-8', newline='')))
 c_band = sum(1 for r in rows if r['band_corr'] == 'band')
@@ -173,29 +177,34 @@ P(f"G-F2 census regression: loader band/over = {n_band}/{n_over}; "
   f"CSV = {c_band}/{c_over}; record = 9/2 -> {'PASS' if g2 else 'FAIL'}")
 
 # ---------------- parse committed stage outputs (rebuilt world) -----
-t7kb = openr('data/stage7kb_census.txt')
-nb_kb = [(float(a), float(b)) for a, b in re.findall(
-    r"newton-best  \(fpm=3\.0, sq=0\.1\): mu_band = ([\d.]+), "
-    r"P\(>=9\) = [\dEe.+-]+ -> NULL-BROKEN  \[overshoot mu = ([\d.]+)",
-    t7kb)]
-bs_kb = [(float(a), float(m), float(o)) for a, m, o in re.findall(
-    r"boost simple \(alpha=([\d.]+)\): mu_band = ([\d.]+) vs obs 9; "
-    r"overshoot \[1\.67,2\.2\) mu = ([\d.]+)", t7kb)]
-bb_kb = [(float(a), float(m), float(o)) for a, m, o in re.findall(
-    r"boost BE \(alpha=([\d.]+)\): mu_band = ([\d.]+) vs obs 9; "
-    r"overshoot \[1\.67,2\.2\) mu = ([\d.]+)", t7kb)]
-assert len(nb_kb) == 2 and len(bs_kb) == 2 and len(bb_kb) == 2
-P(f"parsed 7K-b (corrected window): newton-best = {nb_kb}; "
-  f"boost-simple = {bs_kb}; boost-BE = {bb_kb}")
-
-t11d = openr('data/stage11d_censuscurve.txt')
-curve = {}
-for fv, p31, p101 in re.findall(
-        r"fcomp = (0\.\d+): seed31 ([\dEe.+-]+)\s+seed101 ([\dEe.+-]+)",
-        t11d):
-    curve[float(fv)] = (float(p31), float(p101))
-assert set(curve) == {0.10, 0.20, 0.35}
-P(f"parsed 11d census curve (max joint P): {curve}")
+# correction #24 (PREREG-FIX24.md, 2026-10-30): the census expectations are
+# read from stage11g (model restricted to the census's own separation
+# range, s >= 6 kAU); the 7kb/11d all-separation expectations are RETIRED
+# for this figure and appear only as the labelled legacy co-read.
+t11g = openr('data/stage11g_censusmatched.txt')
+nb_m = [(float(a), float(b), float(pe), float(pc)) for a, b, pe, pc in re.findall(
+    r"MATCHED s>=6 \(PRIMARY\) landed\s+mu_band\s+([\d.]+) mu_hi\s+([\d.]+) \| "
+    r"P_excess=P\(>=9\) ([\dEe.+-]+) P_deficit=P\(<=9\) [\dEe.+-]+ "
+    r"P_cliff=P\(<=2\) ([\dEe.+-]+)", t11g)]
+nb_all = [(float(a), float(b)) for a, b in re.findall(
+    r"all-bin \(legacy convention\) landed\s+mu_band\s+([\d.]+) mu_hi\s+([\d.]+)", t11g)]
+lad = {}   # (fcomp) -> list over seeds of (mu_band, mu_hi, P_excess) at the landed-noise leg
+for fv, a, b, pe in re.findall(
+        r"fcomp (0\.\d\d) landed fpm[\d.]+ sq[\d.]+ kw[\d.]+\s*\*\s+mu_band\s+([\d.]+) "
+        r"mu_hi\s+([\d.]+) \| P_excess=P\(>=9\) ([\dEe.+-]+)", t11g):
+    lad.setdefault(float(fv), []).append((float(a), float(b), float(pe)))
+boost = {}  # (law, alpha, fcomp) -> list over seeds of (mu_band, mu_hi)
+for law, al, fv, a, b in re.findall(
+        r"(simple|BE)\s+pinned a=([\d.]+) fc=([\d.]+)\s+\(a=[\d.]+, fc=[\d.]+, fpm=[\d.]+, "
+        r"kw=[\d.]+, sq=[\d.]+\) mu_band\s+([\d.]+) mu_hi\s+([\d.]+)", t11g):
+    boost.setdefault((law, float(al), float(fv)), []).append((float(a), float(b)))
+letter = re.search(r"LETTER: (M-[A-Z]+)", t11g).group(1)
+g6 = (len(nb_m) == 2 and len(nb_all) == 2 and set(lad) == {0.0, 0.1, 0.2, 0.35, 0.5}
+      and all(len(v) == 2 for v in lad.values()) and len(boost) == 8
+      and all(len(v) == 2 for v in boost.values()))
+P(f"G-F6 stage11g parse (matched census; letter {letter}): landed matched = "
+  f"{[(a, b) for a, b, _, _ in nb_m]}, all-bin = {nb_all} -> {'PASS' if g6 else 'FAIL'}")
+assert g6
 
 t7ka = openr('data/stage7ka_median.txt')
 Rn = [float(x) for x in re.findall(
@@ -468,17 +477,27 @@ def rng2(vals):
                 else f"{lo:.0f}-{hi:.0f}")
     return (f"({r(min(v[0] for v in vals), max(v[0] for v in vals))}, "
             f"{r(min(v[1] for v in vals), max(v[1] for v in vals))})")
-bs_mo = [(m, o) for _, m, o in bs_kb]
-bb_mo = [(m, o) for _, m, o in bb_kb]
-txt = ("expected (band, overshoot) at the fitted\n"
-       "companion fraction 0.20; observed (9, 2):\n"
-       f"  fitted Newton cell: {rng2(nb_kb)}\n"
-       f"  boosted simple: {rng2(bs_mo)}\n"
-       f"  boosted occupation: {rng2(bb_mo)}\n"
-       f"at 0.10, one grid step below: max joint\n"
-       f"  P = {curve[0.10][0]:.3f} / {curve[0.10][1]:.3f} "
-       f"(vs {curve[0.20][0]:.0e} / {curve[0.20][1]:.0e})")
-ax.text(0.985, 0.60, txt, transform=ax.transAxes, fontsize=6.4,
+def rng1(vals):
+    lo, hi = min(vals), max(vals)
+    return f"{lo:.1f}" if f"{lo:.1f}" == f"{hi:.1f}" else f"{lo:.1f}-{hi:.1f}"
+def pair1(vals):
+    return f"({rng1([v[0] for v in vals])}, {rng1([v[1] for v in vals])})"
+nb_m2 = [(a, b) for a, b, _, _ in nb_m]
+def rng3(vals):
+    lo, hi = min(vals), max(vals)
+    return f"{lo:.3f}" if f"{lo:.3f}" == f"{hi:.3f}" else f"{lo:.3f}-{hi:.3f}"
+pex = rng3([pe for _, _, pe, _ in nb_m]); pcl = rng3([pc for _, _, _, pc in nb_m])
+b05 = {fv: boost[('simple', 0.5, fv)] + boost[('BE', 0.5, fv)] for fv in (0.1, 0.35)}
+txt = ("expected (band, overshoot) at s >= 6 kAU,\n"
+       "the census's own range; observed (9, 2):\n"
+       f"  fitted Newton cell: {pair1(nb_m2)}\n"
+       f"    P(>=9) = {pex};  P(<=2) = {pcl}\n"
+       f"  Newton at companion fraction 0.10: {pair1([(a, b) for a, b, _ in lad[0.1]])}\n"
+       f"  Newton at 0.35: {pair1([(a, b) for a, b, _ in lad[0.35]])}\n"
+       f"  boosted alpha = 0.5 at 0.10: {pair1(b05[0.1])}; at 0.35: {pair1(b05[0.35])}\n"
+       f"retired all-separation convention (0.18):\n"
+       f"  model {rng2(nb_all)} vs data at all s ({nb_all_s}, {nh_all_s})")
+ax.text(0.985, 0.62, txt, transform=ax.transAxes, fontsize=6.0,
         ha='right', va='top',
         bbox=dict(fc='white', ec='0.6', lw=0.5))
 ax.set_xlabel(r'$\tilde{v}$ (perpendicular column: '
@@ -488,8 +507,9 @@ fig.tight_layout()
 for ext in ('png', 'pdf'):
     fig.savefig(f'papers/figs/fig4_census.{ext}')
 plt.close(fig)
-P("fig4_census written (Figure 5 of the text; inset = three worlds at "
-  "the fitted fraction + the stage11d curve line)")
+P("fig4_census written (Figure 5 of the text; inset = matched-convention "
+  "expectations from stage11g: fitted Newton cell, the companion ladder, "
+  "boosted alpha = 0.5, and the retired all-separation line)")
 
 # ---- Fig 6 of the text: the median forest (file fig5_medians) ------
 fig, ax = plt.subplots(figsize=(6.4, 3.4))
