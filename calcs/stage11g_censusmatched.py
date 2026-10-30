@@ -213,12 +213,21 @@ G2 = (nb_m == 9 and nh_m == 2 and csv_band == 9 and csv_over == 2
       and sum(x[0] for x in data_bins) == nb_all and sum(x[1] for x in data_bins) == nh_all)
 P(f"G24-2 DATA: {'PASS' if G2 else 'FAIL'}")
 
-# ---- committed 7kb values for G24-1 ----------------------------------------
-t7kb = io.open('data/stage7kb_census.txt', encoding='utf-8').read()
-ref = re.findall(r"newton-best  \(fpm=3\.0, sq=0\.1\): mu_band = ([\d.]+), P\(>=9\) = [\dEe.+-]+ -> \S+  \[overshoot mu = ([\d.]+)", t7kb)
+# ---- the G24-1 identity reference (amendment A1, 2026-10-30) --------------
+# Run 1 fired G24-1 against data/stage7kb_census.txt (|d| 0.22-0.38): that
+# archive was written 2026-10-11 13:58, before the per-axis-sigma wave of
+# 20:37 (CS 1.4142 -> 2.0). The head exec'd here is the CS = 2.0 code, whose
+# archived landed-cell output is stage11d (2026-10-13); the reference is the
+# stage11d landed lines, bar unchanged. The pre-A8 7kb values are printed as
+# a labelled co-read.
+t11d = io.open('data/stage11d_censuscurve.txt', encoding='utf-8').read()
+ref = re.findall(r"fcomp=0\.20 landed fpm3\.0 sq0\.1 kw1\.0: mu_band=\s*([\d.]+) mu_hi=\s*([\d.]+)", t11d)
 assert len(ref) == 2, ref
 REF = {31: (float(ref[0][0]), float(ref[0][1])), 101: (float(ref[1][0]), float(ref[1][1]))}
-P(f"\ncommitted 7kb newton-best all-bin totals (G24-1 reference): {REF}")
+P(f"\nG24-1 reference (A1): stage11d landed-cell all-bin totals, CS = 2.0 head: {REF}")
+t7kb = io.open('data/stage7kb_census.txt', encoding='utf-8').read()
+old = re.findall(r"newton-best  \(fpm=3\.0, sq=0\.1\): mu_band = ([\d.]+), P\(>=9\) = [\dEe.+-]+ -> \S+  \[overshoot mu = ([\d.]+)", t7kb)
+P(f"  co-read: the pre-A8 (CS 1.4142) 7kb archive of 2026-10-11 13:58 printed {old} -- the Paper 1 0.18 figures 30.4/29.1/20/19")
 
 # ---- the model matrix --------------------------------------------------------
 t0 = time.time()
