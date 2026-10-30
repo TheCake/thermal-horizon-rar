@@ -1,0 +1,59 @@
+STAGE 11H -- the companion-node ladder (reader; stage9i/stage11b combiners)
+LNPI over FCOMP nodes [0.0, 0.1, 0.2, 0.35, 0.5, 0.7] = [-4886.95, -0.96, -0.43, -0.29, -4.97, -153.72]  (conv_band [0.1  0.39])
+
+(a) FULL-SAMPLE CUBES: alpha_marg / dN (lnL over alpha = 0) pinned at each companion node;
+    'marg' = the companion-prior marginal the paper quotes; 'cost' = lnL deficit of the best cell at that node vs the global best
+  [photow3 simple  31] marg 0.00/ +0.0 | 0.00: 1.09/+48.1  0.10: 0.82/+30.2  0.20: 0.00/ +0.0  0.35: 0.00/ +0.0  0.50: 0.00/ +0.0  0.70: 0.00/ +0.0
+                         node cost  | 0.00: +90.9  0.10: +22.1  0.20:  +0.0  0.35: +36.6  0.50: +192.3  0.70: +509.5
+  [photow3 simple 101] marg 0.44/ +3.1 | 0.00: 1.27/+60.3  0.10: 0.91/+31.9  0.20: 0.44/ +3.1  0.35: 0.00/ +0.0  0.50: 0.00/ +0.0  0.70: 0.00/ +0.0
+                         node cost  | 0.00: +87.0  0.10: +15.9  0.20:  +0.0  0.35: +30.9  0.50: +180.8  0.70: +493.5
+  [photow3 BE      31] marg 0.27/ +0.4 | 0.00: 1.06/+46.2  0.10: 0.85/+30.4  0.20: 0.27/ +0.4  0.35: 0.00/ +0.0  0.50: 0.00/ +0.0  0.70: 0.00/ +0.0
+                         node cost  | 0.00: +93.1  0.10: +22.7  0.20:  +0.0  0.35: +37.1  0.50: +192.8  0.70: +510.0
+  [photow3 BE     101] marg 0.51/ +7.7 | 0.00: 0.91/+44.3  0.10: 0.70/+27.1  0.20: 0.51/ +7.7  0.35: 0.00/ +0.0  0.50: 0.00/ +0.0  0.70: 0.00/ +0.0
+                         node cost  | 0.00: +107.7  0.10: +24.5  0.20:  +0.0  0.35: +35.6  0.50: +185.6  0.70: +498.2
+  [photow  simple  31] marg 0.44/ +3.6 | 0.00: 1.10/+59.3  0.10: 0.85/+38.1  0.20: 0.44/ +3.6  0.35: 0.00/ +0.0  0.50: 0.00/ +0.0  0.70: 0.00/ +0.0
+                         node cost  | 0.00: +85.0  0.10: +15.9  0.20:  +0.0  0.35: +33.4  0.50: +186.0  0.70: +503.2
+  [photow  simple 101] marg 0.60/+12.5 | 0.00: 1.28/+68.3  0.10: 0.93/+39.7  0.20: 0.60/+12.5  0.35: 0.00/ +0.0  0.50: 0.00/ +0.0  0.70: 0.00/ +0.0
+                         node cost  | 0.00: +87.0  0.10: +15.9  0.20:  +0.0  0.35: +30.9  0.50: +180.8  0.70: +493.5
+  [photow  BE      31] marg 0.49/ +6.4 | 0.00: 1.06/+57.9  0.10: 0.83/+32.9  0.20: 0.49/ +6.4  0.35: 0.00/ +0.0  0.50: 0.00/ +0.0  0.70: 0.00/ +0.0
+                         node cost  | 0.00: +89.3  0.10: +24.8  0.20:  +0.0  0.35: +36.5  0.50: +189.1  0.70: +506.3
+  [photow  BE     101] marg 0.70/+11.2 | 0.00: 1.00/+48.2  0.10: 0.84/+31.0  0.20: 0.70/+11.2  0.35: 0.00/ +0.0  0.50: 0.00/ +0.0  0.70: 0.00/ +0.0
+                         node cost  | 0.00: +106.5  0.10: +22.9  0.20:  +0.0  0.35: +29.6  0.50: +179.5  0.70: +492.1
+
+G11H-2 cross-check vs data/paper1_figs.txt companion-pinned row: parsed []
+  this reader, photow3 node 0.10 (alpha/dN): ['0.70/+27.1', '0.82/+30.2', '0.85/+30.4', '0.91/+31.9']
+G11H-2: PASS (every pinned 0.10 alpha and dN string occurs in the committed figure provenance)
+
+(b) STRATIFIED TABLES (Q1-Q3 jointly, shared nuisances, the stage11b M-DROP combiner):
+    d05 = lnZ(alpha=0.5) - lnZ(alpha=0); 'marg' = LNPI-marginal (the paper's 13-34 object); then per companion node
+  [simple  31] marg: d05  -22.12  alpha_marg 0.036   (committed stage11b strings present: True)
+      per node: 0.00: d05  +5.38 a 0.89 | 0.10: d05 -12.02 a 0.12 | 0.20: d05 -32.48 a 0.03 | 0.35: d05 -53.16 a 0.00 | 0.50: d05 -71.62 a 0.00 | 0.70: d05 -88.84 a 0.00
+      Q1 profiled lnL(0.5)-lnL(0) per node: 0.00:  +0.8  0.10:  -4.3  0.20: -12.3  0.35: -20.1  0.50: -27.8  0.70: -34.4
+      Q2 profiled lnL(0.5)-lnL(0) per node: 0.00:  -2.6  0.10: -10.2  0.20: -15.1  0.35: -21.4  0.50: -27.2  0.70: -32.0
+      Q3 profiled lnL(0.5)-lnL(0) per node: 0.00:  +6.8  0.10:  +2.3  0.20:  -5.1  0.35: -11.7  0.50: -17.5  0.70: -22.5
+      Q4 profiled lnL(0.5)-lnL(0) per node: 0.00: +36.5  0.10: +25.9  0.20: +19.2  0.35: +13.5  0.50:  +5.4  0.70:  -7.1
+  [simple 101] marg: d05  -34.48  alpha_marg 0.000   (committed stage11b strings present: True)
+      per node: 0.00: d05 +10.50 a 0.90 | 0.10: d05 -19.71 a 0.03 | 0.20: d05 -43.69 a 0.00 | 0.35: d05 -67.39 a 0.00 | 0.50: d05 -77.21 a 0.00 | 0.70: d05 -86.28 a 0.00
+      Q1 profiled lnL(0.5)-lnL(0) per node: 0.00:  +6.1  0.10:  -5.4  0.20: -16.5  0.35: -24.8  0.50: -28.5  0.70: -31.2
+      Q2 profiled lnL(0.5)-lnL(0) per node: 0.00:  -7.6  0.10: -13.7  0.20: -20.4  0.35: -26.3  0.50: -30.5  0.70: -33.0
+      Q3 profiled lnL(0.5)-lnL(0) per node: 0.00: +11.3  0.10:  -0.7  0.20:  -6.8  0.35: -16.3  0.50: -18.2  0.70: -22.1
+      Q4 profiled lnL(0.5)-lnL(0) per node: 0.00: +36.2  0.10: +21.1  0.20: +16.4  0.35: +11.0  0.50:  +4.3  0.70:  -4.3
+  [BE      31] marg: d05  -12.65  alpha_marg 0.027   (committed stage11b strings present: True)
+      per node: 0.00: d05  +4.64 a 0.84 | 0.10: d05  -2.55 a 0.17 | 0.20: d05 -20.69 a 0.03 | 0.35: d05 -35.45 a 0.00 | 0.50: d05 -46.09 a 0.00 | 0.70: d05 -59.74 a 0.00
+      Q1 profiled lnL(0.5)-lnL(0) per node: 0.00:  +0.3  0.10:  -1.0  0.20:  -7.8  0.35: -11.8  0.50: -17.9  0.70: -23.2
+      Q2 profiled lnL(0.5)-lnL(0) per node: 0.00:  +0.6  0.10:  -3.3  0.20: -10.4  0.35: -16.0  0.50: -17.5  0.70: -21.4
+      Q3 profiled lnL(0.5)-lnL(0) per node: 0.00:  +3.5  0.10:  +1.6  0.20:  -2.5  0.35:  -7.6  0.50: -10.6  0.70: -15.1
+      Q4 profiled lnL(0.5)-lnL(0) per node: 0.00: +27.1  0.10: +19.2  0.20: +15.9  0.35: +10.6  0.50:  +6.0  0.70:  -1.8
+  [BE     101] marg: d05  -26.54  alpha_marg 0.001   (committed stage11b strings present: True)
+      per node: 0.00: d05 +12.91 a 1.10 | 0.10: d05 -13.33 a 0.11 | 0.20: d05 -26.78 a 0.00 | 0.35: d05 -43.19 a 0.00 | 0.50: d05 -51.55 a 0.00 | 0.70: d05 -58.74 a 0.00
+      Q1 profiled lnL(0.5)-lnL(0) per node: 0.00:  +6.4  0.10:  -5.9  0.20: -11.8  0.35: -16.9  0.50: -20.3  0.70: -20.6
+      Q2 profiled lnL(0.5)-lnL(0) per node: 0.00:  -1.5  0.10:  -8.3  0.20: -13.5  0.35: -19.4  0.50: -17.3  0.70: -20.0
+      Q3 profiled lnL(0.5)-lnL(0) per node: 0.00:  +7.5  0.10:  +0.8  0.20:  -1.4  0.35:  -6.6  0.50: -10.9  0.70: -18.2
+      Q4 profiled lnL(0.5)-lnL(0) per node: 0.00: +24.0  0.10: +17.8  0.20: +12.6  0.35:  +8.4  0.50:  +5.4  0.70:  -3.9
+
+G11H-1 regression vs committed stage11b M-DROP marginals: PASS
+
+READING: the clean-strata exclusion is the companion-prior marginal of a ladder that is monotone in the
+assumed companion fraction; at the 0.10 node (the only grid node inside the paper's converted effective
+band 0.10-0.15) it is weaker than the marginal, and at zero companions the clean strata prefer the full
+galactic amplitude. The paper quotes the marginal WITH this ladder beside it (draft 0.19).
