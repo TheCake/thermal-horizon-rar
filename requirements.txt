@@ -10,3 +10,7 @@ matplotlib==3.11.1
 # under calcs/). CPU-only machines skip this line -- the whole galaxy side,
 # every audit gate, and every committed-output verification run without it.
 cupy-cuda12x==14.1.1
+# PDF renders only (calcs/render_paper.py, calcs/render_paperf.py): the
+# markdown converter and the text-fidelity gate's PDF reader.
+Markdown==3.10.3
+pypdf==6.14.2

@@ -90,7 +90,20 @@ quoted error budget.) Worked examples:
   X-COP, ...) document their sources in their own docstrings and fetchers
   (`calcs/fetch_*.py`, `calcs/stage4e_lensing_rar.py`).
 
-## 5. Orientation
+## 5. AI tools used (the disclosure the papers' acknowledgments point to)
+
+The analysis, literature verification and drafting were done in collaboration
+with Anthropic's Claude models through the Claude Code environment: the main
+analysis and drafting sessions (Claude Opus-class models from 2026-07 to
+2026-10; Claude Fable 5.1, model id `claude-fable-5-1`, from 2026-10-30),
+the review sessions that attacked each stage (Claude Opus-class models),
+and the literature scouts (Claude Sonnet and Haiku). The author directed
+every analysis step, reviewed every output, and is responsible for the
+content; every numerical issue a review session raised was re-verified by a
+script under calcs/ before adoption. The per-session model identifiers are
+recorded in the author's Claude Code configuration history.
+
+## 6. Orientation
 
 - [papers/](papers/): the manuscripts (the citable PDFs are archived at
   [10.5281/zenodo.22050990](https://doi.org/10.5281/zenodo.22050990) and

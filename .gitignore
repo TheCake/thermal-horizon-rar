@@ -48,3 +48,16 @@ data/limbach2009_text.txt
 data/littlethings/
 data/iorio17/
 data/iorio17_finalrot.zip
+
+# render/build artifacts and re-fetchable toolchains (2026-10-30)
+tools/tex/
+papers/*_render.html
+papers/mnras/figs/
+papers/mnras/*.pdf
+papers/mnras/*.log
+*.log
+# third-party release caches with their own fetchers under calcs/
+data/cf4/
+data/flynn_corpus/
+data/musedark_release/
+data/xcop/

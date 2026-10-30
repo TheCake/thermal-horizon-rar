@@ -151,7 +151,11 @@ shoes = (fnum(r"SH0ES ([\d.]+)\+-[\d.]+", t5l),
 t5m = read('data/stage5m_hierv.txt')
 a0_hier = {}
 for fn_ in ('BE', 'p065', 'gm', 'boot'):
-    a0_hier[fn_] = fnum(rf"^\s+{fn_}:\s+-[\d.]+\s+\(15 rd\)\s+"
+    # 2026-10-30: the round count is no longer the fixed 15 of the
+    # cap-bound runs -- stage 5M iterates to convergence since 3842d18
+    # (54-59 rounds); the pin on "(15 rd)" made this script fail on
+    # every clone from 2026-10-13 to 2026-10-30.
+    a0_hier[fn_] = fnum(rf"^\s+{fn_}:\s+-[\d.]+\s+\(\d+ rd\)\s+"
                         rf"a0=([\d.]+)e-10", t5m)
 
 # 4T: the second moment (BE block)
@@ -188,9 +192,18 @@ t7c = read('data/stage7c_gammaclean.txt')
 explained = fnum(r"EXPLAINED = ([\d.]+)", t7c)
 b_clean = fnum(r"b_clean = ([\d.]+)", t7c)
 
-# 8S: the gas-budget immunity row
+# 8S: the gas-budget immunity row (first pass; both of its fits sat at the
+# lam = -0.3 grid edge, so the 0.000 shift is edge-pinned -- kept as an
+# archive value, no longer displayed; see 8S-b below)
 t8s = read('data/stage8s_gasc1.txt')
 immun = fnum(r"\[GD  \] IMMUNITY:.*?\|d lam\| = ([\d.]+)", t8s)
+# 8S-b: the edge resolution -- the extended grid and the gas-normalization-
+# free fit (the honest gas-budget control quoted in Table 4 since 0.12)
+t8sb = read('data/stage8sb_gasedge.txt')
+lam_gd_fix = fnum(r"\[GD fg=1 \] extended grid: lam_hat = (-?[\d.]+)", t8sb)
+lam_gd_free = fnum(r"\[GD\s+fgFREE\] lam_hat = (-?[\d.]+)", t8sb)
+fg_gd_free = fnum(r"\[GD\s+fgFREE\] lam_hat = -?[\d.]+ \(D1 [^)]*\) -> "
+                  r"c1_hat = -?[\d.]+; fg_hat = ([\d.]+)", t8sb)
 
 # 8S-c: the vertON dial (FULL/GD/DD) with D1 intervals
 t8sc = read('data/stage8sc_gddist.txt')
@@ -249,7 +262,9 @@ gate("G-P2b profile-table regression (4S/4Z headline Deltas)",
      f"4S {obj4s[lam4s==0.0][0]-obj4s.min():.2f}/{d4s_0} "
      f"4Z {obj4z[lam4z==0.0][0]-obj4z.min():.2f}/{d4z_0}")
 gate("G-P2b2 paper-quote check (c1 bootstrap bands)",
-     abs(boot4s[1] - 0.427) < 0.005 and abs(boot4z[1] - 0.377) < 0.005
+     # advanced 2026-10-30: 4Z bootstrap iterated to convergence (833ade4,
+     # 54ae4ad): median c1 0.377 -> 0.335 (lam 0.671); the 4S value stands
+     abs(boot4s[1] - 0.427) < 0.005 and abs(boot4z[1] - 0.335) < 0.005
      and abs(d4s_0 - 56.3) < 0.05 and abs(d4z_0 - 28.9) < 0.05,
      f"medians {boot4s[1]:.3f}/{boot4z[1]:.3f}")
 
@@ -259,7 +274,9 @@ gate("G-P2c a0-ladder paper-quote check",
      a0_flat == (1.05, 0.10) and a0_joint == (1.00, 0.09)
      and a0_bin_s == (1.48, 0.18) and a0_bin_b == (1.37, 0.17)
      and planck == (1.042, 0.008) and shoes == (1.129, 0.015)
-     and abs(hvals[0] - 1.044) < 1e-9 and abs(hvals[-1] - 1.125) < 1e-9,
+     # advanced 2026-10-30: 5M converged (3842d18/65ebdc0): BE 1.044 -> 1.054,
+     # p065 1.125 -> 1.134 (the Table 3 hierarchical row of draft 0.12)
+     and abs(hvals[0] - 1.054) < 1e-9 and abs(hvals[-1] - 1.134) < 1e-9,
      f"hier range {hvals[0]:.3f}-{hvals[-1]:.3f}")
 
 # the scatter numbers vs the paper's Section 6
@@ -282,7 +299,11 @@ gate("G-P2e GD-dial paper-quote check",
      and abs(dFULL[0]/2 - 0.48) < 0.005 and p_sep == 0.0
      and immun == 0.0 and p_regime == 0.0
      and abs(p_press - 0.0333) < 1e-9 and abs(p_amb - 0.813) < 1e-9
-     and abs(d_rise - 0.061) < 1e-9,
+     and abs(d_rise - 0.061) < 1e-9
+     # added 2026-10-30: the 8S-b gas-budget control as Table 4 quotes it
+     # (dial -0.77 fixed -> -0.87 free at a fitted normalization 1.17)
+     and abs(lam_gd_fix/2 - (-0.77)) < 0.005 and abs(lam_gd_free/2 - (-0.87)) < 0.005
+     and abs(fg_gd_free - 1.17) < 0.005,
      f"c1 GD {dGD[0]/2:.3f} DD {dDD[0]/2:.3f}")
 
 if not g_all:
@@ -490,8 +511,10 @@ ax[0].set_yticks([])
 ax[0].set_xlabel(r'leading coefficient $c_1$')
 ax[0].set_title('(a) the dial by galaxy class')
 ctrl = [
-    ('gas budget scaled x0.5-2.0',
-     f'dial shift {immun:.3f}'),
+    # 2026-10-30: was the 8S first-pass immunity row (0.000), whose two
+    # fits both sat at the lam = -0.3 grid edge; now the 8S-b control
+    ('gas normalization free (0.7-1.4)',
+     f'dial {lam_gd_free/2:+.2f} vs {lam_gd_fix/2:+.2f} fixed'),
     ('measured distance/inclination priors on',
      f'dial stays ({dGD[0]/2:+.2f})'),
     ('galaxy bootstrap, 300 replicates',

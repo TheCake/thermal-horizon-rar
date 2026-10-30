@@ -4,7 +4,7 @@
 of the universe's own horizon? A research program that tests that idea hard, run as
 an open human + AI collaboration.**
 
-*(Updated 2026-09-26. The citable versions of the results are the three papers:
+*(Updated 2026-10-30. The citable versions of the results are the three papers:
 [papers/paper1_wide_binaries.md](papers/paper1_wide_binaries.md) and
 [papers/paper2_rar_coefficients.md](papers/paper2_rar_coefficients.md), archived
 at DOI [10.5281/zenodo.22050990](https://doi.org/10.5281/zenodo.22050990), and
@@ -36,7 +36,7 @@ Two strange facts sit under this program:
   Sitter space is predicted to have. Why would galaxy edges know about that?
 - **Strange fact 2.** When you plot observed gravity against Newtonian gravity for
   thousands of points in 153 galaxies (the "radial acceleration relation," RAR), the
-  measured curve is — *exactly* —
+  standard empirical fit to the measured curve is, as an algebraic identity,
 
   ν = 1 + **n_BE**(x),  x = √(g_N/a₀)
 
@@ -55,7 +55,7 @@ Two datasets, chosen because they can check each other:
   SPARC release).
 - **14,071 extremely wide binary stars** from Gaia: pairs so far apart (thousands of
   astronomical units) that their mutual pull sits in the same tiny-acceleration regime
-  as galaxy edges. **Dark matter cannot hide there:** no dark-matter model
+  as galaxy edges. **Dark matter has no room there:** no dark-matter model
   puts meaningful invisible mass between two stars 10,000 AU apart, so if wide
   binaries misbehave the same way galaxies do, dark matter cannot be the
   explanation.
@@ -64,18 +64,25 @@ Highlights (each number has a script, an output file, and a row in the audited
 [LEDGER.csv](LEDGER.csv); the papers state each with its full error budget):
 
 - **The raw signal is real; the verdict is an upper limit.** Wide binaries show
-  a median velocity excess of about 8% over Newton (1.078, CI 1.052–1.103). But when
-  the measured hidden-companion population and the error model are forward-modeled
-  *together*, much of that excess is absorbed. The operative headline of Paper 1 is
-  an **upper limit**: boosts at or above half the galactic calibration are excluded
-  on the cleanest data (α ≥ 0.5 excluded), a small boost is preferred in the full
-  joint fit, and zero is not excluded. The paper's job is that accounting, in the open.
+  a median velocity excess of about 8% over Newton (1.078, 68% interval 1.052–1.103).
+  The forward model, with the measured hidden-companion population and the error
+  model included, absorbs only a small part of that excess; the rest is a residual
+  the model does not account for, carried at small statistical weight. Paper 1's
+  headline is an **upper limit**: on the cleanest astrometric strata, a boost at or
+  above half the value galaxies would imply is excluded and zero is preferred. In the
+  full sample the fitted amplitude trades against the hidden-companion fraction: zero
+  at the face-value photometric companion rate, 0.7–0.9 of the galactic value one
+  grid step below the fitted fraction. The remaining question is a companion census,
+  which Gaia DR4 will measure directly. The paper's job is that accounting, in the open.
 - **Direction matters.** Added as a second observable, the velocity–separation
-  *angle* vetoes the apparent boost that velocity-only fits of these data
-  report. Several published disagreements in this field become
-  arithmetically compatible once that channel and the shared error model are counted.
+  *angle* caught a defect in our own pipeline: under the original selection window a
+  velocity-only fit reported a boost that the angle data vetoed, and an external audit
+  then traced the contrast to the window itself (corrections 22 and 23, both repaired).
+  Under the corrected window the two channels agree. Much of the published
+  disagreement in this field traces to sample construction and to the shared
+  companion and error budget; whether a small real boost remains is not settled.
 - **The error model is itself a finding.** The joint fits ask for pair-level velocity
-  errors near twice the formal Gaia values, with the origin (instrumental or
+  errors two to three times the formal Gaia values, with the origin (instrumental or
   astrophysical) left open for Gaia DR4. We measured this, over-claimed it, and then
   re-measured it honestly: our strongest calibration of the factor failed a
   null-injection test and was withdrawn in public as correction #21.
@@ -109,14 +116,16 @@ differences are the point:
   The two camps' companion choices turn out to be different points on one measured
   axis.
 - **The error model is a result, not an input.** The joint fits demand pair-level
-  velocity errors near twice the formal Gaia values. We calibrated that demand,
+  velocity errors two to three times the formal Gaia values. We calibrated that demand,
   withdrew our strongest calibration when it failed a null test (correction #21),
   and kept the weaker, null-controlled version; the origin of the extra width is
   left open for Gaia DR4.
 
 Within that accounting, the published Newtonian preference, the published
-detections, and our upper limit are arithmetically compatible: the disagreement
-lives in sample construction and the shared error model, not in the sky.
+detections, and our upper limit are arithmetically compatible: much of the
+disagreement traces to sample construction and the shared error model. Whether a
+small real boost remains below the limit is what Gaia DR4's companion census and
+pair-level error model will decide.
 
 ## What we do NOT claim
 
@@ -128,9 +137,10 @@ lives in sample construction and the shared error model, not in the sky.
   the formulations, and the papers say so.
 - **Galaxy clusters are not addressed.**
 - **Dark matter is not "disproven."** On galaxies alone, dark-matter-plus-feedback
-  can mimic a lot. The no-mimic content is the cross-system structure: binaries
-  probing a regime where dark matter cannot act, and the shared temperature scale.
-  We say exactly this and no more.
+  can mimic a lot. The binaries probe a regime where dark matter cannot act, but
+  their result is an upper limit that allows zero, so the cross-system case rests for
+  now on the galaxy side alone: the acceleration scale matching cH₀/2π and the
+  coefficient tests. We say this and no more.
 - Nothing here has passed peer review yet. Credences are stated with numbers
   throughout the notebook, and they are nowhere near certainty.
 
@@ -145,12 +155,14 @@ This program's identity is its discipline:
   retracted; superseded numbers are pointed forward, never deleted). Six audit
   gates verify it mechanically, including grepping quoted values against the actual
   stage outputs.
-- **Twenty-one corrections and counting.** Paper 1's Appendix A logs every
+- **Twenty-four corrections and counting.** Paper 1's Appendix A logs every
   retraction and correction, including the embarrassing ones (a claimed priority
   that a careful read revoked; three hallucinated citations caught by
   primary-source rules; a headline significance that deflated 4× under an honest
-  error model; most recently, a headline calibration claim withdrawn after it
-  failed a null-injection test). Wrong things die fast and publicly here.
+  error model; a headline calibration claim withdrawn after it failed a
+  null-injection test; and, latest, three defects in the binary forward model, two
+  found by an outside AI audit of the public code and one by a fresh re-derivation,
+  each pre-registered before its repair). Wrong things die fast and publicly here.
 - **Signed falsifiers.** [PREDICTIONS.md](PREDICTIONS.md) lists the predictions with
   numeric kill conditions, including the parameter-free ones (example: the tail
   exponent can never exceed ¾; one clean void galaxy beyond that kills the
@@ -168,7 +180,8 @@ gated before its numbers count, and the physics is held to the same bar,
 with every derivation re-checked by the models before it enters the record.
 My mistakes and the models' are both logged in Appendix A. Along the way I
 discussed parts of the work with other platforms, mainly xAI's Grok and an
-OpenAI model. One of those exchanges led to correction #20. All the
+OpenAI model. Those exchanges led to correction #20 (the OpenAI model) and, through
+an audit of the public code, to corrections #22 and #23 (Grok). All the
 simulation work ran on a single desktop with one RTX 5090. My rough guess
 at the cost so far: a few hundred hours of my time, tens of GPU-hours, and
 a few hundred million tokens generated by the models, with tens of billions

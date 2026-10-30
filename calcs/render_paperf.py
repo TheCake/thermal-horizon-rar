@@ -90,6 +90,20 @@ subprocess.run([edge, "--headless", "--disable-gpu",
                 f"--print-to-pdf={out_pdf}", "--no-pdf-header-footer",
                 "file:///" + out_html.replace('\\', '/')],
                check=True, timeout=120)
+# Edge 156 (2026-10-30): the launcher returns before the detached print
+# finishes; poll until the file exists and its size is stable (same fix as
+# calcs/render_paper.py). Behaviour-only change; the output is unchanged.
+import time
+_t0, _last, _stable = time.time(), -1, 0
+while time.time() - _t0 < 180:
+    if os.path.exists(out_pdf):
+        _sz = os.path.getsize(out_pdf)
+        _stable = _stable + 1 if (_sz == _last and _sz > 0) else 0
+        _last = _sz
+        if _stable >= 4:
+            break
+    time.sleep(0.5)
+assert os.path.exists(out_pdf), "Edge did not finish writing the PDF"
 sz = os.path.getsize(out_pdf)
 print("wrote", out_pdf, sz, "bytes")
 assert sz > 200000, "PDF suspiciously small"

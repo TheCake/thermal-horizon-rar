@@ -209,14 +209,25 @@ while i < N:
         cap = lines[j].strip()
         assert cap.startswith('*Figure %d.' % state['fig_count']), cap
         cap_txt = cap.strip('*')[len('Figure %d.' % state['fig_count']):].strip()
+        # alt text (MNRAS requirement, 2026): an italic '*Alt text: ...*' line
+        # directly after the caption is emitted under the legend
+        k = j + 1
+        while k < N and not lines[k].strip():
+            k += 1
+        alt = None
+        if k < N and lines[k].strip().startswith('*Alt text:'):
+            alt = lines[k].strip().strip('*')[len('Alt text:'):].strip()
         out.append('\\begin{figure*}')
         out.append('\\includegraphics[width=\\textwidth]{%s}'
                    % m.group(2))
         out.append('\\caption{%s}' % tex_inline(cap_txt))
+        if alt:
+            out.append('\\par\\noindent{\\small Alt text: %s}' % tex_inline(alt))
+            pieces.append((alt, tex_inline(alt)))
         out.append('\\end{figure*}')
         out.append('')
         pieces.append((cap_txt, tex_inline(cap_txt)))
-        i = j + 1
+        i = (k + 1) if alt else (j + 1)
         continue
 
     if l.startswith('*Table '):
