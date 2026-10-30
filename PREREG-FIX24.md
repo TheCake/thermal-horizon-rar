@@ -224,3 +224,20 @@ header); (iii) nothing else changes -- no statistic, no letter clause, no
 claim-map entry. Run 1's physics output is identical to what run 2 will
 print (deterministic seeds); run 2 exists so that the gate record reads
 PASS under the amended reference rather than FAIL under a stale one.
+
+## Amendment A2 (2026-10-30, committed ALONE before run 3; run 2 aborted mid-run because it would have reproduced a verifier defect)
+
+G24-3 (the two-way Poisson arithmetic check) FAILED on run 1 on tails near
+1e-8: e.g. P_excess at fcomp 0.00 / fpm 1.8 = 2.7235463301e-08 (scipy) vs
+2.7235463218e-08 (the explicit sum), a relative difference of 3e-9 against
+the 1e-9 bar. The cause is the VERIFIER, not the statistic: the explicit
+method computed the upper tail as 1 minus the lower-tail sum, which loses
+digits by cancellation when the tail is tiny; the scipy values (regularized
+incomplete gamma) are the correct ones and are what the stage prints. The
+verifier is an instrument too (trap #23; this is its fifth appearance in
+the program's verifiers). Fix: the explicit method sums the upper tail
+directly (pmf from k upward until the terms fall below 1e-300), with the
+1e-9 relative bar unchanged and an absolute floor of 1e-15 for tails that
+underflow both ways. No printed statistic, letter clause, bar or claim-map
+entry changes. Run 2 (launched under A1 before the G24-3 line of run 1 had
+been read) was stopped before its output was written and leaves no file.
