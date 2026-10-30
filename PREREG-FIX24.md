@@ -201,3 +201,26 @@ every galaxy-side result are unaffected: none of them reads the census
 sum. The data-side census (9 band pairs, 2 overshoot pairs at s >= 6 kAU,
 gamma >= 75 deg, perspective-corrected; data/ceiling_pairs.csv) is
 unchanged as a measurement.
+
+## Amendment A1 (2026-10-30, committed ALONE before run 2; run 1 preserved as data/stage11g_censusmatched_r1.txt)
+
+G24-1 FIRED on run 1 exactly as an identity gate should: the stage's all-bin
+landed totals are 30.62 / 20.15 (seed 31) and 29.31 / 19.34 (seed 101)
+against the committed data/stage7kb_census.txt values 30.40 / 19.83 and
+29.08 / 18.96 -- "|d| 0.219, 0.320" and "|d| 0.229, 0.376" (run-1 console
+lines 34 and 84), all four outside the 0.02 bar. Cause, established from
+the record before any code change: the committed 7kb output was last
+written 2026-10-11 13:58 (commit 7ac7a34, amendment A7 of FIX2223), seven
+hours BEFORE the per-axis-sigma code wave of 2026-10-11 20:37 (662e4af, CS
+1.4142 -> 2.0); the head this stage exec's is the CS = 2.0 code, whose
+archived landed-cell output is stage11d (2026-10-13): 30.62 / 20.15 and
+29.31 / 19.34 -- the very numbers run 1 reproduced. So: (i) the identity
+reference is RE-POINTED from the 7kb file to the stage11d landed lines
+(same head, CS = 2.0), bar unchanged at |d| <= 0.02; (ii) the 7kb archive
+is thereby identified as a PRE-A8 run, and Paper 1 draft 0.18's Section 8
+figures 30.4 / 29.1 / 20 / 19 as pre-rebuild numbers (moot under the
+matched convention, booked in the bin-7kb-corr ledger note and the 0.19
+header); (iii) nothing else changes -- no statistic, no letter clause, no
+claim-map entry. Run 1's physics output is identical to what run 2 will
+print (deterministic seeds); run 2 exists so that the gate record reads
+PASS under the amended reference rather than FAIL under a stale one.
