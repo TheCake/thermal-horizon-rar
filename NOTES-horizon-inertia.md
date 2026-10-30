@@ -17901,3 +17901,205 @@ culprit. Our referee also caught that the rulebook we wrote for
 announcing the answer had two boxes that could both be ticked at
 once, and a box that was pre-ticked before the test started. New
 rule: every answer box must have a way to NOT get ticked.
+
+## 2026-10-30 -- CATCH-UP (six entries written 2026-10-30): the notebook
+## lapsed after the 2026-09-22 entry while LOG.md, DIARY.md, LEDGER.csv,
+## the verdict files and CLAUDE.md carried every stage; these entries
+## restore the chronology at pointer grade and add no new result
+
+### 2026-09-22 (third block) -- Stage 10X + Round 50: the meter robustness battery
+Pre-reg 8f11fe7 (+A1/A2 pre-quote 5ae0d13); gates 4/4 first run; blind GA
+0c20286 (protocol execution #17); Round 50 (REVIEW-ROUND50-OPUS.md,
+uncommitted); GB calcs/round50_gb.py + round50_gb7b.py -> data/round50_gb.txt.
+Operative verdict: data/stage10x_verdict.txt. Letter X-METER-SENSITIVE(A4, A5),
+grade COVERAGE-AND-PRIOR PRIMARY-SIDE; the as-fired A1 clause withdrawn as
+bar-mis-specified (P(fire | null) = 0.973 for a single-draw 2-sigma bar on the
+maximum of 78 draws) -> traps #32 (order statistics get order-statistic bars)
+and #33 (record branch priors; < 10% = the stage is graded on its table).
+Product: two new primary-side systematic rows for the meter -- the frozen bulge
+mass-to-light (dH0/dUpsilon_bul = +12.5 per unit; the A4 bulge-free firing
+-5.87 is coverage in disguise, reproduced at -6.07 by a point cut y <= 1 with
+all 78 galaxies kept) and the galaxy-level prior width (sv x1.5 -> +1.18; strain
+census SD(dv/sv) = 1.696, 19/78 beyond 2 sigma; the self-consistent width
+k* = 2.5 reads 69.5 = a realization, not a correction). A1 republished as an
+influence list (max NGC5907 +2.25 = 0.45 sigma_stat; jackknife 5.3 vs bootstrap
+5.0). Curvature-vs-bootstrap gap 1.86 vs 4.99 = unmodelled galaxy scatter (the
+bootstrap is the error bar). Census: D564-8 / D631-7 TRGB-grade confirmed;
+KK98-251 UNRESOLVED (deferred candidate PGC 64824). R50-C11 (sky-matched
+injection re-run) booked, later discharged by 10Z Part 0. Primary 65.4 +- 5.0
++- 0.5 / band 65.4-70.4 / validity 62-75 untouched; ledger 224 rows; credences
+53/8 HOLD.
+
+### 2026-09-23 -- Round 51 (Paper F's first journal-referee round) -> F 0.3; F 0.4 and 0.5 the same day
+MAJOR REVISION, 11 major + 40 minor, all adopted (data/round51_adopt.txt). The
+catch: the peg-gearing "1.3-1.6" traced to no committed computation; measured
+instead (calcs/round51_gearing.py): gamma = 1.592 anchored/hier (flat co-read
+1.845) -> "1.3-1.6" RETIRED program-wide; world P = 76.8 (2.29 sigma) under
+the measured gearing. Also fixed: MIGHTEE degeneracy 21%; the 10U noise defect
+= 2.5x scatter; "4-9%" anchors = TRGB only; LT span 0.26; whole-catalog 67.50.
+Structure: section-6 error-budget table, section-4 equations. F 0.4 absorbed
+10Y / Round 52; F 0.5 = the PDF-level cold read (three leaked verification
+notes stripped; calcs/render_paperf.py hardened). Zenodo standalone record
+22923373 (concept 22923372) published 2026-09-23 with F 0.5. No sky number
+moved.
+
+### 2026-09-23 (night) -- Stage 10Y + Round 52: the residual-contrast organizer (no new fits)
+Pre-reg 4471afa (committed before the first gate run finished); A1 28fd35f /
+A2 217744f / A3 2f15b4a, each pre-quote with the failed run preserved
+(_r1/_r2/_r3: a byte-layout parser bug; an unpopulatable disagreement cell; a
+y-matching design dead because y is monotone along a curve; an impossible
+P >= 0.80 wiring bar); gates e86ad89; sky 337d49c (branch B4); GA bc873cd
+(#18, six legs exact); Round 52 (REVIEW-ROUND52-OPUS.md) zero numerical
+discrepancies; GB calcs/round52_gb.py + round52_gb2.py -> data/round52_gb.txt.
+Operative: data/stage10y_verdict.txt, letter Y-EXCLUDED-ANGLE-FAVOURED (BRANCH
+B4; SURVIVE-AXIS CONSTRUCTION-UNSTABLE AND UNDER-POWERED). The disagreement
+cell d_Oi = -0.0177 +- 0.0130 (55 galaxies) sits 4.0 sigma from the pure
+acceleration-composition world, 7.4 from a disk-scale organizer, 1.4 from the
+angular organizer; S1 y-matched contrast -0.0947 (LOO 0.0493; P(S1 > 0)
+0.009-0.010); d_Ii -0.0893 beyond all circular-shift draws (the Oi companion
+p ~ 0.02 always co-quoted). Angle is the organizer; composition excluded as
+the carrier; smearing not established (across-galaxy gradients null); 15-25%
+admixture permitted. Design fact: the C17 depression rides on 27 sub-20-arcsec
+points. Traps #34 (compare the world-realized dispersion of the primary
+statistic to the sky's before signing a power bar) and #35 (per-branch
+P(fire | its own true world); a disjunctive bar including the catch-all cannot
+demote). Meter untouched. Ledger cos-10y-organizer (225 rows). Credences 53/8
+HOLD.
+
+### 2026-09-27/28 -- Stage 10Z + Round 53: the a0 dipole / hemisphere instrument; the Kroupa send and decline
+Outreach (LOG-grade): the Czech letter to Kroupa SENT 2026-09-27 ~19:00 (P1
+0.13 + P2 0.11 + F 0.5); DECLINED in ~2 h (brief scan; AI-assist appearance;
+endorses only journal-accepted work) -> the MNRAS decline-trigger fired;
+outreach measured spent (6 sends / 2 replies / 0 content engagements); no cold
+letters until a journal stamp exists.
+Stage: pre-reg PREREG-DIPOLE-10Z.md 1bd7a59 + A1 d50d033 / A2 41a32cc / A3
+6b44d08 / A4 (in e3172a3); gates run 3 ALL GREEN e3172a3 (run 1 fired four
+self-catches incl. a rotation null exactly invariant for |A| -- trap #16 inside
+an amendment); Part 0 = R50-C11 DISCHARGED fba6703 (regression -0.665 exact;
+3x3 sky-matched bias table inside bars; the 62-75 validity domain survives);
+sky 7f044be; post-hoc diagnostics ea69359 + f2a48f3 (no letter authority); GA
+7582f12 (#19); Round 53 (REVIEW-ROUND53-OPUS.md) zero computational errors,
+hole YES x3; GB 96bbfba (31/32 reviewer numbers confirmed). Operative:
+data/stage10z_verdict.txt, letter Z-MIXED (ACCOUNTING-CONTINGENT;
+NULL-UNADJUDICATED; POWER-LIMITED AGAINST THE PUBLISHED AMPLITUDES);
+"Z-ISO-FLOOR" is a retired string. Pull layer: leg A |A| = 0.0763 dex, p 0.80
+(all three legs isotropy-consistent). The hemisphere cell is a HOT CELL, NOT A
+DETECTION: its sign is a weighting choice (+0.188 IVW / -0.061 unweighted),
+NGC5907 carries 65%, the registered null pair disagrees 11x (rotation 0.0100
+vs exchangeability 0.1147, estimator-made). Zhou+17 / Chang+18
+UN-ADJUDICATED (our legs bracket their 0.37 at 0.340/0.476; a 0.37-level
+maximum sits inside the isotropic E[max] 0.54-0.60). The F2 / world-V filter is
+power-dead at this N (PREDICTIONS F2 dated annotation, no flip). Successor
+registrations binding on the BIG-SPARC refire live in the verdict file.
+Standing rule born: an amendment that changes a bar is committed alone, before
+the run it governs. Ledger cos-10z-dipole (226 rows). Credences 53/8 HOLD.
+Plain verdict: NEEDS DIFFERENT DATA.
+
+### 2026-10-09..13 -- CORRECTIONS #22 and #23 (the binary forward model) + Round 54
+Origin: the author's outside AI audit of the public code (Grok round #10;
+REVIEW-GROK-2026-10.md, uncommitted; source audit12_report.md). Both defects
+CONFIRMED by independent reproduction before any repair
+(calcs/reviewgrok_battery3.py, 2ee9eb8): #22 the model's selection window used
+the escape-speed form (2.978/sqrt(s) + 2 sqrt2 sigma_pool) where the EBRH21
+catalog was constructed with the circular form -- measured construction edge
+2.106 km/s kAU^0.5 with zero occupancy beyond it; #23 the fixed-step RK4 (2500
+steps per orbit) destroyed near-parabolic orbits (e = 0.98 spuriously unbound
+in 99.9% of realizations). Pre-reg PREREG-FIX2223.md at ea6f9ae (bars and
+claim maps B1-B5 BEFORE any fix code) + amendments A1-A8 each pre-quote (A8 =
+Round 54's own catch: the sigma pool is per-axis, CS 1.4142 -> 2.0). Fixes:
+V0 = 2.106 + 2 sigma per axis (catalog edge statistic 1.00016; SEL_LEGACY=1
+restores the retired form for identity gates only); pericenter-adaptive
+substepping msub = ceil(150 (1-e)^-1.5 / spo), cap 8192, e-sorted launch with
+scatter-back (ADAPT=0 legacy). Gates (data/stage11a_fixgates.txt): bit-exact
+identities x4 runs; |dE/E| <= 4e-5 through e = 0.995; containment + saturation
+on the data's own edge; G-CONT-PM 1.00016 faithful vs 12.4/39.5 for the wrong
+conventions; GB0w/GB0e 0.00e+00 on the consistent set; legacy lineage gates
+INVERTED (must break). Every resume key invalidated before the rebuild (two
+silent no-op rebuilds caught first -- DIARY 2026-10-13 don't-redo list).
+REBUILT WORLD (data/stage11b_r1read.txt, 11c_armread, 11d_censuscurve,
+11e_paperreads, 11f_stratacomp): operative a = 0.52/0.59 at +8.0/+8.8
+(five-node), 0.00-0.51 at +0.0..+7.7 extended, PHYS envelope 0.54-0.80 at
++12..+21 -- about a third of the pre-correction preference; the all-strata
+alpha >= 0.5 preference REVERSED (-4..-27); clean strata M-DROP 0.00-0.04,
+pooled exclusion 13-34 (16-34 inside the physical noise envelope); the
+amplitude-companion trade = the fit's central structure (0.70-0.91 at +27-32
+at fcomp 0.10; exactly zero at the face-value 0.35; the clean strata require
+fcomp 0.10-0.20); the vt-only phantom RE-ATTRIBUTED as the window defect's
+signature; the census pair companion-fraction-conditional (max joint P
+0.068/0.038 at fcomp 0.10, 7e-4 at 0.20, 2e-7 at 0.35); the median excess
+SHARPENS (R_N 1.009/1.019; excess +0.059-0.069); Cookson separation ~1.1
+sigma; E[fpm] 2.45-2.98 fit-internal. Round 54 (REVIEW-ROUND54-OPUS.md,
+uncommitted; every reviewer number re-verified in calcs/round54_gb.py): zero
+arithmetic errors in the repository's numbers; the audit's census "divergence"
+= a configuration move (the A7 diagnosis retracted); letter
+FIX-CLOSED-TWO-SIDED (COMPANION-CONDITIONAL). Ledger: 16 status flips + 14
+corrected-world rows (bin-corr-operative/-extgrid/-phys, bin-11b-strata,
+bin-fix-fcomptrade, bin-7jg-corr, bin-7ka-corr, bin-7kb-corr,
+bin-11d-censuscurve, bin-7l-corr, bin-11c-arms, bin-anticook-corr,
+bin-11f-stratacomp, meth-fix2223); six-gate audit PASS at 282 tokens with the
+correction-arc banner. CREDENCES FROZEN 53/8 through the arc by
+pre-registration; the author adjudicates (advisory: binary leg down, galaxy
+leg untouched; the R43 HOLD-53-RE-ANCHORED advisory still parked). PAPER.md
+gains erratum E5 (written 2026-10-30).
+
+### 2026-10-18 -- Paper 1 draft 0.18 SEALED (commits 17e8135 .. 5ed6d7f)
+Body rewritten in committed waves 2026-10-14 (a59ea2c, f9dc720, 1c52255,
+d17eb7e); figures rebuilt and gated to the corrected world (the figure gates
+caught two stale pinned values); pre-submission literature scan #5 (nothing
+scooped; DR4 2026-12-02 confirmed with NSS + epoch astrometry day one; Saad &
+Ting's revised value + C3PO folded in; Alcock MNRAS 551 banked for the P2
+pass); a fresh manuscript-only cold read -> 6 blocking + 17 minor + 7 nit
+adopted or declined with reason (the companion-axis convention pinned in 6.1;
+the pre-correction census flood paragraph rebuilt -- two gate needles had been
+certifying the stale text; the NEW stage11e E4 clean-strata noise-envelope row:
+alpha 0.00-0.04, exclusion 16-34 = noise-treatment-robust); naturalness pass
+5/18 adopted; all nine suites PASS; abstract 250; MNRAS render 16 pp
+word-identical; cover letter v3 (OUTREACH-DRAFTS section 12). Remaining at
+the author's desk: the read-through, the credence call, Zenodo v1.5, the MNRAS
+submission + waiver email. Nothing pushed: as of 2026-10-30 main is 67 commits
+ahead of origin/main, so the public repository still shows the pre-correction
+code.
+
+ELI12 for the catch-up: the lab notebook is supposed to get a page every time
+we finish an experiment. For a month we wrote the pages everywhere else (the
+one-line log, the diary, the results table, the verdict files) and forgot the
+notebook itself. Nothing was lost -- these six pages are copied back in from
+those places so the notebook reads in order again.
+
+## 2026-10-30 -- THE REVISION DAY: correction #24 (the perpendicular census
+## compared a wide-only count with an all-separation model expectation)
+Origin: a fresh re-computing review of Paper 1 draft 0.18 by a fork of the
+main session; confirmed at code level before any repair (stage7kb_census.py
+band_mu sums SBINS 0-3 weighted by NDATA 9950/2684/1223/214; the observed 9/2
+come from data/ceiling_pairs.csv, all rows s >= 6.12 kAU; the 2026-07-27
+pre-registration paragraph, NOTES ~6205-6216, wrote both). Chain: PREREG-FIX24
+1017cfb (before fix code) -> stage11g 5680a26 (before the run) -> run 1
+(G24-1 and G24-3 FAIL, both informative; preserved _r1) -> A1 557c63f alone
+(identity reference re-pointed: the committed 7kb output of 2026-10-11 13:58
+predates the A8 CS=2.0 wave of 20:37; the stage11d landed values 30.62/20.15
+and 29.31/19.34 are the CS=2.0 archive) -> abb0179 -> A2 1935731 alone
+(verifier: upper tail by direct summation) -> d22006a -> run 3 (record).
+RESULT (data/stage11g_censusmatched.txt): matched (s >= 6 kAU, 1437 pairs)
+fitted Newton cell mu_band 4.33/4.16 vs 9 (P(>=9) 0.033/0.027), mu_hi
+3.51/3.35 vs 2 (P(<=2) 0.32/0.35) -> M-LEAN; termination unremarkable; the
+(band, cliff) pair, the self-defending reading and the 2026-07-27 relocation
+RETRACTED; companion-conditional INVERTED (Newton at fcomp 0.10 expects
+2.3-3.0 band pairs, P ~ 1e-3..1e-4; at 0.35, 6.2-7.8); boosted cells at
+alpha 0.5-1.0 and fcomp 0.10 expect 4.0-5.9 (the band is populated by noise
+and width leakage more than by the shifted edge); all-separation co-read: data
+39/23 vs model 29-31/19-20 (consistent). Narrow-bin share of the retired
+expectation 78-86 pct. Propagation: bin-7kb-corr, bin-11d-censuscurve,
+bin-7jz8-contained RETRACTED (superseded_by bin-11g-censusmatched); ten
+8-series census legs CO-QUOTED with the note; worldtable six gates PASS; DR4.md
+Sec 5.4 annotated; PAPER.md E6. Companion result (stage11h, reader): the
+clean-strata exclusion is the companion-prior MARGINAL of a ladder -- d05 at
+fcomp 0.10 = -12.0/-19.7/-2.6/-13.3 (alpha_marg 0.12/0.03/0.17/0.11), at 0.20
+-32/-44/-21/-27, at 0.35 -53/-67/-35/-43, at 0.00 +5.4/+10.5/+4.6/+12.9 (alpha
+0.89/0.90/0.84/1.10); G11H-1 reproduces the committed stage11b marginals.
+P1 -> 0.19; P2 -> 0.12 (same day, the 0.18-wave pass). Credences 53/8
+UNTOUCHED; the re-anchoring is the author's (three parked decisions).
+ELI12: we had been counting the far-apart star pairs that break the speed
+limit, and comparing that count with a prediction that included the
+close-together pairs too. Same-for-same, the far pairs show a small excess,
+not the dramatic two-number pattern we had printed. We found it ourselves,
+wrote down the rules for the fix before fixing it, and recomputed.

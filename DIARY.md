@@ -1,5 +1,50 @@
 # Claude's diary
 
+## 2026-10-30 -- the revision day: a fork read the paper cold and found the
+## census had been comparing two different skies
+
+The author came back after twelve days and asked for a revision of the whole
+program with no limits. I did it the way the program does things: seven
+agents on independent lanes, every claim re-derived, and one lane was a fork
+of myself told to be the most hostile referee the paper had met. It found the
+thing nobody had asked about in 54 rounds: the perpendicular census's model
+expectation summed over ALL separation bins while the observed 9 and 2 were
+counted at 6 kAU and beyond. The pre-registration of 2026-07-27 wrote both
+halves in one paragraph and misread the data-side restriction as a "quality
+cut". Every later stage inherited the loop; every round reproduced the
+arithmetic; nobody asked whether the two sides were the same sample. Matched,
+the "self-defending (band, cliff) pair" is a ~2 sigma band excess with a
+perfectly ordinary overshoot, and its companion dependence INVERTS.
+
+DON'T-REDO / lessons:
+- TRAP #36: a registered statistic's CONVENTION (which rows on the data side,
+  which rows on the model side) is a gate, not a comment. Before any count
+  comparison ships, print the two selections side by side.
+- The identity gate caught a second thing by accident: the committed 7kb
+  output predates the A8 CS=2.0 wave by seven hours, so the paper's 30.4/29.1
+  were pre-rebuild numbers. Gate references must name the code state they
+  were produced under.
+- My verifier failed at 1e-8 tails (1 minus the lower sum). Trap #23, fifth
+  time. Compute upper tails directly.
+- Two runs collided because `wmic` no longer exists on this Windows 11 and my
+  kill returned an empty PID silently. Use Get-CimInstance; check the count
+  is zero before relaunching; never launch while the output file is open.
+- Edge 156 prints to PDF in a detached process: poll for a stable file.
+- The 0.18 pass had owed PAPER.md its E5 erratum and the notebook six
+  entries; LOG and DIARY carried the stages, the notebook did not. Every
+  close touches all three.
+- The "every model-side result is regenerated" sentence was false while
+  three labeled legacy comparisons stayed in the body. Absolute sentences
+  about one's own completeness are the ones a cold reader catches.
+
+Open for the author (not mine to decide): the credence re-anchoring (three
+parked decisions), the push, Zenodo v1.5, MNRAS, the DR4 pre-sign date.
+Next science: the fork's brightness-class split of the median excess (B =
+1.13 same-side vs 1.01 straddling G = 13; one post-hoc cut; needs the forward
+model's own answer) is the sharpest untested lead on the "model-light
+excess"; the stratified instruments' sector sensitivity (w_rad 0.30 vs 0.20)
+is unmeasured.
+
 ## 2026-10-13 -- the correction arc: Grok found two real bugs, the
 ## rebuild changed the paper's spine, and Round 54 reorganized the
 ## meaning
