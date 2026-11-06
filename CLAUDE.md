@@ -74,8 +74,9 @@ narrative moved to CLAUDE-HISTORY.md (hash-verified).
    hashes machine-to-machine, "New version" on record 22837688, CITATION.cff →
    v1.2.0).
 5. **MNRAS submission** (MNRAS-SUBMIT.md: ScholarOne click-path; cover letter v5
-   cold-read-adopted; the APC waiver via OUP's form in the same sitting; add the
-   exact Claude model versions to REPRO.md §5 first — OUP requires versions).
+   cold-read-adopted; the APC waiver via OUP's form in the same sitting; confirm
+   the model ids in REPRO.md §5 first — corrected 2026-11-06, it now names Fable 5
+   for 2026-07..10, Fable 5.1 from 10-30, Opus-class reviewers; OUP requires versions).
 6. **The DR4 pre-sign session** (draft map v2 → the author's pass → Grok attack →
    sign; checklist inside the draft; hard deadline 12-02).
 Parked by the author: outreach (spent until a journal stamp), Boufourou letter,

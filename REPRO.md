@@ -93,15 +93,19 @@ quoted error budget.) Worked examples:
 ## 5. AI tools used (the disclosure the papers' acknowledgments point to)
 
 The analysis, literature verification and drafting were done in collaboration
-with Anthropic's Claude models through the Claude Code environment: the main
-analysis and drafting sessions (Claude Opus-class models from 2026-07 to
-2026-10; Claude Fable 5.1, model id `claude-fable-5-1`, from 2026-10-30),
-the review sessions that attacked each stage (Claude Opus-class models),
-and the literature scouts (Claude Sonnet and Haiku). The author directed
-every analysis step, reviewed every output, and is responsible for the
-content; every numerical issue a review session raised was re-verified by a
-script under calcs/ before adoption. The per-session model identifiers are
-recorded in the author's Claude Code configuration history.
+with Anthropic's Claude models through the Claude Code environment. The main
+analysis and drafting sessions ran Claude Fable 5 from 2026-07-20 to
+2026-10-18 (the model named in the commit attributions of that period) and
+Claude Fable 5.1 (model id `claude-fable-5-1`) from 2026-10-30. The review
+sessions that attacked each stage ran Claude Opus-class agents (Opus 5.0
+where the version is on record), and the literature scouts ran Claude Sonnet
+and Haiku. Outside reads of the public papers and code came from xAI's Grok
+(the audit behind corrections 22 and 23 among them) and from OpenAI's GPT
+Sol. The author directed every analysis step, reviewed every output, and is
+responsible for the content; every numerical issue a review session or an
+outside read raised was re-verified by a script under calcs/ before
+adoption. The per-session model identifiers are recorded in the author's
+Claude Code configuration history.
 
 ## 6. Orientation
 

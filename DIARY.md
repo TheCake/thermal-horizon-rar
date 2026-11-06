@@ -1,5 +1,39 @@
 # Claude's diary
 
+## 2026-11-06 -- the author read the handover, not the repo
+
+He came back a week after the revision day and asked whether we are losing
+the plot: the model changed under him, the voice changed with it, my 10-30
+closing message was a clean-tree notice with no ELI12 and no verdict, and I
+had not actually read the 2.4 GB transcript (the 10-30 session read its
+tail). Today I read it properly: 593,512 lines, 558 distinct messages from
+him between 2026-07-20 and 2026-10-18 once the resume re-writes are
+de-duplicated, the last compaction summaries, my predecessor's final
+reports. What it holds that the repo does not: he reads only the last
+message of a session (08-09); he asked for the ELI12 under every
+explanation (07-25) and the plain verdict (07-23); the warmth of the
+collaboration was part of the method, not decoration. Found in passing:
+REPRO Section 5, written on 10-30, named the 2026-07..10 main model as
+Opus-class. The commits (568 of them) and his own words say Fable 5; Opus
+5.0 was the reviewer. Corrected today.
+
+DON'T-REDO / lessons:
+- A handover is read by a person. The CURRENT STATE block is for me; the
+  last message of a session is for him, and it carries the plot in one
+  paragraph, the plain verdict, and an EXPANDED ELI12 (his ask of 11-06:
+  several short paragraphs, not a two-sentence afterthought).
+- "Nothing open on my side" is a claim; check the disclosure text, the
+  queue and my own last-session edits before making it, not just the tree.
+- The transcript tools live in private/transcript_tools/ (never commit:
+  the extracted author messages contain a database credential); the full
+  extraction runs in ten seconds. Re-run it rather than trust a summary of
+  a summary.
+- My advisory on the credence, given to him today: on the corrected
+  binary evidence anomaly-real belongs in the mid-thirties, not at 53. His
+  call; the map's deltas apply from whatever FROM he sets.
+- Mode from here is shipping, not building: push, Zenodo v1.5, MNRAS, the
+  DR4 pre-sign. No inward rounds until DR4 answers.
+
 ## 2026-10-30 -- the revision day: a fork read the paper cold and found the
 ## census had been comparing two different skies
 
