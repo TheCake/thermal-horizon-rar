@@ -68,14 +68,19 @@ gate("G5", "Rostami, Rezazadeh & Rostampour" in P3 and "arXiv:2511.05632" in P3
 # journal-queue register items; P1/P3 heads unchanged).
 # G6 baseline advanced again 2026-10-30 (P1 0.19: correction #24, the
 # companion-node ladder, the disclosures; the 0.18 line persists unstarred).
-gate("G6", "*Draft 0.19 (2026-10-30)" in P1 and "Draft 0.18 (2026-10-18)" in P1
+# G6 baseline advanced again 2026-12-02 (P1 0.20 / P2 0.13: the credence
+# sentence states the value set before the Gaia DR4 release, 35; no number
+# of either analysis changes; the 0.19 and 0.12 lines persist unstarred).
+gate("G6", "*Draft 0.20 (2026-12-02)" in P1 and "Draft 0.19 (2026-10-30)" in P1
+     and "Draft 0.18 (2026-10-18)" in P1
      and "Draft 0.17 (2026-09-29" in P1 and "Draft 0.16 (2026-09-29" in P1
      and "Draft 0.15 (2026-09-28" in P1
      and "Draft 0.14 (2026-09-28)" in P1
      and "Draft 0.13 (2026-09-18)" in P1
      and "Draft 0.12 (2026-09-04)" in P1
      and "Draft 0.9 (2026-09-01)" in P1
-     and "*Draft 0.12 (2026-10-30)" in P2 and "Draft 0.11 (2026-09-18)" in P2
+     and "*Draft 0.13 (2026-12-02)" in P2 and "Draft 0.12 (2026-10-30)" in P2
+     and "Draft 0.11 (2026-09-18)" in P2
      and "Draft 0.10 (2026-09-03)" in P2
      and "*Draft 0.11 (2026-09-01)" in P3)
 gate("G7", "- Boufourou, H. 2026, arXiv:2608.24556" in P1

@@ -11,7 +11,8 @@ with retractions), [TODO.md](TODO.md) (priority queue), [PAPER-DRAFT.md](PAPER-D
 the release: DR4.md §9A, commit **84f9de6**, signed 10:11 CET, pushed 10:12 CET,
 release announced for 12:00 CET, no DR4 data read. anomaly-real **35**
 (re-anchored from 53 on the author's delegated call: "whatever you think is
-correct"), mechanism **8**. main = origin/main: Paper 1 0.19, Paper 2 0.12 and
+correct"), mechanism **8**. main = origin/main: Paper 1 0.20, Paper 2 0.13 (the
+0.19 / 0.12 analyses with the credence sentence set to the signed 35) and
 corrections #22–#24 are public on GitHub. The signed plan is on Zenodo as its
 own record (**24745744**, DOI 10.5281/zenodo.24745744, created 11:19:59 CET, 40
 min before the release). The PAPERS record is NOT updated yet (22837688 v1.3
@@ -64,9 +65,10 @@ then publish, and only on the author's go.
    (24745744; ZENODO-STEPS.md Section 10 carries the verification).
 2. Read the DR4 documentation, data model, known issues → write, commit, push
    the counting rule → only then the 28,142-id lookup → Test 0 in both readings.
-3. Papers: the credence sentence in P1 §10.3 and P2 §10.4 still says 53 held;
-   change it to the signed 35 (cold read, suites, MNRAS tex), then Zenodo v1.5
-   (ZENODO-STEPS §9) and CITATION.cff → v1.2.0.
+3. Papers: DONE 12-02 the credence sentence (P1 §10.3 → draft 0.20, P2 §10.4 →
+   draft 0.13; cold read adopted, eight suites pass, MNRAS tex regenerated).
+   Still owed: Zenodo v1.5 of the papers record (ZENODO-STEPS §9; needs the
+   author's go to publish) and CITATION.cff → v1.2.0.
 4. MNRAS submission (MNRAS-SUBMIT.md), the author's call on timing.
 5. Owed: literature sweep at source (Brodie's Zenodo deposit; Tuveri & Cadoni
    arXiv:1904.08209; the arXiv export API returns 403 here). (The §5.4
@@ -239,7 +241,7 @@ print finishes: poll for the file. A verifier that computes an upper tail as
 - [LEDGER.csv](LEDGER.csv) + [LEDGER.md](LEDGER.md): every headline number with script, output, status;
   `py calcs/stage6q_worldtable.py` = the six-gate audit. [PREDICTIONS.md](PREDICTIONS.md): the signed
   prediction ledger (append-only annotations). [TODO.md](TODO.md): the long-form queue (items 27–32 live).
-- Papers: papers/paper1_wide_binaries.md (0.19), paper2_rar_coefficients.md (0.12), paper3_mechanism.md
+- Papers: papers/paper1_wide_binaries.md (0.20), paper2_rar_coefficients.md (0.13), paper3_mechanism.md
   (not for circulation), paperF_hubble_meter.md (0.5); style contract papers/STYLE.md; the frozen
   internal record PAPER.md (body frozen at v4.0, ERRATA block E1–E5 at the top).
 - DR4: DR4.md (the day-one plan v2 + §9A, the credence map signed 2026-12-02 in 84f9de6);
