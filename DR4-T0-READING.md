@@ -1,0 +1,1487 @@
+# Gaia DR4: what the release documentation says about stellar companions
+
+Reading record for the Test 0 counting rule. Written on 2026-12-02, the day of the
+Gaia DR4 release. It reports what we read. It is not the counting rule and it
+decides nothing: where it names a choice, the choice is left to the rule.
+
+## 1. What this file is
+
+This project measures the relative velocities of wide binary stars in Gaia EDR3 and
+asks whether they exceed the Newtonian expectation at low accelerations
+([Paper 1](papers/paper1_wide_binaries.md)). The main known source of a false
+excess is a close companion that Gaia did not separate from its host star: the
+companion makes the host wobble, and the wobble adds to the measured relative
+velocity of the wide pair.
+
+Test 0 of the project's DR4 plan ([DR4.md](DR4.md), cited below as "Plan") asks
+what fraction of the stars of our sample have such a companion according to Gaia
+DR4. The plan is cited as committed in 84f9de6 on 2026-12-02 at 09:12 UTC, before
+the release:
+https://github.com/TheCake/thermal-horizon-rar/blob/84f9de691cc9f8e06cb6f8fc89802ee261c62807/DR4.md
+
+That commit added the plan's Section 9A, which fixes in advance how the project's
+stated probability that the anomaly is real (35% before the release) changes with
+each outcome of each test, and three short annotations dated 2026-12-02 that
+point to it (in Plan 4.5, 8.2 and 9). It removed nothing. The rest of the plan
+carries the date 2026-08-12 and was public before that commit, with the same two
+thresholds for Test 0 (0.20 and 0.26). One annotation in Plan 5.4 is dated
+2026-10-30; it was committed locally on that date and became public in the same
+push as Section 9A. A copy of the August text, archived at 08:45:20 UTC the same
+morning, is at
+https://web.archive.org/web/20261202084520/https://raw.githubusercontent.com/TheCake/thermal-horizon-rar/main/DR4.md
+
+Plan 9A.3 requires a separate text, the counting rule: "The counting rule is
+written from the DR4 documentation and is committed and pushed before this program
+queries any DR4 table, row counts included (the archive's table and column
+descriptions count as documentation). It lists every published DR4 companion
+statistic its authors had read when it was written". And: "It is due by
+2026-12-31. Without it Test 0 is POWER-FAIL, and a missed date is reported as a
+failure of this plan."
+
+This file is the record of that reading.
+
+State on 2026-12-02, at the commit of this file:
+
+- We have queried no DR4 table, row counts and table metadata included
+  (Section 2.4). Every DR4 number below is catalogue-wide and is printed in the
+  release documentation or on ESA's Gaia pages.
+- We have no DR4 value for any of the 28,142 stars of the sample.
+- We have not read the DR4 papers on non-single stars (Section 10). Plan 4.6 asks
+  us to "read the DR4 known-issues page and the NSS validation papers on day one,
+  before any cross-match". The known-issues page was read on day one. The papers
+  could not be obtained on day one, so this step is late. The order is kept: no
+  cross-match before they are read.
+
+How this file cites.
+
+- "Section N" is a section of this file. Inside a quotation, section and table
+  numbers are the source's own.
+- "Plan N" is a section of DR4.md as committed in 84f9de6.
+- "Doc N" is a section, table or equation of the Gaia DR4 documentation, release
+  1.0 (its pages carry the stamp "Generated on Mon Nov 30 11:10:53 2026").
+- "Paper 1, Section N" is a section of
+  [papers/paper1_wide_binaries.md](papers/paper1_wide_binaries.md), draft 0.20.
+- A sentence or paragraph that starts with "Our note:" is our inference or our
+  arithmetic, not a statement of the source.
+- Words in double quotes are copied from the source named next to them (the
+  five labels of this list excepted). Typographic characters of the sources
+  (curved quotation marks, special spaces inside numbers, dashes in ranges,
+  mathematical symbols) are written in plain ASCII, and the plan's bold type is
+  dropped. Where a source prints a formula, we give it in words outside the
+  quotation marks.
+
+Terms used below.
+
+- The sample: the 14,071 wide pairs (28,142 stars) of Paper 1, selected from EDR3
+  and fixed before the release. Its identifier list is
+  [data/dr4_t0_ids.csv](data/dr4_t0_ids.csv), committed in 3722fd1 (sha256
+  1d06e423bdb6e121e442bb53fd36d18db19c8cb8f5579b71bbdce46a9af97ac5).
+- Companion: a further body bound to one of the two stars of a wide pair, much
+  closer to it than the other star of the pair.
+- Wobble: the velocity that a companion's orbit adds to the measured proper motion
+  of its host. Paper 1's model draws companions and adds this velocity.
+- Host rate: the fraction of stars that have at least one companion. This is the
+  quantity Plan 4.5 names.
+- The model's axis: the companion fraction that Paper 1's model takes as a
+  parameter (Paper 1, Section 6.3, evaluated at 0.10, 0.20 and 0.35). It is not
+  the same number as the host rate. Plan 9A.3: "a host rate of 0.29 to 0.32
+  corresponds to 0.10 to 0.15 on the model's axis under the measured mass-ratio
+  law".
+- The two thresholds: 0.20 and 0.26, the values Plan 4.5 compares the rate with.
+  The plan calls them "bars".
+- The named outcomes of Test 0. The plan calls them "letters". LOW: the rate lies
+  below 0.20. HIGH: above 0.26. UNRESOLVED-CARRIED: neither, so no decision (the
+  word has nothing to do with angular resolution). POWER-FAIL: the test could not
+  be read. Section 12.1 quotes the exact conditions.
+- The two readings. Plan 9A.3 quotes the rate both as a host rate and on the
+  model's axis and gives LOW or HIGH only if both agree. Plan 4.5, written in
+  August, names the host rate alone ("the August wording"). The plan promises to
+  report both readings (Section 12.1).
+- The window: the range of companion mass ratios and periods that carries the
+  wobble. Plan 4.4 and 4.5: "the wobble-relevant (q, P) window".
+- Detection efficiency: the probability that DR4 lists a companion of given
+  properties, around a given star, as a companion. It is unrelated to the column
+  `efficiency` of the DR4 non-single-star tables, which the data model describes
+  as "the level of correlation between the parameters of a model".
+- Eligibility: whether a star was in the input list of a search and had enough
+  observations for a model to be attempted.
+- Image-quality filters: the criteria of a search on how point-like the image of
+  a source is (the columns whose names begin with ipd_, and the counts of
+  observations with multiple or blended peaks).
+- Transit: one passage of a source across Gaia's focal plane, the unit of
+  observation.
+- Visibility period: "a group of observations separated from other groups by a
+  gap of at least 4 days" (data model, gaia_source).
+- F2, goodness of fit: the fit statistic of a solution (column gof). The data
+  model defines it as "the 'gaussianized chi-square' (Wilson and Hilferty
+  (1931)'s cube root transformation), which for good fits should approximately
+  follow a normal distribution with zero mean value and unit standard
+  deviation". For nss_resolved_pair the documentation says this does not hold
+  (Section 3.5).
+- a0: the semi-major axis of the orbit of the photocentre, the centre of light of
+  an unresolved pair (Section 3.3).
+- astrometric_params = 95: a bit code for the astrometric parameters published
+  for a source. 95 means position, parallax, proper motion and pseudo-colour.
+- SA_ASTRO_3PSI and SA_PHOTO_2PSI: the significances of terms that depend on the
+  scan angle, added to the single-star astrometric model and to the G flux. The
+  documentation uses them "to test whether the solution may be spurious".
+- RUWE: the goodness-of-fit number of the single-star astrometric solution, about
+  1 for a good fit.
+- AGIS: the astrometric global iterative solution, the main astrometric
+  processing behind the positions, parallaxes and proper motions of gaia_source.
+- GRVS: the magnitude in the band of Gaia's radial-velocity spectrometer.
+- BIC: the Bayesian information criterion used to choose between models.
+
+## 2. Sources, times and access
+
+### 2.1 What was read and how
+
+The pages were downloaded as static web pages, saved, converted to text and read
+from the saved copies. The copies are not in this repository because they are
+ESA's and other parties' pages. The file
+[data/dr4_t0_reading_manifest.txt](data/dr4_t0_reading_manifest.txt), written by
+[calcs/dr4_t0_reading_manifest.py](calcs/dr4_t0_reading_manifest.py), lists every
+page with its download time, size, sha256 and the address requested: 126 pages, 8
+downloaded before 11:00:00 UTC on 2026-12-02 and 118 after. 101 of the 118 are
+pages of the DR4 documentation.
+
+All times are UTC on 2026-12-02 unless a date is given. Central European Time is
+UTC + 1.
+
+| Downloaded | Pages | What |
+|---|---|---|
+| 10:39:26 to 10:55:55 | 8 | Before the release. 10:39:26, ESA's DR4 content summary (134,645 bytes). 10:39:27, ESA's list of DR4 papers. 10:40:06, ESA's feature story on binary stars. 10:40:06, the journal page of the DR4 paper collection (refused; a 769-byte script page). 10:40:34, the landing page of the file-sharing folder that holds the papers (no paper obtained). 10:46:07, one arXiv title search (four results, none on non-single stars). 10:50:04, the draft data model published in June 2026 (a zip file). 10:55:55, the content summary again (its visible text differs from the first copy by one inserted word, "GaiaXPy") |
+| 11:00:28 to 11:01:15 | 60 | Documentation: the index; Chapter 11 (non-single stars), Sections 11.1 to 11.4 and 11.8; parts of Chapters 18 (consolidation, known issues), 19 (validation), 21 (match to DR3) and 22 (statistics) |
+| 11:06:07 to 11:06:19 | 30 | Documentation: data model (table and column descriptions) of the non-single-star tables, gaia_source, the all-source tables, dr3_neighbourhood and some performance-verification tables |
+| 11:06:50 to 11:07:19 | 10 | ESA pages after the release: known issues, content summary, papers list, the release overview page, tools pages, the feature story again, and a page titled "BINARYS" in which a keyword search found no companion statistics. One address of this batch (ending in dr4-special-issue) redirected to the journal's site and was refused there (769 bytes) |
+| 11:12:44 to 11:12:46 | 4 | arXiv title searches for four DR4 papers: no result |
+| 11:13:21 to 11:13:24 | 8 | Documentation: acceleration solutions in AGIS (Doc 4.4.9 and two related pages), field statistics of the non-single-star tables (Doc 22.1.5) and of the source-environment table (Doc 22.1.6), two validation pages on the source environment, the introduction to the masses section |
+| 11:19:23 to 11:19:24 | 3 | Documentation: Chapter 7 (source environment analysis: its index page and its only section, the summary) and the data model of gaia_source_environment |
+| 11:20:43 to 11:20:44 | 3 | README files of the GaiaUnlimited and nsstools-dr4 code repositories (the first nsstools address returned a not-found page; the second is the README) |
+
+The manifest gives no address for the file-sharing folder. Its address is a
+personal sharing link on ESA's file-sharing service, linked from ESA's list of
+DR4 papers.
+
+What counts as read. For the list that Plan 9A.3 asks for, every page in the
+manifest is treated as read in full, whether or not this file reports on it.
+Section 10 names the downloaded pages that are not summarised here.
+
+### 2.2 Readings before the release, by date
+
+Three earlier readings of ESA's pre-release material are on our record.
+
+- 2026-08-12. The plan's own Section 2 ("External facts, verified against ESA
+  (2026-08-12)") cites ESA's DR4 content page for the time span of the data, for
+  the size of gaia_source ("2,000,033,276 rows, 586 GB") and for the names of the
+  non-single-star tables ("10 tables"). That section says that source counts per
+  product were not yet on the page.
+- 2026-10-30. We read the draft data model that ESA published in June 2026. It
+  prints a row count for every table. Our working notes of that day record four
+  of them, rounded: nss_resolved_pair 22.8 million, nss_two_body_orbit 5.9
+  million, nss_acceleration_astro 3.4 million, nss_multiplicity 229 million. The
+  notes are a local draft that was never published; it is the draft Plan 9A
+  mentions ("a draft of 2026-10-30 proposed raising the upper bar from 0.26 to
+  0.30; that change is not adopted"). We treat every row count of the draft data
+  model as read on that date.
+- 2026-12-02, 10:39 to 10:56. The eight pages of the first row of the table in
+  Section 2.1. The feature story and the content summary carry catalogue totals
+  (Section 9).
+
+So the table names were known to us when the two thresholds were written in
+August, and the table sizes were known when Section 9A was written. Section 9
+lists the statistics by date.
+
+### 2.3 Timeline
+
+| Time (UTC) | Event |
+|---|---|
+| 2026-08-12 | The plan with the two thresholds; ESA's content page read (Section 2.2) |
+| 2026-10-30 | The June draft data model read, with its row counts (Section 2.2) |
+| 2026-12-02, 08:45:20 | Internet Archive copy of the plan as it stood before Section 9A |
+| 09:12:02 | Commit 84f9de6 (10:12:02 CET): the plan with its Section 9A. Public by 09:12:41 (Internet Archive snapshot 20261202091241); Software Heritage visit at 09:12:44 |
+| 10:19:59 | Zenodo record of the plan created (DOI 10.5281/zenodo.24745744) |
+| 10:39:26 to 10:55:55 | The eight pre-release pages of Section 2.1 |
+| 10:45:53 | Commit 3722fd1: the sample's identifier list and the model's companion window |
+| 10:55:39 | Commit 0711d4e: the model's companions as astrometric signals; pushed at 10:55:42 |
+| 11:00 | Release (announced for 12:00 CET). Our first download of a documentation page is stamped 11:00:28 |
+| 11:00:28 to 11:20:44 | The 118 pages downloaded after the release |
+| 12:42 | One request to GitHub's public event list for our own repository (it returned nothing); not in the manifest |
+| 11:20:44 to the commit of this file | Reading, this summary, and checks of its numbers and quotations against the saved pages |
+
+Two commits of scripts (3722fd1 and 0711d4e) were made before the release and
+after ESA's content summary (10:39:26, with the row counts of the DR4 tables) and
+feature story (10:40:06) had been downloaded; the June draft data model was
+downloaded again (10:50:04) between the two. They use EDR3 and the model only. Section 11 groups the model's companions by two boundaries chosen
+then: 5.5 years, the time span of the DR4 data, which ESA had published long
+before; and 0.2 arcsec, Gaia's approximate angular resolution. These are bins for
+description. They are not thresholds of the counting rule, and they use no DR4
+catalogue number.
+
+Outside timestamps exist for commit 84f9de6 only (the two archives and the Zenodo
+record). The times of the two script commits are the times git and our logs
+record; GitHub's public event list for the repository returned nothing when we
+asked for it at 12:42.
+
+### 2.4 What was not accessed
+
+- We made no request to the archive's query services: no TAP query, synchronous
+  or asynchronous; no request for table metadata (TAP_SCHEMA or the table list);
+  no use of the archive's web query interface; no login.
+- The documentation is served from the archive's host, gea.esac.esa.int, under
+  /archive/documentation/GDR4/. Before the release, five rounds of requests went
+  to that host (08:02:30, 10:22:53, 10:35:05, 10:39:17 and 10:59:26), to the
+  archive's start page and to the documentation address, to see whether the
+  release was online. Where a size was logged (the last three rounds), every
+  address returned the same 1,563,023-byte response, the archive's start page.
+  Those responses were not kept and are not in the manifest. After the release,
+  the logged requests to that host are documentation pages only.
+- ESA's known-issues page redirected to a login page before the release. We did
+  not log in.
+- The file-sharing folder that holds the DR4 papers: its landing page was
+  downloaded. One further request to the folder's service was refused by the
+  permission settings of our own tools before it was sent. It was not repeated
+  and not worked around. We obtained no DR4 paper by any route.
+- The scripts of Section 11 read EDR3 files and the model. They contain no
+  network request.
+- The manifest lists the pages kept, not every request. The requests named in
+  this section that returned no page are recorded only in our logs.
+
+These statements rest on our own logs of the day's commands and web requests (21
+log files, about 2,000 commands). A reader outside cannot verify our logs. What
+can be verified from outside is the order of the public commits. For what
+follows, the plan commits us: "From here on, the archive job identifiers and
+creation times of this program's DR4 queries are published with each result"
+(Plan 9A).
+
+## 3. How DR4 searched for companions
+
+### 3.1 The routes
+
+| Route | Where described | Where published | Read by us |
+|---|---|---|---|
+| 1. Unresolved astrometric binaries: orbit and acceleration fits to the motion of one image | Doc 11.2 | nss_two_body_orbit, nss_acceleration_astro, nss_vim_fl | yes |
+| 2. Alternative astrometric orbit search | Doc 11.3 | nss_two_body_orbit, nss_multiple_orbits | yes |
+| 3. Resolved pairs: two Gaia sources closer than 4 arcsec, fitted together | Doc 11.4 | nss_resolved_pair, optical_pair, nss_multiplicity | yes |
+| 4. Source environment analysis: a search for further sources in the image around each source | Doc Chapter 7, Doc 18.3 | gaia_source_environment, all_source_flags.sea_env_flag | yes, but the documentation has a summary only; the detail is in papers we have not read |
+| 5. Spectroscopic and eclipsing binaries | Doc 11.5 to 11.7 | nss_two_body_orbit, nss_non_linear_spectro, nss_multiple_orbits; also rvs_two_body_orbit (Section 5) | no: these sections were not downloaded |
+| 6. Combinations of the above | Doc 11.8 | nss_two_body_orbit | yes |
+
+Route 1 is fed by an acceleration fit that AGIS ran on all sources (Doc 4.4.9,
+Section 3.6 below). The overview of Chapter 11 states: "purity has been preferred
+over completeness" (Doc 11.1.1).
+
+### 3.2 Route 1: which stars were searched (Doc 11.2.2)
+
+For DR3 the input list was reduced "mostly by selecting sources with a poor
+single-star astrometric fit (RUWE >1.4)". For DR4 "this criterion was dropped in
+favour of a physically grounded selection function that accounts for the
+degradation of astrometric sensitivity with distance and photometric precision".
+Here "selection function" means the definition of the input list: "the input list
+was constructed by combining three complementary components: (a) a
+distance-limited sample, (b) a magnitude-limited sample, and (c) a complementary
+sample capturing high-value targets falling outside these primary boundaries."
+
+The input list has 118,530,288 unique sources and is the union of:
+
+- a distance-limited list (56,235,757 sources): parallax plus twice its error
+  above 2 mas, parallax above three times its error, more than 12 visibility
+  periods used, astrometric_params = 95;
+- a magnitude-limited list (63,483,560 sources, 58,403,893 of them not in the
+  first list): G below 16.5, F2 above 0, parallax above 0.1 mas, more than 12
+  visibility periods used, astrometric_params = 95;
+- 14,253,041 sources with a significant acceleration in AGIS (Section 3.6);
+- 539,348 sources with an acceleration found by the resolved-pair processing;
+- 1,733,501 sources of a "special list" (RUWE above 1.15, G between 16.5 and 19,
+  parallax plus twice its error below 2 mas, ipd_gof_harmonic_amplitude below
+  0.2, ipd_frac_multi_peak at most 1);
+- 40,692 candidate hosts of a black-hole companion from Mueller-Horn et al.
+  (2025).
+
+The documentation starts from "an initial baseline of d<200 pc and G<18". It says
+that the distance limit was extended to 500 pc, that tightening the magnitude
+limit to 16.5 cut the magnitude-limited list by a factor of about four "at the
+cost of losing only 7 % of the fainter binaries", and that adding the
+acceleration list reduced "the net loss of genuine binaries from 7 % down to just
+2.4 %".
+
+Our note: these percentages compare the input list with a wider list. They are
+not detection efficiencies.
+
+Our note: every star of the sample has an EDR3 parallax above 5 mas with a
+parallax over error above 20 (the cuts of
+[calcs/dr4_t0_sample.py](calcs/dr4_t0_sample.py)), so the sample meets the
+parallax conditions of the distance-limited list. Whether each star has more than
+12 visibility periods and astrometric_params = 95 in DR4 is a DR4 fact that we
+have not looked up in DR4.
+
+### 3.3 Route 1: models and criteria (Doc 11.2.1, 11.2.3 to 11.2.5)
+
+The order of the processing (Doc 11.2.3): "The processing starts with binned
+epoch astrometry"; "Then, independently, all the following models are computed";
+"Finally, valid solutions are sorted by increasing BIC, and the solution with the
+lowest BIC is passed to the combination module (Section 11.8). If the combination
+module does not produce a satisfactory solution, or if no combination with
+spectroscopic solutions was attempted (such as for VIM models), a final
+post-processing filtering is applied to the solution to check if it could be
+published."
+
+Criteria common to all models: `efficiency` above 0; parallax error below 0.5 mas
+for G below 18; SA_ASTRO_3PSI below 5.2 or goodness of fit below 3;
+ipd_gof_harmonic_amplitude below 2; SA_PHOTO_2PSI below 10; SA_ASTRO_3PSI below
+10; ipd_frac_multi_peak below 10; fewer than 6 matched observations with multiple
+peaks and fewer than 6 with blended peaks. Acceleration models need more than 11
+transits; orbital models need more than 13 transits and at least 13 visibility
+periods.
+
+| Solution type | Table | Validity and publication criteria |
+|---|---|---|
+| Orbital (significance of the photocentre semi-major axis above 5) | nss_two_body_orbit | Valid: parallax over error above max(5, 500/P^(2/3)); goodness of fit below 25; P above 10; at least 20 degrees of freedom. For P below 1 yr also: ipd_gof_harmonic_amplitude below 0.5, SA_PHOTO_2PSI below 5, SA_ASTRO_3PSI below 5, no observation with multiple or blended peaks, ipd_frac_multi_peak equal to 0. Published, if not combined with another solution: parallax over error above max(7, 700/P^(2/3)); at least 25 degrees of freedom; at least 25 visibility periods available; eccentricity error at most 0.5 (eccentricity at most 0.2 where its error is undefined); inclination error at most pi/2.5 |
+| OrbitalPoorlyConstrained (significance below 5) | nss_two_body_orbit | Valid: as for Orbital. Published, if not combined with another solution: parallax over error above max(15, 1500/P^(2/3)); at least 25 degrees of freedom; at least 25 visibility periods available; eccentricity error at most 0.5; eccentricity at most 0.95 (at most 0.2 where its error is undefined); inclination error at most pi; goodness of fit below 6; P at least 365.25; significance at least 1; a0/(parallax error x sqrt(degrees of freedom)) above 2 |
+| JerkColour: ten parameters (position, parallax, proper motion, pseudo-colour, two of acceleration, two of jerk) | nss_acceleration_astro | Goodness of fit below 25; parallax over error above 20; significance above 5; at least 20 degrees of freedom |
+
+Our note: the criteria print the period P without a unit, except in the condition
+for periods below one year, which is printed with "yr". We read the unitless P as
+days: limits of 10 and of 365.25 make sense only in days, and Doc 11.2.5 says
+that no orbit was computed below 10 days. With P in days, 700/P^(2/3) is 151 at
+10 days, 32.5 at 100 days and 7 at 1,000 days, so a published orbit of 10 days
+needs a parallax over error above 151.
+
+The documentation calls the OrbitalPoorlyConstrained solutions "'bonus'
+solutions" and advises "that a significant portion of them may simply be noise
+only".
+
+The amplitude of an unresolved orbit (Doc 11.2.1, Equation 11.3): "For
+non-variable components, the photocentre describes an elliptical orbit around the
+barycentre with a semi-major axis a0 given by:" a0 = (M2/(M1+M2) - F2/(F1+F2))
+(a1+a2), "where M1, F1 and a1 are the mass, the flux and the semi-major axis of
+the orbit of the brightest component, while M2, F2 and a2 refer to the faintest
+component." (In this formula F1 and F2 are fluxes, not the goodness of fit F2 of
+Section 1.)
+
+Our note: this is the factor |q/(1+q) - l/(1+l)| of our companion model, with q
+the mass ratio and l the flux ratio. The formula describes one blended image. Our
+model applies it at every separation, also where Gaia separates the two stars
+(Section 11).
+
+Quality statements of Doc 11.2.5: the fit quality depends on magnitude,
+"degrading for bright stars, specifically in the 11.5 <~ G <~ 13 range where the
+saturation starts and calibrations are more complicated"; "At longer periods, a
+positive detection bias of larger eccentricities appears"; below about 200 days
+the quality cuts "appear as a frequency comb filter on the period histogram";
+separately, in the comparison of orbital and AGIS parallaxes, "a 'frequency comb'
+at lower periods suggests that some spurious (scan angle related) solutions may
+still be present"; "it was found with Gaia DR3 that edge-on orbits have the
+lowest detection probability".
+
+One naming point matters for any query. Chapter 11, the known-issues page and
+the nsstools README call the ten-parameter solution type "JerkColour". The column
+description of nss_acceleration_astro.solution_type in the data model lists it as
+"Jerk".
+
+### 3.4 Route 2: the alternative orbit search (Doc 11.3)
+
+A second, independent orbit search ran on 5,798,902 sources. Its input list is
+the union of: "sources within 200 pc at" three sigma "(no G mag limit), with
+parallax_over_error >3, 6-parameter solutions available and
+visibility_periods_used >14"; sources processed for Gaia DR3; and "a list of
+confirmed exoplanet host stars as of September 2025". Doc 11.3 gives the aim of
+this search as "small-amplitude or low signal-to-noise ratio (SNR) orbits, such
+as the ones corresponding to planetary-mass or brown-dwarf companions as well as
+near-equal mass binaries".
+
+Our note: the page does not spell out what 200 pc at three sigma means. We read
+it as a parallax compatible with 5 mas or more within three times its error.
+Every star of the sample has an EDR3 parallax above 5 mas. Whether each one has
+the required solution and more than 14 visibility periods in DR4 has not been
+looked up.
+
+"To increase efficiency, not all models are evaluated for every source": the
+single-source model is fitted first, a periodogram is computed, and orbit models
+are fitted only where it passes a false-alarm test. Then (Doc 11.3.5): "To remove
+many suspected spurious solutions, i.e., solutions where the algorithm did not
+detect orbital motion of astrophysical origin but rather noise patterns that
+resemble orbital motion, these solutions were down-selected with the following
+sequential filters. All numerical thresholds and details are given in Sahlmann et
+al. (2026):". The five filters: parallax significance above 2; semi-major-axis
+significance above 0.5; removal of "solutions for which the best-fit orbital
+period is not robust against the inclusion of scan-angle related signals";
+astrometric mass function below 0.5 solar masses; a positive BIC difference.
+
+Published (Doc Table 11.7): OrbitalAlternative, 132,616 in nss_two_body_orbit and
+3,243 in its supplementary table; in nss_multiple_orbits,
+OrbitalAlternativeAcceleration 8,680, OrbitalAlternativeJerk 4,073 and
+OrbitalAlternativeMultiple 1,065, with 732, 384 and 37 in the supplementary
+table. These solutions were "intentionally excluded from combinations" (Doc
+11.8.2). The data model has three tables of validation criteria for this route
+(nss_orbital_alternative_validation_criteria_k1_a0, _k1_a23 and _k2_a0), which we
+downloaded and have not summarised.
+
+Our note: Doc 11.3.5 calls the filtered quantity the semi-major axis
+significance, and the data model of nss_two_body_orbit defines the column
+significance for astrometric binaries as "the semi-major axis divided by its
+uncertainty". A threshold of 0.5 on that quantity admits orbits whose size is
+barely constrained, so the share of false solutions is a question for this
+route. The pages we read do not give that share.
+
+### 3.5 Route 3: resolved pairs and optical pairs (Doc 11.4)
+
+Pairs of Gaia sources closer than 4 arcsec, with the fainter one at G of 20 or
+brighter and both parallaxes above 0.1 mas, were fitted together: 170,697,312
+input pairs (170,697,315 in Doc 11.4.5.2.1), 22,829,105 published after
+post-processing. A source can belong to several pairs, and "the consistency
+between the different astrometric solutions for a given source involved in
+different pairs must be performed by the user on a case-by-case basis". The
+published separations run from 0.160 to 4.1 arcsec (Section 7).
+
+On the assignment of image peaks to the two sources of a pair (Doc 11.4.3.1.2): "No
+attempt has been made in the resolved-pair processing of Gaia DR4 to check and
+correct the existing match, even though it is clear that some mismatches do
+exist". And: "Often the companion has far fewer transits kept than the primary
+star, as shown in Figure 11.16. This is especially the case for separations in
+the range 500-700 mas, because the peaks are then often blended. For pairs wider
+than 2 arcsec, the asymmetry in the number of secondary versus primary transits
+has disappeared."
+
+Solution types in nss_resolved_pair:
+
+- ResolvedPairFixed, ResolvedPairLinear, ResolvedPairAcceleration and
+  ResolvedPairJerk describe the relative motion of the visible pair itself.
+- DiverseAcceleration and DiverseJerk mark pairs in which at least one component
+  shows an acceleration or a jerk that does not come from the visible pair. The
+  documentation reads them as candidate triples and quadruples.
+- Chance alignments are in a separate table, optical_pair (OpticalPair and
+  OpticalPairAcceleration).
+
+How a type is chosen (Doc 11.4.3.4). First, the acceleration or jerk vector has
+to be significant. "The second criterion is a parallax significance test" (a
+parallax over error of at least 20) "applied only for acceleration or jerk
+solutions: this is another empirical filter performed in the AGIS processing of
+acceleration solutions (Section 4.1.6) that is adopted here for consistency. The
+third criterion applies to the optical and optical with acceleration models and
+is a test of whether the parallaxes for the two components are significantly
+different:" the difference of the two parallaxes has to be at least three times
+the root sum of squares of their errors (Doc Equation 11.36). "Among the
+solutions that satisfy these criteria, the solution with the lowest BIC is
+shortlisted along with those that have" a BIC within 10 of it, and of those the
+one with the fewest parameters is selected. For the Diverse types the
+post-processing asks for F2 at most 10 and, for at least one component, an
+acceleration significance of at least 3 (for DiverseJerk, an acceleration or jerk
+significance of at least 3), an acceleration over parallax of at most 10 au/yr^2
+and at least 20 transits.
+
+Doc 11.4.3.3 says that for resolved pairs the distribution of
+gof_with_astrometric_jitter "may be far from a Gaussian with zero mean and unit
+standard deviation", "having a maximum around z=4", and that for stars with G of
+about 11.5 it "is over-estimated by a factor of" about 3.5. Our note: the limit
+of F2 at most 10 is therefore stricter near G of 11.5; 26.6% of the stars of the
+sample have G between 11 and 13 (Section 11).
+
+Which component carries the signal is given by the boolean array physical_flags
+(slots ACC1 and ACC2, and JRK1 and JRK2 for DiverseJerk: the significance of the
+primary's or the secondary's acceleration or jerk exceeds 3). The column `flags`
+carries nothing for this table: the data model says "For resolved pair models, no
+specific flag applies", and the printed field statistics give a minimum and a
+maximum of 0. In optical_pair, acceleration_flag marks an acceleration in "the
+brightest source of the pair" (bit 1) or in "the faintest source of the pair"
+(bit 2).
+
+Our note: the printed field statistics of acceleration_flag give values from 0 to
+2 with a mean of 0.0934. If the two bits had the values 1 and 2, a pair with both
+set would have the value 3. Either no optical pair has both, or the column is
+coded differently from its description. This can be settled only on the table.
+
+Quality statements of Doc 11.4:
+
+- "the AC and JK solutions with physical separations beyond 100 au are likely
+  spurious since they correspond to unphysically large masses"; they are "most
+  likely DA and DJ solutions misclassified as AC or JK" (AC and JK are
+  ResolvedPairAcceleration and ResolvedPairJerk; DA and DJ are the Diverse
+  types).
+- The test on the angles of the acceleration vectors (Doc Equation 11.39), which
+  separates ResolvedPairAcceleration and ResolvedPairJerk from the Diverse
+  types, "was set up to minimise the rejection of true resolved-pair
+  acceleration or jerk solutions" and "as a consequence, includes a large
+  fraction of false positives". Our reading: the false positives are pairs
+  published as ResolvedPairAcceleration or ResolvedPairJerk whose acceleration
+  comes from an unseen companion.
+- Before post-processing the documentation had "the concern that
+  ResolvedPairLinear solutions may be severely contaminated by optical pairs".
+  It says these are "adequately filtered out by the post-processing criterion",
+  and that this criterion "may unduly reject a few LN solutions with one (or
+  both) component(s) being an unresolved astrometric binary" (LN is
+  ResolvedPairLinear). Our note: a pair of the sample with an inner companion
+  can therefore be missing from nss_resolved_pair because of the companion.
+- "The strong peak at small separations seen among OA pairs is suspicious" (OA is
+  OpticalPairAcceleration).
+- Acceleration-type solutions that were not kept because the parallax over error
+  was below 20 "represent only about 3 %" of the peak of ResolvedPairFixed pairs
+  below 500 mas; the other 97% are read as genuine common-proper-motion pairs
+  "with physical separations peaking at 350 au".
+- The input astrometry "has undergone a correction for perspective acceleration
+  (when the radial velocity is available)". "When the input data for only one of
+  the two stars is corrected for perspective acceleration, it can happen that a
+  spurious acceleration is detected for the other component of the pair. This is
+  more likely to occur for the secondary star in a pair, since it is the fainter
+  component and thus is likely to lack RV data." The boolean columns
+  perspective_accel_in_primary and perspective_accel_in_secondary say which
+  input was corrected.
+- For a DiverseAcceleration solution, Doc Equation 11.50 gives the scale
+  acceleration/parallax = 8 pi Mb (Ma+Mb)^(-2/3) P^(-4/3), which "yields" about
+  0.6, 1.4 or 1.8 au/yr^2 for a period of 12 yr, a host of one solar mass and a
+  companion of 1, 5 or 10 solar masses.
+
+Our note on the size of the perspective acceleration. It is 2.05e-6 times the
+proper motion (arcsec/yr) times the parallax (arcsec) times the radial velocity
+(km/s), in arcsec/yr^2: 1.3 mas/yr^2 for Barnard's star. For a typical star of
+the sample (60 mas/yr, 9.5 mas, 30 km/s) it is about 3.5e-5 mas/yr^2, some
+thousand times below the mean error of the primary's acceleration printed for
+nss_resolved_pair (0.041 mas/yr^2 in RA, 0.037 in Dec; Doc 22.1.5), and some five
+hundred times below the mean error of the acceleration solutions of route 1
+(Section 7). Over the sample, with the EDR3 proper motions and parallaxes
+(data/dr4_t0_sample.txt), the largest value at 30 km/s is 0.020 mas/yr^2, for
+one star at 7.2 pc that moves 2.3 arcsec/yr, and four stars exceed 0.01
+mas/yr^2; at 100 km/s the largest is 0.066 mas/yr^2. We therefore do not expect
+the one-sided correction to be a leading source of false accelerations in this
+sample; it remains on the list of Section 12.2.
+
+Doc 11.4.5.2.2 points to further indicators of a close neighbour in other tables
+(its Table 11.12) and adds: "It may also be useful to query the
+sea_num_components field in all_source_astrometry table to get information on
+possible further very close companions." The validation of this route is referred
+to Dsilva et al. (2026) and Gaia Collaboration et al. (2026a).
+
+### 3.6 Accelerations in AGIS, the input to route 1 (Doc 4.4.9)
+
+For DR4, AGIS fitted a ten-parameter model, with acceleration and jerk, to all
+sources with enough observations, without pre-selection: 2.793 billion sources
+treated, 1.716 billion valid ten-parameter solutions, over a time range of 5.5
+years. 14,253,041 of them were passed on to the non-single-star processing:
+parallax above 0.5 mas, G below 18, parallax over error above 20, an acceleration
+or jerk above three times its error, more than 11 visibility periods used, and
+"Maximum semi-axis of the 9-dimensional error ellipsoid <100 mas: This criterion
+eliminates a variety of peculiar cases." (Doc 11.2.2 and the data model name the
+column for that semi-axis: astrometric_sigma5d_max.) On the parallax criterion
+the section says: "This at first sight perhaps surprising criterion was found
+experimentally, but it can also be motivated theoretically. It is highly
+effective in eliminating spuriously large accelerations and jerks. The resulting
+delivery of 14.23 million sources contains only about 0.4 percent (roughly 60
+000) cases" with suspiciously large values, which it puts above 1.1 au/yr^2.
+
+The section states that such a catalogue "cannot possibly aim at completeness
+(this statement equally holds for acceleration and orbital solutions)": the
+signal "can become arbitrarily small", and even nearby massive systems "will
+display zero astrometric binarity signals if the mass-to-light ratio of the
+partners is equal, e.g. in twin main-sequence binaries and in some pairs of a
+White Dwarf and a main-sequence star".
+
+### 3.7 Route 4: the source environment analysis (Doc 7.1, 18.3, 22.1.6)
+
+A separate pipeline (SEAPipe) reconstructs a two-dimensional image around each
+source from its transits and searches it for further sources, bound or not. Its
+217,242,690 detections are published in gaia_source_environment, keyed to the
+analysed source by parent_source_id, with distance_to_parent_source, a G
+magnitude and, where fitted, a parallax and a proper motion.
+all_source_flags.sea_env_flag summarises the result per source (0 single point
+source, 1 multiple sources, 2 extended, 3 extended with additional sources).
+
+What a row is (Doc 18.3.2.1): "In each case, the SEAPipe source is either
+considered a match to its parent source (i.e. the source around which the
+environment analysis is performed), or not. The former are also called 'primary'
+SEAPipe components, and the latter 'secondary' SEAPipe components."
+
+The detections were matched to the nominal source list (Doc Table 18.10):
+103,365,757 primaries and 89,088,603 secondaries are matched, 19,862,769 are
+unmatched, and 4,925,561 are duplicates. The four numbers add up to the row
+count. The text says: "The cross-match radius used for this process is 120 mas.
+It results in about 11 % of the SEAPipe sources being considered unmatched to any
+nominal XM source (Table 18.10)." Unmatched detections were added to gaia_source,
+with 1,708 exceptions. The astrometric errors of the secondary components "were
+not computed accurately". The field `matched` has a bug: it reports 32,753,330
+unmatched detections where the true number is 24,788,330.
+
+Our note: primaries are 47.6% of the rows, so nearly half of
+gaia_source_environment is the analysed source itself, and most of the other rows
+are sources that Gaia already lists. A row of this table is therefore not by
+itself a companion. The unmatched detections alone are 9.1% of the rows; with the
+duplicates they are 24,788,330, or 11.4%, which fits the "about 11 %" of the text
+and the true number in the description of the bug.
+
+The pages we read give no separation or contrast limits for this route and refer
+to Harrison et al. (2026b). The printed statistics of distance_to_parent_source
+(Doc 22.1.6) are a minimum of 2.08e-05 mas, a mean of 436 mas, a standard
+deviation of 2.85e+04 mas and a maximum of 4.18e+08 mas. Our note: the maximum is
+116 degrees, so the column holds some values that are not the separation of a
+neighbour. Chapter 7 of the documentation consists of a single summary section
+(Doc 7.1); it refers to Harrison (2011), Harrison et al. (2023) and Harrison et
+al. (2026b), which we have not read.
+
+### 3.8 Route 5: spectroscopic and eclipsing binaries
+
+Doc 11.5 to 11.7 were not downloaded. What we know of this route comes from Doc
+Table 11.1 (types, tables and counts, Section 8), from the known-issues page
+(Section 5) and from ESA's feature story: "Nearly complete down to magnitude GRVS
+~ 12, Gaia DR4 provides around 700,000 spectroscopic binary orbits or
+radial-velocity trends".
+
+Our note: the feature story speaks of "composite solutions that disentangle
+orbital motion from intrinsic stellar pulsations in Cepheid and Mira variables".
+We take the types whose names begin with Pulsation to be those. Table 11.1
+settles part of the question whether such a type marks a companion: its caption
+says "The last solution types concern indirect products which are not binaries
+(variable stars or optical doubles)", it gives Pulsation, PulsationScanAngleK1
+and PulsationScanAngleK12 the binary type "(variability)", and it lists
+PulsationSB1 and PulsationTrendSB1 as "spectroscopic". The details are in Doc
+11.5, which we did not download.
+
+### 3.9 Route 6: combination of solutions (Doc 11.8)
+
+Astrometric and spectroscopic orbits were combined, and eclipsing and
+spectroscopic ones. "Acceleration solutions have not been used" in combinations,
+and "it happened that acceleration solutions have been adopted while orbital
+solutions could have been also acceptable". A source can have several rows in the
+non-single-star tables: "multiple NSS solutions for a given source do not imply
+that the source pertains to a ternary or higher-order system".
+
+### 3.10 Supplementary tables (Doc 11.1.3, 11.4.3.2, 11.8.6, 19.7)
+
+Five tables carry the suffix `_supp`: nss_two_body_orbit_supp,
+nss_acceleration_astro_supp, nss_multiple_orbits_supp, nss_resolved_pair_supp and
+nss_masses_supp. They come from a second processing run that repaired a filter
+error of the first one. Doc 11.1.3.1: "This effectively caused the sources
+brighter than G ~6 to be filtered out, and some additional observations to be
+accepted in the 'faint-star' gate 0 (roughly starting around G ~12). Though for
+the vast majority of sources the latter added none, or perhaps one or two
+additional observations (mainly constrained to the G 11-13 range), it did pass
+significantly more observations for a small fraction of sources, causing their
+solutions to alter significantly."
+
+The supplementary tables hold "additional sources, or updated information for
+sources already included in the main tables" (Doc 19.7), and "Astrometric results
+in these supplementary tables supersede those in the main tables" (Doc 11.1.3).
+They are therefore not only a bright-star appendix:
+
+- nss_resolved_pair_supp holds 5,666 solutions "for pairs with a primary
+  component in the magnitude range 10 <= G <=13 that changed with respect to the
+  main table" (known-issues page). It does not contain the bright pairs that the
+  first run lost. Those are listed in an appendix of Dsilva et al. (2026).
+- nss_two_body_orbit_supp (Doc 11.8.6): "A supplementary processing run was
+  carried out to address the flag filtering issue, resulting in 8 804 new
+  AstroSpectroSBx combinations found in Gaia DR4 nss_two_body_orbit_supp table.
+  Of these, 467 correspond to sources that had previously been modelled as Jerk
+  Colour, and one as VIMF; in these cases, the combination had not been
+  attempted. A total of 5 206 cases originate from Orbital and
+  OrbitalPoorlyConstrained solutions, but with a different set of model
+  parameters compared to the original processing. The remaining solutions
+  correspond to objects that are either entirely new detections (e.g., bright
+  sources), or were previously associated with low-quality
+  OrbitalPoorlyConstrained solutions that have now improved in quality."
+
+ESA's content summary nevertheless describes the supplementary tables as "Bright
+source solutions of astrometric NSS pipelines".
+
+The bright limit is given three ways. Sources "brighter than G ~6" were filtered
+out (Doc 11.1.3.1). Solutions were missing for binaries with G below 5.5 (Doc
+11.1.3.4, 11.4.3.2 and 11.8.6; the last says "most sources brighter than G=5.5
+are generally missing from all binary models that involve astrometric
+information", an issue "partially mitigated" by the second run). The resolved
+pairs that stayed lost are those with a primary brighter than G of 7: 273 pairs
+in Doc 11.4.3.2, 274 on the known-issues page. Our note: about 0.2% of the stars
+of the sample are brighter than G of 6 (Section 11).
+
+### 3.11 Pre-processing (Doc 11.1.3)
+
+- Observations from the first months, before 29 November 2014, are not used.
+- Blended transits are rejected and transits with multiple peaks are flagged.
+- The uncertainties of "about 2.5 %" of the astrometric binaries were enlarged,
+  "with a 1.15 median correction factor".
+- Perspective acceleration (Doc 11.1.3.3) is computed from the radial velocity
+  "measured by the RVS spectroscopic processing pipeline" and the parallax. "This
+  correction has been made for all stars with" a parallax above 5 mas, "since the
+  effects of perspective acceleration are negligible beyond 200 pc." Our note:
+  only a star with a measured radial velocity can be corrected (Section 3.5).
+- A solution is computed only "when the number of visibility periods (VP) is
+  higher than the number of model parameters".
+
+## 4. Matching our EDR3 stars to DR4 (Doc Chapter 21; table dr3_neighbourhood)
+
+Source identifiers are not stable between releases: "the same physical object
+might have a different source_id in each release", and "having the same numerical
+identifier in both catalogues does also not necessarily mean they refer to the
+same astronomical object" (Doc 21.1). The data model of dr3_neighbourhood (Doc
+25.7.1): "It provides proximity (separation corrected by proper motion) and
+photometric (G magnitude difference) similarity proxies. Within the neighbourhood
+of a given DR4 source there may be none, one or several possible counterparts in
+E/DR3 indicated by rows in this table. Most sources associated with the same
+object can be identified by sharing the same source_id in both releases. However,
+different identifiers are assigned in other scenarios." The same page notes that
+the table "is the subject of one or more known issues in Gaia DR4".
+
+The table (2,448,832,159 rows) lists, for each DR4 source, the DR3 sources within
+2 arcsec after the DR4 position has been moved back by 1.5 years of proper
+motion. It gives angular_distance in mas, magnitude_difference (DR4 minus DR3), a
+boolean proper_motion_propagation and a boolean probable_match. Doc 21.2: "Column
+probable_match identifies source pairs that are probably related. This criterion
+is based on proximity (separation below 60 mas) and similar G-band photometry:" a
+magnitude difference between -0.25 and 0.35. The table gives no unique best
+neighbour.
+
+What the documentation says about its reliability:
+
+- "The selected thresholds are arbitrary and conservative, but they should not be
+  trusted blindly (see, e.g., Section 21.3). On the astrometric side, non-linear
+  movements beyond proper motion such as acceleration, jerk, orbital motion, or
+  radial proper motion are not considered. In very few cases, this might result
+  in incorrect values of probable_match for non-single stars. On the photometric
+  side, variability or epoch photometry ad-hoc treatment have not been
+  considered." (Doc 21.2)
+- "the number of spurious counterparts surpasses genuine matches at angular
+  distances around 120 mas", and "around 1 % of sources have close counterparts
+  (below 60 mas) with a different G magnitude" (Doc 21.3).
+- 1,789,319,199 DR3 sources (98.76%) have a probable match; 33,639 have two, and
+  61 have three or four (Doc 21.3).
+
+How the DR4 positions were moved (Doc 21.4; the first sub-query of the query that
+reproduces the table, without its limit to 100,000 sources; line breaks ours):
+
+```
+select source_id,
+  ra + 1. / 3600.e3 * to_double(coalesce(pmra, 0)) * -1.5 / cos(radians(dec)) as ra,
+  dec + 1. / 3600.e3 * to_double(coalesce(pmdec, 0)) * -1.5 as dec,
+  to_boolean(if_then_else(pmra > -1.e9, 1, 0)) as proper_motion_propagation,
+  phot_g_mean_mag
+from gaiadr4.gaia_source as dr4
+```
+
+The proper motion is taken from gaia_source, and a source without one is not
+moved: "DR4 proper motions are used to correct DR4 positions when available"
+(data model, angular_distance). Section 5 reports that about 3.5 million sources
+whose astrometry comes from a non-single-star solution have no proper motion in
+gaia_source (the documentation says about 3 million; its three counts add up to
+3,536,522). ESA's known-issues entry on those sources adds: "This error also had
+a colateral effect in the construction of table 'dr3_neighbourhood', which
+provide source matches between Gaia DR3 and Gaia DR4. In the case where the
+missing proper motion was high, the epoch propagation could not be done properly,
+leading to apparently unmatched sources. We estimate that this affects less than
+20 sources."
+
+Our note: this could matter for Test 0 more than the entry suggests. A star that is
+not moved appears 1.5 years of proper motion away from its DR3 position. Above
+1,333 mas/yr that is more than 2 arcsec and the star has no row at all, which we
+take to be the "less than 20 sources" of the entry. Above 40 mas/yr it is more
+than 60 mas: the row exists, but probable_match is false. In the sample, 19,388
+of the 28,142 stars (68.9%) have an EDR3 proper motion above 40 mas/yr, and 20
+are above 1,333 mas/yr (data/dr4_t0_sample.txt). So if DR4 adopted a JerkColour,
+OrbitalPoorlyConstrained or AstroSpectroSB2 solution for one of our stars, and
+the table was built by the published query, then, if such stars have the proper
+motions of the sample at large, in about two cases out of three that star has no
+probable match. The stars affected are the ones DR4 found to have a companion. A
+rule that treated a star without a probable match as a star without a
+counterpart would move detected companions into the group that Plan 9A.3 counts
+both ways (quoted below). We have not looked at the table; the column
+proper_motion_propagation will show the affected rows.
+
+Further notes of ours on the match:
+
+- The data model writes "E/DR3" throughout ("Source identifier in Gaia E/DR3"),
+  which treats EDR3 and DR3 as one identifier list (that the two share their
+  identifiers is our earlier knowledge, not something the pages read today
+  state).
+- Stars with companions are the ones for which non-linear motion and a changed
+  magnitude are most likely, so match failures will not be random with respect
+  to what Test 0 counts.
+- 268 pairs of the sample are closer than 2 arcsec. For those, the other star of
+  the pair lies inside the 2 arcsec radius, so each star should have at least
+  two rows.
+- A star that EDR3 lists as one source and DR4 splits into two has two DR4
+  neighbours, each fainter than the EDR3 source. Both can fail the magnitude
+  condition. This case, too, is a companion.
+
+Plan 9A.3 already fixes what happens to a star without a clean match: "A star of
+the frozen sample with no DR4 counterpart, or with more than one, is counted once
+as a companion host and once as a non-host. A letter fires only if it is the same
+both ways (rule 7)." The plan does not define "counterpart" (a probable match
+only, or any neighbour within some distance). The counting rule has to define it,
+and the number of stars counted both ways has to be reported with the result.
+
+## 5. Flags and known issues that touch the count
+
+ESA's known-issues page had 35 entries when we read it, all dated 2 December
+2026. Seven concern non-single stars: "non_single_star flag is missing certain
+binary solution types"; "Spurious sources in rvs_two_body_orbit"; "Empty fields
+in nss_* tables"; "Missing NSS bright sources solutions published in NSS
+supplementary tables"; "Missing NSS epoch flags for some resolved binary
+solutions"; and two entries on EclipsingSpectroSB1 and EclipsingSpectroSB2
+solutions (excluded sources; swapped components). An eighth, filed under
+astrometry, concerns the same sources: "Missing proper motion and parallax for
+nearly 3 million binary sources in table gaia_source".
+
+Five further entries concern the source environment table and close pairs of
+sources: 942 spurious sources in gaia_source_environment, "found less than 75 mas
+away from another source from that table"; 21,584 sources of that table with a
+parallax or a proper-motion component set to zero; "Underestimated astrometric
+errors for secondary sources"; the flag `matched` "erroneously set to false for
+7,965,000 sources"; and 118,920 pairs of sources in gaia_source "separated by
+less than 120 mas", 87,970 of them pairs of unmatched detections of the
+source-environment and crowded-field analyses. Our note: such a duplicate can
+give a star of the sample two DR4 neighbours within 60 mas, a case that Plan 9A.3
+counts both ways (Section 4).
+
+- gaia_source has no non-single-star column. gaia_source.astrometry_origin names
+  the table that supplied the adopted astrometry. gaia_source.ruwe is null for
+  sources whose astrometry comes from nss_two_body_orbit, nss_vim_fl,
+  nss_multiple_orbits, gaia_source_environment or crowded_field_source, "and for
+  non-Jerk solutions stemming from table nss_acceleration_astro" (data model).
+  The page does not say that it is null for the JerkColour sources.
+- all_source_flags.non_single_star has bits for astrometric, spectroscopic,
+  eclipsing and resolved solutions. The known-issues page says a bit is not set
+  for EclipsingSpectroSB1 (5,749), EclipsingSpectroSB2 (429),
+  PulsationScanAngleK1 (60) and PulsationScanAngleK12 (4); that "around 619
+  sources" with an OrbitalAlternativeMultiple solution lack the bit; and that the
+  sources of the supplementary tables "are not covered by the counts in the flag
+  non_single_star".
+- nss_epoch_flags does not contain the observations used for the supplementary
+  tables, and has no entries for the DiverseAcceleration and DiverseJerk
+  solutions.
+- Missing astrometry (Doc 18.4.2): "Owing to a bug in the final table, about 3
+  million sources having their astrometry selected from the non-single-star
+  pipeline appear in gaia_source with neither parallax nor proper motion. This
+  affects all 2 995 624 sources with JerkColour solutions, as well as the 539 790
+  sources with OrbitalPoorlyConstrained solutions and the 1 108 sources with
+  AstroSpectroSB2 solutions. These parameters can be found in the respective
+  nss_acceleration_astro and nss_two_body_orbit tables. Consequently, the value
+  taken by the astrometric_params field is representative of the expected number
+  of resolved parameters rather than those effectively tabulated in gaia_source."
+  This affects the match to DR3 (Section 4) and any later use of DR4 kinematics.
+- Our note on the 2,995,624. Doc Table 18.15 counts the sources of gaia_source by
+  the origin of their astrometry and gives 2,995,624 for nss_acceleration_astro.
+  Table 11.1 has 3,365,820 JerkColour solutions (Section 8). So the smaller
+  number is the JerkColour solutions that were adopted as the astrometry of
+  gaia_source, 89% of all; for OrbitalPoorlyConstrained the share is 539,790 of
+  551,418, or 98%. The same page states: "In total, there are 77 533 931
+  astrometric solutions from AGIS that have been superseded by those from another
+  processing module."
+- rvs_two_body_orbit ("Spurious sources in rvs_two_body_orbit"): some of its
+  solutions "were derived using preliminary astrometric orbits that were later
+  revised or not retained in the final Gaia Data Release 4 Non-Single Star (NSS)
+  catalogue", and "such entries may be unreliable". Of the 638,966 published
+  rows, the entry sets aside 51,717 and 59,646 in two groups, which leaves
+  527,603.
+- Empty fields ("Empty fields in nss_* tables"): in nss_resolved_pair,
+  astrometric_n_obs_al_secondary and astrometric_n_good_obs_al_secondary are
+  always 0; in nss_two_body_orbit, ref_flux_g, g_rank and rp_rank are always
+  null.
+- nss_multiplicity is a linking table built from the initial list of pairs
+  within 4 arcsec, before post-processing. It is not a per-source count of
+  companions.
+- Doc 19.7.1: 294 of the 16,681 sources of nss_multiple_orbits "have correlation
+  coefficients that are widely outside the valid range of [-1,1]".
+
+Our note: for a count, companions have to be taken from the non-single-star
+tables themselves, main and supplementary. The flag can serve as a cross-check
+only.
+
+## 6. What DR4 says about completeness
+
+In the pages we examined we found no detection efficiency and no completeness for
+the published non-single-star solutions. The documentation does use the words
+"selection function", for two other things: the definition of the input list of
+route 1 (Section 3.2), and the selection of the catalogue as a whole (Doc 19.20,
+which covers the scan law, the on-board detection and data gaps). Neither is the
+probability that a companion of given properties is listed.
+
+Where we looked:
+
+- Chapter 11, Sections 11.1 to 11.4 and 11.8. Not downloaded: Doc 11.5 to 11.7
+  (spectroscopic and eclipsing) and Doc 11.9.2 to 11.9.4 (masses).
+- The parts of the validation chapter that we downloaded: the pages on
+  gaia_source, on the non-single-star tables, on the match to DR3 and on the
+  source environment, and Doc 19.20 on the selection function.
+- The field statistics (Doc 22.1.5, 22.1.6).
+- The data model. The only table named after a selection function,
+  gbms_selection_function (Doc 25.11.8), belongs to a performance-verification
+  product, not to the non-single-star tables. The column `efficiency` is a
+  measure of parameter correlation (Section 1).
+- ESA's tools pages and the README files of the GaiaUnlimited selection-function
+  toolkit and of nsstools-dr4.
+
+The statements the documentation does make on the subject:
+
+- "purity has been preferred over completeness" (Doc 11.1.1), and the catalogue
+  "cannot possibly aim at completeness" (Doc 4.4.9).
+- The input list of route 1 loses 7% of the fainter binaries relative to a wider
+  list, 2.4% after the acceleration list is added (Doc 11.2.2).
+- Edge-on orbits "have the lowest detection probability"; larger eccentricities
+  are favoured at long periods; a comb of rejected periods below about 200 days
+  (Doc 11.2.5).
+- Equal mass-to-light ratios give no astrometric signal (Doc 4.4.9). Route 2 is
+  aimed at small signals, near-equal pairs among them (Section 3.4); the pages
+  give no detection probability for it.
+- About 3% of the close ResolvedPairFixed peak are acceleration-type solutions
+  that were not kept (Doc 11.4).
+- Spectroscopic data "Nearly complete down to magnitude GRVS ~ 12" (ESA's
+  feature story).
+
+Chapter 11 refers to Arenou (2026) for astrometric binaries, Dsilva et al. (2026)
+for resolved pairs and Sahlmann et al. (2026) for the alternative orbits. We do
+not know whether those papers quantify completeness (Section 10).
+
+## 7. Catalogue field statistics (Doc 22.1.5; gaia_source_environment: Doc 22.1.6)
+
+The documentation prints, for every column of these tables, the number of rows
+and the minimum, mean and maximum. The values below are copied from those pages.
+They are statistics over whole tables; nothing was queried.
+
+| Table | Rows | Fields read |
+|---|---|---|
+| nss_acceleration_astro | 3,365,947 | acceleration error in RA: minimum 0.002, mean 0.0179, maximum 0.447 mas/yr^2; in Dec: minimum 0.00298, mean 0.0164, maximum 0.429; jerk error in RA: mean 0.0406 mas/yr^3; significance: minimum 5, mean 17.3, maximum 1,750; goodness of fit -12 to 25, mean 3.88; parallax 0.16 to 768 mas, mean 1.43; the table's own column `ruwe`: mean 1.04, maximum 16; visibility periods used: mean 40.6, maximum 60 |
+| nss_acceleration_astro_supp | 6,888 | significance mean 39; goodness of fit mean 12.3 |
+| nss_two_body_orbit | 5,901,111 | period 0.125 to 68,300 d, mean 953; astrometric semi-major axis 0.0106 to 624 mas, mean 0.786, null for 1,562,001 rows; its error: mean 0.128 mas; significance 0 to 2,850, mean 16.7; goodness of fit and `efficiency` null for 132,616 rows |
+| nss_two_body_orbit_supp | 37,603 | period mean 1,650 d; significance minimum 0.501 |
+| nss_multiple_orbits | 16,681 | period 0.27 to 50,000 d, mean 732; significance minimum 0.5 |
+| nss_multiple_orbits_supp | 1,153 | |
+| nss_resolved_pair | 22,829,105 | separation 160 to 4,100 mas, mean 2,120; parallax significance mean 10.7; significance of additional parameters null for 20,032,214 rows, minimum 1.53, mean 11.9; `flags` minimum 0, maximum 0 |
+| nss_resolved_pair_supp | 5,666 | separation 172 to 4,000 mas |
+| optical_pair | 10,487,303 | separation 160 to 4,100 mas, mean 2,630; acceleration_flag 0 to 2, mean 0.0934 |
+| nss_multiplicity | 229,083,823 | number_of_pairs mean 4.01 |
+| nss_masses, nss_masses_supp | 4,323,300; 34,362 | |
+| nss_non_linear_spectro, nss_vim_fl, rvs_two_body_orbit | 79,653; 3,775; 638,966 | |
+| nss_epoch_flags | 2,677,248,510 | |
+| gaia_source_environment | 217,242,690 | distance_to_parent_source: minimum 2.08e-05, mean 436, maximum 4.18e+08 mas |
+
+Our note: the `ruwe` of nss_acceleration_astro is that table's own column for its
+ten-parameter solution, not the RUWE of the single-star solution. The data model
+of gaia_source sets its ruwe to null only for the "non-Jerk" solutions of this
+table (Section 5), so what gaia_source.ruwe holds for a JerkColour source has to
+be checked on the table.
+
+## 8. Solutions per type (Doc Table 11.1)
+
+Astrometric and resolved types: Orbital 3,421,010; OrbitalPoorlyConstrained
+551,418; OrbitalAlternative 135,859; OrbitalAlternativeJerk 4,418;
+OrbitalAlternativeAcceleration 9,367; OrbitalAlternativeMultiple 1,099;
+AstroSpectroSB1 262,011; AstroSpectroSB2 1,182; VIMO 200; JerkColour 3,365,820;
+VIMA2 38; VIMA4 89; VIML 934; VIMF 2,841; DiverseJerk 473,758;
+DiverseAcceleration 471,765; ResolvedPairJerk 2,169; ResolvedPairAcceleration
+4,932; ResolvedPairLinear 1,844,267; ResolvedPairFixed 20,032,214;
+OpticalPairAcceleration 571,530; OpticalPair 9,915,773. (The VIM types are
+variability-induced movers: an unresolved pair with a variable component.)
+
+Spectroscopic, eclipsing and variability types: EclipsingBinary 1,182,252;
+EclipsingSpectroSB1 5,749; EclipsingSpectroSB2 429; SB1 350,915; SB1ScanAngleK1
+5,406; SB1ScanAngleK12 248; SB2 6,680; SB2ScanAngleK1 98; SB2ScanAngleK12 5;
+PulsationSB1 256; PulsationTrendSB1 21; TrendSB1 78,400; TrendSB1ScanAngleK1
+1,213; TrendSB1ScanAngleK12 28; TrendSB2 12; SB1SB1 1,028; SB2SB1 240;
+SB2TrendSB1 58; SB1TrendSB1 1,260; Pulsation 4,355; PulsationScanAngleK1 69;
+PulsationScanAngleK12 4.
+
+Numbers that differ between places in the release material. We list them without
+resolving them.
+
+- The caption of Table 11.1 says: "The asterisk indicates counts accounting for
+  both original and supplementary tables." The asterisk is on the astrometric and
+  resolved types, except VIMO, VIML, VIMF, OpticalPairAcceleration and
+  OpticalPair. Our note: OrbitalAlternative does include the supplementary rows
+  (132,616 + 3,243 = 135,859). But JerkColour + VIMA2 + VIMA4 = 3,365,947, the
+  row count of the main table alone (the supplementary table has 6,888 more), and
+  the six types of nss_resolved_pair add up to 22,829,105, the main table alone.
+- OrbitalAlternativeAcceleration, Jerk and Multiple: Table 11.1 prints 9,367,
+  4,418 and 1,099; Table 11.7 gives 8,680 + 732 = 9,412, 4,073 + 384 = 4,457 and
+  1,065 + 37 = 1,102. The feature story's 14,971 is the sum of the second set.
+  Our note: each number of Table 11.1 lies between the main count and the sum
+  (short of the sum by 45, 39 and 3), as a count of distinct sources would if
+  some supplementary rows replace main rows. This is a guess.
+- nss_multiple_orbits: its 16,681 rows are the 13,818 main-table solutions of
+  route 2 (8,680 + 4,073 + 1,065) plus 2,863 spectroscopic ones (PulsationSB1
+  256, PulsationTrendSB1 21, SB1SB1 1,028, SB2SB1 240, SB2TrendSB1 58,
+  SB1TrendSB1 1,260). The feature story's 2,586 "Ternary star spectroscopic
+  solutions" are the last four. This item is consistent; it is listed because
+  the two sources count different things under one table name.
+- PulsationScanAngleK1: 69 in Table 11.1, 60 on the known-issues page.
+- Table 11.1 puts both optical types in nss_resolved_pair; the data model has a
+  separate table optical_pair, whose row count equals OpticalPairAcceleration
+  plus OpticalPair.
+- "About 3 million" sources without parallax in gaia_source ("nearly 3 million"
+  on the known-issues page): the three numbers given add up to 3,536,522
+  (Section 5).
+- Unmatched detections of the source environment analysis: "about 11 %" in the
+  text; the table gives 9.1% for the unmatched detections alone and 11.4% with
+  the duplicates (Section 3.7).
+- The bright limit of the filter error: G of about 6, 5.5 or 7, and 273 or 274
+  lost pairs (Section 3.10).
+- Sources passed on by AGIS: 14,253,041 or "14.23 million" (Section 3.6). Input
+  pairs: 170,697,312 or 170,697,315 (Section 3.5).
+- The ten-parameter type: "JerkColour" or "Jerk" (Section 3.3).
+
+## 9. Published DR4 companion statistics read so far
+
+This is the list Plan 9A.3 asks for. The counting rule will carry it, extended by
+anything read later.
+
+Read by 2026-08-12 (Section 2.2), from ESA's DR4 content page: the row count of
+gaia_source (2,000,033,276) and the names of the non-single-star tables.
+
+Read on 2026-10-30 (Section 2.2), from the June draft data model:
+
+- the row counts of the DR4 tables as the draft prints them. Our notes of that
+  day record four, rounded: nss_resolved_pair 22.8 million, nss_two_body_orbit
+  5.9 million, nss_acceleration_astro 3.4 million, nss_multiplicity 229 million;
+- the table and solution-type names of the draft. Several released names, rules
+  and columns differ from the draft, so nothing in the counting rule may be
+  written from it.
+
+Read on 2026-12-02 before the release (10:39 to 10:56 UTC), from ESA's
+pre-release pages:
+
+- the content summary: the row counts of the DR4 tables, among them
+  nss_acceleration_astro 3,365,947; nss_two_body_orbit 5,901,111;
+  nss_resolved_pair 22,829,105; optical_pair 10,487,303; nss_multiplicity
+  229,083,823; nss_masses 4,323,300; nss_multiple_orbits 16,681;
+  nss_non_linear_spectro 79,653; nss_vim_fl 3,775; nss_epoch_flags
+  2,677,248,510; rvs_two_body_orbit 638,966; gaia_source 2,000,033,276;
+  all_source_astrometry 2,793,009,568; dr3_neighbourhood 2,448,832,159;
+- the feature story on binary stars: more than 28 million binary and multiple
+  systems against about 800,000 in DR3; 22.8 million physical pairs out of 170
+  million candidates, of which about 20 million fixed, 1.8 million with linear
+  relative motion, 5,000 accelerating, 2,000 with jerk, and slightly fewer than a
+  million with a wobble in one or both components; about 940,000 candidate
+  triples or quadruples; 118.5 million stars searched for astrometric orbits;
+  about 3.6 million full astrometric orbits plus nearly half a million less
+  constrained ones; about 3.3 million acceleration and jerk solutions; about
+  4,000 variability-induced movers; 1.18 million eclipsing binaries; about
+  700,000 spectroscopic orbits or trends;
+- the table of that page, DR4 against DR3: all non-single-star solutions
+  32,239,379 against 838,228; astrometric orbits 4,376,713 against 169,227;
+  astrometric accelerations 3,372,835 against 338,215; resolved pairs 22,829,105;
+  astrometric plus spectroscopic 263,193 against 33,467; spectroscopic orbits
+  638,770 against 220,527; spectroscopic accelerations 79,674 against 56,808;
+  spectroscopic plus eclipsing 6,178 against 155; eclipsing 1,188,430 against
+  87,073; ternary astrometric solutions 14,971; ternary spectroscopic solutions
+  2,586.
+
+Read on 2026-12-02 after the release (from 11:00:28 UTC), from the documentation
+and the known-issues page: every number in Sections 3 to 8 of this file. The
+other pages of the manifest are identified there by address and sha256 and are
+treated as read in full (Section 2.1).
+
+Our note: these catalogue-wide totals already give raw rates, and the counting
+rule will be written knowing them.
+
+- The alternative orbit search published 150,830 solutions (132,616 + 3,243 +
+  8,680 + 4,073 + 1,065 + 732 + 384 + 37, not reduced to distinct sources) for
+  5,798,902 input sources: 2.6%. Its input list includes the stars within 200
+  pc, the volume that holds the whole sample.
+- The main search of route 1 published 7,338,248 orbits and accelerations
+  (Orbital 3,421,010 + OrbitalPoorlyConstrained 551,418 + JerkColour 3,365,820)
+  for 118,530,288 input sources: 6.2%. With the 263,193 combined astrometric and
+  spectroscopic orbits it is 7,601,441, or 6.4%.
+- The Diverse types are 945,523 of the 22,829,105 published resolved pairs:
+  4.1%. This concerns pairs closer than 4 arcsec, a category that 2,647 pairs of
+  the sample fall in.
+
+Each of these raw rates is several times below 0.20. They cannot be compared with
+the two thresholds: they are catalogue-wide, they are not corrected for detection
+efficiency, each covers one route, and none is the rate in a sample within 200 pc
+with G of 17.71 or brighter.
+
+None of the statistics read is specific to our sample or to wide binaries. Two
+concern how the searches were defined for nearby stars: the distance-limited
+input list of Section 3.2 and the 200 pc list of Section 3.4.
+
+## 10. Not read yet
+
+- The DR4 papers. ESA's papers page links "Astrometric binaries" (Arenou),
+  "Astrometric processing of resolved pairs" (Dsilva et al.), "Catalogue
+  validation" and "Content and properties" to a file-sharing folder, and
+  "Astrometric orbit determination for exoplanet discovery" (Sahlmann et al.) to
+  a journal page. We could not download them automatically and will fetch them
+  by hand in a browser. Four of the five titles were searched on arXiv at 11:12
+  UTC, with no result ("Content and properties" was not searched). Their
+  statistics will be added to the list of Section 9 as a dated addition at the
+  end of this file, and listed in the counting rule.
+- Harrison et al. (2026b) on the source environment analysis (the pages we read
+  cite it without a title), and the two earlier papers the summary of Chapter 7
+  cites for the method, Harrison (2011) and Harrison et al. (2023). Chapter 7 of
+  the documentation has no section beyond its summary.
+- Doc 11.5 to 11.7 (spectroscopic and eclipsing binaries) and Doc 11.9.2 to
+  11.9.4 (masses): not downloaded. Doc 11.5 to 11.7 and Harrison et al. (2026b)
+  are needed before the rule can decide on routes 4 and 5.
+- The bibliography of the documentation: not downloaded, so "Gaia Collaboration
+  et al. (2026a)" is not identified.
+- Downloaded and treated as read, but not summarised in this file: the list of
+  published quantities for resolved pairs; the part of Doc 11.2.4 on
+  variability-induced movers; the quality section of the combined solutions; the
+  data-model pages of nss_epoch_flags, nss_masses, nss_vim_fl and
+  nss_non_linear_spectro; the performance-verification tables of Doc 25.11
+  (resolved_pair_orbit, the validation-criteria tables of the alternative
+  orbits, and others); Doc Table 11.12; the validation pages on the source
+  environment.
+- The code of the two tool repositories. Only their README files were read.
+
+## 11. Where the model's companions would fall
+
+These numbers contain nothing from DR4. They come from three scripts that read
+EDR3 and the model: [calcs/dr4_t0_sample.py](calcs/dr4_t0_sample.py) and
+[calcs/dr4_t0_window.py](calcs/dr4_t0_window.py) (commit 3722fd1, 10:45:53 UTC)
+and [calcs/dr4_t0_signal.py](calcs/dr4_t0_signal.py) (commit 0711d4e, 10:55:39
+UTC). After the release the sample script gained five lines of output, two on
+proper motion (used in Section 4) and three on the perspective acceleration
+(used in Section 3.5); the signal script gained an option that repeats its run
+with the older of the model's two transfer rules (below); and the header comment
+of the window script was corrected (which fits of Paper 1 use which transfer
+rule; no code changed and data/dr4_t0_window.txt is unchanged). All three
+changes use EDR3 and the model only and are committed with this file. The list
+of source identifiers written by the sample script is unchanged (same sha256).
+Outputs:
+data/dr4_t0_sample.txt, data/dr4_t0_window.txt, data/dr4_t0_signal.txt and
+data/dr4_t0_signal_legacy.txt.
+
+The sample: 14,071 pairs, 28,142 stars. G between 8.65 and 15.65 for the central
+90% (median 12.72; brightest 3.48, faintest 17.71); 26.6% of the stars have G
+between 11 and 13, and 0.2% are brighter than G of 6. Distances between 42 and
+183 pc for the central 90% (median 105.5 pc). Proper motions between 14 and 235
+mas/yr for the central 90% (median 60 mas/yr). There is no cut on RUWE: 6.34% of
+the stars have an EDR3 RUWE of 1.4 or more. All pairs are wider than 200 au (a
+cut of the sample script). 2,647 pairs (18.81%) are closer than 4 arcsec on the
+sky and 268 closer than 2 arcsec, so the two stars of such a pair can appear in
+DR4 as a resolved pair with each other.
+
+The model (the draw of calcs/dr4_t0_signal.py, copied from the model code
+calcs/stage7j_marginal.py) gives a star a companion with a period from a
+log-normal law (mean 5.03 and standard deviation 2.28 in the base-10 logarithm of
+the period in days) and a mass ratio between 0.1 and 1. It keeps the companion if
+its orbit is smaller than 130 au and smaller than a fifth of the wide pair's
+separation, and adds its wobble to the host's velocity. The wobble is the orbital
+velocity times the photocentre factor of Section 3.3 times a transfer factor S:
+the share of the orbital velocity that shows up in a proper motion measured over
+EDR3's time span of 2.83 years.
+
+The model code carries two rules for S, and Paper 1 uses both.
+
+- The newer rule: S = 3 (sin u - u cos u) / u^3 with u = pi x 2.83 yr / P. The
+  stratified fits of Paper 1 (the limits from its stratified subsamples) use it.
+  The companion-fraction ladder of Paper 1, Section 6.3, which the plan names
+  for the model's axis, is printed for these limits (at 0.10, 0.20 and 0.35).
+- The older rule: S = min(1, P / 17.8 yr), where 17.8 yr is 2 pi times 2.83 yr.
+  The full-sample fits of Paper 1 use it (Section 6.1, and the full-sample rows
+  of Table 4 in Section 6.3, which fix the companion fraction at 0.10 and at
+  0.35).
+
+The companion fraction is a parameter of both sets of fits, so both rules are
+carried here.
+
+| Period | 1 yr | 2 yr | 3 yr | 5.5 yr | 10 yr | 17.8 yr |
+|---|---|---|---|---|---|---|
+| S, newer rule | 0.035 | 0.007 | 0.36 | 0.76 | 0.92 | 0.98 |
+| S, older rule | 0.056 | 0.11 | 0.17 | 0.31 | 0.56 | 1 |
+
+The tables below give, for the model's companions on the sample's own stars, the
+share of the added velocity variance and the size of the signal an astrometric
+survey would face. They have no noise model and no detection rule. In these
+tables the separation is the semi-major axis of the companion's orbit divided by
+the distance; the script does not project the orbit or place the companion on
+it, so the separation on the sky at a given time is on average somewhat smaller.
+The acceleration is the photocentre semi-major axis times (2 pi / P)^2, the
+value for a circular face-on orbit.
+
+| Regime | Variance share, newer rule | Variance share, older rule | Share by number of wobbles of at least 0.1 km/s, newer rule | The same, older rule |
+|---|---|---|---|---|
+| period below 5.5 yr | 0.155 | 0.055 | 0.139 | 0.264 |
+| period at least 5.5 yr, separation below 0.2 arcsec | 0.694 | 0.718 | 0.436 | 0.372 |
+| period at least 5.5 yr, separation at least 0.2 arcsec | 0.151 | 0.227 | 0.425 | 0.364 |
+
+| Regime | Signal, newer rule (16th / 50th / 84th percentile, variance-weighted) | Signal, older rule |
+|---|---|---|
+| period below 5.5 yr | photocentre orbit 3.7 / 5.8 / 9.7 mas; separation 0.016 / 0.023 / 0.038 arcsec; magnitude difference 1.6 / 3.0 / 4.8 | photocentre orbit 2.6 / 4.9 / 8.6 mas; separation 0.012 / 0.020 / 0.033 arcsec; magnitude difference 1.6 / 3.0 / 4.8 |
+| period at least 5.5 yr, separation below 0.2 arcsec | acceleration 0.52 / 2.3 / 6.4 mas/yr^2; separation 0.033 / 0.060 / 0.121 arcsec; magnitude difference 1.6 / 3.0 / 4.8; host G 9.5 / 11.5 / 13.7 | acceleration 0.36 / 1.3 / 3.7 mas/yr^2; separation 0.043 / 0.077 / 0.138 arcsec; magnitude difference 1.6 / 3.0 / 4.8; host G 9.6 / 11.6 / 13.7 |
+| period at least 5.5 yr, separation at least 0.2 arcsec | acceleration 0.024 / 0.11 / 0.76 mas/yr^2; separation 0.23 / 0.34 / 0.65 arcsec; magnitude difference 1.6 / 2.9 / 4.8; host G 8.5 / 10.7 / 13.2 | acceleration 0.024 / 0.11 / 0.72 mas/yr^2; separation 0.23 / 0.34 / 0.65 arcsec; magnitude difference 1.6 / 2.9 / 4.8; host G 8.5 / 10.7 / 13.2 |
+
+What the tables are. Each is the first of four runs: two mass-ratio laws times
+two random seeds. The first law is flat (mass ratio uniform between 0.1 and 1;
+the tables show it). The second is a twin-heavy variant that the model code
+carries (64% of the companions uniform between 0.1 and 0.9, 36% uniform between
+0.9 and 1). Under either rule the variance shares of the four runs agree within
+0.01 and the shares by number within about 0.02 (0.245 to 0.265 for the
+short-period share under the older rule). The signals differ a little more
+between the laws: for example the 16th percentile of the magnitude difference is
+1.5 with the twin-heavy law, and the middle regime's accelerations are 0.50 to
+0.52, 2.2 to 2.3 and 6.3 to 6.5 mas/yr^2 across the four runs under the newer
+rule. data/dr4_t0_window.txt gives the period split for the model's own population
+(random host masses instead of the sample's stars): there the variance share
+below 5.5 yr is 0.158 under the newer rule and 0.058 under the older, and the
+variance-weighted median period is 14.5 yr against 27 yr.
+
+Our note: whether the twin-heavy variant is the law that the plan calls "the
+measured mass-ratio law" (the twin-concentrated law that Paper 1, Section 5.2,
+fits to the photometry) is not settled here. The counting rule has to state which
+transfer rule and which mass-ratio law its conversion and its efficiency
+weighting use. Where more than one is defensible, rule 7 of the plan applies
+(Section 12.1).
+
+Our notes, comparing the tables with Sections 3 to 7. These are expectations, not
+results. They say where the efficiency will be decided.
+
+- Middle regime. Under the newer rule its accelerations are 29, 128 and 359
+  times 0.0179 mas/yr^2, and 32, 140 and 392 times 0.0164 mas/yr^2, the mean
+  errors of the published acceleration solutions in the two coordinates (Section
+  7). Under the older rule the ratios are 20, 72 and 208, and 22, 79 and 227
+  (all computed from the unrounded values of data/dr4_t0_signal.txt and
+  data/dr4_t0_signal_legacy.txt).
+  Those means are taken over solutions already selected at a significance above
+  5, so they are not a sensitivity for all stars. With that caveat, signal size
+  is not what limits detection here. In the documentation's other unit, at the
+  sample's median parallax (9.48 mas), these accelerations are about 0.055, 0.24
+  and 0.68 au/yr^2 under the newer rule, below the 1.1 au/yr^2 that Doc 4.4.9
+  calls suspiciously large. That conversion holds at the median distance only;
+  the joint distribution of acceleration and distance was not computed. As an
+  upper illustration, the 84th-percentile angular acceleration at 183 pc, the
+  95th-percentile distance, would be 1.18 au/yr^2. What can remove these
+  companions from the catalogue are the ceiling on the goodness of fit (an orbit
+  of a few times the 5.5-year data span is not a pure acceleration plus jerk),
+  the image-quality filters (a second star at 0.03 to 0.14 arcsec, 1.6 to 4.8
+  magnitudes fainter) and eligibility. The documentation does not let us put
+  numbers on these.
+- Short-period regime. The photocentre orbits are several mas, against a mean
+  error of 0.128 mas for published orbits. The same caveat applies, and the
+  stricter image-quality limits below one year concern a small part of this
+  regime. The publication criterion on the parallax (Section 3.3) is easily met
+  at these distances for periods of years; at 10 days it asks for a parallax
+  over error above 151.
+- Wide regime. These companions lie at 0.23 to 0.65 arcsec, where Gaia can
+  separate the two stars. Two things follow. First, the photocentre formula
+  holds for one blended image (Section 3.3), so for these companions the model's
+  factor is an approximation, and the routes that could list them are routes 3
+  and 4, not a fit to the motion of one image. Second, DR4's published resolved
+  pairs start at 0.16 arcsec, but the companion "often" has far fewer transits,
+  most of all at 0.5 to 0.7 arcsec (Section 3.5), and the pages read give no
+  contrast limit for either route. A companion of this regime that is 3 to 5
+  magnitudes fainter than its host may be listed by no route. This is a
+  hypothesis to test with the mock companions of Section 12.2 (note 10), not a
+  finding. By number this regime holds about two fifths of the model's wobbles
+  of at least 0.1 km/s under either rule, so the resolved routes matter as much
+  as the astrometric ones.
+- Twins. Where the mass ratio equals the flux ratio the photocentre does not
+  move: the unresolved astrometric routes see nothing (Section 3.6), and the
+  model's wobble is zero as well.
+- Magnitudes. The sample's median G is 12.72, and 26.6% of its stars have G
+  between 11 and 13. Doc 11.2.5 reports degraded orbit quality at G of about
+  11.5 to 13; the filter error added observations mainly at G of 11 to 13; and
+  the changed resolved-pair solutions have primaries at G of 10 to 13 (Section
+  3.10).
+- The other star of the wide pair. In the 2,647 pairs closer than 4 arcsec, and
+  most of all in the 268 closer than 2 arcsec, the other star can put a second
+  peak into the observations of each star. The common criteria of route 1 limit
+  the number of observations with multiple or blended peaks (Section 3.3). So
+  the closest pairs of the sample may be less eligible than the rest for a
+  reason that has nothing to do with a companion.
+- Perspective acceleration. The correction applies above 5 mas, that is, to the
+  whole sample, where a radial velocity exists. The one-sided correction is a
+  named source of false accelerations in close pairs, but its size is small for
+  these stars (Section 3.5).
+- Every pair of the sample is wider than 200 au. A ResolvedPairAcceleration or
+  ResolvedPairJerk solution for a sample pair itself would fall in the class
+  that the documentation calls likely spurious and probably a misclassified
+  Diverse solution (Section 3.5).
+
+## 12. For the counting rule
+
+### 12.1 What the plan already fixes
+
+The plan is quoted here, not summarised. Nothing in this file changes it.
+
+- The quantity (Plan 4.4): the measured companion rate per component "in the
+  wobble-relevant (q, P) window", with its detection efficiency as a function of
+  mass ratio, period, magnitude and parallax; "the rate alone is not the
+  object", and the "(q, P) resolution function is passed, never a scalar".
+- The two thresholds (Plan 4.5): "Report the completeness-corrected
+  per-component host rate as an interval, not a verdict word"; "the 90% interval
+  lies below 0.20"; "the 90% interval lies above 0.26"; "otherwise
+  UNRESOLVED-CARRIED".
+- Two conventions (Plan 9A.3): "The completeness-corrected companion rate per
+  component is reported as a 90% interval." It is reported "as a host rate with
+  no conversion" and "on the model's axis, the one of the companion-fraction
+  ladder of Paper 1, Section 6.3 (nodes 0.10, 0.20 and 0.35)". "LOW: both
+  intervals entirely below 0.20. HIGH: both intervals entirely above 0.26.
+  Anything else, a disagreement between the two conventions included, is
+  UNRESOLVED-CARRIED." Plan 9A.2, rule 6: "Every companion-rate number is quoted
+  in both conventions of 9A.3."
+- What this does to HIGH, in the plan's own words (Plan 9A.3): "A census that
+  confirms both the photometric host rate (0.29 to 0.32) and the measured
+  conversion (0.10 to 0.15) is HIGH as a host rate and LOW on the model's axis,
+  and is therefore UNRESOLVED-CARRIED. The condition makes both letters hard to
+  reach, HIGH most of all, because on the measured conversion the model-axis
+  rate lies well below the host rate."
+- Both readings are reported (Plan 9A.7): "A reader who holds the August wording
+  to the host rate alone should apply the HIGH column" whenever "the host-rate
+  interval lies above 0.26; both readings will be reported side by side." The
+  same section: "LOW is as reachable as before."
+- Stars without a clean match (Plan 9A.3): quoted in Section 4.
+- The condition for reading the test at all, which the plan calls the power gate
+  (Plan 9A.3): "The census is not read as a rate unless the detection efficiency
+  over the wobble-relevant (q, P) window exceeds a floor. The numbers of that
+  window, the floor, the list of DR4 flags that count as a companion, the
+  efficiency correction and the conversion to the model's axis are fixed in a
+  separate registration, the counting rule." Plan 4.5 words it "on injected
+  mocks", and Plan 9A.3 adds: "if the counting rule uses the release's published
+  detection efficiency instead, it says so as a deviation."
+- Choices (Plan 9A.2, rule 7): "Where a later registration leaves a choice open,
+  the result is computed under each option, and a letter fires only if every
+  option gives it." Plan 9A.3 applies it to the counting rule: "wherever one of
+  its choices (flag list, efficiency correction, conversion) has more than one
+  defensible option, rule 7 applies to all of them."
+- Order and date (Plan 9A.3): quoted in Section 1.
+- Before any cross-match (Plan 4.6): "read the DR4 known-issues page and the NSS
+  validation papers on day one, before any cross-match"; "calibrate the flag's
+  false-positive rate and completeness against the redundant validator set" (the
+  plan names the resolved companions, a photometric channel built earlier in the
+  project, and the acceleration solutions), "never a single hand-built
+  cross-check"; "carry the four named DR3 false positives" as "the known
+  template of this failure mode"; and a standing clause for the case that ESA
+  amends the release afterwards: our inputs are checked again and the analysis
+  is run again.
+- The first DR4 analysis (Plan 9A.5): "The first DR4 analysis of this program
+  uses no DR4 kinematics. It looks up the DR4 non-single-star information for
+  the 28,142 stars of the 14,071 EDR3 pairs (matched through the release's own
+  cross-identification) and reads Test 0 on that sample." On that reading alone
+  the project's stated probability of a real anomaly, 35% before the release,
+  moves up 2 points for LOW, down 9 for HIGH, and not at all otherwise. The plan
+  continues: "These are advances against the table of 9A.4, not additions. Once
+  Test 3 has been read on DR4 kinematics and returns DETECTION (with Test 4
+  supporting or silent), LIMIT or NULL, the total movement from 35 is that cell,
+  whatever was advanced here. In every other case the downward advance stands.
+  The upward advance lapses to 0 if Test 3 has not returned DETECTION, LIMIT or
+  NULL on DR4 kinematics by 2027-06-30, and a contradicted DETECTION cancels
+  it." (Test 3 and Test 4 are later tests of the plan that use DR4 kinematics.)
+- The plan's forecast (Plan 9A.5): "LOW 0.07, HIGH 0.05, UNRESOLVED-CARRIED
+  0.48, POWER-FAIL 0.40. The likeliest first result is no movement."
+- Reporting (Plan 9A): the archive job identifiers and creation times are
+  published with each result (quoted in Section 2.4).
+
+### 12.2 Working notes (observations and options, not decisions)
+
+1. The plan's "list of DR4 flags" becomes a list of tables and solution types.
+   Companions are in the non-single-star tables, main and supplementary, where
+   the supplementary result replaces the main one. The flag non_single_star has
+   known gaps (Section 5).
+2. Acceleration solutions can be selected by table or by the string in
+   solution_type, which the documentation spells two ways (Section 3.3). The
+   variability-induced types can be counted or left out. Both are options under
+   rule 7.
+3. Each route of Section 3.1 is a choice: orbits (with or without
+   OrbitalPoorlyConstrained and OrbitalAlternative), accelerations, resolved
+   companions, Diverse solutions, optical pairs with an acceleration,
+   spectroscopic and eclipsing solutions (with rvs_two_body_orbit and its
+   set-aside rows; of the Pulsation types, Table 11.1 marks three as not
+   binaries and two as spectroscopic, Section 3.8), and the source environment
+   table.
+   Wherever more than one choice is defensible, rule 7 applies and the outcome
+   has to hold under each.
+4. A pair of the sample closer than 4 arcsec can be listed in nss_resolved_pair
+   or in optical_pair as itself. That row is the wide pair, not a close
+   companion. A Diverse solution on that row concerns only the component whose
+   physical_flags slot is set, and optical_pair.acceleration_flag plays the same
+   part there. A ResolvedPairAcceleration or ResolvedPairJerk solution on a
+   sample pair itself is, by the documentation, probably a misclassified Diverse
+   solution (Section 3.5): counting it as a companion or not is an option under
+   rule 7.
+5. A resolved companion is a row that pairs one of our stars with a third
+   source. Such a count is like-for-like with the model only inside the model's
+   own limits: an orbit smaller than 130 au and smaller than a fifth of the wide
+   separation (Section 11). At the sample's distances 4 arcsec is 170 to 730 au
+   for the central 90% of the stars, so many third sources within 4 arcsec lie
+   outside what the model calls a companion. A third source near both stars of a
+   close pair has to be assigned once. Background stars need a control, for
+   example the same count at shifted sky positions.
+6. In gaia_source_environment a row is not by itself a companion (Section 3.7).
+   Detections of the star itself and of the other star of the wide pair are not
+   companions.
+7. Several rows for one star are one host, not several companions (Section 3.9).
+8. The plan's word "counterpart" has to be defined for the match through
+   dr3_neighbourhood (Section 4). A definition that relies on probable_match
+   alone loses the fast-moving stars whose DR4 astrometry comes from a
+   non-single-star solution. An alternative is to take every neighbour within 2
+   arcsec, and for rows with proper_motion_propagation false to use the proper
+   motion of the non-single-star table. The pairs of sources closer than 120 mas
+   in gaia_source (Section 5) are a second case the definition has to cover. The
+   definition is a choice under rule 7, and the number of stars counted both
+   ways is reported.
+9. False-positive mechanisms to be carried. Named by the documentation: the
+   one-sided perspective-acceleration correction; misclassified acceleration and
+   jerk pairs; the false positives of the resolved-pair decision tree; optical
+   pairs among the linear pairs (which the documentation says the
+   post-processing removes); the suspicious peak of accelerated optical pairs;
+   noise among the OrbitalPoorlyConstrained solutions; scan-angle periods below
+   200 days; the 0.4% of suspiciously large accelerations; the unreliable rows
+   of rvs_two_body_orbit. Ours, not the documentation's: the low significance
+   threshold of the alternative orbits (Section 3.4). And from Plan 4.6: the
+   four false positives named for DR3. One mechanism named by the documentation
+   works in the other direction: the post-processing of the linear pairs can
+   reject a pair because one of its stars has an unresolved companion (Section
+   3.5), so the absence of a row is not evidence of a single star.
+10. The efficiency has to include eligibility (Sections 3.2, 3.4) and the
+    fit-quality and image-quality filters, not only signal over noise (Section
+    11). The pages read publish no efficiency, so it has to be built. Options:
+    mock companions passed through an emulation of the released criteria (the
+    form Plan 4.5 names); a calibration on known binaries that are not in the
+    sample; forward-folding, that is, predicting the number of stars that DR4
+    lists with a companion, as the model expects it at each companion fraction
+    of Paper 1's ladder (0.10, 0.20 and 0.35), and comparing counts, instead of
+    dividing
+    a count by an efficiency. A calibration on known binaries queries DR4, so it
+    can run only after the rule is public; the rule would then have to fix the
+    list of binaries (with a checksum), the statistic and its binning before that
+    query. The emulation would have to be fixed as code, and the floor as a
+    number, before any efficiency is computed.
+11. Weighting. The host rate counts stars, so its efficiency is weighted by
+    number. The model's axis follows the wobble, so its efficiency is weighted
+    by the wobble. Plan 4.4 forbids passing a single number between the two: the
+    efficiency goes in as a function of mass ratio and period. The efficiency is
+    also conditional on the sample's own EDR3 selection, which the mocks have to
+    pass first.
+12. The two transfer rules and the two mass-ratio laws of Section 11 move the
+    window. Under the older rule 5.5% of the wobble variance lies at periods
+    below 5.5 yr, under the newer 15.5%.
+13. The published thresholds of the alternative orbits and of the resolved pairs
+    are incomplete without the papers (Sections 3.4, 3.5), so an emulation of
+    those two routes cannot be written from the documentation alone.
+14. Rule 7 can only withhold LOW or HIGH; it cannot produce either. An option
+    added under it can make either harder to reach, never easier. Withholding
+    has a direction. In the outcome the plan describes (a host rate of 0.29 to
+    0.32; Section 12.1) the two-convention condition of Plan 9A.3 already
+    withholds HIGH, the letter that would lower the stated probability, and a
+    further option under rule 7 can only withhold it again in the host-rate
+    reading. The outcome under each option is therefore published, not only the
+    combined one.
+
+### 12.3 Order of work
+
+1. Read the DR4 papers of Section 10 (Harrison et al. (2026b) among them), Doc
+   11.5 to 11.7 and the downloaded pages not yet summarised, and add their
+   statistics to the list of Section 9 as a dated addition at the end of this
+   file and in the counting rule. The plan asks for the papers before any
+   cross-match (Plan 4.6). We read them before writing the rule as well, because
+   the thresholds of two routes are only there.
+2. Write the counting rule, publish it as a separate commit.
+3. Build the efficiency and make it public, with the statement whether it passes
+   the floor, and with the calibration Plan 4.6 asks for. Publishing this before
+   the lookup is our intention; the plan requires the condition, not this step.
+4. Look up the 28,142 stars.
+5. Report Test 0 in both readings, with job identifiers and creation times.
+
+## 13. References and later reading
+
+Cited by the documentation and not read by us: Arenou (2026), astrometric
+binaries; Dsilva et al. (2026), resolved pairs; Sahlmann et al. (2026),
+alternative astrometric orbits; Harrison (2011), Harrison et al. (2023) and
+Harrison et al. (2026b), source environment analysis; Gaia Collaboration et al. (2026a), not identified; Mueller-Horn et al.
+(2025), black-hole companion candidates; Gaia Collaboration et al. (2023a), the
+DR3 paper cited for the detection probability of edge-on orbits.
+
+Read: the Gaia DR4 documentation, release 1.0, at
+https://gea.esac.esa.int/archive/documentation/GDR4/ and ESA's Gaia pages at
+https://www.cosmos.esa.int/web/gaia/ (page list, times and checksums in
+[data/dr4_t0_reading_manifest.txt](data/dr4_t0_reading_manifest.txt)).
+
+Anything we read between this commit and the commit of the counting rule will be
+listed, with dates, in the counting rule itself. This file is not rewritten after
+the fact; corrections are made as dated additions below this line.

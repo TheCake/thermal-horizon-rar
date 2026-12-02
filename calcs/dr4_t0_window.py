@@ -9,9 +9,10 @@ The companion draw below is copied expression for expression from
 calcs/stage7j_marginal.py build_pop (lines 529-584 at commit 9b6b89b): the
 separation draw, the system mass, the mass ratio (flat and the twin-t5
 variant), the Raghavan log-normal period, the validity cut, the orbital
-speed, both smearing kernels (the legacy S = min(1, P/17.8 yr) and the
-derived proper-motion leakage kernel of stage 8L-b, T = 2.83 yr, which is
-the one the record fits run on), and the photocenter amplitude law.
+speed, both smearing kernels (the legacy S = min(1, P/17.8 yr), which
+Paper 1's full-sample fits on the photow3 cubes run on, and the derived
+proper-motion leakage kernel of stage 8L-b, T = 2.83 yr, which its
+stratified fits run on), and the photocenter amplitude law.
 
 Reported, for every (kernel, q-law) option:
   * the fraction of companion draws that are valid (unresolved in the model);

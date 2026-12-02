@@ -23,15 +23,25 @@ and reports where the model's wobble budget sits in those quantities, by
 COUNT, by |w| and by w^2 (the three weightings of data/dr4_t0_window.txt).
 
 Output: data/dr4_t0_signal.txt
+
+The proper-motion transfer rule is the derived leakage curve (stage 8L-b,
+T = 2.83 yr), the one Paper 1's stratified fits use.  Paper 1's full-sample
+fits use the older rule S = min(1, P/17.8 yr):
+  py calcs/dr4_t0_signal.py legacy   -> data/dr4_t0_signal_legacy.txt
+The random streams do not depend on the rule, so both runs see the same
+companions and differ only in the weights |w| and w^2.
 """
-import io, os
+import io, os, sys
 import numpy as np
 from astropy.io import fits
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 os.chdir(ROOT)
-OUT = os.path.join(ROOT, "data", "dr4_t0_signal.txt")
+KER = sys.argv[1] if len(sys.argv) > 1 else "leakage"
+assert KER in ("leakage", "legacy"), KER
+OUT = os.path.join(ROOT, "data", "dr4_t0_signal.txt" if KER == "leakage"
+                   else "dr4_t0_signal_legacy.txt")
 _buf = io.StringIO()
 def P(*a):
     s = " ".join(str(x) for x in a)
@@ -90,10 +100,13 @@ def draw(seed, qlaw):
     a_in = (M_h*(1+q)*P_yr**2)**(1/3)
     valid = (a_in < 130.0) & (a_in < a_s[:, None]/5.0)
     v_orb = 29.78*np.sqrt(M_h*(1+q)/np.maximum(a_in,1e-3))
-    u_ = np.pi*2.83/np.maximum(P_yr, 1e-9)
-    S = np.where(u_ < 1e-2, 1.0 - u_*u_/10.0,
-                 3.0*(np.sin(u_) - u_*np.cos(u_))
-                 / np.maximum(u_, 1e-300)**3)
+    if KER == "leakage":
+        u_ = np.pi*2.83/np.maximum(P_yr, 1e-9)
+        S = np.where(u_ < 1e-2, 1.0 - u_*u_/10.0,
+                     3.0*(np.sin(u_) - u_*np.cos(u_))
+                     / np.maximum(u_, 1e-300)**3)
+    else:
+        S = np.minimum(1.0, P_yr/17.8)
     MGp = np.interp(-np.clip(M_h, MS_T[-1], MS_T[0]), -MS_T, MG_T)
     MGs = np.interp(-np.clip(q*M_h, MS_T[-1], MS_T[0]), -MS_T, MG_T)
     l_ = 10**(-0.4*(MGs-MGp))
@@ -125,7 +138,8 @@ for qlaw in ('flat', 't5'):
         v = r['valid']
         Pv, kv = r['P_yr'][v], r['kick'][v]
         rho, a0, acc, dG, gg = r['rho'][v], r['a0'][v], r['acc'][v], r['dG'][v], r['g'][v]
-        P("=" * 100); P(f"q={qlaw} seed={seed}   (leakage kernel, T = 2.83 yr)")
+        P("=" * 100); P(f"q={qlaw} seed={seed}   " + ("(leakage kernel, T = 2.83 yr)"
+          if KER == "leakage" else "(legacy rule, S = min(1, P/17.8 yr))"))
         P(f"  valid fraction of draws = {v.mean():.4f};"
           f" kick rms over valid draws = {np.sqrt((kv**2).mean()):.4f} km/s,"
           f" median {np.median(kv):.4f}")

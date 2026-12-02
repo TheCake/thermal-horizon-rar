@@ -12,7 +12,9 @@ Reported:
     separation, as percentiles and as shares per band (the quantities a
     detection efficiency for an astrometric companion depends on);
   * the share of pairs closer than 4 arcsec on the sky (the stated upper
-    separation of the DR4 resolved-pair table).
+    separation of the DR4 resolved-pair table);
+  * per-component EDR3 proper motion, and the perspective acceleration it
+    implies at two assumed radial velocities (both added after the release).
 
 Outputs: data/dr4_t0_sample.txt (the report)
          data/dr4_t0_ids.csv   (pair index, EDR3 source ids, G, parallax,
@@ -84,6 +86,27 @@ band("RUWE", ruwe, [0, 1.0, 1.1, 1.2, 1.4, 2.0, 1e9])
 P(f"  RUWE not finite: {int((~np.isfinite(ruwe)).sum())};"
   f" RUWE >= 1.4: {int((ruwe >= 1.4).sum())} of {ruwe.size}"
   f" ({(ruwe >= 1.4).mean():.4f}); RUWE >= 1.25: {(ruwe >= 1.25).mean():.4f}")
+# EDR3 proper motion: the DR4 table dr3_neighbourhood shifts a DR4 position by
+# -1.5 yr of proper motion before comparing it with DR3; 40 mas/yr moves a star
+# by 60 mas (its probable-match radius) in that time
+pm = np.concatenate([np.hypot(d['pmra1'][ok], d['pmdec1'][ok]),
+                     np.hypot(d['pmra2'][ok], d['pmdec2'][ok])]).astype(float)
+pct("proper motion [mas/yr]", pm, "{:.1f}")
+P(f"  proper motion above 40 mas/yr: {int((pm > 40).sum())} of {pm.size}"
+  f" ({(pm > 40).mean():.4f}); above 80 mas/yr: {(pm > 80).mean():.4f};"
+  f" above 1333 mas/yr (2 arcsec in 1.5 yr): {int((pm > 1333).sum())}")
+# perspective acceleration: 2.05e-6 x proper motion [arcsec/yr] x parallax
+# [arcsec] x radial velocity [km/s], in arcsec/yr^2; per star at two assumed
+# radial velocities (EDR3 proper motions and parallaxes only)
+kp = 2.05e-6*(pm/1e3)*(1.0/dist)*1e3                   # mas/yr^2 per km/s
+for vr in (30.0, 100.0):
+    ap = kp*vr
+    P(f"  perspective acceleration at {vr:.0f} km/s [mas/yr^2]: median {np.median(ap):.3g},"
+      f" max {ap.max():.4f}; stars at or above 0.01: {int((ap >= 0.01).sum())},"
+      f" 0.03: {int((ap >= 0.03).sum())}, 0.1: {int((ap >= 0.1).sum())}")
+ip = int(np.argmax(kp))
+P(f"  largest: the star with {pm[ip]:.0f} mas/yr at {dist[ip]:.1f} pc;"
+  f" 0.1 mas/yr^2 there needs {0.1/kp[ip]:.0f} km/s")
 P("per pair (14,071):")
 pct("angular separation [arcsec]", theta, "{:.2f}")
 band("angular separation", theta, [0, 1, 2, 4, 8, 20, 60, 1e9])
