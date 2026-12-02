@@ -18161,3 +18161,32 @@ release was announced for 12:00 CET. No DR4 data had been read.**
   (arXiv:1904.08209), a citation check for the Bose-Einstein form;
   arXiv:2611.41649; the growing set of "DR4 prediction" deposits. The arXiv
   export API returns 403 from this machine; the full sweep is owed.
+
+## 2026-12-02 (11:20 CET) -- the signed plan on Zenodo; a loose sentence in 9A noted
+
+- **Zenodo record of the signed plan.** Record 24745744, DOI
+  10.5281/zenodo.24745744 (concept DOI 10.5281/zenodo.24745743), created
+  2026-12-02T10:19:59Z, i.e. 11:19:59 CET, 40 minutes before the announced
+  release. Deposited through the Zenodo API on the author's go, with a
+  personal access token he created for it (kept local, never committed).
+  Checked from the public side with no token: resource type Technical note,
+  open access, CC-BY-4.0, version 1.0, creator as on the papers record, related
+  works = the GitHub file at commit 84f9de6 (is identical to) and the papers'
+  concept DOI (references); one file, md5 ad1eb7ecd7f0b3c1ee4d0f0b8ba2ed0c,
+  67,617 B; the file downloaded from the record has sha256
+  23923516c84908266b6962742a83e8057829611c7c73a0ded0a438959e0c911a, equal to
+  `git show 84f9de6:DR4.md`. The description is the text that went through two
+  cold reads and an adoption check; the deposit script converts it to HTML and
+  refuses to send it unless the words are identical and in order.
+- **The papers record is unchanged** (22837688 v1.3, Paper 1 draft 0.13): v1.5
+  follows the credence-sentence edit in both papers.
+- **A loose sentence in the signed text, left as signed.** Section 9A.3 says
+  the two-convention condition "makes both letters hard to reach, HIGH most of
+  all"; Section 9A.7 says LOW is as reachable as before. 9A.7 is accurate: a
+  host rate whose interval lies below 0.20 lies below 0.20 on the model's
+  companion-fraction axis as well, so the condition withholds only the
+  downward letter. The rule itself (9A.3, the definition of LOW and HIGH) is
+  unambiguous, so no amendment is made; this note is the record of it.
+- **Outside read available again.** The author re-authorized the grok CLI
+  (1.0.98; login checked from an empty directory). Booked first use: the
+  attack on the Test 0 counting rule before that rule is committed.

@@ -12,8 +12,10 @@ the release: DR4.md §9A, commit **84f9de6**, signed 10:11 CET, pushed 10:12 CET
 release announced for 12:00 CET, no DR4 data read. anomaly-real **35**
 (re-anchored from 53 on the author's delegated call: "whatever you think is
 correct"), mechanism **8**. main = origin/main: Paper 1 0.19, Paper 2 0.12 and
-corrections #22–#24 are public on GitHub. Zenodo is NOT updated yet (record
-22837688 v1.3 still shows Paper 1 draft 0.13).
+corrections #22–#24 are public on GitHub. The signed plan is on Zenodo as its
+own record (**24745744**, DOI 10.5281/zenodo.24745744, created 11:19:59 CET, 40
+min before the release). The PAPERS record is NOT updated yet (22837688 v1.3
+still shows Paper 1 draft 0.13).
 
 **What §9A binds (read it before touching DR4).**
 - Any change to §9A is a dated amendment committed alone, before the DR4 data
@@ -44,12 +46,22 @@ corrections #22–#24 are public on GitHub. Zenodo is NOT updated yet (record
 **Independent timestamps of the signed text.** Software Heritage
 swh:1:snp:5f338b3f5f442ba16bc21f116d06b827ea2b059a (visit 09:12:44 UTC);
 Wayback 20261202091241 (raw DR4.md at the commit) and 20261202091252 (commit
-page); the August text before the push: Wayback 20261202084520. Deposit file
-for Zenodo: colleague_package/DR4_preregistration_2026-12-02.md (sha256
-23923516…911a; click-path = ZENODO-STEPS.md Section 10, local).
+page); the August text before the push: Wayback 20261202084520. Zenodo record
+24745744 (created 10:19:59 UTC; its file has the sha256 of `git show
+84f9de6:DR4.md`, 23923516…911a; local copy
+colleague_package/DR4_preregistration_2026-12-02.md).
+
+**Zenodo by API (new today).** The author created a personal access token
+(private/zenodo_token.txt, git-ignored; never print it, never commit it) and
+asked Claude to deposit. Tool: private/zenodo_deposit.py (`--dry-run`, draft,
+`--publish`, `--discard`; its state file is private/zenodo_deposit_state.json and
+holds the plan record). It is written for the plan record; v1.5 of the papers
+record needs a "new version" variant. Publishing is permanent: draft, read back,
+then publish, and only on the author's go.
 
 **THE QUEUE NOW (supersedes the 10-30 queue below; items 1, 2, 3, 6 there are done).**
-1. Author: the standalone Zenodo record of the signed plan (Section 10 clicks).
+1. DONE 12-02 11:20 CET: the standalone Zenodo record of the signed plan
+   (24745744; ZENODO-STEPS.md Section 10 carries the verification).
 2. Read the DR4 documentation, data model, known issues → write, commit, push
    the counting rule → only then the 28,142-id lookup → Test 0 in both readings.
 3. Papers: the credence sentence in P1 §10.3 and P2 §10.4 still says 53 held;
@@ -64,9 +76,15 @@ for Zenodo: colleague_package/DR4_preregistration_2026-12-02.md (sha256
 
 **Traps met today.** Keeping a bar's number while changing the quantity it is
 applied to is moving the bar (trap #36 again). A "can only withhold" rule has a
-direction: state it. The grok CLI login had expired (an Opus-model agent ran
-the attack instead; never describe it as a Grok read). Never put the author's
-email in a request header.
+direction: state it. The grok CLI login had expired in the morning (an
+Opus-model agent ran the attack on the map instead; never describe that as a
+Grok read); the author re-authorized it at about 11:15 CET (grok 1.0.98, login
+checked from an empty directory), offered for validation: first use = the
+attack on the counting rule before it is committed. Never put the author's
+email in a request header. Signed text with a loose sentence stays as signed:
+§9A.3 says the two-convention condition makes both letters hard to reach,
+§9A.7 says LOW is as reachable as before; 9A.7 is the accurate one, the rule
+is unambiguous, no amendment.
 
 ## STATE AT 2026-10-30 (the science below stands; credence, clocks and queue are superseded above)
 

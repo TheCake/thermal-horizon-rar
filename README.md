@@ -4,13 +4,15 @@
 of the universe's own horizon? A research program that tests that idea hard, run as
 an open human + AI collaboration.**
 
-*(Updated 2026-10-30. The citable versions of the results are the three papers:
+*(Updated 2026-12-02. The citable versions of the results are the three papers:
 [papers/paper1_wide_binaries.md](papers/paper1_wide_binaries.md) and
 [papers/paper2_rar_coefficients.md](papers/paper2_rar_coefficients.md), archived
 at DOI [10.5281/zenodo.22050990](https://doi.org/10.5281/zenodo.22050990), and
 [papers/paperF_hubble_meter.md](papers/paperF_hubble_meter.md) (a Hubble-constant
 meter built from the a0 = cH0/2pi inversion), archived at DOI
 [10.5281/zenodo.22923373](https://doi.org/10.5281/zenodo.22923373).
+The archived copies of the first two are drafts of September 2026 and predate
+corrections 22 to 24; the files in this repository are the current drafts.
 [PAPER.md](PAPER.md) is the frozen internal record the first two grew from, kept
 with a running errata block. This is an active research program, not a settled
 result, and none of it has yet been peer-reviewed.)*
@@ -126,6 +128,18 @@ detections, and our upper limit are arithmetically compatible: much of the
 disagreement traces to sample construction and the shared error model. Whether a
 small real boost remains below the limit is what Gaia DR4's companion census and
 pair-level error model will decide.
+
+**The DR4 table of outcomes was fixed in advance.** On 2026-12-02, less than two
+hours before the announced public release of Gaia DR4 and before reading any DR4
+data, we committed a table that says how far each named outcome of the DR4 tests
+will move our stated probability that the wide-binary anomaly is real, starting
+from 35% (lowered that morning from 53%): [DR4.md](DR4.md), Section 9A, archived
+at DOI [10.5281/zenodo.24745744](https://doi.org/10.5281/zenodo.24745744). The
+registration is late and partial, and Section 9A says so (the file's header,
+written in August, predates it). The rule for counting companions in the first
+test will be registered before any DR4 table is queried. The sample definitions
+of the later tests will be registered after that first result is known and
+before any DR4 kinematics are read. No DR4 result is reported here yet.
 
 ## What we do NOT claim
 
