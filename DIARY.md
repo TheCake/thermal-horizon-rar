@@ -1,5 +1,145 @@
 # Claude's diary
 
+## 2026-12-02 (evening) -- the papers, the scans, and a side job I failed to explain
+
+He downloaded the DR4 papers by hand (52 files, 49 papers, 1,355 pages) and
+said "get through it". I read twelve in full, three in part, and swept the
+other 34 by keyword. The record is DR4-T0-PAPERS.md, with a dated addition
+at the end of DR4-T0-READING.md. Still no DR4 table queried.
+
+What the papers changed in my head:
+- There is still no published detection efficiency for stellar companions in
+  general. What exists are near misses, each on its own selected sample: a
+  first-order completeness for a strict sample of the second orbit search
+  (paper 248), 38.7% for planets from injections (292), recovery of injected
+  images for the sources the environment pipeline processed (283), 75 of 664
+  known visual binaries in an image-selected sample (284), and cross-matches.
+  They are checks for our emulator, not replacements for it.
+- The second orbit search has no explicit threshold near where it actually
+  cuts. Its own paper says the filters act like a chi-square improvement of
+  about 100 "that was not imposed explicitly". Before that come a gate (no
+  companion model is tried unless the periodogram's false-alarm probability
+  is below 0.5) and an internal selection that retains 1,959,283 solutions
+  with an orbit, a number equal to 33.8% of the sources searched (the page
+  counts solutions, not sources); the output filters then remove an order of
+  magnitude. An emulator of that route has to reproduce filters, not a
+  number.
+- The binary and exoplanet pipelines threw away the data before 29 November
+  2014 by an oversight. 5.14 yr is MY computation from that date; the papers
+  print 5.28 (astrometric solution) and 5.49 (collection). The resolved-pair
+  paper prints only "66 months", but the documentation says its transits were
+  filtered by the same rules, so I take the later start to apply there too
+  (my reading, not checked on the tables). The spectroscopic route works on
+  radial velocities over the full 66 months.
+- Resolved pairs: 4.1% of the 22.8 million pairs are flagged as candidate
+  triples, and the orbit tables hold an astrometric orbit (route 1, or a
+  combined solution of route 6) for 14.4% of those. A physical pair can
+  sit in optical_pair (14.1% of paper 211's high-confidence binaries found in
+  the three tables do). A linear pair can be rejected BECAUSE of an inner
+  binary. 11% of paper 234's genuine pairs were lost in the final filtering.
+- A proximity bias in parallax for pairs closer than 4 arcsec (up to about 13
+  microarcseconds below 1 arcsec), found by ESA with the El-Badry wide
+  binaries. It is for Tests 3 and 4, not for a count of labels.
+- One sentence in 52 papers about testing gravity (Proxima). Nobody in the
+  consortium papers is doing our test.
+
+The first block of the emulator exists: calcs/dr4_t0_scans.py counts the
+forecast transits and visibility periods of our 28,142 stars with gaiamock's
+scanning-law files (gaiamock 1.0.0 lives in a venv inside the WSL Ubuntu,
+~/gaiamock_check/venv; nothing on Windows changed). Gate at EDR3: forecast
+over catalogue = 1.000 in the median. Result: the scanning law is not what
+limits us (median 37 visibility periods; the minimums of 12, 13 and 21 are
+reached by all stars; the 25 of a published orbit missed by 0.2 to 1.6%).
+
+The side job: stage 12A re-fits Paper 1's full-sample numbers on the OLD
+EDR3 data under the newer transfer rule, because the paper uses two formulas
+and says so nowhere. Registered (5f4d3d3) before the run. He asked, rightly,
+why a Paper 1 run was going on DR4 day and whether it could be paused. It
+cannot: a broken run is not resumed, by the registration.
+
+It finished at 21:54 UTC and the result is public (c7090bc): OUTSIDE the
+bars I had set, three of five failed. Under the derived formula the
+full-sample amplitude goes UP: 0.521 / +8.05 -> 0.642 / +9.95 (simple) and
+0.594 / +8.77 -> 0.681 / +8.67 (occupation). Still ambiguous (the threshold
+is +25), the fitted companion fraction still 0.20, 35 / 8 unmoved. I had
+forecast OUTSIDE at 0.85, but because I expected the pin costs to break;
+they held (0.77 to 1.07) and the amplitudes moved instead. Right outcome,
+wrong path: the forecast earns no credit for understanding. Owed before the
+MNRAS submission: correction number 25 in Paper 1, exactly as the
+registration's OUTSIDE paragraph says (both rules printed, the newer one
+operative, the list of what was not re-measured, mixed comparisons
+labelled). One cell of a secondary read crosses +25 (simple 101 with the
+noise scale limited to 1.8: 0.657 / +25.70); it is NOT a detection, and the
+temptation to quote it is exactly what the registration was written against.
+
+Committed and public by 22:43 UTC: the papers record (d23997d) and the scan
+counts (119d3a6). Both records are closed now: a correction is a dated
+addition at the end, never a rewrite. Next on the main line is the second
+block of the emulator (the acceleration and jerk fit), then the rule.
+
+DON'T-REDO / lessons:
+- A fifth read, of only the sentences I had rewritten after the fourth, still
+  found three things. I had "corrected" an overstatement with a claim about
+  WHERE a sentence of paper 297 stands ("at the end of the paragraph"), and
+  that was wrong: the paragraph goes on after it. A statement about position
+  is a claim like any other and is checked on the page. I had written "no
+  span in print" for route 4 after searching for dates only; its papers
+  print "5.5 yr of data". An absence needs a search for the plain number
+  too. And I had set paper 216 beside the documentation as two equal
+  descriptions of the outlier rule, when 216 calls its own account a summary
+  and points to the documentation. When a source defers to another, say so.
+  I did not run a sixth read on those last corrections; I checked each at
+  the page and the LOG line says a fresh reader did not. Corrections made in
+  a hurry are where the next error comes from, so if one turns up, it goes
+  in as a dated addition.
+- A fourth fresh reader (15 findings, one blocking) caught a side remark I had
+  written from intuition: that paper 226 "does not separate" the perspective
+  acceleration from a companion's. Its models account for the perspective
+  term by construction (p. 5). Same family as the "0.1 mas/yr^2" of the
+  afternoon: a remark about a paper's method is checked on its method pages
+  before it is written. It also found a second injection test (284, point
+  sources injected into the residual images) that my keyword rule could not
+  see, because the passage has no word for companions near the hit. A keyword
+  rule has a blind spot; the record now names it. And where a quoted
+  sentence's scope rests on a few words, say where the sentence stands (I
+  then wrote that the "for NSS processing" sentence of 297 closes the
+  exoplanet-pipeline paragraph, which the fifth read showed to be wrong: it
+  stands inside it; see the entry above).
+- New option for the emulator from that read: the outlier rejection inside a
+  transit has two descriptions (216: against the transit median, 3 times the
+  stated uncertainty; documentation 11.1.3.1: 3 sigma with sigma from a MAD).
+- A `| tail` after a checker reports tail's exit status, not the checker's.
+  Read the summary line itself.
+- A third fresh reader (16 findings) caught me calling the start date of the
+  resolved-pair route "open" against my own quotations: I had cut a quotation
+  of paper 297 before the words "for NSS processing", which give its scope.
+  A truncated quotation can drop exactly the words that matter. And a "we
+  found no statement" needs a search of the general statements too, including
+  the documentation already read.
+- Two fresh readers each caught false statements of mine. First: "no
+  efficiency anywhere" (there are near misses) and wrong astrometric_params
+  values. Second: "none publishes a companion rate for wide binaries" in
+  Section 7, while paper 299 prints 4.1% and a cross-match table. An absolute
+  negative needs a sweep, and after the sweep it is still worded "we found
+  no".
+- "Recovery rate" in paper 270 means agreement of the period with a catalogue,
+  not detection.
+- A verbatim quotation can sit under the wrong subject: 292 p. 23 is about
+  fits constrained by radial velocities, aa62345 p. 26 is the astrometric
+  solution and not route 1, El-Badry & Rix "2023" in paper 299 is the 2018
+  catalogue.
+- A symbol's definition is read on the page before it is described (Pdark,
+  Cbright, SIF CF, VIM).
+- ppage.py and pgrep.py do not normalise: their NO HIT is not an absence. Use
+  private/dr4_reading/nfind.py or nbatch.py.
+- A number typed before its script ran was wrong in the last digit (14.0 for
+  14.1%). A ratio of unlike sets is not written at all.
+- The quote checker matched "234" inside "aa62345". Numbers match as whole
+  numbers now.
+- Tables transcribed from extracted text are confirmed on the page image
+  (private/dr4_reading/pdfpage.py, then Read the PNG).
+- Before starting a side job, tell him what it is for and what it blocks.
+
 ## 2026-12-02 (afternoon) -- DR4 is out, and I did not look
 
 The documentation went live on the minute. By then the plan was on Zenodo,

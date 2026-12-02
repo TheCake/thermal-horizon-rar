@@ -5,6 +5,100 @@ non-academic, wants first-principles reasoning + numbers, enjoys building) and C
 Read [NOTES-horizon-inertia.md](NOTES-horizon-inertia.md) (the lab notebook, chronological
 with retractions), [TODO.md](TODO.md) (priority queue), [PAPER-DRAFT.md](PAPER-DRAFT.md).
 
+## EVENING ADDENDUM (2026-12-02, updated 22:45 UTC — the PC may be moved at any time; read FIRST)
+
+Public on origin/main, in order: **c7090bc** (the stage 12A result, 21:56 UTC),
+**d23997d** (the DR4 papers record, 22:39 UTC), **119d3a6** (the forecast scan
+counts, 22:43 UTC), then the handoff commit that carries this text. Nothing of
+today's work is left uncommitted. Still no DR4 table queried. Nothing is running on
+the GPU and no agent is running; the PC can be switched off without losing anything.
+**Two lines of work, do not mix them up when reporting:** the DR4 MAIN LINE (papers
+record → emulator → counting rule PREREG-DR4-T0.md, due 12-31 → lookup of the
+28,142 stars → Test 0) and the SIDE JOB on old EDR3 data (stage 12A → correction
+number 25 in Paper 1, which blocks only the MNRAS submission, nothing on DR4).
+**NEXT, main line:** the emulator's second block (the linear acceleration / jerk
+fit, which decides 69% of the model's wobble variance), then the orbit fit with
+BIC, route 2's gate and filters, the options under rule 7; then the rule.
+- **Stage 12A is DONE and public (c7090bc): OUTSIDE** [B1 FAIL; B2 pass; B3 FAIL;
+  B4 FAIL; B5 pass]. Side job on OLD EDR3 data, NOT DR4: Paper 1's full-sample fits
+  under the newer transfer rule (PREREG-P1-TRANSFER.md, 5f4d3d3; run 18:10:47 to
+  21:54:31 UTC; data/stage12a_kernel_read.txt). Amplitude / margin over Newton, means
+  over the two realizations, older → newer: simple 0.521 / +8.05 → 0.642 / +9.95
+  (shift +0.121 against a bar of 0.11), occupation 0.594 / +8.77 → 0.681 / +8.67.
+  Classification unchanged (ambiguous, far below +25), deferral rule silent, fitted
+  companion fraction 0.20 in all four cells, all seven worded statements true (the
+  pin costs held: ratios 0.77 to 1.07; our forecast had them failing). B3: the top
+  of the amplitude range on the extended noise grid 0.507 → 0.642. B4: one cell of
+  the read with the noise scale limited to 1.8 (simple 101) now meets amplitude ≥ 0.5
+  with margin ≥ +25 (0.657 / +25.70); not a detection (that is read on the means of
+  the main read). **OWED before the MNRAS submission: correction number 25 in
+  Paper 1** exactly as the registration's "OUTSIDE" paragraph says (Table 4's
+  full-sample rows and the sentences of Section 6.1 under both rules, the
+  leakage-curve values operative; every cell that moved by more than 0.11 named;
+  the list of what was not re-measured, Section 6 of the registration; mixed
+  comparisons labelled), then cold read, ledger rows, six-gate audit, draft 0.21,
+  MNRAS tex. Credences (35 / 8) do not move. Never commit
+  data/stage12a_run_console.txt (local path inside).
+- **The DR4 papers are read and the record is PUBLIC (d23997d)** (private/dr4_papers/:
+  52 PDFs, 49 papers, 1,355 pages; 12 in full, 3 in part, 34 by keyword sweep).
+  Record = DR4-T0-PAPERS.md plus a dated addition at the end of DR4-T0-READING.md,
+  scripts calcs/dr4_papers_*.py and calcs/dr4_quote_check.py with outputs
+  data/dr4_papers_*.txt. **Neither record is rewritten from here on: a correction
+  is a dated addition at its end.** Five fresh reads were adopted before the commit
+  (24, 23, 16 and 15 findings, then 3 changes plus wording); each caught wrong or
+  misleading statements of mine: the absolute "no efficiency anywhere"; "none
+  publishes a companion rate for wide binaries"; the start date of route 3 called
+  open against my own quotations, and a missed selection gate of route 2; a false
+  side remark on the perspective acceleration in paper 226 and a missed injection
+  test in paper 284 (point sources injected into the window data and recovered in
+  residual images that carry no companion label); and in the fifth, a wrong
+  statement of WHERE a sentence of paper 297 stands (it follows the description of
+  the exoplanet catalogues inside the same paragraph, it does not close it), a
+  missed "5.5 yr of data" for route 4 (283 p. 11; 284 p. 10), and paper 216
+  shown as the equal of the documentation on the outlier rule although 216 calls
+  its own account a summary and points to the documentation. Quote check at the
+  commit: 179 quotations, 0 failed. The corrections of the fifth read were checked
+  at the page by me and NOT read again by a fresh reader (the LOG line says so).
+  Left unverified by that read, for the rule: nothing was checked on page images;
+  the absence statements rest on keyword searches; about 400 keyword matches on
+  "completeness" and similar words across the 52 texts were never read as a set;
+  how paper 299 arrives at its 135,967 systems (the four named types sum to
+  145,957 sources). Tools: `py -I -X utf8 private/dr4_reading/nfind.py
+  private/dr4_papers/txt <file fragment> <page> "<regex>"` normalises the text (a
+  plain grep misses line-end hyphens, ligatures and margin line numbers); run the
+  quote check WITHOUT a pipe (a `| tail` hides its exit status); LOG.md is appended
+  with private/dr4_reading/log_append.py.
+- **Missing from the author's folder (told to him):** 9 of the 58 papers ESA lists
+  as available; worth fetching = the parallax-bias recipe (taken to be Lindegren
+  et al. 2026), Bashi et al. 2026 on rvs_two_body_orbit, Harrison et al. 2023
+  (arXiv 2310.03562); none blocks the rule. Six companion papers and the
+  radial-velocity validation paper are listed "Expected 2027".
+- **First emulator piece done and PUBLIC (119d3a6):** calcs/dr4_t0_scans.py (runs in
+  WSL with the gaiamock venv, ~/gaiamock_check/venv) → data/dr4_t0_scans.{txt,csv}
+  (the csv is force-added past .gitignore). Gate at EDR3 passes (visibility periods
+  forecast / EDR3 = 1.000 median, correlation 0.94). The scanning law does not limit
+  the sample: median 37 visibility periods in the 5.14 yr of the binary pipelines;
+  printed minimums of 12, 13, 21 reached by all stars; the 25 required of a
+  published orbit missed by 0.2% to 1.6%; the later start of the binary pipelines
+  costs one visibility period for 41.5% of the stars, two or more for 27.8%.
+- New for the emulator and the rule from the third check: route 2 has a gate before
+  any companion model (periodogram false-alarm probability below 0.5) and needs
+  visibility periods ≥ model parameters + 2; route 3 most likely shares the 29
+  November 2014 start (5.14 yr; our reading, paper 299 prints no start date); the
+  14.4% of candidate triples with an astrometric orbit includes combined solutions
+  (route 6), not route 1 alone; paper 297 itself prints "about 3 million sources"
+  without parallax and proper motion in gaia_source. From the fourth check: the
+  outlier rejection inside a transit has two descriptions (paper 216: against the
+  transit median, beyond 3 times the stated uncertainty; documentation 11.1.3.1:
+  3 sigma with sigma from a MAD; both keep a transit only with 5 CCD observations
+  left), one more option for the rule, with the documentation's version the
+  likelier (216 defers to it; it calls its list the recipe to reproduce the
+  filter). Route 4: no start or end date in print, its papers speak of 5.5 yr of
+  data; route 6: no span of its own, it combines the data of other routes.
+- Lesson of the evening: the author could not see why a Paper 1 run was going on
+  DR4 day. Say what each line of work is FOR (DR4 main line vs side job on old
+  data, and what blocks what) before starting it and in every closing message.
+
 ## CURRENT STATE (2026-12-02, DR4 day — read this, then LOG.md, then the DIARY.md head)
 
 **The day in one line:** the DR4 credence map was signed and made public before
@@ -165,9 +259,11 @@ then publish, and only on the author's go.
    (24745744; ZENODO-STEPS.md Section 10 carries the verification).
 2. Test 0. DONE 12-02: the documentation reading (DR4-T0-READING.md; its
    Section 12 = what the plan already fixes, quoted, plus 14 working notes and
-   the order of work). NEXT, in
-   this order: (a) the DR4 papers (author's browser download; add their
-   statistics to the reading list as a dated addition); (b) the counting rule as
+   the order of work). DONE 12-02 evening: (a) the DR4 papers (the author's
+   browser download; DR4-T0-PAPERS.md and the dated addition to the reading
+   record, d23997d) and the first block of the efficiency emulator (scan
+   counts, 119d3a6). NEXT, in this order: the emulator's remaining blocks with
+   their gates (see the evening addendum at the top); (b) the counting rule as
    PREREG-DR4-T0.md, written from the reading record: windows under all three
    weightings (data/dr4_t0_window.txt) and both transfer rules, efficiency
    floor fixed before any efficiency is computed, flag list per route from the
@@ -183,9 +279,12 @@ then publish, and only on the author's go.
    Due 2026-12-31; do not rush it.
 3. Papers: DONE 12-02 the credence sentence (P1 §10.3 → draft 0.20, P2 §10.4 →
    draft 0.13; cold read adopted, eight suites pass, MNRAS tex regenerated).
-   Still owed: Zenodo v1.5 of the papers record (ZENODO-STEPS §9; needs the
-   author's go to publish) and CITATION.cff → v1.2.0.
-4. MNRAS submission (MNRAS-SUBMIT.md), the author's call on timing.
+   Still owed: correction number 25 in Paper 1 from stage 12A (→ draft 0.21;
+   see the evening addendum), THEN Zenodo v1.5 of the papers record
+   (ZENODO-STEPS §9; needs the author's go to publish) and CITATION.cff →
+   v1.2.0.
+4. MNRAS submission (MNRAS-SUBMIT.md), the author's call on timing; after
+   correction number 25.
 5. Owed: literature sweep at source (Brodie's Zenodo deposit; Tuveri & Cadoni
    arXiv:1904.08209; the arXiv export API returns 403 here). (The §5.4
    annotation's odd-looking "86-86% / 83-83%" was checked 12-02 against
@@ -403,5 +502,9 @@ print finishes: poll for the file. A verifier that computes an upper tail as
 - DR4: DR4.md (the day-one plan v2 + §9A, the credence map signed 2026-12-02 in 84f9de6);
   DR4-T0-READING.md (what the release documentation says about companions, read 12-02 before
   any query; inputs calcs/dr4_t0_{window,sample,signal,reading_manifest}.py);
+  DR4-T0-PAPERS.md (what the DR4 papers say, read 12-02 evening; scripts
+  calcs/dr4_papers_*.py, calcs/dr4_quote_check.py); calcs/dr4_t0_scans.py (forecast scan
+  counts, the emulator's first block); PREREG-P1-TRANSFER.md + data/stage12a_kernel_read.txt
+  (the side job on Paper 1's two transfer rules, result OUTSIDE);
   DR4-CREDENCE-MAP-DRAFT.md (the superseded October draft; local-excluded, kept for the record).
 - Reproduction: REPRO.md, calcs/fetch_inputs.py, data/MANIFEST.sha256, requirements.txt.
