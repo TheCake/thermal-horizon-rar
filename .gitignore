@@ -14,6 +14,7 @@ data/sparc/
 !data/sparc_coords.csv
 !data/stage10w_map.csv
 !data/stage10z_map.csv
+!data/dr4_t0_ids.csv
 
 # third-party full texts (re-fetch documented in calcs/stage5b_envtest.py / NOTES):
 data/chae2021.pdf
