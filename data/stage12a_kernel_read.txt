@@ -1,0 +1,166 @@
+stage12a_kernel_read.py [measure] -- 2026-12-02 22:55:31
+identity passes (they stop the read): the four scripts, loaded as source, on the committed cubes with the tag photow3
+  R0 reader A: text IDENTICAL to the committed output (34 lines)
+  R0 reader B: text IDENTICAL to the committed output (9 lines)
+  R0 reader C: text IDENTICAL to the committed output (1 lines)
+  R0 reader D: text IDENTICAL to the committed output (4 lines)
+  R1 reader A: text IDENTICAL to the committed output (34 lines)
+  R1 reader B: text IDENTICAL to the committed output (9 lines)
+  R1 reader C: text IDENTICAL to the committed output (1 lines)
+  R1 reader D: text IDENTICAL to the committed output (4 lines)
+R0 PASS; R1 PASS
+
+older rule, S = min(1, P/17.8 yr) (the cubes Paper 1 prints from; amplitude / lnL over Newton):
+[older] A five-node read @ LANDED-CONV: simple 31 0.439/+3.60; simple 101 0.602/+12.49; BE 31 0.491/+6.38; BE 101 0.697/+11.16
+[older] A means over the two realizations: simple a = 0.521, dN = +8.05, P(sq>0) = 0.90; BE a = 0.594, dN = +8.77, P(sq>0) = 0.98; deferral rule silent; class AMBIGUOUS-CARRIED
+[older] A scale factor on the companions' wobble (grid 0.7 / 1 / 1.4), node with the largest posterior: simple 31 1 (P 0.970); simple 101 1 (P 0.998); BE 31 1 (P 1.000); BE 101 1 (P 0.787)
+[older] B extended noise grid: simple 31 0.000/+0.00 P(fpm=3.0) 0.998; simple 101 0.442/+3.09 P(fpm=3.0) 0.045; BE 31 0.271/+0.42 P(fpm=3.0) 0.986; BE 101 0.507/+7.70 P(fpm=3.0) 0.997
+[older] A minus B, means over the two realizations: simple a +0.300, dN +6.50; BE a +0.205, dN +4.71
+[older] C pinned at 0.10: simple 31 0.815/+30.23; simple 101 0.905/+31.86; BE 31 0.848/+30.42; BE 101 0.704/+27.13
+[older] C pinned at 0.20: simple 31 0.000/+0.00; simple 101 0.442/+3.09; BE 31 0.271/+0.42; BE 101 0.507/+7.70
+[older] C pinned at 0.35: simple 31 0.000/+0.00; simple 101 0.000/+0.00; BE 31 0.000/+0.00; BE 101 0.000/+0.00
+[older] D physical envelope (fpm <= 1.8): simple 31 0.539/+12.40; simple 101 0.636/+21.17; BE 31 0.593/+17.65; BE 101 0.799/+20.91
+[older] kinematics cost of pinning the companion fraction at 0 / 0.10 / 0.20 / 0.35 / 0.50 / 0.70, six-node noise grid: simple 31 90.88 / 22.14 / 0.00 / 36.59 / 192.28 / 509.49; simple 101 87.00 / 15.91 / 0.00 / 30.91 / 180.83 / 493.47; BE 31 93.06 / 22.75 / 0.00 / 37.13 / 192.82 / 510.03; BE 101 107.69 / 24.48 / 0.00 / 35.63 / 185.55 / 498.20
+[older] kinematics cost of pinning the companion fraction at 0 / 0.10 / 0.20 / 0.35 / 0.50 / 0.70, five-node noise grid (fpm <= 2.4): simple 31 84.98 / 15.85 / 0.00 / 33.39 / 186.00 / 503.20; simple 101 87.00 / 15.91 / 0.00 / 30.91 / 180.83 / 493.47; BE 31 89.33 / 24.77 / 0.00 / 36.48 / 189.09 / 506.30; BE 101 106.55 / 22.87 / 0.00 / 29.58 / 179.50 / 492.14
+
+the statements of bar B5 on the older rule (each must be TRUE here: they encode what Paper 1 says today):
+[older] T1 TRUE  read A: the companion-fraction node with the largest posterior is 0.20 in all four cells
+        read from: simple 31 0.20 (P 1.000); simple 101 0.20 (P 1.000); BE 31 0.20 (P 1.000); BE 101 0.20 (P 1.000)
+[older] T2 TRUE  read A: the scan over the centre of the companion prior moves the mean amplitude by at most 0.11 in each family, and the script does not read KNEE-REAPPEARS
+        read from: simple span 0.013, largest mean lnL +8.05; BE span 0.000, largest mean lnL +8.77; script reading FLAT-PRESERVED
+[older] T3 TRUE  read A: the script labels the width channel CHANNEL-USED with no edge flag, and the width node with the largest posterior is 0.1 in all four cells
+        read from: script label CHANNEL-USED; simple mean P(width > 0) 0.902; BE mean P(width > 0) 0.982; simple 31 0.1 (P 0.806); simple 101 0.1 (P 0.998); BE 31 0.1 (P 0.999); BE 101 0.1 (P 0.966)
+[older] T4 TRUE  read B: the top node of the noise grid (3.0) holds more than half of the posterior in exactly three of the four cells
+        read from: simple 31 0.9977; simple 101 0.0453; BE 31 0.9856; BE 101 0.9967; above 0.5: 3; at 0.985 or more (prints as 99%): 3
+[older] T5 TRUE  read A: the near-parabolic weight with the largest posterior is 0.20 in all four cells
+        read from: simple 31 0.20 (P 1.000); simple 101 0.20 (P 1.000); BE 31 0.20 (P 1.000); BE 101 0.20 (P 1.000)
+[older] T6 TRUE  read B: exactly one cell has an amplitude of exactly zero, and it is a cell of the simple family
+        read from: cells at exactly zero: simple 31
+[older] T7 TRUE  the kinematics cost of each pin (0.10 and 0.35), in each cell and on either noise grid, lies between half and twice its older-rule value
+        read from: ratio to the older-rule value, cells in the order simple 31, simple 101, BE 31, BE 101: six-node grid at 0.10 1.00/1.00/1.00/1.00; six-node grid at 0.35 1.00/1.00/1.00/1.00; five-node grid at 0.10 1.00/1.00/1.00/1.00; five-node grid at 0.35 1.00/1.00/1.00/1.00
+B5 self-check PASS
+
+the build log (data/stage7j_full_lker90.txt):
+  STAGE 7J-B full seeds [31, 101]: wr=[0.1, 0.2, 0.3, 0.4, 0.5], fcomp=[0.0, 0.1, 0.2, 0.35, 0.5, 0.7], fpm=[1.2, 1.5, 1.8, 2.1, 2.4, 3.0]; ln pi(fcomp) = [-1584.82, -768.17, -268.1, -7.78, -1.06, -42.57]
+  G12A-1 full seed 31 simple: max|lker90(fcomp=0)-photow3| = 0.00e+00 / vt 0.00e+00 -> PASS; max|lker90-photow3| at fcomp>0 = 1.27e+02 -> PASS
+  G12A-1 full seed 31 BE: max|lker90(fcomp=0)-photow3| = 0.00e+00 / vt 0.00e+00 -> PASS; max|lker90-photow3| at fcomp>0 = 1.22e+02 -> PASS
+  G12A-1 full seed 101 simple: max|lker90(fcomp=0)-photow3| = 0.00e+00 / vt 0.00e+00 -> PASS; max|lker90-photow3| at fcomp>0 = 1.26e+02 -> PASS
+  G12A-1 full seed 101 BE: max|lker90(fcomp=0)-photow3| = 0.00e+00 / vt 0.00e+00 -> PASS; max|lker90-photow3| at fcomp>0 = 1.26e+02 -> PASS
+  G8Lb-2 kernel magnitude (slot-1 draws): L q25/50/75/90 = [0.895, 1.0, 1.0, 1.0] vs S_legacy [0.478, 1.0, 1.0, 1.0]; mean L/S at P 3-18 yr = 1.66
+  G8Lb-2: printed 2 times; identical to the August line
+  build times: seed 31 111.5 min, seed 101 112.0 min
+
+newer rule, L(u) = 3(sin u - u cos u)/u^3, u = pi*2.83 yr/P (the _lker90 cubes):
+[newer] A five-node read @ LANDED-CONV: simple 31 0.593/+5.42; simple 101 0.690/+14.48; BE 31 0.729/+8.26; BE 101 0.633/+9.09
+[newer] A means over the two realizations: simple a = 0.642, dN = +9.95, P(sq>0) = 0.91; BE a = 0.681, dN = +8.67, P(sq>0) = 0.99; deferral rule silent; class AMBIGUOUS-CARRIED
+[newer] A scale factor on the companions' wobble (grid 0.7 / 1 / 1.4), node with the largest posterior: simple 31 0.7 (P 0.554); simple 101 1 (P 0.998); BE 31 0.7 (P 0.567); BE 101 1 (P 0.801)
+[newer] B extended noise grid: simple 31 0.000/+0.00 P(fpm=3.0) 0.986; simple 101 0.642/+6.33 P(fpm=3.0) 0.032; BE 31 0.559/+3.31 P(fpm=3.0) 0.988; BE 101 0.470/+6.73 P(fpm=3.0) 0.997
+[newer] A minus B, means over the two realizations: simple a +0.321, dN +6.79; BE a +0.166, dN +3.65
+[newer] C pinned at 0.10: simple 31 0.919/+31.84; simple 101 0.923/+34.72; BE 31 0.844/+33.13; BE 101 0.707/+28.02
+[newer] C pinned at 0.20: simple 31 0.000/+0.00; simple 101 0.642/+6.33; BE 31 0.559/+3.31; BE 101 0.470/+6.73
+[newer] C pinned at 0.35: simple 31 0.000/+0.00; simple 101 0.000/+0.00; BE 31 0.000/+0.00; BE 101 0.000/+0.00
+[newer] D physical envelope (fpm <= 1.8): simple 31 0.648/+16.97; simple 101 0.657/+25.70; BE 31 0.665/+21.95; BE 101 0.784/+19.54
+[newer] kinematics cost of pinning the companion fraction at 0 / 0.10 / 0.20 / 0.35 / 0.50 / 0.70, six-node noise grid: simple 31 85.40 / 18.69 / 0.00 / 31.50 / 205.60 / 554.78; simple 101 87.87 / 17.03 / 0.00 / 28.28 / 193.52 / 533.35; BE 31 90.09 / 20.23 / 0.00 / 34.54 / 208.65 / 557.83; BE 101 104.38 / 23.66 / 0.00 / 28.82 / 194.06 / 533.89
+[newer] kinematics cost of pinning the companion fraction at 0 / 0.10 / 0.20 / 0.35 / 0.50 / 0.70, five-node noise grid (fpm <= 2.4): simple 31 81.01 / 13.92 / 0.00 / 30.76 / 200.83 / 550.01; simple 101 87.87 / 17.03 / 0.00 / 28.28 / 193.52 / 533.35; BE 31 85.73 / 22.40 / 0.00 / 34.22 / 204.29 / 553.47; BE 101 103.20 / 22.79 / 0.00 / 22.72 / 187.96 / 527.79
+
+the four scripts' own text under the newer rule, in full:
+--- reader A (calcs/stage7jz_read.py)
+  landed anchor loaded: ln pi(fcomp) = [-4886.95, -761.36, -100.28, -2.33, -101.19, -1000000000.0]
+  conversion-widened anchor (OPERATIVE, amendment 11): ln pi(fcomp) = [-4886.95, -0.96, -0.43, -0.29, -4.97, -153.72]
+  [simple 31] D2 multiplicity cost: photo 29.8 -> photow 30.8 (ratio 1.03); PROF sq-gain +0.9
+  [simple 31] LANDED: a_marg=0.00 dN=+0.0 P(sq)=[1.0, 0.0, 0.0, 0.0] P(fpm)=[0.0, 0.0, 0.0, 0.01, 0.99] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+  [simple 31] LANDED-CONV: a_marg=0.59 dN=+5.4 P(sq)=[0.18, 0.82, 0.0, 0.0] P(fpm)=[0.1, 0.0, 0.0, 0.08, 0.81] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 1.0, 0.0, 0.0, 0.0]
+  [simple 31] LIT16: a_marg=0.59 dN=+5.4 P(sq)=[0.18, 0.82, 0.0, 0.0] P(fpm)=[0.1, 0.0, 0.0, 0.08, 0.81] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 1.0, 0.0, 0.0, 0.0]
+  [simple 31] MEAS(retracted): a_marg=0.00 dN=+0.0 P(sq)=[1.0, 0.0, 0.0, 0.0] P(fpm)=[0.0, 0.0, 0.0, 0.01, 0.99] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+  [simple 101] D2 multiplicity cost: photo 22.5 -> photow 28.3 (ratio 1.26); PROF sq-gain +5.8
+  [simple 101] LANDED: a_marg=0.00 dN=+0.0 P(sq)=[1.0, 0.0, 0.0, 0.0] P(fpm)=[0.01, 0.0, 0.0, 0.37, 0.62] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+  [simple 101] LANDED-CONV: a_marg=0.69 dN=+14.5 P(sq)=[0.0, 1.0, 0.0, 0.0] P(fpm)=[0.0, 0.01, 0.02, 0.75, 0.21] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 1.0, 0.0, 0.0, 0.0]
+  [simple 101] LIT16: a_marg=0.69 dN=+14.5 P(sq)=[0.0, 1.0, 0.0, 0.0] P(fpm)=[0.0, 0.01, 0.02, 0.75, 0.21] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 1.0, 0.0, 0.0, 0.0]
+  [simple 101] MEAS(retracted): a_marg=0.00 dN=+0.0 P(sq)=[1.0, 0.0, 0.0, 0.0] P(fpm)=[0.01, 0.0, 0.0, 0.37, 0.62] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+  [BE 31] D2 multiplicity cost: photo 31.0 -> photow 34.2 (ratio 1.11); PROF sq-gain +3.3
+  [BE 31] LANDED: a_marg=0.00 dN=+0.0 P(sq)=[1.0, 0.0, 0.0, 0.0] P(fpm)=[0.0, 0.0, 0.0, 0.01, 0.99] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+  [BE 31] LANDED-CONV: a_marg=0.73 dN=+8.3 P(sq)=[0.02, 0.98, 0.0, 0.0] P(fpm)=[0.0, 0.01, 0.58, 0.02, 0.38] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 1.0, 0.0, 0.0, 0.0]
+  [BE 31] LIT16: a_marg=0.73 dN=+8.3 P(sq)=[0.02, 0.98, 0.0, 0.0] P(fpm)=[0.0, 0.01, 0.58, 0.02, 0.38] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 1.0, 0.0, 0.0, 0.0]
+  [BE 31] MEAS(retracted): a_marg=0.00 dN=+0.0 P(sq)=[1.0, 0.0, 0.0, 0.0] P(fpm)=[0.0, 0.0, 0.0, 0.01, 0.99] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+  [BE 101] D2 multiplicity cost: photo 15.3 -> photow 22.7 (ratio 1.48); PROF sq-gain +7.4
+  [BE 101] LANDED: a_marg=0.00 dN=+0.0 P(sq)=[1.0, 0.0, 0.0, 0.0] P(fpm)=[0.01, 0.0, 0.0, 0.37, 0.62] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+  [BE 101] LANDED-CONV: a_marg=0.63 dN=+9.1 P(sq)=[0.0, 1.0, 0.0, 0.0] P(fpm)=[0.0, 0.0, 0.02, 0.91, 0.07] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 1.0, 0.0, 0.0, 0.0]
+  [BE 101] LIT16: a_marg=0.63 dN=+9.1 P(sq)=[0.0, 1.0, 0.0, 0.0] P(fpm)=[0.0, 0.0, 0.02, 0.91, 0.07] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 1.0, 0.0, 0.0, 0.0]
+  [BE 101] MEAS(retracted): a_marg=0.00 dN=+0.0 P(sq)=[1.0, 0.0, 0.0, 0.0] P(fpm)=[0.01, 0.0, 0.0, 0.37, 0.62] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+  
+  simple seed-mean @ LANDED-CONV: a_marg=0.64 dN=+10.0 | D1 P(sq>0)=0.91 edge P(sq=0.3)=0.00 | D3 P(fpm=2.4)=0.51 | D2 ratio=1.14
+  BE seed-mean @ LANDED-CONV: a_marg=0.68 dN=+8.7 | D1 P(sq>0)=0.99 edge P(sq=0.3)=0.00 | D3 P(fpm=2.4)=0.23 | D2 ratio=1.29
+  
+  ==> 7J-z part 2 VERDICT @ LANDED-CONV: AMBIGUOUS-CARRIED  [D1 CHANNEL-USED; D2 NOT-CLOSED; D3 fpm-edge STILL RIDING]
+  
+  ANCHOR CURVE under the width channel (7J-e3 reference: a_marg 0.18-0.31, dN +2..+4 over 0.06-0.30):
+    sg=0.05 simple: 0.06:0.64/+10 0.08:0.64/+10 0.10:0.64/+10 0.12:0.64/+10 0.14:0.64/+10 0.16:0.64/+10 0.18:0.64/+10 0.20:0.64/+10 0.22:0.64/+10 0.24:0.64/+10 0.26:0.64/+10 0.28:0.64/+10 0.30:0.64/+10 0.32:0.64/+10 0.34:0.64/+10
+    sg=0.05 BE: 0.06:0.68/+9 0.08:0.68/+9 0.10:0.68/+9 0.12:0.68/+9 0.14:0.68/+9 0.16:0.68/+9 0.18:0.68/+9 0.20:0.68/+9 0.22:0.68/+9 0.24:0.68/+9 0.26:0.68/+9 0.28:0.68/+9 0.30:0.68/+9 0.32:0.68/+9 0.34:0.68/+9
+    sg=0.03 simple: 0.06:0.64/+10 0.08:0.64/+10 0.10:0.64/+10 0.12:0.64/+10 0.14:0.64/+10 0.16:0.64/+10 0.18:0.64/+10 0.20:0.64/+10 0.22:0.64/+10 0.24:0.64/+10 0.26:0.64/+10 0.28:0.64/+10 0.30:0.64/+10 0.32:0.64/+10 0.34:0.64/+10
+    sg=0.03 BE: 0.06:0.68/+9 0.08:0.68/+9 0.10:0.68/+9 0.12:0.68/+9 0.14:0.68/+9 0.16:0.68/+9 0.18:0.68/+9 0.20:0.68/+9 0.22:0.68/+9 0.24:0.68/+9 0.26:0.68/+9 0.28:0.68/+9 0.30:0.68/+9 0.32:0.68/+9 0.34:0.68/+9
+  ==> ANCHOR-CURVE READING: FLAT-PRESERVED (sigma=0.03 spans [0.0, 0.0], max dN [10.0, 8.7])
+--- reader B (calcs/stage7jz5_eread.py)
+  operative anchor (LANDED-CONV): [-4886.95, -0.96, -0.43, -0.29, -4.97, -153.72]
+  [simple 31] GE0(lineage-BREAK) 0.59/+5.4 vs shipped 0.74/+24.4 PASS | EXT: a_marg=0.00 dN=+0.0 P(fpm)=[0.0, 0.0, 0.0, 0.0, 0.01, 0.99] | Dwob=+60.3
+  [simple 101] GE0(lineage-BREAK) 0.69/+14.5 vs shipped 0.74/+23.2 PASS | EXT: a_marg=0.64 dN=+6.3 P(fpm)=[0.0, 0.01, 0.02, 0.73, 0.2, 0.03] | Dwob=+67.7
+  [BE 31] GE0(lineage-BREAK) 0.73/+8.3 vs shipped 0.75/+24.1 PASS | EXT: a_marg=0.56 dN=+3.3 P(fpm)=[0.0, 0.0, 0.01, 0.0, 0.0, 0.99] | Dwob=+61.5
+  [BE 101] GE0(lineage-BREAK) 0.63/+9.1 vs shipped 0.65/+22.4 PASS | EXT: a_marg=0.47 dN=+6.7 P(fpm)=[0.0, 0.0, 0.0, 0.0, 0.0, 1.0] | Dwob=+65.0
+  
+  GATES: GE0 lineage-BREAK ALL PASS (corrected world differs from the pre-fix shipped read, as required)
+  simple: P(fpm=3.0)=0.51, mode AT EDGE -> D3-EXT STILL-RIDING; a_marg=0.32 (shift -0.419) dN=+3.2; Dwob=+64.0
+  BE: P(fpm=3.0)=0.99, mode AT EDGE -> D3-EXT STILL-RIDING; a_marg=0.51 (shift -0.186) dN=+5.0; Dwob=+63.3
+--- reader C (calcs/paper1_figures.py, the pinned-fraction block)
+  operative fcomp-pinned table (CS = 2.0 cubes): [simple 31] 0.10:0.92/+31.8 0.20:0.00/+0.0 0.35:0.00/+0.0 D2(0.35)=+31.5; [BE 31] 0.10:0.84/+33.1 0.20:0.56/+3.3 0.35:0.00/+0.0 D2(0.35)=+34.5; [simple 101] 0.10:0.92/+34.7 0.20:0.64/+6.3 0.35:0.00/+0.0 D2(0.35)=+28.3; [BE 101] 0.10:0.71/+28.0 0.20:0.47/+6.7 0.35:0.00/+0.0 D2(0.35)=+28.8
+--- reader D (calcs/stage11e_paperreads.py, block E1)
+    [simple 31] PHYS: a_marg=0.65 dN=+17.0 P(fpm|<=1.8)=[0.95, 0.03, 0.01]
+    [simple 101] PHYS: a_marg=0.66 dN=+25.7 P(fpm|<=1.8)=[0.08, 0.33, 0.59]
+    [BE 31] PHYS: a_marg=0.67 dN=+22.0 P(fpm|<=1.8)=[0.01, 0.02, 0.97]
+    [BE 101] PHYS: a_marg=0.78 dN=+19.5 P(fpm|<=1.8)=[0.01, 0.01, 0.98]
+--- script B's own October check GE0 on the new cubes (not a check of this stage; where the new cubes come from is established by G12A-1): 4 PASS, 0 FAIL of 4
+
+shifts, newer minus older (unrounded values; amplitude, lnL):
+  A mean over the two realizations, simple: d_alpha = +0.121, d_dN = +1.91
+  A mean over the two realizations, BE: d_alpha = +0.087, d_dN = -0.10
+  simple 31: A +0.154/+1.82  B +0.000/+0.00  C0.10 +0.103/+1.60  C0.20 +0.000/+0.00  C0.35 +0.000/+0.00  D +0.109/+4.57
+  simple 31: pin cost, six-node grid: at 0.10 -3.45, at 0.35 -5.09; five-node grid: at 0.10 -1.93, at 0.35 -2.63
+  simple 101: A +0.089/+1.99  B +0.200/+3.24  C0.10 +0.018/+2.87  C0.20 +0.200/+3.24  C0.35 +0.000/+0.00  D +0.021/+4.52
+  simple 101: pin cost, six-node grid: at 0.10 +1.12, at 0.35 -2.63; five-node grid: at 0.10 +1.12, at 0.35 -2.63
+  BE 31: A +0.238/+1.87  B +0.288/+2.89  C0.10 -0.003/+2.71  C0.20 +0.288/+2.89  C0.35 +0.000/+0.00  D +0.072/+4.30
+  BE 31: pin cost, six-node grid: at 0.10 -2.52, at 0.35 -2.59; five-node grid: at 0.10 -2.38, at 0.35 -2.26
+  BE 101: A -0.065/-2.07  B -0.037/-0.98  C0.10 +0.003/+0.89  C0.20 -0.037/-0.98  C0.35 +0.000/+0.00  D -0.015/-1.36
+  BE 101: pin cost, six-node grid: at 0.10 -0.82, at 0.35 -6.82; five-node grid: at 0.10 -0.08, at 0.35 -6.86
+  reads whose amplitude moved by more than 0.11 in a cell: A simple 31, B simple 101, C0.20 simple 101, A BE 31, B BE 31, C0.20 BE 31
+  B, P(fpm=3.0): simple 31 0.9977 -> 0.9858; simple 101 0.0453 -> 0.0323; BE 31 0.9856 -> 0.9880; BE 101 0.9967 -> 0.9968
+  A, scan over the centre of the companion prior: simple span 0.013 -> 0.003, largest mean lnL +8.05 -> +9.95; BE span 0.000 -> 0.000, largest mean lnL +8.77 -> +8.67; script reading FLAT-PRESERVED -> FLAT-PRESERVED
+
+the bars (PREREG-P1-TRANSFER.md, Section 5):
+  B1 |d_alpha| <= 0.11 on read A's means over the two realizations: simple 0.121, BE 0.087 -> FAIL
+  B2 classification unchanged (AMBIGUOUS-CARRIED: yes), deferral rule silent (yes), mean lnL over Newton <= +12.5 in both families (yes) -> PASS
+  B3 extended noise grid: amplitude range 0.000-0.507 -> 0.000-0.642 (ends move +0.000, +0.135); lnL range +0.00..+7.70 -> +0.00..+6.73 -> FAIL
+  B3 pinned at 0.10: amplitude range 0.704-0.905 -> 0.707-0.923 (ends move +0.003, +0.018); lnL range +27.13..+31.86 -> +28.02..+34.72 -> PASS
+  B3 pinned at 0.20: amplitude range 0.000-0.507 -> 0.000-0.642 (ends move +0.000, +0.135); lnL range +0.00..+7.70 -> +0.00..+6.73 -> FAIL
+  B3 physical envelope: amplitude range 0.539-0.799 -> 0.648-0.784 (ends move +0.109, -0.015); lnL range +12.40..+21.17 -> +16.97..+25.70 -> PASS
+  B3 pinned at 0.35: largest amplitude over the four cells 0.000 (older 0.000) <= 0.11 -> PASS
+  B4 five-node read: cells at amplitude >= 0.5 with lnL >= +25, older 0/4 -> newer 0/4 -> PASS
+  B4 extended noise grid: cells at amplitude >= 0.5 with lnL >= +25, older 0/4 -> newer 0/4 -> PASS
+  B4 pinned at 0.10: cells at amplitude >= 0.5 with lnL >= +25, older 4/4 -> newer 4/4 -> PASS
+  B4 pinned at 0.20: cells at amplitude >= 0.5 with lnL >= +25, older 0/4 -> newer 0/4 -> PASS
+  B4 physical envelope: cells at amplitude >= 0.5 with lnL >= +25, older 0/4 -> newer 1/4; changed: simple 101 -> FAIL
+  B5 the worded statements, under the newer rule:
+[newer] T1 TRUE  read A: the companion-fraction node with the largest posterior is 0.20 in all four cells
+        read from: simple 31 0.20 (P 1.000); simple 101 0.20 (P 1.000); BE 31 0.20 (P 1.000); BE 101 0.20 (P 1.000)
+[newer] T2 TRUE  read A: the scan over the centre of the companion prior moves the mean amplitude by at most 0.11 in each family, and the script does not read KNEE-REAPPEARS
+        read from: simple span 0.003, largest mean lnL +9.95; BE span 0.000, largest mean lnL +8.67; script reading FLAT-PRESERVED
+[newer] T3 TRUE  read A: the script labels the width channel CHANNEL-USED with no edge flag, and the width node with the largest posterior is 0.1 in all four cells
+        read from: script label CHANNEL-USED; simple mean P(width > 0) 0.907; BE mean P(width > 0) 0.988; simple 31 0.1 (P 0.817); simple 101 0.1 (P 0.997); BE 31 0.1 (P 0.978); BE 101 0.1 (P 0.999)
+[newer] T4 TRUE  read B: the top node of the noise grid (3.0) holds more than half of the posterior in exactly three of the four cells
+        read from: simple 31 0.9858; simple 101 0.0323; BE 31 0.9880; BE 101 0.9968; above 0.5: 3; at 0.985 or more (prints as 99%): 3
+[newer] T5 TRUE  read A: the near-parabolic weight with the largest posterior is 0.20 in all four cells
+        read from: simple 31 0.20 (P 1.000); simple 101 0.20 (P 1.000); BE 31 0.20 (P 1.000); BE 101 0.20 (P 1.000)
+[newer] T6 TRUE  read B: exactly one cell has an amplitude of exactly zero, and it is a cell of the simple family
+        read from: cells at exactly zero: simple 31
+[newer] T7 TRUE  the kinematics cost of each pin (0.10 and 0.35), in each cell and on either noise grid, lies between half and twice its older-rule value
+        read from: ratio to the older-rule value, cells in the order simple 31, simple 101, BE 31, BE 101: six-node grid at 0.10 0.84/1.07/0.89/0.97; six-node grid at 0.35 0.86/0.91/0.93/0.81; five-node grid at 0.10 0.88/1.07/0.90/1.00; five-node grid at 0.35 0.92/0.91/0.94/0.77
+  B5: 7 of 7 TRUE -> PASS
+
+==> 12A VERDICT: OUTSIDE  [B1 FAIL; B2 pass; B3 FAIL; B4 FAIL; B5 pass]
