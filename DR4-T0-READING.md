@@ -1485,3 +1485,127 @@ https://www.cosmos.esa.int/web/gaia/ (page list, times and checksums in
 Anything we read between this commit and the commit of the counting rule will be
 listed, with dates, in the counting rule itself. This file is not rewritten after
 the fact; corrections are made as dated additions below this line.
+
+## Addition of 2026-12-02, evening: the DR4 papers
+
+The text above this line is as committed in 2fcb0d4 (2026-12-02, 14:23 UTC).
+This addition is committed together with the file it points to, and the commit
+carries its time.
+
+After that commit the DR4 papers of Section 10 were downloaded by hand in a
+browser (14:46 to 15:10 UTC) and read. They are reported in a file of their own,
+[DR4-T0-PAPERS.md](DR4-T0-PAPERS.md), which gives its statements with paper and
+page. The companion statistics read in the papers are listed in its Section 5.
+They extend the list of Section 9 of this file, as Sections 10 and 12.3
+announce. Its Section 2 says which papers were read and how, and which were
+not. No DR4 table has been queried, row counts included.
+
+Where the papers add to this file or differ from it. The section named first is
+a section of this file. The section in parentheses is the section of
+DR4-T0-PAPERS.md that holds the evidence.
+
+1. Sections 2.3 and 11, the boundary at 5.5 years. The papers print two time
+   spans, 5.49 yr of data collection and 5.28 yr in the astrometric solution.
+   The binary processing of route 1 and the orbit search of route 2 both
+   started about seven weeks later than the astrometric solution, on 29
+   November 2014. From that date we compute a span of 5.14 yr, on the
+   assumption that their data end where the astrometric solution's do; no
+   paper prints this number. The paper on route 1 names the earlier start
+   among the improvements still possible, and the paper on route 2 calls the
+   data before its start erroneously discarded. The paper on the release,
+   directly after its description of the exoplanet catalogues, says that an
+   oversight in the data filtering for the non-single-star processing left
+   the epoch astrometry from before that date unused, and the paper on route 1
+   likewise speaks of the non-single-star processing. We read both as
+   including route 3 (Section
+   3.11 of this file has the date from the documentation, whose page on
+   resolved pairs says that their transits were filtered by the same rules;
+   the paper on route 3 prints no start date). Route 5
+   works on radial velocities, and its paper gives the full 66 months of the
+   collection (Section 6.1). The boundary stays what
+   Section 2.3 calls it, a bin for description. The tables of Section 11 and
+   note 12 of Section 12.2 are not recomputed. A companion with a period
+   between 5.14 and 5.5 yr is nearer to the acceleration regime than the
+   grouping suggests. One sentence of Section 3.6 is affected: it gives the
+   ten-parameter solutions a time range of 5.5 years, from the documentation,
+   and the paper on the astrometric solution has 5.28 years in the same
+   sentence (Section 6.1).
+2. Sections 2.3 and 11, the boundary at 0.2 arcsec. One paper gives 0.15 arcsec
+   as Gaia's maximum angular resolution, and the paper on resolved pairs gives
+   120 mas as the smallest separation of its table (Section 6.3). This boundary
+   is a bin for description as well.
+3. Section 3.2. The paper on route 1 prints the same six input lists with the
+   same counts. It cites the list of black-hole candidates as Müller-Horn et
+   al. (2026), where the documentation has 2025. The paper on the astrometric
+   solution prints the codes of astrometric_params: 95 for the standard
+   solution with six parameters, 479 for one that also has the acceleration
+   parameters, and 2015 for one with acceleration and jerk (Sections 4.1 and
+   6.5).
+4. Section 3.3. This file gives the common criterion on the parallax error as
+   0.5 mas, from the documentation. The paper prints the square root of 0.5
+   mas, which is 0.707 mas. We do not know which was applied (Section 6.2).
+5. Section 3.4 and note 13 of Section 12.2. The output filters of route 2 and
+   its requirements on the number of visibility periods are now read from the
+   papers (Section 4.2). For route 3 the paper names selection effects; our
+   note there is that a simulation of the astrometry alone does not reproduce
+   what this route publishes (Sections 4.3 and 8).
+6. Section 3.5. This file gives the separations of the resolved-pair table as
+   0.160 to 4.1 arcsec, from the documentation's statistics of the table's
+   columns. The paper says between 120 mas and 4 arcsec (Section 6.5). What the
+   paper says of the Diverse types is in Section 4.3.
+7. Section 4. The known-issues page estimates that fewer than 20 sources are
+   apparently unmatched, which Section 4 takes to be the sources with no DR3
+   neighbour at all. One paper reports 8,883 nearby low-mass stars, 4.3% of the
+   low-mass stars of the Gaia Catalogue of Nearby Stars that it starts from,
+   for which no probable match was found. The paragraph that prints the
+   number does not say which stars or why. On its second page the same paper
+   says that sources whose parallaxes should come from the non-single-star
+   pipeline have none in the main source table and were not in its initial
+   queries; the 89,872 of them that meet its selection were added to its table
+   afterwards and are left out of its analysis. It does not connect this to
+   the 8,883. The paper on the release prints that parallax and proper motions are
+   missing from the main source table for about 3 million sources, where
+   Section 5 of this file counts about 3.5 million from the documentation's
+   statistics (Section 6.4).
+8. Section 6. In the papers we found no table or formula, and no figure as the
+   text and the captions describe it, that gives the labelled fraction of real
+   stellar companions for routes 1, 3, 5 or 6.
+   What is printed comes near it in several ways: a first-order completeness
+   for a strict sample of route 2, for companions from planets up to the
+   lowest-mass stars with periods of 300 to 3000 days; an average completeness
+   for planets from injected signals; recovery rates of injected images for
+   route 4, as figures, for the sources that its pipeline processed; recovery
+   rates of point sources injected into the window data and recovered in the
+   residual images, a product made only for sources that route 4 classed as
+   single, which carries no companion label; for route 5, rates of period agreement with a catalogue of known binaries, which are
+   not rates of detection; and cross-matches between routes and with known
+   binaries, each on a sample selected in its own way (Section 3; its Section
+   3.5 lists which of these numbers can serve as a check on our own
+   calculation). For pairs closer than 4 arcsec the paper on route 3 prints
+   the share of pairs that it flags as candidate triples, 4.1%, and how many
+   of those have an astrometric orbit in the orbit tables, 14.4% (Sections 4.3
+   and 5).
+9. Section 8. Table 1 of the paper on route 1 has the same ten astrometric
+   counts, with the asterisk on the same rows. It does not settle the
+   observation made in Section 8 about the supplementary tables. TrendSB1 is
+   77,586 in the abstract of the paper on spectroscopic binaries, against
+   78,400 in Table 11.1 (Sections 5 and 6.5).
+10. Sections 10 and 13, what is read now: Arenou (2026); Dsilva et al. (2026);
+    Sahlmann et al. (2026); the papers on catalogue validation and on content
+    and properties; and the paper on the source environment analysis by D. L.
+    Harrison and others. We take the last to be the documentation's Harrison et
+    al. (2026b), because the paper on content and properties uses that label
+    for a paper on the same pipeline. Still not read: Harrison (2011) and
+    Harrison et al. (2023); Müller-Horn et al.; Gaia Collaboration et al.
+    (2023a); Doc 11.5 to 11.7 and Doc 11.9.2 to 11.9.4; and the bibliography of
+    the documentation, so Gaia Collaboration et al. (2026a) is still not
+    identified. Nine papers that ESA lists as available were not in the
+    downloaded folder, and two of them bear on companions. Two sources that
+    the papers cite and that bear on the efficiency are unread as well,
+    Pinamonti & Sozzetti (2026) and Merle et al. (2026). Six papers on
+    companions are marked by ESA as expected in 2027 (all in Section 2.3).
+11. Section 12.3, step 1. Done for the papers in the folder. Doc 11.5 to 11.7
+    and the downloaded pages that Section 10 lists as not summarised are as
+    they were.
+
+Corrections to this addition are made as further dated additions below it.

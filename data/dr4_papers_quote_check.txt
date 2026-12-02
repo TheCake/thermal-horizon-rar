@@ -1,0 +1,181 @@
+dr4_quote_check.py on DR4-T0-PAPERS.md: 179 quotations; exact 111, layout 57, line numbers 11, failed 0
+columns: level | source | the first 90 characters of the quotation
+exact         | (plan, 4.6) | read the DR4 known-issues page and the NSS validation papers on day one, before any cross-
+exact         | (plan, 9A.3) | It is due by 2026-12-31. Without it Test 0 is POWER-FAIL, and a missed date is reported as
+layout        | (297, p. 15) | led to spectroscopic parameters for 640 thousand astrometric binaries which are published 
+exact         | (216, p. 1) | The input data were selected to try to achieve sample completeness, in order to allow for 
+exact         | (216, p. 6) | Although the input list for the binary search, summarised in App. A, had been built with c
+layout        | (216, p. 7) | simultaneously removed perfectly good solutions
+exact         | (216, p. 7) | Any study of the distribution of orbital periods and binarity rate must absolutely account
+layout        | (216, p. 7) | as we expect this volume-limited sample to be statistically complete
+exact         | (216, pp. 12-13) | have significantly enhanced the ... sample completeness
+exact         | (216, p. 7) | due to the high stellar density in the galactic plane, and especially towards the Galactic
+layout        | (297, p. 16) | the production of the overall NSS catalogue prioritised purity over completeness, leaving 
+layout        | (225, p. 4) | a number of filters were applied in the construction of the NSS catalogue to remove spurio
+layout        | (223, p. 9) | As explained in Sect. 6.1, a detailed evaluation of the completeness of the exoplanet pipe
+exact         | (223, p. 11) | Inevitably, these filters also eliminated genuine orbital signals to an extent that has no
+exact         | (223, p. 11) | These limitations of the orbit catalogues originating from the Gaia DR4 exoplanet pipeline
+layout        | (283, p. 5) | This analysis was performed with injection-recovery tests.
+exact         | (283, p. 6) | with no recoveries close to the primary source followed by a steep rise at slightly larger
+exact         | (283, p. 7) | The true selection function of SEAPipe, however, is much more complicated, as is revealed 
+layout        | (283, p. 3) | 955,347,662 sources (34.2% of the total) had fewer than 10 FoV transits matched to them in
+exact         | (284, p. 8) | to be processed by DiffuseLightPipe, and hence have a residual image, a source must be fou
+layout        | (284, p. 8) | the fraction of injected point sources successfully recovered in the residual images
+layout        | (284, p. 8) | is likely to have missed sources particularly at small angular separations and large magni
+exact         | (270, p. 13) | The lowest recovery rate is observed for SB1TrendSB1, whereas the overall recovery rate re
+exact         | (248, p. 12) | First-order completeness correction
+layout        | (248, p. 41) | but adding to the gold sample all sources with single star solutions from the all_source_a
+layout        | (248, p. 13) | Above 15 MJup the completeness is close to unity (Appendix E)
+exact         | (248, p. 13) | only 101 gold hosts lie below 3.9 MJup, where the completeness is below 0.5 and falls to a
+exact         | (248, p. 41) | We stress out here that these detection limits are only first order estimates, and disrega
+exact         | (248, p. 42) | We stress out that this completeness correction is only a first order approximation
+layout        | (248, p. 4) | These catalogue retention fractions do not measure detection completeness
+layout        | (292, p. 44) | we performed a preliminary completeness calculation on a volume-limited sample of solar-ty
+layout        | (292, p. 44) | we adopted the injection-recovery framework from Pinamonti & Sozzetti (2026), and applied 
+layout        | (292, p. 44) | the detectability drops rapidly after P = 2000 d (due to limitations in the phase coverage
+exact         | (292, p. 44) | We obtain a completeness of 38.7%.
+layout        | (292, p. 45) | and this might cause our completeness to be overestimated
+line numbers  | (292, p. 45) | However, this selection is difficult to consistently take into account in an injection-rec
+exact         | (284, p. 9) | This represents 11.92 % of the sources with residual images.
+exact         | (284, p. 10) | 1,552 WDS systems matched a source in our sample of 838,713.
+exact         | (284, p. 10) | This left 664 systems, with median period 46 yr, interquartile range 22-112 yr, and a tail
+layout        | (284, p. 11) | only 75 of the 664 systems (11.3 %) had a DR3 or DR4 non-single-star solution in any chann
+exact         | (284, p. 11) | At the longer periods
+exact         | (284, p. 11) | will not constrain an orbital solution
+exact         | (211, p. 10) | Although, the NSS solutions recover some of these unresolved systems, many remain undetect
+exact         | (aa62345, p. 26) | Even close-by systems involving considerable masses will display zero astrometric binarity
+layout        | (223, p. 11) | Users wishing to study the occurrence rates of exoplanets, brown-dwarf companions, and bin
+exact         | (216, p. 14) | The processing was executed on 118 530 288 unique sources, constructed by aggregating the 
+layout        | (aa62345, p. 8) | the flag astrometric_params is a bit-wise encoding of the parameters updated for a given s
+layout        | (aa62345, p. 17) | in Gaia DR4 there is only one type of AGIS secondary solution giving complete astrometry, 
+exact         | (aa62345, p. 26) | In gaia_source the field astrometric_params then takes the value ... = 2015.
+exact         | (216, p. 3) | the adverse effect was that low-amplitude signals were missed, while large spurious signal
+line numbers  | (216, p. 3) | Model selection: while Gaia DR3 model selection was mostly based on an Occam's Razor logic
+layout        | (216, p. 3) | Full-Catalogue acceleration: the acceleration solutions were tested against the entire Gai
+exact         | (216, p. 3) | Enhanced robustness: the statistical estimation of the orbital solutions have been improve
+exact         | (216, p. 3) | a 'scan-angle model' test has been applied (Sect. 2.6)
+line numbers  | (216, p. 3) | CCD transits for which the deviation exceeds 3 times the AL LPC uncertainty are rejected a
+exact         | (216, p. 3) | when larger than 1.1, concerning about 2.5% of the sources.
+layout        | (216, p. 4) | We then select the parameters in the grid with the minimum value of ... and run a Levenber
+exact         | (216, p. 4) | Solutions with a significance > 5 are published with solution_type=Orbital, while those fa
+layout        | (216, p. 14) | The definitions of the model efficiency and of the Gaussianised goodness-of-fit (gof, F2 s
+exact         | (216, p. 6) | We recommend excluding those solutions with a period below 1 year and astro_scanangle_ampl
+exact         | (216, p. 6) | It also appears that the acceleration solutions that have been truncated at ... 2 kpc (0.5
+exact         | (216, p. 11) | The period search shall be extended below 10 days.
+exact         | (248, p. 2) | The exoplanet pipeline instead processed a sample that is mostly complete within 200 pc
+exact         | (248, p. 2) | processed the 66-month-long epoch astrometry timeseries for 5 798 902 sources
+exact         | (223, p. 6) | by at least 20
+exact         | (223, p. 6) | as the minimum-complexity model for the exoplanet pipeline is of single-Keplerian type
+layout        | (223, p. 6) | This process resulted in 1 959 283 Keplerian solutions that were assigned a solution type 
+layout        | (223, p. 6) | was only designed to be effective for short-period orbits
+exact         | (223, p. 9) | Because of the generous mass-function cut at ... most of these systems correspond to binar
+layout        | (223, p. 7) | required the K1A3H3 model to have been evaluated, which translates into a requirement of a
+layout        | (223, p. 7) | The effect of the ... filter is therefore that the published compilation of astrometric or
+exact         | (223, p. 6) | of the source must be equal to or greater than the number of free model parameters (Nparam
+layout        | (223, p. 10) | a threshold that was not imposed explicitly but that is the result of a combination of emp
+layout        | (223, p. 12) | Those filters also eliminate valid solutions and hence reduce the number of exoplanet dete
+exact         | (223, p. 12) | has a different effective detection threshold and a different distance limit
+exact         | (216, p. 10) | Over the 200 320 solutions concerning 123 729 unique sources, 75% of sources are OASPC, 87
+line numbers  | (216, p. 10) | Mostly complete to sources within 200 pc, plus a small sample of known exoplanets, the inp
+layout        | (223, p. 9) | Approximately 84 000 sources with an 'OrbitalAlternative' solution also have an 'Orbital' 
+exact         | (223, p. 9) | There are 12 405 sources with both an 'OrbitalAlternative' and a spectroscopic binary ('SB
+layout        | (299, p. 20) | The Gaia DR4 nss_resolved_pair table publishes, for 22 829 105 pairs with angular separati
+exact         | (299, p. 8) | One that stands out in both figures is the lack of bright pairs at close separations.
+layout        | (299, p. 8) | The origin of the instrumental features is discussed in Appendix E.
+exact         | (299, p. 9) | there is a bias against extreme mass-ratio resolved pairs, since the more massive componen
+exact         | (299, p. 15) | It also reveals that there is a strong selection bias in favour of systems with equal-mass
+exact         | (299, p. 7) | the parallax-significance requirement ... for the acceleration and jerk solutions was cali
+exact         | (299, p. 11) | parallax significance deems a fraction of true JK and AC solutions as ineligible for model
+layout        | (299, p. 11) | The top panel shows that this criterion is unnecessarily severe
+layout        | (299, p. 10) | pairs of genuine AC, DA, or JK character whose pair parallax significance falls below the 
+line numbers  | (299, p. 10) | 37 545 Orbital or OrbitalPoorlyConstrained solutions are found among the FX pairs, whereas
+exact         | (299, p. 3) | These re-categorised solutions are candidates for hierarchical triple or quadruple systems
+layout        | (299, p. 8) | with 85% of the DA and 78% of the DJ populations lying beyond 500 au. This combination of 
+exact         | (299, p. 18) | In total, potential triple systems amount to 945 523 when adding DA and DJ solutions (with
+layout        | (299, p. 18) | Astrometric solutions thus characterise 135 967 systems among 945 523 DA and DJ pairs, thu
+exact         | (299, p. 10) | may unduly reject a few genuine LN solutions in which one (or both) of the components host
+layout        | (234, p. 5) | 11% of the 103 individual resolved pair masses we derive in this section were rejected by 
+exact         | (211, p. 15) | for which the best astrometric solution corresponds to that of two chance alignment source
+exact         | (297, p. 16) | Additional information on stellar multiplicity is provided in the nss_multiplicity table w
+exact         | (299, p. 8) | the parallax significances of pair and single-star (AGIS) solutions should not be compared
+exact         | (299, p. 20) | pair-parallax uncertainties are inflated by a factor ranging from about 1.25 (FX) to about
+exact         | (299, p. 11) | 74%, 70%, and 68% of the retained LN pairs below 50 au, between 50 and 500 au, and beyond 
+line numbers  | (299, p. 11) | Taken at face value, this would imply that a jerk model fits the majority of the LN class 
+exact         | (299, p. 12) | it yields an implausibly large number of JK solutions at the wide separations where so man
+layout        | (299, p. 12) | The final selection therefore rests on the astrophysical criteria of parallax significance
+exact         | (299, p. 15) | 37% of the AC sample
+layout        | (299, p. 16) | Since such masses are implausible for genuine binaries, this high-mass population is most 
+exact         | (299, p. 1) | the independent processing of pairs sharing a common component
+exact         | (299, p. 13) | 273 bright pairs (with G1 < 7) are missing from the archive nss_resolved_pair table.
+exact         | (299, p. 12) | a bug in the data transfer has resulted in the absence of outlier information for DJ and D
+layout        | (299, p. 30) | This is the reason why a high detection efficiency is observed for pairs with a separation
+exact         | (283, p. 5) | The signal-to-noise ratio, S/N, which sources must reach to be reported by SEAPipe was set
+exact         | (283, p. 5) | This is where we expect the purity of the vanilla pipeline to be ... from the analysis pre
+exact         | (283, p. 5) | The full SEAPipe selection function is complicated by the non-uniform coverage of the sky 
+exact         | (283, p. 1) | an approximation to the selection function of SEAPipe
+exact         | (plan, 9A.2) | Where a later registration leaves a choice open, the result is computed under each option,
+exact         | (aa62345, p. 26) | This at first sight perhaps surprising criterion was found experimentally, but it can also
+layout        | (aa62345, p. 26) | led to the delivery of 14,253,041 sources (slightly under 1% of the total)
+layout        | (aa62345, p. 26) | Contrary to Gaia DR3, no acceleration solutions without jerk terms were produced; for DR4 
+layout        | (aa62345, p. 18) | a visibility period is a group of observations separated from other groups by a gap of at 
+layout        | (aa62345, p. 15) | The threshold of 0.2 on the Step 1 downweighting factor corresponds to a threshold of ... 
+exact         | (plan, 9A.3) | lists every published DR4 companion statistic its authors had read when it was written
+exact         | (216, p. 7) | An asterisk indicates that the count sums the main and _supp archive tables.
+line numbers  | (216, p. 8) | Among the Gaia DR3 Acceleration9, 84 293 among 91 268 (92%) now become orbits, with an ave
+exact         | (216, p. 8) | a significant fraction (about 11 000 i.e. 6.5%) of the Gaia DR3 orbits appear not having b
+exact         | (216, p. 10) | among the 9 665 solutions within 200 pc, 6 576 also received an OrbitalAlternative solutio
+layout        | (216, p. 11) | about three hundred solutions, where the JerkColour has been preferred over the Orbital so
+line numbers  | (216, p. 9) | that the AGIS uncertainties are underestimated when the single star model is applied on no
+exact         | (215, p. 8) | the factor 4 underestimation is still present
+exact         | (299, p. 1) | Starting from an input list of 170.7 million candidate pairs
+exact         | (299, p. 18) | 945 523 DA and DJ pairs
+exact         | (299, p. 9) | 57% of the LN pairs and 89% of the FX pairs lie beyond 500 au.
+layout        | (299, p. 9) | 92 166 physical pairs with accurate parallaxes
+line numbers  | (299, p. 9) | the latter imposes, however, further photometric criteria that were not implemented in the
+exact         | (299, p. 20) | Only the most numerous cross-matches have been listed.
+exact         | (270, p. 1) | This updated release expands the inventory of single-lined spectroscopic solutions to 350 
+exact         | (292, p. 37) | Of the 419 TBO candidates matched to resolved_pair and resolved_pair_supp, 381 are found a
+exact         | (292, p. 23) | In such cases we cannot claim that the planetary signal is present in the Gaia data.
+exact         | (211, p. 1) | 426,179 high-confidence binary candidates and 240,818 high-confidence higher-order multipl
+exact         | (211, p. 14) | The gbms_multiples table in the Gaia DR4 archive contains the binary/multiple candidates f
+exact         | (212, p. 15) | Most exclude 10% or less of the stars in a given cluster, with the exception of nss_masses
+exact         | (297, p. 14) | Some 1.5 million sources were assumed to be astrometric binaries from a preliminary NSS pi
+line numbers  | (297, p. 14) | For a subset of 640 thousand of these sources, the astrometric orbital parameters were use
+exact         | (226, p. 8) | 47 stars with jerk solutions
+exact         | (226, p. 8) | a majority of stars (57%) have an acceleration component with S/N > 3
+layout        | (226, p. 5) | to properly account for the perspective acceleration effects
+exact         | (226, p. 8) | components of binaries or multiple stars
+exact         | (215, p. 19) | There are about 700 000 pairs with measurements of radial velocity for both members of the
+exact         | (reading record) | the time span of the DR4 data, which ESA had published long before
+layout        | (216, p. 2) | With a temporal baseline of about 66 months, nearly double that of DR3
+layout        | (aa62345, p. 3) | The data for the astrometry therefore start on 11 October 2014 (02:54 UTC) and cover 1927.
+layout        | (216, p. 11) | The starting date for the operations should be set to JD = 2456941.621854619, just after t
+layout        | (223, p. 2) | Discard data taken before 29 November 2014, which correspond to ~127 days since 25 July 20
+exact         | (223, p. 2) | This filter removed ~6% of the full timespan
+exact         | (223, p. 12) | erroneously discarded during the pipeline processing
+layout        | (223, p. 2) | We recommend that users disregard this filter and consider using the full available data t
+exact         | (223, p. 2) | For Gaia DR4, all astrometric exoplanet and binary pipelines employed the same pre-process
+line numbers  | (297, p. 16) | due to an oversight in the data filtering for NSS processing, the epoch astrometry collect
+exact         | (299, p. 1) | a baseline of 66 months
+exact         | (299, p. 8) | over the 66-month baseline
+exact         | (299, p. 4) | the description of the pre-processing and of the solving method may be found in Sects. 11.
+exact         | (reading record) | Observations from the first months, before 29 November 2014, are not used.
+layout        | (270, p. 2) | the data treated are those acquired between 25 July 2014 and 20 January 2020, thus spannin
+layout        | (283, p. 11) | Gaia DR4 comprising 5.5 yr of data
+exact         | (284, p. 10) | the nominal 5.5 yr Gaia baseline (2014.6–2020.1)
+exact         | (reading record) | over a time range of 5.5 years
+exact         | (aa62345, p. 27) | over the 5.28-year
+exact         | (211, p. 10) | At the maximum angular resolution of Gaia, 0.15 ... (Hernandez et al. 2026), closely separ
+exact         | (211, p. 8) | Therefore, there are 8883 sources that are missing because no probable match was found.
+exact         | (297, p. 20) | In the gaia_source table the parallax and proper motions are missing for about 3 million s
+exact         | (215, p. 6) | Because each pipeline has its own needs and preferences, some fields in gaia_source are no
+layout        | (215, p. 21) | These supplementary tables are not consolidated in gaia_source.
+exact         | (215, p. 22) | one reason why the NSS astrometry of wide binaries is not consolidated in gaia_source is d
+exact         | (226, p. 18) | It could eventually provide a valuable test of Newtonian gravity in the very-weak-field re
+exact         | (299, p. 1) | wide binaries as probes of the Galactic gravitational potential
+exact         | (245, p. 13) | we exploit the new catalogue of Lindegren et al. (2026) who have identified several hundre
+layout        | (aa62345, p. 32) | A peculiar effect noted only in Gaia DR4 is the 'proximity bias' described in Appendix B.6
+exact         | (215, p. 8) | The wide binary test sees the proximity bias described in Appendix B.6 of Lindegren & et a
+exact         | (234, p. 6) | we do not see any systematic (Fig. 6). The small scatter across the full magnitude range i
+exact         | (plan, 9A) | the archive job identifiers and creation times of this program's DR4 queries are published
+exact         | (plan, 4.6) | before any cross-match

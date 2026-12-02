@@ -1,0 +1,269 @@
+dr4_papers_sweep.py: 52 paper texts; pages on which each group of words occurs (no DR4 table read)
+260922AvuBam9.1
+   modified gravity : -
+   test of gravity  : -
+   wide binaries    : -
+   efficiency words : -
+DR4-DPACP-154-deblending_RVS_spectra
+   modified gravity : -
+   test of gravity  : -
+   wide binaries    : -
+   efficiency words : p. 1, 7, 8, 9
+DR4-DPACP-203_XMC_M3X
+   modified gravity : -
+   test of gravity  : -
+   wide binaries    : -
+   efficiency words : p. 2, 3, 4, 14, 17, 18
+DR4-DPACP-204_Crowded_field_image_analysis
+   modified gravity : -
+   test of gravity  : -
+   wide binaries    : -
+   efficiency words : p. 1, 5, 6
+DR4-DPACP-209_The_Gaia_ESA_Archive
+   modified gravity : -
+   test of gravity  : -
+   wide binaries    : -
+   efficiency words : p. 10
+DR4-DPACP-211-The_bottom_of_the_main_sequence
+   modified gravity : -
+   test of gravity  : -
+   wide binaries    : p. 14, 15, 16, 23, 24
+   efficiency words : p. 2, 3, 4, 7, 8, 9, 10, 11, 12, 13, 14, 19, 22, 23, 24, 31
+DR4-DPACP-212-star-clusters
+   modified gravity : -
+   test of gravity  : -
+   wide binaries    : p. 14
+   efficiency words : p. 4, 5, 7, 8, 14, 17, 19, 20
+DR4-DPACP-215-Catalogue-validation
+   modified gravity : -
+   test of gravity  : -
+   wide binaries    : p. 4, 8, 9, 19, 22
+   efficiency words : p. 1, 3, 4, 5, 6, 8, 16, 17, 24, 26, 32
+DR4-DPACP-216-astrometric-binaries
+   modified gravity : -
+   test of gravity  : -
+   wide binaries    : -
+   efficiency words : p. 1, 3, 6, 13
+DR4-DPACP-221-time_delays_in_lensed_quasars
+   modified gravity : -
+   test of gravity  : -
+   wide binaries    : -
+   efficiency words : -
+DR4-DPACP-223_Astrometric_orbit_determination_for_exoplanet_discovery
+   modified gravity : -
+   test of gravity  : -
+   wide binaries    : -
+   efficiency words : p. 9, 10, 11, 12
+DR4-DPACP-225-Dormant_Black_Holes_binaries
+   modified gravity : -
+   test of gravity  : -
+   wide binaries    : p. 1
+   efficiency words : p. 4
+DR4-DPACP-226-High-accuracy-dynamics
+   modified gravity : -
+   test of gravity  : p. 18
+   wide binaries    : -
+   efficiency words : -
+DR4-DPACP-234-MassLum
+   modified gravity : -
+   test of gravity  : -
+   wide binaries    : -
+   efficiency words : -
+DR4-DPACP-237-astrophysical_parameters
+   modified gravity : -
+   test of gravity  : -
+   wide binaries    : -
+   efficiency words : p. 2, 8, 14, 16
+DR4-DPACP-238-masses-ages-gaiadr4
+   modified gravity : -
+   test of gravity  : -
+   wide binaries    : -
+   efficiency words : -
+DR4-DPACP-239-emission-line-stars
+   modified gravity : -
+   test of gravity  : -
+   wide binaries    : -
+   efficiency words : p. 2, 5
+DR4-DPACP-240-epoch_spectra_and_radial_velocities
+   modified gravity : -
+   test of gravity  : -
+   wide binaries    : -
+   efficiency words : p. 5, 9, 10, 12
+DR4-DPACP-241-RVS_products
+   modified gravity : -
+   test of gravity  : -
+   wide binaries    : -
+   efficiency words : p. 1, 2, 20, 32, 33, 40, 41, 42, 43
+DR4-DPACP-243-Statistical_Parameters_for_RV_Vbroad_and_Grvs
+   modified gravity : -
+   test of gravity  : -
+   wide binaries    : -
+   efficiency words : p. 5
+DR4-DPACP-244-General_Variability_Detection
+   modified gravity : -
+   test of gravity  : -
+   wide binaries    : -
+   efficiency words : -
+DR4-DPACP-245-astrophysical_parameters_validation
+   modified gravity : -
+   test of gravity  : -
+   wide binaries    : p. 3, 13, 14, 15, 29, 32
+   efficiency words : p. 4, 5, 6, 20, 21, 32
+DR4-DPACP-248_Brown-Dwarfs_Giant-Planets
+   modified gravity : -
+   test of gravity  : -
+   wide binaries    : -
+   efficiency words : p. 2, 4, 10, 12, 13, 14, 15, 27, 37, 41, 42, 43
+DR4-DPACP-250-variableyso
+   modified gravity : -
+   test of gravity  : -
+   wide binaries    : -
+   efficiency words : p. 11
+DR4-DPACP-254-Long_Period_Variables
+   modified gravity : -
+   test of gravity  : -
+   wide binaries    : -
+   efficiency words : p. 1, 2, 4, 5, 6, 9, 14, 19, 20
+DR4-DPACP-256-Transiting_planets
+   modified gravity : -
+   test of gravity  : -
+   wide binaries    : -
+   efficiency words : p. 2, 3, 4, 5, 6, 7, 8, 11
+DR4-DPACP-258-Supervised-classification-of-variable-sources
+   modified gravity : -
+   test of gravity  : -
+   wide binaries    : -
+   efficiency words : p. 2, 7, 8, 9, 10, 12, 13, 15, 20
+DR4-DPACP-265-Gspspec
+   modified gravity : -
+   test of gravity  : -
+   wide binaries    : -
+   efficiency words : -
+DR4-DPACP-267_second_gaia_catalogue_of_variable_AGN
+   modified gravity : -
+   test of gravity  : -
+   wide binaries    : -
+   efficiency words : p. 1, 2, 7, 8, 14
+DR4-DPACP-270-Single-lined-spectroscopic-binaries-and-multiple-systems
+   modified gravity : -
+   test of gravity  : -
+   wide binaries    : -
+   efficiency words : p. 11, 12, 13
+DR4-DPACP-274-RRLyrae
+   modified gravity : -
+   test of gravity  : -
+   wide binaries    : -
+   efficiency words : p. 2, 9, 11, 22, 23
+DR4-DPACP-275-CepheidsDR4_presentation_paper
+   modified gravity : -
+   test of gravity  : -
+   wide binaries    : -
+   efficiency words : p. 2, 7, 9, 17, 18, 19, 21
+DR4-DPACP-276-PMSOscillators
+   modified gravity : -
+   test of gravity  : -
+   wide binaries    : -
+   efficiency words : p. 5, 6, 16
+DR4-DPACP-277-PulsatingStars
+   modified gravity : -
+   test of gravity  : -
+   wide binaries    : -
+   efficiency words : p. 7
+DR4-DPACP-283-Source_environment_analysis
+   modified gravity : -
+   test of gravity  : -
+   wide binaries    : -
+   efficiency words : p. 1, 2, 3, 4, 5, 6, 7
+DR4-DPACP-284-Diffuse_light_imaging
+   modified gravity : -
+   test of gravity  : -
+   wide binaries    : -
+   efficiency words : p. 4, 14
+DR4-DPACP-286-synthetic_photometry_from_Gaia_BP_RP_spectra
+   modified gravity : -
+   test of gravity  : -
+   wide binaries    : -
+   efficiency words : p. 2, 10
+DR4-DPACP-287-external_calibration_of_BP_RP_low-resolution_spectroscopic_data
+   modified gravity : -
+   test of gravity  : -
+   wide binaries    : -
+   efficiency words : -
+DR4-DPACP-290-Monitoring-The-Basic-Angle
+   modified gravity : -
+   test of gravity  : -
+   wide binaries    : -
+   efficiency words : -
+DR4-DPACP-291-Symbiotic_star_candidates
+   modified gravity : -
+   test of gravity  : -
+   wide binaries    : -
+   efficiency words : p. 2, 4, 5, 7, 8, 10
+DR4-DPACP-292-The_Exoplanet_Candidate_Catalogue
+   modified gravity : -
+   test of gravity  : -
+   wide binaries    : p. 37, 38
+   efficiency words : p. 3, 4, 9, 32, 44, 45
+DR4-DPACP-294-GeometryLMC
+   modified gravity : -
+   test of gravity  : -
+   wide binaries    : -
+   efficiency words : p. 12
+DR4-DPACP-297-Content-and-Properties
+   modified gravity : -
+   test of gravity  : -
+   wide binaries    : -
+   efficiency words : p. 5, 6, 10, 11, 16, 17, 18, 20
+DR4-DPACP-298-Organizing_variables_with_neural_networks
+   modified gravity : -
+   test of gravity  : -
+   wide binaries    : -
+   efficiency words : p. 2, 9, 10, 11
+DR4-DPACP-299-Astrometry_of_resolved_pairs
+   modified gravity : -
+   test of gravity  : -
+   wide binaries    : p. 1, 9, 23
+   efficiency words : p. 24, 30
+DR4-DPACP-304-MACCHININOS
+   modified gravity : -
+   test of gravity  : -
+   wide binaries    : -
+   efficiency words : p. 2, 4, 5, 7, 10, 11, 13
+DR4-DPACP-305-magnetic-activity
+   modified gravity : -
+   test of gravity  : -
+   wide binaries    : -
+   efficiency words : p. 1, 2, 3, 8, 9, 13, 17, 23, 24
+DR4-DPACP-309-Global-Patterns-in-the-Quasar-Proper-Motions
+   modified gravity : -
+   test of gravity  : -
+   wide binaries    : -
+   efficiency words : -
+aa62345-26
+   modified gravity : -
+   test of gravity  : -
+   wide binaries    : p. 35
+   efficiency words : p. 9, 10, 15, 26, 41, 43
+aa62807-26
+   modified gravity : -
+   test of gravity  : p. 18
+   wide binaries    : -
+   efficiency words : -
+aa63254-26
+   modified gravity : -
+   test of gravity  : -
+   wide binaries    : -
+   efficiency words : p. 9, 10, 11, 12
+cosmos-datatable-export
+   modified gravity : -
+   test of gravity  : -
+   wide binaries    : -
+   efficiency words : -
+
+papers with at least one hit: modified gravity 0; test of gravity 2; wide binaries 8; efficiency words 40
+
+context of every hit of the two gravity groups:
+   [test of gravity] DR4-DPACP-226-High-accuracy-dynamics, p. 18: ...on. Proxima’s orbit also has an extremely long period, which makes it equivalent in practice to a constant acceleration. It could eventually provide a valuable test of Newtonian gravity in the very-weak-field regime (Beech 2011; Banik & Zhao 2018) although Gaia’s accuracy is not yet sufficient (∼0.02 m s−1 a−1). The present analysis...
+   [test of gravity] DR4-DPACP-226-High-accuracy-dynamics, p. 18: ...ely long period, which makes it equivalent in practice to a constant acceleration. It could eventually provide a valuable test of Newtonian gravity in the very-weak-field regime (Beech 2011; Banik & Zhao 2018) although Gaia’s accuracy is not yet sufficient (∼0.02 m s−1 a−1). The present analysis of Gaia DR4 epoch astrometry resu...
+   [test of gravity] aa62807-26, p. 18: ...on. Proxima’s orbit also has an extremely long period, which makes it equivalent in practice to a constant acceleration. It could eventually provide a valuable test of Newtonian gravity in the very-weak-field regime (Beech 2011; Banik & Zhao 2018) although Gaia’s accuracy is not yet sufficient (∼0.02 m s−1 a−1). The present analysis...
+   [test of gravity] aa62807-26, p. 18: ...ely long period, which makes it equivalent in practice to a constant acceleration. It could eventually provide a valuable test of Newtonian gravity in the very-weak-field regime (Beech 2011; Banik & Zhao 2018) although Gaia’s accuracy is not yet sufficient (∼0.02 m s−1 a−1). The present analysis of Gaia DR4 epoch astrometry resu...

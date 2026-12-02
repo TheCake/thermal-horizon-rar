@@ -1,0 +1,51 @@
+dr4_papers_facts.py: arithmetic on numbers printed in the Gaia DR4 papers (no DR4 table read)
+
+1. Time spans
+   astrometric solution: start 2014-10-11 02:54 UTC = JD 2456941.6208, 1927.8 d = 5.28 yr, so the data end 2020-01-20 22:06 UTC
+   start used by the binary pipelines: JD 2456991.4814814813 = 2014-11-29 23:33 UTC
+   the earlier start that 216 names:   JD 2456941.621854619 = 2014-10-11 02:55 UTC (differs from the start of the astrometric solution by 1.5 min)
+   not used: 49.86 d; span used by the binary pipelines: 1877.9 d = 5.14 yr
+   data collection: start 2014-07-25 10:30 UTC; to the start of the astrometric solution 77.7 d (printed 77.7); to the end of the data 2005.5 d (printed 2005.5) = 5.49 yr = 65.9 months
+   25 July 2014 to 29 November 2014, by calendar date: 127 d (223 prints ~127), 6.3% of the collection
+   the three baselines: 5.49 yr (data collection), 5.28 yr (astrometric solution), 5.14 yr (binary pipelines); the last is 93.6% of the first
+
+2. Ratios of printed counts
+   DR3 nine-parameter accelerations that are orbits in DR4 (216, p. 8): 84,293 / 91,268 = 92.4%
+   DR3 seven-parameter accelerations that are orbits in DR4 (216, p. 8): 166,647 / 246,947 = 67.5%
+   OrbitalPoorlyConstrained within 200 pc that also have an alternative orbit (216, p. 10): 6,576 / 9,665 = 68.0%
+   resolved pairs with an accelerating component over all pairs (299, p. 18): 945,523 / 22,829,105 = 4.1%
+   known visual binaries with any non-single-star solution (284, p. 11): 75 / 664 = 11.3%
+   DR4 physical pairs within 200 pc over the El-Badry and Rix count (299, p. 9): 92,166 / 55,128 = 167.2%
+   resolved-pair types, the diagonal of the table of 299 on p. 20: FX + LN + AC + JK + DA + DJ = 22,829,105 (printed total of pairs 22,829,105); DA + DJ = 945,523 (printed 945,523)
+   Table 2 of 299 (p. 9), JK: 237 + 1,009 + 923 = 2,169 (pairs of the type: 2,169); above 500 au 42.6%
+   Table 2 of 299 (p. 9), AC: 2,608 + 1,257 + 1,067 = 4,932 (pairs of the type: 4,932); above 500 au 21.6%
+   Table 2 of 299 (p. 9), LN: 21,006 + 781,077 + 1,042,184 = 1,844,267 (pairs of the type: 1,844,267); above 500 au 56.5%
+   Table 2 of 299 (p. 9), DA: 2,615 + 66,699 + 402,451 = 471,765 (pairs of the type: 471,765); above 500 au 85.3%
+   Table 2 of 299 (p. 9), DJ: 2,738 + 101,542 + 369,478 = 473,758 (pairs of the type: 473,758); above 500 au 78.0%
+   Table 2 of 299 (p. 9), FX: 848,917 + 1,347,973 + 17,835,324 = 20,032,214 (pairs of the type: 20,032,214); above 500 au 89.0%
+   (the text of 299 prints 85% for DA and 78% for DJ on p. 8, 57% for LN and 89% for FX on p. 9)
+   DA and DJ pairs with an astrometric orbit in the orbit tables, as the text of 299 counts them after naming the types of route 1 and the combined types of route 6 (p. 18; printed 14.4%): 135,967 / 945,523 = 14.4%
+   Table 3 of 299 (p. 20), Orbital and OrbitalPoorlyConstrained on the primaries and secondaries of FX pairs: 34,709 + 762 + 2,025 + 49 = 37,545 (the text prints 37 545 on p. 10)
+   the same table, the four types that the text names (Orbital, OrbitalPoorlyConstrained, AstroSpectroSB1, AstroSpectroSB2) in the DA and DJ columns: 145,957 sources, of which 136,517 in the first number of each cell; the text prints 135 967 systems and does not say how they were counted
+   283, sources with fewer than 10 transits (p. 3; printed 34.2%): 955,347,662 / 2,793,009,568 = 34.2%
+   283, Table 3 (p. 4), NotEnoughUsableTransits: 1,083,059,107 / 2,793,009,568 = 38.8%
+   283, Table 3 (p. 4), SinglePointSource: 1,257,552,092 / 2,793,009,568 = 45.0%
+   283, Table 3 (p. 4), MultiplePointSources: 110,139,646 / 2,793,009,568 = 3.9%
+   283, Table 3 (p. 4), NoSourcesFound: 231,126,561 / 2,793,009,568 = 8.3%
+   283, Table 3 (p. 4), MaxGapLimitExceededTransits: 89,134,440 / 2,793,009,568 = 3.2%
+   284: 838,713 sources are printed as 11.92% of the sources with residual images (p. 9), which gives 7.04 million of them (the abstract says approximately seven million); the 664 systems kept are 42.8% of the 1,552 matched (p. 10)
+   rows of data/widebinaries_elbadry_rix2018.csv (El-Badry & Rix 2018, from VizieR): 55,128 (299, p. 9 prints 55 128)
+   sources within 200 pc with an orbit from either pipeline (216, p. 10): 123,729; 75% = 92,797 from the binary pipeline, 87% = 107,644 from the exoplanet pipeline, 62% = 76,712 from both; 75 + 87 - 62 = 100
+   from the same shares: of the sources with an orbit from the exoplanet pipeline, 62 / 87 = 71% also have one from the binary pipeline; of those with an orbit from the binary pipeline, 62 / 75 = 83% also have one from the exoplanet pipeline
+   Table 1 of 216 (p. 7), sum of the ten rows: 7,605,543; orbits of the three largest orbital rows: 4,234,439; Orbital + OrbitalPoorlyConstrained + JerkColour = 7,338,248 (the 7,338,248 of DR4-T0-READING.md, Section 9)
+   nearby low-mass stars of the GCNS with no probable match in DR4 (211, p. 8): 8,883 / 206,010 = 4.3%
+   the same paper's counts: 206,010 - 197,129 = 8,881 (printed 8883)
+   211, Table 3 (p. 15), high-confidence binary candidates found in one of the three tables that are in optical_pair: 26,262 / 186,721 = 14.1%
+   published single-Keplerian alternative orbits over the exoplanet pipeline's input (223, p. 8; 248, p. 2): 132,616 / 5,798,902 = 2.3%
+   solutions with an orbit retained by the exoplanet pipeline's internal selection over its input (223, p. 6): 1,959,283 / 5,798,902 = 33.8%
+   combined astrometric and spectroscopic orbits: 262,011 + 1,182 = 263,193 (270, p. 1 prints 263 193); TrendSB1: 77,586 (270, p. 1) against 78,400 (documentation, Table 11.1): 814
+   optical pairs: OpticalPair 9,915,773 + OpticalPairAcceleration 571,530 (documentation, Table 11.1) = 10,487,303 (299, p. 20 prints 10 487 303)
+   input lists of 216, Appendix A: distance-limited 56,235,757 + magnitude-limited and not in it 58,403,893 = 114,639,650 = 96.7% of the 118,530,288 sources processed
+
+3. The parallax-error ceiling of the acceptance criteria, in its two readings
+   sqrt(0.5) mas = 0.7071 mas (216, Appendix B); 0.5 mas (the release documentation, as quoted in DR4-T0-READING.md)
