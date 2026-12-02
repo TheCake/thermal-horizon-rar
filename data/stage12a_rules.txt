@@ -1,0 +1,20 @@
+stage12a_rules.py: the two transfer rules against the period (no data read)
+2 pi x 2.83 yr = 17.781 yr (the older rule's constant is 17.8)
+periods between 0.5 and 60 yr at which L = S: 2.34, 17.34 yr
+periods between 0.5 and 60 yr at which |L| = S: 1.46, 1.53, 2.34, 17.34 yr
+zeros of L between 0.5 and 60 yr: 0.52, 0.63, 0.82, 1.15, 1.98 yr
+above 17.8 yr L is below S by at most 0.0247 (at P = 17.80 yr)
+
+   P [yr]       L        S      L/S
+      0.5   -0.005    0.028   -0.179
+      1.0   +0.035    0.056   +0.620
+      1.5   -0.085    0.084   -1.009
+      2.0   +0.007    0.112   +0.063
+      2.5   +0.190    0.140   +1.354
+      3.0   +0.357    0.169   +2.116
+      5.0   +0.718    0.281   +2.554
+     10.0   +0.923    0.562   +1.643
+     15.0   +0.965    0.843   +1.145
+     18.0   +0.976    1.000   +0.976
+     25.0   +0.987    1.000   +0.987
+     40.0   +0.995    1.000   +0.995

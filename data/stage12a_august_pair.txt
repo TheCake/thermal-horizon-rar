@@ -1,0 +1,26 @@
+stage12a_august_pair.py: the August pair of fits (stage 8L-b), the kinematics cost of pinning the companion fraction
+nodes: 0.00 / 0.10 / 0.20 / 0.35 / 0.50 / 0.70; cost = largest log-likelihood of the cube minus the largest inside the pinned slice (no companion prior)
+[simple 31] older rule 0.57/+7.8, leakage curve 0.58/+11.4: reproduces the August line
+[simple 31]   cost, older rule:    49.7 / 0.0 / 13.9 / 154.4 / 446.9 / 974.8  (preferred node 0.10)
+[simple 31]   cost, leakage curve: 48.5 / 0.0 / 28.1 / 209.5 / 547.1 / 1133.0  (preferred node 0.10)
+[simple 31]   change of the cost relative to the 0.10 node: at 0 -1.2, at 0.20 +14.1, at 0.35 +55.1
+[simple 101] older rule 0.54/+19.5, leakage curve 0.54/+19.2: reproduces the August line
+[simple 101]   cost, older rule:    58.0 / 0.0 / 24.9 / 142.3 / 417.8 / 942.8  (preferred node 0.10)
+[simple 101]   cost, leakage curve: 57.1 / 0.0 / 36.3 / 196.7 / 512.2 / 1097.0  (preferred node 0.10)
+[simple 101]   change of the cost relative to the 0.10 node: at 0 -0.9, at 0.20 +11.3, at 0.35 +54.4
+[BE 31] older rule 0.55/+3.4, leakage curve 0.63/+8.4: reproduces the August line
+[BE 31]   cost, older rule:    42.5 / 0.0 / 10.1 / 150.6 / 443.1 / 971.0  (preferred node 0.10)
+[BE 31]   cost, leakage curve: 42.3 / 0.0 / 25.2 / 206.6 / 544.3 / 1130.1  (preferred node 0.10)
+[BE 31]   change of the cost relative to the 0.10 node: at 0 -0.2, at 0.20 +15.1, at 0.35 +56.0
+[BE 101] older rule 0.58/+21.9, leakage curve 0.58/+21.8: reproduces the August line
+[BE 101]   cost, older rule:    62.2 / 0.0 / 27.5 / 144.8 / 420.3 / 945.4  (preferred node 0.10)
+[BE 101]   cost, leakage curve: 61.7 / 0.0 / 35.9 / 199.7 / 515.2 / 1100.0  (preferred node 0.10)
+[BE 101]   change of the cost relative to the 0.10 node: at 0 -0.4, at 0.20 +8.4, at 0.35 +54.9
+check against data/stage8lb_read.txt: PASS
+summary: under the leakage curve the cost of the 0.20 node relative to the 0.10 node rose by 8.4 to 15.1, and that of the 0.35 node by 54.4 to 56.0 (log-likelihood, four cells)
+illustration, not a forecast: the August changes added to today's costs (tag photow3, six-node noise grid; today's fitted node is 0.20, so costs are relative to it)
+[simple 31]   today: 0.10 costs 22.14, 0.35 costs 36.59; with the August changes: 0.10 would cost 7.99 (ratio 0.36), 0.35 would cost 77.50 (ratio 2.12)
+[simple 101]   today: 0.10 costs 15.91, 0.35 costs 30.91; with the August changes: 0.10 would cost 4.57 (ratio 0.29), 0.35 would cost 74.01 (ratio 2.39)
+[BE 31]   today: 0.10 costs 22.75, 0.35 costs 37.13; with the August changes: 0.10 would cost 7.62 (ratio 0.34), 0.35 would cost 78.04 (ratio 2.10)
+[BE 101]   today: 0.10 costs 24.48, 0.35 costs 35.63; with the August changes: 0.10 would cost 16.06 (ratio 0.66), 0.35 would cost 82.09 (ratio 2.30)
+illustration, summary: ratios 0.29 to 0.66 at 0.10 (3 of 4 cells below one half) and 2.10 to 2.39 at 0.35 (4 of 4 cells above two)

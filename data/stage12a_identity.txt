@@ -1,0 +1,43 @@
+stage12a_kernel_read.py [identity]
+identity passes (they stop the read): the four scripts, loaded as source, on the committed cubes with the tag photow3
+  R0 reader A: text IDENTICAL to the committed output (34 lines)
+  R0 reader B: text IDENTICAL to the committed output (9 lines)
+  R0 reader C: text IDENTICAL to the committed output (1 lines)
+  R0 reader D: text IDENTICAL to the committed output (4 lines)
+  R1 reader A: text IDENTICAL to the committed output (34 lines)
+  R1 reader B: text IDENTICAL to the committed output (9 lines)
+  R1 reader C: text IDENTICAL to the committed output (1 lines)
+  R1 reader D: text IDENTICAL to the committed output (4 lines)
+R0 PASS; R1 PASS
+
+older rule, S = min(1, P/17.8 yr) (the cubes Paper 1 prints from; amplitude / lnL over Newton):
+[older] A five-node read @ LANDED-CONV: simple 31 0.439/+3.60; simple 101 0.602/+12.49; BE 31 0.491/+6.38; BE 101 0.697/+11.16
+[older] A means over the two realizations: simple a = 0.521, dN = +8.05, P(sq>0) = 0.90; BE a = 0.594, dN = +8.77, P(sq>0) = 0.98; deferral rule silent; class AMBIGUOUS-CARRIED
+[older] A scale factor on the companions' wobble (grid 0.7 / 1 / 1.4), node with the largest posterior: simple 31 1 (P 0.970); simple 101 1 (P 0.998); BE 31 1 (P 1.000); BE 101 1 (P 0.787)
+[older] B extended noise grid: simple 31 0.000/+0.00 P(fpm=3.0) 0.998; simple 101 0.442/+3.09 P(fpm=3.0) 0.045; BE 31 0.271/+0.42 P(fpm=3.0) 0.986; BE 101 0.507/+7.70 P(fpm=3.0) 0.997
+[older] A minus B, means over the two realizations: simple a +0.300, dN +6.50; BE a +0.205, dN +4.71
+[older] C pinned at 0.10: simple 31 0.815/+30.23; simple 101 0.905/+31.86; BE 31 0.848/+30.42; BE 101 0.704/+27.13
+[older] C pinned at 0.20: simple 31 0.000/+0.00; simple 101 0.442/+3.09; BE 31 0.271/+0.42; BE 101 0.507/+7.70
+[older] C pinned at 0.35: simple 31 0.000/+0.00; simple 101 0.000/+0.00; BE 31 0.000/+0.00; BE 101 0.000/+0.00
+[older] D physical envelope (fpm <= 1.8): simple 31 0.539/+12.40; simple 101 0.636/+21.17; BE 31 0.593/+17.65; BE 101 0.799/+20.91
+[older] kinematics cost of pinning the companion fraction at 0 / 0.10 / 0.20 / 0.35 / 0.50 / 0.70, six-node noise grid: simple 31 90.88 / 22.14 / 0.00 / 36.59 / 192.28 / 509.49; simple 101 87.00 / 15.91 / 0.00 / 30.91 / 180.83 / 493.47; BE 31 93.06 / 22.75 / 0.00 / 37.13 / 192.82 / 510.03; BE 101 107.69 / 24.48 / 0.00 / 35.63 / 185.55 / 498.20
+[older] kinematics cost of pinning the companion fraction at 0 / 0.10 / 0.20 / 0.35 / 0.50 / 0.70, five-node noise grid (fpm <= 2.4): simple 31 84.98 / 15.85 / 0.00 / 33.39 / 186.00 / 503.20; simple 101 87.00 / 15.91 / 0.00 / 30.91 / 180.83 / 493.47; BE 31 89.33 / 24.77 / 0.00 / 36.48 / 189.09 / 506.30; BE 101 106.55 / 22.87 / 0.00 / 29.58 / 179.50 / 492.14
+
+the statements of bar B5 on the older rule (each must be TRUE here: they encode what Paper 1 says today):
+[older] T1 TRUE  read A: the companion-fraction node with the largest posterior is 0.20 in all four cells
+        read from: simple 31 0.20 (P 1.000); simple 101 0.20 (P 1.000); BE 31 0.20 (P 1.000); BE 101 0.20 (P 1.000)
+[older] T2 TRUE  read A: the scan over the centre of the companion prior moves the mean amplitude by at most 0.11 in each family, and the script does not read KNEE-REAPPEARS
+        read from: simple span 0.013, largest mean lnL +8.05; BE span 0.000, largest mean lnL +8.77; script reading FLAT-PRESERVED
+[older] T3 TRUE  read A: the script labels the width channel CHANNEL-USED with no edge flag, and the width node with the largest posterior is 0.1 in all four cells
+        read from: script label CHANNEL-USED; simple mean P(width > 0) 0.902; BE mean P(width > 0) 0.982; simple 31 0.1 (P 0.806); simple 101 0.1 (P 0.998); BE 31 0.1 (P 0.999); BE 101 0.1 (P 0.966)
+[older] T4 TRUE  read B: the top node of the noise grid (3.0) holds more than half of the posterior in exactly three of the four cells
+        read from: simple 31 0.9977; simple 101 0.0453; BE 31 0.9856; BE 101 0.9967; above 0.5: 3; at 0.985 or more (prints as 99%): 3
+[older] T5 TRUE  read A: the near-parabolic weight with the largest posterior is 0.20 in all four cells
+        read from: simple 31 0.20 (P 1.000); simple 101 0.20 (P 1.000); BE 31 0.20 (P 1.000); BE 101 0.20 (P 1.000)
+[older] T6 TRUE  read B: exactly one cell has an amplitude of exactly zero, and it is a cell of the simple family
+        read from: cells at exactly zero: simple 31
+[older] T7 TRUE  the kinematics cost of each pin (0.10 and 0.35), in each cell and on either noise grid, lies between half and twice its older-rule value
+        read from: ratio to the older-rule value, cells in the order simple 31, simple 101, BE 31, BE 101: six-node grid at 0.10 1.00/1.00/1.00/1.00; six-node grid at 0.35 1.00/1.00/1.00/1.00; five-node grid at 0.10 1.00/1.00/1.00/1.00; five-node grid at 0.35 1.00/1.00/1.00/1.00
+B5 self-check PASS
+
+identity mode: no _lker90 cube is opened; nothing is measured

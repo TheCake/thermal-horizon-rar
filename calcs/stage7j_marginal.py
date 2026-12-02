@@ -402,6 +402,19 @@ if LKER:
     ERF_GRID = np.array([0.95])
     TAG = '_lker'
     OUT = f'data/stage7j_{SAMPLE}{TAG}.txt'
+# 12A (pre-reg PREREG-P1-TRANSFER.md): LKERF=0.90 runs the kernel on
+# the OPERATIVE e-sector, the legacy singleton cell (ein=1.0,
+# erf=0.90), instead of the 8L-b pin at 0.95 - so the kernel is the
+# ONLY difference from the photow3 mode and the fcomp = 0 column must
+# equal the operative photow3 cube's EXACTLY (G12A-1, abort-grade).
+# Fresh tag '_lker90': no archived cube or row file shares the name.
+LKERF = os.environ.get('LKERF', '')
+assert not LKERF or (LKER and LKERF == '0.90'), \
+    'LKERF = 0.90 only, and only with LKER=1'
+if LKERF:
+    ERF_GRID = np.array([0.90])
+    TAG = '_lker90'
+    OUT = f'data/stage7j_{SAMPLE}{TAG}.txt'
 
 src = open('calcs/stage2b_population.py').read()
 ns = {}
@@ -1145,7 +1158,37 @@ def run_seed(seed):
         if PHW and QLAW:
             P(f"GB0w/GB0e {SAMPLE} seed {seed} {law}: SKIPPED under QLAW "
               f"(q-draw differs at fcomp>0 by design; G0-q substitutes)")
-        if PHW and LKER:
+        if PHW and LKER and LKERF:
+            P(f"GB0w/GB0e {SAMPLE} seed {seed} {law}: SKIPPED under LKER "
+              f"(G12A-1 substitutes at the fcomp=0 column)")
+            # G12A-1 (12A pre-reg, abort-grade): fcomp = 0 is
+            # kernel-independent and the e-sector is the legacy cell -
+            # the column must equal the operative photow3 cube's EXACTLY
+            p3p = f'data/stage7j_cube_{SAMPLE}_photow3_{seed}_{law}.npy'
+            v3p = f'data/stage7j_cubevt_{SAMPLE}_photow3_{seed}_{law}.npy'
+            c3_, v3_ = np.load(p3p), np.load(v3p)
+            assert c3_.shape == cube.shape == v3_.shape == cubevt.shape, \
+                f'G12A-1 shape {law} seed {seed}'
+            # the maxima below skip NaN: a non-finite value fails here
+            assert bool(np.isfinite(cube).all()) and \
+                bool(np.isfinite(cubevt).all()), \
+                f'G12A-1 non-finite value {law} seed {seed}'
+            d0 = float(np.nanmax(np.abs(
+                cube[:, :, :, 0:1] - c3_[:, :, :, 0:1])))
+            dv = float(np.nanmax(np.abs(
+                cubevt[:, :, :, 0:1] - v3_[:, :, :, 0:1])))
+            # the kernel must ACT where companions exist (a silent
+            # fall-through to the legacy S would give 0 here too)
+            dk = float(np.nanmax(np.abs(
+                cube[:, :, :, 1:] - c3_[:, :, :, 1:])))
+            P(f"G12A-1 {SAMPLE} seed {seed} {law}: max|lker90(fcomp=0)-"
+              f"photow3| = {d0:.2e} / vt {dv:.2e} -> "
+              f"{'PASS' if max(d0, dv) <= 1e-9 else 'FAIL'}; "
+              f"max|lker90-photow3| at fcomp>0 = {dk:.2e} -> "
+              f"{'PASS' if dk >= 1.0 else 'FAIL'}")
+            assert max(d0, dv) <= 1e-9, f'G12A-1 FAILED {law} seed {seed}'
+            assert dk >= 1.0, f'G12A-1 kernel inert {law} seed {seed}'
+        if PHW and LKER and not LKERF:
             P(f"GB0w/GB0e {SAMPLE} seed {seed} {law}: SKIPPED under LKER "
               f"(G8Lb-1 substitutes at the fcomp=0 column)")
             # G8Lb-1 (8L-b pre-reg 2eeb161, abort-grade): fcomp = 0 is
