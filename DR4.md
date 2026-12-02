@@ -198,6 +198,11 @@ to the NSS tables on `source_id`, once per component, producing a per-pair
 
 ### 4.5 PROPOSED bars — *require pre-registration commit before DR4*
 
+> **Annotation 2026-12-02.** The interval bars below (0.20 and 0.26) are
+> registered as written in §9A.3, with one condition added there that can only
+> withhold a letter: the rate is quoted in two conventions and a letter needs
+> both. The power gate is registered in form in the same place.
+
 > **PROPOSED (not registered).** Report the completeness-corrected per-component
 > host rate as an **interval, not a verdict word** (F8's explicit instruction).
 > Pre-registered letter clauses to be locked in advance, e.g.:
@@ -608,6 +613,8 @@ the meters first.
 > DR4-error-scaled mocks.* Each STOP letter is named in the test's own
 > pre-registration, in advance.
 
+> **Annotation 2026-12-02.** This clause is registered as written (§9A.3).
+
 Day one is the highest-temptation moment the program will ever face, and the
 moment with the most unknown systematics. A plan that does not name the firewall
 will not have one at 3 a.m. on 2026-12-02.
@@ -691,6 +698,349 @@ structure only.
 **Note for the signer.** The cells where **nothing moves** are the ones that
 protect the program, and they must be filled in explicitly rather than left
 implicit.
+
+> **Annotation 2026-12-02.** The signed map is §9A below. The skeleton above is
+> kept as written.
+
+---
+
+## 9A. The signed credence map (2026-12-02, before the release)
+
+**Status: signed.** This section fills the cells that §9 left blank. It was
+signed on 2026-12-02 at 10:11 CET. The Gaia archive, closed since 2026-11-25,
+was announced to reopen with DR4 at 12:00 CET the same day. At signing this
+program had accessed no DR4 data. The order of events can be checked against the
+push time GitHub records for this commit and against the Software Heritage and
+Internet Archive snapshots requested after the push. From here on, the archive
+job identifiers and creation times of this program's DR4 queries are published
+with each result. The text of this file as it was public before this commit,
+with the §4.5 bars, was archived the same morning at
+https://web.archive.org/web/20261202084520/https://raw.githubusercontent.com/TheCake/thermal-horizon-rar/main/DR4.md
+
+**On the date.** §9 warns that a map written in December 2026 is post-hoc. The
+signing session planned for mid-November did not take place, and this map was
+signed on release morning: later than planned, but before the public release.
+Three things follow. No published bar is moved: the Test 0 bars stand exactly
+as §4.5 has shown them since August (a draft of 2026-10-30 proposed raising the
+upper bar from 0.26 to 0.30; that change is not adopted). Where the August text
+left a definition open, the choice made today is the one that can only withhold
+a letter. One such choice, the two conventions of Test 0, withholds the
+downward letter in the outcome this program itself expects; 9A.7 says so
+plainly and gives the alternative reading, and it lists everything else that is
+new. And for Tests 3 and 4 this map registers grades and amounts, not complete
+tests: their DR4 sample definitions will be written after the first reading
+(9A.5) is known, and a reader should weigh a later letter accordingly.
+
+### 9A.1 Starting values
+
+anomaly-real **35**; mechanism-conditional **8** (unchanged).
+
+The 35 is a re-anchoring of 53. Paper 1 draft 0.19 (Section 10.3) states that
+the 53 was held through that draft's corrections by the pre-registration that
+governed them, and that the re-anchoring was pending. §9 says that no credence
+moves outside a signed map. This re-anchoring is the only movement made outside
+a signed map; it is recorded here as such, and it is downward. Three things
+changed under the 53. Two August results had moved it up by three points and
+back down by three (stages 9I and 9L). Neither stands: the first proved fragile
+and predates the corrected error model, the second was retracted in September.
+After corrections #22 and #23 the binary result is an upper limit whose
+strength trades against the companion fraction (Paper 1, Sections 6.1 and 6.3).
+After correction #24 the perpendicular census is a mild excess (9 observed
+against 4.2 to 4.3 expected, P ≈ 0.03) and no longer the two-count statistic
+that the earlier text used against the companion explanation. The galaxy-side
+evidence is unchanged. The value is a judgment made before the data, in the
+direction corrections #22 to #24 pointed; it is not a computed posterior. The
+diary of this repository (entry of 2026-11-06) already records the advice that
+the number belongs in the mid-thirties. Every cell below is a difference, so a
+reader who prefers another starting value can apply the same cells to it. (The
+numbered corrections and the stages are recorded in the notebook of this
+repository, NOTES-horizon-inertia.md.)
+
+### 9A.2 Rules
+
+1. A cell fires only on the letter its test registered, at the registered grade.
+   An outcome this map does not name moves nothing and is reported as unnamed.
+2. Tests 0, 3 and 4 share one axis, the companion fraction, and are read as one
+   chain. The anomaly number moves on the chain as a whole, not once per test.
+   The first reading (9A.5) is an advance against the chain's final cell.
+3. The mechanism number moves only on Test 5 and P10.
+4. A stopped test, a test whose own power gate fails, an unnamed outcome and an
+   instrument that is not built each contribute 0.
+5. Test 4 acts only beside a DETECTION. It can lower an upward move or cancel
+   it. It cannot cancel or soften a downward move.
+6. Every companion-rate number is quoted in both conventions of 9A.3.
+7. Where a later registration leaves a choice open, the result is computed
+   under each option, and a letter fires only if every option gives it. For
+   Test 4 the rule runs the other way, as 9A.4 states: the state that cancels
+   needs only one option, the state that pays needs all of them.
+
+### 9A.3 Bars registered today
+
+- **Test 0 bars (§4.5), registered as written, with one condition added.** The
+  completeness-corrected companion rate per component is reported as a 90%
+  interval. §4.5 names a host rate and reads its two bars as a choice between
+  two anchorings, a kinematic one (about 0.10 to 0.15) and a photometric one
+  (0.29 to 0.32). But the kinematic anchoring lives on the axis of the model's
+  companion-fraction parameter, and since Paper 1 draft 0.19 (Section 6.1) the
+  two anchorings are one measurement in two unit systems: a host rate of 0.29
+  to 0.32 corresponds to 0.10 to 0.15 on the model's axis under the measured
+  mass-ratio law (Paper 1's 0.35 node is that measurement taken at face value).
+  The rate is therefore reported both ways: as a host rate with no conversion,
+  as §4.5 words it, and on the model's axis, the one of the companion-fraction
+  ladder of Paper 1, Section 6.3 (nodes 0.10, 0.20 and 0.35). **LOW**: both
+  intervals entirely below 0.20. **HIGH**: both intervals entirely above 0.26.
+  Anything else, a disagreement between the two conventions included, is
+  **UNRESOLVED-CARRIED**. A census that confirms both the photometric host rate
+  (0.29 to 0.32) and the measured conversion (0.10 to 0.15) is HIGH as a host
+  rate and LOW on the model's axis, and is therefore UNRESOLVED-CARRIED. The
+  condition makes both letters hard to reach, HIGH most of all, because on the
+  measured conversion the model-axis rate lies well below the host rate. 9A.7
+  states the direction of this choice.
+- **Stars without a clean match.** A star of the frozen sample with no DR4
+  counterpart, or with more than one, is counted once as a companion host and
+  once as a non-host. A letter fires only if it is the same both ways (rule 7).
+- **Test 0 power gate (§4.5), registered in form.** The census is not read as a
+  rate unless the detection efficiency over the wobble-relevant (q, P) window
+  exceeds a floor. The numbers of that window, the floor, the list of DR4 flags
+  that count as a companion, the efficiency correction and the conversion to
+  the model's axis are fixed in a separate registration, the counting rule.
+  §4.5 words the gate on injected mocks; if the counting rule uses the
+  release's published detection efficiency instead, it says so as a deviation.
+  The counting rule is written from the DR4 documentation and is committed and
+  pushed before this program queries any DR4 table, row counts included (the
+  archive's table and column descriptions count as documentation). It lists
+  every published DR4 companion statistic its authors had read when it was
+  written, and wherever one of its choices (flag list, efficiency correction,
+  conversion) has more than one defensible option, rule 7 applies to all of
+  them. It is due by 2026-12-31. Without it Test 0 is **POWER-FAIL**, and a
+  missed date is reported as a failure of this plan.
+- **The §4.5 clause on gates** (each gate names the letter clause its failure
+  vetoes; a gate that vetoes nothing is a diagnostic) **and the firewall
+  (§8.2), registered as written.** Both bind every later registration.
+- **Grades for Tests 3 and 4:** fixed today in 9A.4.
+- **Not registered today:** the DR4 sample definitions of Tests 1 to 7. Each is
+  locked in its own registration before any DR4 kinematics are read, and until
+  then its rows cannot fire. Companion labels never define the clean strata.
+
+### 9A.4 The chain: Tests 0, 3 and 4 (anomaly-real, change from 35)
+
+The terms node, face-value rate and clean strata are those of Paper 1 draft
+0.19, Sections 6.1 and 6.3.
+
+Test 3 is run as §5.3 specifies, and the Test 0 letter only selects the column.
+Its letters are decided on the clean strata, meaning the three cleaner
+quartiles of astrometric quality fitted together (the pooled form behind
+Paper 1's 13 to 34 units), with the DR4 quality statistic named in Test 3's
+registration. An amplitude range is *excluded* when it is disfavored against
+the preferred amplitude by at least 10 log-likelihood units in every model
+family and population realization. Paper 1's 13 to 34 units meet that grade
+(they are stated against Newton, and the preferred amplitude in its clean
+strata is 0.00 to 0.04, so the two readings coincide); its 2.6 to 20 units at
+the 0.10 node do not.
+
+- **DETECTION**: in the clean strata the preferred amplitude is at least 0.5
+  and α = 0 is disfavored by at least 25 units, in every family and
+  realization. This is the detection threshold registered for Paper 1
+  (Section 6.1), unchanged. In addition, each of the three quartiles fitted
+  separately prefers a nonzero amplitude, and in the full sample the preferred
+  amplitude is at least 0.1, both in every family and realization. A preferred
+  amplitude at the upper edge of the grid is not read: the grid is extended
+  until the maximum is interior.
+- **NULL**: α ≥ 0.1 is excluded in the clean strata and in the full sample.
+- **LIMIT**: α ≥ 0.5 is excluded in the clean strata, α = 0 is disfavored there
+  by fewer than 10 units in every family and realization, and the result is
+  not a NULL. On the marginal over the companion prior this is the present
+  EDR3 state; held to every node of the ladder, EDR3 falls short at the 0.10
+  node and would be unnamed.
+- **SMALL-AMPLITUDE**: α ≥ 0.5 is excluded in the clean strata, α = 0 is
+  disfavored there by at least 10 units in every family and realization, and
+  the result is not a NULL. It is reported and moves nothing.
+- Anything else is unnamed (rule 1). An amplitude resolved in the full sample
+  alone is never a DETECTION.
+
+Each letter must hold in at least 95% of bootstrap resamples of the pairs.
+Test 3 uses at least the model families and population realizations of Paper 1
+draft 0.19 and both of its noise conventions (the extended grid and the
+physical error envelope of its Section 6.1), adapted to the DR4 error model.
+Its registration may add to these and may not remove any.
+
+Test 3 always carries a companion-fraction parameter for the companions that
+the DR4 labels do not detect, whether flagged pairs are removed or conditioned
+on. Each letter must hold with that parameter anywhere in the range Test 0
+leaves open: the measured interval on the model's axis under LOW or HIGH; the
+span from the lowest to the highest bound of the two conventions' intervals
+under UNRESOLVED-CARRIED; Paper 1's ladder from 0.10 to 0.35 under POWER-FAIL.
+Where flagged pairs are removed or conditioned on, the range is that of the
+companions left undetected, computed from the same intervals with the
+detection efficiency of the counting rule. Under POWER-FAIL no such reduction
+is made.
+
+Test 4 is the matched band count of §5.4 (annotation of 2026-10-30). It is read
+only beside a DETECTION. Each tail probability is a Poisson probability,
+computed by summing the terms of that tail and not as one minus the other tail.
+Test 4 *contradicts* if, under any family, realization or companion fraction in
+the range Test 0 leaves open, the expectation at the detected amplitude puts a
+probability below 0.025 on a count at least as large as the observed one, or
+below 0.025 on a count at least as small. Otherwise it *supports* if, under
+every one of them, the Newtonian expectation puts a probability below 0.05 on
+a count at least as large as the observed one, both for the full DR4 band
+count and for the count restricted to pairs that are not in the frozen EDR3
+sample, each against its own expectation. Otherwise it is *silent*. The overshoot count is reported and
+carries no cell.
+
+| Test 3 on DR4 kinematics | Test 0 LOW | Test 0 UNRESOLVED-CARRIED or POWER-FAIL | Test 0 HIGH |
+|---|---|---|---|
+| DETECTION, Test 4 supports | **+15** | **+10** | **+6** |
+| DETECTION, Test 4 silent | **+10** | **+6** | **+6** |
+| DETECTION, Test 4 contradicts | 0 | 0 | 0 |
+| LIMIT | **−3** | **−3** | **−10** |
+| NULL | **−18** | **−18** | **−18** |
+| SMALL-AMPLITUDE; unnamed; firewall STOP; Test 3 not run | 0 | 0 | 0 |
+
+In the 0 rows the total from 35 is whatever 9A.5 leaves standing, not
+necessarily 0. The Test 0 letter that selects the column is read on the sample
+Test 3 is fitted to. If it differs from the letter of 9A.5, both are reported
+and the lower of the two cells applies. A DETECTION cell fires only once Test 4
+has been read. A band count beside a LIMIT or a NULL changes no cell, whether
+it shows an excess or not; an excess there is reported as an open residual. A
+contradicted DETECTION is reported as contested.
+
+Why these amounts:
+
+- LOW with DETECTION: the companion degeneracy is measured away and the
+  amplitude appears in the clean strata, with the band count agreeing (+15) or
+  unable to say (+10). Short of certainty by design: one dataset.
+- DETECTION under UNRESOLVED-CARRIED or POWER-FAIL (+10, +6): the letter has to
+  hold across the whole range the census leaves open, so it does not lean on
+  the companion fraction, but the degeneracy has not been measured away.
+- DETECTION under HIGH (+6): EDR3 at the face-value companion fraction reads
+  zero amplitude, so a detection that appears only in DR4 there would first
+  have to be ruled out as an artifact of the DR4 error model or pipeline.
+- LIMIT outside HIGH (−3): the low-companion world is where EDR3 leaves the
+  most room for an amplitude (Paper 1: in the clean strata α ≥ 0.5 is
+  disfavored by only 2.6 to 20 units at the 0.10 node, short of the exclusion
+  grade). A limit that reaches the grade there with better data is mild
+  evidence against.
+- HIGH with LIMIT (−10): companions at the face-value rate account for the
+  full-sample residual (EDR3 at the 0.35 node: zero fitted amplitude in the
+  full sample, and α ≥ 0.5 disfavored by 35 to 67 units in the clean strata).
+- NULL (−18): the binary leg closes Newtonian. Not lower, because the
+  galaxy-side evidence is independent of it.
+
+The upward cells are deliberately smaller than the downward ones, and the
+upward letter is the hardest to reach. A program with twenty-four corrections
+behind it should move up slowly on its own result, and a first detection in
+one dataset is not a confirmation. On this program's own rough forecast the
+expected movement on the chain is about two to three points down. That is the
+price of the asymmetry, and it is stated here instead of being folded into the
+starting value.
+
+The largest reachable movements are +15 and −18.
+
+### 9A.5 The first reading: DR4 companion labels on the frozen EDR3 sample
+
+The first DR4 analysis of this program uses no DR4 kinematics. It looks up the
+DR4 non-single-star information for the 28,142 stars of the 14,071 EDR3 pairs
+(matched through the release's own cross-identification) and reads Test 0 on
+that sample. The EDR3 kinematics, the pair catalogue and the error model stay
+frozen as in Paper 1 draft 0.19, whose companion-fraction ladder already states
+what the EDR3 data imply at each fraction. On this reading alone:
+
+| Test 0 on the frozen sample | anomaly-real |
+|---|---|
+| LOW | **+2** |
+| HIGH | **−9** |
+| UNRESOLVED-CARRIED, POWER-FAIL, STOP | 0 |
+
+These are advances against the table of 9A.4, not additions. Once Test 3 has
+been read on DR4 kinematics and returns DETECTION (with Test 4 supporting or
+silent), LIMIT or NULL, the total movement from 35 is that cell, whatever was
+advanced here. In every other case the downward advance stands. The upward
+advance lapses to 0 if Test 3 has not returned DETECTION, LIMIT or NULL on DR4
+kinematics by 2027-06-30, and a contradicted DETECTION cancels it. The upward
+advance is small because the likeliest cell of the LOW column is a LIMIT. The
+downward advance is close to the LIMIT cell of the HIGH column because Paper
+1's ladder already shows what the EDR3 kinematics give at a high fraction.
+
+Forecast for this reading, stated so that it can be scored: LOW 0.07, HIGH
+0.05, UNRESOLVED-CARRIED 0.48, POWER-FAIL 0.40. The likeliest first result is
+no movement.
+
+A split of the EDR3 kinematics by label (pairs with and without a flagged
+companion) is reported as the first use of that instrument and carries no cell.
+It will be seen before the DR4 sample definitions of Test 3 are registered; the
+grades of 9A.4 are fixed today for that reason.
+
+### 9A.6 The other cells
+
+| Test | Outcome | anomaly-real | mechanism |
+|---|---|---|---|
+| **Test 1** (P9) | any branch | 0 | 0 |
+| **Test 2** (pair errors) | any outcome | 0 | 0 |
+| **Test 5** (P7 / P15(i)) | eccentricity statistics frozen at formation | 0 | **+1** |
+| | actively pumped, depth-tracking | 0 | **−5** |
+| | power-limited STOP | 0 | 0 |
+| **Test 6** (P12 streams) | any outcome | 0 | 0 |
+| **Test 7** (P8 / P16) | no day-one work (§5.7); any outcome | 0 | 0 |
+| **P10** (§5.8) | channel runs and is null | 0 | **−1** |
+| | channel finds the excess | 0 | **+8** |
+| | coverage check fails | 0 | 0 |
+| **Any test** | firewall STOP; sky never read | 0 | 0 |
+| **DR4 slips, is partial or is amended** | the rollback rule of §3 applies. A test whose tables are missing cannot fire until its cells are signed before those tables are read. Every other cell and both starting values stand. | 0 | 0 |
+
+Tests 1 and 6 are diagnostic only: the known-outcome scoring that §8.3 makes
+blocking for both was not run before signing. Test 2 is diagnostic only
+because its conditions could not be defined before the DR4 error model is
+known, and it leans on Test 1. Test 5's downward cell is the larger one because
+pumping is a registered kill condition of the prediction (§5.5), while a frozen
+distribution only fails to kill it.
+
+### 9A.7 What is new today, and what differs from the §9 skeleton
+
+- Tests 0, 3 and 4 are one chain (rule 2). After the corrections of October the
+  three share the companion-fraction axis, and summing three cells would count
+  one piece of information three times.
+- Test 0 is quoted in two conventions and a letter needs both (9A.3). The
+  direction of this change, stated plainly: §4.5 names a host rate, and under
+  its wording alone a DR4 host rate confirming 0.29 to 0.32 would lie above
+  0.26 and fire the upper letter, which in this map pays −9 (9A.5) and selects
+  the −10 LIMIT cell. Under today's rule that outcome is UNRESOLVED-CARRIED and
+  pays 0 at the first reading. The reason for the rule is the conversion
+  measured in October (Paper 1 draft 0.19, Section 6.1): the same host rate
+  sits at 0.10 to 0.15 on the axis the model uses, where the EDR3 data leave
+  the most room for an amplitude, so the upper letter would be paid on a
+  result that does not show what the letter says. LOW is as reachable as
+  before. A reader who holds the August wording to the host rate alone should
+  apply the HIGH column and the −9 whenever the host-rate interval lies above
+  0.26; both readings will be reported side by side. The meaning clauses of
+  §4.5 ("kinematic anchoring corroborated", "photometric anchoring
+  corroborated") are not carried.
+- Stars without a clean match are counted both ways (9A.3).
+- The counting rule has a due date, must be public before the first DR4 query,
+  and lists the DR4 companion statistics its authors had read (9A.3).
+- A Test 0 POWER-FAIL does not empty the chain: Test 3 is then read in the
+  UNRESOLVED-CARRIED column over the whole ladder.
+- The Test 3 letters carry grades. DETECTION is the threshold registered for
+  Paper 1 (amplitude at least 0.5 and 25 log-likelihood units), required in
+  the clean strata; the skeleton's row "α interior and resolved away from 0"
+  would also have included a small resolved amplitude, which is now named
+  SMALL-AMPLITUDE and moves nothing. Exclusion means 10 units, NULL means
+  α ≥ 0.1 excluded, every letter needs 95% of bootstrap resamples, and Test 3
+  always carries a parameter for undetected companions.
+- Test 4 uses the matched band count of the 2026-10-30 annotation in §5.4, in
+  three states with stated probabilities, beside a DETECTION only, and its
+  supporting state needs an excess among pairs that are new in DR4. The
+  band/cliff ratio rows are void (correction #24), and so is the
+  "(band = 9, cliff = 2)" cross-check of §4.4.
+- Test 1's four branches, Test 2's three rows and Test 6's three rows are each
+  one zero row. Test 2's "[1.77, 2.52]" envelope was retracted at correction
+  #21. Test 7 has a zero row; the skeleton had none.
+- Rules 5 and 7 are new.
+- The starting value is 35, not 53 (9A.1).
+- 9A.5 is new: a first reading from companion labels alone, with a forecast,
+  and an upward advance that lapses on 2027-06-30.
+- The slips-or-partial row follows the rollback rule of §3 and adds a rule for
+  tests whose tables are missing.
 
 ---
 
