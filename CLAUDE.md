@@ -57,8 +57,10 @@ for Zenodo: colleague_package/DR4_preregistration_2026-12-02.md (sha256
    (ZENODO-STEPS §9) and CITATION.cff → v1.2.0.
 4. MNRAS submission (MNRAS-SUBMIT.md), the author's call on timing.
 5. Owed: literature sweep at source (Brodie's Zenodo deposit; Tuveri & Cadoni
-   arXiv:1904.08209; the arXiv export API returns 403 here); the §5.4
-   annotation's "86-86% / 83-83%" checked against stage11g.
+   arXiv:1904.08209; the arXiv export API returns 403 here). (The §5.4
+   annotation's odd-looking "86-86% / 83-83%" was checked 12-02 against
+   data/stage11g_censusmatched.txt: band 85.8–85.9%, overshoot 82.6–82.7%;
+   correct to rounding, no amendment needed.)
 
 **Traps met today.** Keeping a bar's number while changing the quantity it is
 applied to is moving the bar (trap #36 again). A "can only withhold" rule has a
