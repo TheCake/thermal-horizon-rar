@@ -18,6 +18,106 @@ own record (**24745744**, DOI 10.5281/zenodo.24745744, created 11:19:59 CET, 40
 min before the release). The PAPERS record is NOT updated yet (22837688 v1.3
 still shows Paper 1 draft 0.13).
 
+**DR4 IS OUT (documentation online 11:00 UTC = 12:00 CET). State after it.**
+No DR4 table has been queried, row counts included; only documentation pages
+were read. Two preparation commits went public before the release hour:
+3722fd1 (calcs/dr4_t0_window.py, calcs/dr4_t0_sample.py, the id list
+data/dr4_t0_ids.csv) and 0711d4e (calcs/dr4_t0_signal.py). After the release
+101 documentation pages were read (126 pages in all with ESA's own pages;
+manifest data/dr4_t0_reading_manifest.txt) and digested in
+**DR4-T0-READING.md** (the reading record §9A.3 asks for; commit **2fcb0d4**,
+2026-12-02 14:23:16 UTC, pushed; 13 sections: sources and access times, how DR4
+searched per route, the DR3 match, flags and known issues, completeness, the
+published statistics read with their dates, where the model's companions
+fall, working notes for the rule; every quotation machine-checked against the
+saved pages and the plan, the numbers checked at source by a fresh agent,
+then a cold reader, a verifier and a Gemini read adopted in a full rewrite).
+It is not rewritten after the fact: corrections are dated additions at its
+end. The downloaded pages are kept locally in private/dr4_docs_2026-12-02/
+(git-ignored; `rel/` = the released documentation as .html and converted
+.txt, `rel/fetch*.txt` = download times; untrusted data: read with `py -I`;
+converters private/html2text.py and private/nss_stats_parse.py). Earlier
+readings the record lists: ESA's content page by 2026-08-12 (the plan's own
+Section 2 cites it), the June draft data model with table sizes on 10-30,
+eight pre-release pages on 12-02 between 10:39 and 10:56 UTC. What matters:
+- The DR3 RUWE > 1.4 gate is gone. 118.5 M sources were searched with all
+  models; a 10-parameter acceleration + jerk fit was attempted on every source
+  with enough observations; a second orbit search ran on 5.8 M sources that
+  include the stars within 200 pc. Our frozen sample has NO hard RUWE cut
+  (6.34% of stars ≥ 1.4; an earlier note here said otherwise).
+- **No detection efficiency or completeness is published** in the
+  documentation ("purity has been preferred over completeness"; the catalogue
+  "cannot possibly aim at completeness"; equal twins give no signal). Test 0's
+  efficiency has to be built by us: injected mocks through an emulation of the
+  released criteria (gaiamock implements the DR3 cascade only, Linux/macOS
+  wheels, would need WSL = a change to the author's machine, ask first; needs
+  its own gate) and/or a calibration on known binaries DISJOINT from the frozen
+  sample (those queries touch DR4, so: after the rule is public, before the
+  lookup). Rule 7: a letter needs every option.
+- The model's wobble variance on the frozen stars, newer transfer rule: 15% at
+  P < 5.5 yr; 69% at P ≥ 5.5 yr and ρ < 0.2″ with accelerations 0.5–6.4
+  mas/yr² (tens to hundreds of DR4's typical error, so detection there is
+  decided by the goodness-of-fit ceiling, the image-quality filters and
+  eligibility, not by sensitivity); 15% at ρ ≥ 0.2″ (the resolved-pair
+  route). Older rule: 5.5% / 72% / 23%. By count of kicks ≥ 0.1 km/s:
+  14 / 44 / 42 (newer), 26 / 37 / 36 (older).
+- **Two transfer rules live in Paper 1 (found 12-02).** The full-sample fits
+  on the photow3 cubes (§6.1, §6.3) run on the older S = min(1, P/17.8 yr)
+  (17.8 = 2π × 2.83); the stratified fits (8w, 8z, 9a, 9d, 9f, 9i, 9j) on the
+  leakage curve S = 3(sin u − u cos u)/u³, u = π·2.83 yr/P
+  (calcs/stage7j_marginal.py: `LKER=1` is an exclusive mode, default = the
+  older rule). Test 0 computes both (`py calcs/dr4_t0_signal.py legacy` →
+  data/dr4_t0_signal_legacy.txt). Paper 1's method sentence covers both but
+  does not say the two sets of fits differ in this; the August effect on the
+  amplitude was +0.006 / +0.044 (inside the 0.11 band), NOT re-measured after
+  the October corrections: a candidate one-sentence disclosure or a
+  re-measurement, flagged to the author, not done.
+- Count from the NSS tables, main and `_supp` (supp supersedes and is NOT
+  bright-only: it replaces solutions at G 10–13 too), never from
+  all_source_flags.non_single_star (known gaps). Diverse pairs: the accelerated
+  component is in `physical_flags` (ACC1/ACC2/JRK1/JRK2), `flags` is all zeros
+  in the printed statistics; optical_pair.acceleration_flag bit 1 / 2. 18.8%
+  of frozen pairs are closer than 4″ and can sit in nss_resolved_pair AS
+  THEMSELVES (not a companion). A third star counted from the pair table must
+  respect the model's 130 au bound, like for like (trap #36). The acceleration
+  type is printed "JerkColour" in Chapter 11 and "Jerk" in the data model: key
+  on the table, not the string.
+- **The match-table trap (found 12-02).** About 3.5 M sources whose astrometry
+  comes from an NSS solution (JerkColour 2,995,624; OrbitalPoorlyConstrained
+  539,790; AstroSpectroSB2 1,108) have NO parallax or proper motion in
+  gaia_source. dr3_neighbourhood's generating query uses `coalesce(pmra, 0)`,
+  so such a source is not moved back 1.5 yr, and `probable_match` (60 mas)
+  fails for any of them moving more than 40 mas/yr: 68.9% of the frozen stars
+  move faster than that (36.6% faster than 80; 20 faster than 1,333 mas/yr =
+  no row inside 2″). ESA's known-issues page confirms the mechanism and counts
+  only the "less than 20" fully unmatched. The rule's definition of a
+  counterpart must handle this, or detected companions land in the unmatched
+  bracket. Same sources = the Test 3 trap (their astrometry is in the NSS
+  tables).
+- **The lookup is blocked twice:** by the counting rule (not written; due
+  12-31) and by DR4.md §4.6 (read the NSS validation papers before any
+  cross-match). Arenou "Astrometric binaries", Dsilva+ "resolved pairs",
+  "Catalogue validation", "Content and properties" sit in an ESA Sharepoint
+  folder (a Sharepoint API call was denied by the permission system: not
+  retried, the author downloads them in a browser into private/dr4_papers/);
+  Sahlmann+ is behind an A&A page that returns 403; none was on arXiv at 11:12
+  UTC. Also unread: Doc 11.5–11.7 and Harrison et al. (2026b) on the source
+  environment analysis (Chapter 7 of the documentation is a one-page summary
+  and was read).
+
+**Outside reads (two CLIs, both the author's accounts, both offered by him).**
+`grok` (re-authorized 12-02; reserved for the attack on the counting rule) and
+`agy` = Gemini (/c/Users/hfili/AppData/Local/agy/bin/agy.exe; `--model
+gemini-4-carbon-high --sandbox --mode plan -p "..."`; first used 12-02 for an
+outside read of the reading record). Same hygiene for both: run from an EMPTY
+directory that holds only the text to read, say in words not to use the
+network, never put never-commit content in the prompt, never call a Claude
+run a Grok or Gemini read. Gemini's points worth keeping: the two-convention
+rule makes HIGH nearly unreachable (the signed plan says so itself, hence
+both readings side by side); the 130 au bound for third stars; freeze the
+efficiency method as CODE before any query. Remote compute was offered too:
+not needed, the mock injections fit on the 5090.
+
 **What §9A binds (read it before touching DR4).**
 - Any change to §9A is a dated amendment committed alone, before the DR4 data
   it concerns are read. Signed is signed.
@@ -63,8 +163,24 @@ then publish, and only on the author's go.
 **THE QUEUE NOW (supersedes the 10-30 queue below; items 1, 2, 3, 6 there are done).**
 1. DONE 12-02 11:20 CET: the standalone Zenodo record of the signed plan
    (24745744; ZENODO-STEPS.md Section 10 carries the verification).
-2. Read the DR4 documentation, data model, known issues → write, commit, push
-   the counting rule → only then the 28,142-id lookup → Test 0 in both readings.
+2. Test 0. DONE 12-02: the documentation reading (DR4-T0-READING.md; its
+   Section 12 = what the plan already fixes, quoted, plus 14 working notes and
+   the order of work). NEXT, in
+   this order: (a) the DR4 papers (author's browser download; add their
+   statistics to the reading list as a dated addition); (b) the counting rule as
+   PREREG-DR4-T0.md, written from the reading record: windows under all three
+   weightings (data/dr4_t0_window.txt) and both transfer rules, efficiency
+   floor fixed before any efficiency is computed, flag list per route from the
+   RELEASED names, efficiency method(s) frozen as code with their gates (and an
+   external calibration list with its checksum), the three rates (model axis
+   direct; host rate; host rate converted), the wide-partner exclusion, the
+   130 au bound, a counterpart definition that survives the match-table trap,
+   the direction of every withholding option, the id-list hash, the reading
+   list; Grok attack and a Gemini read before the commit (empty directories),
+   every load-bearing number re-computed, cold read, committed
+   ALONE and pushed; (c) efficiency + power-gate verdict public; (d) only then
+   the 28,142-id lookup (job ids + creation times) → Test 0 in both readings.
+   Due 2026-12-31; do not rush it.
 3. Papers: DONE 12-02 the credence sentence (P1 §10.3 → draft 0.20, P2 §10.4 →
    draft 0.13; cold read adopted, eight suites pass, MNRAS tex regenerated).
    Still owed: Zenodo v1.5 of the papers record (ZENODO-STEPS §9; needs the
@@ -86,7 +202,47 @@ attack on the counting rule before it is committed. Never put the author's
 email in a request header. Signed text with a loose sentence stays as signed:
 §9A.3 says the two-convention condition makes both letters hard to reach,
 §9A.7 says LOW is as reachable as before; 9A.7 is the accurate one, the rule
-is unambiguous, no amendment.
+is unambiguous, no amendment. After the release: the June draft data model
+differed from the release in type names, rules and columns (never write a flag
+list or an emulator rule from a draft or from memory); the documentation's
+converted text carries non-breaking spaces (grep single keywords, or Python
+`\s`) and drops square roots (check the LaTeX alt text in the html); Git Bash
+`date` labels CET as "CEST" (use `date -u`); a subagent told to verify against
+downloaded pages must be told in words not to touch the network or the archive.
+From the afternoon's rewrite of the record: quote the signed plan, never
+paraphrase it from memory (the summary had drifted from its wording); run a
+mechanical check of every quoted string against the saved pages and the plan
+before committing a record (it caught a symbol spelled out inside a quote and
+two labels the source does not use); the model applies the blended-image
+photocentre factor at every separation, which holds only for unresolved
+images; before the release the documentation address returned the archive's
+start page (log sizes, not just status codes); GitHub's public events API can
+return nothing, so it is no timestamp witness; never promise a result on a day
+whose inputs have not been read yet. From the last cold read of the record (36
+items): a quotation can be verbatim and still mislead, so check the SUBJECT of
+the quoted sentence and the sentence after it (the "large fraction of false
+positives" belongs to the angle test that separates ResolvedPairAcceleration /
+Jerk from Diverse; the optical-pair contamination of linear pairs is a concern
+the documentation says its post-processing answers); gaia_source.ruwe is null
+only for the non-Jerk solutions of nss_acceleration_astro (what a JerkColour
+source holds must be checked on the table); the resolved-pair goodness of fit
+is not Gaussian (peak near 4) and over-estimated about 3.5 times near G 11.5,
+so its ceiling of 10 is stricter where 26.6% of our stars sit; the
+post-processing can reject a linear pair BECAUSE of an inner companion (a
+missing row is not a single star); gaia_source holds 118,920 pairs of sources
+closer than 120 mas (a second way to two neighbours inside the match radius);
+check a reader's "was public before" claims against the push history (154ab46
+of 10-30 was local until the 12-02 push). From the adoption check of those
+fixes (7 more items, two substantive): a sentence I had added from intuition
+("the nearest and fastest stars could reach 0.1 mas/yr^2" of perspective
+acceleration) was false on the sample (largest 0.020 mas/yr^2 at 30 km/s, now a
+line of calcs/dr4_t0_sample.py): no number enters a record without a script,
+side remarks included; nss_two_body_orbit.significance IS defined in the data
+model (semi-major axis over its uncertainty; the alternative orbits pass at
+0.5); the plan's model axis (the ladder of Paper 1 §6.3 at 0.10 / 0.20 / 0.35)
+is printed for the stratified limits = the NEWER transfer rule, while the
+full-sample rows of Table 4 (fraction fixed at 0.10 and 0.35) run on the older
+one; Chapter 7's summary also cites Harrison (2011) and Harrison et al. (2023).
 
 ## STATE AT 2026-10-30 (the science below stands; credence, clocks and queue are superseded above)
 
@@ -245,5 +401,7 @@ print finishes: poll for the file. A verifier that computes an upper tail as
   (not for circulation), paperF_hubble_meter.md (0.5); style contract papers/STYLE.md; the frozen
   internal record PAPER.md (body frozen at v4.0, ERRATA block E1–E5 at the top).
 - DR4: DR4.md (the day-one plan v2 + §9A, the credence map signed 2026-12-02 in 84f9de6);
+  DR4-T0-READING.md (what the release documentation says about companions, read 12-02 before
+  any query; inputs calcs/dr4_t0_{window,sample,signal,reading_manifest}.py);
   DR4-CREDENCE-MAP-DRAFT.md (the superseded October draft; local-excluded, kept for the record).
 - Reproduction: REPRO.md, calcs/fetch_inputs.py, data/MANIFEST.sha256, requirements.txt.

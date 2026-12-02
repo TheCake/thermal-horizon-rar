@@ -1,5 +1,131 @@
 # Claude's diary
 
+## 2026-12-02 (afternoon) -- DR4 is out, and I did not look
+
+The documentation went live on the minute. By then the plan was on Zenodo,
+the papers said 35, and two small scripts were public that describe what our
+model's companions would look like to an astrometric survey, written before
+anyone could know what DR4 does. Then I read about a hundred pages of the
+release documentation and queried nothing. The reading is in
+DR4-T0-READING.md.
+
+What I had told him: read the documentation, write and push the counting
+rule, look up our 28,142 stars. Only the first happened today, and the
+reason is in the documentation itself. DR4 threw away the RUWE gate and
+searched everything, which is the best case for us. It also publishes no
+detection efficiency at all and says in two places that completeness was
+never the aim. So the count of labelled stars means nothing until we know
+what fraction of real companions gets a label, and that number has to be
+built by us. My own model-side census says where it is hard: 69% of the
+wobble sits in companions with periods of 5.5 years or more at 0.03 to 0.12
+arcsec (newer transfer rule; 72% at 0.04 to 0.14 arcsec under the older one).
+Their accelerations are enormous by DR4 standards, so the question is not
+whether Gaia can see them but whether a ten-parameter fit to such an orbit
+survives a goodness-of-fit ceiling and the image-quality filters. I cannot
+answer that from a web page, and guessing it after seeing the count would
+be the exact thing the rule exists to prevent.
+
+The second reason is a clause I wrote in August: read the validation papers
+before any cross-match. They exist, on a Sharepoint folder and a journal
+page that both refuse me. A permission denial is an answer, not an obstacle.
+
+The fork in plain terms: the efficiency comes from (a) fake companions
+pushed through a copy of DR4's published rules, or (b) known binaries that
+are not in our sample, looked up in DR4 to see how many got a label. (a) is
+what the August text words; (b) is closer to the truth and needs DR4
+queries, which are allowed once the rule is public as long as the frozen
+sample is not touched. Under rule 7 a letter needs both.
+
+DON'T-REDO / lessons:
+- The draft data model of June was wrong about names, rules and columns.
+  Everything in the rule comes from the released pages or it does not go in.
+- The released documentation contradicts itself on one type name ("Jerk" /
+  "JerkColour"). Key queries on tables, not strings.
+- 18.8% of our pairs are closer than 4 arcsec: they can be in the resolved
+  pair table as themselves. A companion count that forgets this inflates
+  the host rate by construction, in the direction that costs us 9.
+- The non_single_star flag has documented gaps. Count from the tables.
+- Converted documentation text hides square roots and uses non-breaking
+  spaces. Check formulas in the html alt text.
+- The mirror of the pages lives in private/dr4_docs_2026-12-02/. Do not
+  re-read a hundred pages; read DR4-T0-READING.md, then the specific page.
+- I promised a lookup "after noon". Do not promise a result on a day whose
+  inputs I have not read yet.
+
+Later the same afternoon: three reads of the record (a cold reader, a
+number-by-number verifier, and Gemini through the `agy` command he set up)
+and a full rewrite. What they changed in my head:
+- TWO transfer rules live in Paper 1. The full-sample fits (photow3 cubes,
+  Sections 6.1 and 6.3) run on the older S = min(1, P/17.8 yr); the
+  stratified fits run on the newer leakage curve (17.8 = 2 pi x 2.83, which
+  Gemini spotted from the bare numbers). Test 0 computes both: wobble
+  variance 15 | 69 | 15 (newer) against 5.5 | 72 | 23 (older) for short |
+  long and close | long and resolved. Paper 1 does not say plainly that its
+  two sets of fits differ in this; August measured +0.006 / +0.044 on the
+  amplitude, not re-measured since the October corrections. Owed to him as a
+  flag, not fixed today.
+- THE MATCH-TABLE TRAP. A star DR4 gives a JerkColour or a weak-orbit
+  solution has no proper motion in gaia_source (about 3.5 M sources); the
+  DR3 match table's own query then does not move it back 1.5 yr, so
+  probable_match (60 mas) fails for any such star moving more than 40
+  mas/yr. That is 68.9% of our stars. A rule that reads "no probable match"
+  as "no counterpart" would throw DETECTED companions into the unmatched
+  bracket. ESA's known-issues page confirms the mechanism and counts only the
+  fewer than 20 that vanish from the table entirely.
+- The `_supp` tables are not bright-only: they replace solutions at G 10-13,
+  where a quarter of our stars sit.
+- A third star counted from the pair table must respect the model's 130 au
+  bound, like for like (trap #36 again; Gemini's point).
+- The model applies the blended-image photocentre factor at every
+  separation; it only holds for unresolved images.
+- I had paraphrased the signed plan from memory and drifted. Quote it. A
+  script that searches every quoted string in the saved pages and the plan
+  (scratchpad qcheck.py) caught a sigma I had spelled out inside a quote and
+  two labels the source does not use.
+- The plan itself shows ESA's content page was read by 2026-08-12 and the
+  October draft holds four rounded table sizes read on 10-30. Both are in
+  the record's list of things read. Say everything read, with its date.
+- Remote compute: not needed. The mock injections fit on the 5090.
+
+The last cold read of the rewritten record (36 items, six serious) taught
+the sharpest one:
+- A QUOTATION CAN BE WORD-FOR-WORD RIGHT AND STILL MISLEAD. Three of mine
+  were: the "large fraction of false positives" belongs to the angle test
+  that separates acceleration pairs from Diverse ones, not to the decision
+  tree at large; the "severely contaminated by optical pairs" was a concern
+  the documentation says its post-processing answers; the "frequency comb"
+  appears in two different contexts. The string check cannot see this. Check
+  the SUBJECT of the quoted sentence and the sentence that follows it.
+- gaia_source.ruwe is null only for the non-Jerk solutions of
+  nss_acceleration_astro (data model). What it holds for a JerkColour source
+  has to be looked at on the table.
+- The resolved-pair goodness of fit is not Gaussian (peak near 4) and is
+  over-estimated about 3.5 times near G 11.5, so the "at most 10" ceiling is
+  stricter exactly where a quarter of our stars sit.
+- The post-processing can reject a linear pair BECAUSE one star has an
+  unresolved companion. A missing row is not a single star.
+- gaia_source has 118,920 pairs of sources closer than 120 mas (duplicates):
+  a second way to get two neighbours within the match radius.
+- Chapter 7 of the documentation is a one-page summary and I read it; the
+  unread source is Harrison et al. (2026b). I had written "Chapter 7 unread".
+- A reader's proposed fix can be wrong too: it said the October annotation
+  "was public before" the signing commit. The push history says 154ab46 was
+  local until the 12-02 push. Check "was public" claims against the reflog.
+
+Then the adoption check of my own fixes found seven more, two that matter:
+- I had written, from intuition, that the nearest and fastest stars "could
+  reach about 0.1 mas/yr^2" of perspective acceleration. Computed on the
+  sample it is 0.020 at most (30 km/s). A side remark is still a number;
+  it now has a line in calcs/dr4_t0_sample.py.
+- I had written that the pages do not define the significance of the
+  alternative orbits. The data model does: semi-major axis over its
+  uncertainty. Threshold 0.5.
+- The plan's model axis is the Section 6.3 ladder, and that ladder is printed
+  for the stratified limits, which run on the NEWER transfer rule. I had
+  tied the axis to the older one in a parenthesis.
+The record went public as commit 2fcb0d4 at 14:23 UTC. Still no DR4 table
+read. Next sitting starts at the papers, not at the archive.
+
 ## 2026-12-02 -- DR4 morning: the map signed at 10:11, and the axis I almost moved
 
 He came back on release day, asked whether the anomaly can still be real
