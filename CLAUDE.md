@@ -5,7 +5,68 @@ non-academic, wants first-principles reasoning + numbers, enjoys building) and C
 Read [NOTES-horizon-inertia.md](NOTES-horizon-inertia.md) (the lab notebook, chronological
 with retractions), [TODO.md](TODO.md) (priority queue), [PAPER-DRAFT.md](PAPER-DRAFT.md).
 
-## CURRENT STATE (2026-10-30 — read this, then LOG.md, then the DIARY.md head)
+## CURRENT STATE (2026-12-02, DR4 day — read this, then LOG.md, then the DIARY.md head)
+
+**The day in one line:** the DR4 credence map was signed and made public before
+the release: DR4.md §9A, commit **84f9de6**, signed 10:11 CET, pushed 10:12 CET,
+release announced for 12:00 CET, no DR4 data read. anomaly-real **35**
+(re-anchored from 53 on the author's delegated call: "whatever you think is
+correct"), mechanism **8**. main = origin/main: Paper 1 0.19, Paper 2 0.12 and
+corrections #22–#24 are public on GitHub. Zenodo is NOT updated yet (record
+22837688 v1.3 still shows Paper 1 draft 0.13).
+
+**What §9A binds (read it before touching DR4).**
+- Any change to §9A is a dated amendment committed alone, before the DR4 data
+  it concerns are read. Signed is signed.
+- **No DR4 table is queried, row counts included, before the Test 0 counting
+  rule is committed AND pushed** (window numbers, efficiency floor, flag list,
+  efficiency correction, conversion to the model's axis, the list of published
+  DR4 companion statistics already read). Written from the DR4 documentation;
+  due **2026-12-31**; without it Test 0 = POWER-FAIL.
+- Test 0 keeps the August bars (0.20 / 0.26) and is read in two conventions
+  (host rate; the model's companion-fraction axis); a letter needs both. The
+  rule withholds the DOWNWARD letter in the outcome we expect (host 0.29–0.32),
+  so **both readings are reported side by side**, the August wording alone
+  included (it would pay −9).
+- First reading = DR4 companion labels on the frozen 14,071 pairs (28,142
+  stars), no DR4 kinematics: LOW +2 / HIGH −9 / otherwise 0. Forecast on record:
+  LOW 0.07, HIGH 0.05, UNRESOLVED-CARRIED 0.48, POWER-FAIL 0.40.
+- Chain (Tests 0/3/4) from 35: DETECTION +15/+10/+6 (Test 4 supports),
+  +10/+6/+6 (silent), 0 (contradicts); LIMIT −3/−3/−10; NULL −18; a small
+  resolved amplitude, an unnamed outcome, a STOP = 0. DETECTION = Paper 1's
+  registered threshold (α ≥ 0.5 and 25 units, pooled clean strata, each
+  quartile nonzero). Test 3 always carries an undetected-companion parameter.
+- The +2 advance lapses **2027-06-30** unless Test 3 has returned a letter on
+  DR4 kinematics. Tests 3 and 4 need their own registrations before any DR4
+  kinematics are read.
+- Every DR4 result is published with its archive job ids and creation times.
+
+**Independent timestamps of the signed text.** Software Heritage
+swh:1:snp:5f338b3f5f442ba16bc21f116d06b827ea2b059a (visit 09:12:44 UTC);
+Wayback 20261202091241 (raw DR4.md at the commit) and 20261202091252 (commit
+page); the August text before the push: Wayback 20261202084520. Deposit file
+for Zenodo: colleague_package/DR4_preregistration_2026-12-02.md (sha256
+23923516…911a; click-path = ZENODO-STEPS.md Section 10, local).
+
+**THE QUEUE NOW (supersedes the 10-30 queue below; items 1, 2, 3, 6 there are done).**
+1. Author: the standalone Zenodo record of the signed plan (Section 10 clicks).
+2. Read the DR4 documentation, data model, known issues → write, commit, push
+   the counting rule → only then the 28,142-id lookup → Test 0 in both readings.
+3. Papers: the credence sentence in P1 §10.3 and P2 §10.4 still says 53 held;
+   change it to the signed 35 (cold read, suites, MNRAS tex), then Zenodo v1.5
+   (ZENODO-STEPS §9) and CITATION.cff → v1.2.0.
+4. MNRAS submission (MNRAS-SUBMIT.md), the author's call on timing.
+5. Owed: literature sweep at source (Brodie's Zenodo deposit; Tuveri & Cadoni
+   arXiv:1904.08209; the arXiv export API returns 403 here); the §5.4
+   annotation's "86-86% / 83-83%" checked against stage11g.
+
+**Traps met today.** Keeping a bar's number while changing the quantity it is
+applied to is moving the bar (trap #36 again). A "can only withhold" rule has a
+direction: state it. The grok CLI login had expired (an Opus-model agent ran
+the attack instead; never describe it as a Grok read). Never put the author's
+email in a request header.
+
+## STATE AT 2026-10-30 (the science below stands; credence, clocks and queue are superseded above)
 
 **The day in one line:** the author returned after twelve days to a repo frozen at
 the P1 0.18 seal; this session re-reviewed the whole program with seven agent
@@ -158,8 +219,9 @@ print finishes: poll for the file. A verifier that computes an upper tail as
 - [LEDGER.csv](LEDGER.csv) + [LEDGER.md](LEDGER.md): every headline number with script, output, status;
   `py calcs/stage6q_worldtable.py` = the six-gate audit. [PREDICTIONS.md](PREDICTIONS.md): the signed
   prediction ledger (append-only annotations). [TODO.md](TODO.md): the long-form queue (items 27–32 live).
-- Papers: papers/paper1_wide_binaries.md (0.18), paper2_rar_coefficients.md, paper3_mechanism.md
+- Papers: papers/paper1_wide_binaries.md (0.19), paper2_rar_coefficients.md (0.12), paper3_mechanism.md
   (not for circulation), paperF_hubble_meter.md (0.5); style contract papers/STYLE.md; the frozen
   internal record PAPER.md (body frozen at v4.0, ERRATA block E1–E5 at the top).
-- DR4: DR4.md (the day-one plan v2), DR4-CREDENCE-MAP-DRAFT.md (unsigned; local-excluded).
+- DR4: DR4.md (the day-one plan v2 + §9A, the credence map signed 2026-12-02 in 84f9de6);
+  DR4-CREDENCE-MAP-DRAFT.md (the superseded October draft; local-excluded, kept for the record).
 - Reproduction: REPRO.md, calcs/fetch_inputs.py, data/MANIFEST.sha256, requirements.txt.

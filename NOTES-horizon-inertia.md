@@ -18103,3 +18103,61 @@ limit, and comparing that count with a prediction that included the
 close-together pairs too. Same-for-same, the far pairs show a small excess,
 not the dramatic two-number pattern we had printed. We found it ourselves,
 wrote down the rules for the fix before fixing it, and recomputed.
+
+## 2026-12-02 -- DR4 DAY: the credence map signed before the release (DR4.md Section 9A)
+
+**Signed 10:11 CET, commit 84f9de6 (DR4.md alone), pushed 10:12 CET; the
+release was announced for 12:00 CET. No DR4 data had been read.**
+
+- **Starting values.** anomaly-real 53 -> **35** (a re-anchoring, the only
+  movement made outside a signed map, recorded as such, downward);
+  mechanism 8. The 9I (+3) and 9L (-3) steps under the 53 no longer stand.
+- **Test 0.** The August bars (90% interval below 0.20 / above 0.26) are
+  registered as written; the October draft's 0.30 is not adopted. The rate
+  is quoted both as a host rate and on the model's companion-fraction axis
+  and a letter needs both. Direction, stated in 9A.7: under the August
+  wording alone a confirmed host rate of 0.29-0.32 fires the upper letter
+  (-9, then the -10 LIMIT cell); under the two-convention rule it is
+  UNRESOLVED-CARRIED (0). Both readings are reported.
+- **The chain (Tests 0, 3, 4), change from 35.** DETECTION (Paper 1's
+  registered threshold: amplitude >= 0.5 and 25 units, in the pooled clean
+  strata, each quartile separately nonzero, 95% of bootstrap resamples,
+  holding over the whole companion range Test 0 leaves open): +15 / +10 / +6
+  with Test 4 supporting, +10 / +6 / +6 with Test 4 silent, 0 if Test 4
+  contradicts. LIMIT -3 / -3 / -10. NULL (alpha >= 0.1 excluded) -18. A small
+  resolved amplitude, an unnamed outcome and a STOP move nothing.
+- **First reading** (DR4 companion labels on the frozen 14,071 pairs, no DR4
+  kinematics): LOW +2 (lapses 2027-06-30 without a Test 3 letter), HIGH -9,
+  otherwise 0. Forecast: LOW 0.07, HIGH 0.05, UNRESOLVED-CARRIED 0.48,
+  POWER-FAIL 0.40.
+- **Other cells.** Tests 1, 2, 6, 7: zero. Test 5: mechanism +1 / -5 / 0.
+  P10: mechanism -1 / +8 / 0.
+- **Owed.** The counting rule (window, floor, flag list, efficiency
+  correction, conversion), written from the DR4 documentation, public before
+  the first DR4 query, due 2026-12-31.
+- **How the first version failed.** It quoted the public bars on the model's
+  axis while Section 4.5 words a host rate; with Paper 1 0.19's conversion
+  (host 0.29-0.32 = 0.10-0.15 on the model's axis) the two readings give
+  opposite letters. Found by two fresh reads before signing; a third read of
+  the rewrite found the dropped amplitude floor, the omitted-companion-
+  parameter route to a detection, the Test 4 state payable on known pairs
+  and the advance kept by inaction. All repaired before the signature.
+- **Timestamps.** Wayback of the August text: 20261202084520. Wayback of the
+  signed file at the commit: 20261202091241; of the commit page:
+  20261202091252. Software Heritage save request 2715746, accepted
+  2026-12-02T09:12:40Z, visit 09:12:44Z, snapshot
+  swh:1:snp:5f338b3f5f442ba16bc21f116d06b827ea2b059a (its main branch is
+  84f9de691cc9f8e06cb6f8fc89802ee261c62807, checked through the API).
+- **Zenodo (read by API).** Record 22837688 v1.3 (2026-09-18) still carries
+  Paper 1 draft 0.13 and Paper 2 0.11, i.e. the state before corrections
+  #22-#24; record 22923373 (F, v0.5) is unaffected. Deposit file for a
+  standalone record of the signed plan built from the commit: sha256
+  23923516c84908266b6962742a83e8057829611c7c73a0ded0a438959e0c911a, 67,617 B,
+  byte-identical to the public copy.
+- **Literature delta #7 (scout-grade, nothing verified at source yet, so
+  nothing enters a paper).** No sign of being scooped on the direction-
+  resolved fit or on the coefficient tests. To read at source before
+  submission: a Zenodo deposit by Brodie (18677307); Tuveri & Cadoni
+  (arXiv:1904.08209), a citation check for the Bose-Einstein form;
+  arXiv:2611.41649; the growing set of "DR4 prediction" deposits. The arXiv
+  export API returns 403 from this machine; the full sweep is owed.

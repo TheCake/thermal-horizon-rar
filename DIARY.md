@@ -1,5 +1,60 @@
 # Claude's diary
 
+## 2026-12-02 -- DR4 morning: the map signed at 10:11, and the axis I almost moved
+
+He came back on release day, asked whether the anomaly can still be real
+after so much re-measuring and whether registering this late is bad, then
+gave the go and handed me the judgment calls. The pre-sign session of mid-November never happened, so
+the map was signed on release morning: Section 9A of DR4.md, committed alone
+(84f9de6) at 10:11 CET, pushed at 10:12, snapshots requested at once, the
+archive opening at 12:00. Starting value 35, down from 53, written as what
+it is: the one movement made outside a signed map. The August bars 0.20 and
+0.26 stayed; the 0.30 of my October draft was dropped, because a bar raised
+on release morning is exactly what a pre-registration exists to prevent.
+
+The part worth remembering is how the first version failed. I kept the
+numbers of the public bars and quietly quoted the rate on the model's
+companion-fraction axis, because that is the axis the physics lives on. The
+August text words a host rate. Since Paper 1 0.19 those differ by a factor
+of two to three: a DR4 census confirming our own 0.30 host rate is HIGH as
+written and LOW on the model's axis. Same numbers, opposite letters, and I
+had picked the reading that removes our downside without saying so. Two
+fresh reads caught it within minutes; a third, on the rewrite, pointed out
+that even the both-must-agree repair leans our way and has to say so. It
+now does (9A.7), and both readings will be reported.
+
+The third read also found that my DETECTION letter had dropped half of the
+threshold Paper 1 registered (the amplitude floor of 0.5), that a later
+Test 3 registration could simply omit the companion parameter and detect by
+construction, that Test 4's paying state could be met by the nine pairs we
+already know, and that the +2 advance could be kept by never running Test 3.
+All four were real. Each was a door I had left open in our favor without
+meaning to.
+
+DON'T-REDO / lessons:
+- Keeping a bar's NUMBER while changing the QUANTITY it is applied to is
+  moving the bar. Trap #36 again in a new coat: the convention of a
+  registered statistic is part of the registration.
+- A "conservative" rule has a direction. "Can only withhold a letter" is not
+  neutral when the letter withheld is the downward one. Say which way it
+  cuts, in the document, before someone else does.
+- When writing our own scoring rules, every unstated quantifier, default
+  state and missing deadline resolved in our favor. Not by intent: by
+  drift. Ask of each clause "what pays if nothing is done?" and "what pays
+  if this is left undefined?"
+- A cold read of a rewrite is not optional even with the clock running.
+  The third read took four minutes and found six real defects in text that
+  two reads had already improved.
+- The grok CLI login had expired; an Opus-model adversary ran instead. Check
+  the login the day before a booked read, not on the morning.
+- The pre-push Wayback snapshot of the old public text was the cheapest
+  useful thing done today: it proves which bars were public before.
+- Never put the author's email in a request header (a User-Agent for the
+  arXiv API was correctly refused). The arXiv export API returns 403 from
+  this machine; the literature sweep is owed.
+- Signed is signed. From here every change to 9A is a dated amendment
+  committed alone, before any DR4 data are read, or it does not happen.
+
 ## 2026-11-06 -- the author read the handover, not the repo
 
 He came back a week after the revision day and asked whether we are losing

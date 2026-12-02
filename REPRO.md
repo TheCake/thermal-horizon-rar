@@ -96,7 +96,8 @@ The analysis, literature verification and drafting were done in collaboration
 with Anthropic's Claude models through the Claude Code environment. The main
 analysis and drafting sessions ran Claude Fable 5 from 2026-07-20 to
 2026-10-18 (the model named in the commit attributions of that period) and
-Claude Fable 5.1 (model id `claude-fable-5-1`) from 2026-10-30. The review
+Claude Fable 5.1 (model id `claude-fable-5-1`) from 2026-10-30, and Claude
+Fable 5.2 (model id `claude-fable-5-2`) from 2026-12-02. The review
 sessions that attacked each stage ran Claude Opus-class agents (Opus 5.0
 where the version is on record), and the literature scouts ran Claude Sonnet
 and Haiku. Outside reads of the public papers and code came from xAI's Grok
