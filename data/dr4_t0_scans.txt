@@ -1,0 +1,94 @@
+dr4_t0_scans.py -- forecast scans of the frozen sample; model and EDR3 side only, no DR4 table read
+stars: 28142 (ids equal to data/dr4_t0_ids.csv, in its order: first components, then second components)
+
+windows (Julian Date, from the paper's equation 2 where a revolution number is given):
+  E3    EDR3 astrometry                                2456863.9375 to 2457901.8639 =  1037.9 d = 2.84 yr; listed gaps inside:  187.1 d = 18.0%
+  W528  DR4 astrometric solution, 5.28 yr              2456941.6211 to 2458869.4161 =  1927.8 d = 5.28 yr; listed gaps inside:  158.7 d = 8.2%
+  W514  DR4 binary and exoplanet pipelines, 5.14 yr    2456991.4815 to 2458869.4161 =  1877.9 d = 5.14 yr; listed gaps inside:  149.6 d = 8.0%
+
+sky positions of the forecast used: 12271 of 49,152 (the nearest centre of a HEALPix pixel, nside 64)
+forecast files: 12230 sit at their pixel centre; 41 hold a position 0.10 to 1.05 deg away (94 stars use them)
+  first transit in a file: earliest JD 2456863.94, median 2456910.31, latest 2457080.47; last transit: earliest JD 2458739.44 (the end of the DR4 data is JD 2458869.42)
+
+GATE at EDR3 (forecast in the EDR3 window against the EDR3 columns of the same stars):
+  forecast transits, no gaps removed                         pct 1/5/16/50/84/95/99 = 22 / 25 / 32 / 50 / 69 / 88 / 111   (min 16, max 222, mean 52.11)
+  forecast transits, gaps removed except the first two rows  pct 1/5/16/50/84/95/99 = 19 / 22 / 29 / 45 / 62 / 80 / 101   (min 15, max 216, mean 46.63)
+  forecast transits, all listed gaps removed                 pct 1/5/16/50/84/95/99 = 18 / 21 / 26 / 41 / 57 / 74 / 96   (min 13, max 143, mean 42.92)
+  EDR3 matched_transits                                      pct 1/5/16/50/84/95/99 = 21 / 24 / 32 / 49 / 67 / 85 / 110   (min 13, max 185, mean 50.74)
+  EDR3 astrometric_matched_transits                          pct 1/5/16/50/84/95/99 = 19 / 22 / 28 / 43 / 60 / 78 / 101   (min 12, max 159, mean 45.15)
+  forecast visibility periods, no gaps removed               pct 1/5/16/50/84/95/99 = 14 / 15 / 17 / 23 / 31 / 32 / 33   (min 11, max 34, mean 23.57)
+  forecast visibility periods, gaps except the first two     pct 1/5/16/50/84/95/99 = 12 / 14 / 15 / 20 / 28 / 29 / 30   (min 10, max 33, mean 21.12)
+  forecast visibility periods, all listed gaps removed       pct 1/5/16/50/84/95/99 = 12 / 13 / 14 / 19 / 26 / 27 / 28   (min 9, max 30, mean 19.85)
+  EDR3 visibility_periods_used                               pct 1/5/16/50/84/95/99 = 12 / 14 / 16 / 21 / 27 / 29 / 30   (min 9, max 33, mean 21.32)
+  -- forecast with gaps except the first two removed:
+  matched_transits / forecast                                pct 1/5/16/50/84/95/99 = 0.743 / 0.863 / 0.958 / 1.087 / 1.241 / 1.388 / 1.652   (min 0.418, max 3.872, mean 1.10)
+  astrometric_matched_transits / forecast                    pct 1/5/16/50/84/95/99 = 0.586 / 0.730 / 0.841 / 0.977 / 1.125 / 1.250 / 1.452   (min 0.171, max 2.857, mean 0.98)
+  visibility_periods_used / forecast                         pct 1/5/16/50/84/95/99 = 0.800 / 0.867 / 0.931 / 1.000 / 1.111 / 1.176 / 1.273   (min 0.519, max 1.600, mean 1.02)
+  visibility_periods_used minus forecast                     pct 1/5/16/50/84/95/99 = -5 / -3 / -2 / 0 / 2 / 3 / 4   (min -13, max 8, mean 0.20)
+  share of stars with |difference| <= 1: 0.598; <= 2: 0.832; <= 3: 0.941; EDR3 above the forecast: 0.445; below: 0.330
+  correlation of visibility_periods_used with the forecast, star by star: 0.937; of astrometric_matched_transits: 0.888
+  G  0 to 11:   7669 stars; median astrometric_matched_transits / forecast = 0.963; median visibility-period difference = +0
+  G 11 to 13:   7481 stars; median astrometric_matched_transits / forecast = 0.978; median visibility-period difference = +0
+  G 13 to 15:   9390 stars; median astrometric_matched_transits / forecast = 0.981; median visibility-period difference = +0
+  G 15 to 17:   3554 stars; median astrometric_matched_transits / forecast = 1.000; median visibility-period difference = +0
+  G 17 to 30:     48 stars; median astrometric_matched_transits / forecast = 1.000; median visibility-period difference = +0
+  -- forecast with all listed gaps removed:
+  matched_transits / forecast                                pct 1/5/16/50/84/95/99 = 0.783 / 0.912 / 1.018 / 1.172 / 1.381 / 1.600 / 2.038   (min 0.434, max 5.714, mean 1.21)
+  astrometric_matched_transits / forecast                    pct 1/5/16/50/84/95/99 = 0.707 / 0.829 / 0.923 / 1.050 / 1.207 / 1.348 / 1.600   (min 0.358, max 2.857, mean 1.07)
+  visibility_periods_used / forecast                         pct 1/5/16/50/84/95/99 = 0.862 / 0.929 / 1.000 / 1.074 / 1.167 / 1.250 / 1.350   (min 0.560, max 1.667, mean 1.08)
+  visibility_periods_used minus forecast                     pct 1/5/16/50/84/95/99 = -3 / -1 / 0 / 1 / 3 / 4 / 6   (min -11, max 10, mean 1.47)
+  share of stars with |difference| <= 1: 0.458; <= 2: 0.717; <= 3: 0.878; EDR3 above the forecast: 0.725; below: 0.120
+  correlation of visibility_periods_used with the forecast, star by star: 0.940; of astrometric_matched_transits: 0.910
+  G  0 to 11:   7669 stars; median astrometric_matched_transits / forecast = 1.037; median visibility-period difference = +1
+  G 11 to 13:   7481 stars; median astrometric_matched_transits / forecast = 1.051; median visibility-period difference = +1
+  G 13 to 15:   9390 stars; median astrometric_matched_transits / forecast = 1.057; median visibility-period difference = +2
+  G 15 to 17:   3554 stars; median astrometric_matched_transits / forecast = 1.060; median visibility-period difference = +2
+  G 17 to 30:     48 stars; median astrometric_matched_transits / forecast = 1.076; median visibility-period difference = +2
+
+DR4 windows, forecast (the two readings below are options, not a choice):
+  reading A = the forecast with the listed gaps removed;
+  reading B = the star's own EDR3 count times (forecast in the DR4 window / forecast in the EDR3 window),
+              both forecasts with the listed gaps removed (in the EDR3 window: except the first two rows)
+  window W528:
+  transits, no gaps removed                                  pct 1/5/16/50/84/95/99 = 50 / 56 / 70 / 90 / 124 / 159 / 203   (min 41, max 267, mean 96.38)
+  transits, reading A                                        pct 1/5/16/50/84/95/99 = 46 / 51 / 63 / 83 / 114 / 146 / 190   (min 36, max 259, mean 88.44)
+  transits, reading B                                        pct 1/5/16/50/84/95/99 = 38.0 / 48.0 / 59.7 / 80.0 / 113.4 / 148.0 / 193.6   (min 12.3, max 353.1, mean 86.58)
+  visibility periods, no gaps removed                        pct 1/5/16/50/84/95/99 = 29 / 30 / 32 / 41 / 59 / 60 / 61   (min 26, max 62, mean 44.61)
+  visibility periods, reading A                              pct 1/5/16/50/84/95/99 = 26 / 28 / 30 / 38 / 54 / 56 / 57   (min 23, max 59, mean 41.05)
+  visibility periods, reading B                              pct 1/5/16/50/84/95/99 = 24.7 / 27.5 / 30.7 / 39.4 / 54.0 / 57.1 / 60.2   (min 18.6, max 65.3, mean 41.54)
+  window W514:
+  transits, no gaps removed                                  pct 1/5/16/50/84/95/99 = 48 / 54 / 68 / 88 / 121 / 154 / 197   (min 40, max 265, mean 93.82)
+  transits, reading A                                        pct 1/5/16/50/84/95/99 = 45 / 50 / 61 / 81 / 111 / 143 / 185   (min 36, max 257, mean 86.35)
+  transits, reading B                                        pct 1/5/16/50/84/95/99 = 37.0 / 46.5 / 58.0 / 78.3 / 110.9 / 145.2 / 188.9   (min 12.3, max 353.1, mean 84.56)
+  visibility periods, no gaps removed                        pct 1/5/16/50/84/95/99 = 28 / 29 / 31 / 40 / 57 / 59 / 60   (min 24, max 61, mean 43.43)
+  visibility periods, reading A                              pct 1/5/16/50/84/95/99 = 26 / 27 / 29 / 37 / 52 / 55 / 56   (min 23, max 58, mean 40.08)
+  visibility periods, reading B                              pct 1/5/16/50/84/95/99 = 24.3 / 27.0 / 30.0 / 38.3 / 52.9 / 56.0 / 59.0   (min 18.6, max 64.6, mean 40.56)
+
+share of the 28,142 stars that would NOT reach a printed minimum number (reading A | reading B):
+  distance-limited input list: more than 12 visibility periods (216, Appendix A)               W528:   0.00% |   0.00%
+  distance-limited input list: more than 12 visibility periods (216, Appendix A)               W514:   0.00% |   0.00%
+  acceleration passed on by the astrometric solution: more than 11 periods (aa62345, p. 26)    W528:   0.00% |   0.00%
+  acceleration passed on by the astrometric solution: more than 11 periods (aa62345, p. 26)    W514:   0.00% |   0.00%
+  JerkColour: more than 11 transits (216, Appendix B)                                          W528:   0.00% |   0.00%
+  JerkColour: more than 11 transits (216, Appendix B)                                          W514:   0.00% |   0.00%
+  Orbital, processing: more than 13 transits and at least 13 periods (216, Appendix B)         W528:   0.00% |   0.01%
+  Orbital, processing: more than 13 transits and at least 13 periods (216, Appendix B)         W514:   0.00% |   0.01%
+  exoplanet pipeline, published compilation: at least 21 periods (223, p. 7)                   W528:   0.00% |   0.03%
+  exoplanet pipeline, published compilation: at least 21 periods (223, p. 7)                   W514:   0.00% |   0.04%
+  Orbital, publication: at least 25 periods available (216, Appendix B)                        W528:   0.11% |   1.13%
+  Orbital, publication: at least 25 periods available (216, Appendix B)                        W514:   0.21% |   1.58%
+
+how the last two depend on the number itself (share below the threshold, window W514, reading A | B):
+  fewer than 19 visibility periods:   0.00% |   0.00%
+  fewer than 20 visibility periods:   0.00% |   0.02%
+  fewer than 21 visibility periods:   0.00% |   0.04%
+  fewer than 22 visibility periods:   0.00% |   0.15%
+  fewer than 23 visibility periods:   0.00% |   0.36%
+  fewer than 24 visibility periods:   0.02% |   0.77%
+  fewer than 25 visibility periods:   0.21% |   1.58%
+  fewer than 26 visibility periods:   0.79% |   2.79%
+  fewer than 27 visibility periods:   2.49% |   4.73%
+  fewer than 28 visibility periods:   6.10% |   7.37%
+  fewer than 30 visibility periods:  17.83% |  15.69%
+
+visibility periods lost by starting 49.86 d later (W528 minus W514, reading A): none for 30.8% of the stars, one for 41.5%, two or more for 27.8%; transits lost: median 2, mean 2.09
