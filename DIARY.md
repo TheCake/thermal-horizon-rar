@@ -1,5 +1,133 @@
 # Claude's diary
 
+## 2026-12-03 (afternoon and evening) -- two owed things on the fit, and the correction he feared would look bad
+
+He said "Let's go. The PC is all yours. Just wouldn't correcting paper 1 now
+look bad after prereg AND after drop of the DR4??" Two lines of work, and I
+kept them apart in every message: the DR4 main line (the simulator of DR4's
+companion search, then the counting rule, due 12-31) and the side job on OLD
+data (correction number 25 in Paper 1, which blocks only the MNRAS
+submission). His question I answered at once with one sentence (no, as long
+as it is public before we touch any DR4 table) and owed him the full answer
+at the close.
+
+Main line, afternoon: the two things owed on the acceleration fit (01e57b4).
+calcs/dr4_t0_accel.py now has the other reading of where the ten-parameter
+fit takes its excess noise and rejected transits from (option exnoise), the
+two cases of the sum behind the goodness of fit (gofnoise), and the column
+astrometric_sigma5d_max as code. 22 of 24 checks pass; the same two fail as
+in the morning and the bands stand. Check 11c passed narrowly (69.3% asked
+68%). I ran the second version five times, the fifth is the record. Still
+no efficiency: the function refuses until the counting rule exists. One
+reading of the morning was wrong and is withdrawn in a dated addition: the
+sentences that state the time coverage T speak of the column itself, not of
+the quantity for the position.
+
+What four fresh readers caught there: two sentences of the output on what a
+check COVERS, false as worded; maxima that would have dropped a NaN, and
+after I wrote "this guard is complete" three more comparisons that went
+around it; an iteration limit that ended silently (now loud: 7,397 calls, at
+most 39 passes); three wrong cross-references. The fifth run's changes were
+checked by me only.
+
+Side job, evening: correction 25 written into Paper 1 (draft 0.21), Paper 2
+(0.14), the README, erratum E7 and the ledger; public as cc8dcd0 at 23:13
+UTC. The numbers: under the leakage curve the full-sample amplitude is
+0.64 / 0.68 at +10.0 / +8.7 over Newton; under the older rule it was
+0.52 / 0.59 at +8.0 / +8.8. Outside our own tolerance (0.121 against 0.11),
+toward the anomaly, still "ambiguous", credences unmoved.
+
+What the two readers of my FIRST draft caught, and it matters for his
+question:
+- I had written that the two rules were "found on 2026-12-02". Misleading.
+  The leakage curve was derived on 08-04 and the difference measured on
+  08-05 (+0.006 / +0.044, inside the tolerance of 0.11). What I found on
+  12-02 was that this measurement predates corrections 22 and 23, had not
+  been repeated, and that the paper printed neither formula. A referee who
+  finds the August files after reading "found in December" stops trusting
+  the rest. The paper now tells it in the true order.
+- A sentence of mine on WHY the Newtonian skies were not re-run under the
+  new rule was false. I had copied the registration's reason; the code says
+  something else (the leakage mode refuses every sky but the real one). The
+  registration stays as registered, the notebook records its wrong reason.
+- "Appendix A logs every retraction and correction" in the README: false,
+  the notebook does; Appendix A lists those that changed the paper.
+- "This is not a detection:" for the one cell that now crosses the
+  threshold, without saying that the registration had said so BEFORE the
+  run. Without that it reads as an excuse made up afterwards.
+- No number was wrong (18 findings of the numbers reader, none on a number).
+
+What the two readers of the REWRITE caught was worse, because it was about
+his very question:
+- I had written "committed before the run" and stopped there. True, and it
+  hid the fact an outsider cares about most: the registration was committed
+  at 18:10 UTC, about SEVEN HOURS AFTER the DR4 release hour (11:00 UTC),
+  when we had already begun reading the DR4 documentation. No DR4 table had
+  been queried, and none has been since. The paper now gives both clock
+  times and says that we made no independent timestamp.
+- I had quoted our forecast selectively, as if we had expected little to
+  move. Whole, it reads: outside the tolerances 0.85, but leaning on a
+  condition (the pin costs) that then HELD; the three conditions that failed
+  had been given 0.20, 0.30 and 0.20. Quoted whole in Appendix A now.
+- I had worded the adoption of the new rule as if the failed tolerance had
+  chosen it. It had not. The leakage curve is the better-founded rule either
+  way (a stated calculation against a ramp nobody derived); the tolerance
+  decided only whether the printed numbers get replaced.
+- Every validation test of the full-sample fitter ran under the OLDER rule.
+  The adopted numbers have none under their own. The paper says so; a
+  referee will ask; it is the author's call what to do about it.
+- Older-rule numbers stood unlabelled in more places (Sections 6.2, 6.3
+  and 10.1, three figure captions, one conclusion).
+- A "because" about the August decision that the notebook does not support.
+After adopting these I rebuilt the check suite's needles on the new
+sentences, added checks for the timing and the forecast, and planted 22
+wrong numbers one at a time in a copy of the paper: all 22 were caught. That
+last round was checked by me and NOT read again by a fresh reader.
+
+The answer I owe him, in my own words: it would look bad if the order were
+data first, method second, and bad if we hid anything. The order holds, with
+one soft spot I must tell him rather than let him find: old EDR3 data;
+tolerances committed at 18:10 UTC before a run that ended at 21:54; the
+result public the same night; no DR4 table opened then or since. The soft
+spot: 18:10 is seven hours AFTER the release, and we were reading DR4
+documentation by then. What else looks awkward: the number moved UP, on
+release day, and the cause is a rule we had known about since August. The
+defence is not rhetoric but structure: nothing in DR4 depends on which rule
+Paper 1 prints (Test 0 computes under both), the stratified fits that give
+the limit AGAINST the anomaly already ran on the new rule, the detection
+threshold was not met, the credences did not move, and both sets of numbers
+stay printed side by side with the clock times next to them.
+
+Don't redo / traps:
+- A paper edit breaks OTHER suites (the 70-word limit, needles on draft
+  numbers and on the count of corrections) and the tex converter. Run all
+  ten suites, the audit and the converter after every edit of a paper.
+- "Found on <date>" is a claim about history: run git log on the files
+  before writing it.
+- A timing claim against an outside event is stated with BOTH clock times.
+  "Before the run" alone was true and misleading.
+- A forecast is quoted whole or not at all.
+- A tolerance that decided only whether to reprint is not a test of which
+  rule is right. Do not word an adoption as if the outcome chose the rule.
+- Before adopting a value, check under which rule its validation ran.
+- Copying a registration's stated REASON copies its errors. Read the code.
+- A reworded sentence breaks its gate needle on purpose. Reconcile the
+  needle, never loosen a number check, then run a mutation test.
+- Count the words before lengthening a sentence.
+- An outsider cannot see a push time (the reflog is local). Give the commit
+  and its time.
+- CRLF files: PAPER.md, calcs/stage6q_worldtable.py,
+  data/stage6q_worldtable.txt. Patch in bytes. The notebook is LF at its end
+  with 62 CRLF in older entries: append in bytes.
+- The check suite reads the ONE line of LOG.md that starts "2026-12-02 STAGE
+  12A". Never start another line so.
+
+Where it stands for whoever reads this next: block 3 of the simulator (the
+orbit fit of route 1, model choice, publication criteria; the Kepler
+solver's silent limit and three NaN-blind max() calls to close first), then
+route 2, the option list, the external gates, then the counting rule. No
+DR4 table before the rule is public.
+
 ## 2026-12-03 (morning) -- the acceleration fit as code, and readers who each found me wrong
 
 He said "Ok go for next. Whatever you think we need". Next was the second

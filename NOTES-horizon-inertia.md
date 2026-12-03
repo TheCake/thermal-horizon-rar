@@ -18328,3 +18328,43 @@ release was announced for 12:00 CET. No DR4 data had been read.**
   (0.7) in two of four cells under the newer rule. Table 4 uses "operative"
   for a grid and the text "adopted" for a rule: one headline number is the
   author's to choose. The abstract's final wording.
+
+## 2026-12-03 -- catch-up: the DR4 preparation line since the release (no DR4 table queried)
+
+- **What this entry is.** A lean index of the Test 0 preparation of 12-02 and
+  12-03; the detail is in LOG.md (one line per step) and in the two reading
+  records, which are not rewritten (corrections are dated additions at their
+  end). No DR4 table has been queried, row counts included; no detection
+  efficiency has been computed.
+- **Read.** The release documentation (DR4-T0-READING.md, 2fcb0d4) and the DR4
+  papers (DR4-T0-PAPERS.md, d23997d). What decides the design: DR4 publishes
+  no detection efficiency or completeness for stellar companions, so Test 0's
+  efficiency is ours to build, by emulating the released criteria; the DR3
+  gate on RUWE is gone; sources whose astrometry comes from a binary solution
+  have no parallax or proper motion in gaia_source, so the DR3 match table can
+  fail for 68.9% of our stars if DR4 flags them (the counterpart definition of
+  the rule must survive that).
+- **Where the model's wobble falls** (calcs/dr4_t0_signal.py, newer transfer
+  rule): 15% of the variance at P < 5.5 yr, 69% at longer periods and
+  separations below 0.2 arcsec (the acceleration fit decides these), 15% at
+  wider separations (the resolved-pair route).
+- **The emulator so far, as code with internal checks only.** Block 1,
+  calcs/dr4_t0_scans.py (119d3a6): forecast transits and visibility periods of
+  the 28,142 stars; gate at EDR3 passes (median ratio 1.000). Block 2,
+  calcs/dr4_t0_accel.py (cc1a617, second version 01e57b4): DR4's ten-parameter
+  fit with acceleration and jerk, its significance, goodness of fit and
+  printed criteria; 22 of 24 checks pass; the 2 that fail (forecast counts of
+  our stars against all-sky means of the documentation's Table 4.7) are
+  reported as failures, bands not moved.
+- **The blind build.** DR4.md Section 9A.3 has the efficiency floor fixed in
+  the counting rule. So no efficiency is computed before PREREG-DR4-T0.md is
+  public; the function that would compute one refuses to run until that file
+  exists.
+- **Retraction inside this line.** The morning reading of 12-03 that the
+  sentences stating the time coverage T speak of the quantity for the position
+  was wrong: they speak of astrometric_sigma5d_max itself (dated additions of
+  the afternoon). Which T the catalogue used (5.27802 or 5.49076 yr) stays an
+  option for the rule.
+- **Next.** Block 3 (the orbit fit of route 1 with its model choice and
+  publication criteria), route 2's gate and filters, the option list, the
+  external validation gates, then the counting rule (due 2026-12-31).

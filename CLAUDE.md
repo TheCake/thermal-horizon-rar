@@ -5,7 +5,222 @@ non-academic, wants first-principles reasoning + numbers, enjoys building) and C
 Read [NOTES-horizon-inertia.md](NOTES-horizon-inertia.md) (the lab notebook, chronological
 with retractions), [TODO.md](TODO.md) (priority queue), [PAPER-DRAFT.md](PAPER-DRAFT.md).
 
-## MORNING ADDENDUM (2026-12-03, written 10:19 UTC — read FIRST, then the evening addendum below)
+## EVENING ADDENDUM (2026-12-03, written 23:15 UTC — read FIRST, then the morning addendum below)
+
+Public on origin/main, in order: **01e57b4** (the two things owed on the
+acceleration fit; DR4 main line), **cc8dcd0** (correction number 25 in Paper 1;
+side job on old EDR3 data; committed 2026-12-03 23:13:56 UTC), then the handoff
+commit that carries this text. Nothing of the day's work is left uncommitted.
+Still no DR4 table queried. Nothing is running on the GPU and no agent is
+running. The author's go: "Let's go. The PC is all yours. Just wouldn't
+correcting paper 1 now look bad after prereg AND after drop of the DR4??"
+**The answer given to him** (and now written into Paper 1 itself): it looks
+worse to leave a paper with numbers we have publicly shown to be inconsistent;
+the correction uses old EDR3 data, its tolerances were committed before the run
+(5f4d3d3, 12-02 18:10:27 UTC; run 18:10:47 to 21:54:31), its result has been
+public since 12-02 (c7090bc), the correction is public before the counting
+rule and so before any DR4 table is touched, and no DR4 number depends on it
+(Test 0 computes under both rules). **Said to him as the weak points:** the
+registration came about SEVEN HOURS AFTER the DR4 release hour (11:00 UTC),
+after we had begun reading the DR4 documentation, though before any table;
+the amplitude moved UP, on release day; the two rules had been known since
+August; no independent timestamp of the registration exists; our forecast
+gave a result outside the tolerances 0.85, but leaning on a condition that
+then held, while the three that failed had been given 0.20 to 0.30; and the
+adopted values have no validation test under their own rule yet.
+**NEXT, main line:** block 3 = the orbit fit of route 1 with the model choice
+and the publication criteria (the 25 visibility periods matter there; criteria
+in DR4-T0-PAPERS.md Section 4 and Doc 11.2), then route 2's gate and filters,
+the option list, the external validation gates; then the rule (due 12-31).
+**Side job:** correction 25 is done; what is left before the MNRAS submission
+is the author's (list below).
+- **Block 2, second version (01e57b4): calcs/dr4_t0_accel.py →
+  data/dr4_t0_accel.txt, 22 of 24 checks pass; FAIL: 4b, 4c** (the same two as
+  in the morning, bands not moved; the script exits 1 by design; verdict in the
+  LAST LINE). Do not re-run it unless the script changes (WSL command in the
+  morning addendum). New options: `exnoise` ('own' = the ten-parameter fit
+  takes excess noise and rejected transits from its own residuals; 'six' = from
+  a first step with the five astrometric parameters and the colour column, kept
+  through the ten-parameter fit) and `gofnoise` (the two cases of the sum
+  behind the goodness of fit); astrometric_sigma5d_max as code (five
+  dimensions with T = 5.27802 and 5.49076 yr; nine dimensions with the printed
+  scaling on the first five). New checks, all passed: 10a the 248 lines of the
+  first version unchanged (SHA-256); 10b the option against a fit written out
+  by hand (7.0e-12); 10c the regression owed (1,007 of 2,000 single stars on
+  which neither mode finds excess noise or rejects a transit: identical; an
+  identity by the code, so it says nothing about stars where the readings
+  differ); 10d the expected excess noise is found; 10e one displaced transit
+  removed alone, 300 of 300; 11a the formula reproduces EDR3's published
+  astrometric_sigma5d_max of the 28,142 stars to 6.7e-7 (median); 11b every
+  single star passes both geometric criteria (largest nine-dimensional value
+  0.31 mas against 100: the criterion does not bind for a single star); 11c
+  passed NARROWLY (69.3% of the stars within 10%, asked ≥ 68%; cause of the
+  scatter not looked for).
+- **CORRECTION of the morning addendum's item (4):** the sentence of Doc 4.4.3
+  and its twin in the paper (aa62345 p. 19) that state T speak of
+  astrometric_sigma5d_max ITSELF, not of the quantity for the position. The
+  clause "both sentences are about the quantity for the POSITION" is WITHDRAWN
+  (marked in the text below). Which T the catalogue used stays an option: on
+  the documentation page the wording (the data used in the solution) and the
+  number (the whole data collection, 5.49076 yr) disagree.
+- **Also found in the afternoon.** With a forecast in EDR3's own interval and
+  gaps (a third variant; block 1's two were not like for like) the EDR3
+  solutions of our stars used 2.9% to 5.3% fewer transits than the scanning law
+  brings, in the median of every magnitude bin; not monotonic; no cause stated.
+  Lindegren et al. (2012) is where the DR4 paper sends the reader for the first
+  step of the fit: an observation with a downweighting factor below 0.2 still
+  adds its weighted residual to the sum while the degrees of freedom leave it
+  out, so under 'six' with the outlier rule the excess noise carries a share
+  of the outlier (the source's recipe, not a bug). The emulation differs from
+  that paper in three ways that are no options: transit means, factors started
+  from 1, iteration until the factors stand still (the run stops if they do
+  not within 200 passes; 7,397 calls in the record run, at most 39 passes).
+  Copies of Lindegren et al. 2012 / 2018 / 2021 (ar5iv renderings) are kept
+  locally with time and checksum. Recorded as dated additions (afternoon) at
+  the end of both reading records; both are frozen like the records.
+- **Owed in block 3, on the script:** `kepler_E` (limit of 200 passes, leaves
+  silently: make it loud); finite assertions on the outputs of the fit
+  functions; three places that take the larger of a floor and a computed value
+  with Python's own `max` (it drops a NaN silently): `agis_outliers`
+  (`v_new = max(st*st, ...)`) and two hand-written references
+  (`Sl = max(1.0, ...)`, `v = max(st*st, ...)`). None is a pass condition now.
+- **Fresh reads of block 2's second version: four** (13 and 12 findings; 13
+  points; 44 claims of which 1 false as worded, 3 looser than their source, 4
+  not checkable). The second version was run FIVE times; the fifth run is the
+  record; runs three to five changed text, counters, guards and assertions
+  only. Worst catches: two sentences of the output about what a check COVERS,
+  both false as worded; running maxima in eight checks that would have dropped
+  a NaN, and, after I had written that this guard was complete, three more
+  comparisons that went around it (the fourth reader), plus one more silent
+  path I found in the sweep that followed; the outlier iteration's silent
+  limit; three wrong cross-references or descriptions of a source.
+  **The fifth run's changes and the last corrections were checked by me and
+  NOT read again by a fresh reader** (the LOG line says so).
+- **Correction number 25 (cc8dcd0; side job, old EDR3 data, no DR4).** As the
+  registration's "OUTSIDE" paragraph prescribes (PREREG-P1-TRANSFER.md §5):
+  Paper 1 → **draft 0.21**, Paper 2 → **draft 0.14**, README, PAPER.md erratum
+  E7, LEDGER.csv (four new rows `bin-12a-*`; the four older rows CO-QUOTED),
+  the audit's tokens and banner, the MNRAS tex regenerated. Full-sample
+  amplitude / margin over Newton: **0.64 / +10.0 and 0.68 / +8.7 (leakage
+  curve, adopted) against 0.52 / +8.0 and 0.59 / +8.8 (older rule, printed
+  beside them)**. The leakage curve is adopted as the better-founded rule IN
+  EITHER OUTCOME (a stated calculation against a ramp with no derivation we
+  know of; the stratified fits already use it); the tolerances decided only
+  whether the printed values are replaced (inside them the older values would
+  have stayed, labelled). Classification unchanged (ambiguous); credences
+  (35 / 8) unmoved. What Paper 1 now carries besides the numbers: the timing
+  against the DR4 release with both clock times (released 11:00 UTC;
+  registration committed 18:10 UTC, about seven hours later, before any DR4
+  table; run 3.7 h; result committed 21:56 UTC; no independent timestamp);
+  the August history (leakage curve derived 08-04, the difference measured
+  once on 08-05 at +0.006 / +0.044 inside the 0.11 tolerance, before
+  corrections 22 / 23 and on a narrower near-parabolic range; found on 12-02
+  = that it had not been repeated and that the paper printed neither
+  formula); conditions 1, 3 and 4 failed, 2 and 5 held; the cells that moved
+  by more than 0.11, the one that moved down, the scatter between the two
+  realizations (0.16 / 0.21 older, 0.10 newer); the forecast quoted whole;
+  that the single cell crossing the detection threshold (0.66 at +25.7) is
+  no detection, that the registration said so before the run, and that this
+  envelope fit's own means are +21.3 / +20.7; the scale factor of the wobble
+  at its grid edge (0.7) in two cells; the list of what was NOT re-run under
+  the adopted rule (Appendix A: injection and recovery, the Newtonian and
+  synthetic skies, the July weight test, the model sides of the median
+  statistic and of the perpendicular census, Figures 1 and 3b); an older-rule
+  label wherever such a number or test stands (Sections 3.3, 4.1, 4.2, 6.2,
+  6.3, 6.4, 7, 8, 9.3, 9.4, 10.1, the conclusions, the captions of Figures 1,
+  3, 4, 5, 6, the front note) and a "mixes the two rules" label on each mixed
+  comparison. Gate suite data/corr25_gates.py re-derives every new number
+  from data/stage12a_kernel_read.txt, data/stage8lb_read.txt,
+  data/stage7i_verdict.txt, the registration (forecast parsed whole), the
+  fitter, the two formulas, LOG.md and the commit times: 10 of 10; a mutation
+  test (22 wrong numbers planted one at a time in a copy of Paper 1) missed
+  none. All ten suites pass, the ledger audit passes (G1 to G6), the
+  converter's word streams are identical. The suite reads the ONE line of
+  LOG.md that starts "2026-12-02 STAGE 12A": never start another line so.
+- **Fresh reads of correction 25: two rounds.** First draft: a referee-style
+  reader (5 points) and a numbers reader (18 findings, no number wrong).
+  Rewrite: a referee-style reader (13 points and a copy list) and a numbers
+  reader (15 findings; about 125 statements checked correct; no false
+  number). Worst catches of the first round: "found on 2026-12-02" for rules
+  known since August; a reason copied from the registration that the code
+  contradicts. Of the second: the text did not say the registration came
+  seven hours AFTER the release; the forecast quoted selectively; the
+  adoption worded as depending on the outcome; no validation under the
+  adopted rule; unlabelled older-rule places; a "because" about the August
+  decision that the notebook does not support. One finding not adopted as
+  written (the power gate of the stratified fit is like for like). **The
+  second adoption and the reconciliation of the gate suite were checked by me
+  at the sources and by the mutation test, and NOT read again by a fresh
+  reader** (the LOG line and the commit message say so).
+- **A wrong reason in the registration, left as registered** (NOTES entry of
+  12-03): PREREG-P1-TRANSFER.md says the fitter generates the Newtonian skies
+  of Section 6.3 "with the older rule written into that block, whatever the
+  mode". By the code the leakage mode refuses every sample but the real sky
+  (`assert SAMPLE == 'full'`), so no synthetic sky runs in it at all. The item
+  (not re-measured) stands; the paper gives the reason from the code.
+- **For the author before the MNRAS submission (told to him):** (1) the
+  abstract of Paper 1 names three corrections and now carries the amplitude
+  under both rules in a parenthesis, "(0.64–0.68; 0.52–0.59 before a fourth
+  correction unified the companion-motion rule)", 249 of 250 words; the
+  wording is his. (2) Figure 3 panel (b) is drawn under the older rule and
+  Figure 1 at a configuration fitted under it; both captions say so; a redraw
+  needs calcs/paper1_figures.py, untouched. (3) Every validation test of the
+  full-sample fitter ran under the older rule; a referee will ask for them
+  under the adopted one; each needs its own registered tolerances before it
+  is run (the fitter's leakage mode has to learn to run on synthetic skies
+  first), or the older-rule values stay the primary, validated ones: his
+  choice. (4) Table 4 says "operative" of a noise grid and the text "adopted"
+  of a rule: which full-sample number is THE headline. (5) The likelihood
+  difference between the two rules on the real sky was neither registered
+  nor computed; a referee will ask. (6) The grid of the wobble's scale factor
+  ends at 0.7, where two cells now sit. (7) The journal version should cite
+  the registration with repository address and commit. (8) The abstract's
+  one-phrase restatement of the noise-edge comparison carries no rule label.
+  Then the cold read of the whole paper he owes himself, Zenodo v1.5 (his
+  go), CITATION.cff → v1.2.0, the MNRAS submission.
+- **Traps of the afternoon and evening.** A paper edit can break the OTHER
+  gate suites (the 70-word sentence limit, needles on draft numbers and on the
+  count of corrections) and the tex converter's character map: run ALL TEN
+  suites (`py -X utf8 data/<suite>.py`: lit0814_p1_gates, lit0814_p2_gates,
+  lit0814_p3_gates, lit0818_gates, lit0901_gates, review40_gates,
+  review41_gates, review42_gates, reviewsol_gates, corr25_gates), the audit and
+  the converter after every edit of a paper. A count carried by several files
+  ("twenty-five": Paper 1 Appendix A, Paper 2 twice, README) moves together;
+  DR4.md keeps "twenty-four" (signed text) and DR4-T0-READING.md keeps "draft
+  0.20" (frozen record). "Found on <date>" is a claim about history: run
+  `git log` on the files before writing it (the two rules date from August).
+  A timing claim against an outside event (the DR4 release) is stated with
+  BOTH clock times; "before the run" alone hid that the registration came
+  after the release. A forecast is quoted whole or not at all. A tolerance
+  that decided only whether to reprint is not a test of which rule is right:
+  do not word an adoption as if the outcome had chosen the rule. Before
+  adopting a value, check under which rule its validation tests ran. A
+  "because" about a past decision is a causal claim: check it in the
+  notebook. Copying a registration's stated REASON copies its errors: read
+  the code. An outside reader cannot see a push time (the reflog is local):
+  give the commit and its time. A ledger value must be one a script PRINTS
+  (the result file prints the pin-cost ratios at two decimals: 0.77 to 1.07).
+  A reworded sentence breaks its gate needle on purpose: reconcile the needle
+  with the new sentence, never loosen a number check, then run a mutation
+  test so the new checks are shown not to be empty; a gate does not hard-code
+  which cell is an extreme. A printed value that ends in 5 is a tie (8.05,
+  9.95, 0.905, 6.50, 0.665): the suite prints the tie, the paper keeps one
+  convention. Do not say which rule an older computation used without reading
+  the code that ran it. "This guard is complete" is a claim about the code:
+  sweep every pass condition before writing it. A statement of what a check
+  covers is a claim: count the stars it runs on. Count the words before
+  lengthening a sentence; review40's sentence limit skips lines that start
+  with `#`, `|`, `!`, `- ` or `*`. A gate suite's "missing:" line prints
+  BEFORE the gate line it belongs to. The ledger audit's rows "PASS" /
+  "SHARED-FAIL" are physics statuses of its table; its gates are the lines
+  G1 to G6. A large Bash output is saved to a file and only previewed: cut
+  the columns or write to the scratchpad. Line endings: PAPER.md,
+  calcs/stage6q_worldtable.py, data/stage6q_worldtable.txt are CRLF (patch in
+  bytes); the notebook is LF at its end with 62 CRLF in older entries (append
+  in bytes). `grep -v '^?? data/stage'` hides data/stage12a_*. Temp files go
+  to the scratchpad, not /tmp.
+
+## MORNING ADDENDUM (2026-12-03, written 10:19 UTC — read after the evening addendum of 12-03 above; then the evening addendum of 12-02 below)
 
 Public on origin/main: **cc1a617** (the emulator's second block: DR4's
 acceleration / jerk fit as code, with dated additions at the end of both reading
@@ -16,7 +231,8 @@ number 25 in Paper 1, old EDR3 data) was not touched and still blocks only the
 MNRAS submission. The author's go for this: "Ok go for next. Whatever you think we
 need" (in reply to: second emulator piece next, the Paper 1 correction in a quiet
 hour).
-**NEXT, main line:** what is owed on block 2 before the rule (two things: an option
+**NEXT, main line (as of the morning; the two things owed on block 2 are DONE, 01e57b4, and
+the order now stands in the evening addendum of 12-03 above):** what was owed on block 2 before the rule (two things: an option
 for excess noise and weights taken from a six-parameter fit, with a regression
 against the present mode on stars for which NEITHER mode finds excess noise
 (present mode: the scaling 'excess' equal to 1) or rejects an observation; and the
@@ -137,8 +353,10 @@ validation gates; then the rule (due 12-31).
   paper 1927.8 d = 5.28 yr (the script's interval). T inside the formula of
   astrometric_sigma5d_max: Doc 4.4.3 prints 5.49076 yr (= 2005.5 d, the full
   collection span), the paper's twin sentence (p. 19) its TDR4,astro = 5.28 yr.
-  Both sentences are about the quantity for the POSITION; that the same T
-  stands inside the five-dimensional formula is our reading.
+  [WITHDRAWN 12-03 afternoon, see the evening addendum above: "Both sentences
+  are about the quantity for the POSITION; that the same T stands inside the
+  five-dimensional formula is our reading." Both sentences speak of
+  astrometric_sigma5d_max itself.]
   An option; decidable on the table after the rule. For a ten-parameter
   solution the column is the longest axis of a NINE-dimensional ellipsoid = the
   delivery criterion (< 100 mas); no scaling printed for acceleration and jerk;
@@ -249,7 +467,7 @@ under rule 7; then the rule.
   of the amplitude range on the extended noise grid 0.507 → 0.642. B4: one cell of
   the read with the noise scale limited to 1.8 (simple 101) now meets amplitude ≥ 0.5
   with margin ≥ +25 (0.657 / +25.70); not a detection (that is read on the means of
-  the main read). **OWED before the MNRAS submission: correction number 25 in
+  the main read). **(DONE 12-03, cc8dcd0.) OWED before the MNRAS submission: correction number 25 in
   Paper 1** exactly as the registration's "OUTSIDE" paragraph says (Table 4's
   full-sample rows and the sentences of Section 6.1 under both rules, the
   leakage-curve values operative; every cell that moved by more than 0.11 named;
@@ -499,8 +717,9 @@ then publish, and only on the author's go.
    Due 2026-12-31; do not rush it.
 3. Papers: DONE 12-02 the credence sentence (P1 §10.3 → draft 0.20, P2 §10.4 →
    draft 0.13; cold read adopted, eight suites pass, MNRAS tex regenerated).
-   Still owed: correction number 25 in Paper 1 from stage 12A (→ draft 0.21;
-   see the evening addendum), THEN Zenodo v1.5 of the papers record
+   DONE 12-03: correction number 25 in Paper 1 from stage 12A (→ draft 0.21,
+   Paper 2 → draft 0.14; cc8dcd0; see the evening addendum of 12-03). Still owed:
+   Zenodo v1.5 of the papers record
    (ZENODO-STEPS §9; needs the author's go to publish) and CITATION.cff →
    v1.2.0.
 4. MNRAS submission (MNRAS-SUBMIT.md), the author's call on timing; after
@@ -716,7 +935,7 @@ print finishes: poll for the file. A verifier that computes an upper tail as
 - [LEDGER.csv](LEDGER.csv) + [LEDGER.md](LEDGER.md): every headline number with script, output, status;
   `py calcs/stage6q_worldtable.py` = the six-gate audit. [PREDICTIONS.md](PREDICTIONS.md): the signed
   prediction ledger (append-only annotations). [TODO.md](TODO.md): the long-form queue (items 27–32 live).
-- Papers: papers/paper1_wide_binaries.md (0.20), paper2_rar_coefficients.md (0.13), paper3_mechanism.md
+- Papers: papers/paper1_wide_binaries.md (0.21), paper2_rar_coefficients.md (0.14), paper3_mechanism.md
   (not for circulation), paperF_hubble_meter.md (0.5); style contract papers/STYLE.md; the frozen
   internal record PAPER.md (body frozen at v4.0, ERRATA block E1–E5 at the top).
 - DR4: DR4.md (the day-one plan v2 + §9A, the credence map signed 2026-12-02 in 84f9de6);
