@@ -1,4 +1,4 @@
-dr4_quote_check.py on DR4-T0-PAPERS.md: 208 quotations; exact 122, layout 73, line numbers 13, failed 0
+dr4_quote_check.py on DR4-T0-PAPERS.md: 233 quotations; exact 143, layout 77, line numbers 13, failed 0
 columns: level | source | the first 90 characters of the quotation
 exact         | (plan, 4.6) | read the DR4 known-issues page and the NSS validation papers on day one, before any cross-
 exact         | (plan, 9A.3) | It is due by 2026-12-31. Without it Test 0 is POWER-FAIL, and a missed date is reported as
@@ -208,3 +208,28 @@ layout        | (aa62345, p. 3) | Throughout this paper, we use TDR4,span for th
 exact         | (aa62345, p. 19) | The latter is calculated as described in Sect. 4.3 of Lindegren et al. (2018), but with TD
 layout        | (aa62345, p. 20) | Solutions with quality_flag > 0 (Table 9) are also considered unreliable, while accepted t
 exact         | (aa62345, p. 27) | This flag is undefined for two-parameter solutions, and the fraction of sources for which 
+exact         | (lindegren2018, Section 4.3) | astrometric_sigma5d_max is a five-dimensional equivalent to the semi-major axis of the pos
+exact         | (lindegren2018, Section 4.3) | the time coverage of the data used in the solution
+exact         | (lindegren2018, Appendix B) | The semi-major axes of the error ellipses in position and proper motion are not given in t
+exact         | (lindegren2021, Section 4.4) | (not in the Gaia Archive) is the semi-major axis of the error ellipse in position at the r
+exact         | (lindegren2021, Section 4.4) | is the five-dimensional equivalent to [...], calculated as described in Sect. 4.3 of Linde
+layout        | (aa62345, p. 18) | The decision whether a converged secondary solution is accepted as a six-parameter solutio
+exact         | (aa62345, p. 19) | Note that the calculation of σ5d, max ignores the uncertainty of the pseudocolour.
+exact         | (lindegren2018, Section 2.1) | The astrometric solution used data in the interval OBMT 1192.13–3750.56 rev, with major ga
+exact         | (lindegren2021, Section 2.2) | The astrometric solution used data in the interval OBMT 1192.13–5230.09 rev (J2014.64032–J
+layout        | (aa62345, p. 4) | The astrometric solution used data in the interval OBMT 1389.11–9100.29 rev (J2014.78–2020
+exact         | (aa62345, p. 35) | It is based on 5.49 yr of data collection, of which 5.28 yr are used in the astrometric so
+exact         | (lindegren2021, Section 2.2) | The data for the astrometry therefore start on 22 August 2014 (21:00 UTC) and cover 1009 d
+exact         | (lindegren2021, Section 2.2) | The nominal observations start at OBMT 1078.38 rev.
+exact         | (lindegren2021, Table 1) | The table lists gaps longer than 1 revolution (0.25 day) and some other events of relevanc
+exact         | (lindegren2021, Section 5.3) | Transits with odd windows were not used in the astrometric solution for EDR3.
+layout        | (aa62345, p. 15) | Similarly, they will in general not be fully consistent with the source excess noise compu
+layout        | (aa62345, p. 15) | The slight inconsistency described above prevents the exact re-creation of the DR4 AGIS so
+exact         | (aa62345, p. 13) | subject to the constraint that Q does not exceed the number of degrees of freedom, i.e. nu
+exact         | (lindegren2012, Section 5.1.2) | should follow the chi-square distribution with [...] degrees of freedom.
+exact         | (lindegren2012, Section 5.1.2) | the number of astrometric parameters estimated.
+exact         | (lindegren2012, Section 5.1.2) | is estimated by counting the number of observations with
+exact         | (lindegren2012, Section 5.1.2) | This limit was empirically found to give a reasonable estimate of the actual number of out
+exact         | (lindegren2012, Section 5.1.2) | It is not possible to start by assuming [...] for all the observations, since we must take
+exact         | (lindegren2012, Section 5.1.2) | is calculated as half the intersextile range of the elements in
+exact         | (lindegren2012, Section 5.1.2) | Typically, four such iterations are found to be sufficient.

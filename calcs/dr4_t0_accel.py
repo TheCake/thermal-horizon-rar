@@ -12,25 +12,31 @@ Section 3), so it has to come from our own emulation of the released criteria.  
 the companions that carry 69% of the model's wobble variance (periods above 5.5 yr,
 separations below 0.2 arcsec; data/dr4_t0_signal.txt) the label DR4 can give is the
 acceleration solution.  This file holds that fit and its acceptance criteria as
-functions.  Most of the choices that the papers leave open are options here.  Three
-are not options yet.  The first is taking the excess noise and the weights from a
-six-parameter fit of the same observations (the procedure of aa62345, p. 15, read
-literally); it is owed with a regression against the present mode on stars for which
-neither mode finds excess noise (here: the scaling 'excess' equal to 1) or rejects an
-observation, where the two must give the same numbers.  The second is a limit of 5%
-on what is discarded as outliers in an acceleration solution: the data model of
-nss_acceleration_astro says that "up to 5% of these transits" may have been discarded
-(we read: of the CCD observations that its entry counts) and gives no rule for the 5%
-(the same sentence stood in the data model of DR3; see DR4-T0-READING.md, addition of
-2026-12-03, item 3).  The outlier rule of this script rejects whole transits.  The
-counting rule says whether such an option is computed.  The third is the published
-column astrometric_sigma5d_max.  Its five-dimensional form (with the time coverage T
-inside its scaling, for which, in our reading, the sources give 5.28 and 5.49076 yr)
-is not computed here.
-For ten-parameter solutions the data model gives the column as the longest principal
-axis of the nine-dimensional error ellipsoid, which this script computes with two
-scalings of its own, neither of them the printed one (see solve()).  The first and
-the third are owed before the counting rule.
+functions.  Most of the choices that the papers leave open are options here.  The
+first version of this file (2026-12-03, morning) owed two of them, and the second
+version (same day, afternoon) adds them.  The first is taking the excess noise and
+the weights from a six-parameter fit of the same observations (the procedure of
+aa62345, p. 15, read literally): option exnoise='six', with the regression that was
+owed (check 10c: on stars for which neither mode finds excess noise, here the scaling
+'excess' equal to 1, or rejects an observation, the two modes must give the same
+numbers; check 10e, added after the first run of the second version, runs the option
+on single stars with one transit to reject).  The second is the published column
+astrometric_sigma5d_max.  Its
+five-dimensional form has the time coverage T inside its scaling, for which the two DR4
+sources print different values (aa62345, p. 19: 5.28 yr; Doc 4.4.3.1: 5.49076 yr); it is
+computed with both.  For
+ten-parameter solutions the data model gives the column as the longest principal
+axis of the nine-dimensional error ellipsoid; it is computed with the printed scaling
+for the first five dimensions and with two scalings of our own for acceleration and
+jerk, for which none is printed (see sigma_max() and solve()).  The five-dimensional
+formula is checked on the published EDR3 values of the frozen stars (check 11a).
+One choice is still no option: a limit of 5% on what is discarded as outliers in an
+acceleration solution.  The data model of nss_acceleration_astro says that "up to 5%
+of these transits" may have been discarded (we read: of the CCD observations that
+its entry counts) and gives no rule for the 5% (the same sentence stood in the data
+model of DR3; see DR4-T0-READING.md, addition of 2026-12-03, item 3).  The outlier
+rule of this script rejects whole transits.  The counting rule says whether such an
+option is computed.
 
 What it does NOT do.  It is not run on the model's companions and it prints no
 detection efficiency.  The reason is the plan that was made public before the release
@@ -44,10 +50,20 @@ emulation as code and the floor as a number first, any efficiency after.  The co
 rule (PREREG-DR4-T0.md) is not written yet; population() below refuses to run until
 that file exists.  This file does not fix the values of its options either: the
 counting rule says which are computed.  What runs here are checks of the machinery
-whose pass conditions were written into this file before its first run: identity with an independent
-package where the two overlap, algebraic identities, single stars against the
-precision DR4 publishes, single stars with noise only, injected accelerations, and
-three hand-built cases.
+whose pass conditions were written into this file before the first run of each check:
+identity with an independent package where the two overlap, algebraic identities,
+single stars against the precision DR4 publishes, single stars with noise only,
+injected accelerations, three hand-built cases, and (second version) the two modes of
+the excess noise against each other and the formula of astrometric_sigma5d_max
+against the EDR3 values of the frozen stars.  The checks of the second version use
+single stars with noise (10e with one displaced transit), the published EDR3 values of
+the frozen stars (11a, 11c), and in check 10b accelerations and jerks drawn at random
+as in check 3 on half of its stars.  Check 10b prints, over all its 400 stars together,
+differences between two ways of computing the same number, the number of stars on
+which the outlier iteration downweights no transit, the transits rejected on those,
+and on how many stars the two modes of the excess noise agree about the acceptance of
+the five-parameter fit (with five parameters the two modes are one computation).  No
+share of accepted solutions is printed for a star with a signal.
 
 Sources (paper numbers as in DR4-T0-PAPERS.md; Doc = the DR4 documentation):
   * the model, the constants TA = 1.5 yr and TB = 2.0 yr, the significance (the larger
@@ -58,9 +74,14 @@ Sources (paper numbers as in DR4-T0-PAPERS.md; Doc = the DR4 documentation):
     fits the means of the transits, with the statistics evaluated on the means or on
     the single observations (option 'scale'), and by default it rejects no outliers
     (option 'outlier'; the rule of the astrometric solution is one of its values).
-    It puts no excess noise of a source into the weights of the fit; for the delivery
-    criteria of the astrometric solution it scales the covariance by max(1, chi2/nu)
-    on the CCD observations (the scaling 'excess');
+    The excess noise of a source is one number for all its CCD observations here, so
+    it does not change the fitted parameters.  For the delivery criteria of the
+    astrometric solution it scales the covariance (the scaling 'excess') by
+    max(1, chi2/nu) on the CCD observations of the fit itself (exnoise='own') or of a
+    six-parameter fit (exnoise='six'; the rejected transits are then those of the
+    six-parameter fit too).  The chi2 behind the goodness of fit takes the assumed
+    noise (gofnoise='assumed') or the assumed noise with that excess noise
+    (gofnoise='source');
   * that error model: aa62345, pp. 13-15 and equation C.17 (p. 45); 62 CCDs in the
     astrometric field, nine per transit and eight in CCD row 4 (p. 9); the data span
     and its gaps (p. 4, read from calcs/dr4_t0_scans.py so that the two scripts share
@@ -71,7 +92,18 @@ Sources (paper numbers as in DR4-T0-PAPERS.md; Doc = the DR4 documentation):
     folder of DR4 papers and was read at ar5iv.labs.arxiv.org/html/1112.4139 on
     2026-12-03 (the constants are checked below by the continuity they are said to
     give);
-  * the precision of single stars: Doc 4.6, Table 4.7 (page read 2026-12-03).
+  * the precision of single stars: Doc 4.6, Table 4.7 (page read 2026-12-03);
+  * astrometric_sigma5d_max: Doc 4.4.3.1 with its equation 4.127 (a six-parameter
+    solution is accepted with at least 8 visibility periods and a value below 50 mas)
+    and aa62345, p. 19 (its equation 42); the 100 mas of a delivered acceleration
+    solution: Doc 4.4.9 and Doc 11.2 (the input list of the binary pipeline).  The
+    formula itself: Lindegren et al. (2018, arXiv:1804.09366), Section 4.3, to which
+    aa62345 points.  The time coverage, the interval and the list of gaps of the EDR3
+    solution, used for the checks of section 11 only: Lindegren et al. (2021,
+    arXiv:2012.03380), Sections 2.2 and 4.4 and Table 1.  Neither paper is in the
+    folder of DR4 papers; both were read on 2026-12-03 in the renderings at
+    ar5iv.labs.arxiv.org (html/1804.09366 and html/2012.03380), not in the published
+    PDFs.
 
 What is not emulated in this block: the image criteria (multi-peak and blended
 transits, the harmonic amplitude of the image fit), the scaling of transit
@@ -84,7 +116,7 @@ checks need gaiamock 1.0.0, so the script is run inside Linux:
   python -I calcs/dr4_t0_accel.py [directory of the scanning-law files]
 Output: data/dr4_t0_accel.txt.  Exit status 1 if a check fails.
 """
-import ast, io, math, os, re, sys
+import ast, hashlib, io, math, os, re, sys
 import numpy as np
 from astropy.io import fits
 import healpy as hp
@@ -95,9 +127,16 @@ os.chdir(ROOT)
 SCAN = os.path.join(os.path.expanduser('~'), '.gaiamock', 'healpix_scans')
 OUT = 'data/dr4_t0_accel.txt'
 RULE = 'PREREG-DR4-T0.md'
+# SHA-256 of the first 248 lines of the output of the first version (commit cc1a617): all but its last
+# line, the count of checks.  Check 10a compares the same lines of every later run with it.
+V1_SHA = 'e1d70bd09c2f4ac45dd9bc711685daf6242185d1487b909ee562cbf5b0ab1036'
 LINES = []
 def P(s=''):
     print(s, flush=True); LINES.append(str(s))
+def fin(v):
+    """A largest difference that is not a number counts as infinite: max(x, nan) keeps x and would hide it."""
+    v = float(np.max(v))
+    return v if math.isfinite(v) else math.inf
 
 # ---------------------------------------------------------------------------------------
 # time spans (shared with calcs/dr4_t0_scans.py: its list of gaps is read from its text)
@@ -118,6 +157,25 @@ JD_REF = 2451545.0 + 17.5*365.25                                      # J2017.5
 TA, TB = 1.5, 2.0                                                     # yr; 216, p. 4
 WINDOWS = {'W528': (JD_AGIS0, JD_END), 'W514': (JD_NSS0, JD_END)}
 TCOL = 'ObservationTimeAtBarycentre[BarycentricJulianDateInTCB]'
+# EDR3, for the checks of section 11 only.  Table 1 of Lindegren et al. (2021): by its notes the gaps longer
+# than one revolution and some other events of relevance for the calibration model, start and end in
+# revolutions.  All 25 rows are taken as gaps here, the two refocus events (shorter than one revolution)
+# included.  The intervals of the astrometric solutions in revolutions: EDR3 (the same paper, Section 2.2),
+# DR2 (Lindegren et al. 2018, Section 2.1), DR4 (aa62345, p. 4).
+E3_GAPS = [(1220.400, 1225.200), (1316.490, 1389.113), (1443.800, 1444.200), (1653.800, 1660.000),
+           (1820.900, 1830.000), (2094.000, 2099.000), (2179.125, 2191.000), (2192.252, 2195.218),
+           (2238.000, 2242.000), (2322.300, 2401.559), (2405.967, 2408.643), (2408.935, 2409.968),
+           (2574.640, 2575.400), (2954.200, 2958.000), (3045.133, 3049.000), (3603.250, 3605.227),
+           (3646.800, 3650.000), (3663.700, 3667.000), (4074.210, 4076.063), (4112.463, 4180.000),
+           (4271.753, 4275.200), (4477.441, 4481.000), (4512.502, 4515.000), (4545.144, 4548.000),
+           (5078.547, 5080.600)]
+REV_E3, REV_DR2, REV_DR4 = (1192.13, 5230.09), (1192.13, 3750.56), (1389.11, 9100.29)
+_g3 = np.array(E3_GAPS)
+assert _g3.shape == (25, 2) and np.all(_g3[:, 1] > _g3[:, 0]) and np.all(_g3[1:, 0] >= _g3[:-1, 1])
+assert REV_E3[0] < _g3[0, 0] and _g3[-1, 1] < REV_E3[1]
+JD_E3A, JD_E3B = float(rev2jd(REV_E3[0])), float(rev2jd(REV_E3[1]))
+EDGES_E3 = rev2jd(_g3).ravel()
+JD_REF_E3 = 2451545.0 + 16.0*365.25                                   # J2016.0, the reference epoch of EDR3
 
 def nvp(t):
     return 0 if t.size == 0 else 1 + int((np.diff(t) >= 4.0).sum())
@@ -125,6 +183,9 @@ def nvp(t):
 # ---------------------------------------------------------------------------------------
 # the frozen sample (cut ladder of calcs/dr4_t0_sample.py, as copied in calcs/dr4_t0_scans.py)
 # ---------------------------------------------------------------------------------------
+E3_ERR = ('ra_error', 'dec_error', 'parallax_error', 'pmra_error', 'pmdec_error')
+E3_CORR = ('ra_dec_corr', 'ra_parallax_corr', 'ra_pmra_corr', 'ra_pmdec_corr', 'dec_parallax_corr', 'dec_pmra_corr',
+           'dec_pmdec_corr', 'parallax_pmra_corr', 'parallax_pmdec_corr', 'pmra_pmdec_corr')
 def load_sample():
     d = fits.open('data/edr3_binaries.fits.gz', memmap=False)[1].data
     plx1, plx2 = d['parallax1'], d['parallax2']
@@ -150,6 +211,11 @@ def load_sample():
     assert np.array_equal(S['ids'], np.concatenate([ref['source_id1'], ref['source_id2']]).astype(np.int64))
     assert all(np.isfinite(S[k]).all() for k in ('ra', 'dec', 'gmag', 'plx', 'pmra', 'pmdec'))
     S['pix'] = hp.ang2pix(64, np.radians(90.0 - S['dec']), np.radians(S['ra']), nest=False)
+    # the EDR3 astrometry of the same stars (section 11): uncertainties, the ten correlations in the order of
+    # the upper triangle, the published astrometric_sigma5d_max, and three counts
+    S['e3'] = dict(err=np.column_stack([both(k) for k in E3_ERR]), corr=np.column_stack([both(k) for k in E3_CORR]),
+                   sig5d=both('astrometric_sigma5d_max'), solved=both('astrometric_params_solved', int),
+                   amt=both('astrometric_matched_transits', int), vp=both('visibility_periods_used', int))
     return S
 
 # ---------------------------------------------------------------------------------------
@@ -182,6 +248,14 @@ def epochs(p, window='W528', gaps=True):
 
 def subset(ep, m):
     return {k: v[m] for k, v in ep.items()}
+
+def epochs_e3(p):
+    """The transits of pixel p in the interval of the astrometric solution of EDR3, the rows of its own
+    list of gaps removed; the time in years from J2016.0 (section 11 only)."""
+    t, psi, pf, row = scans(int(p))
+    m = (t >= JD_E3A) & (t <= JD_E3B) & ~in_gap(t, EDGES_E3)
+    jd = t[m]
+    return dict(jd=jd, t=(jd - JD_REF_E3)/365.25, psi=psi[m], pf=pf[m], row=row[m])
 
 # ---------------------------------------------------------------------------------------
 # noise per CCD observation and CCDs per transit
@@ -279,6 +353,26 @@ def quad2(p, C):
     """Squared significance of a two-vector with covariance C (the expression of 216, p. 4)."""
     return (p[0]**2*C[1, 1] + p[1]**2*C[0, 0] - 2*p[0]*p[1]*C[0, 1])/(C[0, 0]*C[1, 1] - C[0, 1]**2)
 
+# astrometric_sigma5d_max.  Lindegren et al. (2018), Section 4.3: the square root of the largest singular
+# value of the scaled 5 x 5 covariance matrix S C S, with S = diag(1, 1, sin xi, T/2, T/2), xi = 45 deg the
+# solar aspect angle and T the time coverage of the data used in the solution.  T for DR4: 'paper' = the
+# interval of the astrometric solution (aa62345, p. 3: 1927.8 days or 5.28 yr, the quantity its p. 19 puts
+# into the formula by name); 'doc' = the number that Doc 4.4.3.1 prints in the same sentence.
+SIN_XI = math.sin(math.radians(45.0))
+T_COVER = {'paper': (JD_END - JD_AGIS0)/365.25, 'doc': 5.49076}       # yr
+T_EDR3, T_DR2 = 2.76383, 1.75115                                      # yr; Lindegren et al. (2021), Section 4.4; (2018), Section 4.3
+def sigma_max(C, T, acc=()):
+    """Longest principal axis of the scaled error ellipsoid: the five astrometric parameters with the
+    printed scaling, further dimensions (acceleration, jerk) with the factors acc.  C may be a stack."""
+    S = np.array([1.0, 1.0, SIN_XI, 0.5*T, 0.5*T] + list(acc))
+    return np.sqrt(np.linalg.svd(np.asarray(C)*np.outer(S, S), compute_uv=False)[..., 0])
+def span_scale(T, form='dr4'):
+    """A scaling of our own for acceleration and jerk, for which none is printed: the displacement that a
+    unit of the parameter produces at half the time coverage from the reference epoch (what T/2 is for the
+    proper motion)."""
+    h = 0.5*T
+    return (abs(0.5*(h*h - TA*TA)), abs((h*h - TB*TB)*h/6.0)) if form == 'dr4' else (0.5*h*h, h**3/6.0)
+
 def lindegren_w(z):
     """Downweighting factor of Lindegren et al. (2012), equation 66."""
     z = np.abs(z); t = z - 2.0
@@ -288,25 +382,41 @@ assert abs(float(lindegren_w(3.0 - 1e-12)) - math.exp(-1.0)) < 2e-6
 assert abs((-2*1.773735 + 3*1.141615) + math.exp(-1.0)/3.0) < 2e-6
 W_CUT = 0.2                           # aa62345, p. 15: weights below 0.2 become 0 (|z| > 3 ln 5 = 4.83)
 
-def agis_outliers(A, y, st, n, kw=1.0, itmax=200):
+AGIS_RUN = {'calls': 0, 'most': 0}
+def agis_outliers(A, y, st, n, kw=1.0, kt2=0.0, itmax=200):
     """Outlier handling of the astrometric solution, emulated on transit means (st: scatter of one CCD
     observation; n: CCD observations per transit).  Iterate: fit with weights w/(st^2 + eps^2); excess
     noise eps from Q = nu (the condition as aa62345, p. 13, describes it), where nu counts the observations with
     w >= 0.2 minus the parameters; new weights from the residuals over sqrt(st^2 + eps^2).  Then the
     weights become 1 or 0 at 0.2.  Approximations: the residual of a transit mean stands for the residuals
-    of its CCD observations in the weights, and their scatter inside a transit enters Q by its expectation."""
+    of its CCD observations in the weights, and their scatter inside a transit enters Q by its expectation.
+    kt2 (second version): the squared noise of the transit means that y does not carry, in units of the
+    assumed one; it enters Q by its expectation too (0 where the noise is drawn into y).
+    The recipe is that of Lindegren et al. (2012), Section 5.1.2, to which aa62345, p. 15, refers for its
+    first step: Q is summed over all observations of the source with their downweighting factors (its
+    equations 61 to 63), and the degrees of freedom leave out the observations with a factor below 0.2.
+    So a downweighted transit still adds its weighted residual to Q, and the excess noise carries it.
+    Three differences from that paper: it weights single CCD observations, this function transit means
+    (the approximation above); it starts the factors from a robust scale of the first residuals (half
+    their intersextile range), this function from factors of 1; it says that four iterations are
+    typically sufficient, this function iterates until the factors stand still, and stops the run if
+    they do not within itmax passes (AGIS_RUN counts the calls and keeps the most passes of a call)."""
     k = A.shape[1]
     w, v = np.ones(len(y)), st*st
     for it in range(itmax):
         coef, _ = wls(A, y[:, None], np.sqrt(v/(n*np.maximum(w, 1e-12))))
         R = y - A @ coef[:, 0]
         nu = (n*(w >= W_CUT)).sum() - k
-        v_new = max(st*st, float((w*(n*R*R + (n - 1.0)*st*st*kw*kw)).sum()/nu))
+        assert nu > 0, "the outlier iteration has no degrees of freedom left"
+        v_new = max(st*st, float(((w*(n*R*R + (n - 1.0)*st*st*kw*kw)).sum() + kt2*st*st*(w.sum() - k))/nu))
         w_new = lindegren_w(R/math.sqrt(v_new))
         done = np.max(np.abs(w_new - w)) < 1e-10 and abs(v_new - v) < 1e-12*v
         w, v = w_new, v_new
         if done:
             break
+    assert done, "the outlier iteration did not settle within itmax passes"
+    AGIS_RUN['calls'] += 1
+    AGIS_RUN['most'] = max(AGIS_RUN['most'], it + 1)
     return w >= W_CUT, v - st*st, it + 1
 
 # The options.  Each key names a choice that the papers leave open or that our forecast cannot settle;
@@ -334,8 +444,26 @@ def agis_outliers(A, y, st, n, kw=1.0, itmax=200):
 #   outlier     'none' | 'agis'                         see agis_outliers
 #   plx_ceiling 0.5 | sqrt(0.5)                         mas; Doc 11.2.3 against 216, Appendix B
 #   within      'expected' | 'drawn'                    the chi2 inside the transits: its mean, or drawn
+# The two options of the second version (they stand last, and the first thirteen are N_OPT_V1):
+#   exnoise     'own' | 'six'                           from which fit the excess noise of the source and the
+#               rejected transits are taken: the fit itself, or a fit of five astrometric parameters and the
+#               constant column to the same transits (the three steps of aa62345, p. 15, read literally).
+#               The excess noise is one number per source here, so it does not change the fitted parameters;
+#               it scales the covariance for the delivery criteria (the scaling 'excess').  With
+#               outlier='none' it is max(1, chi2/nu) of the named fit with unit weights.  With
+#               outlier='agis', 'own' takes it from the final fit, after the weights have become 1 or 0, and
+#               'six' keeps the value of the iteration with continuous weights, as the third step says
+#               ('own' with the iteration's value is not offered).  'six' takes the scatter inside the
+#               transits by its expectation and refuses within='drawn'.
+#   gofnoise    'assumed' | 'source'                    the uncertainty behind the chi2 of the goodness of
+#               fit: the assumed noise, or the assumed noise with the excess noise of the source added.
+#               Under 'source' the scalings 'none' and 'excess' are the same, and the significance under
+#               'binned' and 'ccd' does not change.
 OPT0 = dict(curve='dr4_rse', nccd='af', k_transit=1.0, k_within=1.0, pc=True, form='dr4', scale='binned',
-            signif='max', gof='binned', evalwin='W514', outlier='none', plx_ceiling=0.5, within='expected')
+            signif='max', gof='binned', evalwin='W514', outlier='none', plx_ceiling=0.5, within='expected',
+            exnoise='own', gofnoise='assumed')
+N_OPT_V1 = 13
+assert list(OPT0)[N_OPT_V1:] == ['exnoise', 'gofnoise']
 
 def solve(ep, y, gmag, opt=None, npar=9, expected=False, rng=None, keep=None):
     """Fit npar astrometric parameters (5, 7 or 9, plus the constant column if opt['pc']) to along-scan
@@ -347,6 +475,9 @@ def solve(ep, y, gmag, opt=None, npar=9, expected=False, rng=None, keep=None):
         assert set(opt) <= set(OPT0), set(opt) - set(OPT0)
         o.update(opt)
     assert expected or o['k_transit'] == 1.0, "k_transit acts only with expected=True: draw the noise with the factor"
+    assert o['exnoise'] in ('own', 'six') and o['gofnoise'] in ('assumed', 'source')
+    six = o['exnoise'] == 'six'
+    assert not (six and o['within'] == 'drawn'), "exnoise='six' takes the scatter inside the transits by its expectation"
     y = np.asarray(y, dtype=float)
     one = y.ndim == 1
     Y = y[:, None] if one else y
@@ -357,12 +488,23 @@ def solve(ep, y, gmag, opt=None, npar=9, expected=False, rng=None, keep=None):
     A = design(ep, npar, o['form'], o['pc'])
     k = A.shape[1]
     use = np.ones(len(sig), dtype=bool) if keep is None else np.asarray(keep, dtype=bool).copy()
-    nrej = 0
+    kt2 = o['k_transit']**2 if expected else 0.0      # noise of the transit means that y does not carry
+    A0 = design(ep, 5, o['form'], o['pc']) if six else A      # the fit behind excess noise and weights
+    nrej, Sx6 = 0, None
     if o['outlier'] == 'agis':
         assert one, "the outlier emulation takes one realisation at a time"
-        good, _, _ = agis_outliers(A[use], Y[use, 0], st, n[use], o['k_within'])
+        good, e2, _ = agis_outliers(A0[use], Y[use, 0], st, n[use], o['k_within'], kt2)
         nrej = int((~good).sum())
+        if six:                                       # kept through the last step: aa62345, p. 15, step 3
+            Sx6 = np.array([1.0 + e2/(st*st)])
         use[np.flatnonzero(use)[~good]] = False
+    elif six:                                         # no weights to iterate: the condition Q = nu directly
+        k6 = A0.shape[1]
+        c6, _ = wls(A0[use], Y[use], sig[use])
+        N6, o6 = int(use.sum()), float(n[use].sum())
+        assert o6 > k6, "the six-parameter step has no degrees of freedom"
+        q6 = (((Y[use] - A0[use] @ c6)/sig[use, None])**2).sum(0) + kt2*(N6 - k6) + o['k_within']**2*(o6 - N6)
+        Sx6 = np.maximum(1.0, q6/(o6 - k6))
     coef, cov = wls(A[use], Y[use], sig[use])
     z = (Y - A @ coef)/sig[:, None]
     ev = (use & ep['in514']) if o['evalwin'] == 'W514' else use
@@ -380,14 +522,28 @@ def solve(ep, y, gmag, opt=None, npar=9, expected=False, rng=None, keep=None):
     nub, nuu, nuf = Ne - k, oe - k, of - k
     c2u, c2uf = c2e + we, c2f + wf                    # on CCD observations: evaluation window, fit window
     wh = lambda nu: (1.0 - 2.0/(9.0*nu))**3
-    sc = {'none': np.ones(K), 'binned': c2e/nub/wh(nub), 'ccd': c2u/nuu/wh(nuu),
-          'excess': np.maximum(1.0, c2uf/nuf)}
-    sc['binned_floor'], sc['ccd_floor'] = np.maximum(1.0, sc['binned']), np.maximum(1.0, sc['ccd'])
-    S, Sx = sc[o['scale']], sc['excess']
+    # Sx: the excess noise of the source as a factor on the assumed variance of every observation.  gx: the
+    # same factor where the chi2 of the goodness of fit is taken to hold it (gofnoise='source'), else 1; the
+    # scalings are factors on the covariance of the fit with the assumed noise, so they carry gx.
+    # Of the returned sums, chi2_b, chi2_u and bic are those of the goodness of fit and are divided by gx;
+    # chi2_fit is the plain sum over the fit window with the assumed noise and never is.
+    Sx = Sx6 if six else np.maximum(1.0, c2uf/nuf)
+    gx = Sx if o['gofnoise'] == 'source' else 1.0
+    c2e, c2u = c2e/gx, c2u/gx
+    sc = {'none': gx*np.ones(K), 'binned': gx*(c2e/nub/wh(nub)), 'ccd': gx*(c2u/nuu/wh(nuu)), 'excess': Sx}
+    sc['binned_floor'] = gx*np.maximum(1.0, c2e/nub/wh(nub))
+    sc['ccd_floor'] = gx*np.maximum(1.0, c2u/nuu/wh(nuu))
+    S = sc[o['scale']]
     r = dict(coef=coef, cov=cov, scales=sc, chi2_b=c2e, nu_b=nub, chi2_u=c2u, nu_u=nuu, chi2_fit=c2f,
              n_fit=Nf, n_eval=Ne, gof_b=f2(c2e, nub), gof_u=f2(c2u, nuu), vp=nvp(ep['jd'][use]), nrej=nrej,
-             use=use, bic=c2e + k*math.log(Ne), plx=coef[2], plx_err=np.sqrt(cov[2, 2]*S))
+             use=use, bic=c2e + k*math.log(Ne), plx=coef[2], plx_err=np.sqrt(cov[2, 2]*S), Sx=Sx)
     r['gof'] = r['gof_b'] if o['gof'] == 'binned' else r['gof_u']
+    if npar == 5:
+        # the acceptance of the main solution (Doc 4.4.3.1; aa62345, p. 19): at least 8 visibility periods
+        # and astrometric_sigma5d_max below 50 mas, under both readings of T.  The 5 x 5 block: the row and
+        # column of the constant column are left out, as the uncertainty of the pseudocolour is.
+        r['sig5d'] = {tc: sigma_max(cov[:5, :5], T)*np.sqrt(Sx) for tc, T in T_COVER.items()}
+        r['accept6'] = {tc: (r['vp'] >= 8) & (v < 50.0) for tc, v in r['sig5d'].items()}
     if npar >= 7:
         r['s7_raw2'] = quad2(coef[5:7], cov[5:7, 5:7])
     if npar >= 9:
@@ -400,14 +556,24 @@ def solve(ep, y, gmag, opt=None, npar=9, expected=False, rng=None, keep=None):
         # prints, S = diag(1, 1, sin 45 deg, T/2, T/2) with T the time coverage, is that of the
         # five-parameter matrix; none is printed for the acceleration and jerk dimensions.  Neither value
         # here is that formula: 'raw' takes the parameters in mas and years, 'scaled' multiplies each by
-        # the largest displacement its column produces on the fitted transits.  The printed S for the
-        # first five dimensions is owed as an option before the counting rule.
+        # the largest displacement its column produces on the fitted transits.  Second version: 'sig9d'
+        # has the printed S for the first five dimensions, under both readings of T, with two scalings
+        # of our own for the other four: 'unit' (mas and years) and 'span' (see span_scale).
         C9, D = cov[:9, :9], np.abs(A[use][:, :9]).max(0)
         r['ell_raw'] = math.sqrt(np.linalg.eigvalsh(C9)[-1])*np.sqrt(Sx)
         r['ell_scaled'] = math.sqrt(np.linalg.eigvalsh(C9*np.outer(D, D))[-1])*np.sqrt(Sx)
         base = (coef[2] > 0.5) & (gmag < 18) & (np.maximum(r['s7_raw2'], r['s9_raw2'])/Sx > 9.0) \
             & (r['vp'] > 11) & (coef[2]/np.sqrt(cov[2, 2]*Sx) > 20.0)
         r['deliver_raw'], r['deliver_scaled'] = base & (r['ell_raw'] < 100.0), base & (r['ell_scaled'] < 100.0)
+        # the two quantities the delivery criteria compare with 3 and with 20, and the ellipsoid's variants
+        r['sig_deliver'] = np.sqrt(np.maximum(r['s7_raw2'], r['s9_raw2'])/Sx)
+        r['plx_over_formal'] = coef[2]/np.sqrt(cov[2, 2]*Sx)
+        r['sig9d'] = {}
+        for tc, T in T_COVER.items():
+            sa, sj = span_scale(T, o['form'])
+            r['sig9d'][(tc, 'unit')] = sigma_max(C9, T, (1.0, 1.0, 1.0, 1.0))*np.sqrt(Sx)
+            r['sig9d'][(tc, 'span')] = sigma_max(C9, T, (sa, sa, sj, sj))*np.sqrt(Sx)
+        r['deliver9'] = {key: base & (v < 100.0) for key, v in r['sig9d'].items()}
         # the criteria of the binary pipeline (Doc 11.2.3, 11.2.4.2; 216, Appendix B)
         r['valid'] = (Ne > 11) & (r['gof'] < 25.0) & (r['plx']/r['plx_err'] > 20.0) & (r['signif'] > 5.0) \
             & (nub >= 20) & ((r['plx_err'] < o['plx_ceiling']) | (gmag >= 18))
@@ -417,6 +583,8 @@ def solve(ep, y, gmag, opt=None, npar=9, expected=False, rng=None, keep=None):
                 r[key] = v[:, 0]
             elif key == 'scales':
                 r[key] = {a: float(b[0]) for a, b in v.items()}
+            elif isinstance(v, dict):
+                r[key] = {a: (b[0].item() if isinstance(b, np.ndarray) and b.shape == (1,) else b) for a, b in v.items()}
             elif isinstance(v, np.ndarray) and v.shape == (1,):
                 r[key] = v[0].item()
     return r
@@ -463,7 +631,7 @@ def main():
     N = ids.size
     P(f"stars: {N} (ids equal to data/dr4_t0_ids.csv); fit window {JD_AGIS0:.4f} to {JD_END:.4f} "
       f"({(JD_END - JD_AGIS0)/365.25:.2f} yr), listed gaps removed; reference epoch J2017.5; TA = {TA}, TB = {TB} yr")
-    P("default options: " + ", ".join("%s=%s" % kv for kv in OPT0.items()))
+    P("default options: " + ", ".join("%s=%s" % kv for kv in list(OPT0.items())[:N_OPT_V1]))
     P("pass conditions were written into the script before its first run (our statement: the script enters the")
     P("repository together with this output, so the repository cannot show it); a failure is printed as a failure.")
     P("history: the first run (2026-12-03) stopped inside check 2, because the call to gaiamock used a keyword of a")
@@ -481,6 +649,56 @@ def main():
     P("'added after the third read' and 'added after the fourth read' were added after those reads.  None of the")
     P("additions changes a check.  No number that was printed before has changed and no condition has changed; the")
     P("script was run again each time to print the lines.")
+    h0 = len(LINES)
+    P("added in the second version (2026-12-03, afternoon), after the first version of this output was public (commit")
+    P("cc1a617): two options, exnoise=own and gofnoise=assumed by default (the values under which every number of")
+    P("sections 1 to 9 is computed as before), and sections 10 and 11 with their checks, whose pass conditions were")
+    P("written into the script before their first run (our statement again).  The arithmetic of one line of the outlier")
+    P("emulation was changed, with one new argument of its function (and one assertion was added: the iteration stops")
+    P("the run if it has no degrees of freedom left, which changes no number): where the noise enters chi2 by its mean")
+    P("(expected=True), the iteration now adds the expected noise of the transit means, which it had left out; no check")
+    P("of sections 1 to 9 runs that combination (7a and 7b reject no outliers, 7c draws its noise), and with drawn noise")
+    P("the added term is zero.  That the lines of the first version are unchanged is check 10a; the last line counts the")
+    P("new checks too.")
+    P("added after the first run of the second version (the same afternoon; that run printed 21 of 23 checks passed,")
+    P("4b and 4c failing as before, and is not in the repository): check 10e.  None of the checks 10b to 10d rejects a")
+    P("transit under exnoise='six' (10c says so of its own stars), so the path that takes the rejected transits from")
+    P("the six-parameter fit had run without a test.  10e is the case of 7c under that option, with its own random")
+    P("numbers.  Its pass condition was written before its first run (our statement).  The run that added it changed")
+    P("no other printed line except the last, the count of checks.")
+    P("added after the second run of the second version (the same afternoon; that run printed 22 of 24 checks passed,")
+    P("4b and 4c failing as before, and is not in the repository; two fresh readers then read its output and this")
+    P("script).  Changed in the text: the closing lines of check 10c, which had said that nothing is compared between")
+    P("the two modes on stars with a signal (part (v) of check 10b compares them there, in the five-parameter fit, in")
+    P("which they are one computation); the head of section 10; the text of check 10a, which now names every passage")
+    P("of this header that its hash leaves out; the lines under checks 10b and 10e, which say what those checks do not")
+    P("test; one sentence of the passage above (the change to the outlier emulation, worded more exactly).  Changed in")
+    P("the code: check 10d counts its rejected transits; and in checks 2, 3, 6, 8, 10b, 10c and 10d, which keep the")
+    P("largest of many differences, a difference that is not a number now counts as infinite (a running maximum would")
+    P("have dropped it).  No pass condition was changed, and no number that was printed before has changed.")
+    P("added after the third run of the second version (the evening of the same day; that run printed 22 of 24 checks")
+    P("passed, 4b and 4c failing as before, and is not in the repository; a third fresh reader then read its output,")
+    P("this script and the two records of the reading).  Changed in the text: the last sentence under check 10b, which")
+    P("had said that parts (iv) and (v) run on all 400 stars (part (iv) runs only on the stars on which the iteration")
+    P("downweights no transit; the check line had counted them all along); the sentence of the passage 'added in the")
+    P("second version' on the change to the outlier emulation, which had not named the assertion added with it; the")
+    P("text of check 10a, which names this passage too.  Changed in the code: check 1b also keeps the largest of many")
+    P("differences and now counts a difference that is not a number as infinite, like the seven checks named above")
+    P("(that list was not complete); check 10b counts the stars with a signal among those of its part (iv); the outlier")
+    P("emulation stops the run if its factors do not stand still within its limit of 200 passes (before, it would have")
+    P("returned the result of the last pass without a word), and the number of its calls and the most passes of a call")
+    P("are printed under check 10e.  No pass condition was changed, and no number that was printed before has changed.")
+    P("added after the fourth run of the second version (the same evening; that run printed 22 of 24 checks passed, 4b")
+    P("and 4c failing as before, and is not in the repository; a fourth fresh reader then checked the sentences changed")
+    P("after the third run against this script and that output).  Changed in the code: in check 10b the comparisons of")
+    P("parts (iii), (iv) and (v) had taken the larger of two to five differences with Python's own max before the guard")
+    P("saw the result, and that max drops a value that is not a number unless it stands first; each difference now")
+    P("passes the guard by itself (so the two passages above said too much of check 10b), and the reference value of the")
+    P("significance in part (i) is formed with a maximum that keeps such a value.  The noise-only runs behind checks 5")
+    P("and 8 now stop the run if a fit returns a value that is not a number: their tail shares are counted with a")
+    P("comparison, which such a value fails without a word.  Changed in the text: check 10a names this passage too.")
+    P("No pass condition was changed, and no number that was printed before has changed.")
+    h1 = len(LINES)
     import gaiamock
     cf = gaiamock.read_in_C_functions()
 
@@ -511,8 +729,8 @@ def main():
             out.append(gaiamock.predict_astrometry_binary_in_terms_of_a0(
                 ra[i], dec[i], 0.0, 0.0, 0.0, per, tp, ecc, Om, inc, om, a, gmag[i], 'dr4', cf))
         assert np.array_equal(out[0][0], out[1][0])
-        d = np.max(np.abs((np.asarray(out[1][3]) - np.asarray(out[0][3]))
-                          - orbit_al(np.asarray(out[1][0]), np.asarray(out[1][1]), per, tp, ecc, Om, inc, om, a0)))
+        d = fin(np.abs((np.asarray(out[1][3]) - np.asarray(out[0][3]))
+                       - orbit_al(np.asarray(out[1][0]), np.asarray(out[1][1]), per, tp, ecc, Om, inc, om, a0)))
         if d > worst:
             worst, wcase = d, (per, ecc, a0)
     check('1b', worst <= 1e-9, f"200 random orbits (30 d to 100 yr, e < 0.9, 0.1 to 100 mas): largest difference "
@@ -545,7 +763,7 @@ def main():
             return float(abs(a - b)/max(1.0, abs(b)))
         return float(abs(a - b)/abs(b))
     def note(key, v):
-        worst[key] = max(worst.get(key, 0.0), v)
+        worst[key] = max(worst.get(key, 0.0), fin(v))
     for j, i in enumerate(r2.choice(N, 200, replace=False)):
         ep = epochs(pix[i])
         sg = float(sigma_ccd(gmag[i], 'gm_edr3'))/math.sqrt(8.0)
@@ -595,12 +813,12 @@ def main():
         b = solve(ep, y, gmag[i], dict(form='taylor', evalwin='fit'))
         for key, va, vb in (('chi2', a['chi2_b'], b['chi2_b']), ('s7', a['s7'], b['s7']), ('s9', a['s9'], b['s9']),
                             ('parallax', a['plx'], b['plx']), ('parallax uncertainty', a['plx_err'], b['plx_err'])):
-            w3[key] = max(w3.get(key, 0.0), abs(va - vb)/abs(vb))
+            w3[key] = max(w3.get(key, 0.0), fin(abs(va - vb)/abs(vb)))
         ca, cb = a['coef'], b['coef']
         for key, va, vb in (('acceleration', ca[5:7], cb[5:7]), ('jerk', ca[7:9], cb[7:9]),
                             ('proper motion, mapped', ca[3:5] - ca[7:9]*TB*TB/6.0, cb[3:5]),
                             ('position, mapped', ca[0:2] - ca[5:7]*TA*TA/2.0, cb[0:2])):
-            w3[key] = max(w3.get(key, 0.0), float(np.max(np.abs(va - vb))/np.max(np.abs(vb))))
+            w3[key] = max(w3.get(key, 0.0), fin(np.max(np.abs(va - vb))/np.max(np.abs(vb))))
         cor = lambda C, p, q: abs(C[p, q])/math.sqrt(C[p, p]*C[q, q])
         cr.append([cor(b['cov'], 0, 5), cor(a['cov'], 0, 5), cor(b['cov'], 3, 7), cor(a['cov'], 3, 7)])
     cr = np.median(np.array(cr), axis=0)
@@ -832,6 +1050,7 @@ def main():
                     a[kk] += int((v[key]/v['scales'][mode] > cth*cth).sum())
         for key in ('gof', 'gofw', 's7', 's9', 'sb', 'nu'):
             acc[key] = np.concatenate(acc[key])
+            assert np.isfinite(acc[key]).all(), "a noise-only fit returned a value that is not a number"
         return acc
     runs = {(sub, pc): null_run(sub, pc) for sub in (0, 1) for pc in (True, False)}
     def tails(a):
@@ -882,7 +1101,7 @@ def main():
             + px*ep['pf'] + c0
         truth = np.r_[p0 + g*TA*TA/2.0, px, mu + jk*TB*TB/6.0, g, jk, c0]
         r = jerk_colour(ep, y, gmag[i], dict(evalwin='fit'))
-        w6 = max(w6, float(np.max(np.abs(r['coef'] - truth))))
+        w6 = max(w6, fin(np.max(np.abs(r['coef'] - truth))))
         sg = float(sigma_ccd(gmag[i]))/np.sqrt(n_ccd(ep['row']))
         rr = jerk_colour(ep, y[:, None] + sg[:, None]*r6.standard_normal((len(sg), 100)), gmag[i], dict(evalwin='fit'))
         sel = [5, 6, 7, 8, 2]
@@ -953,10 +1172,10 @@ def main():
         ta, tb = tails(runs[(0, pc)]), tails(runs[(1, pc)])
         for key in ta:
             d = (ta[key] - tb[key])/math.sqrt((ta[key]*(1 - ta[key]) + tb[key]*(1 - tb[key]))/n5)
-            worst8 = max(worst8, abs(d))
+            worst8 = max(worst8, fin(abs(d)))
         ga, gb = runs[(0, pc)]['gof'], runs[(1, pc)]['gof']
         d = (ga.mean() - gb.mean())/math.sqrt((ga.var() + gb.var())/n5)
-        worst8 = max(worst8, abs(d))
+        worst8 = max(worst8, fin(abs(d)))
     ok8 = worst8 <= 4.0
     check('8', ok8, f"the 16 tail shares and the two mean goodness-of-fit values differ between the two runs by at most "
           f"{worst8:.1f} sigma of their difference (condition: 4)")
@@ -972,6 +1191,361 @@ def main():
         locked = os.path.exists(os.path.join(ROOT, RULE))
     check('9', locked, "population() refuses to run while the counting rule does not exist")
 
+    P()
+    s10 = len(LINES)
+    v1 = hashlib.sha256(("\n".join(LINES[:h0] + LINES[h1:s10]) + "\n").encode('utf-8')).hexdigest()
+
+    # ---- 10. second version: the excess noise and the rejected transits from a six-parameter fit ----
+    P("10. Second version: the option exnoise='six' (the excess noise of the source and the rejected transits from a fit")
+    P("    of five astrometric parameters and the constant column, then the ten-parameter fit with them: the three")
+    P("    steps of aa62345, p. 15, read literally), the option gofnoise, and the new mode against the present one.")
+    P("    Single stars with noise (in 10e with one displaced transit); in 10b half of them also with an acceleration and")
+    P("    a jerk drawn as in section 3, for the algebra alone.  Nothing is run on the model's companions and no share of")
+    P("    accepted solutions is printed (10b prints on how many stars the two modes agree about the acceptance of the")
+    P("    five-parameter fit, not how many are accepted).")
+    check('10a', v1 == V1_SHA, f"the lines of the first version (everything above this section without the five passages of "
+          f"the header that begin 'added in the second version', 'added after the first run of the second version', "
+          f"'added after the second run of the second version', 'added after the third run of the second version' and "
+          f"'added after the fourth run of the second version'), "
+          f"{h0 + s10 - h1} lines: SHA-256 {v1[:16]}... against {V1_SHA[:16]}..., that of "
+          f"the first 248 lines of the output of commit cc1a617, all but its last line, the count of checks (condition: equal)")
+    def dv(a, b):                         # vectors: the largest difference over the largest element
+        a, b = np.asarray(a, dtype=float), np.asarray(b, dtype=float)
+        return float(np.max(np.abs(a - b))/np.max(np.abs(b)))
+    def dc(Ca, Cb):                       # covariances: element by element, in units of the two uncertainties
+        d = np.sqrt(np.diag(Cb))
+        return float(np.max(np.abs(Ca - Cb)/np.outer(d, d)))
+    def ds(a, b, gof=False):              # scalars (a goodness of fit can be near 0: never divided by less than 1)
+        return float(abs(a - b)/(max(1.0, abs(b)) if gof else abs(b)))
+    w10 = {}
+    def note10(key, *v):                  # each difference passes the guard by itself: max(x, nan) keeps x
+        w10[key] = max(w10.get(key, 0.0), *map(fin, v))
+    # 10b: the algebra of the two options against a literal computation
+    r10 = np.random.default_rng([SEED, 10, 1])
+    nflat = nflat_rej = n5same = nflat_sig = 0
+    for j, i in enumerate(r10.choice(N, 400, replace=False)):
+        ep = epochs(pix[i]); t = ep['t']; s, c = np.sin(ep['psi']), np.cos(ep['psi'])
+        st = float(sigma_ccd(gmag[i])); nn = n_ccd(ep['row']); sg = st/np.sqrt(nn)
+        y = single_star(ep, plx[i], pmra[i], pmdec[i]) + 2.0*sg*r10.standard_normal(len(t))
+        if j >= 200:
+            g, jk = r10.uniform(-5, 5, 2), r10.uniform(-2, 2, 2)
+            y = y + 0.5*t*t*(g[0]*s + g[1]*c) + t**3/6.0*(jk[0]*s + jk[1]*c)
+        # literal: six parameters, the excess noise from Q = nu, then ten parameters with the noise sqrt(st^2 Sl / n)
+        A6, A10 = design(ep, 5, 'dr4', True), design(ep, 9, 'dr4', True)
+        R6 = y - A6 @ np.linalg.lstsq(A6/sg[:, None], y/sg, rcond=None)[0]
+        q6 = float((nn*R6*R6).sum()/(st*st))
+        Sl = max(1.0, (q6 + (nn.sum() - len(t)))/(nn.sum() - 6.0))
+        cl, Cl = wls(A10, y[:, None], np.sqrt(st*st*Sl/nn))
+        cl = cl[:, 0]
+        a = jerk_colour(ep, y, gmag[i], dict(exnoise='six'))
+        b = jerk_colour(ep, y, gmag[i])                       # the present mode
+        # (i) the ten-parameter results of the new mode
+        note10('(i) parameters', dv(a['coef'], cl))
+        note10('(i) covariance with the excess noise', dc(a['cov']*a['Sx'], Cl))
+        note10('(i) significance of the delivery criterion', ds(a['sig_deliver'], math.sqrt(float(np.max(
+            [quad2(cl[5:7], Cl[5:7, 5:7]), quad2(cl[7:9], Cl[7:9, 7:9])])))))
+        note10('(i) parallax over its uncertainty', ds(a['plx_over_formal'], cl[2]/math.sqrt(Cl[2, 2])))
+        for tc, T in T_COVER.items():
+            sa, sj = span_scale(T)
+            for nm, acc in (('unit', (1.0, 1.0, 1.0, 1.0)), ('span', (sa, sa, sj, sj))):
+                Sd = np.diag([1.0, 1.0, SIN_XI, 0.5*T, 0.5*T] + list(acc))
+                note10('(i) longest axis of the nine-dimensional ellipsoid',
+                       ds(a['sig9d'][(tc, nm)], math.sqrt(np.linalg.eigvalsh(Sd @ Cl[:9, :9] @ Sd)[-1])))
+        # (ii) the excess noise itself, and its defining condition where there is any
+        note10('(ii) excess noise', ds(a['Sx'], Sl))
+        if a['Sx'] > 1.0:
+            note10('(ii) Q over nu with the excess noise, less 1', abs((q6 + nn.sum() - len(t))/a['Sx']/(nn.sum() - 6.0) - 1.0))
+        # (iii) gofnoise='source' against what its comment says, for both values of exnoise
+        for ex, bs in (('six', a), ('own', b)):
+            g1 = jerk_colour(ep, y, gmag[i], dict(exnoise=ex, gofnoise='source'))
+            n0 = jerk_colour(ep, y, gmag[i], dict(exnoise=ex, scale='none'))
+            g0 = jerk_colour(ep, y, gmag[i], dict(exnoise=ex, gofnoise='source', scale='none'))
+            note10('(iii) gofnoise: parameters and covariance', dv(g1['coef'], bs['coef']), dc(g1['cov'], bs['cov']))
+            note10('(iii) gofnoise: significance, parallax uncertainty (binned)',
+                   ds(g1['signif'], bs['signif']), ds(g1['plx_err'], bs['plx_err']))
+            note10('(iii) gofnoise: goodness of fit', ds(g1['gof'], f2(bs['chi2_b']/bs['Sx'], bs['nu_b']), gof=True))
+            note10('(iii) gofnoise: parallax uncertainty (none)', ds(g0['plx_err'], n0['plx_err']*math.sqrt(bs['Sx'])))
+        # (iv) the same excess noise through the iteration of agis_outliers, where it downweights no transit
+        if float(np.max(np.abs(R6)))/(st*math.sqrt(Sl)) <= 2.0:
+            nflat += 1
+            nflat_sig += j >= 200
+            ag = jerk_colour(ep, y, gmag[i], dict(exnoise='six', outlier='agis'))
+            nflat_rej += ag['nrej']
+            note10('(iv) through the iteration: excess noise, fit', ds(ag['Sx'], a['Sx']), dv(ag['coef'], a['coef']),
+                   dc(ag['cov'], a['cov']))
+        # (v) with five parameters the two modes are the same fit
+        f6, f5 = solve(ep, y, gmag[i], dict(exnoise='six'), npar=5), solve(ep, y, gmag[i], npar=5)
+        note10('(v) five parameters: excess noise, fit, sigma5d_max',
+               ds(f6['Sx'], f5['Sx']), dv(f6['coef'], f5['coef']), dc(f6['cov'], f5['cov']),
+               *(ds(f6['sig5d'][tc], f5['sig5d'][tc]) for tc in T_COVER))
+        n5same += f6['accept6'] == f5['accept6']
+    for key in sorted(w10):
+        P(f"     {key:60s} largest relative difference {w10[key]:.1e}")
+    check('10b', max(w10.values()) <= 1e-8 and nflat >= 100 and nflat_rej == 0 and n5same == 400,
+          f"400 stars, noise of twice the assumed scatter in the transit means, 200 of them with an acceleration and a jerk: "
+          f"largest relative difference of all {len(w10)} comparisons {max(w10.values()):.1e} (condition: at most 1e-8, the "
+          f"tolerance of check 2, since two arithmetic paths are compared); stars on which the iteration downweights no "
+          f"transit: {nflat} (condition: at least 100), transits rejected on them: {nflat_rej} (condition: none); the "
+          f"five-parameter acceptance equal in both modes on {n5same} of 400 (condition: all)")
+    P("     (i) to (v): (i) solve() with exnoise='six' against a fit written out by hand (six parameters by lstsq, the")
+    P("     excess noise from Q = nu, ten parameters with every variance multiplied by it); (ii) its excess noise; (iii)")
+    P("     gofnoise='source' against the statements of its option comment, for both values of exnoise; (iv) the direct")
+    P("     form against the iteration of the outlier emulation; (v) with five parameters 'six' and 'own' are one fit.")
+    P("     Two of the comparisons are no independent tests: '(ii) Q over nu' says the same as '(ii) excess noise' wherever")
+    P("     there is excess noise, and '(iii) parameters and covariance' compares two outputs of one line of the code.")
+    P("     The ten-parameter step of the fit written out by hand uses this script's own weighted least squares; its")
+    P("     six-parameter step does not.  Part (v) runs on all 400 stars, those with a signal included.  Part (iv) runs")
+    P(f"     only on the stars on which the iteration downweights no transit, the {nflat} of the check line; {nflat_sig} of them")
+    P("     carry a signal (the count says what part (iv) covers; it is no share of accepted or detected stars).")
+
+    # 10c: the regression of the new mode against the present one at the identity point
+    r10 = np.random.default_rng([SEED, 10, 2])
+    NUM = ('s7', 's9', 'signif', 'plx', 'plx_err', 'ell_raw', 'ell_scaled', 'sig_deliver', 'plx_over_formal',
+           'chi2_b', 'chi2_u', 'chi2_fit', 'bic', 'Sx')
+    FLG = ('valid', 'deliver_raw', 'deliver_scaled', 'deliver9', 'nrej', 'n_fit', 'n_eval', 'vp')
+    cat = {(False, False): 0, (True, False): 0, (False, True): 0, (True, True): 0}
+    nid = nidflag = nrejany = 0
+    wid, rsx = 0.0, []
+    for i in r10.choice(N, 2000, replace=False):
+        ep = epochs(pix[i])
+        sg = float(sigma_ccd(gmag[i]))/np.sqrt(n_ccd(ep['row']))
+        y = single_star(ep, plx[i], pmra[i], pmdec[i]) + sg*r10.standard_normal(len(sg))
+        a = jerk_colour(ep, y, gmag[i], dict(outlier='agis'))
+        b = jerk_colour(ep, y, gmag[i], dict(outlier='agis', exnoise='six'))
+        cat[(a['Sx'] > 1.0, b['Sx'] > 1.0)] += 1
+        nrejany += (a['nrej'] > 0) or (b['nrej'] > 0)
+        rsx.append(b['Sx']/a['Sx'])
+        if a['Sx'] == 1.0 and b['Sx'] == 1.0 and a['nrej'] == 0 and b['nrej'] == 0:
+            nid += 1
+            wid = max(wid, *map(fin, (
+                dv(b['coef'], a['coef']), dc(b['cov'], a['cov']), ds(b['gof'], a['gof'], gof=True),
+                *(ds(b[k], a[k]) for k in NUM), *(ds(b['scales'][k], a['scales'][k]) for k in a['scales']),
+                *(ds(b['sig9d'][k], a['sig9d'][k]) for k in a['sig9d']))))
+            nidflag += bool(np.array_equal(a['use'], b['use'])) and all(a[k] == b[k] for k in FLG)
+    rsx = np.array(rsx)
+    check('10c', nid >= 400 and wid <= 1e-12 and nidflag == nid,
+          f"2,000 single stars with noise as assumed, outlier=agis, exnoise 'own' against 'six'.  On the {nid} stars for "
+          f"which neither mode finds excess noise or rejects a transit (condition: at least 400): largest relative "
+          f"difference of parameters, covariance, goodness of fit, the {len(NUM)} other numbers, the scalings and the four "
+          f"ellipsoid axes {wid:.1e} (condition: at most 1e-12); the used transits and the {len(FLG)} flags and counts equal "
+          f"on {nidflag} (condition: all)")
+    P(f"     for information.  Excess noise found by neither mode: {cat[(False, False)]} stars; by the present mode alone: "
+      f"{cat[(True, False)]}; by 'six' alone: {cat[(False, True)]};")
+    P(f"     by both: {cat[(True, True)]}.  The variance factor of 'six' over that of the present mode: median "
+      f"{np.median(rsx):.4f}, from {rsx.min():.4f} to {rsx.max():.4f}.")
+    P(f"     Stars with a rejected transit in either mode: {nrejany}.  The emulation takes the weight of a transit from the")
+    P("     residual of its mean over the scatter of one CCD observation: the mean of nine observations would have to")
+    P("     lie 6 of its own standard deviations off to be downweighted and more than 14 to be rejected, so the second")
+    P("     condition of the identity point is empty on noise as assumed.  This comes from working on transit means:")
+    P("     the solution itself weights each CCD observation by its own residual.")
+    P("     What this check shows: the two modes are the same computation where they must be.  By the code this is an")
+    P("     identity: the modes differ only through the excess noise and the rejected transits, and the selection of the")
+    P("     stars fixes both (three of the compared items, the variance factor, the count of rejected transits and the")
+    P("     scaling 'excess', are equal by the selection itself).  The check confirms that nothing else in the fit depends")
+    P("     on the mode.  It does not show which reading is DR4's.  On stars with a signal the two modes are compared in")
+    P("     one place only, part (v) of check 10b: the five-parameter fit, in which they are one computation.")
+
+    # 10d: an injected excess noise is recovered
+    r10 = np.random.default_rng([SEED, 10, 3])
+    wexp, nrej6 = 0.0, 0
+    for i in r10.choice(N, 300, replace=False):
+        ep = epochs(pix[i]); nn = n_ccd(ep['row']); NN, on = len(nn), float(nn.sum())
+        y = single_star(ep, plx[i], pmra[i], pmdec[i])
+        for ex, kk in (('six', 6), ('own', 10)):
+            for out in ('none', 'agis'):
+                r = jerk_colour(ep, y, gmag[i], dict(exnoise=ex, outlier=out, k_transit=2.0), expected=True)
+                wexp = max(wexp, fin(abs((r['Sx'] - 1.0)/(3.0*(NN - kk)/(on - kk)) - 1.0)))
+                nrej6 += r['nrej'] if ex == 'six' else 0
+    rd = {k: [] for k in ('six', 'six, outlier=agis', 'own')}
+    nfloor = 0
+    for i in r10.choice(N, 2000, replace=False):
+        ep = epochs(pix[i]); nn = n_ccd(ep['row']); NN, on = len(nn), float(nn.sum())
+        sg = float(sigma_ccd(gmag[i]))/np.sqrt(nn)
+        y = single_star(ep, plx[i], pmra[i], pmdec[i]) + 2.0*sg*r10.standard_normal(NN)
+        r = jerk_colour(ep, y, gmag[i], dict(exnoise='six'))
+        nfloor += r['Sx'] == 1.0
+        rd['six'].append((r['Sx'] - 1.0)/(3.0*(NN - 6)/(on - 6)))
+        r = jerk_colour(ep, y, gmag[i], dict(exnoise='six', outlier='agis'))
+        nrej6 += r['nrej']
+        rd['six, outlier=agis'].append((r['Sx'] - 1.0)/(3.0*(NN - 6)/(on - 6)))
+        rd['own'].append((jerk_colour(ep, y, gmag[i])['Sx'] - 1.0)/(3.0*(NN - 10)/(on - 10)))
+    rd = {k: np.array(v) for k, v in rd.items()}
+    m6, se6 = float(rd['six'].mean()), float(rd['six'].std(ddof=1)/math.sqrt(len(rd['six'])))
+    check('10d', wexp <= 1e-9 and abs(m6 - 1.0) <= 4.0*se6,
+          f"a transit-mean noise of twice the assumed one, the scatter inside the transits as assumed: the variance factor "
+          f"less 1 should be 3 (N - k)/(n - k), N transits, n CCD observations, k = 6 parameters for 'six' and 10 for "
+          f"'own'.  With the noise entering by its mean (300 stars, both modes, with and without the outlier emulation): "
+          f"largest relative difference {wexp:.1e} (condition: at most 1e-9).  With the noise drawn (2,000 stars, "
+          f"exnoise='six'): mean of found over expected {m6:.4f} +- {se6:.4f} (condition: within 4 standard errors of 1)")
+    P(f"     for information, the same 2,000 stars and noise: found over expected, mean and standard deviation over the stars: "
+      + "; ".join(f"{k} {v.mean():.4f}, {v.std(ddof=1):.3f}" for k, v in rd.items()))
+    P(f"     (the variance factor of 'six' was at its floor of 1 for {nfloor} of the 2,000 stars; with outlier=agis a")
+    P("     downweighted transit lowers the factor, and the expectation above is that of unit weights)")
+    P(f"     Transits rejected under exnoise='six' in this check, both parts: {nrej6}.")
+
+    # 10e (added after the first run of the second version): exnoise='six' on a star with a rejected transit.
+    # 10b to 10d never reject one under 'six'.  The case of 7c, with its own random numbers: here the
+    # six-parameter iteration has to find the transit, and its excess noise is kept through the last step
+    r10 = np.random.default_rng([SEED, 10, 4])
+    e_ok, e_dev, e_dsx, e_sx = 0, 0.0, 0.0, []
+    t10e = r10.choice(br, min(300, br.size), replace=False)
+    for i in t10e:
+        ep = epochs(pix[i]); nn = n_ccd(ep['row'])
+        st = float(sigma_ccd(gmag[i])); sg = st/np.sqrt(nn)
+        y = single_star(ep, plx[i], pmra[i], pmdec[i]) + sg*r10.standard_normal(len(sg))
+        jbad = int(r10.integers(len(sg)))
+        y[jbad] += 10.0*st
+        r = jerk_colour(ep, y, gmag[i], dict(outlier='agis', exnoise='six'))
+        keep = np.ones(len(sg), dtype=bool); keep[jbad] = False
+        A6, A10 = design(ep, 5, 'dr4', True), design(ep, 9, 'dr4', True)
+        refc = np.linalg.lstsq(A10[keep]/sg[keep, None], y[keep]/sg[keep], rcond=None)[0]
+        dev = float(np.max(np.abs(r['coef'] - refc)))
+        # step 1 written out: six parameters, the continuous weights iterated from 1, the variance from Q = nu
+        w, v = np.ones(len(sg)), st*st
+        for _ in range(60):
+            sw = sg/np.sqrt(np.maximum(w, 1e-12))
+            R6 = y - A6 @ np.linalg.lstsq(A6/sw[:, None], y/sw, rcond=None)[0]
+            nu = float(nn[w >= W_CUT].sum()) - 6.0
+            v = max(st*st, float((w*(nn*R6*R6 + (nn - 1.0)*st*st)).sum())/nu)
+            w = lindegren_w(R6/math.sqrt(v))
+        dsx = abs(r['Sx']/(v/(st*st)) - 1.0)
+        alone = (r['nrej'] == 1) and (not r['use'][jbad]) and np.array_equal(w < W_CUT, ~keep)
+        e_ok += alone and dev <= 1e-9 and dsx <= 1e-8
+        if alone:
+            e_dev, e_dsx = max(e_dev, dev), max(e_dsx, dsx)
+        e_sx.append(r['Sx'])
+    ne = len(t10e)
+    check('10e', e_ok == ne, f"(added after the first run of the second version) one displaced transit as in 7c, now with "
+          f"outlier=agis and exnoise='six', so that the six-parameter fit has to find the transit: that transit and no "
+          f"other is removed, the ten parameters equal those of a fit without it (largest difference {e_dev:.1e}; "
+          f"condition: at most 1e-9, as in 7c), and the excess noise equals that of the first step written out by hand, "
+          f"six parameters with the continuous weights iterated from 1 (largest relative difference {e_dsx:.1e}; "
+          f"condition: at most 1e-8), on {e_ok} of {ne} test stars (condition: all)")
+    P(f"     for information: the variance factor on these stars: median {np.median(e_sx):.4f}, from {min(e_sx):.4f} to "
+      f"{max(e_sx):.4f}.  It is that of")
+    P("     the first step, in which the displaced transit still has a weight (below 0.2) and adds its weighted residual")
+    P("     to Q, while the degrees of freedom leave it out: the recipe of Lindegren et al. (2012), Section 5.1.2, to")
+    P("     which aa62345, p. 15, refers for that step (that paper starts the weights from a robust scale of the first")
+    P("     residuals, the emulation and the step written out by hand from weights of 1).  The step written out by hand")
+    P("     follows the same recipe, so this check tests that solve() keeps the value of the first step, not the recipe.")
+    P("     The third step of aa62345, p. 15, changes neither the excess noise nor the weights.  The present mode ('own')")
+    P("     takes its factor from the final fit, without the transit.  The two factors are not compared here.")
+    P(f"     The outlier emulation in this run (checks 7c and 10b to 10e): {AGIS_RUN['calls']} calls; in each the factors stood")
+    P(f"     still within the limit of 200 passes (the function stops the run otherwise); most passes of a call: {AGIS_RUN['most']}.")
+    n_agis = AGIS_RUN['calls']
+
+    # ---- 11. second version: astrometric_sigma5d_max ----
+    P()
+    P("11. Second version: the column astrometric_sigma5d_max as sigma_max() of this script.  Lindegren et al. (2018),")
+    P("    Section 4.3: the square root of the largest singular value of S C S, C the covariance of the five astrometric")
+    P("    parameters, S = diag(1, 1, sin 45 deg, T/2, T/2), T the time coverage of the data used in the solution.")
+    E3 = S['e3']
+    assert set(np.unique(E3['solved']).tolist()) <= {31, 95}
+    assert all(np.isfinite(E3[k]).all() for k in ('err', 'corr', 'sig5d')) and (E3['sig5d'] > 0).all()
+    iu = np.triu_indices(5, 1)
+    C5 = np.zeros((N, 5, 5))
+    C5[:, iu[0], iu[1]] = E3['corr']
+    C5 = (C5 + C5.transpose(0, 2, 1) + np.eye(5))*E3['err'][:, :, None]*E3['err'][:, None, :]
+    rat = sigma_max(C5, T_EDR3)/E3['sig5d']
+    d11 = np.abs(rat - 1.0)
+    check('11a', float(np.median(d11)) <= 1e-4 and float((d11 <= 1e-3).mean()) >= 0.99,
+          f"the formula on the published EDR3 uncertainties and correlations of the {N} stars, with the T that Lindegren "
+          f"et al. (2021, Section 4.4) print for EDR3 ({T_EDR3} yr), against the published column: median |ratio - 1| "
+          f"{np.median(d11):.1e} (condition: at most 1e-4); within 1e-3 for {100*(d11 <= 1e-3).mean():.2f}% of the stars "
+          f"(condition: at least 99%); largest {d11.max():.1e}")
+    fT = T_COVER['doc']/T_COVER['paper']
+    sens = np.log(sigma_max(C5, T_EDR3*fT)/sigma_max(C5, T_EDR3))/math.log(fT)
+    rat2 = sigma_max(C5, T_DR2)/E3['sig5d']
+    P("     for information.  By astrometric_params_solved: " + "; ".join(
+        f"{code}: {int((E3['solved'] == code).sum())} stars, median |ratio - 1| {np.median(d11[E3['solved'] == code]):.1e}"
+        for code in (31, 95) if (E3['solved'] == code).any()) + ".")
+    P(f"     With the T of DR2 ({T_DR2} yr) instead, the ratio to the published column has median {np.median(rat2):.4f}"
+      f" (from {rat2.min():.4f} to {rat2.max():.4f}): a wrong T shows.")
+    P(f"     The two readings of T for DR4 differ by {100*(fT - 1):.2f}% ({T_COVER['paper']:.5f} and {T_COVER['doc']} yr).  On these EDR3")
+    P(f"     covariances a T longer by that much changes the value by {100*(fT**np.median(sens) - 1):.2f}% in the median "
+      f"(d ln sigma / d ln T: median {np.median(sens):.3f}, from {sens.min():.3f} to {sens.max():.3f}).")
+    P("     The same recomputation from the errors and correlations of DR4's own table could therefore tell the two")
+    P("     readings apart, if it reproduces the column as closely as here.  That is a query for after the counting rule.")
+    P("     The printed T against the interval of the astrometric solution in revolutions over 1461 (four revolutions a")
+    P(f"     day, 365.25 days a year): DR2 ({REV_DR2[1]} - {REV_DR2[0]})/1461 = {(REV_DR2[1] - REV_DR2[0])/1461.0:.5f} yr, printed {T_DR2};")
+    P(f"     EDR3 ({REV_E3[1]} - {REV_E3[0]})/1461 = {(REV_E3[1] - REV_E3[0])/1461.0:.5f} yr, printed {T_EDR3}; DR4 ({REV_DR4[1]} - {REV_DR4[0]})/1461 = "
+      f"{(REV_DR4[1] - REV_DR4[0])/1461.0:.5f} yr,")
+    P("     which aa62345 gives as 5.28 yr and puts by its symbol into the sentence that states T (p. 19), while Doc 4.4.3.1")
+    P(f"     prints in the twin sentence T = {T_COVER['doc']} yr = {T_COVER['doc']*1461.0:.1f} revolutions = {T_COVER['doc']*365.25:.1f} days (aa62345: 5.49 yr of data collection).")
+
+    # 11b: every star of the sample under every variant
+    s5 = {tc: np.zeros(N) for tc in T_COVER}
+    s9 = {(tc, nm): np.zeros(N) for tc in T_COVER for nm in ('unit', 'span')}
+    for i in range(N):
+        ep = epochs(pix[i])
+        sg = float(sigma_ccd(gmag[i]))/np.sqrt(n_ccd(ep['row']))
+        Ca, Cb = covar(design(ep, 5, 'dr4', True), sg)[:5, :5], covar(design(ep, 9, 'dr4', True), sg)[:9, :9]
+        for tc, T in T_COVER.items():
+            sa, sj = span_scale(T)
+            s5[tc][i] = sigma_max(Ca, T)
+            s9[(tc, 'unit')][i] = sigma_max(Cb, T, (1.0, 1.0, 1.0, 1.0))
+            s9[(tc, 'span')][i] = sigma_max(Cb, T, (sa, sa, sj, sj))
+    ok5d = all(bool((v < 50.0).all()) for v in s5.values()) and bool((cnt[:, 1] >= 8).all())
+    ok9d = all(bool((v < 100.0).all()) for v in s9.values())
+    check('11b', ok5d and ok9d, f"single stars, forecast scans, default noise, no excess noise, all {N} stars: the "
+          f"five-dimensional value below 50 mas with at least 8 visibility periods (the acceptance of the six-parameter "
+          f"solution, Doc 4.4.3.1), and the nine-dimensional value below 100 mas (the delivery criterion, Doc 4.4.9), "
+          f"under both T and both of our scalings for acceleration and jerk (condition: every star, every variant)")
+    P("     median and largest value over the stars, mas (T = 'paper': the interval of the astrometric solution; 'doc': the")
+    P("     number of Doc 4.4.3.1; 'unit': acceleration and jerk in mas and years; 'span': see span_scale in the script):")
+    for tc in T_COVER:
+        P(f"       five dimensions, T {tc:5s}:        median {np.median(s5[tc]):.4f}, largest {s5[tc].max():.4f}")
+    for key, v in s9.items():
+        P(f"       nine dimensions, T {key[0]:5s}, {key[1]:4s}:  median {np.median(v):.4f}, largest {v.max():.4f}")
+    vmax = max(float(v.max()) for v in s9.values())
+    P(f"     smallest number of forecast visibility periods: {int(cnt[:, 1].min())}.  The excess noise multiplies these values by the")
+    P(f"     square root of its variance factor; the largest nine-dimensional value reaches 100 mas at a factor of {(100.0/vmax)**2:.1e}.")
+    P("     Which T and which scaling of acceleration and jerk DR4 used stays an option; under each of them the")
+    P("     criterion does not bind for a single star of this sample.")
+
+    # 11c: the geometry of the forecast against the published EDR3 values (band chosen before the run)
+    BINS = [(0, 11), (11, 13), (13, 15), (15, 17), (17, 30)]              # the first block's bins
+    fn3, fv3, pe3, rr3 = np.zeros(N), np.zeros(N), np.full(N, np.nan), np.full(N, np.nan)
+    for i in range(N):
+        e = epochs_e3(pix[i])
+        fn3[i], fv3[i] = len(e['jd']), nvp(e['jd'])
+        if fn3[i] < 8:
+            continue
+        sg = float(sigma_ccd(gmag[i], 'gm_edr3'))/np.sqrt(n_ccd(e['row']))
+        try:
+            C = covar(design(e, 5, 'dr4', bool(E3['solved'][i] == 95)), sg)
+        except np.linalg.LinAlgError:
+            continue
+        pe3[i] = math.sqrt(C[2, 2])
+        rr3[i] = float(sigma_max(C[:5, :5], T_EDR3))/pe3[i]
+    x3 = rr3/(E3['sig5d']/E3['err'][:, 2])
+    nskip = int(np.isnan(x3).sum())
+    med3, in3 = float(np.nanmedian(x3)), float((np.abs(x3 - 1.0) <= 0.10).sum())/N
+    check('11c', 0.95 <= med3 <= 1.05 and in3 >= 0.68,
+          f"astrometric_sigma5d_max over the parallax uncertainty, which does not depend on the level of the noise: "
+          f"emulated for EDR3 (forecast scans in the interval of its astrometric solution, its own table of gaps, five "
+          f"parameters and the constant column where astrometric_params_solved = 95) over published: median "
+          f"{med3:.4f} (condition: 0.95 to 1.05); within 0.90 to 1.10 for {100*in3:.1f}% of all {N} stars (condition: "
+          f"at least 68%; {nskip} stars without an emulated value count as outside)")
+    P("     for information, medians in the first block's five magnitude bins.  The forecast here is a third variant")
+    P(f"     beside the two of section 4: the interval of EDR3's own astrometric solution (revolutions {REV_E3[0]} to")
+    P(f"     {REV_E3[1]}) without the {len(E3_GAPS)} rows of Table 1 of Lindegren et al. (2021), all of them taken as gaps, which the")
+    P("     table's notes do not say of every row (they list gaps longer than one revolution and some other events).")
+    P("       G            stars   matched transits   visibility periods   parallax uncertainty   sigma5d_max / parallax unc.")
+    P("                            EDR3 / forecast    EDR3 / forecast      EDR3 / emulated        emulated / EDR3")
+    for lo, hi in BINS:
+        m = (gmag >= lo) & (gmag < hi) & (fn3 > 0)
+        P(f"       {('up to %d' % hi) if lo == 0 else ('above %d' % lo) if hi == 30 else ('%d to %d' % (lo, hi)):9s}  {int(m.sum()):6d}"
+          f"   {np.median(E3['amt'][m]/fn3[m]):8.3f}           {np.median(E3['vp'][m]/fv3[m]):8.3f}"
+          f"             {np.nanmedian(E3['err'][m, 2]/pe3[m]):8.3f}               {np.nanmedian(x3[m]):8.3f}")
+    P("     The column of the transits is astrometric_matched_transits.  The data model of DR3 for gaia_source (page read")
+    P("     2026-12-03) defines it as the number of field-of-view transits matched to the source, counting only those")
+    P("     with CCD observations actually used in the astrometric solution (paraphrased).  The table read here is")
+    P("     EDR3's; aa62345 gives the astrometric solution of DR3 the 2.76 yr that Lindegren et al. (2021) give EDR3's.")
+    P("     The emulated parallax uncertainty uses gaiamock's EDR3 scatter of a CCD observation and no excess noise;")
+    P("     its ratio is not part of the check.")
+
+    assert AGIS_RUN['calls'] == n_agis, "the outlier emulation was called after its count was printed"
     P()
     npass = sum(ok for _, ok in CHECKS)
     P(f"checks passed: {npass} of {len(CHECKS)}" + ("" if npass == len(CHECKS) else

@@ -23,6 +23,54 @@ the subject of one sentence of aa62345, p. 14, is given).  Passages marked 'adde
 'added after the third read' and 'added after the fourth read' were added after those reads.  None of the
 additions changes a check.  No number that was printed before has changed and no condition has changed; the
 script was run again each time to print the lines.
+added in the second version (2026-12-03, afternoon), after the first version of this output was public (commit
+cc1a617): two options, exnoise=own and gofnoise=assumed by default (the values under which every number of
+sections 1 to 9 is computed as before), and sections 10 and 11 with their checks, whose pass conditions were
+written into the script before their first run (our statement again).  The arithmetic of one line of the outlier
+emulation was changed, with one new argument of its function (and one assertion was added: the iteration stops
+the run if it has no degrees of freedom left, which changes no number): where the noise enters chi2 by its mean
+(expected=True), the iteration now adds the expected noise of the transit means, which it had left out; no check
+of sections 1 to 9 runs that combination (7a and 7b reject no outliers, 7c draws its noise), and with drawn noise
+the added term is zero.  That the lines of the first version are unchanged is check 10a; the last line counts the
+new checks too.
+added after the first run of the second version (the same afternoon; that run printed 21 of 23 checks passed,
+4b and 4c failing as before, and is not in the repository): check 10e.  None of the checks 10b to 10d rejects a
+transit under exnoise='six' (10c says so of its own stars), so the path that takes the rejected transits from
+the six-parameter fit had run without a test.  10e is the case of 7c under that option, with its own random
+numbers.  Its pass condition was written before its first run (our statement).  The run that added it changed
+no other printed line except the last, the count of checks.
+added after the second run of the second version (the same afternoon; that run printed 22 of 24 checks passed,
+4b and 4c failing as before, and is not in the repository; two fresh readers then read its output and this
+script).  Changed in the text: the closing lines of check 10c, which had said that nothing is compared between
+the two modes on stars with a signal (part (v) of check 10b compares them there, in the five-parameter fit, in
+which they are one computation); the head of section 10; the text of check 10a, which now names every passage
+of this header that its hash leaves out; the lines under checks 10b and 10e, which say what those checks do not
+test; one sentence of the passage above (the change to the outlier emulation, worded more exactly).  Changed in
+the code: check 10d counts its rejected transits; and in checks 2, 3, 6, 8, 10b, 10c and 10d, which keep the
+largest of many differences, a difference that is not a number now counts as infinite (a running maximum would
+have dropped it).  No pass condition was changed, and no number that was printed before has changed.
+added after the third run of the second version (the evening of the same day; that run printed 22 of 24 checks
+passed, 4b and 4c failing as before, and is not in the repository; a third fresh reader then read its output,
+this script and the two records of the reading).  Changed in the text: the last sentence under check 10b, which
+had said that parts (iv) and (v) run on all 400 stars (part (iv) runs only on the stars on which the iteration
+downweights no transit; the check line had counted them all along); the sentence of the passage 'added in the
+second version' on the change to the outlier emulation, which had not named the assertion added with it; the
+text of check 10a, which names this passage too.  Changed in the code: check 1b also keeps the largest of many
+differences and now counts a difference that is not a number as infinite, like the seven checks named above
+(that list was not complete); check 10b counts the stars with a signal among those of its part (iv); the outlier
+emulation stops the run if its factors do not stand still within its limit of 200 passes (before, it would have
+returned the result of the last pass without a word), and the number of its calls and the most passes of a call
+are printed under check 10e.  No pass condition was changed, and no number that was printed before has changed.
+added after the fourth run of the second version (the same evening; that run printed 22 of 24 checks passed, 4b
+and 4c failing as before, and is not in the repository; a fourth fresh reader then checked the sentences changed
+after the third run against this script and that output).  Changed in the code: in check 10b the comparisons of
+parts (iii), (iv) and (v) had taken the larger of two to five differences with Python's own max before the guard
+saw the result, and that max drops a value that is not a number unless it stands first; each difference now
+passes the guard by itself (so the two passages above said too much of check 10b), and the reference value of the
+significance in part (i) is formed with a maximum that keeps such a value.  The noise-only runs behind checks 5
+and 8 now stop the run if a fit returns a value that is not a number: their tail shares are counted with a
+comparison, which such a value fails without a word.  Changed in the text: check 10a names this passage too.
+No pass condition was changed, and no number that was printed before has changed.
 
 1. Inputs: the scan loader and the orbit signal against gaiamock 1.0.0, the counts against data/dr4_t0_scans.csv
   [pass] check 1a: 200 random stars, gaiamock's own time span: times, scan angles and parallax factors identical for 200 of 200 (condition: all)
@@ -246,4 +294,114 @@ script was run again each time to print the lines.
 
   [pass] check 9: population() refuses to run while the counting rule does not exist
 
-checks passed: 14 of 16; FAILED: 4b, 4c
+10. Second version: the option exnoise='six' (the excess noise of the source and the rejected transits from a fit
+    of five astrometric parameters and the constant column, then the ten-parameter fit with them: the three
+    steps of aa62345, p. 15, read literally), the option gofnoise, and the new mode against the present one.
+    Single stars with noise (in 10e with one displaced transit); in 10b half of them also with an acceleration and
+    a jerk drawn as in section 3, for the algebra alone.  Nothing is run on the model's companions and no share of
+    accepted solutions is printed (10b prints on how many stars the two modes agree about the acceptance of the
+    five-parameter fit, not how many are accepted).
+  [pass] check 10a: the lines of the first version (everything above this section without the five passages of the header that begin 'added in the second version', 'added after the first run of the second version', 'added after the second run of the second version', 'added after the third run of the second version' and 'added after the fourth run of the second version'), 248 lines: SHA-256 e1d70bd09c2f4ac4... against e1d70bd09c2f4ac4..., that of the first 248 lines of the output of commit cc1a617, all but its last line, the count of checks (condition: equal)
+     (i) covariance with the excess noise                         largest relative difference 1.1e-13
+     (i) longest axis of the nine-dimensional ellipsoid           largest relative difference 5.4e-14
+     (i) parallax over its uncertainty                            largest relative difference 5.4e-14
+     (i) parameters                                               largest relative difference 1.5e-15
+     (i) significance of the delivery criterion                   largest relative difference 7.0e-12
+     (ii) Q over nu with the excess noise, less 1                 largest relative difference 1.1e-13
+     (ii) excess noise                                            largest relative difference 1.1e-13
+     (iii) gofnoise: goodness of fit                              largest relative difference 6.2e-16
+     (iii) gofnoise: parallax uncertainty (none)                  largest relative difference 2.6e-16
+     (iii) gofnoise: parameters and covariance                    largest relative difference 0.0e+00
+     (iii) gofnoise: significance, parallax uncertainty (binned)  largest relative difference 3.1e-16
+     (iv) through the iteration: excess noise, fit                largest relative difference 1.5e-13
+     (v) five parameters: excess noise, fit, sigma5d_max          largest relative difference 0.0e+00
+  [pass] check 10b: 400 stars, noise of twice the assumed scatter in the transit means, 200 of them with an acceleration and a jerk: largest relative difference of all 13 comparisons 7.0e-12 (condition: at most 1e-8, the tolerance of check 2, since two arithmetic paths are compared); stars on which the iteration downweights no transit: 197 (condition: at least 100), transits rejected on them: 0 (condition: none); the five-parameter acceptance equal in both modes on 400 of 400 (condition: all)
+     (i) to (v): (i) solve() with exnoise='six' against a fit written out by hand (six parameters by lstsq, the
+     excess noise from Q = nu, ten parameters with every variance multiplied by it); (ii) its excess noise; (iii)
+     gofnoise='source' against the statements of its option comment, for both values of exnoise; (iv) the direct
+     form against the iteration of the outlier emulation; (v) with five parameters 'six' and 'own' are one fit.
+     Two of the comparisons are no independent tests: '(ii) Q over nu' says the same as '(ii) excess noise' wherever
+     there is excess noise, and '(iii) parameters and covariance' compares two outputs of one line of the code.
+     The ten-parameter step of the fit written out by hand uses this script's own weighted least squares; its
+     six-parameter step does not.  Part (v) runs on all 400 stars, those with a signal included.  Part (iv) runs
+     only on the stars on which the iteration downweights no transit, the 197 of the check line; 5 of them
+     carry a signal (the count says what part (iv) covers; it is no share of accepted or detected stars).
+  [pass] check 10c: 2,000 single stars with noise as assumed, outlier=agis, exnoise 'own' against 'six'.  On the 1007 stars for which neither mode finds excess noise or rejects a transit (condition: at least 400): largest relative difference of parameters, covariance, goodness of fit, the 14 other numbers, the scalings and the four ellipsoid axes 0.0e+00 (condition: at most 1e-12); the used transits and the 8 flags and counts equal on 1007 (condition: all)
+     for information.  Excess noise found by neither mode: 1007 stars; by the present mode alone: 65; by 'six' alone: 49;
+     by both: 879.  The variance factor of 'six' over that of the present mode: median 1.0000, from 0.9909 to 1.0320.
+     Stars with a rejected transit in either mode: 0.  The emulation takes the weight of a transit from the
+     residual of its mean over the scatter of one CCD observation: the mean of nine observations would have to
+     lie 6 of its own standard deviations off to be downweighted and more than 14 to be rejected, so the second
+     condition of the identity point is empty on noise as assumed.  This comes from working on transit means:
+     the solution itself weights each CCD observation by its own residual.
+     What this check shows: the two modes are the same computation where they must be.  By the code this is an
+     identity: the modes differ only through the excess noise and the rejected transits, and the selection of the
+     stars fixes both (three of the compared items, the variance factor, the count of rejected transits and the
+     scaling 'excess', are equal by the selection itself).  The check confirms that nothing else in the fit depends
+     on the mode.  It does not show which reading is DR4's.  On stars with a signal the two modes are compared in
+     one place only, part (v) of check 10b: the five-parameter fit, in which they are one computation.
+  [pass] check 10d: a transit-mean noise of twice the assumed one, the scatter inside the transits as assumed: the variance factor less 1 should be 3 (N - k)/(n - k), N transits, n CCD observations, k = 6 parameters for 'six' and 10 for 'own'.  With the noise entering by its mean (300 stars, both modes, with and without the outlier emulation): largest relative difference 2.2e-15 (condition: at most 1e-9).  With the noise drawn (2,000 stars, exnoise='six'): mean of found over expected 0.9972 +- 0.0049 (condition: within 4 standard errors of 1)
+     for information, the same 2,000 stars and noise: found over expected, mean and standard deviation over the stars: six 0.9972, 0.221; six, outlier=agis 0.9967, 0.220; own 0.9963, 0.226
+     (the variance factor of 'six' was at its floor of 1 for 0 of the 2,000 stars; with outlier=agis a
+     downweighted transit lowers the factor, and the expectation above is that of unit weights)
+     Transits rejected under exnoise='six' in this check, both parts: 0.
+  [pass] check 10e: (added after the first run of the second version) one displaced transit as in 7c, now with outlier=agis and exnoise='six', so that the six-parameter fit has to find the transit: that transit and no other is removed, the ten parameters equal those of a fit without it (largest difference 5.6e-13; condition: at most 1e-9, as in 7c), and the excess noise equals that of the first step written out by hand, six parameters with the continuous weights iterated from 1 (largest relative difference 2.1e-13; condition: at most 1e-8), on 300 of 300 test stars (condition: all)
+     for information: the variance factor on these stars: median 1.0471, from 1.0000 to 1.1465.  It is that of
+     the first step, in which the displaced transit still has a weight (below 0.2) and adds its weighted residual
+     to Q, while the degrees of freedom leave it out: the recipe of Lindegren et al. (2012), Section 5.1.2, to
+     which aa62345, p. 15, refers for that step (that paper starts the weights from a robust scale of the first
+     residuals, the emulation and the step written out by hand from weights of 1).  The step written out by hand
+     follows the same recipe, so this check tests that solve() keeps the value of the first step, not the recipe.
+     The third step of aa62345, p. 15, changes neither the excess noise nor the weights.  The present mode ('own')
+     takes its factor from the final fit, without the transit.  The two factors are not compared here.
+     The outlier emulation in this run (checks 7c and 10b to 10e): 7397 calls; in each the factors stood
+     still within the limit of 200 passes (the function stops the run otherwise); most passes of a call: 39.
+
+11. Second version: the column astrometric_sigma5d_max as sigma_max() of this script.  Lindegren et al. (2018),
+    Section 4.3: the square root of the largest singular value of S C S, C the covariance of the five astrometric
+    parameters, S = diag(1, 1, sin 45 deg, T/2, T/2), T the time coverage of the data used in the solution.
+  [pass] check 11a: the formula on the published EDR3 uncertainties and correlations of the 28142 stars, with the T that Lindegren et al. (2021, Section 4.4) print for EDR3 (2.76383 yr), against the published column: median |ratio - 1| 6.7e-07 (condition: at most 1e-4); within 1e-3 for 100.00% of the stars (condition: at least 99%); largest 1.4e-03
+     for information.  By astrometric_params_solved: 31: 26567 stars, median |ratio - 1| 6.7e-07; 95: 1575 stars, median |ratio - 1| 6.5e-06.
+     With the T of DR2 (1.75115 yr) instead, the ratio to the published column has median 0.6713 (from 0.6336 to 0.9684): a wrong T shows.
+     The two readings of T for DR4 differ by 4.03% (5.27802 and 5.49076 yr).  On these EDR3
+     covariances a T longer by that much changes the value by 3.88% in the median (d ln sigma / d ln T: median 0.963, from 0.301 to 1.000).
+     The same recomputation from the errors and correlations of DR4's own table could therefore tell the two
+     readings apart, if it reproduces the column as closely as here.  That is a query for after the counting rule.
+     The printed T against the interval of the astrometric solution in revolutions over 1461 (four revolutions a
+     day, 365.25 days a year): DR2 (3750.56 - 1192.13)/1461 = 1.75115 yr, printed 1.75115;
+     EDR3 (5230.09 - 1192.13)/1461 = 2.76383 yr, printed 2.76383; DR4 (9100.29 - 1389.11)/1461 = 5.27802 yr,
+     which aa62345 gives as 5.28 yr and puts by its symbol into the sentence that states T (p. 19), while Doc 4.4.3.1
+     prints in the twin sentence T = 5.49076 yr = 8022.0 revolutions = 2005.5 days (aa62345: 5.49 yr of data collection).
+  [pass] check 11b: single stars, forecast scans, default noise, no excess noise, all 28142 stars: the five-dimensional value below 50 mas with at least 8 visibility periods (the acceptance of the six-parameter solution, Doc 4.4.3.1), and the nine-dimensional value below 100 mas (the delivery criterion, Doc 4.4.9), under both T and both of our scalings for acceleration and jerk (condition: every star, every variant)
+     median and largest value over the stars, mas (T = 'paper': the interval of the astrometric solution; 'doc': the
+     number of Doc 4.4.3.1; 'unit': acceleration and jerk in mas and years; 'span': see span_scale in the script):
+       five dimensions, T paper:        median 0.0149, largest 0.1141
+       five dimensions, T doc  :        median 0.0155, largest 0.1185
+       nine dimensions, T paper, unit:  median 0.0205, largest 0.2080
+       nine dimensions, T paper, span:  median 0.0271, largest 0.2734
+       nine dimensions, T doc  , unit:  median 0.0206, largest 0.2126
+       nine dimensions, T doc  , span:  median 0.0330, largest 0.3139
+     smallest number of forecast visibility periods: 23.  The excess noise multiplies these values by the
+     square root of its variance factor; the largest nine-dimensional value reaches 100 mas at a factor of 1.0e+05.
+     Which T and which scaling of acceleration and jerk DR4 used stays an option; under each of them the
+     criterion does not bind for a single star of this sample.
+  [pass] check 11c: astrometric_sigma5d_max over the parallax uncertainty, which does not depend on the level of the noise: emulated for EDR3 (forecast scans in the interval of its astrometric solution, its own table of gaps, five parameters and the constant column where astrometric_params_solved = 95) over published: median 0.9961 (condition: 0.95 to 1.05); within 0.90 to 1.10 for 69.3% of all 28142 stars (condition: at least 68%; 0 stars without an emulated value count as outside)
+     for information, medians in the first block's five magnitude bins.  The forecast here is a third variant
+     beside the two of section 4: the interval of EDR3's own astrometric solution (revolutions 1192.13 to
+     5230.09) without the 25 rows of Table 1 of Lindegren et al. (2021), all of them taken as gaps, which the
+     table's notes do not say of every row (they list gaps longer than one revolution and some other events).
+       G            stars   matched transits   visibility periods   parallax uncertainty   sigma5d_max / parallax unc.
+                            EDR3 / forecast    EDR3 / forecast      EDR3 / emulated        emulated / EDR3
+       up to 11     7669      0.947              0.967                1.082                  1.001
+       11 to 13     7481      0.962              1.000                1.111                  0.995
+       13 to 15     9390      0.967              1.000                1.054                  0.994
+       15 to 17     3554      0.971              1.000                1.061                  0.993
+       above 17       48      0.964              0.984                1.022                  1.032
+     The column of the transits is astrometric_matched_transits.  The data model of DR3 for gaia_source (page read
+     2026-12-03) defines it as the number of field-of-view transits matched to the source, counting only those
+     with CCD observations actually used in the astrometric solution (paraphrased).  The table read here is
+     EDR3's; aa62345 gives the astrometric solution of DR3 the 2.76 yr that Lindegren et al. (2021) give EDR3's.
+     The emulated parallax uncertainty uses gaiamock's EDR3 scatter of a CCD observation and no excess noise;
+     its ratio is not part of the check.
+
+checks passed: 22 of 24; FAILED: 4b, 4c

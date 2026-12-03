@@ -1879,3 +1879,288 @@ purpose. They are reported in the addition of 2026-12-03 at the end of
 DR4-T0-READING.md.
 
 Corrections to this addition are made as further dated additions below it.
+
+## Addition of 2026-12-03 (afternoon): the formula of astrometric_sigma5d_max at its source, and the interval of the EDR3 solution
+
+The text above this line is as committed in cc1a617 (2026-12-03, 10:18 UTC).
+This addition is committed together with the second version of the script of
+the acceleration fit ([calcs/dr4_t0_accel.py](calcs/dr4_t0_accel.py), results
+of its checks in [data/dr4_t0_accel.txt](data/dr4_t0_accel.txt)), whose
+Sections 10 and 11 rest on it, and the commit carries its time. The script
+still computes no detection efficiency and nothing on the companions of our
+model.
+
+Three older papers on the astrometric solution are not in the folder and
+were read in part on 2026-12-03: Lindegren et al. (2018, arXiv:1804.09366),
+on the solution of Gaia DR2; Lindegren et al. (2021, arXiv:2012.03380), on
+that of EDR3; and Lindegren et al. (2012, arXiv:1112.4139), on the
+astrometric core solution, to which the DR4 paper refers for the first step
+of its procedure for the secondary solutions. All three were read in the
+HTML renderings at ar5iv.labs.arxiv.org, not in the published PDFs. The
+pages of the first two were saved on 2026-12-03 at 15:15 UTC, that of the
+third at 18:04 UTC, and they are kept locally with the other downloads,
+outside the repository:
+
+```
+ar5iv.labs.arxiv.org/html/1804.09366   646,616 bytes     sha256 a8b81957359df340add3eef22e93db997eeb9d60b5c63384b04fcdea142643f8
+ar5iv.labs.arxiv.org/html/2012.03380   879,841 bytes     sha256 9a0ce2b10f82b5903a512bf1b9da7b6c433997e00a9752c3e45500b0569f219c
+ar5iv.labs.arxiv.org/html/1112.4139    1,495,195 bytes   sha256 fb19d72dac2238e18936067a2a67e6725becdfb8eb4965b9a87eaf2b4126964a
+```
+
+A rendering is not the published text. It has no page numbers, so a
+quotation below names the section, table or appendix in which the rendering
+has it, and it carries every formula twice, so a quotation leaves its
+formulas out, marked [...]. The quote check looks for such a quotation in
+the whole rendering and does not check the section named. Read, of the 2018
+paper: one sentence of Section 2.1, the paragraph of Section 4.3 on
+astrometric_sigma5d_max, and the passage of Appendix B with its equations
+B.1 and B.2. Of the 2021 paper: the passages of Section 2.2 on the time span
+of the data, Table 1 with its notes, the passage of Section 4.4 before its
+equation 21, one sentence of Section 5.3, and the headings of Sections 4.3
+and 4.4; its whole text was searched for the words singular value. Of the
+2012 paper: Section 5.1.2 with its equations 62 to 66, equation 61, which
+closes the section before it, and the sentence with equation 27 in Section
+3.6. Nothing else of the three papers was read. Paper aa62345 was read again
+at pages 3, 4, 13, 15, 18, 19 and 35. No DR4 table has been queried, row
+counts included.
+
+1. The formula of astrometric_sigma5d_max. The paper on the DR2 solution
+   defines the column: "astrometric_sigma5d_max is a five-dimensional
+   equivalent to the semi-major axis of the position error ellipse and is
+   useful for filtering out cases where one of the five parameters, or some
+   linear combination of several parameters, is particularly bad. It is
+   measured in mas and computed as the square root of the largest singular
+   value of the scaled [...] covariance matrix of the astrometric
+   parameters. The matrix is scaled so as to put the five parameters on a
+   comparable scale, taking into account the maximum along-scan parallax
+   factor for the parallax and the time coverage of the observations for
+   the proper motion components." (lindegren2018, Section 4.3) The scaling
+   matrix that follows is diagonal, with the elements 1, 1, sin 45 degrees,
+   T/2 and T/2, the angle being the solar aspect angle of the nominal
+   scanning law, and T is "the time coverage of the data used in the
+   solution" (lindegren2018, Section 4.3), for which the paper prints
+   1.75115 yr. The ellipse of the position is another quantity, given in an
+   appendix: "The semi-major axes of the error ellipses in position and
+   proper motion are not given in the Gaia Archive but can be calculated as"
+   (lindegren2018, Appendix B) its equations B.1 and B.2. Equation B.1, for
+   the position, is formed from the variances and the covariance of the two
+   position components. It holds no time coverage.
+2. The same two quantities in the paper on the EDR3 solution. Each has a
+   sentence of its own. The quantity for the position "(not in the Gaia
+   Archive) is the semi-major axis of the error ellipse in position at the
+   reference epoch J2016.0 (Eq. B1 in Lindegren et al. 2018)."
+   (lindegren2021, Section 4.4) The next sentence has astrometric_sigma5d_max
+   as its subject, which it says "is the five-dimensional equivalent to
+   [...], calculated as described in Sect. 4.3 of Lindegren et al. (2018) but
+   with [...] yr for the time coverage of the data used in the solution and
+   ignoring the pseudocolour for six-parameter solutions." (lindegren2021,
+   Section 4.4) The first formula left out is the symbol of the quantity for
+   the position, the second is T = 2.76383.
+3. A correction of item 9 of the addition above. Item 9 quoted the sentence
+   of the DR4 paper that begins with the words The latter (aa62345, p. 19)
+   and read it as a statement about the quantity for the position. It
+   concluded that in the paper the shorter span enters the quantity for the
+   position, and called it our reading that the same T stands inside the
+   five-dimensional formula. We withdraw both sentences. The passage opens
+   on the page before: "The decision whether a converged secondary solution
+   is accepted as a six-parameter solution depends on two quantities: Nvpu
+   and σ5d, max." (aa62345, p. 18) The next sentence but one defines the two
+   in that order, the second as the five-dimensional equivalent of the
+   quantity for the position, and the sentence with T follows. Of the two
+   quantities that the passage sets out to define, the latter is
+   astrometric_sigma5d_max. By grammar alone the words could also point to
+   the quantity named last before them, the one for the position, which is
+   how item 9 took them. Items 1 and 2 decide against that: the calculation
+   that the sentence cites, Section 4.3 of the paper of 2018, is that of the
+   five-dimensional quantity; the quantity for the position is calculated in
+   Appendix B, without a time coverage; and the paper on the EDR3 solution
+   puts the clause with T into the sentence on astrometric_sigma5d_max. The
+   DR4 paper follows that passage closely (its Section 4.4 has the same
+   heading), without the sentence on the quantity for the position and with
+   the clause on T as a sentence of its own. The fourth support is a
+   computation: with T = 2.76383 yr inside the five-dimensional formula the
+   script reproduces the published EDR3 column of the 28,142 stars of our
+   sample to 6.7e-7 in the median (check 11a; item 3 of the addition of the
+   same afternoon to DR4-T0-READING.md). So the shorter span of the DR4
+   paper, its 5.28 yr, and the 5.49076 yr of the documentation (Doc 4.4.3)
+   are both stated of astrometric_sigma5d_max itself. Which of the two the
+   catalogue used stays open and stays an option of the script.
+
+   The sentence after it we read as the script now computes it: "Note that
+   the calculation of σ5d, max ignores the uncertainty of the pseudocolour."
+   (aa62345, p. 19) For a six-parameter solution the script takes the
+   covariance of the five astrometric parameters and leaves out the row and
+   the column of the pseudocolour. On the 1,575 stars of the sample with a
+   six-parameter solution in EDR3 that reproduces the published column to
+   6.5e-6 in the median (the same check).
+4. Which paper the documentation cites. Doc 4.4.3 cites Section 4.3 of
+   Lindegren et al. (2021) for the calculation, where the DR4 paper cites
+   Section 4.3 of the paper of 2018. In the rendering of the 2021 paper,
+   Section 4.3 is the section on the secondary solutions, and a search of
+   the whole text for the words singular value, tolerant of line breaks,
+   finds nothing. Its Section 4.4 points to Section 4.3 of the paper of
+   2018 (item 2), where the formula stands (item 1). We read the
+   documentation's citation as that section; this is our inference.
+5. What T was in the two earlier releases. "The astrometric solution used
+   data in the interval OBMT 1192.13–3750.56 rev, with major gaps at OBMT
+   1316.49–1389.11 rev and 2324.90–2401.56 rev due to mirror decontamination
+   events and the subsequent recovery of thermal equilibrium."
+   (lindegren2018, Section 2.1) And for EDR3: "The astrometric solution used
+   data in the interval OBMT 1192.13–5230.09 rev (J2014.64032–J2017.40415),
+   with major gaps as listed in Table 1." (lindegren2021, Section 2.2) OBMT
+   counts revolutions of six hours, and the DR4 paper converts them to years
+   with 1461 revolutions a year (its equation 1; aa62345, p. 4). The two
+   intervals over 1461 are 1.75115 yr and 2.76383 yr, the two printed values
+   of T in all five decimals (the script prints the division). For DR4: "The
+   astrometric solution used data in the interval OBMT 1389.11–9100.29 rev
+   (J2014.78–2020.05), with major gaps as listed in Table 2." (aa62345,
+   p. 4) Over 1461 that is 5.27802 yr, the paper's 5.28 yr. The number of
+   the documentation, 5.49076 yr, is 8022.0 revolutions, the whole data
+   collection: "It is based on 5.49 yr of data collection, of which 5.28 yr
+   are used in the astrometric solution, compared with 2.76 yr for Gaia
+   DR3." (aa62345, p. 35) The page of the documentation states its number
+   for the time coverage of the data used in the astrometric solution of DR4
+   (item 3 of the addition of the same afternoon to DR4-T0-READING.md quotes
+   the words). By the sentence just quoted those data are the shorter span,
+   so on that page the wording and the number disagree. The DR4 paper itself
+   puts its symbol for the shorter span into the calculation (the sentence
+   of item 3 on p. 19; the symbol is introduced on p. 3, directly after the
+   sentence that gives the data for the astrometry as 1927.8 days or 5.28
+   yr). So the paper states the shorter span for this T, in years to two
+   decimals and in days to one. The value 5.27802 yr is ours, formed by the
+   rule of the two earlier releases, and that the number of the page is the
+   wrong one of the two is our inference: neither source says so. Item 3 of
+   the addition to DR4-T0-READING.md says how the table could decide it
+   after the counting rule is public.
+6. The data of the EDR3 solution. "The data for the astrometry therefore
+   start on 22 August 2014 (21:00 UTC) and cover 1009 days or 2.76 yr, with
+   some interruptions mentioned below." (lindegren2021, Section 2.2) The
+   sentence before it says that the solution, like that of DR2, did not use
+   the observations of the first month of the operational phase, in which
+   the scanning law of the ecliptic poles was followed. Further on in the
+   section: "The nominal observations start at OBMT 1078.38 rev."
+   (lindegren2021, Section 2.2) The sentence with the interval of the
+   solution follows it directly (item 5). So the solution of EDR3 begins at
+   revolution 1192.13, not with the nominal observations at revolution
+   1078.38. The interruptions are Table 1 of the paper, 25 rows, with
+   the note: "The table lists gaps longer than 1 revolution (0.25 day) and
+   some other events of relevance for the calibration model."
+   (lindegren2021, Table 1) Two of the rows are refocus events shorter than
+   one revolution. The script takes all 25 rows as gaps when it forecasts
+   the scans of EDR3's own interval, which the note does not say of every
+   row. Item 5 of the addition to DR4-T0-READING.md uses this forecast: the
+   two EDR3 forecasts of the scan forecast (calcs/dr4_t0_scans.py) had
+   another window and the gap list of DR4.
+7. Transits that the EDR3 solution did not use. One sentence that we met
+   while reading: "Transits with odd windows were not used in the
+   astrometric solution for EDR3." (lindegren2021, Section 5.3) The paper
+   gives no share there, and we computed none. It is one known reason why a
+   solution uses fewer transits than the scanning law brings. We did not
+   look for others, and we do not say that it explains the 2.9% to 5.3% of
+   item 5 of the addition to DR4-T0-READING.md.
+8. The excess noise of the first step, kept through the third. Item 3 of
+   the addition above quotes the three steps of the procedure for the
+   secondary solutions. After them the paper says of the residuals of the
+   third step: "Similarly, they will in general not be fully consistent with
+   the source excess noise computed in Step 1." (aa62345, p. 15) And: "The
+   slight inconsistency described above prevents the exact re-creation of
+   the DR4 AGIS solutions from the DR4 epoch astrometry data (Sect. 5),
+   unless the source excess noise from AGIS (available as
+   agis_source_excess_noise in the epoch astrometry tables) is used."
+   (aa62345, p. 15) So within the procedure the excess noise of a source is
+   the value of the first step, and the catalogue's value differs from one
+   recomputed on the final residuals. The second version of the script has
+   the other reading of item 1 of the addition above as an option
+   (exnoise='six'): the excess noise and the rejected transits come from a
+   fit of the five astrometric parameters and the constant column, and the
+   ten-parameter fit is the third step. Its check 10e tests that the value
+   of the first step is the one kept. That sentence of item 1 which says
+   that the script has no option for the other reading is thereby out of
+   date. The passage does not say which reading is DR4's for the
+   ten-parameter fit. It speaks of each source in the secondary solutions
+   of DR4 and makes its first step a six-parameter update; it does not say
+   whether the ten-parameter production kept that step (item 3 of the
+   addition of the morning above, and item 3 of the addition of the morning
+   to DR4-T0-READING.md). The epoch astrometry tables are DR4 tables and
+   have not been queried.
+9. The first step at its source. For the six-parameter update of the first
+   step, with its excess noise and its downweighting factors, the DR4 paper
+   refers to Lindegren et al. (2012) (item 3 of the addition of the morning
+   quotes the step). Its own Section 3.6 gives the quantity Q that a source
+   update minimises (its equation 41, p. 13) as a sum over all along-scan
+   observations of the source, each term with the downweighting factor of
+   its observation, and says that the update adjusts the parameters and the
+   excess noise "subject to the constraint that Q does not exceed the number
+   of degrees of freedom, i.e. number of AL observations minus 6."
+   (aa62345, p. 13) The sentence does not say whether outliers leave that
+   count. The paper of 2012 does. Under the assumption that the excess
+   noise is right and the outliers are removed, its Q of a source "should
+   follow the chi-square distribution with [...] degrees of freedom."
+   (lindegren2012, Section 5.1.2) The formula left out is the number of
+   observations of the source, less the number of outliers, less 5, the
+   last being "the number of astrometric parameters estimated."
+   (lindegren2012, Section 5.1.2) The number of outliers "is estimated by
+   counting the number of observations with" (lindegren2012, Section 5.1.2)
+   a downweighting factor below 0.2, and: "This limit was empirically found
+   to give a reasonable estimate of the actual number of outliers in a
+   variety of simulated cases." (lindegren2012, Section 5.1.2) The excess
+   noise is zero if Q without it does not exceed those degrees of freedom,
+   and otherwise the value at which Q equals them (equation 64 of the paper
+   of 2012). Q itself is the sum over the observations of the squared
+   residuals times their statistical weights, and the weight of an
+   observation carries its downweighting factor (equation 27 of the paper
+   of 2012, in its own Section 3.6; for one source, its equations 61 and
+   62).
+
+   What this settles for the script. An observation with a factor below
+   0.2 still adds its weighted squared residual to Q and is no longer
+   counted in the degrees of freedom, so the excess noise that brings Q
+   down to them carries a share of the outlier itself. The outlier
+   emulation of the script (outlier='agis') does the same, and under
+   exnoise='six' that excess noise is the one kept (item 8). A fresh reader
+   of the second run had pointed to this and asked whether it was intended;
+   by the paper of 2012 it is the recipe. Whether the ten-parameter production
+   of DR4 followed it is the open question of item 8, not a new one.
+
+   Where the emulation differs from the paper of 2012. It works on the means
+   of the transits, where the solution works on CCD observations (item 1 of
+   the addition of the morning). It starts all factors from 1; the paper:
+   "It is not possible to start by assuming [...] for all the observations,
+   since we must take into account that some small fraction of the data
+   could be utterly wrong." (lindegren2012, Section 5.1.2) The paper starts
+   from a robust scale of the first residuals, which "is calculated as half
+   the intersextile range of the elements in" (lindegren2012, Section 5.1.2)
+   the vector of those residuals. And the emulation repeats the estimate
+   until the factors stand still (the function stops the run if they do not
+   within 200 passes), where the paper says: "Typically, four such
+   iterations are found to be sufficient." (lindegren2012, Section 5.1.2)
+   None of the three is an option of the script. The six parameters where
+   the paper of 2012 has five, and the count of the DR4 paper that names no
+   outliers, are differences between the two papers, not of the emulation.
+
+   Item 4 of the addition of the morning says that we kept no copy of the
+   page of the paper of 2012. A copy is kept now (the third line of the
+   list at the head of this addition). The transcription of equation 66 in
+   that item was compared with it by eye: the constants agree, and the
+   rendering writes the middle branch for 2 ≤ |z| < 3 where the
+   transcription has 2 < |z| < 3, which is the same function, since the
+   polynomial is 1 at |z| = 2.
+
+These statements above are amended by this addition. Item 9 of the addition
+of the morning is corrected by item 3: its reading of the words The latter,
+and with it the sentence that leads into its quotation, which names the
+quantity for the position as the subject of the quoted sentence. The same
+item says that neither of the two papers it names is in the folder; that
+still holds, and both have now been read in part, in renderings. Item 1 of
+the addition of the morning says that the script has no option for the
+other reading; it has one now (item 8). Item 4 says that we kept no copy of
+the page of the paper of 2012; a copy is kept now (item 9). Section 2.3
+lists what is not in the folder: Lindegren et al. (2018) and Lindegren et
+al. (2021) belong on that list, beside the paper of 2012, which the
+addition of the morning had put there.
+
+The options and the checks of the second version of the script, and a page
+of the data model of Gaia DR3 read for them, are reported in the addition of
+the same afternoon at the end of DR4-T0-READING.md.
+
+Corrections to this addition are made as further dated additions below it.

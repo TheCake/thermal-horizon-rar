@@ -24,7 +24,20 @@ levels:
 A quotation with an elision (" ... " or "[...]") is checked piece by piece.
 A string in double quotes with no source after it is an error.
 
-Usage:  py -I calcs/dr4_quote_check.py [record] [directory of the texts]
+Added 2026-12-03 for two older papers that are not in that folder:
+  "..." (lindegren2021, Section 4.4)   or (..., Table 1) or (..., Appendix B)
+The text is the rendering of the paper at ar5iv.labs.arxiv.org as saved on the
+day it was read (not the published PDF; no page numbers), kept in
+private/edr3_papers_2026-12-03/.  A quotation is looked for in the whole text:
+the section or table named in the source is NOT checked.  The rendering
+carries every formula twice, so such a quotation leaves its formulas out with
+an elision.
+A third older paper was added the same day, in a directory of its own:
+  "..." (lindegren2012, Section 5.1.2)
+kept in private/agis_paper_2026-12-03/.  A rendering is looked for in every
+directory of renderings, and its name must be found in exactly one of them.
+
+Usage:  py -I calcs/dr4_quote_check.py [record] [directory of the texts] [directories of the renderings ...]
 Output: data/dr4_papers_quote_check.txt (exit status 1 if anything fails)
 """
 import io, os, re, subprocess, sys, unicodedata
@@ -33,7 +46,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 REC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'DR4-T0-PAPERS.md')
 TXT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, 'private', 'dr4_papers', 'txt')
-OUT = os.path.join(ROOT, 'data', 'dr4_papers_quote_check.txt')
+REN = sys.argv[3:] if len(sys.argv) > 3 else [os.path.join(ROOT, 'private', d)
+                                              for d in ('edr3_papers_2026-12-03', 'agis_paper_2026-12-03')]
+OUT =os.path.join(ROOT, 'data', 'dr4_papers_quote_check.txt')
 
 INVIS = dict.fromkeys([0x2061, 0x2062, 0x2063, 0x2064, 0x200b, 0x200c, 0x200d, 0xfeff, 0x00ad], None)
 MAP = {0x2018: "'", 0x2019: "'", 0x201c: '"', 0x201d: '"', 0x2032: "'", 0x2013: "-", 0x2014: "-",
@@ -71,6 +86,13 @@ def source_text(tag):
             return None, 'no such page'
         t = ' '.join(pg[k] for k in range(a, b + 1)) + ' ' + pg.get(b + 1, '')[:800]
         return name, t
+    m = re.match(r'^(\w[\w\-]*), (?:(?:Section|Table) [\d.]+|Appendix [A-Z])$', tag)
+    if m:
+        fs = sorted(os.path.join(d, f) for d in REN if os.path.isdir(d) for f in os.listdir(d)
+                    if m.group(1).lower() in f.lower() and f.endswith('.txt'))
+        if len(fs) != 1:
+            return None, 'no single rendering of that name'
+        return os.path.basename(fs[0]), io.open(fs[0], encoding='utf-8', errors='replace').read()
     if tag.startswith('plan'):
         t = subprocess.run(['git', '-C', ROOT, 'show', '84f9de6:DR4.md'], capture_output=True).stdout
         return 'DR4.md at 84f9de6', t.decode('utf-8')

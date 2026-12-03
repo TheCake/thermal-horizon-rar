@@ -2273,3 +2273,607 @@ model of DR3 that item 3 names is not in the manifest; its address, its
 download time and its checksum are in that item.
 
 Corrections to this addition are made as further dated additions below it.
+
+## Addition of 2026-12-03 (afternoon): two options of the acceleration fit, and the column astrometric_sigma5d_max
+
+The text above this line is as committed in cc1a617 (2026-12-03, 10:18 UTC).
+This addition is committed together with the second version of the script it
+serves, and the commit carries its time.
+
+The addition above names two things as owed before the counting rule. Its
+item 3 asks for an option for the other reading of where the ten-parameter
+fit takes its excess noise and its weights from, with a regression against
+the present mode. Its item 6 asks for the five-dimensional quantity
+astrometric_sigma5d_max, and for the printed scaling of the first five of
+the nine dimensions as an option. Both are now in the script
+([calcs/dr4_t0_accel.py](calcs/dr4_t0_accel.py), second version), and
+Sections 10 and 11 of its output
+([data/dr4_t0_accel.txt](data/dr4_t0_accel.txt)) hold their checks. While
+writing them we found that item 6 had read one sentence of the
+documentation wrongly. Item 3 below corrects it.
+
+What was read for it. No page of the DR4 documentation was downloaded. Read
+again at the saved pages: the passages of Doc 4.4.3 and Doc 4.4.9 on
+astrometric_sigma5d_max and on the delivery criteria, the entry
+astrometric_sigma5d_max of the data model of all_source_astrometry, and the
+list of inputs of the binary pipeline on the page Doc 11.2.2 (Section 3.2).
+One more page of the data model of Gaia DR3 was downloaded, that of
+gaia_source, and one entry of it was read (item 5 gives its address, its
+download time and its checksum; the page is not in the manifest). Three
+older papers were read in part: Lindegren et al. (2018) on the astrometric
+solution of DR2, Lindegren et al. (2021) on that of EDR3, and Lindegren et
+al. (2012), to which the paper on the DR4 solution refers for the first step
+of its procedure (item 1). The addition of the same afternoon to
+DR4-T0-PAPERS.md reports them and holds the quotations. The EDR3 values that
+Section 11 of the output compares with are columns of the catalogue file
+from which the sample was drawn (data/edr3_binaries.fits.gz, El-Badry et al.
+2021, which carries the EDR3 astrometry of both stars of every pair). They
+are not the result of a query. No DR4 table has been queried, row counts
+included.
+
+What binds is unchanged: the plan does not read Test 0 as a rate unless the
+detection efficiency exceeds a floor, and it has that floor fixed in the
+counting rule (Section 12.1 quotes the plan). The counting rule is not
+written. So the second version, like the first, computes no efficiency and
+runs nothing on the companions of our model. Its new checks run on single
+stars: with noise in Section 10 (in check 10e with one displaced transit),
+and in Section 11 on covariances alone, the published ones of EDR3 (check
+11a) and those of the forecast scans (checks 11b and 11c). One check (10b)
+adds an acceleration and a jerk drawn at random to half of its stars, to
+test the algebra. It prints differences between two computations of the same
+numbers and four counts: the stars on which the iteration downweights no
+transit (197), how many of these carry a signal (5), the transits rejected
+on them (0), and the stars on which the two modes agree about the acceptance
+of the five-parameter fit (400 of 400). The new sections print no share of
+accepted solutions for a star with a signal. Of the single stars, check 11b
+states that all pass two geometric criteria (item 4). On stars with a signal
+the two readings of item 1 are compared in one place only, part (v) of check
+10b: the five-parameter fit, in which they are one computation. The script
+fixes the value of no option: the counting rule says which are computed.
+
+The runs. The pass conditions of the new checks were written into the script
+before the first run of each (our statement: script and output enter the
+repository together, so the repository cannot show it). The second version
+was run five times, and the fifth run is the record. The first run (started
+16:23 UTC) printed 21 of 23 checks passed. While writing this addition we
+saw that none of its checks rejected a transit under the new option, so that
+the path which takes the rejected transits from the six-parameter fit had
+run without a test. Check 10e was added with its condition, and the second
+run (started 16:54 UTC) printed 22 of 24. Two fresh readers then read that
+output, the script and the drafts of this addition and of the one to
+DR4-T0-PAPERS.md, with 13 and 12 findings. Each finding was checked in the
+code or at the saved pages before it was adopted; numbers that a reader had
+computed and no script of ours prints were not adopted. The third run (18:14
+to 18:16 UTC) followed from them and printed 22 of 24. A third fresh reader
+then read its output, the script and the two additions as they then stood,
+and returned 13 points: one sentence that was false as worded and stood in
+the output too, ten points on sentences that were loose, incomplete or
+referred to the wrong place, one on format, and one note without an error.
+They were checked in the same way before adoption, and the fourth run (19:43
+to 19:45 UTC) followed and printed 22 of 24. A fourth fresh reader then
+checked the sentences changed after the third read, in the two additions and
+in the output, against the script, the output and the saved pages: 44
+claims, of which it found one false as worded, three looser than their
+source and four that it had no means to check (the times of the runs, the
+count of the third reader's points, that a sweep was ours, and the outputs
+of the earlier runs, which are not kept in the repository). It also named a
+reference that could be read two ways and two line breaks that could be read
+as list markers. Each finding was checked in the code or at the saved pages
+before it was adopted. The fifth run (20:18 to 20:20 UTC) followed from the
+false sentence: 22 of 24 checks pass. The two that fail are 4b and 4c of the
+first version, with their bands unchanged (item 11 of the addition above).
+
+What the third run changed stands in the header of the output. In the text:
+the closing lines of check 10c had said that nothing is compared between the
+two modes on stars with a signal, which was false as worded (part (v) of
+check 10b compares them there); the head of Section 10 and the text of check
+10a were made exact; lines under checks 10b and 10e now say what those
+checks do not test. In the code: check 10d counts its rejected transits, and
+seven checks that keep the largest of many differences (2, 3, 6, 8, 10b, 10c
+and 10d) now count a difference that is not a number as infinite, where a
+running maximum would have dropped it (for three comparisons inside check
+10b that was not yet so: the paragraph on the fifth run below). No pass
+condition was changed. Compared line by line with the output of the second
+run, that of the third differs in the header, in the head of Section 10, in
+the text of the lines of checks 10a and 10b, and in information lines under
+checks 10b, 10c, 10d and 10e; no number that was printed before has changed.
+
+What the fourth run changed stands there too. In the text: the last sentence
+under check 10b had said that parts (iv) and (v) of the check run on all 400
+stars, which was false of part (iv) (item 1 says what each part covers); the
+header's sentence on the change to the outlier emulation now names an
+assertion that was added with it; the text of check 10a names the new
+passage of the header. In the code: check 1b keeps the largest of many
+differences too and is now guarded like the seven. By our own sweep of the
+script after the third read, these eight are the checks whose pass condition
+rests on a running maximum of many differences. This paragraph went on to
+say that the other maxima of the script feed printed numbers only, which was
+false of three comparisons inside check 10b (the next paragraph). Check 10b
+counts the stars with a signal among those of its part (iv). The outlier
+emulation stops the run if its factors do not stand still within its limit
+of 200 passes, where before it would have returned the result of the last
+pass without a word; the output now prints its calls, 7,397 in the run, each
+settled within the limit, the longest in 39 passes. No pass condition was
+changed. Compared line by line with the output of the third run, that of the
+fourth differs in the header (one sentence changed, one passage added), in
+the text of check 10a, in the last sentence under check 10b, and in two new
+lines under check 10e; no number that was printed before has changed.
+
+What the fifth run changed stands there as well. The fourth reader found
+that in parts (iii), (iv) and (v) of check 10b the script took the larger of
+two to five differences with Python's own max before the guard saw the
+result. That max drops a value that is not a number unless it stands first,
+so the guard could not see one there, and the header of the output and the
+two paragraphs above had said too much of check 10b. Each of these
+differences now passes the guard by itself, and the reference value of the
+significance in part (i) is formed with a maximum that keeps such a value.
+We then read the pass conditions of all 24 checks for the same fault. A
+condition that compares a value with a tolerance or a band fails on a value
+that is not a number, and the check fails with it. We found two more places
+where that does not hold. The tail shares of checks 5 and 8 are counted with
+a comparison, which such a value fails without a word: it would lower a
+share and stop nothing. The noise-only runs behind the two checks now stop
+the run if a fit returns such a value, and they did not stop. And check 11c
+takes its median over the stars that have an emulated value; it counts the
+others as outside its band and prints their number, 0 in this run. No pass
+condition was changed. Compared line by line with the output of the fourth
+run, that of the fifth differs in ten new lines of the header and in the
+text of check 10a; no number that was printed before has changed. Left as
+they are, and owed an assertion before the script runs on anything but its
+checks: one line of the outlier emulation, and one line each in the
+references written out by hand for checks 10b and 10e, take the larger of a
+floor and a computed variance or variance factor with the same max, the
+floor first, so that a computed value that is not a number would be replaced
+by the floor; and the solver of Kepler's equation leaves its loop after 200
+passes without a word, whether it has converged or not.
+
+The 248 lines of the first version are unchanged through all five runs:
+check 10a compares their SHA-256 with that of the same lines of the output
+of cc1a617, and it passed in each run. Against the first version the
+arithmetic of one line of the outlier emulation was changed, with one new
+argument of its function, as the header of the output says: where the noise
+enters the sum of squared residuals by its mean, the iteration now adds the
+expected noise of the transit means, which it had left out. No check of the
+first version runs that combination, and with drawn noise the added term is
+zero. Two assertions were added to the same function and change no number:
+it stops the run if the iteration has no degrees of freedom left (second
+version) and if its factors do not stand still within the limit (fourth
+run). The assertion of the fifth run stands in the noise-only runs and
+changes no number either. The third reader read the changes of the third
+run, and both additions as they stood after the first two reads. The fourth
+reader checked the changes of the fourth run and the sentences of both
+additions that were changed after the third read. The changes of the fifth
+run, and the corrections made to this addition and to the one to
+DR4-T0-PAPERS.md after the fourth read, were checked by us in the code, in
+the output and at the saved pages, and were not read again by a fresh
+reader.
+
+A point marked Open is a choice that the counting rule has to settle or to
+carry as an option.
+
+1. The option exnoise, with the values 'own' and 'six' (owed by item 3 of
+   the addition above). In the script the excess noise of a source is one
+   factor on the assumed variance of every observation of the source. All
+   CCD observations of a star have the same assumed scatter there, so a
+   noise added in quadrature to each of them is such a factor. It does not
+   change the fitted parameters. It multiplies the covariance where the
+   delivery criteria of Doc 4.4.9 are evaluated: the significance of the
+   acceleration or the jerk against 3, the parallax over its uncertainty
+   against 20, and the longest axis of the error ellipsoid against 100 mas.
+   With the default values of the other options the goodness of fit and the
+   significance and parallax uncertainty of the binary pipeline's criteria
+   do not hold the factor; the two values of exnoise can differ in them only
+   through the transits that each rejects. Under 'own', which is the first
+   version and our reading, the factor is the larger of 1 and the chi-square
+   of the ten-parameter fit over its degrees of freedom, both counted on CCD
+   observations. Under 'six', the other reading, it comes from a fit of the
+   five astrometric parameters and the constant column to the same transits,
+   and the ten-parameter fit takes it over unchanged: the three steps of the
+   paper on the astrometric solution (aa62345, p. 15) with the ten-parameter
+   fit as the third. With the outlier rule on (outlier='agis') the fit that
+   exnoise names is also the one whose iteration decides which transits are
+   rejected. Under 'own' the factor is then computed from the final fit,
+   after the weights have become 1 or 0. Under 'six' it keeps the value on
+   which the iteration with continuous weights ended, as the third step
+   says. The emulation works on transit means, as in the first version: a
+   rejected transit loses all its CCD observations, where the solution
+   rejects single observations. Under 'six' the scatter inside the transits
+   enters by its expectation, and the script refuses the combination with
+   within='drawn'.
+
+   Four checks, all passed. Check 10b, the algebra: on 400 stars with a
+   noise of twice the assumed scatter in the transit means, 200 of them with
+   an acceleration and a jerk, the numbers of the option equal a fit written
+   out by hand. The largest relative difference of the 13 printed
+   comparisons is 7.0e-12 (condition: at most 1e-8, two arithmetic forms of
+   one computation). Two of the 13 are no independent tests, as the output
+   says: one says the same as another wherever there is excess noise, and
+   one compares two outputs of one line of the code. The ten-parameter step
+   of the fit written out by hand uses the script's own weighted least
+   squares; its six-parameter step does not. The same check compares the
+   direct form with the iteration of the outlier emulation (its part (iv))
+   and, in its part (v), the five-parameter fit, in which the two values of
+   exnoise are one fit. Part (v) runs on all 400 stars, those with a signal
+   included. Part (iv) runs only on the stars on which the iteration
+   downweights no transit: 197 of the 400, of which 5 carry a signal.
+
+   Check 10c, the regression that item 3 asked for: 2,000 single stars with
+   noise as assumed, the outlier rule on, 'own' against 'six'. The tolerance
+   (1e-12, relative) and the values of the other options (the outlier rule
+   on, within='expected') were fixed with the option, before its first run.
+   On the 1,007 stars for which neither mode finds excess noise or rejects
+   a transit, every compared number is identical: parameters, covariance,
+   goodness of fit, 14 other numbers, the scalings and the four ellipsoid
+   axes (largest relative difference 0), the used transits and 8 flags and
+   counts. The condition asked for at least 400 such stars. On the other
+   993 stars a mode finds excess noise: the present mode alone on 65, 'six'
+   alone on 49, both on 879. With noise as assumed the chi-square exceeds
+   its degrees of freedom on about half the stars by chance, which is all
+   that this excess noise is. Over the 2,000 stars the variance factor of
+   'six' over that of the present mode has the median 1.0000 and lies
+   between 0.9909 and 1.0320. No transit was rejected in either mode on any
+   of the 2,000 stars, so the second condition of the identity point
+   excluded no star. The output gives the reason: the emulation takes the
+   weight of a transit from the residual of its mean over the scatter of
+   one CCD observation, so the mean of nine observations would have to lie
+   6 of its own standard deviations off to be downweighted and more than 14
+   to be rejected. That comes from working on transit means: the solution
+   itself weights each CCD observation by its own residual. What the check
+   shows: the new option is the present mode where the two readings
+   coincide. By the code this is an identity: the modes differ only through
+   the excess noise and the rejected transits, and the selection of the
+   stars fixes both, so three of the compared items (the variance factor,
+   the count of rejected transits and the scaling by the excess noise) are
+   equal by the selection itself. The check confirms that nothing else in
+   the fit depends on the mode. It shows nothing about the stars on which
+   the readings differ, and it does not show which reading is DR4's.
+
+   Check 10d, the expectation: with a noise of twice the assumed one in the
+   transit means and the scatter inside the transits as assumed, the
+   variance factor less 1 should be 3 (N - k)/(n - k), for N transits, n
+   CCD observations and k fitted parameters (6 under 'six', 10 under
+   'own'). With the noise entering by its mean the script gives this to
+   2.2e-15 (300 stars, both modes, with and without the outlier rule;
+   condition: at most 1e-9). With the noise drawn (2,000 stars, 'six') the
+   mean of found over expected is 0.9972 +- 0.0049 (condition: within 4
+   standard errors of 1). No transit was rejected under 'six' in either
+   part of this check, and the variance factor of 'six' was at its floor of
+   1 for none of the 2,000 stars.
+
+   Check 10e, added after the first run: the case of check 7c under the new
+   option. One transit is displaced by 10 times the scatter of a CCD
+   observation, on 300 stars brighter than G = 13, with the outlier rule on
+   and exnoise='six', so that the six-parameter fit has to find the transit.
+   On 300 of 300 stars that transit and no other is removed, the ten
+   parameters equal those of a fit without it (largest difference 5.6e-13;
+   condition: at most 1e-9) and the excess noise equals that of the first
+   step written out by hand (largest relative difference 2.1e-13; condition:
+   at most 1e-8). The variance factor on these stars has the median 1.0471
+   and lies between 1.0000 and 1.1465. It is that of the first step, in
+   which the displaced transit still has a weight (below 0.2) and adds its
+   weighted residual to the sum of squared residuals, while the degrees of
+   freedom leave it out. That is the recipe of Lindegren et al. (2012),
+   Section 5.1.2, to which the paper on the DR4 solution refers for that
+   step (item 9 of the addition of the same afternoon to DR4-T0-PAPERS.md
+   quotes it): the sum runs over all observations with their downweighting
+   factors, and the degrees of freedom do not count the observations with a
+   factor below 0.2. So under 'six' with the outlier rule on, the excess
+   noise carries a share of the outlier itself, and that factor enters the
+   three delivery criteria named above. The emulation differs from that
+   paper in three ways: it works on transit means, it starts the factors
+   from 1 where the paper starts them from a robust scale of the first
+   residuals, and it iterates until the factors stand still where the paper
+   finds four iterations typically sufficient (the function stops the run if
+   they do not within 200 passes; in the record run it was called 7,397
+   times, over checks 7c and 10b to 10e, and settled every time, in at most
+   39 passes). (The six parameters, where the paper of 2012 has five, are
+   DR4's own.) The step written out by hand follows the same recipe, so
+   check 10e tests that the script keeps the value of the first step, not
+   the recipe. The present mode takes its factor from the final fit, without
+   the transit. The two factors are not compared. No check compares the two
+   modes on a star with a rejected transit.
+
+   What the checks of this item do not reach, as far as the code and the
+   output show. The floor of 1 on the variance factor in the direct form of
+   'six' (without the outlier rule): check 10d finds it reached for none of
+   its 2,000 stars, and no other check prints whether it is reached. Inside
+   the iteration of the outlier rule the same floor is reached in check
+   10c, on the 1,072 stars for which 'six' finds no excess noise (1,007 and
+   65). The term that the second version added to the iteration is tested
+   in one case, the first part of check 10d, where the residuals are zero
+   and all weights are 1. Under 'six' with excess noise, the three numbers
+   from which the delivery criteria are formed (the significance, the
+   parallax over its uncertainty, and the longest axis with the printed
+   scaling of item 4) are compared with the fit written out by hand in
+   check 10b. The flags formed from them, the flag of the validity criteria
+   and two older variants of the longest axis are compared between the two
+   modes only, in check 10c, where the modes are one computation; the
+   acceptance of the five-parameter fit is compared between the modes
+   (check 10b) and stated for single stars (check 11b). No check holds a
+   flag against a decision written out by hand under the new option. The
+   option of item 2 is tested with the default scaling of the covariance
+   and with none, not with the script's four other scalings, and with the
+   default form of the goodness of fit only.
+
+   Open, as before: which of the two readings is DR4's. What item 3 of the
+   addition above says about directions stands as it is, and nothing was
+   computed for it.
+2. The option gofnoise, with the values 'assumed' and 'source'. The first
+   paragraph of item 3 of the addition above closes with two cases for the
+   sum behind the goodness of fit of the acceleration table: formed like the
+   chi-square of the main source table, without the excess noise of the
+   source, or with that excess noise inside the uncertainty. 'assumed' is
+   the first case, the computation of the first version and our reading.
+   Under 'source' the chi-square is divided by the variance factor of
+   item 1. Check 10b holds the option against the statements of its comment
+   in the script, for both values of exnoise: the parameters and their
+   covariance do not change, and with the default scaling, which corrects
+   the covariance to a goodness of fit of zero, the significance and the
+   parallax uncertainty of the binary pipeline's criteria do not change
+   either (largest relative difference 3.1e-16). What changes is the
+   goodness of fit itself. The factor is at least 1, so for the same value
+   of exnoise the goodness of fit under 'source' is never higher than under
+   'assumed', and a solution stays below its ceiling of 25 (the table of
+   Section 3.3) at least as often. That is the direction, from the code. Its
+   size for a star with a companion is not computed. Open: which case is
+   DR4's.
+3. astrometric_sigma5d_max: a correction of item 6 of the addition above,
+   and the quantity as code. Item 6 quoted the sentence of Doc 4.4.3 that
+   states T (it stands in subsection 4.4.3.1 of that page, on the acceptance
+   criteria; we keep the number of the page as the tag) and read its first
+   words, 'The latter', as the quantity for the position. It concluded that
+   the page attaches its number to the quantity for the position, and called
+   it our reading that the T inside the five-dimensional formula is the same
+   T. Further down it said the same of the twin sentence of the paper. We
+   withdraw these sentences. The passage opens: "The decision whether a
+   converged secondary solution is accepted as a six-parameter solution
+   depends on two quantities: Nvpu and σ5d, max." (Doc 4.4.3) The next
+   sentence but one defines the two in that order, the number of visibility
+   periods first and astrometric_sigma5d_max second, the second as the
+   five-dimensional equivalent of the quantity for the position. Then comes
+   the sentence with T. Of the two quantities that the passage sets out to
+   define, the latter is astrometric_sigma5d_max. By grammar alone the two
+   words could also point to the quantity named last before them, the one
+   for the position, which is how item 6 took them. Four things decide
+   against that. First, the subject of the passage, as just said. Second,
+   the formula. The twin sentence of the paper cites Section 4.3 of
+   Lindegren et al. (2018), and Section 4.4 of the paper of 2021 points to
+   the same place (the page itself cites Section 4.3 of the paper of 2021;
+   the next paragraph says what that citation holds). Section 4.3 of the
+   paper of 2018 defines the five-dimensional quantity, with the time
+   coverage T in its scaling, while the ellipse of the position (Appendix B
+   of the same paper) is formed from the variances and the covariance of the
+   two position components and holds no time coverage. A T can enter the
+   five-dimensional quantity alone. Third, in the paper on the EDR3 solution
+   the quantity for the position has a sentence and a reference of its own,
+   and the clause with T stands in the next sentence, whose subject is
+   astrometric_sigma5d_max (all three passages are quoted in the addition of
+   the same afternoon to DR4-T0-PAPERS.md). Fourth, the computation: check
+   11a below reproduces the published EDR3 column with the T of that
+   sentence inside the five-dimensional formula. So the number of Doc 4.4.3,
+   5.49076 yr, and the shorter span in the twin sentence of the paper
+   (aa62345, p. 19) are both stated of astrometric_sigma5d_max itself. What
+   stays open is which of the two the catalogue used. Four more sentences of
+   item 6 are out of date. It says that Lindegren et al. (2021) is not in
+   the folder and was not read: the paper is still not in the folder, and it
+   has now been read in part, in a rendering (the papers addition of the
+   same afternoon). It says that the script does not compute the
+   five-dimensional quantity, and names that quantity and the printed
+   scaling as owed before the counting rule: the script computes both now
+   (this item and item 4). And where it says that the script's two scalings
+   of the longest axis are both not the printed one, the script now has the
+   printed one as well. The line of LOG.md of the morning repeats the
+   withdrawn reading; the line of this commit says so.
+
+   The page cites Section 4.3 of Lindegren et al. (2021) for the
+   calculation. In the rendering of that paper that we read, Section 4.3 is
+   the section on the secondary solutions, and a search of the whole text
+   for the words singular value, tolerant of line breaks, finds nothing.
+   Its Section 4.4 points to Section 4.3 of the paper of 2018, where the
+   formula stands, and the DR4 paper cites 2018 as well. We read the page's
+   citation as that section (our inference). The entry of the data model
+   repeats the sentences of the 2018 paper with small changes and gives no
+   number for T: the scaling matrix has the elements 1, 1, sin 45 degrees,
+   T/2 and T/2, "and T the time coverage of the data used in the solution."
+   (data model, all_source_astrometry) In the script this is sigma_max():
+   the square root of the largest singular value of S C S, with C the
+   covariance of the five astrometric parameters and S that matrix.
+
+   Check 11a (passed): the formula on the published EDR3 uncertainties and
+   correlations of the 28,142 stars, with the T that the EDR3 paper prints,
+   2.76383 yr, against the published EDR3 column. The median of the
+   absolute deviation of the ratio from 1 is 6.7e-7 (condition: at most
+   1e-4). The share of the stars within 1e-3 is printed as 100.00%
+   (condition: at least 99%), and the largest deviation is 1.4e-3. Of the
+   stars, 1,575 have a six-parameter solution in EDR3
+   (astrometric_params_solved = 95). For them the script takes the same
+   five uncertainties and ten correlations, which leaves out the row and
+   the column of the pseudocolour, and the median deviation is 6.5e-6. That
+   is how we read the sentence of the DR4 page: "Note that the calculation
+   of σ5d, max ignores the uncertainty of the pseudocolour." (Doc 4.4.3)
+   With the T of DR2 instead (1.75115 yr) the ratio to the published column
+   has the median 0.6713 (from 0.6336 to 0.9684): a wrong T shows.
+
+   What T is. In both earlier releases the printed T is the interval of the
+   astrometric solution, in revolutions of six hours, over the 1461
+   revolutions of a year: (3750.56 - 1192.13)/1461 = 1.75115 yr for DR2 and
+   (5230.09 - 1192.13)/1461 = 2.76383 yr for EDR3, each equal to the printed
+   value in all five decimals (the intervals are quoted in the papers
+   addition). For DR4 the same rule gives (9100.29 - 1389.11)/1461 = 5.27802
+   yr, which is the 5.28 yr of the paper. The number of Doc 4.4.3, 5.49076
+   yr, is 8022.0 revolutions or 2005.5 days, the length of the whole data
+   collection. The words of the page do not fit its number: it states T "for
+   the time coverage of the data used in the Gaia DR4 astrometric solution."
+   (Doc 4.4.3) By the paper the data used in the astrometric solution are
+   the shorter span, 5.28 yr of the 5.49 yr of data collection (item 5 of
+   the papers addition quotes the sentence). So on the page the wording and
+   the number disagree. The paper is plainer: its twin sentence puts its own
+   symbol for the shorter span into the calculation, as the time coverage of
+   the data used in the astrometric solution of DR4 (aa62345, p. 19; the
+   symbol is introduced on p. 3, directly after the sentence that gives the
+   data for the astrometry as 1927.8 days or 5.28 yr). So the paper states
+   the shorter span for this T, in years to two decimals and in days to one.
+   The value 5.27802 yr is ours, formed by the rule of the two earlier
+   releases, and that the number of the page is the wrong one of the two is
+   our inference: neither source says so. Both values stay options of the
+   script (T_COVER). The two differ by 4.03%. On the forecast scans of DR4
+   the two five-dimensional rows of the table of item 4 show them: 0.0149
+   against 0.0155 mas in the median, 0.1141 against 0.1185 mas for the
+   largest value. On the EDR3 covariances of our stars a T longer by that
+   much changes the value by 3.88% in the median (the logarithmic derivative
+   of the value by T has the median 0.963 and lies between 0.301 and 1.000),
+   against a reproduction of the EDR3 column to 6.7e-7. The same computation
+   from the uncertainties and correlations that DR4 publishes could
+   therefore tell the two values apart, if it reproduces the column as
+   closely. That is a DR4 query and comes after the rule is public. Open
+   until then: the value of T.
+4. The nine-dimensional quantity with the printed scaling. "Maximum
+   semi-axis of the 9-dimensional error ellipsoid <100 mas: This criterion
+   eliminates a variety of peculiar cases." (Doc 4.4.9) The list of inputs
+   of the binary pipeline words the same criterion with the name of the
+   column, astrometric_sigma5d_max below 100 mas (Doc 11.2.2), which agrees
+   with the data model's statement that for a ten-parameter solution the
+   column holds the nine-dimensional quantity (item 6 of the addition
+   above). A scaling is printed for the five-parameter matrix alone. The
+   second version computes the longest axis with the printed scaling on the
+   first five dimensions, under both values of T, and with two scalings of
+   our own on the four dimensions of acceleration and jerk: 'unit' leaves
+   them in mas and years, and 'span' multiplies each by the displacement
+   that a unit of it produces at half the time coverage from the reference
+   epoch, which is what T/2 is for the proper motion. Check 11b (passed)
+   runs all 28,142 stars as single stars with the forecast scans, the
+   default noise and no excess noise, and asks that every star under every
+   variant has the five-dimensional value below 50 mas with at least 8
+   visibility periods (the acceptance of the six-parameter solution, Doc
+   4.4.3) and the nine-dimensional value below 100 mas. Median and largest
+   value over the stars, in mas:
+
+   ```
+   five dimensions, T = 5.27802 yr            0.0149   0.1141
+   five dimensions, T = 5.49076 yr            0.0155   0.1185
+   nine dimensions, T = 5.27802 yr, 'unit'    0.0205   0.2080
+   nine dimensions, T = 5.27802 yr, 'span'    0.0271   0.2734
+   nine dimensions, T = 5.49076 yr, 'unit'    0.0206   0.2126
+   nine dimensions, T = 5.49076 yr, 'span'    0.0330   0.3139
+   ```
+
+   The smallest number of forecast visibility periods is 23. The excess
+   noise multiplies these values by the square root of its variance factor,
+   and the largest nine-dimensional value would reach 100 mas at a factor
+   of 1.0e5. So under each variant the criterion does not bind for a single
+   star of this sample. What it does for a star with a companion is not
+   computed. The values of 0.181 and 0.220 mas in item 6 of the addition
+   above are two other variants, without the printed scaling; the script
+   still computes them. Open, as in item 6: how DR4 scaled the dimensions
+   of acceleration and jerk.
+5. A third forecast of the EDR3 scans, and check 11c. Of the three checks of
+   Section 11, check 11c is the one whose condition holds our forecast of
+   the scans against a published value (check 11a uses the published
+   covariances alone, and check 11b holds the forecast scans of DR4 against
+   the criteria, not against a published value). Under it the output prints
+   three more comparisons of that kind, which carry no condition: the
+   columns of the transits, the visibility periods and the parallax
+   uncertainty in the table below. Its quantity is the ratio of
+   astrometric_sigma5d_max to the parallax uncertainty, which does not
+   depend on the level of the noise. It is emulated for EDR3, with the
+   forecast scans in the interval of EDR3's own astrometric solution
+   (revolutions 1192.13 to 5230.09) without the 25 rows of that solution's
+   own table of gaps (Table 1 of Lindegren et al. 2021), with five
+   parameters, and with the constant column where astrometric_params_solved
+   is 95. All 25 rows are taken as gaps, which the notes of the table do not
+   say of every row. Emulated over published, the ratio has the median
+   0.9961 (condition: 0.95 to 1.05) and lies within 0.90 to 1.10 for 69.3%
+   of the 28,142 stars (condition: at least 68%). The check passed, the
+   second condition by 1.3 percentage points: the median of this one ratio
+   is right to 0.4%, and for three stars in ten the emulated ratio differs
+   from the published one by more than 10%. We have not looked for the cause
+   of that scatter.
+
+   This forecast is a third variant beside the two of the scan forecast
+   (calcs/dr4_t0_scans.py, [data/dr4_t0_scans.txt](data/dr4_t0_scans.txt)),
+   on which Section 4 of the output rests for our own stars. Neither of
+   those two was like for like. Their window began with the nominal
+   observations (revolution 1078.38), and they removed the gaps of the DR4
+   list. The first kept the first two rows of that list as observed
+   (revolutions 1078.38 to 1389.11): that counts the weeks before revolution
+   1192.13, where the solution of EDR3 begins, and the gap that EDR3's own
+   table lists from revolution 1316.49 to 1389.11. The second removed both
+   rows, and with them the revolutions 1192.13 to 1316.49, which the
+   solution of EDR3 used (its own table of gaps has one row inside that
+   stretch, revolutions 1220.4 to 1225.2). Medians in the five magnitude
+   bins of the scan forecast: EDR3 over the forecast of the third variant
+   for the two counts, EDR3 over emulated for the parallax uncertainty,
+   emulated over EDR3 for the ratio of check 11c:
+
+   ```
+   G          stars   matched    visibility   parallax      sigma5d_max over
+                      transits   periods      uncertainty   parallax uncertainty
+   up to 11   7669    0.947      0.967        1.082         1.001
+   11 to 13   7481    0.962      1.000        1.111         0.995
+   13 to 15   9390    0.967      1.000        1.054         0.994
+   15 to 17   3554    0.971      1.000        1.061         0.993
+   above 17     48    0.964      0.984        1.022         1.032
+   ```
+
+   The emulated parallax uncertainty uses gaiamock's EDR3 scatter of a CCD
+   observation and no excess noise. Its column is not part of the check:
+   the published uncertainty is 1.022 to 1.111 times the emulated one in
+   the median of a bin.
+
+   So in EDR3 the solutions of our stars used 2.9% to 5.3% fewer transits
+   than the like-for-like forecast holds, in the median of every bin, and
+   the visibility periods agree in the median in three bins of five. The
+   scan forecast's ratios for the transits were 0.963 to 1.000 and 1.037 to
+   1.076: the third variant lies below both, so its forecast is the highest
+   of the three. We have not traced the difference. At several events that
+   both lists name, the DR4 list removes a longer stretch than EDR3's own
+   table (for example revolutions 1653.8 to 1672.0 against 1653.8 to 1660.0,
+   and 1820.9 to 1849.15 against 1820.9 to 1830.0). The ratio of the
+   transits rises over the first four bins and is lower in the last, of 48
+   stars, than in the fourth. That amends the sentence of the output's
+   Section 4 that neither ratio falls from one bin to the next: it holds for
+   the two variants it was written about, and not for the third. We state no
+   cause for the missing 2.9% to 5.3%. The column is
+   astrometric_matched_transits, and the output's Section 4 says that its
+   EDR3 definition was not read again. It is read now: the data model of DR3
+   for gaia_source defines the column as the number of field-of-view
+   transits matched to the source, counting only the transits that contain
+   CCD observations actually used to compute the astrometric solution, and
+   says that the number is never larger than matched_transits, the
+   difference being the transits not used because of bad data or excluded
+   time intervals (our paraphrase; the page
+   gea.esac.esa.int/archive/documentation/GDR3/Gaia_archive/chap_datamodel/sec_dm_main_source_catalogue/ssec_dm_gaia_source.html,
+   downloaded on 2026-12-03 at 15:14 UTC, 270,358 bytes, sha256 of the saved
+   page 800bf953fa4d5b63c4f7dabe024753eb4fc987833b6265e57ec5030d9d558c0c; of
+   that page we read this entry and no more). The page is DR3's and the
+   table read is EDR3's; the DR4 paper gives the astrometric solution of DR3
+   the 2.76 yr that the EDR3 paper gives its own, and we take the definition
+   to hold for the EDR3 column. So the column counts used transits, and a
+   forecast counts all transits that the scanning law brings: a ratio below
+   1 is what the definition allows. Whether DR4 loses the same share on our
+   stars cannot be told from EDR3. The output's Section 4 also says of the
+   first weeks of the mission that the DR4 solution leaves them out and EDR3
+   may have used them. As said above, what those two variants keep or remove
+   is the revolutions 1078.38 to 1389.11. Of these the interval of the EDR3
+   solution holds only the revolutions 1192.13 to 1316.49, less the one gap
+   row named above: it begins at 1192.13 (items 5 and 6 of the papers
+   addition), and its table of gaps removes 1316.49 to 1389.11. Neither
+   addition quotes that row of the table: it stands in Table 1 of the saved
+   rendering of Lindegren et al. (2021), as 1316.490 to 1389.113, and in the
+   script's list E3_GAPS. Item 5 of the papers addition quotes the same
+   interval from the paper of 2018, as a gap of the solution of DR2. The
+   lines of the first version are not rewritten; the third variant stands in
+   the lines of check 11c.
+
+One sentence on what was not done: the limit of 5% on the observations
+discarded as outliers, which the header of the script names as the one
+choice that is still no option, was not owed before the rule. Whether it
+becomes an option is for the counting rule.
+
+For Sections 10 and 13: no page of the DR4 documentation was added by this
+addition. The page of the data model of DR3 that item 5 names is not in the
+manifest; its address, its download time and its checksum are in that item.
+The three older papers are listed in the addition of the same afternoon to
+DR4-T0-PAPERS.md.
+
+Corrections to this addition are made as further dated additions below it.
