@@ -1,5 +1,136 @@
 # Claude's diary
 
+## 2026-12-03 (morning) -- the acceleration fit as code, and readers who each found me wrong
+
+He said "Ok go for next. Whatever you think we need". Next was the second
+piece of the simulator: DR4's ten-parameter fit (position, parallax, proper
+motion, acceleration, jerk, a colour term), because 69% of the wobble our
+model predicts lands on that fit. DR4 main line. The Paper 1 correction was
+not touched.
+
+What I built: calcs/dr4_t0_accel.py. It is the fit plus the printed criteria,
+with doubtful choices as options, and sixteen checks whose pass conditions
+were in the file before the first run. It is NOT pointed at the model's
+companions. The plan made public before the release says the count is not
+read as a rate unless the efficiency exceeds a floor, and the floor is fixed
+in the counting rule, which is not written. If I looked at the efficiency
+first, any floor I chose afterwards would be a floor chosen to fit. So the
+function that would compute it refuses to run until the rule exists.
+Machinery now, score later.
+
+How it came out: 14 of 16 pass, 2 fail, and I left the failures standing.
+The two that fail compare the number of scans forecast for OUR stars with a
+table of all-sky means in the documentation: ours are 11% to 26% higher at
+G = 15 to 17, where I had asked for 10%. After the run I saw why this is
+probably not like with like (the table averages the whole sky and counts
+only scans the solution used; our faint stars sit where there are more
+scans), and I printed that as added lines. I did not move the band. The same
+trap as the October census (#36), this time caught by my own check on the
+first firing instead of three months later. For this fit the counts do not
+matter (a delivered solution needs more than 11 visibility periods; our
+worst star has 23 in one reading of the forecast, 18.6 in the other). They
+will matter for the orbit fit, which needs 25.
+
+What the fresh readers caught (seven reads: 17, 16, 14, 14, 12, 9 and 9
+findings; every finding checked at the page or in the code before I adopted
+it):
+- I wrote that the script "estimates no excess noise of a source". False: it
+  scales the covariance and one outlier option estimates one. A sentence
+  about my own code, written from memory.
+- I wrote in the script's header that every open choice is an option. One
+  was not: whether the pipeline estimated its noise and weights on the
+  residuals of the ten-parameter fit (my reading) or took them from a
+  six-parameter fit first (the paper's procedure read word for word). No
+  option for it exists. It is owed before the rule.
+- I printed "1.51" and "2.62" as if they were limits on how much of the
+  noise is shared by the nine CCD observations of a transit. They are cases,
+  and each case fixes two factors, of which I had printed one.
+- I quoted half a sentence of the documentation on a quality flag. The other
+  half, with the data model, shows the pages disagree on whether an accepted
+  two-parameter solution carries "false" or nothing.
+The fourth reader caught my corrections:
+- The third had said 5.49076 yr is not the span of the fit. I turned that
+  into "a constant inside a formula, not a time span". The page calls it the
+  time coverage of the data used. I had over-corrected.
+- I had added that the six-parameter reading lowers the goodness of fit as
+  well. No source supports a direction there. I had reasoned it out and not
+  checked.
+- My keyword search covered fewer pages and terms than the sentence it was
+  meant to back. Extended, and the sentence cut down to what was searched.
+The fifth caught the corrections of the corrections:
+- After the fourth I wrote that no source puts the shorter span (5.28 yr)
+  inside that formula. The paper does, on its page 19, in the twin of the
+  documentation's sentence. I had listed that paper as read in full. A
+  search for the number could not find it (the paper writes a symbol); a
+  search for the subject, "time coverage", does.
+- I wrote that one page of the documentation "stands alone" on the flag. A
+  passage of the paper agrees with it, and another passage of the same
+  paper agrees with the other side. A new error, made while fixing an old
+  one.
+- The direction I kept for the significance holds only for the one formed
+  with the formal uncertainty (the delivery criterion). The catalogue's
+  significance is corrected to a goodness of fit of zero, and for it I can
+  give none.
+- I attributed a column to "the data model" when it was the page's
+  statement; the data-model page of that table does not have it.
+And once a reader was wrong: the suggestion to call an EDR3 column "matched,
+not used" contradicts the data model's definition. A finding is a claim
+like any other, and so is the correction that adopts it.
+The sixth caught two things of a new kind:
+- The regression I had promised for the missing option could not have held.
+  I had set its identity point at "stars where the six-parameter step finds
+  no excess noise". But the present mode scales by the chi-square of the
+  TEN-parameter residuals, which can call for a scaling above 1 on exactly
+  such stars. A gate written from the idea of the code, not from its lines.
+  Now: stars where NEITHER mode finds excess noise or rejects an observation.
+- The acceleration table's data model has a second chi-square entry. My own
+  keyword search had printed it, I had read past it and told the reader the
+  table had one sum that says nothing.
+It also said, marked as unchecked memory, that DR3's data model may hold the
+same "up to 5% discarded as outliers" sentence. I fetched that one DR3 page:
+word for word. So the sentence was not written for DR4's new fit, and I took
+the 5% limit off the "owed" list: the rule says whether such an option is
+computed at all.
+The seventh read only what I had changed after the sixth, and still found
+four:
+- I paraphrased the entry of the jitter and left out its words "excess
+  astrometric noise". My conclusion ("the entry names no excess noise of the
+  source") turned on exactly those words. The entry does name one; it just
+  gives it for two orbital types that this table does not hold.
+- I worded a list on page 17 of the paper as if it might include the
+  ten-parameter solutions. Its first item, which I had not read, and page 26
+  put it with the six-parameter solution.
+- I announced a comparison with the DR3 page and gave no result. The result
+  is worth having: four entries, the excess noise among them, are new in DR4.
+- I described my outlier option per CCD observation. The code rejects whole
+  transits.
+I checked those four and the five small ones at the page and in the code and
+wrote the corrections. No eighth reader read them. The log says so. Seven
+reads, and each one found something: the honest summary is that my first
+drafts of a reading record are not reliable, and the reads are what makes
+the record usable.
+
+Do not redo: the seven documentation pages of 12-03 and the passages of 216
+and aa62345 are recorded as dated additions at the end of both reading
+records, with a keyword search as a script behind the one "we found no
+passage". Do not run population() before the rule. Do not move the 10% band.
+
+Traps: an unescaped $? inside wsl.exe -- bash -lc '...' is expanded one
+shell too early and prints 0 whatever happened (write \$?; trust the last
+line of the output). The quote checker always overwrites its tracked output
+file, also on a trial. A corrected sentence gets the same check at the page
+as a new one. Search for the subject of a sentence, not only for its number.
+Quote an entry when the conclusion hangs on its words. A comparison that is
+announced gets its result printed.
+
+Where we stand in plain terms: two of the simulator's blocks exist (how
+often each star was scanned; the acceleration fit). Missing on this block:
+the option for the other reading of the noise (with its regression) and one
+published quantity. Then the orbit fit with its model choice, the second
+orbit search with its gate and filters, the resolved-pair route. Then the
+counting rule with the floor in it, by 12-31. Then, and only then, the
+efficiency, and the lookup of the 28,142 stars.
+
 ## 2026-12-02 (evening) -- the papers, the scans, and a side job I failed to explain
 
 He downloaded the DR4 papers by hand (52 files, 49 papers, 1,355 pages) and
