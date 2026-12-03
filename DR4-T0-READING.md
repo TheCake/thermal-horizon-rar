@@ -1609,3 +1609,667 @@ DR4-T0-PAPERS.md that holds the evidence.
     they were.
 
 Corrections to this addition are made as further dated additions below it.
+
+## Addition of 2026-12-03: seven pages of Chapter 4, read for the acceleration fit
+
+The text above this line is as committed in d23997d (2026-12-02, 22:39 UTC).
+This addition is committed together with the script it serves, and the commit
+carries its time.
+
+Section 3.6 describes the ten-parameter fit, with acceleration and jerk, that
+the astrometric solution attempted on every source with enough observations.
+To write that fit as code ([calcs/dr4_t0_accel.py](calcs/dr4_t0_accel.py)),
+seven more pages of Chapter 4 of the documentation were downloaded on
+2026-12-03, between 04:15 and 04:17 UTC, and read: Doc 4.1.7, 4.3.5, 4.4.3,
+4.5.1, 4.6, 4.6.1 and 4.6.2. Their addresses, download times and checksums are
+in
+[data/dr4_t0_reading_manifest_1203.txt](data/dr4_t0_reading_manifest_1203.txt).
+Six pages downloaded on 2026-12-02 were read again for it: Doc 4.1.6, Doc
+4.4.9, Section 11.2.4.2 on the page Doc 11.2.4, and the data model of
+all_source_astrometry, of gaia_source and of nss_acceleration_astro. Of the
+three pages of the data model we read for this addition the entries that
+items 3, 6, 7 and 8 name and the contexts that the keyword search of item 3
+prints, not the whole pages. One page of the data model of Gaia DR3 was
+downloaded on 2026-12-03 and compared with the page of DR4 in two sentences
+and in its list of entries; item 3 gives the result.
+No DR4 table has been queried, row counts included.
+
+The script holds the fit and a set of checks of its code, and
+[data/dr4_t0_accel.txt](data/dr4_t0_accel.txt) holds their results. It computes
+no detection efficiency and nothing on the companions of our model. What
+binds here is the plan: it does not read Test 0 as a rate unless the
+detection efficiency exceeds a floor, and it has that floor fixed in the
+counting rule (Section 12.1 quotes the plan). A floor chosen with the
+efficiency in hand would be no test. Our own note 10 of Section 12.2 sets
+the order that follows from this: the emulation as code and the floor as a
+number first, any efficiency after. The counting rule is not written yet.
+The script does not fix the values of its options either: the counting rule
+says which are computed.
+
+What the pages say that bears on the fit. A point marked Open is a choice that
+the counting rule has to settle or to carry as an option.
+
+1. Doc 4.1.7, the weights. The astrometric solution ends with weights of 1 or
+   0: "the final iterations for all sources are always implemented using the
+   Heaviside step function to give the end user clarity and to produce source
+   statistics that can be easily reproduced by others." (Doc 4.1.7) The page
+   gives the degrees of freedom of the six-parameter solution as the number of
+   along-scan observations with weight 1, minus six. The solution of a source
+   uses the along-scan observations alone: "we neglect the AC observations in
+   the source update block of AGIS while still computing their weights to
+   eliminate outliers in the attitude and calibration blocks." (Doc 4.1.7) The
+   script fits along-scan positions only.
+2. Doc 4.1.7, the uncertainty of a single observation. Three quantities have
+   to be kept apart. The first is the centroiding uncertainty of the image
+   fit (the page writes centroid uncertainty; we use the paper's word
+   throughout). The second is the formal uncertainty that the solution gives an
+   observation: "The formal uncertainty of the observation is a combination of
+   the centroid uncertainty from the IDU-DIPD and of the calibration" (Doc
+   4.1.7), where the calibration part is a calibration excess noise. The
+   third is the real scatter of the residuals. Of the formal uncertainties the
+   page says that they are generally underestimated. For the 0.66 million
+   sources with G between 10 and 11 it reports that the goodness of fit of the
+   single-star solution, before the scaling and the rescaling that the
+   catalogue applies to it, has its mode near 3.5, and that a cut at 3 would
+   have rejected 76% of them. It names unmodelled calibration errors as the
+   cause. The script takes
+   the noise of one observation from the third quantity, the scatter of the
+   residuals of the primary solution, which the paper on the astrometric
+   solution plots (the addition of the same date at the end of
+   DR4-T0-PAPERS.md). As an option it has the first quantity, the centroiding
+   uncertainty alone. That option is smaller than the formal uncertainty that
+   the solution used, because it leaves out the calibration excess noise.
+3. Doc 4.1.7, the excess noise. The excess noise in the source tables is a
+   rescaled value. The value that the solution used is published only with the
+   epoch astrometry, as agis_source_excess_noise. The page gives the total
+   variance of an observation as the square of centroid_pos_error_al, which is
+   the formal uncertainty of item 2, plus the square of
+   agis_source_excess_noise (its equation 4.25), and adds: "Naturally, if an
+   alternative source model (e.g. an orbital solution) is fitted to the data,
+   the source excess noise term should be omitted or re-evaluated." (Doc
+   4.1.7) Open: on which residuals the excess noise and the weights of the
+   ten-parameter fit were estimated. Three passages say how the fit treated
+   errors, weights and outliers. The paper on the astrometric binaries (216 in DR4-T0-PAPERS.md) says
+   that the fit used the error model, the weighting and the outlier rejection
+   of the single-star solution (quoted in the addition to DR4-T0-PAPERS.md).
+   The chapter on the binaries says the same: "it is important to note that
+   the computation was done using unbinned epoch astrometry, using the same
+   error model, weighting and outlier elimination used for the AGIS single
+   star model, as described in Section 4.1.6, and that the pseudocolour was
+   also fitted." (Doc 11.2.4.2) The page on the fit says that its production
+   consisted "of one execution of the source update block of AGIS, using the
+   calibration, attitude and global parameters from the primary solution."
+   (Doc 4.4.9) It names the extended source model as the major difference
+   from the main secondary solution. Further down, directly after saying that
+   the run was made at the computing centre of the Technical University at
+   Dresden and not at ESAC, it says: "Apart from this, the algorithms used
+   were the same as in the main AGIS secondary solution, including the new
+   treatment of sources with blended observations, for instance." (Doc 4.4.9)
+   All three say that the methods were the same. None says on which
+   residuals they worked. There are two readings. Ours is that the excess
+   noise and the weights were estimated on the residuals of the ten-parameter
+   model, in the two steps of item 5. The other takes the printed procedure
+   word for word: the paper on the astrometric solution describes its first
+   step as a regular six-parameter update of the source, in which the excess
+   noise and the downweighting factors are estimated (aa62345, p. 15; quoted
+   as item 3 of the addition to DR4-T0-PAPERS.md). The paper describes that
+   step a second time on its page 17, in its section on the secondary
+   solutions (Sect. 4.3), in a list of what was improved in the secondary
+   solution of DR4, without naming the number of parameters (quoted in the
+   same item). The first item of that list is the six-parameter update of
+   all sources, and it ends by saying that DR4 has only one type of
+   secondary solution of AGIS with complete astrometry, the six-parameter
+   solutions. Its page 26 calls the production of the ten-parameter
+   solutions a secondary solution, points to that section, and names the
+   extended source model as the major difference from what it calls the
+   main secondary solution. So we read the list of page 17 as a description
+   of the main secondary solution, the six-parameter one. Whether the
+   ten-parameter
+   production estimated its excess noise and its weights in the same two
+   steps with the extended model, or in another way, neither page says. If
+   the ten-parameter fit
+   took both from such an update, the excess noise of a star with a companion
+   would hold a part of the companion's signal. Where that excess noise is
+   in the weights of the fit, the formal uncertainties of the acceleration
+   and the jerk would be larger than in our reading, and for the same fitted
+   values a significance formed with them lower. The fitted values would
+   not be quite the same, because the observations given the weight 0 would
+   be chosen on other residuals; that sentence is our reasoning. The
+   significance meant is that of the delivery
+   criterion of Section 3.6, which the paper words as a multiple of the
+   formal uncertainty (aa62345, p. 26). For two other quantities we can
+   give no direction. The first is the significance in the catalogue of the
+   binaries, the one that the validity criterion of Doc 11.2.4.2 uses. By
+   the entry of that column its uncertainty "is derived from the solution
+   covariance matrix, where the uncertainties are corrected in order to
+   obtain the corrected goodness-of-fit" (data model,
+   nss_acceleration_astro), which it sets to zero. Whether that correction
+   would undo, keep or add to a larger excess noise depends on what enters
+   it, which the entry does not say. The second is the goodness of fit. The
+   chi-square of
+   the page is formed with the formal uncertainty of the observation and the
+   downweighting factors (its equation 4.10), without the excess noise of
+   the source. The data model of the main source table agrees: the values of
+   its chi-square were computed "without taking into account the
+   astrometric_excess_noise (if any) of the source" (data model,
+   gaia_source). The data model of the acceleration table is less clear. It
+   has two entries for a chi-square. The first is obj_func_value, the sum
+   that its formula for the goodness of fit uses. Of the uncertainty in
+   that sum the entry says that it "is
+   the uncertainty obtained from the astrometric reduction, without any
+   correction" (data model, nss_acceleration_astro). That entry does not
+   mention the excess noise; the correction it speaks of may be the one to
+   a goodness of fit of zero above. Its sentence is older than the fit of
+   DR4: it stands word for word in the entry obj_func of the data model of
+   DR3 (the page named below). The second is astrometric_chi2_al. Its
+   values "are computed for all accepted observations of the source, without
+   taking into account the source astrometric_jitter (if any). They do
+   however take into account the attitude excess noise (if any) of each
+   observation." (data model, nss_acceleration_astro) The sentence has the
+   form of the one of gaia_source quoted above, with the astrometric_jitter
+   of the source where gaia_source has astrometric_excess_noise, and with an
+   excess noise of the attitude where gaia_source has one of the
+   calibration. The page
+   describes that jitter as "an excess astrometric noise quadratically added
+   to the uncertainty on the observations such that the resulting
+   gaussianised Goodness of Fit is null. This applies to
+   OrbitalAlternative[Validated] and OrbitalTargetedSearch[Validated]
+   solutions only." (data model, nss_acceleration_astro) Neither of those
+   two is a solution type of this table, whose types are Jerk, VIMA2 and
+   VIMA4. So the second entry names an excess noise of the source, the
+   jitter, which by its own entry does not apply to the solutions of this
+   table. It does not name astrometric_excess_noise, which the table has as
+   a column of its own, and neither entry says how the two sums relate. If
+   the sum behind the goodness of fit is formed like the
+   chi-square of the main source table, the goodness of fit of the second
+   reading would differ from ours through the observations that were given
+   the weight 0 and through the change of the fitted parameters. If the
+   excess noise of the source is inside that uncertainty, it would differ
+   through the excess noise as well. Both sentences are our inference. None
+   of this has been computed: the size of any of these effects for the
+   companions of our model would be an efficiency.
+
+   Three more entries of the data model of the acceleration table bear on
+   the point and do not decide it. The first describes the excess noise of the table
+   in the words used for the single-star solution: "it measures the
+   disagreement, expressed as an angle, between the observations of a source
+   and the best-fitting standard astrometric model (using six astrometric
+   parameters)" (data model, nss_acceleration_astro). The data model of
+   gaia_source has the same words. Whether they were written for the
+   ten-parameter solutions or carried over with the column, we cannot tell.
+   The second is the entry of astrometric_n_good_obs_al, which it describes
+   as the along-scan CCD observations "that may have been used in the
+   calculation of the solution. For the acceleration solutions, up to 5% of
+   these transits may have been discarded as being outliers." (data model,
+   nss_acceleration_astro) We read the transits of that sentence as CCD
+   observations: the entry counts CCD observations, and the third entry
+   speaks of CCD transits. The entry gives no rule for the 5%. It does not
+   say at which step the observations were discarded, nor whether the 5% is
+   a limit or a description of what was found. The sentence is also older
+   than the fit of DR4. It stands word for word in the same entry of the
+   data model of Gaia DR3 (Section 20.6.2 of the documentation of DR3,
+   release 1.3; the page
+   gea.esac.esa.int/archive/documentation/GDR3/Gaia_archive/chap_datamodel/sec_dm_non--single_stars_tables/ssec_dm_nss_acceleration_astro.html,
+   downloaded on 2026-12-03 at 09:40 UTC, sha256 of the saved page
+   02d6e3212e083e23f5395782baeff4a168de0879ec3a778bd9100d8c686c59d3; of
+   that page we compared this sentence, the sentence of obj_func and the
+   list of entries, and read no more). So the sentence was not written for
+   the ten-parameter fit of DR4. Whether it was kept because it holds for
+   that fit as well, we cannot tell. The page of DR3 has no entry
+   astrometric_chi2_al, astrometric_excess_noise, astrometric_jitter or
+   matched_observations_used. So the first and the third of the three
+   entries here, and the second chi-square entry above, came into the
+   description of this table after DR3. The third entry names a step. matched_observations_used counts the
+   field-of-view transits "having CCD transits used to compute the
+   astrometric solution" (data model, nss_acceleration_astro). By the entry
+   that number is never larger than astrometric_matched_transits of
+   all_source_astrometry, "the difference being those which were not used in
+   the AGIS solution either because they did not have good IPD quality or
+   because they where rejected as outliers during the AGIS source update."
+   (data model, nss_acceleration_astro) The rule of that step is printed: an
+   observation whose downweighting factor of the first step is below 0.2
+   gets the weight 0 (aa62345, p. 15). The script emulates that rule in its
+   outlier option, on the means of the transits and on the residuals of the
+   model that it fits; a transit that it rejects loses all its CCD
+   observations, where the rule of the paper rejects single observations.
+   No entry says that the up to 5% of the second entry are the observations
+   rejected in that step. If they are, the option of the script covers
+   them, within our reading of the residuals and with whole transits in the
+   place of single observations. If the 5% is a limit of its own, an option
+   with such a limit is missing. It could be the outlier rule of the script
+   with at most 5% of the transits of a star discarded, those with the
+   smallest weights first. That definition would
+   be ours; the data model gives none. The counting rule has to say whether
+   such an option is computed.
+
+   We found no passage that decides between the two readings. The search
+   behind this statement is a script,
+   [calcs/dr4_t0_accel_sweep.py](calcs/dr4_t0_accel_sweep.py). It counts the
+   words excess, weight and outlier in papers 216 and aa62345 and on
+   fourteen pages of the documentation: Doc 4.1.6, 4.1.7, 4.4.3, 4.4.4,
+   4.4.9, 4.5.1 and 11.2.1 to 11.2.5, and the data model of
+   all_source_astrometry, gaia_source and nss_acceleration_astro. It prints
+   every occurrence that lies within 400 characters of a mention of the
+   ten-parameter fit or of the procedure of the single-star solution (the
+   script lists the terms): 112 of 298 occurrences
+   ([data/dr4_t0_accel_sweep.txt](data/dr4_t0_accel_sweep.txt)). We read
+   these 112 contexts. The other 186 occurrences lie farther from every such
+   term. They are counted and not printed, and we did not read them as a
+   set. Such a search finds words and not statements, and it is blind where
+   none of its three words occurs: page 26 of aa62345, which describes the
+   production of the ten-parameter solutions, holds none of them. We read
+   that page, and the passages of pages 15 and 17 on the procedure, apart
+   from the search.
+
+   What the script of the fit does: it puts no excess noise of a
+   source into the weights of its fit. For the delivery criteria of the
+   astrometric solution it scales the covariance by max(1, chi2/nu) on the
+   CCD observations (its scaling 'excess'). That has the effect of an excess
+   noise estimated on the same residuals, because in the script all
+   observations of a star have the same uncertainty. Its outlier option
+   estimates an excess noise inside its iteration and uses it only to find
+   the outliers. By default it rejects no outliers; the outlier rule of the
+   astrometric solution is one of its options. All of this follows our
+   reading. The script has no option for the other reading yet. It is owed
+   before the counting rule, with a regression against the present mode on
+   stars for which neither mode finds excess noise (in the present mode:
+   the scaling 'excess' equal to 1) or rejects an observation, where the
+   two must give the same numbers. Such a regression shows that the new
+   option is the present mode where the two readings coincide. It shows
+   nothing about the stars on which they differ. Its tolerance and the
+   values of the other options at which it is run are fixed with the
+   option, before its first run.
+4. Doc 4.1.7 against the paper on the astrometric solution, two small
+   differences in the description of the scaling and the rescaling of the
+   goodness of fit. For the scaling, the page takes its reference value from
+   the 39th and 32nd percentiles of z, its standard score (the goodness of
+   fit before any scaling), the paper from the same percentiles of the
+   unit-weight error (aa62345, p. 44). For the rescaling, the page says that
+   the share of sources that agree with the standard model of a source rises
+   with magnitude to 95% for faint sources, the paper to about 94% around
+   G = 20. The script uses neither.
+5. Doc 4.4.3, the two steps of the six-parameter solution, in agreement with
+   the paper (Section 4.6 of DR4-T0-PAPERS.md): "The source update was done in
+   two steps: in the first step the source excess noise and the weights using
+   the Huber downweight (see Lindegren et al. (2012)) were estimated, but then
+   the final source update was done using only 1 or 0 as the downweight factor,
+   so that the strongly downweighted outliers were effectively not used in the
+   solution." (Doc 4.4.3) A six-parameter solution was accepted if it
+   converged with at least 8 visibility periods used and with
+   astrometric_sigma5d_max below 50 mas (its equation 4.127). If not, a
+   five-parameter solution with a prior on the parallax and the proper
+   motion, taken from a model of the Galaxy, was made, and only its position
+   was kept: "In such cases only the position parameters (α, δ) at epoch
+   J2017.5 and their covariances were retained out of the full five-parameter
+   solution." (Doc 4.4.3)
+6. Doc 4.4.3 and the data model, the time coverage T and
+   astrometric_sigma5d_max. Of astrometric_sigma5d_max the page says that it
+   is the five-dimensional equivalent of a quantity for the position, and of
+   that quantity: "The latter is calculated as described in Section 4.3 of
+   Lindegren et al. (2021), but with T=5.49076 yr for the time coverage of
+   the data used in the Gaia DR4 astrometric solution." (Doc 4.4.3)
+   Lindegren et al. (2021) is not in the folder and was not read. For the
+   five-dimensional quantity the data model prints the formula itself: the
+   column is the square root of the largest singular value of a scaled
+   covariance matrix of the five astrometric parameters. "The matrix is
+   scaled so as to put the five parameters on a comparable scale, taking
+   into account the maximum along-scan parallax factor for the parallax and
+   the time coverage of the observations for the proper motion components."
+   (data model, all_source_astrometry) The scaling matrix it prints is
+   diagonal, with the elements 1, 1, sin 45 degrees, T/2 and T/2, and T is,
+   in its words, the time coverage of the data used in the solution. The
+   data model gives no number for T. So the page attaches its number to the
+   quantity for the position, and the data model shows a T in the scaling of
+   the five-dimensional one. That the two are the same T is our reading.
+
+   The sources do not agree on the length of the data. At 365.25 days per
+   year 5.49076 yr is 2005.5 days, the length of the whole data collection
+   as the paper on the astrometric solution gives it (Section 6.1 of
+   DR4-T0-PAPERS.md: 2005.5 days, aa62345, p. 3). The page on the fit has
+   the same length in round numbers, as "the 5.5 years mission time range
+   entering Gaia DR4" (Doc 4.4.9); Section 3.6 took its time range from that
+   page, and item 1 of the addition of 2026-12-02 set the paper's 5.28 yr
+   against it. The paper prints the interval of the data that the solution
+   used as 5.28 yr (the same section), and the page on the model of the
+   ten-parameter fit agrees with the paper: "Using the actual DR4 mission
+   duration of T=1928 days" (Doc 4.1.6), which is 5.28 yr (the paper prints
+   1927.8 days). So Doc 4.4.3 (5.49076 yr) and Doc 4.4.9 (5.5 years) give
+   the longer length as the coverage or the range of the data, and Doc 4.1.6
+   and the paper give 5.28 yr. Our reading is that the fit ran over the 5.28
+   yr, as the paper and Doc 4.1.6 have it, and our scripts fit over the
+   interval that the paper prints.
+
+   On the T of that calculation the page and the paper disagree as well.
+   The paper has the sentence of Doc 4.4.3 with the
+   shorter span in the place of the number: on its page 19 the quantity for
+   the position is calculated with the paper's symbol for the time coverage
+   of the data used in the astrometric solution, and its page 3 defines that
+   symbol as the shorter of its two spans, the 5.28 yr (both quoted as item
+   9 of the addition to DR4-T0-PAPERS.md; the paper cites Lindegren et al.
+   2018 for the calculation where the page cites 2021). The paper's
+   sentence, like the page's, is about the quantity for the position. That
+   the T inside the five-dimensional formula is the same T is our reading
+   for the paper as for the page. With that reading T is an option of
+   an emulated column, 5.28 yr or 5.49076 yr. Which of the two the catalogue
+   used could be seen on the table, by computing the column from the
+   published covariance of a six-parameter solution with either value. That
+   is a DR4 query and comes after the rule is public.
+
+   For a ten-parameter solution the column holds another quantity: "In case
+   of acceleration&jerk solutions (10p-solutions) in the table, i.e. in
+   cases where the 10p solution supersedes the 6p AGIS solution,
+   astrometric_sigma5d_max actually is the longest principal axis in the
+   9-dimensional error ellipsoid (again, like in the 6-parameter case,
+   omitting the pseudocolour dimension)." (data model,
+   nss_acceleration_astro) The data model of gaia_source has the same
+   sentence. This is the quantity of the delivery criterion of Section 3.6
+   (below 100 mas). No scaling is printed for the dimensions of acceleration
+   and jerk. The script computes the longest axis with two scalings of its
+   own, and neither is the printed one. Over all stars of our sample, from
+   the covariance of the fit with the default noise of a single star, the
+   largest value is 0.181 mas with the parameters in mas and years, and
+   0.220 mas with each parameter multiplied by the largest displacement that
+   it produces on the fitted transits. Both are far below 100 mas.
+
+   The five-dimensional quantity matters where the published column of a
+   single-star solution is used: in the acceptance criterion of item 5 and
+   in the flag of item 8. The script does not compute it. Open: which value
+   of T an emulated astrometric_sigma5d_max takes, and how the dimensions of
+   acceleration and jerk are scaled in the nine-dimensional ellipsoid. Owed
+   before the counting rule: the five-dimensional quantity, and the printed
+   scaling for the first five of the nine dimensions as an option.
+7. Doc 4.4.3, solutions that were replaced. Four other processing chains can
+   replace the solution of the astrometric pipeline (AGIS) in the main source
+   table: the non-single-star chain, the source environment analysis, the
+   bright-star treatment and the crowded-field treatment. "These special
+   processes take precedence over AGIS whenever their solution is considered
+   better. The astrometry_origin field in the gaia_source table reflects this,
+   and the original AGIS solution is always available in the
+   all_source_astrometry table, using the selection astro_pipeline=3." (Doc
+   4.4.3) The data model of that table agrees: "In particular, the present
+   table all_source_astrometry does not invoke any DPAC processing pipelines
+   other than AGIS and IDU." (data model, all_source_astrometry) A working
+   note for Section 4: a star whose row in the main source table has no
+   parallax and no proper motion, because a non-single-star solution replaced
+   them, should by these sentences still have a single-star position and
+   proper motion in all_source_astrometry, provided that its row there comes
+   from the DR4 run of the astrometric pipeline (AGIS cycle 4,
+   astro_pipeline = 3) and holds a six-parameter solution
+   (astrometric_params = 95). The quality_flag of that row, which is 0 for
+   astrometry of high confidence, would have to be read with it. This would
+   give the counterpart definition a way around the failure of the match
+   table that Section 4 describes. It has to be checked on the table, which
+   is a DR4 query. One warning comes with it. Paper 216 (p. 9) compares the
+   single-star solutions with the orbital solutions of the same sources
+   (its solution types Orbital and AstroSpectroSB1) and finds the
+   uncertainties of the single-star solutions underestimated, by a factor of
+   3 for bright stars and by much more than 5 in the proper motions at long
+   periods (quoted as item 8 of the addition to DR4-T0-PAPERS.md). The
+   comparison is made on the orbital solutions. The paper draws the
+   consequence for the parallax uncertainties of both tables,
+   nss_two_body_orbit and nss_acceleration_astro. A counterpart definition
+   that uses these rows cannot take their uncertainties at face value.
+8. Doc 4.4.3, two flags. 14.1 million sources have the value 2 of the blended
+   flag, which marks a solution that mixed blended and non-blended
+   observations, and the page expects most of them to be of poor quality. In
+   the data model of all_source_astrometry the column is called blended and
+   takes the values 0, 1 and 2. By the page the number of blended transits
+   of a source is in all_source_astrometry and in gaia_source, in a column
+   blended_transits. The data model has that column for
+   all_source_astrometry. On its page for gaia_source the name does not
+   occur; that page has the column blended. The
+   second flag is
+   unreliable_astrometry. Among the sources of all_source_astrometry with
+   astro_pipeline = 3, quality_flag = 0, a six-parameter solution and a G
+   magnitude, about 24% are classed as unreliable. Most of these are faint:
+   of the sources brighter than G = 16, 0.6% are classed so, and of those
+   brighter than G = 18, 1.7%. Doc 4.6.1 gives the count on what it calls the
+   core astrometry sample, the sources of all_source_astrometry with
+   astro_pipeline = 3 and quality_flag = 0: 1,835,244,762 of them have a
+   six-parameter solution and 147,185,303 a position only, and 439,906,205 of
+   the six-parameter solutions (23.97%) are classed as unreliable. The flag
+   is a warning, and it is not defined in every row. The page: "In the
+   all_source_astrometry table accepted two-parameter solutions have the flag
+   unreliable_astrometry set to false (i.e. not unreliable), while the flag
+   is left undefined (NULL) for solutions not originating in AGIS
+   (astro_pipeline≠3) or having quality_flag>0. It is important to note that
+   many perfectly good solutions will have this flag set. The flag should be
+   regarded as a warning to the user, in the absence of other information
+   that might confirm or refute the validity of the solution." (Doc 4.4.3)
+   The data model of the table describes the empty values differently: "For
+   another 958 million sources in this table, the value of
+   unreliable_astrometry is set to null. Among these are the 865 million
+   2-parameter solutions, about 20 million 6-parameter solutions, and the 73
+   million without an AGIS solution. The reason in all cases is that some of
+   the defining quantities are unavailable." (data model,
+   all_source_astrometry) The disagreement is about the accepted
+   two-parameter solutions, in our reading the 147,185,303 solutions with a
+   position only of Doc 4.6.1. By the page they have the value false, and
+   only the solutions that do not come from AGIS or have quality_flag > 0
+   are left without a value. The data model counts
+   865 million two-parameter solutions without a value and names none with
+   one. Doc 4.6.1 sides with the data model: "This flag is undefined for
+   two-parameter solutions, and the fraction of sources for which it is set
+   to true is therefore only given for the six-parameter solutions." (Doc
+   4.6.1) The paper on the astrometric solution has both versions: its page
+   20 says of the accepted two-parameter solutions that they are not flagged
+   as unreliable, in a sentence close to that of Doc 4.4.3, and its page 27
+   has the sentence of Doc 4.6.1 (both quoted as item 10 of the addition to
+   DR4-T0-PAPERS.md). So Doc 4.4.3 and one passage of the paper have these
+   solutions as not flagged, and Doc 4.6.1, another passage of the paper and
+   the data model have the flag undefined for them. On a second group, the
+   solutions with quality_flag > 0, the wording differs. By Doc 4.4.3 their
+   flag is left undefined, and the data model says the same on the pages of
+   both tables: "For sources where quality_flag differs from 0 in
+   all_source_astrometry, the flag is left empty." (data model,
+   all_source_astrometry) The page of gaia_source has the same sentence.
+   The paper's page 20 calls such solutions unreliable as well, without
+   saying which value their flag takes. Its criterion for the flag is worded
+   for accepted six-parameter solutions with quality_flag = 0, and it names
+   as undefined only the solutions that do not come from AGIS (item 10 of
+   the addition to DR4-T0-PAPERS.md). The counts weigh on the side of the
+   empty flag. The data model says: "This flag is only evaluated for sources
+   having 6-parameter solutions (i.e. astrometric_params = 95) with
+   astro_pipeline = 3 and quality_flag = 0 in all_source_astrometry." (data
+   model, all_source_astrometry) And the about 20 million six-parameter
+   solutions that it counts without a value are, in our inference, the
+   six-parameter solutions with quality_flag > 0: the paper counts 1855
+   million converged six-parameter solutions of the astrometric pipeline
+   (aa62345, p. 18), and 1835 million six-parameter solutions have
+   quality_flag = 0 (Doc 4.6.1, above), which leaves about 20 million. The
+   data model also counts 440 million sources with the flag set to true in
+   the whole table, and Doc 4.6.1 counts 439,906,205 inside the sample with
+   quality_flag = 0 (above), so to the rounding of the first number no
+   solution outside that sample has the value true. The inference has a
+   limit. The reason that the data model gives for every empty value is
+   that some of the defining quantities are unavailable (quoted above), two
+   of the three conditions that set the flag (below) use the G magnitude,
+   and the share of about 24% above is worded for sources that have a G
+   magnitude. A six-parameter solution with quality_flag = 0 and no G
+   magnitude may therefore be without a value as well. The subtraction
+   leaves such a group little room (1855 million less 1835.2 million is
+   19.8 million, against about 20 million), and 1855 million is itself a
+   rounded number. The table can settle both points. A rule
+   that uses the flag has to say how an empty value counts. The data model
+   of all_source_astrometry lists three conditions, any of which
+   sets the flag. Two of them use astrometric_sigma5d_max, the G magnitude
+   and the number of visibility periods used, quantities that an emulation
+   can compute. The third concerns duplicated sources that are not blended,
+   within 15 degrees of the ecliptic, with a parallax above 90 mas in
+   absolute value. The flag also differs
+   between the two tables for 92,554 sources: it is true in gaia_source alone
+   for 88,239 and in all_source_astrometry alone for 4,315, because the two
+   were made with different G magnitudes. The data model adds: "In case of
+   deviations, the latter are to be preferred." (data model,
+   all_source_astrometry) The latter are the consolidated magnitudes that
+   gaia_source used, and with them, in our reading, the flag of gaia_source.
+   The entry gives these counts after saying that the flag may differ
+   between the two tables "even when the astrometric source parameters in
+   gaia_source are coming from all_source_astrometry" (data model,
+   all_source_astrometry); we read them as counts of such sources. The page
+   of gaia_source names one more case: "The
+   flag is also set to true in gaia_source for sources holding astrometry
+   from an unmatched SEAPipe sources, as these are secondary SEAPipe
+   component, whose astrometric solution errors cannot be trusted (Harrison
+   et al. 2026b)." (data model, gaia_source) By the same entry these sources
+   have astrometry_origin set to gaia_source_environment.
+   A rule that uses the flag has to name the table. Both flags are
+   candidates for the flag list of the rule. Neither is emulated.
+9. Doc 4.3.5, the colour term. A six-parameter solution was computed for
+   every source: "a pseudocolour (six-parameter) solution was computed for all
+   sources" (Doc 4.3.5). Its sixth parameter, the pseudocolour, has a Gaussian
+   prior, entered as one extra observation that is not counted. The prior is
+   the colour that the image fit used (nu_eff_used_in_astrometry, with
+   nu_eff_error), a weighted mean of the photometric colour and a default
+   value; 36.41% of the sources used the default colour. The factor that
+   multiplies the pseudocolour in each observation is published with the
+   epoch astrometry (colour_factor_al). We do not have that factor. The
+   script fits once with a constant along-scan column in its place and once
+   with no such column. Neither is the real term: the real factor changes
+   from one observation to the next, and the real parameter has a prior,
+   which puts it between free and fixed. In the median parallax uncertainty
+   of a single star, the ratios of the two fits to Table 4.7, printed with
+   two decimals, differ by 0.01 or less.
+10. Doc 4.5.1, the epoch astrometry. "For most sources, the EpochAstrometry
+    table makes it possible to reproduce the astrometric parameters published
+    in the AllSourceAstrometry table with negligible deviations." (Doc 4.5.1)
+    The page names a software package that does this for the single-star
+    model. A working note for the rule: fitting the ten-parameter model to the
+    published epoch astrometry of stars outside our sample and comparing with
+    their published acceleration solutions could test the model of the
+    script against the real pipeline. Run three ways (with the excess noise
+    of the single-star solution, agis_source_excess_noise; without it; with
+    an excess noise estimated again on the residuals of the ten-parameter
+    model), it could also help to decide the Open point of item 3. Whether
+    the three ways differ by enough to tell them apart is not known. The
+    epoch astrometry is a DR4 table, so this can only come after the rule is
+    public, and the rule would have to name it.
+11. Doc 4.6 and 4.6.1, Table 4.7: statistics of the 1835 million six-parameter
+    solutions of the core astrometry sample (item 8), in ten columns by
+    magnitude. The first column holds all 2.9 million sources with G between
+    9 and 12. The others are narrow slices around G = 13, 14 and so on to 21,
+    from 0.1 mag wide on either side at G = 13 to 0.001 mag at G = 20 and 21,
+    of 1.0 to 1.5 million sources each. "Median values are given for
+    quantities with open-ended distributions, whereas mean values are
+    preferred for other quantities." (Doc 4.6.1) The rows that the script
+    compares with, for the columns G = 9 to 12, 13, 14, 15, 16, 17 and 18:
+
+    ```
+    median parallax uncertainty (mas)   0.0084  0.0086  0.0123  0.0188  0.0301  0.0503  0.089
+    mean visibility periods used        39.6    39.0    38.6    38.4    37.9    37.4    36.9
+    mean field-of-view transits used    85.3    83.1    82.5    82.3    81.3    80.2    79.0
+    ```
+
+    The first column also gives a mean of 748 good along-scan observations.
+    Two more rows, noted for the later parts of the emulation: the share of
+    sources with a rescaled goodness of fit above 2 is 36.3% in the first
+    column and falls to 19.0% at G = 18, and the mean share of bad along-scan
+    observations is between 0.6% and 1.0% in these columns. The table
+    averages over the whole sky, each column over the sources that are in it.
+    Our stars are not distributed over the sky like the table's sources, and
+    the bins of the script are one magnitude wide where the table's columns
+    are narrow slices. Two of the script's sixteen checks asked the forecast
+    transits and visibility periods of our stars to lie within 10% of these
+    means in every bin of at least 200 stars (six bins). They failed: the
+    transits at G = 15, 16 and 17, where the forecast is 1.113, 1.184 and
+    1.263 times the table's mean, and the visibility periods at G = 16 and 17
+    (1.141 and 1.185). The output prints them as failed, followed by lines
+    added after the run, which change no check.
+12. Doc 4.6.2, the uncertainties of the astrometric parameters: "As has been
+    the case in all previous Gaia data releases, the formal uncertainties of
+    the astrometric parameters in Gaia DR4 are generally underestimated by a
+    moderate factor, usually in the range 1.05 to 1.3." (Doc 4.6.2) The page
+    goes on to say that users correct for this with a factor on the
+    uncertainties or with a constant added in quadrature, and that it can
+    give no general prescription. It names one stronger case: "The only
+    known case of a stronger underestimate of formal uncertainties in the
+    core astrometry of Gaia DR4 is shown in Section 4.5.1.4. It concerns the
+    centroids of sky mapper images at G<10 in the epoch astrometry data."
+    (Doc 4.6.2) Open: by how much the real noise of a transit exceeds what
+    the fit assumes. The script has two factors for it: k_transit, the real
+    noise of the mean of a transit in units of the noise that the fit
+    assumes, and k_within, the real scatter of the observations inside a
+    transit in the same units. Both are set to 1, which is a placeholder and
+    not an estimate. An error that is added to the assumed noise and is
+    common to the observations of a transit raises the first and leaves the
+    second at 1. In the script k_transit acts only where the noise enters
+    the sum of squared residuals by its mean (two of the three hand-built
+    cases of its checks, 7a and 7b). Where the noise is drawn at random, the
+    caller has to draw
+    it with the factor, and the function refuses another value than 1.
+
+    The cases that the output prints add no error. The default noise is the
+    scatter of the residuals, so the excess of the residuals over the formal
+    uncertainty is already inside it. A case divides that scatter into a
+    part that is independent between the CCD observations and a part that is
+    common to the nine of a transit, with the total held. It therefore fixes
+    both factors: k_within is the independent part over the total, and
+    k_transit is sqrt(9 - 8 k_within^2). For the excess over the formal
+    uncertainty alone, and for G between 10 and 11, the pairs (k_transit,
+    k_within) are (1.00, 1.000) if the excess is independent between the CCD
+    observations and (1.51, 0.916) if it is common to the nine of a transit.
+    The printed pairs satisfy the relation before rounding. In units of the formal uncertainty of a transit mean, which is that of
+    an observation over the square root of nine, the transit mean scatters
+    by 1.09 and by 1.65. These are not limits on the factors. They rest on
+    a unit-weight error of 1.092, which we computed from the mode 3.5 of
+    item 2 with 742 degrees of freedom: the 748 observations of the first
+    column of Table 4.7 (item 11), less six parameters. The mode is for G
+    between 10 and 11 and the column for G between 9 and 12; with 600 or 900
+    degrees of freedom the unit-weight error would be 1.102 or 1.083. To take the mode over sources as the
+    factor by which the residuals scatter is our assumption. It implies a
+    calibration excess noise of 87 microarcsec at G = 10 and 81 at G = 11,
+    inside the range of 50 to 100 microarcsec that the paper on the
+    astrometric solution gives for G = 6 to 16 (aa62345, p. 14).
+
+    The same page of the paper says that the assumption of uncorrelated
+    errors is not so good for the calibration errors, and the calibration
+    excess noise is inside the formal uncertainty. That the correlated part
+    is common to the nine observations of a transit is our case and not the
+    paper's statement. Where the page explains how the excess noise of the
+    source and the calibration excess noise are told apart, it says that the
+    calibration excess noise typically varies from one CCD observation to
+    the next (both passages are quoted as item 7 of the addition to
+    DR4-T0-PAPERS.md). That sentence is about the value given to an
+    observation; what it means for the errors is our inference. The output
+    adds the case at the other end, in which everything in the scatter of
+    the residuals beyond the centroiding uncertainty is common to the nine
+    observations of a transit. To three decimals the pairs are then (2.617,
+    0.519) at G = 10, (2.559, 0.553) at 11, (2.442, 0.616) at 12, (2.112,
+    0.753) at 13, (1.861, 0.832) at 14, (1.703, 0.873) at 15, (1.604, 0.896)
+    at 16 and (1.555, 0.907) at 17 and 18. A transit in CCD row 4 has eight
+    observations, which gives 2.47 in place of 2.62 at G = 10. That is a
+    limiting case and not an estimate.
+
+    Two published numbers bear on the cases. In both the step from the
+    number to the factor is ours. The first is the range of this page. With
+    the default noise the script gives 0.96 to 1.01 of the parallax
+    uncertainties of Table 4.7 when every star of our sample is set to the
+    table's magnitudes (a column of its output that is printed for
+    information). If the underestimate of the page came from k_transit
+    alone, with transits independent of each other, k_transit would be about
+    1.05 to 1.3, and the case 1.51 and the limiting case would lie above the
+    usual range. But the factor of the page is on the parameters, and errors
+    that are correlated between transits raise it without k_transit. The
+    second number: the paper averages the residuals of the primary solution
+    in time bins of 42 s and finds a scatter of 4.4 and 5.0 microarcsec in
+    the two fields of view (aa62345, p. 38), from 2577 residuals per bin in
+    the mean and against a formal uncertainty of about 3.2 microarcsec. The
+    part common to a transit would be 46 and 44 microarcsec at G = 10 and 11
+    in the case 1.51, and 99 microarcsec at G = 10 in the limiting case. An
+    error of that size cannot be shared by all the sources that cross a
+    field of view in the same 42 s. It could be particular to the source or
+    to its transit, or shared by a part of those sources (one CCD row, one
+    gate or magnitude class), which an average over all of them limits less.
+    That narrows the cases. It does not exclude them.
+
+For Sections 10 and 13: these seven pages are read. Of Chapter 4 we have now
+read them and, on 2026-12-02, Doc 4.1.6, 4.4.4 and 4.4.9. The rest of the
+chapter is unread. The keyword search of item 3 is not a reading. Of the
+pages it searches, this paragraph does not name Doc 11.2.1 to 11.2.5, which
+were read on 2026-12-02 (Sections 3.2 and 3.3), and the three pages of the
+data model, of which we have read the entries that this file names and the
+contexts that the search prints, not the whole pages. The page of the data
+model of DR3 that item 3 names is not in the manifest; its address, its
+download time and its checksum are in that item.
+
+Corrections to this addition are made as further dated additions below it.

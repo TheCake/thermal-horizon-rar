@@ -1,0 +1,249 @@
+dr4_t0_accel.py -- the DR4 acceleration fit as code, and its checks; model and EDR3 side only, no DR4 table read
+NOT computed here: a detection efficiency, or anything on the model's companions.  The plan that was made public
+before the release has the floor which the efficiency must exceed fixed in the counting rule (DR4.md, Section
+9A.3), and our working note 10 (DR4-T0-READING.md, Section 12.2) puts the code and the floor before any
+efficiency.  The counting rule is not written yet.  This output does not fix the values of the options either:
+the counting rule says which are computed.
+stars: 28142 (ids equal to data/dr4_t0_ids.csv); fit window 2456941.6211 to 2458869.4161 (5.28 yr), listed gaps removed; reference epoch J2017.5; TA = 1.5, TB = 2.0 yr
+default options: curve=dr4_rse, nccd=af, k_transit=1.0, k_within=1.0, pc=True, form=dr4, scale=binned, signif=max, gof=binned, evalwin=W514, outlier=none, plx_ceiling=0.5, within=expected
+pass conditions were written into the script before its first run (our statement: the script enters the
+repository together with this output, so the repository cannot show it); a failure is printed as a failure.
+history: the first run (2026-12-03) stopped inside check 2, because the call to gaiamock used a keyword of a
+later source version than the installed 1.0.0; the call was corrected to the installed switch.  No condition
+was changed, and checks 2 to 9 had not been evaluated before the correction.  The first complete run printed
+the checks, the block 'for information' of section 4 and the first sentences of its lines 'for the rule' (the
+unit-weight error and the two factors 1.09 and 1.65).  Lines marked 'added after the first complete run' were
+added once 4b and 4c had failed.  Four fresh readers then read this output, one after the other.  After each
+the wording of several lines was made more exact (the failed bins are named; the first block's comparison with
+EDR3 is given for both variants of its forecast, with its column, its direction and the sizes of its faint
+bins; the two scatter factors are given in both units and are said not to be limits; check 7c names its
+option; the reason why no efficiency is computed names the plan; after the fourth read: what the comparison
+with EDR3 shows is said of the ratio to the forecast, what the 42 s averages limit is said more narrowly, and
+the subject of one sentence of aa62345, p. 14, is given).  Passages marked 'added after the second read',
+'added after the third read' and 'added after the fourth read' were added after those reads.  None of the
+additions changes a check.  No number that was printed before has changed and no condition has changed; the
+script was run again each time to print the lines.
+
+1. Inputs: the scan loader and the orbit signal against gaiamock 1.0.0, the counts against data/dr4_t0_scans.csv
+  [pass] check 1a: 200 random stars, gaiamock's own time span: times, scan angles and parallax factors identical for 200 of 200 (condition: all)
+  [pass] check 1b: 200 random orbits (30 d to 100 yr, e < 0.9, 0.1 to 100 mas): largest difference of the along-scan signal 1.9e-11 mas, at P = 39 d, e = 0.67, a0 = 89.5 mas (condition: 1e-9 mas)
+  [pass] check 1c: transits and visibility periods of every star, both time spans, equal to the first block's table for 28142 / 28142 / 28142 / 28142 of 28142 stars (condition: all)
+
+2. The fit against gaiamock's five-, seven- and nine-parameter fits at the point where the two agree by
+   construction (plain powers of time, 8 CCD observations per transit, gaiamock's EDR3 noise, no constant column),
+   with the statistics evaluated both ways gaiamock offers ('ccd' and 'binned' in our option names)
+     5 binned: parameters         largest relative difference 1.4e-15
+     5 binned: uncertainties      largest relative difference 3.1e-13
+     5 binned: unit-weight error  largest relative difference 3.1e-13
+     5 ccd: parameters            largest relative difference 1.4e-15
+     5 ccd: uncertainties         largest relative difference 9.8e-14
+     5 ccd: unit-weight error     largest relative difference 9.8e-14
+     7 binned: goodness of fit    largest relative difference 2.5e-12
+     7 binned: parameters         largest relative difference 2.3e-15
+     7 binned: significance       largest relative difference 4.0e-11
+     7 binned: uncertainties      largest relative difference 3.6e-13
+     7 ccd: goodness of fit       largest relative difference 1.1e-12
+     7 ccd: parameters            largest relative difference 2.3e-15
+     7 ccd: significance          largest relative difference 4.0e-11
+     7 ccd: uncertainties         largest relative difference 3.2e-14
+     9 binned: goodness of fit    largest relative difference 5.1e-12
+     9 binned: parameters         largest relative difference 9.3e-15
+     9 binned: significance       largest relative difference 7.2e-11
+     9 binned: uncertainties      largest relative difference 6.7e-13
+     9 ccd: goodness of fit       largest relative difference 2.0e-12
+     9 ccd: parameters            largest relative difference 9.3e-15
+     9 ccd: significance          largest relative difference 7.3e-11
+     9 ccd: uncertainties         largest relative difference 5.9e-14
+  [pass] check 2: 200 stars, half with an orbit: largest relative difference of all 22 quantities 7.3e-11 (condition: below 1e-8)
+
+3. The model with TA and TB against plain powers of time (500 stars, ten parameters, noise and an acceleration)
+     acceleration                 largest relative difference 4.2e-13
+     chi2                         largest relative difference 1.2e-12
+     jerk                         largest relative difference 4.7e-13
+     parallax                     largest relative difference 2.2e-15
+     parallax uncertainty         largest relative difference 6.1e-13
+     position, mapped             largest relative difference 1.1e-10
+     proper motion, mapped        largest relative difference 9.4e-16
+     s7                           largest relative difference 5.8e-13
+     s9                           largest relative difference 4.7e-13
+  [pass] check 3: largest relative difference 1.1e-10 (condition: below 1e-9), with proper motion and position mapped by mu - jerk TB^2/6 and position - acceleration TA^2/2
+     what the constants do (median |correlation| over the 500 stars): position with acceleration 0.75 without TA, 0.10 with; proper motion with jerk 0.91 without TB, 0.12 with
+
+4. Single stars against Table 4.7 of the documentation (forecast scans of each star, the scatter of Fig. A.1,
+   five astrometric parameters): the median parallax uncertainty, the mean transits and visibility periods
+     G bin        stars   median parallax uncertainty (mas)      transits (mean)          visibility periods (mean)
+                           ours    table   ratio                 ours   table  ratio      ours   table  ratio
+      9 to 12     9135   0.0083  0.0084   0.99                  87.2   85.3   1.02      40.9   39.6   1.03
+     13 +- 0.5    4241   0.0083  0.0086   0.96                  86.8   83.1   1.04      40.4   39.0   1.04
+     14 +- 0.5    4802   0.0117  0.0123   0.95                  88.5   82.5   1.07      41.0   38.6   1.06
+     15 +- 0.5    4094   0.0174  0.0188   0.92                  91.6   82.3   1.11      42.1   38.4   1.10
+     16 +- 0.5    1550   0.0263  0.0301   0.87                  96.3   81.3   1.18      43.3   37.9   1.14
+     17 +- 0.5     243   0.0407  0.0503   0.81                 101.3   80.2   1.26      44.3   37.4   1.19
+     18 +- 0.5       3   0.0562  0.0890   0.63                 110.3   79.0   1.40      55.3   36.9   1.50   (fewer than 200 stars: not part of the check)
+     stars in no bin (G below 9 or between 12 and 12.5): 4074
+  [pass] check 4a: median parallax uncertainty over the table's within 0.75 to 1.33 in every bin of at least 200 stars (6 bins)
+  [FAIL] check 4b: mean forecast transits within 10% of the table's mean transits used, same bins; outside at G = 15 (1.113), 16 (1.184), 17 (1.263)
+  [FAIL] check 4c: mean forecast visibility periods within 10% of the table's, same bins; outside at G = 16 (1.141), 17 (1.185)
+     added after the first complete run (it changes no check).  A likely reason for the two failures, looked at
+     after the run: the table averages the sources of a magnitude over the whole sky, the 'ours' columns
+     average the frozen stars of the bin where they are on the sky, so 4b and 4c do not compare like with
+     like.  The forecast depends on the position on the sky alone, so its rise with magnitude in the 'ours'
+     column says that the fainter stars of the sample sit where there are more scans; why was not examined.
+     The table also counts the transits that the solution used, the forecast those outside the listed gaps.
+     Mean forecast over the whole sky (all 49152 positions of the equal-area grid): 83.4 transits,
+     39.1 visibility periods; over the frozen sample: 88.4 and 41.1.  The table's means over the all-sky forecast:
+       G              9-12     13     14     15     16     17     18     19     20     21
+       transits       1.02   1.00   0.99   0.99   0.97   0.96   0.95   0.89   0.77   0.20
+       vis. periods   1.01   1.00   0.99   0.98   0.97   0.96   0.94   0.90   0.81   0.32
+     This comparison is not exact either: the table weights the sky by where its sources are, the all-sky mean
+     weights every position equally.  For the frozen stars themselves the first block compared the forecast with
+     the EDR3 counts star by star, in the time span of EDR3 (data/dr4_t0_scans.txt, read here): the median of
+     EDR3's astrometric_matched_transits over the forecast, in that block's five magnitude bins (G up to 11, 11
+     to 13, 13 to 15, 15 to 17, above 17; 7669, 7481, 9390, 3554, 48 stars), is
+     0.963, 0.978, 0.981, 1.000, 1.000 if the forecast keeps the first weeks of the mission, which the DR4
+     solution leaves out and EDR3 may have used, and 1.037, 1.051, 1.057, 1.060, 1.076 if it removes them.
+     Both ratios are higher in the faintest bin than in the brightest, by 0.037 and 0.039, and neither falls from
+     one bin to the next (the faintest bin holds 48 stars): for these stars, in EDR3, the counts do not fall
+     towards the faint end relative to the forecast.  (The DR4 data model defines the column of that name as the
+     transits with observations used in the astrometric solution; the EDR3 definition was not read again.)
+     The failures stand as printed.
+     for information (not part of the check), ratios to the table.  The bins of the check are one magnitude
+     wide, the table's columns from G = 13 on are slices of 0.1 mag or less on either side of the bin centre.
+     Second column: every star of the sample, its noise set to the table's magnitude (first row: to the mean
+     of the residual curve between G = 9 and 12), which removes that difference.
+     Thinned: each transit kept with probability (the table's mean transits at the star's magnitude) / 88.4.
+     G bin        parallax uncertainty with    ... with every star's scans    with thinned transits:
+                  the constant column          at the table's magnitude       parallax unc.   transits   vis. periods
+      9 to 12        0.99                         1.01                           1.00           0.99       1.02
+     13 +- 0.5       0.96                         0.96                           0.99           0.98       1.01
+     14 +- 0.5       0.95                         0.97                           0.98           1.00       1.04
+     15 +- 0.5       0.93                         0.98                           0.96           1.03       1.07
+     16 +- 0.5       0.88                         0.98                           0.91           1.09       1.11
+     17 +- 0.5       0.82                         0.99                           0.85           1.15       1.14
+     18 +- 0.5       0.63                         1.01                           0.66           1.27       1.45
+     added after the second read (it changes no check).  The second column uses the scans of our own stars, 88.4
+     transits in the mean, where the table's columns have 79.0 to 85.3.  Multiplied by the square root of the
+     ratio of the two counts (a rough correction for the smaller number of transits, not a fit), the second
+     column reads:
+       1.03  1.00  1.01  1.02  1.02  1.04  1.06
+     single-star precision of the ten-parameter fit (median over the bin, per coordinate; a precision, not a threshold):
+      9 to 12       acceleration 0.0064 mas/yr^2      jerk 0.0140 mas/yr^3
+     13 +- 0.5      acceleration 0.0065 mas/yr^2      jerk 0.0142 mas/yr^3
+     14 +- 0.5      acceleration 0.0093 mas/yr^2      jerk 0.0203 mas/yr^3
+     15 +- 0.5      acceleration 0.0136 mas/yr^2      jerk 0.0297 mas/yr^3
+     16 +- 0.5      acceleration 0.0204 mas/yr^2      jerk 0.0445 mas/yr^3
+     17 +- 0.5      acceleration 0.0307 mas/yr^2      jerk 0.0672 mas/yr^3
+     18 +- 0.5      acceleration 0.0449 mas/yr^2      jerk 0.0944 mas/yr^3
+     largest semi-axis of the nine-parameter error ellipsoid over all stars: 0.181 (parameters in mas and years), 0.220 mas (scaled); the delivery limit is 100 mas
+     added after the fourth read (it changes no check).  For ten-parameter solutions the data model (gaia_source,
+     nss_acceleration_astro) gives the column astrometric_sigma5d_max as the longest principal axis of the
+     nine-dimensional error ellipsoid.  The scaling it prints, S = diag(1, 1, sin 45 deg, T/2, T/2) with T the
+     time coverage, is that of the five-parameter matrix; none is printed for acceleration and jerk.  Neither
+     value of the line above is that formula; both scalings are ours.
+     for the rule (our arithmetic on printed numbers): aa62345 (p. 44) puts the peak of the unscaled goodness of fit near
+     3.5 for 10 < G < 11; with 742 degrees of freedom (the 748 observations of Table 4.7's column G = 9 to 12, less 6
+     parameters) that is a unit-weight error of 1.092: the residuals scatter by that factor more than the formal
+     uncertainty that the solution gave an observation (centroiding uncertainty and calibration excess noise).  In
+     units of the formal uncertainty of a transit mean (that of an observation over the square root of nine) a
+     transit mean scatters by 1.09 if the excess is independent between CCD observations
+     and by 1.65 if it is common to the nine of a transit.  The default noise of this script is the residual curve,
+     which already holds the excess: in its units the two cases are 1.00 and 1.51.  They hold for 10 < G < 11
+     and are not limits on k_transit: they take everything inside the formal uncertainty as independent between
+     CCD observations, which aa62345 (p. 14) calls a good approximation for the centroiding errors and not so
+     good for the calibration errors.
+     added after the second read (it changes no check; our arithmetic on the two curves of Fig. A.1).  The case at
+     the other end: if everything in the residual curve beyond the centroiding uncertainty were common to the nine
+     observations of a transit, a transit mean would scatter by sqrt(9 - 8 (centroiding / residual)^2) in units
+     of the default noise.  This is a limiting case, not an estimate:
+       G                10    11    12    13    14    15    16    17    18
+       factor         2.62  2.56  2.44  2.11  1.86  1.70  1.60  1.56  1.56
+     added after the third read (it changes no check; our arithmetic).  Each case holds the total scatter of a CCD
+     observation at the residual curve, so it fixes two factors and not one.  With a part i that is independent
+     between the observations and a part common to the nine of a transit, i^2 + common^2 = residual^2:
+     k_within = i / residual and k_transit = sqrt(9 - 8 k_within^2).  The two cases above are the pairs
+     (k_transit, k_within) = (1.00, 1.00) and (1.51, 0.92).  The limiting case has, for the same G,
+       k_within       0.52  0.55  0.62  0.75  0.83  0.87  0.90  0.91  0.91
+     added after the fourth read (it changes no check).  The printed pairs satisfy the relation before rounding,
+     not at two decimals.  To three decimals k_within is 0.916 in the case 1.51, and in the limiting case
+       k_within       0.519  0.553  0.616  0.753  0.832  0.873  0.896  0.907  0.907
+       k_transit      2.617  2.559  2.442  2.112  1.861  1.703  1.604  1.555  1.555
+     A transit in CCD row 4 has eight observations: sqrt(8 - 7 k_within^2), 2.47 at G = 10 in the
+     limiting case.  An error that is added to the assumed noise and is common to a transit raises k_transit and
+     leaves k_within at 1; the cases here do not add anything, they divide the residual curve.  solve() applies
+     k_transit only where the noise enters chi2 by its mean (expected=True) and refuses another value than 1
+     where the noise is drawn.
+     The 742 degrees of freedom come from the table's column G = 9 to 12 (its mean number of observations, less
+     6), the peak 3.5 is for 10 < G < 11: with 600 or 900 degrees of freedom the unit-weight error would be 1.102
+     or 1.083.  To take the peak over sources as the factor by which the residuals scatter is our assumption.
+     Implied by it: the formal uncertainty of an observation is the residual curve over 1.092, and the calibration
+     excess noise, the part of it beyond the centroiding uncertainty, is 87 microarcsec at G = 10 and 81 at
+     G = 11.  aa62345 (p. 14) gives the calibration excess noise as generally between 50 and 100 microarcsec for
+     G = 6 to 16.
+     The part common to a transit would be 46 and 44 microarcsec at G = 10 and 11 in the case 1.51, and
+     99 microarcsec at G = 10 in the limiting case.  aa62345 (p. 38) averages the residuals of the
+     primary solution in time bins of 42 s and finds a scatter of 4.4 and 5.0 microarcsec in the two fields of
+     view (formal: about 3.2; 2577 residuals per bin in the mean).  Our reading: an error of tens of microarcsec
+     that is common to a transit cannot be shared by all the sources that cross a field of view in the same
+     42 s.  It could be particular to the source or to its transit, or shared by a part of those sources (one
+     CCD row, one gate or magnitude class), which an average over all of them limits less.  That narrows the
+     cases; it does not exclude them.
+     The documentation (Doc 4.6.2) says that the formal uncertainties of the astrometric parameters are generally
+     underestimated by a factor usually in the range 1.05 to 1.3.  If that factor came from k_transit alone,
+     with transits independent of each other, k_transit would be about 1.05 to 1.3 (the default noise gives the
+     table's parallax uncertainties within a few per cent: second column above); 1.51 and the limiting case lie
+     above that range.  The step is ours: the documentation's factor is on parameters, and errors that are
+     correlated between transits raise it without k_transit.  aa62345 (p. 14) says that the errors are
+     correlated; that they are common to the nine observations of a transit is our case and not its statement.
+     Where the same page explains how the source excess noise and the calibration excess noise are told apart,
+     it says that the calibration excess noise typically varies from one CCD observation to the next.  That
+     sentence is about the value given to an observation; what it means for the errors is our inference.
+
+5. Single stars with noise only (2,000 stars, 100 realisations each, ten-parameter fit; chi2 on all fitted transits)
+   with the constant column: goodness of fit mean -0.0021, standard deviation 0.9996 (conditions: within 0.02 of 0 and of 1: met)
+     share with acceleration significance above 2, covariance scaling 'binned': 14.155% against 14.048% expected (+1.4 sigma)
+     share with acceleration significance above 2, covariance scaling 'none': 13.565% against 13.534% expected (+0.4 sigma)
+     share with acceleration significance above 3, covariance scaling 'binned': 1.392% against 1.401% expected (-0.3 sigma)
+     share with acceleration significance above 3, covariance scaling 'none': 1.089% against 1.111% expected (-0.9 sigma)
+     share with jerk significance above 2, covariance scaling 'binned': 13.978% against 14.048% expected (-0.9 sigma)
+     share with jerk significance above 2, covariance scaling 'none': 13.469% against 13.534% expected (-0.8 sigma)
+     share with jerk significance above 3, covariance scaling 'binned': 1.411% against 1.401% expected (+0.4 sigma)
+     share with jerk significance above 3, covariance scaling 'none': 1.107% against 1.111% expected (-0.1 sigma)
+   without the constant column: goodness of fit mean -0.0008, standard deviation 1.0027 (conditions: within 0.02 of 0 and of 1: met)
+     share with acceleration significance above 2, covariance scaling 'binned': 13.945% against 14.040% expected (-1.2 sigma)
+     share with acceleration significance above 2, covariance scaling 'none': 13.421% against 13.534% expected (-1.5 sigma)
+     share with acceleration significance above 3, covariance scaling 'binned': 1.391% against 1.396% expected (-0.2 sigma)
+     share with acceleration significance above 3, covariance scaling 'none': 1.085% against 1.111% expected (-1.1 sigma)
+     share with jerk significance above 2, covariance scaling 'binned': 14.060% against 14.040% expected (+0.3 sigma)
+     share with jerk significance above 2, covariance scaling 'none': 13.623% against 13.534% expected (+1.2 sigma)
+     share with jerk significance above 3, covariance scaling 'binned': 1.391% against 1.396% expected (-0.2 sigma)
+     share with jerk significance above 3, covariance scaling 'none': 1.107% against 1.111% expected (-0.2 sigma)
+  [pass] check 5: goodness of fit and the eight tail shares of each variant against theory (conditions: 0.02; 4 statistical sigma)
+     for information, same stars and noise, default options (chi2 on the transits of the binary pipeline's span, the
+     chi2 inside the transits drawn):
+     with the constant column: goodness of fit mean +0.0439, standard deviation 0.9974; noise-only cases that meet every criterion of the binary pipeline: 11 of 200000; that meet the delivery criteria of the astrometric solution: 3972 (1.99%)
+       scaling 'binned_floor': acceleration above 2 / 3: 11.950% / 0.844%; jerk above 2 / 3: 11.777% / 0.862%
+       scaling 'ccd': acceleration above 2 / 3: 13.605% / 1.105%; jerk above 2 / 3: 13.521% / 1.142%
+       scaling 'ccd_floor': acceleration above 2 / 3: 13.015% / 0.982%; jerk above 2 / 3: 12.911% / 1.024%
+       scaling 'excess': acceleration above 2 / 3: 13.042% / 0.991%; jerk above 2 / 3: 12.939% / 1.030%
+     without the constant column: goodness of fit mean +0.0443, standard deviation 1.0010; noise-only cases that meet every criterion of the binary pipeline: 7 of 200000; that meet the delivery criteria of the astrometric solution: 3937 (1.97%)
+       scaling 'binned_floor': acceleration above 2 / 3: 11.779% / 0.852%; jerk above 2 / 3: 11.937% / 0.862%
+       scaling 'ccd': acceleration above 2 / 3: 13.457% / 1.103%; jerk above 2 / 3: 13.618% / 1.121%
+       scaling 'ccd_floor': acceleration above 2 / 3: 12.867% / 0.984%; jerk above 2 / 3: 13.050% / 1.009%
+       scaling 'excess': acceleration above 2 / 3: 12.887% / 0.989%; jerk above 2 / 3: 13.086% / 1.014%
+
+6. Injected acceleration and jerk, built from plain powers of time and recovered with the model of DR4 (500 stars)
+  [pass] check 6a: without noise: largest difference between fitted and injected parameters 2.6e-13 (mas and years; condition: 1e-9)
+  [pass] check 6b: with noise (100 realisations each), (fitted - injected) / uncertainty for the two accelerations, the two jerks and the parallax: means +0.0010 -0.0051 +0.0009 -0.0076 +0.0003; standard deviations 1.0013 0.9994 1.0017 1.0015 1.0034 (conditions: means within 0.0179, standard deviations within 2% of 1)
+
+7. Three hand-built cases on test stars brighter than G = 13 (outcomes written into the script before the run,
+   by our statement; these are single cases chosen by hand, not the model's companions)
+  [pass] check 7a: orbit of 200 yr, 100 mas, no noise drawn: fitted acceleration within 2% of 0.0987 mas/yr^2 and the solution accepted on 300 of 300 test stars (condition: all); largest deviation of the acceleration 0.06%, smallest acceleration significance 7.7
+  [pass] check 7b: orbit of 3 yr, 5 mas: goodness of fit above 25 and no accepted solution on 300 of 300 test stars (condition: all); smallest goodness of fit 168
+  [pass] check 7c: one displaced transit: the outlier handling removes that transit and no other, and the parameters equal those of a fit without it, on 300 of 300 test stars (condition: all); largest parameter difference 9.3e-13 (run with outlier=agis; the default options reject no outliers)
+
+8. The noise-only run repeated with other random numbers
+  [pass] check 8: the 16 tail shares and the two mean goodness-of-fit values differ between the two runs by at most 1.8 sigma of their difference (condition: 4)
+
+  [pass] check 9: population() refuses to run while the counting rule does not exist
+
+checks passed: 14 of 16; FAILED: 4b, 4c

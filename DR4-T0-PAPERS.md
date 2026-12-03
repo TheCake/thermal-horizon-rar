@@ -1578,3 +1578,304 @@ These are working notes. They decide nothing.
 Anything read between this commit and the commit of the counting rule will be
 listed, with dates, in the counting rule itself. Corrections to this file are
 made as dated additions below this line.
+
+## Addition of 2026-12-03: the error model of the astrometric solution, and three curves read from two of its figures
+
+The text above this line is as committed in d23997d (2026-12-02, 22:39 UTC).
+This addition is committed together with the scripts it names, and the commit
+carries its time. The closing lines above say that later reading will be listed
+in the counting rule, and it will be. It is recorded here already because code
+that is committed with this addition rests on it.
+
+On 2026-12-03 the acceleration fit of Section 4.6 was written as code
+([calcs/dr4_t0_accel.py](calcs/dr4_t0_accel.py), with the results of its checks
+in [data/dr4_t0_accel.txt](data/dr4_t0_accel.txt)). The script computes no
+detection efficiency and nothing on the companions of our model. For it, paper
+aa62345 was read again at pages 3, 9, 13 to 15, 17, 19, 20, 23, 26, 27, 38, 44
+and 45, and paper 216 at pages 4 and 9. Section 2 lists both as read in full.
+The passages below were not reported above, except where an item says so. No
+DR4 table has been queried, row counts included.
+
+1. Who fitted the accelerations. "Unlike other NSS models, acceleration
+   solutions were computed by the AGIS pipeline, using unbinned epoch
+   astrometry. This process used the standard error model, weighting and
+   outlier rejection techniques native to the AGIS single-star model (Bastian
+   & et al. 2026, Sect. 4.1.6), and simultaneously fitted the pseudocolour
+   (Bastian & et al. 2026, Sect. 4.1.7)." (216, p. 4) The two section numbers
+   do not match the released documentation, where Section 4.1.6 is the model
+   with acceleration and jerk, 4.1.7 the error model and 4.3.5 the
+   pseudocolour. The paper on the astrometric solution calls the production a
+   secondary solution, the kind of solution of item 3, "consisting of one
+   execution of the source update block of AGIS, using the calibration,
+   attitude and global parameters from the primary solution." (aa62345, p. 26)
+   And: "There are ten adjusted parameters for all sources treated: the five
+   standard astrometric parameters, the pseudocolour and the four acceleration
+   and jerk parameters." (aa62345, p. 26) Open: on which residuals the excess
+   noise and the weights of the ten-parameter fit were estimated. Our reading
+   is that the fit followed the weights and the outlier rule of Section 4.6,
+   applied to the residuals of the ten-parameter model. The other reading
+   takes the procedure of item 3 word for word. Its first step is "a regular
+   6p source update including the estimation of the source excess noise and
+   downweighting factors" (aa62345, p. 15), and a ten-parameter fit that took
+   both from such an update would give a star with a companion an excess
+   noise that holds a part of the companion's signal. We found no passage
+   that decides between the two. Item 3 of the addition of the same date to
+   DR4-T0-READING.md gives the passages of the documentation that bear on
+   it, what can and what cannot be said about the direction of the
+   difference, and the search behind this statement
+   ([calcs/dr4_t0_accel_sweep.py](calcs/dr4_t0_accel_sweep.py) with
+   [data/dr4_t0_accel_sweep.txt](data/dr4_t0_accel_sweep.txt)): a keyword
+   search in papers 216 and aa62345 and on fourteen pages of the
+   documentation, whose scope that item states. The script
+   of the fit follows our reading and has no option for the other yet. Of
+   the differences from the real fit that the script's header
+   lists, four concern this passage: it fits the means of the transits and
+   not the single observations; by default it rejects no outliers (the
+   outlier rule of the astrometric solution is one of its options); it puts
+   no excess noise of a source into the weights of its fit (item 3 of the
+   addition of the same date to DR4-T0-READING.md says what it does in its
+   place); and it has one constant column in place of the pseudocolour term.
+2. The error model. For the details the paper refers to an earlier one: "the
+   error model used in the primary solution (Sect. 4.2) is essentially
+   unchanged since the original formulation in Lindegren et al. (2012), to
+   which we refer for details including the algorithms to detect outliers and
+   estimate the excess noise." (aa62345, p. 13) That sentence is about the
+   primary solution. The next one is about the secondary solutions, to which
+   the ten-parameter fit belongs: "The error model for the secondary solutions
+   (Sect. 4.3), in which the final astrometric parameters are estimated, has
+   undergone a more important change described below (Sect. 3.6.2)."
+   (aa62345, p. 13) Item 3 is that change. The variance of an observation in
+   the solution has three parts: the centroiding uncertainty of the image
+   parameter determination, which the paper calls essentially photon noise,
+   the calibration excess noise and the source excess noise (aa62345, p. 13).
+   The first two together are what the documentation calls the formal
+   uncertainty of the observation (Doc 4.1.7). The source parameters and the
+   excess noise of a source are adjusted so that the weighted sum of squared
+   residuals and the excess noise are both as small as possible, with the sum
+   not above the number of degrees of freedom, which the paper gives as the
+   number of along-scan observations minus six (aa62345, p. 13).
+3. The procedure for the secondary solutions. Section 4.6 quotes its
+   threshold; the steps are: "1. Produce a regular 6p source update including
+   the estimation of the source excess noise and downweighting factors as
+   described in Lindegren et al. (2012), and as was done up to and including
+   EDR3. To cope with this inherently non-linear optimisation problem, several
+   iterations may be necessary. 2. After convergence, change each
+   downweighting factor to 1 or 0 depending on whether the downweighting
+   factor from Step 1 was ≥0.2 or < 0.2. 3. Produce a new source update
+   without further changing the source excess noise or downweighting
+   factors." (aa62345, p. 15) The paper describes the first step a second
+   time in its section on the secondary solutions (Sect. 4.3), in a list
+   of what was improved in the secondary solution of DR4: "In the first
+   step, the source excess noise and the downweighting factors were
+   determined exactly as in the primary solution, applying a continuous
+   downweighting function to the individual observations (Eq. 66 in
+   Lindegren et al. 2012)." (aa62345, p. 17) This second description does
+   not name the number of parameters. The first item of the same list is
+   the six-parameter update of all sources, and it ends: "in Gaia DR4
+   there is only one type of AGIS secondary solution giving complete
+   astrometry, namely the six-parameter solutions flagged
+   astrometric_params = 95." (aa62345, p. 17) Page 26 calls the production
+   of the ten-parameter solutions a secondary solution, points to that
+   section (item 1), and sets it apart: "The major difference to the main
+   secondary solution (Sect. 4.3) was the usage of the extended source
+   model described in the previous subsection." (aa62345, p. 26) So we
+   read the list of page 17 as a description of the main secondary
+   solution, the six-parameter one. Whether the ten-parameter production
+   estimated its
+   excess noise and its weights in the same two steps with the extended
+   model, or in another way, neither page says, and the page that
+   describes that production (p. 26, item 1) holds none of the words
+   excess, weight or outlier.
+4. Lindegren et al. (2012) is not in the folder. It was read on 2026-12-03 in
+   the HTML rendering of arXiv:1112.4139 at ar5iv.labs.arxiv.org. We kept no
+   copy of the page, so what follows is our transcription. Its equation 66
+   gives the downweighting factor w as a function of the normalised residual
+   z:
+
+   ```
+   w = 1                                    for |z| <= 2
+   w = 1 - 1.773735 t^2 + 1.141615 t^3      for 2 < |z| < 3, with t = |z| - 2
+   w = exp(-|z|/3)                          for |z| >= 3
+   ```
+
+   Three checks of the transcription. The two constants are the ones that make
+   the value and the slope of w continuous at |z| = 3 (the script asserts
+   both). The factor falls to 0.2 at |z| = 3 ln 5 = 4.83, the number that the
+   paper on the astrometric solution prints (Section 4.6). And that paper
+   describes the function as one that "is equal to 1 for |r| ≤2 and
+   exponentially decreasing for |r| > 3, with a smooth transition in between."
+   (aa62345, p. 15)
+5. The noise of one observation. Fig. A.1 of the paper is captioned
+   "Precision of along-scan astrometric measurements as a function of
+   magnitude. The solid (upper) curves are robust estimates (RSE14) of the
+   standard deviations of the post-fit residuals in DR2, DR3, and DR4. The
+   dashed (bottom) curve is the median formal precision from the image
+   parameter determination in DR4." (aa62345, p. 38) The 14 after RSE is a
+   footnote mark. The footnote (p. 23) defines the RSE as 0.390152 times the
+   difference between the 90th and the 10th percentile, which for a normal
+   distribution is the standard deviation. The text adds that the residuals
+   are those of the primary solutions. The two DR4 curves were read from the
+   drawing commands of the PDF file, which hold the curves as coordinates, by
+   [calcs/dr4_papers_curves.py](calcs/dr4_papers_curves.py). The script
+   places the axes by the frame of the figure and checks that the printed
+   tick labels lie where the frame puts them, which they do within 0.038 mag
+   and 1.0%. Its output is
+   [data/dr4_papers_curves.txt](data/dr4_papers_curves.txt), with the curves in
+   data/dr4_papers_curves.csv. Per CCD observation, in mas:
+
+   ```
+   G                              9       10      11      12      13      14      15      16      17      18
+   scatter of residuals           0.1180  0.1155  0.1106  0.0880  0.1070  0.1545  0.2375  0.3808  0.6411  1.1540
+   centroiding uncertainty alone  0.0590  0.0599  0.0612  0.0542  0.0806  0.1286  0.2074  0.3414  0.5815  1.0467
+   ```
+
+   The acceleration script takes the first row as the noise of one
+   observation and has the second as an option. The second row is the
+   uncertainty of the image parameter determination alone, which this
+   addition calls the centroiding uncertainty. The figure's caption calls it
+   the formal precision and its legend "DR4 : median formal uncertainty"
+   (aa62345, p. 38), and the option dr4_formal of our script is named after
+   it. It is not the formal uncertainty of the observation in the
+   documentation's sense, which also holds the calibration excess noise
+   (item 2). One column of the script's output supports taking the first row
+   as the noise that the published uncertainties correspond to. It gives
+   every star of our sample the noise of the first row at the magnitudes of
+   Table 4.7 of the documentation, with the forecast scan counts of our own
+   stars: 88.4 transits in the mean, against 79.0 to 85.3 in the table. The
+   median parallax uncertainty of a five-parameter fit is then 0.96 to 1.01
+   times the table's, for its columns from G = 9 to 12 up to G = 18.
+   Multiplied by the square root of the ratio of the two transit counts,
+   which is a rough correction for the smaller number of transits and not a
+   fit, the ratios are 1.00 to 1.06. The support is clear at the bright end,
+   where the second row is 0.52 of the first at G = 10, and weak at G = 17
+   and 18, where it is 0.91 of the first. That column is printed for
+   information. It is not one of the script's checks.
+6. Fig. C.2 of the paper was read in the same way and is in the same files.
+   It shows the function of magnitude by which the scaled goodness of fit of
+   the single-star solution is divided before it enters the catalogue (the
+   paper's equation C.10). The acceleration script does not use it. The
+   function is the width of the lower side of the distribution of the scaled
+   goodness of fit at each magnitude, and not a typical value of the goodness
+   of fit: "The function z0(G) was numerically determined by fitting the
+   negative flank of the rescaled distribution to the expected unit width
+   normal distribution, as can be seen in Fig. C.1." (aa62345, p. 44) For the
+   sources with G between 10 and 11 the same page puts the mode of the
+   goodness of fit before any scaling near 3.5 and says that a cut at 3 would
+   have rejected 76% of them.
+7. Three more passages that the script rests on. The number of observations
+   in a transit: the astrometric field has "62 AF CCDs in total, taking into
+   account the missing AF9 device on row 4." (aa62345, p. 9) The field has
+   seven rows of nine CCDs, and one CCD is missing in row 4: a transit gives
+   nine observations, or eight in row 4. Errors that are common to several
+   observations: "A major shortcoming of this simplistic error model is that
+   it implicitly assumes uncorrelated errors. This is usually a good
+   approximation for the IPD centroiding errors, which are dominated by
+   photon noise, but not so good for the calibration errors and (especially)
+   the errors related to the source." (aa62345, p. 14) The next sentence says
+   that in the solution "the correlated excess noise is propagated to the
+   formal uncertainties of the astrometric parameters in exactly the same way
+   as the (uncorrelated) photon noise, which is one of the reasons why the
+   astrometric uncertainties are generally underestimated." (aa62345, p. 14)
+   The paper does not say that the correlated errors are common to the nine
+   observations of a transit. That is a case which our script prints, and
+   the step is ours. Just before the passage on the shortcoming, the same
+   page explains how the two excess noises are told apart: that of a source
+   must be the same for all its along-scan observations, "while the
+   calibration excess noise εcal typically varies from one CCD observation
+   to the next, as it is linked to the different calibration units."
+   (aa62345, p. 14) That sentence is about the value given to an
+   observation. What it means for the errors is our inference. The page
+   also gives the size: "The
+   calibration excess noise is generally between 50 and 100 μas for G = 6 to
+   16 mag, somewhat higher before the 5th decontamination at OBMT ≃2400 rev
+   (Table 2) and much higher for brighter and fainter sources, especially in
+   some CCDs (Fig. 2)." (aa62345, p. 14) A limit on errors that all sources
+   share at a given time comes from the appendix: "The normal points are
+   weighted averages of the AL residuals in the AGIS 4.8 primary solution,
+   calculated in time bins of 42 s using the same weights as in the solution
+   (Eq. 62 in Lindegren et al. 2012). The mean number of residuals per
+   (nonempty) bin is 2577, yielding a formal statistical uncertainty of
+   about 3.2 μas per normal point." (aa62345, p. 38) And: "The overall
+   dispersion of the normal points, as measured by the RSE, is 4.4 μas in
+   the PFoV and 5.0 μas in the FFoV, to be compared with 14.9 μas and 16.6
+   μas in the solution for DR3." (aa62345, p. 38) Item 12 of the addition to
+   DR4-T0-READING.md sets these numbers beside the cases of the script. And
+   the excess noise under another model: "Naturally, if an alternative
+   source model (e.g. an orbital solution) is fitted to the data, the source
+   excess noise term should be omitted or re-evaluated." (aa62345, p. 45)
+8. The single-star solution of a binary. Section 5 above, under route 1,
+   already quotes the first sentence of the passage quoted here, on the
+   factor 3 and the factor of much more than 5; what is new is the
+   comparison it rests on, the cause the paper names and the consequence it
+   draws. Paper 216 compares the parallaxes
+   and proper motions of the single-star solution with those of the orbital
+   solutions, "using the NSS Orbital plus AstroSpectroSB1 solutions" (216,
+   p. 9). It finds that
+   the scatter of the differences, in units of their uncertainty, grows with
+   brightness, with RUWE and with the semi-major axis, and reads this as an
+   underestimate of the single-star uncertainties: "This represents a factor
+   3 underestimation for bright stars and much larger than 5 on proper
+   motions for long periods. This underestimation, which was already present
+   in DR3 (El-Badry et al. 2021), originates from the weighting and excess
+   noise being simultaneously determined in AGIS, as described in Fabricius
+   (2026, Sect. 4.5)." (216, p. 9) The paper adds that its own assumptions
+   make the real underestimate probably larger than its figures show, and
+   it draws a consequence for both tables of binary solutions: the formal
+   precision of the single-star parallaxes of such stars in
+   all_source_astrometry "can’t be compared at face value to the NSS
+   parallax uncertainty in nss_two_body_orbit / nss_acceleration_astro
+   tables" (216, p. 9) without an account of the underestimate. This
+   bears on two points of the addition to DR4-T0-READING.md: its item 7,
+   where the single-star solution kept in all_source_astrometry is noted as
+   a possible way around the failure of the match table, and its item 3,
+   since the passage is about the weights and the excess noise of a
+   single-star fit to a star that has a companion.
+9. The time coverage behind astrometric_sigma5d_max. The paper defines two
+   spans. Section 6.1 above quotes the first sentence, that the data for the
+   astrometry cover 1927.8 days or 5.28 yr. The next one names them:
+   "Throughout this paper, we use TDR4,span for the full DR4 collection time
+   span and TDR4,astro for the shorter astrometric observation baseline."
+   (aa62345, p. 3) Of the quantity for the position, of which
+   astrometric_sigma5d_max is the five-dimensional equivalent, the paper
+   says: "The latter is calculated as described in Sect. 4.3 of Lindegren et
+   al. (2018), but with TDR4,astro for the time coverage of the data used in
+   the DR4 astrometric solution." (aa62345, p. 19) So in the paper the time
+   coverage that enters the quantity for the position is the shorter span,
+   5.28 yr. That the same T stands inside the five-dimensional formula is
+   our reading. The
+   documentation has the same sentence with a number in that place, T =
+   5.49076 yr (Doc 4.4.3), which is the full span of 2005.5 days, and it
+   cites Lindegren et al. (2021) where the paper cites 2018. Neither of
+   those two papers is in the folder. Item 6 of the addition to
+   DR4-T0-READING.md carries this as an option for an emulated column.
+10. The flag unreliable_astrometry in the paper. After the three conditions
+    that set the flag: "Solutions with quality_flag > 0 (Table 9) are also
+    considered unreliable, while accepted two-parameter solutions (Sect.
+    4.4) are not flagged as unreliable. Solutions not originating in AGIS
+    have this flag undefined (NULL)." (aa62345, p. 20) Seven pages on, in
+    its notes on the quantities of its tables of statistics: "This flag is
+    undefined for
+    two-parameter solutions, and the fraction of sources for which it is set
+    to true is therefore only given for the six-parameter solutions."
+    (aa62345, p. 27) The two passages do not agree on the two-parameter
+    solutions, and the documentation has each of them on a different page
+    (Doc 4.4.3 and Doc 4.6.1). Item 8 of the addition to DR4-T0-READING.md
+    sets them beside the data model. The solutions with quality_flag > 0
+    the first passage calls unreliable, without naming the value of their
+    flag: the criterion that stands before it (the paper's equation 45) is
+    worded for accepted six-parameter solutions with quality_flag = 0. Doc
+    4.4.3 and the data model leave the flag of these solutions empty. A
+    rule that uses the flag has to say how an empty value counts.
+
+Two statements above are amended by this addition. Section 9 says that we
+worked from the extracted text, which holds no figures. Two figures of
+aa62345 have now been read from the drawing commands of the PDF file: the DR4
+curves of Fig. A.1 and the curve of Fig. C.2. For all other figures Section 9
+stands. Section 2.3 lists what is not in the folder: Lindegren et al. (2012)
+belongs on that list and was read as item 4 says.
+
+Seven pages of the documentation were read on the same day for the same
+purpose. They are reported in the addition of 2026-12-03 at the end of
+DR4-T0-READING.md.
+
+Corrections to this addition are made as further dated additions below it.

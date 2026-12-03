@@ -1,0 +1,12 @@
+dr4_t0_reading_manifest.py -- pages read for the Test 0 counting rule; no DR4 table read
+pages: 7 (0 downloaded before 11:00:00 UTC on 2026-12-02, 7 after)
+columns: download time (UTC) | bytes | sha256 | address requested
+an address ending in / is a chapter or section index page
+2026-12-03 04:15:11 |   102696 | 3298f4983e42cda8e2b3016ed6a381083ef79bcfc70fcd8f456dba4c19526fb1 | https://gea.esac.esa.int/archive/documentation/GDR4/Data_processing/chap_cu3ast/sec_cu3ast_intro/ssec_cu3ast_errormodel.html
+2026-12-03 04:15:12 |    84208 | 134f52d080184b1051cb7913df2f8743a42672e0728977f855cd4cbe515ce95c | https://gea.esac.esa.int/archive/documentation/GDR4/Data_processing/chap_cu3ast/sec_cu3ast_epoch_data/ssec_cu3ast_epoch_astrom.html
+2026-12-03 04:15:13 |    34210 | ffc1d7c4803c3e688347637d36c3b6f39208a29f416f526709f432e657432e02 | https://gea.esac.esa.int/archive/documentation/GDR4/Data_processing/chap_cu3ast/sec_cu3ast_results/sec_cu3ast_form.html
+2026-12-03 04:15:13 |    60047 | 69fd55cf7e8327fcd38be884ccb3caef79b62d32a8dd52fd93b9e5b47fb38943 | https://gea.esac.esa.int/archive/documentation/GDR4/Data_processing/chap_cu3ast/sec_cu3ast_proc/ssec_cu3ast_proc_secondary.html
+2026-12-03 04:15:16 |    38067 | b43ee3fe06f424afd829f45e0af51e40010b165dad03d5540742937f24018bff | https://gea.esac.esa.int/archive/documentation/GDR4/Data_processing/chap_cu3ast/sec_cu3ast_cali/ssec_cu3ast_cali_source_pseudocol.html
+2026-12-03 04:15:16 |    39187 | 9cf8edf3ba6fa2ad5921ba946e8e782d4c696f1afd562abbc66a9a16144f7ae4 | https://gea.esac.esa.int/archive/documentation/GDR4/Data_processing/chap_cu3ast/sec_cu3ast_results/ssec_cu3ast_results_overviewData.html
+2026-12-03 04:16:17 |    75881 | 88f9bf5962e3550e7f07db4ee852883b3df85cc519baa397a9a338bc01dcfd25 | https://gea.esac.esa.int/archive/documentation/GDR4/Data_processing/chap_cu3ast/sec_cu3ast_results/
+END dr4_t0_reading_manifest.py

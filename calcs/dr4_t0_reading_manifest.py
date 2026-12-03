@@ -12,15 +12,20 @@ others' pages, not ours to redistribute) and writes one line per page:
 Derived files are not listed: the text conversions (*.txt), the PDF unpacked
 from the draft data-model archive, and the download logs.
 
-Usage:  py -I calcs/dr4_t0_reading_manifest.py [directory of the saved pages]
+Usage:  py -I calcs/dr4_t0_reading_manifest.py [directory of the saved pages [output file]]
 Output: data/dr4_t0_reading_manifest.txt
+
+Pages read on a later day are kept in a directory of their own and get a
+manifest of their own, so that the first one stays as committed:
+  py -I calcs/dr4_t0_reading_manifest.py private/dr4_docs_2026-12-03 data/dr4_t0_reading_manifest_1203.txt
 """
 import datetime, hashlib, io, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "private", "dr4_docs_2026-12-02")
-OUT = os.path.join(ROOT, "data", "dr4_t0_reading_manifest.txt")
+OUT = (os.path.abspath(sys.argv[2]) if len(sys.argv) > 2
+       else os.path.join(ROOT, "data", "dr4_t0_reading_manifest.txt"))
 
 DOC = "https://gea.esac.esa.int/archive/documentation/GDR4/"
 COSMOS = "https://www.cosmos.esa.int/web/gaia/"

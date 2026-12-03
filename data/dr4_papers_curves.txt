@@ -1,0 +1,40 @@
+dr4_papers_curves.py -- curves of Fig. A.1 and Fig. C.2 of the paper on the DR4 astrometric solution; papers only, no DR4 table read
+file: aa62345-26.pdf, sha256 785583282cdf2ca8e09f950f2241f32b2fa21a3531d9acb700cf7d6882f03605 (listed in data/dr4_papers_manifest.txt)
+
+Fig. A.1 (page 38): frame G = 3 to 21 across 205.21 pt, 0.02 to 20 mas (three decades) across 154.98 pt
+  the 19 + 10 tick labels sit where the frame puts them within 0.43 pt in G (0.038 mag) and 0.22 pt in the value (1.0%)
+  curves found: black solid (182 vertices), black dashed (182), and two coloured solid curves (160, 161); the legend names them DR4 residuals, DR4 formal uncertainty, DR2 and DR3
+  vertices on a 0.1 mag grid within 0.001 mag (solid), 0.001 mag (dashed)
+  between G = 5.5 and 16 the black solid curve lies below both coloured ones at every vertex (DR4 below DR3 and DR2, as the paper says)
+
+Fig. C.2 (page 45): frame G = 6 to 22, z0 = 1 to 4; tick labels within 0.41 pt in G (0.031 mag) and 0.17 pt in z0 (0.003); one curve, 162 vertices, on a 0.1 mag grid within 0.000 mag
+
+per CCD observation (mas); the third column is what the residuals hold beyond the centroid's formal
+uncertainty, in quadrature (our arithmetic; the paper prints no such curve):
+     G    residuals (RSE)   formal (median)   ratio   sqrt(RSE^2 - formal^2)      z0
+    6.0        0.1316           0.0532       2.47          0.1204            1.496
+    6.5        0.1266           0.0665       1.90          0.1078            1.496
+    7.0        0.1412           0.0839       1.68          0.1135            1.496
+    7.5        0.1543           0.1054       1.46          0.1127            1.406
+    8.0        0.1690           0.1303       1.30          0.1077            1.517
+    8.5        0.1419           0.0603       2.35          0.1284            1.581
+    9.0        0.1180           0.0590       2.00          0.1022            1.578
+    9.5        0.1146           0.0648       1.77          0.0945            1.594
+   10.0        0.1155           0.0599       1.93          0.0988            1.731
+   10.5        0.1064           0.0551       1.93          0.0910            1.517
+   11.0        0.1106           0.0612       1.81          0.0921            2.232
+   11.5        0.1054           0.0529       1.99          0.0912            3.321
+   12.0        0.0880           0.0542       1.62          0.0693            1.590
+   12.5        0.0900           0.0642       1.40          0.0630            1.239
+   13.0        0.1070           0.0806       1.33          0.0703            1.279
+   14.0        0.1545           0.1286       1.20          0.0857            1.261
+   15.0        0.2375           0.2074       1.15          0.1157            1.148
+   16.0        0.3808           0.3414       1.12          0.1688            1.148
+   17.0        0.6411           0.5815       1.10          0.2700            1.167
+   18.0        1.1540           1.0467       1.10          0.4860            1.196
+   19.0        2.2403           2.0304       1.10          0.9468            1.229
+   20.0        4.7415           4.2313       1.12          2.1397            1.358
+   21.0       13.8934           9.1383       1.52         10.4651            1.076
+
+z0: 1.4958 for G <= 7 (constant), largest value 3.551 at G = 11.4, 1.0755 for G >= 21 (constant)
+residuals per CCD between G = 9 and 12: 0.0880 to 0.1180 mas; smallest value of the whole curve 0.0863 mas at G = 12.1

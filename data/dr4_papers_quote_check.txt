@@ -1,4 +1,4 @@
-dr4_quote_check.py on DR4-T0-PAPERS.md: 179 quotations; exact 111, layout 57, line numbers 11, failed 0
+dr4_quote_check.py on DR4-T0-PAPERS.md: 208 quotations; exact 122, layout 73, line numbers 13, failed 0
 columns: level | source | the first 90 characters of the quotation
 exact         | (plan, 4.6) | read the DR4 known-issues page and the NSS validation papers on day one, before any cross-
 exact         | (plan, 9A.3) | It is due by 2026-12-31. Without it Test 0 is POWER-FAIL, and a missed date is reported as
@@ -179,3 +179,32 @@ exact         | (215, p. 8) | The wide binary test sees the proximity bias descr
 exact         | (234, p. 6) | we do not see any systematic (Fig. 6). The small scatter across the full magnitude range i
 exact         | (plan, 9A) | the archive job identifiers and creation times of this program's DR4 queries are published
 exact         | (plan, 4.6) | before any cross-match
+line numbers  | (216, p. 4) | Unlike other NSS models, acceleration solutions were computed by the AGIS pipeline, using 
+exact         | (aa62345, p. 26) | consisting of one execution of the source update block of AGIS, using the calibration, att
+exact         | (aa62345, p. 26) | There are ten adjusted parameters for all sources treated: the five standard astrometric p
+exact         | (aa62345, p. 15) | a regular 6p source update including the estimation of the source excess noise and downwei
+layout        | (aa62345, p. 13) | the error model used in the primary solution (Sect. 4.2) is essentially unchanged since th
+layout        | (aa62345, p. 13) | The error model for the secondary solutions (Sect. 4.3), in which the final astrometric pa
+layout        | (aa62345, p. 15) | 1. Produce a regular 6p source update including the estimation of the source excess noise 
+layout        | (aa62345, p. 17) | In the first step, the source excess noise and the downweighting factors were determined e
+layout        | (aa62345, p. 17) | in Gaia DR4 there is only one type of AGIS secondary solution giving complete astrometry, 
+exact         | (aa62345, p. 26) | The major difference to the main secondary solution (Sect. 4.3) was the usage of the exten
+layout        | (aa62345, p. 15) | is equal to 1 for |r| ≤2 and exponentially decreasing for |r| > 3, with a smooth transitio
+layout        | (aa62345, p. 38) | Precision of along-scan astrometric measurements as a function of magnitude. The solid (up
+exact         | (aa62345, p. 38) | DR4 : median formal uncertainty
+layout        | (aa62345, p. 44) | The function z0(G) was numerically determined by fitting the negative flank of the rescale
+layout        | (aa62345, p. 9) | 62 AF CCDs in total, taking into account the missing AF9 device on row 4.
+layout        | (aa62345, p. 14) | A major shortcoming of this simplistic error model is that it implicitly assumes uncorrela
+layout        | (aa62345, p. 14) | the correlated excess noise is propagated to the formal uncertainties of the astrometric p
+layout        | (aa62345, p. 14) | while the calibration excess noise εcal typically varies from one CCD observation to the n
+exact         | (aa62345, p. 14) | The calibration excess noise is generally between 50 and 100 μas for G = 6 to 16 mag, some
+layout        | (aa62345, p. 38) | The normal points are weighted averages of the AL residuals in the AGIS 4.8 primary soluti
+exact         | (aa62345, p. 38) | The overall dispersion of the normal points, as measured by the RSE, is 4.4 μas in the PFo
+layout        | (aa62345, p. 45) | Naturally, if an alternative source model (e.g. an orbital solution) is fitted to the data
+exact         | (216, p. 9) | using the NSS Orbital plus AstroSpectroSB1 solutions
+line numbers  | (216, p. 9) | This represents a factor 3 underestimation for bright stars and much larger than 5 on prop
+exact         | (216, p. 9) | can’t be compared at face value to the NSS parallax uncertainty in nss_two_body_orbit / ns
+layout        | (aa62345, p. 3) | Throughout this paper, we use TDR4,span for the full DR4 collection time span and TDR4,ast
+exact         | (aa62345, p. 19) | The latter is calculated as described in Sect. 4.3 of Lindegren et al. (2018), but with TD
+layout        | (aa62345, p. 20) | Solutions with quality_flag > 0 (Table 9) are also considered unreliable, while accepted t
+exact         | (aa62345, p. 27) | This flag is undefined for two-parameter solutions, and the fraction of sources for which 
