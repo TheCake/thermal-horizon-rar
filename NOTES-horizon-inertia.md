@@ -18190,3 +18190,141 @@ release was announced for 12:00 CET. No DR4 data had been read.**
 - **Outside read available again.** The author re-authorized the grok CLI
   (1.0.98; login checked from an empty directory). Booked first use: the
   attack on the Test 0 counting rule before that rule is committed.
+
+## 2026-12-03 -- stage 12A (the two transfer rules in Paper 1) and correction #25
+
+- **What it is.** A side job on the OLD EDR3 wide-binary sample, not DR4.
+  Paper 1's full-sample fits (Section 6.1 and the first five rows of Table 4)
+  ran on the older transfer rule S = min(1, P/17.8 yr), its
+  quality-stratified fits on the leakage curve
+  L(u) = 3(sin u - u cos u)/u^3, u = pi x 2.83 yr / P. The leakage curve
+  passes MORE of a companion's orbital motion between 2.34 and 17.34 yr
+  (P = 3 yr: 0.36 against 0.17; P = 10 yr: 0.92 against 0.56) and less below
+  2.34 yr, except between 1.46 and 1.53 yr, where its size exceeds the older
+  rule by less than 1%; above 17.34 yr the two agree to within 0.025
+  (data/stage12a_rules.txt; gate G25-6).
+- **History; what 12-02 found and what it did not.** The leakage curve was
+  derived on 2026-08-04 (stage 8L-a, 0e46374) and the effect of the
+  difference on the full-sample fit was measured on 08-05 (8L-b, da2d132):
+  +0.006 / +0.044 on the amplitude, inside the 0.11 tolerance of that stage.
+  The full-sample fits stayed on the older rule. So the two rules were not
+  discovered on 12-02. Found that day, while preparing Test 0: the August
+  measurement predates corrections #22 / #23 and ran on a narrower
+  near-parabolic range (0.95 to 0.995; the present model 0.9 to 0.995), it
+  had not been repeated, and Paper 1 printed neither formula.
+- **Order of the public record (2026-12-02, UTC), with its weak side.** DR4
+  was released at 11:00 (documentation online). The registration
+  PREREG-P1-TRANSFER.md was committed at 18:10:27 and pushed at 18:10:38
+  (5f4d3d3): about SEVEN HOURS AFTER the release hour, and after we had begun
+  reading the DR4 documentation and papers, but before any DR4 table was
+  queried (none had been then and none has been since). The push time is
+  from the local reflog, which an outside reader cannot see, and we made no
+  independent timestamp of the registration (no Wayback or Software Heritage
+  line for 5f4d3d3); outward text therefore gives the commit and its time.
+  Run 18:10:47 to 21:54:31 (the start within a minute of the commit; what
+  makes the order meaningful is the run's 3.7 h, not the 20 s); result
+  data/stage12a_kernel_read.txt committed 21:56:32, pushed 21:56:37
+  (c7090bc).
+- **Result: OUTSIDE** [B1 FAIL; B2 pass; B3 FAIL; B4 FAIL; B5 pass]. Amplitude
+  / margin over Newton, means over the two realizations, older -> newer:
+  simple 0.521 / +8.05 -> 0.642 / +9.95 (shift +0.121 against a tolerance of
+  0.11), occupation 0.594 / +8.77 -> 0.681 / +8.67 (shift +0.087). Of the
+  four cells one moved DOWN (-0.065); the two realizations of a family
+  differ by 0.163 / 0.206 under the older rule and by 0.097 / 0.096 under the
+  newer, so the mean shifts are of the size of that scatter. Extended noise
+  grid: top of the amplitude range 0.507 -> 0.642 (B3). With the noise scale
+  limited to 1.8, one cell (simple 101: 0.657 at +25.70) now meets amplitude
+  >= 0.5 with margin >= +25 (B4); that fit's own two-realization means are
+  +21.3 and +20.7, the classification is read on the means of the main read
+  and stays AMBIGUOUS, far below +25 (the registration said before the run
+  that such a crossing is no detection). Fitted companion fraction 0.20 in
+  all four cells; amplitude 0.000 in all four at the measured 0.35 under
+  both rules. All seven worded statements of the registration true.
+- **Our forecast, quoted whole.** "Rough probabilities, not exclusive of
+  each other: B5 fails 0.80 (T7 0.75); B2 fails 0.30; B3 fails 0.30; B1
+  fails 0.20; B4 fails 0.20; the deferral rule fires or the classification
+  changes 0.15. WITHIN: 0.15." So we gave OUTSIDE 0.85, and OUTSIDE it was,
+  but for other reasons than the one we leaned on: B5 (through T7, the costs
+  of pinning the companion fraction) HELD (ratios 0.77 to 1.07 of their
+  older-rule values), and the three conditions that failed had been given
+  0.20 (B1), 0.30 (B3) and 0.20 (B4). The simple family's mean shift exceeded
+  the tolerance by 0.011. The shift is toward the anomaly. The credences
+  (35 / 8) do not move: the registration fixed that before the run for both
+  outcomes.
+- **Correction #25, as the registration's "OUTSIDE" paragraph prescribes.**
+  Paper 1 -> draft 0.21: Section 6.1 and Table 4's full-sample rows under
+  both rules, the leakage-curve values adopted and the older values beside
+  them. The leakage curve is the better-founded rule in either outcome (it
+  follows from a stated calculation; the older rule is a ramp in the code
+  since 2026-07-22 whose 17.8 yr the fitter's own comment calls not found in
+  the literature; the stratified fits already use the curve). The tolerances
+  were a threshold for REPRINTING, not a test of which rule is right: inside
+  them the older values would have stayed printed with a label. The paper
+  says it in this form. Also in the paper: the timing against the DR4
+  release with both clock times; the August history; the five conditions and
+  which failed; the forecast quoted whole (Appendix A); the cells that moved
+  by more than 0.11; the list of what was not re-run (Appendix A); a label
+  wherever an older-rule number or test stands (Sections 3.3, 4.1, 4.2, 6.2,
+  6.3, 6.4, 7, 8, 9.3, 9.4, 10.1, the conclusions, the captions of Figures 1,
+  3, 4, 5 and 6) and wherever a comparison mixes the two rules. The abstract
+  names three corrections and carries the full-sample amplitude under both
+  rules in a parenthesis, "(0.64-0.68; 0.52-0.59 before a fourth correction
+  unified the companion-motion rule)" (249 of 250 words); its one-phrase
+  restatement of the noise-edge comparison has no label, for the author.
+  Figure 3 panel (b) is still drawn under the older rule and Figure 1 at a
+  configuration fitted under it; both captions say so;
+  calcs/paper1_figures.py is untouched. Paper 2 -> draft 0.14 (Section 7.2
+  quotes the preference over Newton under both rules; the count of
+  corrections is twenty-five). README, PAPER.md erratum E7, ledger rows
+  bin-12a-* (the four older rows CO-QUOTED), the audit's tokens and banner,
+  the MNRAS tex regenerated.
+- **A wrong reason in the registration, left as registered.** Its list of
+  what is not re-measured says of the Newtonian skies of Section 6.3 that
+  "the fitter generates them with the older rule written into that block,
+  whatever the mode" (PREREG-P1-TRANSFER.md, Section 6). As the code reads
+  (calcs/stage7j_marginal.py): the leakage mode refuses every sample but the
+  real sky (`assert SAMPLE == 'full'`), so no synthetic sky can be generated
+  or fitted in it at all; the older rule is written into the block of the
+  four `fullarm[a-d]` skies only. The item itself stands (not re-measured;
+  older rule); the paper gives the reason from the code; the registration is
+  not rewritten.
+- **Checks.** data/corr25_gates.py re-derives every new number of both
+  papers, the README, E7 and the ledger rows from
+  data/stage12a_kernel_read.txt, the August shifts and nodes from
+  data/stage8lb_read.txt, the July weight test from data/stage7i_verdict.txt,
+  the forecast (parsed whole), the +12.5, the 0.25 and the origin of the 0.11
+  from the registration, the eccentricity ranges and the grids from the
+  fitter, the properties of the two rules from their formulas, and the
+  timing from LOG.md and the commit times: 10 of 10. A mutation test (22
+  wrong numbers planted one at a time in a copy of Paper 1): 0 of 22 missed.
+  The nine older suites pass; two of them (the 70-word sentence limit) had
+  failed on sentences my labels had lengthened, which were split. Ledger
+  audit G1 to G6 pass. The tex converter's word streams are identical.
+- **Fresh readers, two rounds.** First draft: a referee-style reader (5
+  points) and a numbers reader (18 findings, no number wrong), adopted.
+  Rewrite: a referee-style reader (13 points plus a copy list) and a numbers
+  reader (15 findings; about 125 statements checked correct; no false
+  number). The second round's catches were the serious ones: the text did
+  not say that the registration came seven hours AFTER the DR4 release; the
+  forecast was quoted selectively (as if we had expected little to move);
+  the adoption was worded as if it depended on the outcome; the adopted
+  values have no validation under their own rule; older-rule numbers stood
+  unlabelled in Sections 6.2, 6.3 (the controls) and 10.1, under Figures 4
+  to 6 and in conclusion 4; a "because" about the August decision claimed a
+  cause the notebook does not support. One finding was not adopted as
+  written (the power gate of the stratified fit in Section 6.3, which it
+  called a mixed comparison, is like for like). **The second adoption and
+  the reconciliation of the gate suite were checked by me at the sources and
+  by the mutation test, and NOT read again by a fresh reader.**
+- **Not done; owed or the author's call.** The validation tests under the
+  adopted rule (injection and recovery, the Newtonian and the synthetic
+  skies, the July weight test, the model sides of the median statistic and of
+  the perpendicular census): each needs its own registered tolerances, the
+  fitter's leakage mode must first accept synthetic skies, and a referee
+  will ask for them; the alternative is to keep the older-rule values as the
+  validated primary. A redraw of Figures 1 and 3(b). The likelihood
+  difference between the two rules on the real sky (not registered, not
+  computed). The posterior of the wobble-scale factor sits at its grid edge
+  (0.7) in two of four cells under the newer rule. Table 4 uses "operative"
+  for a grid and the text "adopted" for a rule: one headline number is the
+  author's to choose. The abstract's final wording.

@@ -84,9 +84,10 @@ gate("G-SOL-6", "requires a choice of horizon, and we use the instantaneous Hubb
 # advanced 2026-10-30: P2 0.12 (the 0.18-wave pass) absorbs corrections #22/#23
 # -> P2 now carries twenty-three at both sites, matching P1.
 # advanced 2026-10-30 (correction #24): both papers carry twenty-four.
-gate("G-SOL-7", "twenty-four are on record" in P1
-     and "The program logged twenty-four corrections" in P2
-     and "Twenty-four corrections logged during the program" in P2
+# advanced 2026-12-03 (correction #25): both papers carry twenty-five.
+gate("G-SOL-7", "twenty-five are on record" in P1
+     and "The program logged twenty-five corrections" in P2
+     and "Twenty-five corrections logged during the program" in P2
      and "nineteen" not in P1.lower() and "nineteen" not in P2.lower())
 
 # G-SOL-8

@@ -620,6 +620,21 @@ CHECKS = [
      'data/stage11g_censusmatched.txt'),
     ('bin-11g-censusmatched', 'LETTER: M-LEAN',
      'data/stage11g_censusmatched.txt'),
+    ('bin-12a-operative', '[newer] A means over the two realizations: simple '
+     'a = 0.642, dN = +9.95, P(sq>0) = 0.91; BE a = 0.681, dN = +8.67',
+     'data/stage12a_kernel_read.txt'),
+    ('bin-12a-operative', '==> 12A VERDICT: OUTSIDE  [B1 FAIL; B2 pass; B3 FAIL; '
+     'B4 FAIL; B5 pass]',
+     'data/stage12a_kernel_read.txt'),
+    ('bin-12a-extgrid', 'B3 extended noise grid: amplitude range 0.000-0.507 -> '
+     '0.000-0.642',
+     'data/stage12a_kernel_read.txt'),
+    ('bin-12a-phys', 'simple 31 0.648/+16.97; simple 101 0.657/+25.70; BE 31 '
+     '0.665/+21.95; BE 101 0.784/+19.54',
+     'data/stage12a_kernel_read.txt'),
+    ('bin-12a-fcomptrade', 'simple 31 0.919/+31.84; simple 101 0.923/+34.72; BE 31 '
+     '0.844/+33.13; BE 101 0.707/+28.02',
+     'data/stage12a_kernel_read.txt'),
 ]
 g5bad = []
 for rid, tok, f in CHECKS:
@@ -954,6 +969,20 @@ say('all-separation model expectation and are RETRACTED/CO-QUOTED; matched, the'
 say('fitted Newton cell expects 4.16-4.33 band pairs vs 9 (P(>=9) 0.03) and 3.35-3.51')
 say('overshoot pairs vs 2 (P(<=2) 0.32-0.35): a mild band excess, no termination')
 say('anomaly, companion-conditional in the direction opposite to the amplitude trade.')
+say('')
+say('CORRECTION #25 (2026-12-03, PREREG-P1-TRANSFER.md; stage 12A; bin-12a-*): the')
+say('full-sample rows quoted in the banner above (bin-corr-operative / -extgrid /')
+say('-phys, bin-fix-fcomptrade) were computed with the older transfer rule')
+say('S = min(1, P/17.8 yr); the stratified rows use the leakage curve.  Read again')
+say('under the leakage curve on the same EDR3 sample, bars registered before the')
+say('run: a = 0.64/0.68 at +10.0/+8.7 on the five-node grid (seed-mean shifts')
+say('+0.121/+0.087 against a bar of 0.11), 0.00-0.64 at +0.0..+6.7 extended,')
+say('0.65-0.78 at +17..+26 inside the physical envelope, 0.71-0.92 at +28..+35')
+say('pinned at 0.10, zero at 0.35.  OUTSIDE the bars on three of five counts;')
+say('AMBIGUOUS-CARRIED under both rules.  The leakage-curve rows are the operative')
+say('ones, the older-rule rows are CO-QUOTED.  Not read again under the newer rule:')
+say('everything listed in Section 6 of the registration, the mock skies first of')
+say('all.  Credences unmoved (35/8).')
 
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, 'w', encoding='utf-8').write('\n'.join(L) + '\n')
