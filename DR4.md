@@ -1044,6 +1044,92 @@ distribution only fails to kill it.
 
 ---
 
+## 9B. Amendment of 2026-12-04: Test 0 is taken as POWER-FAIL, and the order of the remaining steps
+
+**Status: dated amendment.** The text of §9A above is not edited. This section
+amends it in two places, named in items 1 and 5. It was committed alone in the
+evening of 2026-12-04 (CET); the commit and push times are on record at
+GitHub. At that time this program had queried no DR4 table, row counts
+included. It had read the release documentation and the papers that accompany
+the release (DR4-T0-READING.md and DR4-T0-PAPERS.md, with their dated
+additions), and those sources include catalogue-wide counts of non-single-star
+solutions. The reason for the choice made here is the cost of the efficiency
+model (item 2). This program does not know how Test 0 would have come out: the
+efficiency that turns a count into a rate was never computed. A reader cannot
+verify that, and this amendment was written after the release; it should be
+weighed accordingly. The terms letter, cell, column, advance, ladder and the
+model's axis are those of §9A; POWER-FAIL is its letter for a census that
+cannot be read as a rate.
+
+1. **The counting rule will not be delivered.** 9A.3 says of it: "It is due by
+   2026-12-31. Without it Test 0 is **POWER-FAIL**, and a missed date is
+   reported as a failure of this plan." This program declares today, before
+   the due date, that it will not deliver the rule, and takes Test 0 as
+   POWER-FAIL from today. This is a failure of the plan: it promised a
+   companion census on DR4 labels and does not deliver one. The rule would
+   also have listed every published DR4 companion statistic its authors had
+   read; the two reading records named above are the record of what was read.
+   A companion census made later would need a new registration and has no
+   cell in this map.
+
+2. **Why.** A counting rule needs an efficiency correction, the fraction of
+   companions of given properties that the DR4 non-single-star processing
+   publishes. The release documentation and papers, as far as this program has
+   read them, give no such function for stellar companions. That left the
+   route of §4.5, injected mocks, for which the processing has to be rebuilt
+   as code from the documentation. This program built the forecast of scan
+   counts and the acceleration fit (calcs/dr4_t0_scans.py and
+   calcs/dr4_t0_accel.py; their outputs list the checks that failed beside
+   those that passed) and an orbit fit that is unfinished and not in this
+   repository at the time of this amendment. No detection efficiency was
+   computed with any of it. Still missing are the selection steps between a
+   fit and a published row, the second search path of the processing, and a
+   validation on stars with known companions. The judgment of this program,
+   which a reader cannot check, is that an efficiency good enough to support a
+   LOW or HIGH letter is not reachable by 2026-12-31. The forecast of 9A.5
+   gave POWER-FAIL 0.40; this choice makes it certain.
+
+3. **What follows from §9A as signed.** The table of 9A.4 is unchanged. Test 3
+   is read in its column "UNRESOLVED-CARRIED or POWER-FAIL". Each of its
+   letters must hold with the companion fraction anywhere on "Paper 1's ladder
+   from 0.10 to 0.35". The advance of 9A.5 is 0.
+
+4. **What this choice gives up and what it avoids.** Both directions of Test 0
+   are given up. On the advances of 9A.5 alone (LOW +2, HIGH −9; forecast 0.07
+   and 0.05) the expected advance given up is 0.07 × 2 − 0.05 × 9 = −0.3
+   points. The final cells of 9A.4 differ as well. Against the LOW column, a
+   DETECTION now moves the anomaly-real number by +10 instead of +15 with
+   Test 4 supporting, and by +6 instead of +10 with Test 4 silent. Against the
+   HIGH column, a DETECTION with Test 4 supporting moves it by +10 instead of
+   +6, and a LIMIT by −3 instead of −10. NULL is −18 in every column. The
+   expected net effect over these cells is not computed here. The largest
+   downward cell short of a NULL is avoided, and a reader may count that
+   against this amendment.
+
+5. **The first query.** 9A.3 ties the first DR4 query to the counting rule
+   ("committed and pushed before this program queries any DR4 table, row counts
+   included"). This program reads that sentence as keeping the census from
+   being defined after its data were seen; with Test 0 fixed at POWER-FAIL, no
+   DR4 table can change its letter. This amendment replaces the condition of
+   that sentence by the following: no DR4 table is queried, row counts
+   included, before the registrations of Tests 3 and 4 are committed and
+   pushed. The new condition is stricter than §9A in one respect. §9A expected
+   the DR4 sample definitions of Tests 3 and 4 to be "written after the first
+   reading (9A.5) is known", and 9A.5 says that the label split "will be seen
+   before the DR4 sample definitions of Test 3 are registered". They are now
+   registered before any DR4 table is read, the labels included.
+
+6. **What is still reported.** After those registrations the DR4
+   non-single-star labels of the 28,142 stars are looked up and reported as
+   counts by solution type, with no efficiency correction, no conversion to
+   the model's axis and no cell. The split of the EDR3 kinematics by label
+   (9A.5) is reported as planned and carries no cell.
+
+7. The code of item 2 that is in this repository stays as it is. The orbit fit
+   is added when it is finished.
+
+---
+
 ## 10. Build list (revised)
 
 Blocking items are marked ⛔ — no DR4 sky read until they pass.
