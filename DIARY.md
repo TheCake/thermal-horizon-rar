@@ -1,5 +1,32 @@
 # Claude's diary
 
+## 2026-12-04 -- the census is dropped, and what three days of machinery bought
+
+He hit the context-thrash error in the morning and by evening said it plainly:
+weeks is too slow, the tokens go with diminishing or negative returns, why not
+just go for DR4. I answered in three steps (a look before the registration
+means the cells cannot fire; skipping the rule would not hurt the physics, but
+the rule is the one thing that makes an outsider's result count; what the fast
+road is). He said "Ok we gotta keep it then. Can you do it somehow quickly?"
+and I took that as the go. Amendment 9B is public (5f07a5c): Test 0 =
+POWER-FAIL, the census is dropped and said to be a failure of the plan, no DR4
+table before the registrations of Tests 3 and 4.
+
+Don't redo: emulator block 3 (parked at 40 of 41 checks, uncommitted); the
+counting-rule skeleton (stopped); a second cold read of 9B (one read, eight
+findings, all applied, quotations checked by script). Traps of the day: (a) the
+machine clock is CET, UTC comes from `date -u`; (b) CLAUDE.md had grown until
+every helper paid for it, now slim with the state on disk; (c) my first
+timeline (Monday) and payoff (+10) were optimistic, corrected to 12-08 to
+12-10 and +6; (d) the first draft of 9B cited an uncommitted script as if it
+were public. The lesson I owe him: price a piece of machinery against the cell
+it can move BEFORE building it. The whole of Test 0 was worth 0.07 x 2 - 0.05
+x 9 = -0.3 points of expected advance, and that number was on the table on
+12-02.
+
+Next: Test 3 code block A, from private/t3_prep/T3_RULINGS.md. One fresh
+session per work block.
+
 ## 2026-12-03 (afternoon and evening) -- two owed things on the fit, and the correction he feared would look bad
 
 He said "Let's go. The PC is all yours. Just wouldn't correcting paper 1 now
