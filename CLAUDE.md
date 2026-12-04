@@ -9,7 +9,7 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-04 19:35 UTC = 20:35 CET)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-04 19:25 UTC = 20:25 CET)
 
 - Gaia DR4 is out since 2026-12-02 11:00 UTC. The plan made public before it: DR4.md
   §9A (commit 84f9de6; anomaly-real 35, mechanism 8; Zenodo 24745744). **No DR4 table
