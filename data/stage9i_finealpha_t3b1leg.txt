@@ -1,0 +1,55 @@
+(merged by calcs/dr4_t3_merge9i.py: the seed-31 lines below come from the console log of the run interrupted by the power loss of 2026-12-07; the rest is the seed-101 restart)
+[simple 31] G9I-2 synthetic census (counts == ND, 3 strata) -> PASS
+[simple 31] G9I-3 cube lineage-BREAK vs pre-fix archive: max|d| = 1.06e+03 (bar >= 1e2) -> PASS
+[simple 31] G9I-0 lineage-BREAK vs 9F archive: d(a=0.0) = 3.18e+02, d(a=0.5) = 3.28e+02 (bar >= 1e2) -> PASS  (73.9 min)
+[simple 31] M-DROP lnZ(a)-lnZ(0) = +0.0/-0.8/-3.2/-11.7/-12.6/-22.1/-31.5
+[simple 31] M-DROP fine: w(a) = 0.662/0.311/0.027/0.000/0.000/0.000/0.000; a_marg = 0.036, P(a=0) = 0.662, P(a<=0.1) = 0.973, dN = -2.5
+[simple 31] M-STD  fine: w(a) = 0.003/0.839/0.158/0.000/0.000/0.000/0.000; a_marg = 0.116, P(a=0) = 0.003, dN = +4.1
+[simple 31] profile a_hat(drop, fine) = 0.000 EDGE
+[simple 31] G9I-P power (truth a=0.3): w(a) = 0.003/0.017/0.014/0.965/0.000/0.000/0.000; recovered a_marg = 0.294, P(a=0) = 0.003 -> PASS
+[BE 31] G9I-2 synthetic census (counts == ND, 3 strata) -> PASS
+[BE 31] G9I-3 cube lineage-BREAK vs pre-fix archive: max|d| = 1.07e+03 (bar >= 1e2) -> PASS
+[BE 31] G9I-0 lineage-BREAK vs 9F archive: d(a=0.0) = 3.18e+02, d(a=0.5) = 3.25e+02 (bar >= 1e2) -> PASS  (139.4 min)
+[BE 31] M-DROP lnZ(a)-lnZ(0) = +0.0/-1.0/-7.0/-8.4/-8.1/-12.6/-26.1
+[BE 31] M-DROP fine: w(a) = 0.733/0.266/0.001/0.000/0.000/0.000/0.000; a_marg = 0.027, P(a=0) = 0.733, P(a<=0.1) = 0.999, dN = -2.8
+[BE 31] M-STD  fine: w(a) = 0.018/0.914/0.064/0.002/0.003/0.000/0.000; a_marg = 0.106, P(a=0) = 0.018, dN = +2.2
+[BE 31] profile a_hat(drop, fine) = 0.000 EDGE
+[BE 31] G9I-P power (truth a=0.3): w(a) = 0.004/0.001/0.154/0.822/0.006/0.013/0.000; recovered a_marg = 0.286, P(a=0) = 0.004 -> PASS
+
+9I THE FINE-ALPHA DROP SCAN (pre-reg committed BEFORE any run; decider-adjacent — movement by the pre-signed map ONLY)
+
+G9I-1 combiner analytic unit check: lse = 0.916290731874 vs ln(2.5) = 0.916290731874 -> PASS
+
+[simple 101] G9I-2 synthetic census (counts == ND, 3 strata) -> PASS
+[simple 101] G9I-3 cube lineage-BREAK vs pre-fix archive: max|d| = 1.05e+03 (bar >= 1e2) -> PASS
+[simple 101] G9I-0 lineage-BREAK vs 9F archive: d(a=0.0) = 3.18e+02, d(a=0.5) = 3.21e+02 (bar >= 1e2) -> PASS  (50.2 min)
+[simple 101] M-DROP lnZ(a)-lnZ(0) = +0.0/-6.6/-8.6/-13.0/-21.3/-34.5/-46.8
+[simple 101] M-DROP fine: w(a) = 0.998/0.001/0.000/0.000/0.000/0.000/0.000; a_marg = 0.000, P(a=0) = 0.998, P(a<=0.1) = 1.000, dN = -8.3
+[simple 101] M-STD  fine: w(a) = 0.449/0.229/0.322/0.000/0.000/0.000/0.000; a_marg = 0.087, P(a=0) = 0.449, dN = -1.6
+    Q1-alone: w(a) = 0.66/0.20/0.12/0.01/0.01/0.00/0.00; a_marg = 0.052
+    Q2-alone: w(a) = 0.89/0.02/0.06/0.02/0.00/0.00/0.00; a_marg = 0.022
+    Q3-alone: w(a) = 0.13/0.45/0.04/0.30/0.07/0.00/0.00; a_marg = 0.174
+    Q4-alone: w(a) = 0.00/0.01/0.38/0.02/0.05/0.17/0.37; a_marg = 0.411
+[simple 101] profile a_hat(drop, fine) = 0.000 EDGE
+[simple 101] G9I-P power (truth a=0.3): w(a) = 0.000/0.000/0.000/1.000/0.000/0.000/0.000; recovered a_marg = 0.300, P(a=0) = 0.000 -> PASS
+
+[BE 101] G9I-2 synthetic census (counts == ND, 3 strata) -> PASS
+[BE 101] G9I-3 cube lineage-BREAK vs pre-fix archive: max|d| = 1.06e+03 (bar >= 1e2) -> PASS
+[BE 101] G9I-0 lineage-BREAK vs 9F archive: d(a=0.0) = 3.18e+02, d(a=0.5) = 3.23e+02 (bar >= 1e2) -> PASS  (101.4 min)
+[BE 101] M-DROP lnZ(a)-lnZ(0) = +0.0/-5.1/-8.3/-9.3/-14.0/-26.5/-32.6
+[BE 101] M-DROP fine: w(a) = 0.993/0.006/0.000/0.000/0.000/0.000/0.000; a_marg = 0.001, P(a=0) = 0.993, P(a<=0.1) = 1.000, dN = -6.8
+[BE 101] M-STD  fine: w(a) = 0.606/0.175/0.143/0.076/0.000/0.000/0.000; a_marg = 0.069, P(a=0) = 0.606, dN = -2.2
+    Q1-alone: w(a) = 0.53/0.12/0.27/0.08/0.00/0.00/0.01; a_marg = 0.094
+    Q2-alone: w(a) = 0.72/0.11/0.02/0.15/0.01/0.00/0.00; a_marg = 0.062
+    Q3-alone: w(a) = 0.11/0.43/0.05/0.08/0.30/0.02/0.00; a_marg = 0.212
+    Q4-alone: w(a) = 0.00/0.06/0.17/0.13/0.09/0.34/0.21; a_marg = 0.410
+[BE 101] profile a_hat(drop, fine) = 0.000 EDGE
+[BE 101] G9I-P power (truth a=0.3): w(a) = 0.000/0.000/0.000/1.000/0.000/0.000/0.000; recovered a_marg = 0.300, P(a=0) = 0.000 -> PASS
+
+GATES: G9I-0 4/4, G9I-1, G9I-2 4/4, G9I-3 4/4 - ALL PASS
+
+I-bars: POWER-FAIL rows 0/4; SMALL-ALPHA rows 0/4; NEWTON-FLAT rows 2/4
+==> 9I VERDICT (locked grammar): I-GRAY-CARRIED - rows stand as measurements.
+    CREDENCE (pre-signed map): HOLD 53.
+
+done (101.4 min)

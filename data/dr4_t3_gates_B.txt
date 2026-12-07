@@ -1,0 +1,61 @@
+DR4 Test 3, block B1 gates -- 2026-12-07 21:10 (calcs/dr4_t3_gates_b_cmp.py)
+Pass marks fixed in calcs/dr4_t3_spec_B1.md s.3; committed reference tables = data/stage9i_tables_{seed}_{law}.npz, data/stage9j_tables_*.npz (commit 1c74ab3).
+
+B1 9i legacy (tag b1leg) vs committed, 4 cells, keys ['STD', 'SYN', 'synD2', 'A_FINE', 'LNPI', 'eta', 'wr']: max abs diff per cell ['0.000e+00', '0.000e+00', '0.000e+00', '0.000e+00'] -> PASS
+B1 9j legacy (tag b1leg) vs committed, 4 cells, keys ['STDX', 'A_EXT', 'LNPI', 'eta', 'wr']: max abs diff per cell ['0.000e+00', '0.000e+00', '0.000e+00', '0.000e+00'] -> PASS
+B2 9i two-epoch identity (tag b2id) vs committed, 4 cells: max abs diff per cell ['0.000e+00', '0.000e+00', '0.000e+00', '0.000e+00']; rebuild of every table entry (STD and SYN) from the stored log-probs: max abs diff ['0.000e+00', '0.000e+00', '0.000e+00', '0.000e+00'] (data histograms from t3_load/t3_strata; whole-NaN (alpha, stratum, s-bin) blocks per cell [0, 0, 0, 0], no partial NaN) -> PASS
+B2 9j two-epoch identity (tag b2id) vs committed, 4 cells: max abs diff per cell ['0.000e+00', '0.000e+00', '0.000e+00', '0.000e+00']; rebuild of every table entry from the stored log-probs: max abs diff ['0.000e+00', '0.000e+00', '0.000e+00', '0.000e+00'] (data histograms from t3_load/t3_strata; whole-NaN (alpha, stratum, s-bin) blocks per cell [0, 0, 0, 0], no partial NaN) -> PASS
+B6 9i T3_FPMX=4.2,6.0 at identity (tag b6fx, cell 31 simple): FPM grid [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]; legacy nodes ['STD', 'SYN'] vs committed: max abs diff 0.000e+00 -> PASS
+B6 9j T3_FPMX=4.2,6.0 at identity (tag b6fx, cell 31 simple): FPM grid [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]; legacy nodes ['STDX'] vs committed: max abs diff 0.000e+00 -> PASS
+
+---- in-process gates (data/dr4_t3_gates_B_part_9i.txt) ----
+gates B3-B5 in calcs/stage9i_finealpha.py (T3GATES=1), 2026-12-06 22:34
+B5 loader vs inline (strata masks, pools, data histograms, base arrays): 50 sha256 pairs, all identical; e.g. Q1 mask 3765febd2474764f, D2[Q4,3] 7052ff782d4dbe0f -> PASS
+B4 main stream, seed 31: 27 legacy arrays hashed in the two-epoch build (T_OBS=2.83, DT=1.43, rho=0.5) -> identical; arrays only in the two-epoch build: ['comp1.wO', 'comp1.wdO', 'comp2.wO', 'comp2.wdO', 'h1', 'h2'] -> PASS
+B3 rho=0, T_OBS=2.83, DT=0 (seed 31, simple, alpha=0.5, eta=1.05, wr=0.3): kept counts per s-bin and stratum at 4 grid cells (fi, ki, pi, wi) [(0, 0, 0, 0), (3, 1, 3, 0), (5, 2, 5, 1), (2, 1, 4, 1)]: 64 comparisons (two-epoch vs legacy re-typed), all equal; e.g. Q1 bin 0 cell (0, 0, 0, 0): 299243 vs 299243; Q1 bin 0 cell (3, 1, 3, 0): 286312 vs 286312; Q1 bin 0 cell (5, 2, 5, 1): 255406 vs 255406 -> PASS
+---- in-process gates (data/dr4_t3_gates_B_part_9j.txt) ----
+gates B3-B5 in calcs/stage9j_stdext.py (T3GATES=1), 2026-12-07 19:44
+B5 loader vs inline (strata masks, pools, data histograms, base arrays): 50 sha256 pairs, all identical; e.g. Q1 mask 3765febd2474764f, D2[Q4,3] 7052ff782d4dbe0f -> PASS
+B4 main stream, seed 31: 27 legacy arrays hashed in the two-epoch build (T_OBS=2.83, DT=1.43, rho=0.5) -> identical; arrays only in the two-epoch build: ['comp1.wO', 'comp1.wdO', 'comp2.wO', 'comp2.wdO', 'h1', 'h2'] -> PASS
+B3 rho=0, T_OBS=2.83, DT=0 (seed 31, simple, alpha=0.5, eta=1.05, wr=0.3): kept counts per s-bin and stratum at 4 grid cells (fi, ki, pi, wi) [(0, 0, 0, 0), (3, 1, 3, 0), (5, 2, 5, 1), (2, 1, 4, 1)]: 64 comparisons (two-epoch vs legacy re-typed), all equal; e.g. Q1 bin 0 cell (0, 0, 0, 0): 299243 vs 299243; Q1 bin 0 cell (3, 1, 3, 0): 286312 vs 286312; Q1 bin 0 cell (5, 2, 5, 1): 255406 vs 255406 -> PASS
+
+---- B7 (data/dr4_t3_fpm_edr3.txt) ----
+EDR3 posterior mean of f_pm (committed 9I+9J tables, 13 alphas 0..1.2)
+script: calcs/dr4_t3_fpm_edr3.py
+  [simple 31] E[f_pm] by quartile: Q1:2.9840 Q2:2.7806 Q3:2.8036 Q4:2.8356  | full sample (shared f_pm): 2.9999  (P(f_pm=3.0) = 1.000)
+  [simple 101] E[f_pm] by quartile: Q1:2.9605 Q2:2.4479 Q3:2.8599 Q4:2.7268  | full sample (shared f_pm): 2.9999  (P(f_pm=3.0) = 1.000)
+  [BE 31] E[f_pm] by quartile: Q1:2.9698 Q2:2.4644 Q3:2.8546 Q4:2.8489  | full sample (shared f_pm): 3.0000  (P(f_pm=3.0) = 1.000)
+  [BE 101] E[f_pm] by quartile: Q1:2.9669 Q2:2.5661 Q3:2.8207 Q4:2.7847  | full sample (shared f_pm): 2.9998  (P(f_pm=3.0) = 1.000)
+
+mean over the four model realizations (seed x law):
+  Q1:2.9703 Q2:2.5648 Q3:2.8347 Q4:2.7990  | full sample: 2.9999
+range of the 16 per-quartile values: 2.4479 .. 2.9840 (rounded 2.45 .. 2.98)
+B7 per-quartile values inside Paper 1 L93 "2.45-2.98" (2-decimal): PASS
+T3_FPMSEL (4-realization means): q:2.9703,2.5648,2.8347,2.7990
+
+COMMANDS (repo root, Git Bash env syntax):
+B1  (legacy, naming-only tag; CS_CEIL restored to 1.4142 = the configuration of
+     1c74ab3 that wrote the committed tables, see calcs/dr4_t3_cs1414.py):
+    T3_TAG=b1leg py -X utf8 calcs/dr4_t3_cs1414.py calcs/stage9i_finealpha.py
+    T3_TAG=b1leg py -X utf8 calcs/dr4_t3_cs1414.py calcs/stage9j_stdext.py
+B2  (two-epoch identity point, same configuration):
+    T3MODE=two T3_TAG=b2id T3_TOBS=2.83 T3_DT=0 T3_RHO=1 T3_FPMSEL=tied \
+      T3_SIGO=scale:1 py -X utf8 calcs/dr4_t3_cs1414.py calcs/stage9i_finealpha.py
+    (same env) py -X utf8 calcs/dr4_t3_cs1414.py calcs/stage9j_stdext.py
+    RESTART after the power loss of 2026-12-07 ~00:05 UTC (seed-31 cells of
+    both 9I runs had been written; cells are independent):
+    T3_TAG=b1leg py -X utf8 calcs/dr4_t3_cs1414.py calcs/stage9i_finealpha.py --seeds 101
+    (B2 env) T3_CELLS=101:simple,101:BE py -X utf8 calcs/dr4_t3_cs1414.py calcs/stage9i_finealpha.py
+    py -X utf8 calcs/dr4_t3_merge9i.py b1leg <console log of the interrupted B1 run>
+    py -X utf8 calcs/dr4_t3_merge9i.py b2id  <console log of the interrupted B2 run>
+    then the two 9J commands above (all four cells).
+B3-B5 (in-process, calcs/dr4_t3_gates_b.py; CS_CEIL as in HEAD, 2.0):
+    T3MODE=two T3_TAG=gb T3_TOBS=2.83 T3_DT=0 T3_RHO=1 T3_SIGO=scale:1 \
+      T3GATES=1 py -X utf8 calcs/stage9i_finealpha.py
+    the same for calcs/stage9j_stdext.py with T3_TAG=b2id (that script reads the 9I
+    text output of its tag before the gate entry; the gate block writes no tagged file)
+B6 (identity point + T3_FPMX, one cell, CS_CEIL 1.4142):
+    T3MODE=two T3_TAG=b6fx T3_TOBS=2.83 T3_DT=0 T3_RHO=1 T3_SIGO=scale:1 \
+      T3_FPMX=4.2,6.0 T3_CELLS=31:simple py -X utf8 calcs/dr4_t3_cs1414.py \
+      calcs/stage9i_finealpha.py   (then the same for calcs/stage9j_stdext.py)
+B7  py -X utf8 calcs/dr4_t3_fpm_edr3.py -> data/dr4_t3_fpm_edr3.txt

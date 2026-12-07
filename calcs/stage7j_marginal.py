@@ -397,7 +397,11 @@ if LKER:
     assert AMP == 'photow' and FPME and not WSHAPE and not FUNCS \
         and not QLAW and not ARMTAG and not ESEC and not WSRV \
         and not WSAT, 'LKER = the landed photow3 grid, exclusive'
-    assert SAMPLE == 'full', 'the kernel round runs on the sky'
+    # T3 (SPEC_A s.2): in T3MODE=two the synthetic skies (forward_pp,
+    # the fullpow/fullpowbe injections) also run under the kernel
+    assert SAMPLE == 'full' or (os.environ.get('T3MODE', '') == 'two'
+                                and SAMPLE in ('fullpow', 'fullpowbe')), \
+        'the kernel round runs on the sky'
     EIN_GRID = np.array([1.0])
     ERF_GRID = np.array([0.95])
     TAG = '_lker'
@@ -415,6 +419,55 @@ if LKERF:
     ERF_GRID = np.array([0.90])
     TAG = '_lker90'
     OUT = f'data/stage7j_{SAMPLE}{TAG}.txt'
+# T3 (DR4 Test 3, code block A; calcs/dr4_t3_spec_A.md): T3MODE=two =
+# the TWO-EPOCH mode. The sample was SELECTED with one velocity vector S
+# (EDR3: kernel at 2.83 yr, sigma_S) and is OBSERVED with a second one O
+# (DR4: kernel at T3_TOBS, companion direction advanced by T3_DT along a
+# circular inner orbit, noise sigma_O of the SAME picked pair, deviates
+# correlated with S's at rho). `keep` is evaluated on S exactly as in
+# the legacy mode; the histogram is filled from O. Default T3MODE=''
+# leaves every legacy path untouched. T3_TAG enters every output name,
+# exists-check and resume key; in the legacy mode it is naming-only (the
+# ARMTAG precedent: it lets the legacy regression A1 write to a fresh
+# name). New random numbers come ONLY from np.random.default_rng([seed,
+# 4]); the main stream is never touched (gate A7).
+T3MODE = os.environ.get('T3MODE', '')
+assert T3MODE in ('', 'two'), T3MODE
+T3TWO = (T3MODE == 'two')
+T3_TAG = os.environ.get('T3_TAG', '')
+if T3_TAG:
+    assert re.fullmatch(r'[a-z0-9]+', T3_TAG), T3_TAG
+    TAG = f'{TAG}_t3{T3_TAG}'
+    OUT = f'data/stage7j_{SAMPLE}{TAG}.txt'
+T3 = dict(two=False)
+if not T3TWO:
+    for _k in ('T3_TOBS', 'T3_DT', 'T3_RHO', 'T3_FPMSEL', 'T3_SIGO',
+               'T3_AGRID', 'T3_LAWS', 'T3GATES', 'T3SENS'):
+        assert _k not in os.environ, f'{_k} is set but T3MODE is not two'
+else:
+    assert T3_TAG, 'T3_TAG is required in T3MODE=two'
+    # switches the DR4 chain does not use: asserted OFF (not half-supported)
+    assert AMP == 'photow' and FPME, 'T3MODE=two = the photow3 grid'
+    assert not WSHAPE and not FUNCS and not QLAW and not ARMTAG \
+        and not ESEC and not WSRV and not WSAT, \
+        'T3MODE=two: WSHAPE/FUNCS/QLAW/ARMTAG/ESEC/WSRV/WSAT must be off'
+    assert SAMPLE in ('full', 'fullpow', 'fullpowbe'), \
+        'T3MODE=two runs on the frozen full sample (and its injections)'
+    T3['two'] = True
+    T3['tobs'] = float(os.environ['T3_TOBS'])
+    T3['dt'] = float(os.environ['T3_DT'])
+    _r = os.environ['T3_RHO']
+    T3['rho'] = 'nested' if _r == 'nested' else float(_r)
+    if T3['rho'] != 'nested':
+        assert 0.0 <= T3['rho'] <= 1.0, T3['rho']
+    _f = os.environ.get('T3_FPMSEL', 'tied')
+    T3['fsel'] = 'tied' if _f == 'tied' else float(_f)
+    T3['sigo'] = os.environ['T3_SIGO']
+    assert T3['sigo'] == 'table' or T3['sigo'].startswith('scale:'), \
+        T3['sigo']
+    T3['agrid'] = os.environ.get('T3_AGRID', '')
+    assert T3['agrid'] in ('', 'fine'), T3['agrid']
+    T3['laws'] = os.environ.get('T3_LAWS', '')
 
 src = open('calcs/stage2b_population.py').read()
 ns = {}
@@ -525,6 +578,52 @@ for b in SBINS:
         t = tpl*acc[:,None]
         store.append(t/max(t.sum(), 1e-12))
 
+# T3: the shared loader (calcs/dr4_t3_loader.py). In EDR3 mode it must
+# return arrays bit-identical to the inline block above (checked here
+# on every two-epoch run, and by gate A8); the observation-side pools
+# NOISE_O come from it (same pair order: one pick index = one pair).
+NOISE_O = None
+T3_RANGE = {}
+if T3TWO:
+    from dr4_t3_loader import t3_load
+    _L = t3_load('edr3', T3['sigo'], d=d)
+    assert np.array_equal(_L['ok'], ok) \
+        and all(np.array_equal(_L[k_], v_) for k_, v_ in (
+            ('s_d', s_d), ('Mtot_d', Mtot_d), ('vt_d', vt_d),
+            ('gam_d', gam_d), ('sig_S', sig_ok))) \
+        and all(np.array_equal(a_, b_) for a_, b_ in
+                zip(_L['data_2d'] + _L['noise_pool'], data_2d + noise_pool)), \
+        'T3 loader is not bit-identical to the inline block'
+    NOISE_O = _L['noise_pool_O']
+
+    def _t3_rho_one():
+        # rho == 1 for every pair -> the S deviates serve O (no draw)
+        if T3['rho'] == 'nested':
+            return all(bool(np.all(qo >= qs)) for qo, qs in
+                       zip(NOISE_O, noise_pool))
+        return T3['rho'] == 1.0
+    T3['rho_one'] = _t3_rho_one()
+    # the identity point of SPEC_A s.2: the legacy post-cube lineage
+    # gates (G8Lb-1 / G12A-1) are run there and skipped (disclosed)
+    # elsewhere, where they cannot hold by construction
+    T3['ident'] = (T3['tobs'] == 2.83 and T3['dt'] == 0.0
+                   and T3['rho_one'] and T3['fsel'] == 'tied'
+                   and T3['sigo'] == 'scale:1' and T3['agrid'] == '')
+    _nout = [int(np.count_nonzero((vt_d[(s_d>=b[0])&(s_d<b[1])] < VE[0])
+                                  | (vt_d[(s_d>=b[0])&(s_d<b[1])] > VE[-1])))
+             for b in SBINS]
+    print(f"T3 two-epoch: tag {T3_TAG}, T_OBS={T3['tobs']}, DT={T3['dt']}, "
+          f"rho={T3['rho']} (rho_one={T3['rho_one']}), fpm_sel={T3['fsel']}"
+          f", sigma_O={T3['sigo']}, agrid={T3['agrid'] or 'legacy'}; data "
+          f"pairs outside the histogram range [{VE[0]}, {VE[-1]}] per bin "
+          f"{_nout} (total {sum(_nout)} of {len(vt_d)}; clipped in, as "
+          f"legacy)", flush=True)
+    if os.environ.get('SEL_LEGACY') == '1' or \
+            os.environ.get('ADAPT', '1') == '0':
+        print("T3 WARNING: SEL_LEGACY=1 / ADAPT=0 = the pre-correction-22/23"
+              " world (identity regression against the 8L-b archive cubes "
+              "ONLY; never a DR4 run)", flush=True)
+
 N = 500_000
 A_GRID  = np.array([0.0, 0.5, 1.0, 1.5, 2.0])
 E_GRID  = np.array([1.05, 1.3])
@@ -535,6 +634,10 @@ FFLY_GRID = np.array([0.05, 0.10])
 FPM_GRID = np.array([1.2, 1.5, 1.8])
 if AMP in ('photo', 'photow'):
     FPM_GRID = FPM_EXT
+# T3 (E10): T3_AGRID=fine adds the amplitude nodes 0.1-0.4; the five
+# legacy nodes keep their values and sit at indices 0, 5, 6, 7, 8 (A9)
+if T3TWO and T3['agrid'] == 'fine':
+    A_GRID = np.array([0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 1.0, 1.5, 2.0])
 
 def build_pop(seed):
     rng = np.random.default_rng(seed)
@@ -595,6 +698,20 @@ def build_pop(seed):
         else:
             wfac = q/(1+q)
         w = wfac*v_orb*S/4.74047*valid
+        if T3['two']:
+            # T3: the observation-side amplitude, the same expression
+            # with the kernel at T_OBS (deterministic in P: no draw).
+            # Leakage rule: same series-guarded, SIGNED form. Older rule:
+            # P/17.8*(2.83/T) = P/(17.8*T/2.83) (written so that T = 2.83
+            # multiplies by 1.0 exactly).
+            if LKER:
+                u_O = np.pi*T3['tobs']/np.maximum(P_yr, 1e-9)
+                S_O = np.where(u_O < 1e-2, 1.0 - u_O*u_O/10.0,
+                               3.0*(np.sin(u_O) - u_O*np.cos(u_O))
+                               / np.maximum(u_O, 1e-300)**3)
+            else:
+                S_O = np.minimum(1.0, P_yr/17.8*(2.83/T3['tobs']))
+            w_O = wfac*v_orb*S_O/4.74047*valid
         if LKER and k == 1:
             sl_ = np.minimum(1.0, P_yr/17.8)
             mm = (P_yr > 3) & (P_yr < 18)
@@ -605,11 +722,41 @@ def build_pop(seed):
               f"{float(np.mean(S[mm])/np.mean(sl_[mm])):.2f}")
         wd = rng.normal(size=(N,3)); wd /= np.linalg.norm(wd,axis=1,keepdims=True)
         p['comp'][k] = dict(w=w, wd=wd, uc=rng.random(N), mh=q*M_h*valid)
+        if T3['two']:
+            p['comp'][k]['wO'] = w_O
+            p['comp'][k]['P_yr'] = P_yr
     # amendment 7: the per-system width-channel draw — appended LAST so
     # every earlier draw (and therefore every legacy cube) is unchanged
     p['gs'] = rng.normal(size=N)
     # 7J-z6: the tail-membership draw — appended after gs, same rule
     p['ut'] = rng.random(N)
+    if T3['two']:
+        # T3: new random numbers come only from SEPARATE generators:
+        # wperp (slot 1, slot 2) from default_rng([seed, 4]) only if
+        # DT != 0; h1, h2 from default_rng([seed, 5]) only if rho != 1
+        # for some pair.
+        g4 = np.random.default_rng([seed, 4])
+        for k in (1, 2):
+            c = p['comp'][k]
+            if T3['dt'] == 0.0:
+                c['wdO'] = c['wd']          # no arithmetic, no draw
+            else:
+                # wperp: unit vector perpendicular to wd (one Gram-
+                # Schmidt pass on a Gaussian draw); wd_O = cos(psi) wd +
+                # sin(psi) wperp, psi = 2 pi DT / P (circular inner orbit
+                # advanced by DT)
+                r_ = g4.normal(size=(N, 3))
+                r_ -= np.sum(r_*c['wd'], axis=1, keepdims=True)*c['wd']
+                r_ /= np.linalg.norm(r_, axis=1, keepdims=True)
+                psi_ = 2*np.pi*T3['dt']/c['P_yr']
+                c['wdO'] = (np.cos(psi_)[:, None]*c['wd']
+                            + np.sin(psi_)[:, None]*r_)
+        if not T3['rho_one']:
+            # main-loop ruling (12-06): h from its OWN generator [seed, 5]
+            # so h is the same with and without the epoch shift (common
+            # random numbers across DT options)
+            g5 = np.random.default_rng([seed, 5])
+            p['h1'], p['h2'] = g5.normal(size=N), g5.normal(size=N)
     return p
 
 def e_of(p, eta, wr):
@@ -640,7 +787,134 @@ def vp_c(p, e_s, tab_a):
     dPhi = np.sum(wg[None,:]*bst*gN*r, axis=1)*0.5*(hi_-lo_)
     return np.sqrt(np.maximum(2*dPhi/(1-(rp/ra)**2), 0))
 
+def _t3_deviates(p, idx, sg0, sgO):
+    # T3: the O-side noise deviates. rho == 1 for every pair: the S
+    # deviates themselves (no arithmetic, no draw); else
+    # rho*g + sqrt(1-rho^2)*h with h from the separate generator.
+    if T3['rho_one']:
+        return p['gn1'][idx], p['gn2'][idx]
+    rh_ = (np.minimum(1.0, sgO/sg0) if T3['rho'] == 'nested'
+           else T3['rho'])
+    cs_ = np.sqrt(1.0 - rh_*rh_)
+    return (rh_*p['gn1'][idx] + cs_*p['h1'][idx],
+            rh_*p['gn2'][idx] + cs_*p['h2'][idx])
+
+def _lnL_point_two(p, o, diag=None):
+    # T3 two-epoch version of lnL_point. Every model expression is
+    # copied verbatim from the legacy body (WSAT/WSRV/WSHAPE are asserted
+    # off in this mode, so their axes are singletons: wcut = 1e9 passes
+    # the untouched arrays, ws = 0 takes the legacy noise expression).
+    # S = selection vector (legacy, kernel at 2.83 yr, sigma_S, the
+    # selection-side inflation); O = observation vector (kernel at T_OBS,
+    # direction wd_O, sigma_O of the same picked pair, deviates at rho).
+    # keep on S; histogram from O. Also stores log(pp) per histogram
+    # cell (T3_LAST['lpp']) and counts kept model draws outside the
+    # histogram range (T3_RANGE). `diag` = {'cells': set of (bi, fi, ki,
+    # pi)}: the per-cell keep mask and O vectors are copied into it.
+    ef, e2, los = p['ef'], p['e2'], p['los']
+    s3 = o[:,0,None]*ef+o[:,1,None]*e2
+    v3 = o[:,2,None]*ef+o[:,3,None]*e2
+    ssky = s3-los*np.sum(s3*los,axis=1,keepdims=True)
+    vsky = v3-los*np.sum(v3*los,axis=1,keepdims=True)
+    smag = np.linalg.norm(ssky,axis=1)
+    b1 = ssky/np.maximum(smag[:,None],1e-12)
+    b2 = np.cross(los, b1)
+    b2 /= np.maximum(np.linalg.norm(b2,axis=1,keepdims=True),1e-12)
+    vpar = np.sum(vsky*b1,axis=1)
+    vper = np.sum(vsky*b2,axis=1)
+    s_kau = smag/1e3
+    out = np.zeros((len(FCOMP_GRID), len(FC0_GRID), len(FFLY_GRID),
+                    len(FPM_GRID), len(KW_GRID), len(WCUT_GRID),
+                    len(SQ_GRID), len(WS_GRID)))
+    out_vt = np.zeros_like(out)
+    lpp = np.full(out.shape + (len(SBINS), NV, NG), np.nan)
+    n_out = 0; n_all = 0; f_max = 0.0
+    for bi, b in enumerate(SBINS):
+        idx = np.where((s_kau>=b[0])&(s_kau<b[1]))[0]
+        if len(idx) < 500 or len(noise_pool[bi]) == 0: continue
+        vc = 2*np.pi*np.sqrt(p['M_s'][idx]/smag[idx])
+        pk_ = p['pick'][bi][idx] % len(noise_pool[bi])
+        sg0 = noise_pool[bi][pk_]/4.74047
+        sgO = NOISE_O[bi][pk_]/4.74047
+        gfac = p['gs'][idx]
+        g1_i, g2_i = p['gn1'][idx], p['gn2'][idx]
+        d1_i, d2_i = _t3_deviates(p, idx, sg0, sgO)
+        sk_i = s_kau[idx]
+        dvt = data_2d[bi].sum(axis=1)      # gamma-collapsed data (7J-g)
+        for fi, fcm in enumerate(FCOMP_GRID):
+            cvp = np.zeros(len(idx)); cvq = np.zeros(len(idx))
+            cvpO = np.zeros(len(idx)); cvqO = np.zeros(len(idx))
+            mh_tot = np.zeros(len(idx))
+            for k in (1, 2):
+                c = p['comp'][k]
+                act = c['uc'][idx] < fcm
+                mh_tot += act*c['mh'][idx]
+                cvp += act*c['w'][idx]*c['wd'][idx,0]
+                cvq += act*c['w'][idx]*c['wd'][idx,1]
+                cvpO += act*c['wO'][idx]*c['wdO'][idx,0]
+                cvqO += act*c['wO'][idx]*c['wdO'][idx,1]
+            boost = np.sqrt(1+mh_tot/p['M_s'][idx])
+            for ki, kwv in enumerate(KW_GRID):
+                vp_a = vpar[idx] + kwv*cvp
+                vq_a = vper[idx] + kwv*cvq
+                vp_aO = vpar[idx] + kwv*cvpO
+                vq_aO = vper[idx] + kwv*cvqO
+                for pi, fpm in enumerate(FPM_GRID):
+                    fs_ = fpm if T3['fsel'] == 'tied' else T3['fsel']
+                    # S: the legacy noisy vector and the legacy ceiling
+                    vp_n = vp_a*boost + g1_i*sg0*fs_
+                    vq_n = vq_a*boost + g2_i*sg0*fs_
+                    vmag = np.hypot(vp_n, vq_n)
+                    keep = vmag*4.74047 <= (V0_CEIL/np.sqrt(sk_i)
+                                            + CS_CEIL*sg0*4.74047)
+                    # O: the observed vector (same form, O-side inputs)
+                    vp_nO = vp_aO*boost + d1_i*sgO*fpm
+                    vq_nO = vq_aO*boost + d2_i*sgO*fpm
+                    vmagO = np.hypot(vp_nO, vq_nO)
+                    vtn = (vmagO/vc)[keep]
+                    gmn = np.degrees(np.arccos(np.clip(
+                        np.abs(vp_nO[keep])/np.maximum(vmagO[keep],1e-12),
+                        0, 1)))
+                    gk = gfac[keep]
+                    if diag is not None and (bi, fi, ki, pi) in diag['cells']:
+                        diag[(bi, fi, ki, pi)] = dict(
+                            keep=keep.copy(), vtn=vtn.copy(), gmn=gmn.copy(),
+                            vmagO=vmagO.copy(), idx=idx.copy())
+                    for si, sqv in enumerate(SQ_GRID):
+                        vts = vtn*np.exp(sqv*gk)
+                        no_ = int(np.count_nonzero((vts < VE[0])
+                                                   | (vts > VE[-1])))
+                        n_out += no_; n_all += vts.size
+                        f_max = max(f_max, no_/max(vts.size, 1))
+                        h,_,_ = np.histogram2d(np.clip(vts,0.021,5.9), gmn,
+                                               bins=[VE, GE])
+                        p0 = np.maximum(h/max(h.sum(),1), 1e-5)
+                        p0 /= p0.sum()
+                        for ci, fc in enumerate(FC0_GRID):
+                            for yi, ff in enumerate(FFLY_GRID):
+                                wch = min(fc*SC2[bi], 0.5)
+                                wfl = min(ff*SC2[bi], 0.5)
+                                wtot = min(wch+wfl, 0.6)
+                                mixc = (wch*UNI_B[bi]
+                                        + wfl*FLY_B[bi])/(wch+wfl)
+                                pp = (1-wtot)*p0 + wtot*mixc
+                                lg_ = np.log(pp)
+                                out[fi, ci, yi, pi, ki, 0, si, 0] += \
+                                    np.sum(data_2d[bi]*lg_)
+                                out_vt[fi, ci, yi, pi, ki, 0, si, 0] += \
+                                    np.sum(dvt*np.log(pp.sum(axis=1)))
+                                lpp[fi, ci, yi, pi, ki, 0, si, 0, bi] = lg_
+    T3_LAST['lpp'] = lpp
+    T3_RANGE['out'] = T3_RANGE.get('out', 0) + n_out
+    T3_RANGE['all'] = T3_RANGE.get('all', 0) + n_all
+    T3_RANGE['fmax'] = max(T3_RANGE.get('fmax', 0.0), f_max)
+    return out, out_vt
+
+T3_LAST = {}
+
 def lnL_point(p, o):
+    if T3['two']:
+        return _lnL_point_two(p, o)
     ef, e2, los = p['ef'], p['e2'], p['los']
     s3 = o[:,0,None]*ef+o[:,1,None]*e2
     v3 = o[:,2,None]*ef+o[:,3,None]*e2
@@ -768,7 +1042,68 @@ def lnL_point(p, o):
                                       np.sum(dvt*np.log(pp.sum(axis=1)))
     return out, out_vt
 
+def _forward_pp_two(p, o, fcm, fpm, fc, ff, sq=0.0):
+    # T3 two-epoch version of forward_pp (synthetic skies): keep on S,
+    # histogram from O; expressions copied verbatim from the legacy body
+    # (the truth channels flr/ftl are asserted off in this mode).
+    ef, e2, los = p['ef'], p['e2'], p['los']
+    s3 = o[:,0,None]*ef+o[:,1,None]*e2
+    v3 = o[:,2,None]*ef+o[:,3,None]*e2
+    ssky = s3-los*np.sum(s3*los,axis=1,keepdims=True)
+    vsky = v3-los*np.sum(v3*los,axis=1,keepdims=True)
+    smag = np.linalg.norm(ssky,axis=1)
+    b1 = ssky/np.maximum(smag[:,None],1e-12)
+    b2 = np.cross(los, b1)
+    b2 /= np.maximum(np.linalg.norm(b2,axis=1,keepdims=True),1e-12)
+    vpar = np.sum(vsky*b1,axis=1)
+    vper = np.sum(vsky*b2,axis=1)
+    s_kau = smag/1e3
+    pps = []
+    for bi, b in enumerate(SBINS):
+        idx = np.where((s_kau>=b[0])&(s_kau<b[1]))[0]
+        vc = 2*np.pi*np.sqrt(p['M_s'][idx]/smag[idx])
+        pk_ = p['pick'][bi][idx] % len(noise_pool[bi])
+        sg0 = noise_pool[bi][pk_]/4.74047
+        sgO = NOISE_O[bi][pk_]/4.74047
+        vp_b = vpar[idx].copy(); vq_b = vper[idx].copy()
+        vp_bO = vpar[idx].copy(); vq_bO = vper[idx].copy()
+        mh_tot = np.zeros(len(idx))
+        for k in (1, 2):
+            c = p['comp'][k]
+            act = c['uc'][idx] < fcm
+            mh_tot += act*c['mh'][idx]
+            vp_b += act*c['w'][idx]*c['wd'][idx,0]
+            vq_b += act*c['w'][idx]*c['wd'][idx,1]
+            vp_bO += act*c['wO'][idx]*c['wdO'][idx,0]
+            vq_bO += act*c['wO'][idx]*c['wdO'][idx,1]
+        boost = np.sqrt(1+mh_tot/p['M_s'][idx])
+        fs_ = fpm if T3['fsel'] == 'tied' else T3['fsel']
+        vp_n = vp_b*boost + p['gn1'][idx]*sg0*fs_
+        vq_n = vq_b*boost + p['gn2'][idx]*sg0*fs_
+        vmag = np.hypot(vp_n, vq_n)
+        keep = vmag*4.74047 <= (V0_CEIL/np.sqrt(s_kau[idx])
+                                + CS_CEIL*sg0*4.74047)
+        d1_, d2_ = _t3_deviates(p, idx, sg0, sgO)
+        vp_nO = vp_bO*boost + d1_*sgO*fpm
+        vq_nO = vq_bO*boost + d2_*sgO*fpm
+        vmagO = np.hypot(vp_nO, vq_nO)
+        vtn = (vmagO/vc)[keep]
+        if sq != 0.0:
+            vtn = vtn*np.exp(sq*p['gs'][idx][keep])
+        gmn = np.degrees(np.arccos(np.clip(
+            np.abs(vp_nO[keep])/np.maximum(vmagO[keep],1e-12), 0, 1)))
+        h,_,_ = np.histogram2d(np.clip(vtn,0.021,5.9), gmn, bins=[VE, GE])
+        p0 = np.maximum(h/max(h.sum(),1), 1e-5); p0 /= p0.sum()
+        wch = min(fc*SC2[bi], 0.5); wfl = min(ff*SC2[bi], 0.5)
+        wtot = min(wch+wfl, 0.6)
+        mixc = (wch*UNI_B[bi] + wfl*FLY_B[bi])/(wch+wfl)
+        pps.append((1-wtot)*p0 + wtot*mixc)
+    return pps
+
 def forward_pp(p, o, fcm, fpm, fc, ff, sq=0.0, flr=0.0, ftl=0.0):
+    if T3['two']:
+        assert flr == 0.0 and ftl == 0.0, 'T3MODE=two: no truth channels'
+        return _forward_pp_two(p, o, fcm, fpm, fc, ff, sq=sq)
     ef, e2, los = p['ef'], p['e2'], p['los']
     s3 = o[:,0,None]*ef+o[:,1,None]*e2
     v3 = o[:,2,None]*ef+o[:,3,None]*e2
@@ -1016,11 +1351,19 @@ def run_seed(seed):
             law_list.append((fn, tab_f))
     else:
         law_list = [("simple", TAB_S), ("BE", TAB_B)]
+    if T3['two'] and T3['laws']:
+        # T3: optional family restriction (gate A9 runs one family)
+        law_list = [x for x in law_list if x[0] in T3['laws'].split(',')]
+        assert law_list, T3['laws']
     for li, (law, TAB) in enumerate(law_list):
         cpath = f'data/stage7j_cube_{SAMPLE}{TAG}_{seed}_{law}.npy'
         vpath = f'data/stage7j_cubevt_{SAMPLE}{TAG}_{seed}_{law}.npy'
+        # T3: the per-cell log-probability table (float64), shape =
+        # cube shape + (len(SBINS), NV, NG); part of the resume key
+        lpath = f'data/stage7j_logpp_{SAMPLE}{TAG}_{seed}_{law}.npy'
         cubevt = None
-        if os.path.exists(cpath) and (not PHW or os.path.exists(vpath)):
+        if os.path.exists(cpath) and (not PHW or os.path.exists(vpath)) \
+                and (not T3['two'] or os.path.exists(lpath)):
             cube = np.load(cpath)
             if cube.ndim == 7:      # legacy raw cube without the K axis
                 cube = cube[..., None]
@@ -1040,6 +1383,10 @@ def run_seed(seed):
                 shp = shp + (len(WS_GRID),)
             cube = np.full(shp, np.nan)
             cubevt = np.full(shp, np.nan) if PHW else None
+            if T3['two']:
+                t3lp = np.full(shp + (len(SBINS), NV, NG), np.nan)
+                t3_newt = {}
+                T3_RANGE.clear()
             newt_cache = {}
             # 8G: legacy mode carries the singleton (1.0, 0.90) cell,
             # so this loop is the legacy loop cell-for-cell there
@@ -1058,6 +1405,8 @@ def run_seed(seed):
                             cube[ix], _vv = newt_cache[ck]
                             if PHW:
                                 cubevt[ix] = _vv
+                            if T3['two']:
+                                t3lp[ix] = t3_newt[ck]
                             continue
                         if ein == 1.0 and erf == 0.90:
                             e_s = e_of(p, eta, wr)
@@ -1084,9 +1433,32 @@ def run_seed(seed):
                             cubevt[ix] = lv
                         if al == 0.0:
                             newt_cache[ck] = (l2, lv)
+                        if T3['two']:
+                            # strip the wx (axis 5) and ws axes as above
+                            lp_ = T3_LAST['lpp'][:, :, :, :, :, 0]
+                            lp_ = lp_[:, :, :, :, :, :, 0]
+                            t3lp[ix] = lp_
+                            if al == 0.0:
+                                t3_newt[ck] = lp_
             np.save(cpath, cube)
             if PHW:
                 np.save(vpath, cubevt)
+            if T3['two']:
+                np.save(lpath, t3lp)
+                # self-check: the stored table rebuilds the cube
+                rec = np.zeros(cube.shape)
+                for bi in range(len(SBINS)):
+                    rec += np.sum(data_2d[bi]*t3lp[..., bi, :, :],
+                                  axis=(-2, -1))
+                drec = float(np.nanmax(np.abs(rec - cube)))
+                fr_ = T3_RANGE.get('out', 0)/max(T3_RANGE.get('all', 0), 1)
+                P(f"T3 {law} seed {seed}: log-prob table {lpath} float64 "
+                  f"{t3lp.shape} ({t3lp.nbytes/1e6:.0f} MB); "
+                  f"max|cube rebuilt from table - cube| = {drec:.2e}; "
+                  f"kept model draws outside the histogram range "
+                  f"[{VE[0]}, {VE[-1]}]: {fr_:.3e} of all cells' draws "
+                  f"(max per cell {T3_RANGE.get('fmax', 0.0):.3e}; "
+                  f"Newton cells reused for BE are not recounted)")
         # Newton cache trick above only fills BE from simple within one
         # process run; cube files are per-law so reruns are consistent.
         pe = prior_eta.reshape((1, len(E_GRID)) + (1,)*(cube.ndim-2))
@@ -1158,7 +1530,12 @@ def run_seed(seed):
         if PHW and QLAW:
             P(f"GB0w/GB0e {SAMPLE} seed {seed} {law}: SKIPPED under QLAW "
               f"(q-draw differs at fcomp>0 by design; G0-q substitutes)")
-        if PHW and LKER and LKERF:
+        t3_lg = (not T3['two']) or T3['ident']
+        if PHW and LKER and not t3_lg:
+            P(f"G12A-1/G8Lb-1 {SAMPLE} seed {seed} {law}: SKIPPED in "
+              f"T3MODE=two off the identity point (they compare against "
+              f"one-vector archive cubes; disclosed)")
+        if PHW and LKER and LKERF and t3_lg:
             P(f"GB0w/GB0e {SAMPLE} seed {seed} {law}: SKIPPED under LKER "
               f"(G12A-1 substitutes at the fcomp=0 column)")
             # G12A-1 (12A pre-reg, abort-grade): fcomp = 0 is
@@ -1188,7 +1565,7 @@ def run_seed(seed):
               f"{'PASS' if dk >= 1.0 else 'FAIL'}")
             assert max(d0, dv) <= 1e-9, f'G12A-1 FAILED {law} seed {seed}'
             assert dk >= 1.0, f'G12A-1 kernel inert {law} seed {seed}'
-        if PHW and LKER and not LKERF:
+        if PHW and LKER and not LKERF and t3_lg:
             P(f"GB0w/GB0e {SAMPLE} seed {seed} {law}: SKIPPED under LKER "
               f"(G8Lb-1 substitutes at the fcomp=0 column)")
             # G8Lb-1 (8L-b pre-reg 2eeb161, abort-grade): fcomp = 0 is
@@ -1262,8 +1639,11 @@ def run_seed(seed):
               f" = {d0:.2e} / vt {dv:.2e} -> "
               f"{'PASS' if max(d0, dv) <= 1e-9 else 'FAIL'}")
             assert max(d0, dv) <= 1e-9, f'G8G-0 FAILED {law} seed {seed}'
+        if PHW and not LKER and not t3_lg:
+            P(f"GB0w/GB0e {SAMPLE} seed {seed} {law}: SKIPPED in "
+              f"T3MODE=two off the identity point (disclosed)")
         if PHW and not QLAW and not ESEC and not WSRV and not WSAT \
-                and not LKER:
+                and not LKER and t3_lg:
             # GB0w: the sq=0 slice must reproduce the cached photo cube
             # (fpm axis sliced to the photo grid length under FPME)
             php = f'data/stage7j_cube_{SAMPLE}_photo_{seed}_{law}.npy'
@@ -1395,6 +1775,485 @@ def run_seed(seed):
         P(f"RIDGE {SAMPLE} seed {seed} {law}: corr(wr,fcomp)={rho:+.2f}; "
           f"stress a_prof(fcomp=0.5)={st[0.5]:.2f}, (0.7)={st[0.7]:.2f}")
     P(f"  seed {seed} done ({(time.time()-t0)/60:.1f} min)")
+
+def _t3_cfg(tobs, dt, rho, fsel, scale):
+    # T3 gates: switch the two-epoch configuration in-process
+    global NOISE_O
+    T3.update(two=True, tobs=tobs, dt=dt, rho=rho, fsel=fsel)
+    NOISE_O = [scale*q for q in noise_pool]
+    T3['rho_one'] = _t3_rho_one()
+
+def _t3_apart(p, o):
+    # T3 gates: the wide-orbit sky velocities computed APART from the
+    # fitter functions (the legacy geometry lines, re-typed here)
+    ef, e2, los = p['ef'], p['e2'], p['los']
+    s3 = o[:,0,None]*ef+o[:,1,None]*e2
+    v3 = o[:,2,None]*ef+o[:,3,None]*e2
+    ssky = s3-los*np.sum(s3*los,axis=1,keepdims=True)
+    vsky = v3-los*np.sum(v3*los,axis=1,keepdims=True)
+    smag = np.linalg.norm(ssky,axis=1)
+    b1 = ssky/np.maximum(smag[:,None],1e-12)
+    b2 = np.cross(los, b1)
+    b2 /= np.maximum(np.linalg.norm(b2,axis=1,keepdims=True),1e-12)
+    return np.sum(vsky*b1,axis=1), np.sum(vsky*b2,axis=1), smag
+
+def _t3_legacy_keep(p, o, bi, fi, ki, pi):
+    # T3 gates: the LEGACY keep mask of one cell, re-typed from the
+    # legacy lnL_point (one vector, kernel at 2.83 yr, sigma_S)
+    vpar, vper, smag = _t3_apart(p, o)
+    s_kau = smag/1e3
+    b = SBINS[bi]
+    idx = np.where((s_kau>=b[0])&(s_kau<b[1]))[0]
+    sg0 = noise_pool[bi][p['pick'][bi][idx] % len(noise_pool[bi])]/4.74047
+    cvp = np.zeros(len(idx)); cvq = np.zeros(len(idx))
+    mh_tot = np.zeros(len(idx))
+    for k in (1, 2):
+        c = p['comp'][k]
+        act = c['uc'][idx] < FCOMP_GRID[fi]
+        mh_tot += act*c['mh'][idx]
+        cvp += act*c['w'][idx]*c['wd'][idx,0]
+        cvq += act*c['w'][idx]*c['wd'][idx,1]
+    boost = np.sqrt(1+mh_tot/p['M_s'][idx])
+    vp_n = (vpar[idx] + KW_GRID[ki]*cvp)*boost \
+        + p['gn1'][idx]*sg0*FPM_GRID[pi]
+    vq_n = (vper[idx] + KW_GRID[ki]*cvq)*boost \
+        + p['gn2'][idx]*sg0*FPM_GRID[pi]
+    vmag = np.hypot(vp_n, vq_n)
+    keep = vmag*4.74047 <= (V0_CEIL/np.sqrt(s_kau[idx])
+                            + CS_CEIL*sg0*4.74047)
+    return keep, idx, vpar, vper, smag
+
+def _t3_gates():
+    # T3 gates A3-A8 and A10 (SPEC_A s.3), one population, fixed cells,
+    # exits before the cube loop. Pass marks are the spec's, verbatim.
+    import hashlib
+    seed = int(os.environ.get('T3GATES_SEED', '31'))
+    GF = 'data/dr4_t3_gates_A.txt'
+    lines = []
+    def rep(s):
+        print(s, flush=True); lines.append(s)
+    def hsh(a):
+        return hashlib.sha256(np.ascontiguousarray(a).tobytes()).hexdigest()
+    t0 = time.time()
+    rep(f"DR4 Test 3, code block A gates (SPEC_A s.3), written "
+        f"{time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime())} UTC by "
+        f"calcs/stage7j_marginal.py T3GATES=1, sample {SAMPLE}{TAG}, "
+        f"seed {seed}; SEL_LEGACY={os.environ.get('SEL_LEGACY', '')!r} "
+        f"ADAPT={os.environ.get('ADAPT', '1')!r} LKER={LKER} "
+        f"LKERF={LKERF!r}; V0_CEIL={V0_CEIL}, CS_CEIL={CS_CEIL}")
+    eta, wr = 1.3, 0.2
+    ein, erf = float(EIN_GRID[0]), float(ERF_GRID[0])
+    # ---- A7: main-stream arrays, 'two' (DT=1.32, rho=0.5) vs legacy
+    T3['two'] = False
+    pL = build_pop(seed)
+    _t3_cfg(5.28, 1.32, 0.5, 'tied', 1.0)
+    pT = build_pop(seed)
+    keys = ['a_s', 'u_e', 'psi0', 'f_ip', 'M_s', 'uph', 'ef', 'e2', 'los',
+            'u_mix', 'gn1', 'gn2', 'gs', 'ut']
+    hl, ht = [], []
+    for k_ in keys:
+        hl.append(hsh(pL[k_])); ht.append(hsh(pT[k_]))
+    for j_ in range(len(SBINS)):
+        hl.append(hsh(pL['pick'][j_])); ht.append(hsh(pT['pick'][j_]))
+    for k in (1, 2):
+        for f_ in ('w', 'wd', 'uc', 'mh'):
+            hl.append(hsh(pL['comp'][k][f_])); ht.append(hsh(pT['comp'][k][f_]))
+    a7 = (hl == ht) and ('h1' in pT) and ('wdO' in pT['comp'][1]) \
+        and not np.array_equal(pT['comp'][1]['wdO'], pT['comp'][1]['wd'])
+    rep(f"A7 main-stream arrays ({len(hl)} arrays: {', '.join(keys)}, "
+        f"pick x{len(SBINS)}, comp w/wd/uc/mh x2), 'two' at T_OBS=5.28 "
+        f"DT=1.32 rho=0.5 vs legacy, seed {seed}: identical hashes "
+        f"{sum(a == b for a, b in zip(hl, ht))}/{len(hl)}; combined "
+        f"{hashlib.sha256(''.join(hl).encode()).hexdigest()[:16]} vs "
+        f"{hashlib.sha256(''.join(ht).encode()).hexdigest()[:16]}; new "
+        f"draws present (h1/h2, wd_O != wd) -> {'PASS' if a7 else 'FAIL'}")
+    # A7b (ruling 12-06): h1/h2 come from default_rng([seed, 5]) and are
+    # the same with and without the epoch shift (common random numbers)
+    _t3_cfg(5.28, 0.0, 0.5, 'tied', 1.0)
+    pT0 = build_pop(seed)
+    a7b = (np.array_equal(pT0['h1'], pT['h1'])
+           and np.array_equal(pT0['h2'], pT['h2'])
+           and np.array_equal(pT['h1'], np.random.default_rng(
+               [seed, 5]).normal(size=N)))
+    rep(f"A7b h1/h2 at DT=0 vs DT=1.32 (rho=0.5), and h1 = first draw of "
+        f"default_rng([{seed}, 5]): identical = {a7b} -> "
+        f"{'PASS' if a7b else 'FAIL'}")
+    del pT0
+    # one wide-orbit integration (Newton, the cell eta=1.3, wr=0.2, the
+    # mode's e-sector cell); the main stream is common to every config
+    if ein == 1.0 and erf == 0.90:
+        e_s = e_of(pL, eta, wr)
+    else:
+        e_s = e_of_x(pL, eta, wr, ein, erf)
+    o = run(pL['a_s'], e_s, pL['psi0'], pL['f_ip'], pL['M_s'],
+            pL['uph'], 8, 2500, 1)
+    rep(f"   (population + Newton integration: {time.time()-t0:.0f} s; "
+        f"cell eta={eta}, wr={wr}, ein={ein}, erf={erf})")
+    # ---- X1 (extra, not numbered): identity preview at the gate cell
+    _t3_cfg(2.83, 0.0, 1.0, 'tied', 1.0)
+    pI = build_pop(seed)
+    o2, v2 = lnL_point(pI, o)
+    fT = forward_pp(pI, o, 0.35, 1.8, 0.10, 0.05, sq=0.2)
+    T3['two'] = False
+    oL, vL = lnL_point(pL, o)
+    fL = forward_pp(pL, o, 0.35, 1.8, 0.10, 0.05, sq=0.2)
+    x1 = max(float(np.max(np.abs(o2-oL))), float(np.max(np.abs(v2-vL))))
+    x1f = max(float(np.max(np.abs(a_-b_))) for a_, b_ in zip(fT, fL))
+    rep(f"X1 (extra) identity point at the gate cell: max|lnL_two-lnL_legacy|"
+        f" over {o2.size} cells (both cubes) = {x1:.2e}; forward_pp max|diff|"
+        f" = {x1f:.2e} -> {'PASS' if (x1 == 0.0 and x1f == 0.0) else 'FAIL'}"
+        f" (bar: exactly 0)")
+    # ---- A3: rho=0 at T_OBS=2.83, DT=0, scale:1; kept counts vs legacy
+    _t3_cfg(2.83, 0.0, 0.0, 'tied', 1.0)
+    p3 = build_pop(seed)
+    c3 = [(0, 1, 0), (3, 1, 2), (5, 2, 5), (2, 0, 3)]
+    dg = {'cells': {(bi, f_, k_, q_) for bi in range(len(SBINS))
+                    for (f_, k_, q_) in c3}}
+    _lnL_point_two(p3, o, dg)
+    a3 = True; rows = []
+    for (f_, k_, q_) in c3:
+        nt, nl = [], []
+        for bi in range(len(SBINS)):
+            kl, *_ = _t3_legacy_keep(pL, o, bi, f_, k_, q_)
+            kt = dg[(bi, f_, k_, q_)]['keep']
+            nt.append(int(kt.sum())); nl.append(int(kl.sum()))
+            a3 = a3 and np.array_equal(kt, kl)
+        a3 = a3 and nt == nl
+        rows.append(f"fcomp={FCOMP_GRID[f_]} kw={KW_GRID[k_]} "
+                    f"fpm={FPM_GRID[q_]}: two {nt} / legacy {nl}")
+    rep(f"A3 rho=0, T_OBS=2.83, DT=0, scale:1, {len(c3)} cells x "
+        f"{len(SBINS)} bins, kept count per separation bin: "
+        + "; ".join(rows) + f" -> {'PASS' if a3 else 'FAIL'} (masks too)")
+    # ---- A4: scale:1e-6, fcomp=0, alpha=0: O histogram vs noise-free
+    _t3_cfg(2.83, 0.0, 'nested', 'tied', 1e-6)
+    p4 = build_pop(seed)
+    c4 = [(0, 1, 0), (0, 1, 2), (0, 2, 5)]
+    dg = {'cells': {(bi, f_, k_, q_) for bi in range(len(SBINS))
+                    for (f_, k_, q_) in c4}}
+    _lnL_point_two(p4, o, dg)
+    a4 = True; ndiff = 0; ntot = 0
+    for (f_, k_, q_) in c4:
+        for bi in range(len(SBINS)):
+            kl, idx, vpar, vper, smag = _t3_legacy_keep(pL, o, bi, f_, k_, q_)
+            vc_ = 2*np.pi*np.sqrt(pL['M_s'][idx]/smag[idx])
+            vm0 = np.hypot(vpar[idx], vper[idx])
+            vt0 = (vm0/vc_)[kl]
+            g0 = np.degrees(np.arccos(np.clip(
+                np.abs(vpar[idx][kl])/np.maximum(vm0[kl], 1e-12), 0, 1)))
+            h0, _, _ = np.histogram2d(np.clip(vt0, 0.021, 5.9), g0,
+                                      bins=[VE, GE])
+            dd = dg[(bi, f_, k_, q_)]
+            h1_, _, _ = np.histogram2d(np.clip(dd['vtn'], 0.021, 5.9),
+                                       dd['gmn'], bins=[VE, GE])
+            ndiff += int(np.abs(h1_-h0).sum()); ntot += int(h0.sum())
+            a4 = a4 and np.array_equal(h1_, h0)
+    rep(f"A4 scale:1e-6, fcomp=0, alpha=0, {len(c4)} (kw, fpm) cells x "
+        f"{len(SBINS)} bins: O histogram vs noise-free wide-orbit histogram "
+        f"of the kept pairs (computed apart): sum|count diff| = {ndiff} over "
+        f"{ntot} kept draws -> {'PASS' if a4 else 'FAIL'} (bar: equal)")
+    # ---- A5: w_O/w vs L(pi T_OBS/P)/L(pi 2.83/P), T_OBS = 5.28
+    def Lf(u):
+        return np.where(u < 1e-2, 1.0 - u*u/10.0,
+                        3.0*(np.sin(u) - u*np.cos(u))/np.maximum(u, 1e-300)**3)
+    if LKER:
+        _t3_cfg(5.28, 0.0, 1.0, 'tied', 1.0)
+        p5 = build_pop(seed)
+        rmax = 0.0; qS, qO = [], []; nneg = 0; nv = 0; dser = 0.0
+        for k in (1, 2):
+            c = p5['comp'][k]
+            v = (c['mh'] > 0) & (c['w'] != 0)
+            Pv = c['P_yr'][v]
+            uS = np.pi*2.83/np.maximum(Pv, 1e-9)
+            uO = np.pi*5.28/np.maximum(Pv, 1e-9)
+            LS, LO = Lf(uS), Lf(uO)
+            ref = LO/LS
+            rat = c['wO'][v]/c['w'][v]
+            rmax = max(rmax, float(np.max(np.abs(rat-ref)/np.abs(ref))))
+            qS.append(LS); qO.append(LO); nneg += int((LO < 0).sum())
+            nv += int(v.sum())
+            sm_ = uO < 1e-2      # series guard vs a longer series
+            if sm_.any():
+                u_ = uO[sm_]
+                lx = 1 - u_**2/10 + u_**4/280 - u_**6/15120
+                dser = max(dser, float(np.max(np.abs(LO[sm_]-lx)/lx)))
+        qS = np.concatenate(qS); qO = np.concatenate(qO)
+        a5 = rmax <= 1e-12
+        rep(f"A5 leakage rule, T_OBS=5.28, {nv} valid companions: max rel "
+            f"|w_O/w - L(pi*5.28/P)/L(pi*2.83/P)| = {rmax:.2e} -> "
+            f"{'PASS' if a5 else 'FAIL'} (bar 1e-12); quartiles L(2.83) "
+            f"{np.round(np.percentile(qS, [25, 50, 75]), 4).tolist()}, "
+            f"L(5.28) {np.round(np.percentile(qO, [25, 50, 75]), 4).tolist()}"
+            f"; negative L(5.28) kept signed: {nneg}; info: the series guard"
+            f" (u<1e-2) vs a 4-term series, max rel {dser:.1e}")
+    else:
+        # A5o (added 12-07): the older rule's analogue, the reference in
+        # another arithmetic form than build_pop's; bar 1e-12 as A5
+        _t3_cfg(5.28, 0.0, 1.0, 'tied', 1.0)
+        p5 = build_pop(seed)
+        rmax = 0.0; nv = 0; ncap = 0
+        for k in (1, 2):
+            c = p5['comp'][k]
+            v = (c['mh'] > 0) & (c['w'] != 0)
+            Pv = c['P_yr'][v]
+            ref = (np.minimum(1.0, Pv/(17.8*5.28/2.83))
+                   / np.minimum(1.0, Pv/17.8))
+            rat = c['wO'][v]/c['w'][v]
+            rmax = max(rmax, float(np.max(np.abs(rat-ref)/np.abs(ref))))
+            nv += int(v.sum()); ncap += int((Pv >= 17.8*5.28/2.83).sum())
+        a5 = rmax <= 1e-12
+        rep(f"A5o older rule (LKER unset), T_OBS=5.28, {nv} valid companions: "
+            f"max rel |w_O/w - min(1,P/(17.8*5.28/2.83))/min(1,P/17.8)| = "
+            f"{rmax:.2e} -> {'PASS' if a5 else 'FAIL'} (bar 1e-12); "
+            f"{ncap} of them with full transfer at 5.28 yr (P >= 33.2 yr)")
+    # ---- A6: wd_O geometry at DT=1.32; DT=0 gives wd itself
+    _t3_cfg(2.83, 1.32, 1.0, 'tied', 1.0)
+    p6 = build_pop(seed)
+    en, ed = 0.0, 0.0
+    for k in (1, 2):
+        c = p6['comp'][k]
+        psi = 2*np.pi*1.32/c['P_yr']
+        en = max(en, float(np.max(np.abs(np.linalg.norm(c['wdO'], axis=1)-1))))
+        ed = max(ed, float(np.max(np.abs(np.sum(c['wdO']*c['wd'], axis=1)
+                                         - np.cos(psi)))))
+    _t3_cfg(2.83, 0.0, 1.0, 'tied', 1.0)
+    p6b = build_pop(seed)
+    same = all(p6b['comp'][k]['wdO'] is p6b['comp'][k]['wd']
+               and np.array_equal(p6b['comp'][k]['wd'], pL['comp'][k]['wd'])
+               for k in (1, 2))
+    a6 = en <= 1e-12 and ed <= 1e-12 and same
+    rep(f"A6 DT=1.32: max|norm(wd_O)-1| = {en:.2e}, max|wd_O.wd-cos(psi)| "
+        f"= {ed:.2e} (bar 1e-12); DT=0: wd_O is wd (same object, equal to "
+        f"legacy) = {same} -> {'PASS' if a6 else 'FAIL'}")
+    # ---- A8: the loader in EDR3 mode vs the inline block, hashes
+    from dr4_t3_loader import t3_load as _tl
+    ta = time.time()
+    LA = _tl('edr3', 'scale:1', d=d)
+    LB = _tl('edr3', 'scale:1')          # fresh read from disk
+    pairs = [('ok', ok), ('s_d', s_d), ('Mtot_d', Mtot_d), ('vt_d', vt_d),
+             ('gam_d', gam_d), ('sig_c', sig_c), ('sig_S', sig_ok),
+             ('sig_O', sig_ok)]
+    pairs += [(f'data_2d[{j}]', data_2d[j]) for j in range(len(SBINS))]
+    pairs += [(f'noise_pool[{j}]', noise_pool[j]) for j in range(len(SBINS))]
+    pairs += [(f'noise_pool_O[{j}]', noise_pool[j]) for j in range(len(SBINS))]
+    def _get(L_, n_):
+        if '[' in n_:
+            b_, j_ = n_[:-1].split('[')
+            return L_[b_][int(j_)]
+        return L_[n_]
+    nok = 0
+    for n_, ref in pairs:
+        hr = hsh(ref)
+        nok += int(hsh(_get(LA, n_)) == hr and hsh(_get(LB, n_)) == hr)
+    try:
+        _tl('edr3', 'table', d=d); tab_ok = False
+    except NotImplementedError:
+        tab_ok = True
+    a8 = (nok == len(pairs)) and tab_ok
+    rep(f"A8 loader t3_load('edr3') vs the inline block, sha256 of "
+        f"{len(pairs)} arrays (mask, s, M, vt, gamma, sigma, sigma_S/O, 4 "
+        f"data histograms, 4+4 pools), passed table and fresh disk read: "
+        f"{nok}/{len(pairs)} identical; 'table' raises NotImplementedError"
+        f" = {tab_ok}; mask {int(LA['ok'].sum())} pairs; quality statistic "
+        f"(pair max ruwe) median {float(np.median(LA['qual'])):.4f}, sha256 "
+        f"{hsh(LA['qual'])[:16]} -> {'PASS' if a8 else 'FAIL'} "
+        f"({time.time()-ta:.0f} s)")
+    del LA, LB
+    # ---- A10: monotone sanity at one fixed cell
+    c10 = (3, 1, 2)
+    cfgs = [('base T_OBS=5.28 DT=1.32 rho=nested scale=1', (5.28, 1.32, 'nested', 'tied', 1.0)),
+            ('scale=0.3', (5.28, 1.32, 'nested', 'tied', 0.3)),
+            ('rho=0', (5.28, 1.32, 0.0, 'tied', 1.0)),
+            ('rho=0.5', (5.28, 1.32, 0.5, 'tied', 1.0)),
+            ('rho=1', (5.28, 1.32, 1.0, 'tied', 1.0)),
+            ('T_OBS=2.83', (2.83, 1.32, 'nested', 'tied', 1.0)),
+            ('DT=0', (5.28, 0.0, 'nested', 'tied', 1.0))]
+    res = []
+    for nm, cf in cfgs:
+        _t3_cfg(*cf)
+        pX = build_pop(seed)
+        dg = {'cells': {(bi,) + c10 for bi in range(len(SBINS))}}
+        _lnL_point_two(pX, o, dg)
+        ks = [dg[(bi,) + c10]['keep'] for bi in range(len(SBINS))]
+        vm = np.concatenate([dg[(bi,) + c10]['vmagO'][dg[(bi,) + c10]['keep']]
+                             for bi in range(len(SBINS))])*4.74047
+        vn = np.concatenate([dg[(bi,) + c10]['vtn'] for bi in range(len(SBINS))])
+        res.append((nm, ks, float(vm.mean()), float(vn.mean())))
+    k0 = res[0][1]
+    same_k = all(all(np.array_equal(a_, b_) for a_, b_ in zip(r_[1], k0))
+                 for r_ in res)
+    falls = res[1][2] < res[0][2]
+    a10 = same_k and falls
+    rep(f"A10 fixed cell fcomp={FCOMP_GRID[c10[0]]} kw={KW_GRID[c10[1]]} "
+        f"fpm={FPM_GRID[c10[2]]}, alpha=0: kept per bin "
+        f"{[int(k_.sum()) for k_ in k0]} of "
+        f"{[int(k_.size) for k_ in k0]}; mean observed speed of kept pairs "
+        f"[km/s] / mean v~: " + "; ".join(f"{r_[0]}: {r_[2]:.5f} / "
+                                          f"{r_[3]:.5f}" for r_ in res)
+        + f"; falls 1 -> 0.3: {falls}; kept masks identical across all "
+        f"{len(res)} configs: {same_k} -> {'PASS' if a10 else 'FAIL'}")
+    rep(f"   (gates A3-A8, A10 + X1: {time.time()-t0:.0f} s)")
+    with open(GF, 'a') as f:      # appended: earlier gate lines are kept
+        f.write("\n".join(lines) + "\n")
+
+def _t3_sens():
+    # T3SENS=1 (main-loop request 12-06): which model options must be
+    # carried as alternatives. Base F0 = the env configuration; each
+    # alternative differs from F0 in one thing; reference steps R1-R3
+    # calibrate the scale. D = sum_bins n_bin * sum p_F0 ln(p_F0/p_X),
+    # p = the final mixture probabilities of the likelihood. Common
+    # random numbers: same seeds, populations rebuilt per configuration.
+    SF = 'data/dr4_t3_sens.txt'
+    lines = []
+    def rep(s):
+        print(s, flush=True); lines.append(s)
+    t0 = time.time()
+    sc0 = float(T3['sigo'].split(':', 1)[1])
+    F0 = (T3['tobs'], T3['dt'], T3['rho'], T3['fsel'], sc0)
+    def alt(**kw_):
+        c_ = dict(zip(('tobs', 'dt', 'rho', 'fsel', 'scale'), F0))
+        c_.update(kw_)
+        return (c_['tobs'], c_['dt'], c_['rho'], c_['fsel'], c_['scale'])
+    CF = {'F0': F0, 'F1 rho=0': alt(rho=0.0), 'F2 fsel=tied':
+          alt(fsel='tied'), 'F3 DT=0': alt(dt=0.0), 'F4 rho=1':
+          alt(rho=1.0), 'F5 fsel=2.4': alt(fsel=2.4), 'F6 fsel=3.0':
+          alt(fsel=3.0), 'F7 fsel=1.8': alt(fsel=1.8),
+          'F8 fsel=4.2': alt(fsel=4.2)}
+    # f_pm = 6.0 lies beyond the fitter grid (max 3.0): this entry (which
+    # exits before any cube) appends the node in-process
+    global FPM_GRID
+    FPM_GRID = np.append(FPM_GRID, 6.0)
+    law = 'simple'
+    ki = int(np.argmin(np.abs(KW_GRID-1.0))); si = int(np.argmin(
+        np.abs(SQ_GRID-0.1)))
+    FCS = [0.10, 0.20, 0.35]; FPS = [1.2, 1.8, 3.0, 6.0]
+    fis = [int(np.argmin(np.abs(FCOMP_GRID-x))) for x in FCS]
+    pis = [int(np.argmin(np.abs(FPM_GRID-x))) for x in FPS]
+    assert np.allclose(FCOMP_GRID[fis], FCS) and np.allclose(
+        FPM_GRID[pis], FPS) and KW_GRID[ki] == 1.0 and SQ_GRID[si] == 0.1
+    nbin = np.array([data_2d[bi].sum() for bi in range(len(SBINS))])
+    rep(f"DR4 Test 3 sensitivity (T3SENS=1), "
+        f"{time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime())} UTC, "
+        f"calcs/stage7j_marginal.py, tag {TAG}; LKER={LKER} LKERF={LKERF!r}"
+        f" SEL_LEGACY={os.environ.get('SEL_LEGACY', '')!r} ADAPT="
+        f"{os.environ.get('ADAPT', '1')!r}; family {law}; kw={KW_GRID[ki]}, "
+        f"sq={SQ_GRID[si]}, fc0={FC0_GRID[0]}, ffly={FFLY_GRID[0]}; "
+        f"e-sector cell ein={EIN_GRID[0]} erf={ERF_GRID[0]}; n_bin = "
+        f"{nbin.astype(int).tolist()}")
+    rep("F0 = (T_OBS, DT, rho, fsel, sigma_O scale) = " + str(F0) + "; "
+        + "; ".join(f"{k}: {v}" for k, v in CF.items() if k != 'F0'))
+    rep("D in lnL units (expected, real sample size), per bin [b0..b3] and"
+        " total; keep = kept model fraction (all bins) at the cell; R1 = "
+        "alpha 0->0.1 (alpha=0 cells), R2 = alpha 0.5->0.6 (alpha=0.5 "
+        "cells), R3 = fcomp 0.20->0.35 (fcomp=0.20 cells), all at F0")
+    # the fcomp prior of the MAP procedure: stage9i_finealpha.py L157-169
+    # verbatim (the landed host prior through the conversion band)
+    pz = np.load('data/stage7jz_prior.npz', allow_pickle=True)
+    fg, lp9 = pz['fh_grid'], pz['lnpi_host']
+    sup = lp9 > -1e8
+    gband = pz['conv_band']/0.30
+    GS = np.linspace(float(gband[0]), float(gband[1]), 25)
+    fhmin, fhmax = fg[sup].min(), fg[sup].max()
+    LNPI9 = np.full(len(FCOMP_GRID), -1e9)
+    for gi in GS:
+        fh_eq = FCOMP_GRID/gi
+        m = (fh_eq >= fhmin) & (fh_eq <= fhmax)
+        cand = np.full(len(FCOMP_GRID), -1e9)
+        cand[m] = np.interp(fh_eq[m], fg, lp9)
+        LNPI9 = np.maximum(LNPI9, cand)
+    summ = {}
+    for seed in (31, 101):
+        ref = np.load(f'data/stage7j_cube_full_lker_{seed}_{law}.npy')
+        pri = (prior_eta.reshape((1, 2) + (1,)*7)
+               + LNPI9.reshape((1, 1, 1, 6, 1, 1, 1, 1, 1)))
+        bx = np.unravel_index(np.nanargmax(ref + pri), ref.shape)
+        eta, wr = float(E_GRID[bx[1]]), float(WR_GRID[bx[2]])
+        sh = [ln for ln in open('data/stage8lb_read.txt').read().splitlines()
+              if ln.startswith(f'[{law} {seed}] MAP cell')][0]
+        assert f'alpha={A_GRID[bx[0]]}' in sh and f'wr={wr}' in sh, (bx, sh)
+        _t3_cfg(*F0)
+        pb = build_pop(seed)
+        ein, erf = float(EIN_GRID[0]), float(ERF_GRID[0])
+        e_s = (e_of(pb, eta, wr) if (ein == 1.0 and erf == 0.90)
+               else e_of_x(pb, eta, wr, ein, erf))
+        oo = {}
+        for al in (0.0, 0.1, 0.5, 0.6):
+            if al == 0.0:
+                oo[al] = run(pb['a_s'], e_s, pb['psi0'], pb['f_ip'],
+                             pb['M_s'], pb['uph'], 8, 2500, 1)
+            else:
+                tab_a = 1.0 + al*(TAB_S-1.0)
+                vp = vp_c(pb, e_s, tab_a)
+                oo[al] = run(pb['a_s'], e_s, pb['psi0'], pb['f_ip'],
+                             pb['M_s'], pb['uph'], 8, 2500, 5, a0=A0_CAN,
+                             tab=tab_a, lny0=LNY0, dlny=DLNY, vp=vp)
+        rep(f"--- seed {seed}: (eta, w_rad) = ({eta}, {wr}) = MAP of "
+            f"data/stage7j_cube_full_lker_{seed}_{law}.npy with the eta and "
+            f"fcomp priors (the stage9i procedure; wr and alpha asserted "
+            f"against data/stage8lb_read.txt); integrations {time.time()-t0:.0f} s")
+        LP, KP = {}, {}
+        jobs = [(c_, al) for c_ in CF for al in (0.0, 0.5)] \
+            + [('F0', 0.1), ('F0', 0.6)]
+        for c_, al in jobs:
+            _t3_cfg(*CF[c_])
+            pX = build_pop(seed)
+            dg = {'cells': {(bi, f_, ki, q_) for bi in range(len(SBINS))
+                            for f_ in fis for q_ in pis}}
+            _lnL_point_two(pX, oo[al], dg)
+            lp = T3_LAST['lpp']
+            LP[(c_, al)] = {(f_, q_): lp[f_, 0, 0, q_, ki, 0, si, 0]
+                            for f_ in fis for q_ in pis}
+            KP[(c_, al)] = {(f_, q_): (sum(int(dg[(bi, f_, ki, q_)]['keep']
+                                               .sum()) for bi in range(4))
+                                       / sum(dg[(bi, f_, ki, q_)]['keep'].size
+                                             for bi in range(4)))
+                            for f_ in fis for q_ in pis}
+            del dg
+        def Dv(a, b):
+            # a, b: (4, NV, NG) log-probabilities; returns per-bin, total
+            pa = np.exp(a)
+            db = nbin*np.sum(pa*(a-b), axis=(1, 2))
+            return db, float(db.sum())
+        for al in (0.0, 0.5):
+            for f_ in fis:
+                for q_ in pis:
+                    b0 = LP[('F0', al)][(f_, q_)]
+                    parts = [f"keep F0 {KP[('F0', al)][(f_, q_)]:.5f}"]
+                    X = [(c_, LP[(c_, al)][(f_, q_)], KP[(c_, al)][(f_, q_)])
+                         for c_ in CF if c_ != 'F0']
+                    if al == 0.0:
+                        X.append(('R1 a0->0.1', LP[('F0', 0.1)][(f_, q_)],
+                                  KP[('F0', 0.1)][(f_, q_)]))
+                    else:
+                        X.append(('R2 a0.5->0.6', LP[('F0', 0.6)][(f_, q_)],
+                                  KP[('F0', 0.6)][(f_, q_)]))
+                    if abs(FCOMP_GRID[f_]-0.20) < 1e-12:
+                        f35 = fis[2]
+                        X.append(('R3 fc0.20->0.35', LP[('F0', al)][(f35, q_)],
+                                  KP[('F0', al)][(f35, q_)]))
+                    for nm, lx, kx in X:
+                        db, tot = Dv(b0, lx)
+                        key = nm.split()[0]
+                        summ.setdefault((seed, key), []).append(tot)
+                        parts.append(f"{nm}: D={np.round(db, 3).tolist()} "
+                                     f"tot={tot:.3f} keep={kx:.5f}")
+                    rep(f"[{seed}] alpha={al} fcomp={FCOMP_GRID[f_]} "
+                        f"fpm={FPM_GRID[q_]} | " + " | ".join(parts))
+        rep(f"--- seed {seed} done ({time.time()-t0:.0f} s)")
+    keys = ['F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'F8', 'R1', 'R2',
+            'R3']
+    rep("SUMMARY max over cells of total D (lnL units): " + "; ".join(
+        f"{k}: " + " / ".join(f"{max(summ[(s, k)]):.3f}" for s in (31, 101))
+        + " (seed 31 / 101)" for k in keys))
+    with open(SF, 'w') as f:
+        f.write("\n".join(lines) + "\n")
+
+if T3['two'] and os.environ.get('T3SENS') == '1':
+    _t3_sens()
+    sys.exit(0)
+
+if T3['two'] and os.environ.get('T3GATES') == '1':
+    _t3_gates()
+    sys.exit(0)
 
 for seed in SEEDS_REQ:
     have = have_rows()

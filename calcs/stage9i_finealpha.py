@@ -35,6 +35,82 @@ def P(s):
     print(s, flush=True)
     L_.append(s)
 
+# T3 (DR4 Test 3, code block B1; calcs/dr4_t3_spec_B1.md, interface of
+# SPEC_A.md s.2, the pattern of calcs/stage7j_marginal.py): T3MODE=two =
+# the TWO-EPOCH mode. Each simulated pair carries a selection vector S
+# (legacy: kernel at 2.83 yr, sigma_S, `keep` exactly as today) and an
+# observation vector O (kernel at T3_TOBS, companion direction advanced
+# by T3_DT along a circular inner orbit, sigma_O of the SAME picked pair,
+# deviates correlated with S's at rho); the histogram is filled from O.
+# Default T3MODE='' leaves every legacy path untouched (gate B1). T3_TAG
+# enters every output name and every product this script reads back; in
+# the legacy mode it is naming-only. New random numbers come ONLY from
+# np.random.default_rng([seed, 4]) (wperp) and ([seed, 5]) (h1, h2).
+# Extra in this script: T3_FPMSEL also takes 'q:f1,f2,f3,f4' (a fixed
+# selection-side inflation per quartile Q1..Q4); T3_FPMX = extra f_pm
+# nodes appended to the grid; T3_ETAWR = 'eta,wr' (required off the
+# identity point); T3_CELLS = 'seed:law,...' (run a subset of cells);
+# T3GATES=1 runs gates B3-B5 and exits. The model log-probability of
+# every histogram bin is stored per grid point (data/stage9i_lpp*.npy).
+import os
+T3MODE = os.environ.get('T3MODE', '')
+assert T3MODE in ('', 'two'), T3MODE
+T3TWO = (T3MODE == 'two')
+T3_TAG = os.environ.get('T3_TAG', '')
+TAGS = ''
+if T3_TAG:
+    assert re.fullmatch(r'[a-z0-9]+', T3_TAG), T3_TAG
+    TAGS = f'_t3{T3_TAG}'
+T3 = dict(two=False)
+if not T3TWO:
+    for _k in ('T3_TOBS', 'T3_DT', 'T3_RHO', 'T3_FPMSEL', 'T3_SIGO',
+               'T3_FPMX', 'T3_ETAWR', 'T3_CELLS', 'T3GATES'):
+        assert _k not in os.environ, f'{_k} is set but T3MODE is not two'
+else:
+    assert T3_TAG, 'T3_TAG is required in T3MODE=two'
+    # switches the DR4 chain does not use: asserted OFF (the retired
+    # selection form and the fixed-step integrator are identity-gate
+    # worlds of corrections #22/#23, never a DR4 run)
+    assert _os_sel.environ.get('SEL_LEGACY') != '1' \
+        and os.environ.get('ADAPT', '1') != '0', \
+        'T3MODE=two: SEL_LEGACY=1 / ADAPT=0 must be off'
+    T3['two'] = True
+    T3['tobs'] = float(os.environ['T3_TOBS'])
+    T3['dt'] = float(os.environ['T3_DT'])
+    _r = os.environ['T3_RHO']
+    T3['rho'] = 'nested' if _r == 'nested' else float(_r)
+    if T3['rho'] != 'nested':
+        assert 0.0 <= T3['rho'] <= 1.0, T3['rho']
+    _f = os.environ.get('T3_FPMSEL', 'tied')
+    if _f == 'tied':
+        T3['fsel'] = 'tied'
+    elif _f.startswith('q:'):
+        T3['fsel'] = tuple(float(x) for x in _f[2:].split(','))
+        assert len(T3['fsel']) == 4, T3['fsel']
+    else:
+        T3['fsel'] = float(_f)
+    T3['sigo'] = os.environ['T3_SIGO']
+    assert T3['sigo'] == 'table' or T3['sigo'].startswith('scale:'), \
+        T3['sigo']
+    _x = os.environ.get('T3_FPMX', '')
+    T3['fpmx'] = tuple(float(x) for x in _x.split(',')) if _x else ()
+    _e = os.environ.get('T3_ETAWR', '')
+    T3['etawr'] = tuple(float(x) for x in _e.split(',')) if _e else None
+    if T3['etawr'] is not None:
+        assert len(T3['etawr']) == 2, T3['etawr']
+    _c = os.environ.get('T3_CELLS', '')
+    T3['cells'] = ([(int(x.split(':')[0]), x.split(':')[1])
+                    for x in _c.split(',')] if _c else None)
+
+def _t3_fs(qi):
+    # T3: the selection-side inflation of stratum qi (None = tied: the
+    # f_pm node itself multiplies sigma_S, as in the legacy mode)
+    if T3['fsel'] == 'tied':
+        return None
+    if isinstance(T3['fsel'], tuple):
+        return T3['fsel'][qi]
+    return T3['fsel']
+
 src = open('calcs/stage2b_population.py').read()
 ns = {}
 exec(src.split('# ---------- validation')[0], ns)
@@ -208,10 +284,45 @@ def build_pop(seed):
         l_ = 10**(-0.4*(MGs-MGp))
         wfac = np.abs(q/(1+q) - l_/(1+l_))
         w = wfac*v_orb*S/4.74047*valid
+        if T3['two']:
+            # T3: the observation-side amplitude, the same expression
+            # with the kernel at T_OBS (deterministic in P: no draw);
+            # same series-guarded, SIGNED form
+            u_O = np.pi*T3['tobs']/np.maximum(P_yr, 1e-9)
+            S_O = np.where(u_O < 1e-2, 1.0 - u_O*u_O/10.0,
+                           3.0*(np.sin(u_O) - u_O*np.cos(u_O))
+                           / np.maximum(u_O, 1e-300)**3)
+            w_O = wfac*v_orb*S_O/4.74047*valid
         wd = rng.normal(size=(N,3)); wd /= np.linalg.norm(wd,axis=1,keepdims=True)
         p['comp'][k] = dict(w=w, wd=wd, uc=rng.random(N),
                             mh=q*M_h*valid, P=P_yr)
+        if T3['two']:
+            p['comp'][k]['wO'] = w_O
     p['gs'] = rng.normal(size=N)
+    if T3['two']:
+        # T3: new random numbers come only from SEPARATE generators:
+        # wperp (slot 1, slot 2) from default_rng([seed, 4]) only if
+        # DT != 0; h1, h2 from default_rng([seed, 5]) only if rho != 1
+        # for some pair (verbatim from stage7j_marginal.py)
+        g4 = np.random.default_rng([seed, 4])
+        for k in (1, 2):
+            c = p['comp'][k]
+            if T3['dt'] == 0.0:
+                c['wdO'] = c['wd']          # no arithmetic, no draw
+            else:
+                # wperp: unit vector perpendicular to wd (one Gram-
+                # Schmidt pass on a Gaussian draw); wd_O = cos(psi) wd +
+                # sin(psi) wperp, psi = 2 pi DT / P (circular inner orbit
+                # advanced by DT)
+                r_ = g4.normal(size=(N, 3))
+                r_ -= np.sum(r_*c['wd'], axis=1, keepdims=True)*c['wd']
+                r_ /= np.linalg.norm(r_, axis=1, keepdims=True)
+                psi_ = 2*np.pi*T3['dt']/c['P']
+                c['wdO'] = (np.cos(psi_)[:, None]*c['wd']
+                            + np.sin(psi_)[:, None]*r_)
+        if not T3['rho_one']:
+            g5 = np.random.default_rng([seed, 5])
+            p['h1'], p['h2'] = g5.normal(size=N), g5.normal(size=N)
     return p
 
 def e_of_x(p, eta, wr):
@@ -384,6 +495,243 @@ QMASKS = [ruwe <= qs_[0],
           ruwe > qs_[2]]
 STRATA = [build_stratum(mk) for mk in QMASKS]
 
+# T3: the shared loader (calcs/dr4_t3_loader.py). In EDR3 mode it must
+# return arrays bit-identical to the inline blocks above (checked on every
+# two-epoch run; gate B5 hashes them); the observation-side pools come
+# from it (same pair order: one pick index = one pair (sigma_S, sigma_O)).
+NOISE_O = None; STRATA_O = None; NFPM0 = len(FPM_GRID)
+FPM_G9 = FPM_GRID
+if T3TWO:
+    from dr4_t3_loader import t3_load, t3_strata
+    _L = t3_load('edr3', T3['sigo'], d=d)
+    _Q = t3_strata(_L)
+    assert np.array_equal(_L['ok'], ok) \
+        and all(np.array_equal(_L[k_], v_) for k_, v_ in (
+            ('s_d', s_d), ('Mtot_d', Mtot_d), ('vt_d', vt_d),
+            ('gam_d', gam_d), ('sig_S', sig_ok), ('qual', ruwe))) \
+        and all(np.array_equal(a_, b_) for a_, b_ in
+                zip(_L['data_2d'] + _L['noise_pool'], data_2d + noise_pool)) \
+        and all(np.array_equal(a_, b_) for a_, b_ in zip(_Q['qmasks'], QMASKS)) \
+        and all(np.array_equal(a_, b_) for qi in range(4) for a_, b_ in
+                zip(_Q['D2'][qi] + _Q['PLs'][qi], STRATA[qi][0] + STRATA[qi][1])), \
+        'T3 loader is not bit-identical to the inline blocks'
+    NOISE_O = _L['noise_pool_O']
+    STRATA_O = _Q['PLOs']
+    if T3['fpmx']:
+        FPM_G9 = np.concatenate([FPM_GRID, np.array(T3['fpmx'])])
+
+    def _t3_rho_one():
+        # rho == 1 for every pair -> the S deviates serve O (no draw)
+        if T3['rho'] == 'nested':
+            return all(bool(np.all(qo >= qs)) for PO, PS in
+                       zip(STRATA_O + [NOISE_O],
+                           [s_[1] for s_ in STRATA] + [noise_pool])
+                       for qo, qs in zip(PO, PS))
+        return T3['rho'] == 1.0
+    T3['rho_one'] = _t3_rho_one()
+    # the identity point (SPEC_A s.2): the legacy lineage gates G9I-0 /
+    # G9I-3 (comparators = the pre-fix 9F tables and 7J cube) are run
+    # there and skipped (disclosed) elsewhere: off identity no 9F product
+    # is read
+    T3['ident'] = (T3['tobs'] == 2.83 and T3['dt'] == 0.0
+                   and T3['rho_one'] and T3['fsel'] == 'tied'
+                   and T3['sigo'] == 'scale:1')
+    if not T3['ident']:
+        assert T3['etawr'] is not None, \
+            'T3MODE=two off the identity point: T3_ETAWR="eta,wr" required'
+    _nout = [[int(np.count_nonzero(
+        (vt_d[(s_d>=b[0])&(s_d<b[1])&pm] < VE[0])
+        | (vt_d[(s_d>=b[0])&(s_d<b[1])&pm] > VE[-1]))) for b in SBINS]
+        for pm in QMASKS]
+    print(f"T3 two-epoch: tag {T3_TAG}, T_OBS={T3['tobs']}, DT={T3['dt']}, "
+          f"rho={T3['rho']} (rho_one={T3['rho_one']}), fpm_sel={T3['fsel']}"
+          f", sigma_O={T3['sigo']}, fpm grid={FPM_G9.tolist()}, "
+          f"eta,wr={T3['etawr'] or 'legacy MAP'}, identity={T3['ident']}; "
+          f"data pairs outside the histogram range [{VE[0]}, {VE[-1]}] "
+          f"per stratum x bin {_nout} (total {sum(map(sum, _nout))} of "
+          f"{len(vt_d)}; clipped in, as legacy)", flush=True)
+
+def _t3_deviates(p, idx, sg0, sgO):
+    # T3: the O-side noise deviates (verbatim from stage7j_marginal.py).
+    # rho == 1 for every pair: the S deviates themselves (no arithmetic,
+    # no draw); else rho*g + sqrt(1-rho^2)*h with h from [seed, 5].
+    if T3['rho_one']:
+        return p['gn1'][idx], p['gn2'][idx]
+    rh_ = (np.minimum(1.0, sgO/sg0) if T3['rho'] == 'nested'
+           else T3['rho'])
+    cs_ = np.sqrt(1.0 - rh_*rh_)
+    return (rh_*p['gn1'][idx] + cs_*p['h1'][idx],
+            rh_*p['gn2'][idx] + cs_*p['h2'][idx])
+
+T3_RANGE = {}
+
+def eval_block_two(p, prj, D2, PLs, PLOs, UB, FB, FPM_G, SQ_G, fsq,
+                   lpp=None, diag=None):
+    """T3 two-epoch version of eval_block_g. Every model expression is
+    copied verbatim from eval_block_g; S = the legacy vector (sigma_S,
+    selection-side inflation fsq or the node itself if fsq is None),
+    `keep` on S with the legacy ceiling; O = kernel at T_OBS, direction
+    wd_O, sigma_O of the same picked pair, deviates at rho, inflation =
+    the f_pm node; the histogram is filled from O. lpp (optional) =
+    float64 array (fcomp, ffly, fpm, kw, sq, ws, s-bin, NV, NG) that
+    receives log(pp) per histogram bin (NaN where a bin is skipped);
+    diag = {'cells': set of (bi, fi, ki, pi, wi)} receives keep counts."""
+    smag, vpar, vper = prj
+    s_kau = smag/1e3
+    out = np.zeros((len(FCOMP_GRID), len(FFLY_GRID), len(FPM_G),
+                    len(KW_GRID), len(SQ_G), len(WS2_GRID)))
+    n_out = 0; n_all = 0
+    for bi, b in enumerate(SBINS):
+        idx = np.where((s_kau>=b[0])&(s_kau<b[1]))[0]
+        if len(idx) < 500 or len(PLs[bi]) == 0: continue
+        vc = 2*np.pi*np.sqrt(p['M_s'][idx]/smag[idx])
+        pk_ = p['pick'][bi][idx] % len(PLs[bi])
+        sg0 = PLs[bi][pk_]/4.74047
+        sgO = PLOs[bi][pk_]/4.74047
+        g1_i, g2_i = p['gn1'][idx], p['gn2'][idx]
+        d1_i, d2_i = _t3_deviates(p, idx, sg0, sgO)
+        sk_i = s_kau[idx]
+        gk_full = p['gs'][idx]
+        for fi, fcm in enumerate(FCOMP_GRID):
+            cvp = np.zeros(len(idx)); cvq = np.zeros(len(idx))
+            cvpO = np.zeros(len(idx)); cvqO = np.zeros(len(idx))
+            mh_tot = np.zeros(len(idx))
+            for k in (1, 2):
+                c = p['comp'][k]
+                act = c['uc'][idx] < fcm
+                mh_tot += act*c['mh'][idx]
+                cvp += act*c['w'][idx]*c['wd'][idx,0]
+                cvq += act*c['w'][idx]*c['wd'][idx,1]
+                cvpO += act*c['wO'][idx]*c['wdO'][idx,0]
+                cvqO += act*c['wO'][idx]*c['wdO'][idx,1]
+            boost = np.sqrt(1+mh_tot/p['M_s'][idx])
+            for ki, kwv in enumerate(KW_GRID):
+                vp_a = vpar[idx] + kwv*cvp
+                vq_a = vper[idx] + kwv*cvq
+                vp_aO = vpar[idx] + kwv*cvpO
+                vq_aO = vper[idx] + kwv*cvqO
+                for pi, fpm in enumerate(FPM_G):
+                    fs_ = fpm if fsq is None else fsq
+                    for wi, ws in enumerate(WS2_GRID):
+                        if ws == 0.0:
+                            vp_n = vp_a*boost + g1_i*sg0*fs_
+                            vq_n = vq_a*boost + g2_i*sg0*fs_
+                            vp_nO = vp_aO*boost + d1_i*sgO*fpm
+                            vq_nO = vq_aO*boost + d2_i*sgO*fpm
+                        else:
+                            sig_eff = np.sqrt((sg0*fs_)**2
+                                              + (ws/4.74047)**2)
+                            vp_n = vp_a*boost + g1_i*sig_eff
+                            vq_n = vq_a*boost + g2_i*sig_eff
+                            sig_effO = np.sqrt((sgO*fpm)**2
+                                               + (ws/4.74047)**2)
+                            vp_nO = vp_aO*boost + d1_i*sig_effO
+                            vq_nO = vq_aO*boost + d2_i*sig_effO
+                        vmag = np.hypot(vp_n, vq_n)
+                        keep = vmag*4.74047 <= (V0_CEIL/np.sqrt(sk_i)
+                                                + CS_CEIL*sg0*4.74047)
+                        vmagO = np.hypot(vp_nO, vq_nO)
+                        vtn = (vmagO/vc)[keep]
+                        gmn = np.degrees(np.arccos(np.clip(
+                            np.abs(vp_nO[keep])
+                            / np.maximum(vmagO[keep], 1e-12), 0, 1)))
+                        gk = gk_full[keep]
+                        if diag is not None and \
+                                (bi, fi, ki, pi, wi) in diag['cells']:
+                            diag[(bi, fi, ki, pi, wi)] = int(keep.sum())
+                        for si, sqv in enumerate(SQ_G):
+                            vts = vtn*np.exp(sqv*gk)
+                            n_out += int(np.count_nonzero(
+                                (vts < VE[0]) | (vts > VE[-1])))
+                            n_all += vts.size
+                            h,_,_ = np.histogram2d(
+                                np.clip(vts,0.021,5.9), gmn,
+                                bins=[VE, GE])
+                            p0 = np.maximum(h/max(h.sum(),1), 1e-5)
+                            p0 /= p0.sum()
+                            for yi, ff in enumerate(FFLY_GRID):
+                                wch = min(FC0*SC2[bi], 0.5)
+                                wfl = min(ff*SC2[bi], 0.5)
+                                wtot = min(wch+wfl, 0.6)
+                                mixc = (wch*UB[bi]
+                                        + wfl*FB[bi])/(wch+wfl)
+                                pp = (1-wtot)*p0 + wtot*mixc
+                                lg_ = np.log(pp)
+                                out[fi, yi, pi, ki, si, wi] += \
+                                    np.sum(D2[bi]*lg_)
+                                if lpp is not None:
+                                    lpp[fi, yi, pi, ki, si, wi, bi] = lg_
+    T3_RANGE['out'] = T3_RANGE.get('out', 0) + n_out
+    T3_RANGE['all'] = T3_RANGE.get('all', 0) + n_all
+    return out
+
+def eval_pp_cell_two(p, prj, PLs, PLOs, UB, FB, cell, fsq):
+    """T3 two-epoch version of eval_pp_cell (the synthetic-sky pp at
+    ONE cell, ws = 0): keep on S, histogram from O (verbatim forms)."""
+    fi, yi, fpm, ki, sqv = cell
+    fcm = FCOMP_GRID[fi]; kwv = KW_GRID[ki]; ff = FFLY_GRID[yi]
+    smag, vpar, vper = prj
+    s_kau = smag/1e3
+    pps = []
+    for bi, b in enumerate(SBINS):
+        idx = np.where((s_kau>=b[0])&(s_kau<b[1]))[0]
+        if len(idx) < 500 or len(PLs[bi]) == 0:
+            pps.append(None); continue
+        vc = 2*np.pi*np.sqrt(p['M_s'][idx]/smag[idx])
+        pk_ = p['pick'][bi][idx] % len(PLs[bi])
+        sg0 = PLs[bi][pk_]/4.74047
+        sgO = PLOs[bi][pk_]/4.74047
+        g1_i, g2_i = p['gn1'][idx], p['gn2'][idx]
+        d1_i, d2_i = _t3_deviates(p, idx, sg0, sgO)
+        sk_i = s_kau[idx]
+        gk_full = p['gs'][idx]
+        cvp = np.zeros(len(idx)); cvq = np.zeros(len(idx))
+        cvpO = np.zeros(len(idx)); cvqO = np.zeros(len(idx))
+        mh_tot = np.zeros(len(idx))
+        for k in (1, 2):
+            c = p['comp'][k]
+            act = c['uc'][idx] < fcm
+            mh_tot += act*c['mh'][idx]
+            cvp += act*c['w'][idx]*c['wd'][idx,0]
+            cvq += act*c['w'][idx]*c['wd'][idx,1]
+            cvpO += act*c['wO'][idx]*c['wdO'][idx,0]
+            cvqO += act*c['wO'][idx]*c['wdO'][idx,1]
+        boost = np.sqrt(1+mh_tot/p['M_s'][idx])
+        vp_a = vpar[idx] + kwv*cvp
+        vq_a = vper[idx] + kwv*cvq
+        vp_aO = vpar[idx] + kwv*cvpO
+        vq_aO = vper[idx] + kwv*cvqO
+        fs_ = fpm if fsq is None else fsq
+        vp_n = vp_a*boost + g1_i*sg0*fs_
+        vq_n = vq_a*boost + g2_i*sg0*fs_
+        vp_nO = vp_aO*boost + d1_i*sgO*fpm
+        vq_nO = vq_aO*boost + d2_i*sgO*fpm
+        vmag = np.hypot(vp_n, vq_n)
+        keep = vmag*4.74047 <= (V0_CEIL/np.sqrt(sk_i)
+                                + CS_CEIL*sg0*4.74047)
+        vmagO = np.hypot(vp_nO, vq_nO)
+        vtn = (vmagO/vc)[keep]
+        gmn = np.degrees(np.arccos(np.clip(
+            np.abs(vp_nO[keep])
+            / np.maximum(vmagO[keep], 1e-12), 0, 1)))
+        gk = gk_full[keep]
+        vts = vtn*np.exp(sqv*gk)
+        h,_,_ = np.histogram2d(np.clip(vts,0.021,5.9), gmn,
+                               bins=[VE, GE])
+        p0 = np.maximum(h/max(h.sum(),1), 1e-5)
+        p0 /= p0.sum()
+        wch = min(FC0*SC2[bi], 0.5)
+        wfl = min(ff*SC2[bi], 0.5)
+        wtot = min(wch+wfl, 0.6)
+        mixc = (wch*UB[bi] + wfl*FB[bi])/(wch+wfl)
+        pp = (1-wtot)*p0 + wtot*mixc
+        pps.append(pp)
+    return pps
+
+if T3['two'] and os.environ.get('T3GATES') == '1':
+    exec(open('calcs/dr4_t3_gates_b.py', encoding='utf-8').read())
+    raise SystemExit(0)
+
 t0 = time.time()
 P("9I THE FINE-ALPHA DROP SCAN (pre-reg committed BEFORE any run; "
   "decider-adjacent — movement by the pre-signed map ONLY)")
@@ -411,6 +759,8 @@ P(f"G9I-1 combiner analytic unit check: lse = {_v:.12f} vs "
 P("")
 
 NC_STD = 6*4
+if T3TWO:
+    NC_STD = len(FPM_G9)*len(SQ_GRID)   # T3: the f_pm nodes incl. T3_FPMX
 NC_SHR = 2*3*2
 NA = len(A_FINE)
 
@@ -442,23 +792,45 @@ TRUTH = {0: (2, 0, 2.1, 1, 0.0),
 g0_ok = g2_ok = g3_ok = True
 rows = []
 power = {}
+# T3: the legacy lineage gates (G9I-0 vs the 9F archive, G9I-3 vs the 7J
+# archive cube) run in the legacy mode and at the identity point with the
+# legacy (eta, wr) derivation; elsewhere they are skipped (disclosed)
+T3_LG = (not T3['two']) or (T3['ident'] and T3['etawr'] is None)
 for seed in SEEDS:
+    if T3['two'] and T3['cells'] is not None \
+            and seed not in [c_[0] for c_ in T3['cells']]:
+        continue
     pf = build_pop(seed)
     for law, TAB in (('simple', TAB_S), ('BE', TAB_B)):
-        c9 = np.load(f'data/stage7j_cube_full_lker_{seed}_{law}.npy')
-        pri = (prior_eta.reshape((1, 2) + (1,)*7)
-               + LNPI.reshape((1, 1, 1, 6, 1, 1, 1, 1, 1)))
-        bx = np.unravel_index(np.nanargmax(c9 + pri), c9.shape)
-        al_map = A_GRID5[bx[0]]; eta = E_GRID[bx[1]]
-        wr = WR_GRID[bx[2]]
-        sh = ship[(law, seed)]
-        assert all(abs(v-sh[k]) < 1e-9 for v, k in
-                   ((al_map, 'alpha'), (wr, 'wr'))), (bx, sh)
+        if T3['two'] and T3['cells'] is not None \
+                and (seed, law) not in T3['cells']:
+            continue
+        if not T3['two'] or T3['etawr'] is None:
+            c9 = np.load(f'data/stage7j_cube_full_lker_{seed}_{law}.npy')
+            pri = (prior_eta.reshape((1, 2) + (1,)*7)
+                   + LNPI.reshape((1, 1, 1, 6, 1, 1, 1, 1, 1)))
+            bx = np.unravel_index(np.nanargmax(c9 + pri), c9.shape)
+            al_map = A_GRID5[bx[0]]; eta = E_GRID[bx[1]]
+            wr = WR_GRID[bx[2]]
+            sh = ship[(law, seed)]
+            assert all(abs(v-sh[k]) < 1e-9 for v, k in
+                       ((al_map, 'alpha'), (wr, 'wr'))), (bx, sh)
+        else:
+            # T3: (eta, w_rad) = the DR4 full-sample maximum, supplied
+            al_map = None; eta, wr = T3['etawr']
         e_f = e_of_x(pf, eta, wr)
-        z9f = np.load(f'data/stage9f_tables_{seed}_{law}.npz')
-        STD9F = z9f['STD']
+        if T3_LG:
+            z9f = np.load(f'data/stage9f_tables_{seed}_{law}.npz')
+            STD9F = z9f['STD']
         STD = np.zeros((NA, 4, 6, 2, 6, 3, 4, 2))
         SYN = np.zeros((NA, 3, 6, 2, 6, 3, 4, 2))
+        if T3['two']:
+            # T3: the f_pm axis carries T3_FPMX; the per-bin model
+            # log-probabilities (float64; NaN = skipped bin)
+            STD = np.zeros((NA, 4, 6, 2, len(FPM_G9), 3, 4, 2))
+            SYN = np.zeros((NA, 3, 6, 2, len(FPM_G9), 3, 4, 2))
+            LPP = np.full(STD.shape + (len(SBINS), NV, NG), np.nan)
+            T3_RANGE.clear()
         syn_D2 = None
         prj_by_ai = {}
         for ai, al in enumerate(A_FINE):
@@ -469,15 +841,28 @@ for seed in SEEDS:
                       tab=tab_a, lny0=LNY0, dlny=DLNY, vp=vp_f)
             prj = project(pf, o_f)
             for qi in range(4):
+                if T3['two']:
+                    STD[ai, qi] = eval_block_two(
+                        pf, prj, STRATA[qi][0], STRATA[qi][1],
+                        STRATA_O[qi], STRATA[qi][2], STRATA[qi][3],
+                        FPM_G9, SQ_GRID, _t3_fs(qi), lpp=LPP[ai, qi])
+                    continue
                 STD[ai, qi] = eval_block_g(pf, prj, *STRATA[qi][:4],
                                            FPM_GRID, SQ_GRID)
             if ai == AI_TRUE:
                 rng9 = np.random.default_rng(9)
                 syn_D2 = []
                 for qi in range(3):
-                    pps = eval_pp_cell(pf, prj, STRATA[qi][1],
-                                       STRATA[qi][2], STRATA[qi][3],
-                                       TRUTH[qi])
+                    if T3['two']:
+                        pps = eval_pp_cell_two(pf, prj, STRATA[qi][1],
+                                               STRATA_O[qi],
+                                               STRATA[qi][2],
+                                               STRATA[qi][3], TRUTH[qi],
+                                               _t3_fs(qi))
+                    else:
+                        pps = eval_pp_cell(pf, prj, STRATA[qi][1],
+                                           STRATA[qi][2], STRATA[qi][3],
+                                           TRUTH[qi])
                     D2s = []
                     for bi in range(len(SBINS)):
                         nd = int(STRATA[qi][0][bi].sum())
@@ -493,10 +878,17 @@ for seed in SEEDS:
                 P(f"[{law} {seed}] G9I-2 synthetic census "
                   f"(counts == ND, 3 strata) -> "
                   f"{'PASS' if g2_ok else 'FAIL'}")
-            if abs(al - al_map) < 1e-9:
-                blk_u = eval_block_g(pf, prj, data_2d, noise_pool,
-                                     UNI_B, FLY_B, FPM_GRID,
-                                     SQ_GRID)
+            if T3_LG and abs(al - al_map) < 1e-9:
+                if T3['two']:
+                    # T3 identity point: the two-epoch evaluator on the
+                    # full sample at the legacy f_pm grid
+                    blk_u = eval_block_two(pf, prj, data_2d, noise_pool,
+                                           NOISE_O, UNI_B, FLY_B,
+                                           FPM_GRID, SQ_GRID, None)
+                else:
+                    blk_u = eval_block_g(pf, prj, data_2d, noise_pool,
+                                         UNI_B, FLY_B, FPM_GRID,
+                                         SQ_GRID)
                 sl = np.squeeze(c9[bx[0], bx[1], bx[2]], axis=1)
                 dmax = float(np.max(np.abs(blk_u[..., 0] - sl)))
                 # A8 cond-15 inversion: the comparator cube is the
@@ -511,27 +903,59 @@ for seed in SEEDS:
         # synthetic tables at every alpha (Q1-Q3)
         for ai in range(NA):
             for qi in range(3):
+                if T3['two']:
+                    SYN[ai, qi] = eval_block_two(
+                        pf, prj_by_ai[ai],
+                        syn_D2[qi], STRATA[qi][1], STRATA_O[qi],
+                        STRATA[qi][2], STRATA[qi][3], FPM_G9, SQ_GRID,
+                        _t3_fs(qi))
+                    continue
                 SYN[ai, qi] = eval_block_g(
                     pf, prj_by_ai[ai],
                     syn_D2[qi], STRATA[qi][1], STRATA[qi][2],
                     STRATA[qi][3], FPM_GRID, SQ_GRID)
         del prj_by_ai
-        # G9I-0, A8 cond-15 inversion: the 9F tables are PRE-FIX
-        # archive; corrections #22/#23 require a lineage BREAK
-        # (bar 100 at both shared alphas; measured ~3.2e2).
-        d00 = float(np.max(np.abs(STD[0] - STD9F[0])))
-        d05 = float(np.max(np.abs(STD[5] - STD9F[1])))
-        ok0 = (d00 >= 100.0) and (d05 >= 100.0)
-        g0_ok &= ok0
-        P(f"[{law} {seed}] G9I-0 lineage-BREAK vs 9F archive: "
-          f"d(a=0.0) = {d00:.2e}, d(a=0.5) = {d05:.2e} (bar >= 1e2) "
-          f"-> {'PASS' if ok0 else 'FAIL'}  "
-          f"({(time.time()-t0)/60:.1f} min)")
-        np.savez(f'data/stage9i_tables_{seed}_{law}.npz',
+        if T3_LG:
+            # G9I-0, A8 cond-15 inversion: the 9F tables are PRE-FIX
+            # archive; corrections #22/#23 require a lineage BREAK
+            # (bar 100 at both shared alphas; measured ~3.2e2).
+            # (T3: compared on the legacy f_pm nodes only)
+            d00 = float(np.max(np.abs(STD[0][:, :, :, :NFPM0]
+                                      - STD9F[0])))
+            d05 = float(np.max(np.abs(STD[5][:, :, :, :NFPM0]
+                                      - STD9F[1])))
+            ok0 = (d00 >= 100.0) and (d05 >= 100.0)
+            g0_ok &= ok0
+            P(f"[{law} {seed}] G9I-0 lineage-BREAK vs 9F archive: "
+              f"d(a=0.0) = {d00:.2e}, d(a=0.5) = {d05:.2e} (bar >= 1e2) "
+              f"-> {'PASS' if ok0 else 'FAIL'}  "
+              f"({(time.time()-t0)/60:.1f} min)")
+        else:
+            P(f"[{law} {seed}] G9I-0 / G9I-3 lineage gates SKIPPED "
+              f"(T3MODE=two off the identity point or T3_ETAWR given; "
+              f"no 9F product read)  ({(time.time()-t0)/60:.1f} min)")
+        np.savez(f'data/stage9i_tables{TAGS}_{seed}_{law}.npz',
                  STD=STD, SYN=SYN, A_FINE=A_FINE, LNPI=LNPI,
                  eta=eta, wr=wr,
                  synD2=np.array([[syn_D2[qi][bi] for bi in
-                                  range(4)] for qi in range(3)]))
+                                  range(4)] for qi in range(3)]),
+                 **({} if not T3['two'] else dict(
+                     FPM=FPM_G9, SQ=SQ_GRID,
+                     D2=np.array([[STRATA[qi][0][bi] for bi in range(4)]
+                                  for qi in range(4)]))))
+        if T3['two']:
+            # T3: STD[ai, qi, f, y, p, k, s, w] = 0.0 + sum over s-bins
+            # bi (in order, skipping NaN bins) of
+            # np.sum(D2[qi, bi]*LPP[ai, qi, f, y, p, k, s, w, bi]);
+            # SYN the same with synD2[qi] (qi < 3)
+            lpath = f'data/stage9i_lpp{TAGS}_{seed}_{law}.npy'
+            np.save(lpath, LPP)
+            fr_ = T3_RANGE.get('out', 0)/max(T3_RANGE.get('all', 0), 1)
+            P(f"T3 [{law} {seed}] log-prob table {lpath} float64 "
+              f"shape {LPP.shape} ({LPP.nbytes/1e6:.0f} MB); kept model "
+              f"draws outside the histogram range: {fr_:.3e} of "
+              f"{T3_RANGE.get('all', 0)}")
+            del LPP
         # reads
         zdrop = marg_config(STD, [0, 1, 2])
         zstd = marg_config(STD, [0, 1, 2, 3])
@@ -586,6 +1010,9 @@ if not (g0_ok and g1_ok and g2_ok and g3_ok):
       + ") - STOP; DO NOT QUOTE; verdict WITHHELD")
 else:
     P("GATES: G9I-0 4/4, G9I-1, G9I-2 4/4, G9I-3 4/4 - ALL PASS")
+    if not T3_LG:
+        P("T3: G9I-0 and G9I-3 were SKIPPED (off the identity point); "
+          "the line above counts them as passed only by convention")
     P("")
     npf = sum(1 for r in rows if not r['pw'])
     n2 = sum(1 for r in rows if (0.10 <= r['am'] <= 0.45
@@ -616,6 +1043,6 @@ else:
         P("    CREDENCE (pre-signed map): HOLD 53.")
 P(f"\ndone ({(time.time()-t0)/60:.1f} min)")
 
-with open('data/stage9i_finealpha.txt', 'w') as f:
+with open(f'data/stage9i_finealpha{TAGS}.txt', 'w') as f:
     f.write("\n".join(L_) + "\n")
-print("\nsaved: data/stage9i_finealpha.txt")
+print(f"\nsaved: data/stage9i_finealpha{TAGS}.txt")

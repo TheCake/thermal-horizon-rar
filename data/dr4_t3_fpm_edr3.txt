@@ -1,0 +1,12 @@
+EDR3 posterior mean of f_pm (committed 9I+9J tables, 13 alphas 0..1.2)
+script: calcs/dr4_t3_fpm_edr3.py
+  [simple 31] E[f_pm] by quartile: Q1:2.9840 Q2:2.7806 Q3:2.8036 Q4:2.8356  | full sample (shared f_pm): 2.9999  (P(f_pm=3.0) = 1.000)
+  [simple 101] E[f_pm] by quartile: Q1:2.9605 Q2:2.4479 Q3:2.8599 Q4:2.7268  | full sample (shared f_pm): 2.9999  (P(f_pm=3.0) = 1.000)
+  [BE 31] E[f_pm] by quartile: Q1:2.9698 Q2:2.4644 Q3:2.8546 Q4:2.8489  | full sample (shared f_pm): 3.0000  (P(f_pm=3.0) = 1.000)
+  [BE 101] E[f_pm] by quartile: Q1:2.9669 Q2:2.5661 Q3:2.8207 Q4:2.7847  | full sample (shared f_pm): 2.9998  (P(f_pm=3.0) = 1.000)
+
+mean over the four model realizations (seed x law):
+  Q1:2.9703 Q2:2.5648 Q3:2.8347 Q4:2.7990  | full sample: 2.9999
+range of the 16 per-quartile values: 2.4479 .. 2.9840 (rounded 2.45 .. 2.98)
+B7 per-quartile values inside Paper 1 L93 "2.45-2.98" (2-decimal): PASS
+T3_FPMSEL (4-realization means): q:2.9703,2.5648,2.8347,2.7990

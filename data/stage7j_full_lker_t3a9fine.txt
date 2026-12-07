@@ -1,0 +1,6 @@
+STAGE 7J-B full seeds [31]: wr=[0.1, 0.2, 0.3, 0.4, 0.5], fcomp=[0.0, 0.1, 0.2, 0.35, 0.5, 0.7], fpm=[1.2, 1.5, 1.8, 2.1, 2.4, 3.0]; ln pi(fcomp) = [-1584.82, -768.17, -268.1, -7.78, -1.06, -42.57]
+G8Lb-2 kernel magnitude (slot-1 draws): L q25/50/75/90 = [0.895, 1.0, 1.0, 1.0] vs S_legacy [0.478, 1.0, 1.0, 1.0]; mean L/S at P 3-18 yr = 1.66
+T3 simple seed 31: log-prob table data/stage7j_logpp_full_lker_t3a9fine_31_simple.npy float64 (9, 2, 5, 6, 1, 2, 6, 3, 4, 4, 20, 6) (299 MB); max|cube rebuilt from table - cube| = 0.00e+00; kept model draws outside the histogram range [0.020000000000000004, 6.0]: 7.384e-04 of all cells' draws (max per cell 4.751e-03; Newton cells reused for BE are not recounted)
+G12A-1/G8Lb-1 full seed 31 simple: SKIPPED in T3MODE=two off the identity point (they compare against one-vector archive cubes; disclosed)
+PROF full seed 31 simple: a_hat=0.33 (interior=True), dN=+17.1, wr=0.3, fcomp=0.1, fpm=3.0, sq=0.2
+  seed 31 done (28.7 min)

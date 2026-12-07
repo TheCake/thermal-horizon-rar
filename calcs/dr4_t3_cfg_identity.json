@@ -1,0 +1,31 @@
+{
+  "tag": "identity",
+  "dry_run": "machinery only, NOT the registered power gate (identity tables b2id with EDR3 errors, one option; the registered gates use DR4-error tables)",
+  "laws": ["simple", "BE"],
+  "seeds": [31, 101],
+  "nodes": [0.10, 0.20, 0.35],
+  "fcomp_grid": [0.0, 0.10, 0.20, 0.35, 0.50, 0.70],
+  "fpm_nodes": [1.2, 1.5, 1.8, 2.1, 2.4, 3.0],
+  "clean": [0, 1, 2],
+  "rules": ["leak", "old"],
+  "generate": "base",
+  "truth_fpm": null,
+  "options": {
+    "base": {
+      "strata": {
+        "tables": ["data/stage9i_tables_t3b2id_{seed}_{law}.npz#STD#A_FINE",
+                   "data/stage9j_tables_t3b2id_{seed}_{law}.npz#STDX#A_EXT"],
+        "lpp": ["data/stage9i_lpp_t3b2id_{seed}_{law}.npy",
+                "data/stage9j_lpp_t3b2id_{seed}_{law}.npy"]
+      },
+      "full": {
+        "leak": {
+          "cube": "data/stage7j_cube_full_lker_t3a2id_{seed}_{law}.npy",
+          "lpp": "data/stage7j_logpp_full_lker_t3a2id_{seed}_{law}.npy",
+          "agrid": [0.0, 0.5, 1.0, 1.5, 2.0],
+          "coarse": true
+        }
+      }
+    }
+  }
+}

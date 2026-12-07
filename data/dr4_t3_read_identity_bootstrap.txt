@@ -1,0 +1,34 @@
+DR4 Test 3 reader, mode bootstrap, tag identity, 2026-12-07 19:03:08 UTC
+config: {"tag": "identity", "dry_run": "machinery only, NOT the registered power gate (identity tables b2id with EDR3 errors, one option; the registered gates use DR4-error tables)", "laws": ["simple", "BE"], "seeds": [31, 101], "nodes": [0.1, 0.2, 0.35], "fcomp_grid": [0.0, 0.1, 0.2, 0.35, 0.5, 0.7], "fpm_nodes": [1.2, 1.5, 1.8, 2.1, 2.4, 3.0], "clean": [0, 1, 2], "rules": ["leak", "old"], "generate": "base", "truth_fpm": null, "options": {"base": {"strata": {"tables": ["data/stage9i_tables_t3b2id_{seed}_{law}.npz#STD#A_FINE", "data/stage9j_tables_t3b2id_{seed}_{law}.npz#STDX#A_EXT"], "lpp": ["data/stage9i_lpp_t3b2id_{seed}_{law}.npy", "data/stage9j_lpp_t3b2id_{seed}_{law}.npy"]}, "full": {"leak": {"cube": "data/stage7j_cube_full_lker_t3a2id_{seed}_{law}.npy", "lpp": "data/stage7j_logpp_full_lker_t3a2id_{seed}_{law}.npy", "agrid": [0.0, 0.5, 1.0, 1.5, 2.0], "coarse": true}}}}}
+pairs from t3_load('edr3'): 14071; per-pair cells rebuild the loader histograms exactly: True
+NOTE: the full-sample clauses use only the rules present (base: rule leak only on a coarse amplitude grid; rule old absent); the letter below is the machinery's, not a registered-grade letter.
+2000 resamples drawn (seed 20261206) in 1 s
+  [base simple 31] strata identity rebuild max|diff| = 9.09e-12 (bar 1e-9)
+  [base simple 31] 2000 resamples read (61 s)
+  [base simple 101] strata identity rebuild max|diff| = 9.09e-12 (bar 1e-9)
+  [base simple 101] 2000 resamples read (112 s)
+  [base BE 31] strata identity rebuild max|diff| = 1.09e-11 (bar 1e-9)
+  [base BE 31] 2000 resamples read (162 s)
+  [base BE 101] strata identity rebuild max|diff| = 1.09e-11 (bar 1e-9)
+  [base BE 101] 2000 resamples read (214 s)
+
+letter on the data: unnamed
+  DETECTION        data fails; resamples where the whole conjunction holds: 0 / 2000 (share 0.0000; needs >= 1900)
+  NULL             data fails; resamples where the whole conjunction holds: 0 / 2000 (share 0.0000; needs >= 1900)
+  LIMIT            data fails; resamples where the whole conjunction holds: 108 / 2000 (share 0.0540; needs >= 1900)
+  SMALL-AMPLITUDE  data fails; resamples where the whole conjunction holds: 0 / 2000 (share 0.0000; needs >= 1900)
+  per-clause shares over resamples (all k jointly):
+    DETECTION        a_S>=0.5               0.0000
+    DETECTION        D0>=25                 0.0000
+    DETECTION        a_1>0                  0.0000
+    DETECTION        a_2>0                  0.0010
+    DETECTION        a_3>0                  0.0055
+    DETECTION        a_F,leak>=0.1          0.0000
+    DETECTION        no grid-top maximum    0.8375
+    NULL             X01>=10                0.0000
+    NULL             X01_F,leak>=10         0.0000
+    LIMIT            X05>=10                0.0805
+    LIMIT            D0<10                  0.3015
+    SMALL-AMPLITUDE  X05>=10                0.0805
+    SMALL-AMPLITUDE  D0>=10                 0.0000
+bootstrap verdict: unnamed

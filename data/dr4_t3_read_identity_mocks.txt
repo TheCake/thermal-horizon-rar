@@ -1,0 +1,92 @@
+DRY RUN: machinery only, NOT the registered power gate (identity tables b2id with EDR3 errors, one option; the registered gates use DR4-error tables)
+DR4 Test 3 reader, mode mocks, tag identity, 2026-12-07 19:11:58 UTC
+config: {"tag": "identity", "dry_run": "machinery only, NOT the registered power gate (identity tables b2id with EDR3 errors, one option; the registered gates use DR4-error tables)", "laws": ["simple", "BE"], "seeds": [31, 101], "nodes": [0.1, 0.2, 0.35], "fcomp_grid": [0.0, 0.1, 0.2, 0.35, 0.5, 0.7], "fpm_nodes": [1.2, 1.5, 1.8, 2.1, 2.4, 3.0], "clean": [0, 1, 2], "rules": ["leak", "old"], "generate": "base", "truth_fpm": null, "options": {"base": {"strata": {"tables": ["data/stage9i_tables_t3b2id_{seed}_{law}.npz#STD#A_FINE", "data/stage9j_tables_t3b2id_{seed}_{law}.npz#STDX#A_EXT"], "lpp": ["data/stage9i_lpp_t3b2id_{seed}_{law}.npy", "data/stage9j_lpp_t3b2id_{seed}_{law}.npy"]}, "full": {"leak": {"cube": "data/stage7j_cube_full_lker_t3a2id_{seed}_{law}.npy", "lpp": "data/stage7j_logpp_full_lker_t3a2id_{seed}_{law}.npy", "agrid": [0.0, 0.5, 1.0, 1.5, 2.0], "coarse": true}}}}}
+mock seed 20261207; 100 mocks per truth and generating law (50 drawn from seed 31 and read with 101, 50 drawn from 101 and read with 31); generated under option 'base', read under every option ['base'], both laws, nodes [0.1, 0.2, 0.35], conventions ext/env1.5/env1.8; no bootstrap
+DETECTION in mocks (tables not extended past their top amplitude node, Section 7 extends only the data's): the grid-top clause is dropped; LOWER = the conjunction at the tabulated values; UPPER = LOWER with D0>=25 waived in every k whose strata maximum is at the top node. Reach gate on LOWER, false-letter gate on UPPER. The data path (letters, bootstrap) keeps the grid-top clause.
+STRATA CLAUSES ONLY: the full-sample clauses are not evaluated (base: rule leak only on a coarse amplitude grid; rule old absent). DETECTION LOWER/UPPER and NULL are then upper bounds of the full conjunction (marked s / <=n); LIMIT, SMALL-AMPLITUDE and unnamed are printed lo-hi (not-NULL read on the strata only gives the lower end). Such a bound below the reach mark vetoes; it never passes a reach gate; a false-letter bound <= the mark passes.
+tables loaded (1 s)
+  truth alpha 0.0, companions 0.10 done (12 s)
+  truth alpha 0.0, companions 0.20 done (23 s)
+  truth alpha 0.0, companions 0.35 done (35 s)
+  truth alpha 0.1, companions 0.10 done (46 s)
+  truth alpha 0.1, companions 0.20 done (58 s)
+  truth alpha 0.1, companions 0.35 done (68 s)
+  truth alpha 0.2, companions 0.10 done (80 s)
+  truth alpha 0.2, companions 0.20 done (91 s)
+  truth alpha 0.2, companions 0.35 done (102 s)
+  truth alpha 0.5, companions 0.10 done (114 s)
+  truth alpha 0.5, companions 0.20 done (125 s)
+  truth alpha 0.5, companions 0.35 done (136 s)
+  truth alpha 1.0, companions 0.10 done (146 s)
+  truth alpha 1.0, companions 0.20 done (158 s)
+  truth alpha 1.0, companions 0.35 done (168 s)
+  truth alpha 0.0, companions 0.50 done (179 s)
+
+generated with law simple (read with both laws); of 100 mocks per truth:
+| alpha | f_comp | DETECTION LOWER/UPPER (s) | NULL | LIMIT | SMALL-AMPL. | unnamed | median a_S | median D0 |
+|---|---|---|---|---|---|---|---|---|
+| 0.0 | 0.10 | 0/0s | 0 | 31 | 0 | 69 | 0.10 | +1.84 |
+| 0.0 | 0.20 | 0/0s | 0 | 0 | 0 | 100 | 0.10 | +0.79 |
+| 0.0 | 0.35 | 0/0s | 0 | 0 | 0 | 100 | 0.10 | +1.01 |
+| 0.1 | 0.10 | 0/0s | 0 | 6 | 0 | 94 | 0.20 | +3.58 |
+| 0.1 | 0.20 | 0/0s | 0 | 0 | 0 | 100 | 0.10 | +3.42 |
+| 0.1 | 0.35 | 0/0s | 0 | 0 | 0 | 100 | 0.10 | +2.74 |
+| 0.2 | 0.10 | 0/0s | 0 | 5 | 0 | 95 | 0.20 | +5.34 |
+| 0.2 | 0.20 | 0/0s | 0 | 0 | 0 | 100 | 0.20 | +3.67 |
+| 0.2 | 0.35 | 0/0s | 0 | 0 | 0 | 100 | 0.20 | +3.09 |
+| 0.5 | 0.10 | 0/0s | 0 | 0 | 0 | 100 | 0.50 | +26.04 |
+| 0.5 | 0.20 | 0/0s | 0 | 0 | 0 | 100 | 0.50 | +18.43 |
+| 0.5 | 0.35 | 6/6s | 0 | 0 | 0 | 94-100 | 0.50 | +16.07 |
+| 1.0 | 0.10 | 0/0s | 0 | 0 | 0 | 100 | 1.00 | +48.92 |
+| 1.0 | 0.20 | 3/3s | 0 | 0 | 0 | 97-100 | 1.00 | +39.87 |
+| 1.0 | 0.35 | 74/74s | 0 | 0 | 0 | 26-100 | 1.00 | +33.12 |
+| 0.0 | 0.50* | 9/9s | 0 | 0 | 0 | 91-100 | 0.10 | +0.89 |
+(* no gate; medians at the truth node, extended grid, option 'base', read with the other realization under the generating law)
+
+generated with law BE (read with both laws); of 100 mocks per truth:
+| alpha | f_comp | DETECTION LOWER/UPPER (s) | NULL | LIMIT | SMALL-AMPL. | unnamed | median a_S | median D0 |
+|---|---|---|---|---|---|---|---|---|
+| 0.0 | 0.10 | 0/0s | 0 | 33 | 0 | 67 | 0.10 | +1.82 |
+| 0.0 | 0.20 | 0/0s | 0 | 0 | 0 | 100 | 0.10 | +2.37 |
+| 0.0 | 0.35 | 0/0s | 0 | 0 | 0 | 100 | 0.20 | +2.33 |
+| 0.1 | 0.10 | 0/0s | 0 | 10 | 0 | 90 | 0.25 | +4.65 |
+| 0.1 | 0.20 | 0/0s | 0 | 0 | 0 | 100 | 0.20 | +3.87 |
+| 0.1 | 0.35 | 0/0s | 0 | 0 | 0 | 100 | 0.20 | +2.94 |
+| 0.2 | 0.10 | 0/0s | 0 | 4 | 0 | 96 | 0.30 | +4.86 |
+| 0.2 | 0.20 | 0/0s | 0 | 0 | 0 | 100 | 0.30 | +4.15 |
+| 0.2 | 0.35 | 0/0s | 0 | 0 | 0 | 100 | 0.20 | +3.75 |
+| 0.5 | 0.10 | 0/0s | 0 | 0 | 0 | 100 | 0.50 | +15.27 |
+| 0.5 | 0.20 | 0/0s | 0 | 0 | 0 | 100 | 0.50 | +12.81 |
+| 0.5 | 0.35 | 0/0s | 0 | 0 | 0 | 100 | 0.50 | +10.14 |
+| 1.0 | 0.10 | 0/0s | 0 | 0 | 0 | 100 | 0.90 | +34.85 |
+| 1.0 | 0.20 | 0/0s | 0 | 0 | 0 | 100 | 1.00 | +30.27 |
+| 1.0 | 0.35 | 25/25s | 0 | 0 | 0 | 75-100 | 0.90 | +22.01 |
+| 0.0 | 0.50* | 13/13s | 0 | 0 | 0 | 87-100 | 0.10 | +1.68 |
+(* no gate; medians at the truth node, extended grid, option 'base', read with the other realization under the generating law)
+
+Why, of 100 mocks per truth and generating law; per pinned node (every convention, fitting law and option inside): mocks passing the node's conjunction, and among the failures the clause failing most often (count):
+  DETECTION LOWER (s) at truth alpha 1.0:
+    f_comp 0.10, simple 0.10: 99 (fails D0>=25: 1); 0.20: 20 (fails D0>=25: 79); 0.35: 0 (fails D0>=25: 100)
+    f_comp 0.10, BE     0.10: 90 (fails D0>=25: 9); 0.20: 1 (fails D0>=25: 99); 0.35: 0 (fails D0>=25: 100)
+    f_comp 0.20, simple 0.10: 99 (fails D0>=25: 1); 0.20: 90 (fails D0>=25: 10); 0.35: 3 (fails D0>=25: 97)
+    f_comp 0.20, BE     0.10: 100; 0.20: 75 (fails D0>=25: 24); 0.35: 0 (fails D0>=25: 100)
+    f_comp 0.35, simple 0.10: 100; 0.20: 100; 0.35: 74 (fails D0>=25: 25)
+    f_comp 0.35, BE     0.10: 100; 0.20: 100; 0.35: 25 (fails D0>=25: 75)
+  LIMIT clauses (X05>=10, D0<10) at truth alpha 0:
+    f_comp 0.10, simple 0.10: 31 (fails X05>=10: 67); 0.20: 91 (fails X05>=10: 6); 0.35: 100
+    f_comp 0.10, BE     0.10: 33 (fails X05>=10: 65); 0.20: 92 (fails X05>=10: 8); 0.35: 100
+    f_comp 0.20, simple 0.10: 0 (fails X05>=10: 100); 0.20: 45 (fails X05>=10: 54); 0.35: 98 (fails X05>=10: 2)
+    f_comp 0.20, BE     0.10: 0 (fails X05>=10: 100); 0.20: 37 (fails X05>=10: 62); 0.35: 95 (fails X05>=10: 5)
+    f_comp 0.35, simple 0.10: 0 (fails X05>=10: 100); 0.20: 0 (fails X05>=10: 100); 0.35: 32 (fails X05>=10: 64)
+    f_comp 0.35, BE     0.10: 0 (fails X05>=10: 100); 0.20: 0 (fails X05>=10: 100); 0.35: 34 (fails X05>=10: 65)
+
+Section 11 gates (every generating law must pass; reach >= 50/100 at one gated truth, false letter <= 5/100 at every gated truth):
+  DETECTION: reach at alpha [1.0] -> FAIL; false letter at alpha [0.0] -> PASS  (simple: reach max 0-74, false max 0-0; BE: reach max 0-25, false max 0-0)
+  NULL: reach at alpha [0.0] -> FAIL; false letter at alpha [0.2, 0.5] -> PASS  (simple: reach max 0-0, false max 0-0; BE: reach max 0-0, false max 0-0)
+  LIMIT: reach at alpha [0.0, 0.1, 0.2] -> FAIL; false letter at alpha [0.5, 1.0] -> PASS  (simple: reach max 31-31, false max 0-0; BE: reach max 33-33, false max 0-0)
+
+DETECTION: vetoed (reach)
+NULL: vetoed (reach)
+LIMIT: vetoed (reach)
+SMALL-AMPLITUDE: no gate (it moves nothing); rates reported
+(mocks: 179 s)

@@ -1,0 +1,81 @@
+DR4 Test 3, block B2 reader gates R1-R6 (SPEC_B2 s.4) and R7-R10 (SPEC_B2b T4), 2026-12-07 20:10:16 UTC, calcs/dr4_t3_read.py gates
+combiners from source (ast, body not run): stage11b sha256 ea15be6ace110731, stage11h sha256 e405c3897ceedfed; stage11h inline ladder lines present: True
+
+R3 detail: EDR3 committed tables (strata 9i/9j; full sample leak = lker, old = photow3), every k:
+  [simple  31 | node 0.10 | ext    | base] a_S 0.10 (0.12) D0 +7.40 X05 +19.42 X01 +0.00 | a_1 0.20 (0.15) a_2 0.10 (0.12) a_3 0.10 (0.58) | leak: a_F 0.50 (0.50) X01_F +0.00 | old: a_F 1.00 (0.92) X01_F +0.00 | top no | f_pm top mass max 0.984
+  [simple  31 | node 0.10 | env1.5 | base] a_S 0.40 (0.32) D0 +1.47 X05 +5.25 X01 +0.00 | a_1 0.10 (0.22) a_2 0.00 (0.18) a_3 1.00 (0.96) | leak: a_F 0.50 (0.52) X01_F +0.00 | old: a_F 1.00 (1.00) X01_F +0.00 | top no | f_pm top mass max 0.948
+  [simple  31 | node 0.10 | env1.8 | base] a_S 0.40 (0.26) D0 +1.74 X05 +6.18 X01 +0.00 | a_1 0.10 (0.21) a_2 0.00 (0.15) a_3 1.00 (0.95) | leak: a_F 1.00 (0.98) X01_F +0.00 | old: a_F 1.00 (1.00) X01_F +0.00 | top no | f_pm top mass max 0.971
+  [simple  31 | node 0.20 | ext    | base] a_S 0.00 (0.03) D0 +0.00 X05 +32.48 X01 +0.91 | a_1 0.00 (0.02) a_2 0.10 (0.08) a_3 0.10 (0.11) | leak: a_F 0.00 (0.00) X01_F +9.19 | old: a_F 0.00 (0.00) X01_F +6.10 | top no | f_pm top mass max 1.000
+  [simple  31 | node 0.20 | env1.5 | base] a_S 0.00 (0.00) D0 +0.00 X05 +26.91 X01 +6.12 | a_1 0.00 (0.02) a_2 0.00 (0.05) a_3 0.00 (0.12) | leak: a_F 0.50 (0.50) X01_F +0.00 | old: a_F 0.50 (0.50) X01_F +0.00 | top no | f_pm top mass max 0.979
+  [simple  31 | node 0.20 | env1.8 | base] a_S 0.00 (0.00) D0 +0.00 X05 +27.36 X01 +3.58 | a_1 0.00 (0.04) a_2 0.00 (0.05) a_3 0.00 (0.08) | leak: a_F 0.50 (0.50) X01_F +0.00 | old: a_F 0.50 (0.50) X01_F +0.00 | top no | f_pm top mass max 0.828
+  [simple  31 | node 0.35 | ext    | base] a_S 0.00 (0.00) D0 +0.00 X05 +53.16 X01 +6.04 | a_1 0.00 (0.01) a_2 0.00 (0.04) a_3 0.00 (0.02) | leak: a_F 0.00 (0.00) X01_F +37.92 | old: a_F 0.00 (0.00) X01_F +41.97 | top no | f_pm top mass max 1.000
+  [simple  31 | node 0.35 | env1.5 | base] a_S 0.00 (0.00) D0 +0.00 X05 +51.51 X01 +8.84 | a_1 0.00 (0.02) a_2 0.00 (0.01) a_3 0.00 (0.01) | leak: a_F 0.00 (0.00) X01_F +24.52 | old: a_F 0.00 (0.00) X01_F +34.35 | top no | f_pm top mass max 1.000
+  [simple  31 | node 0.35 | env1.8 | base] a_S 0.00 (0.00) D0 +0.00 X05 +51.65 X01 +6.85 | a_1 0.00 (0.02) a_2 0.00 (0.02) a_3 0.00 (0.01) | leak: a_F 0.00 (0.00) X01_F +19.50 | old: a_F 0.00 (0.00) X01_F +35.72 | top no | f_pm top mass max 0.766
+  [simple  31 | node 0.10 | ext     | base] posterior mean f_pm, clean quartiles: Q1 2.99 Q2 2.91 Q3 2.98
+  [simple  31 | node 0.20 | ext     | base] posterior mean f_pm, clean quartiles: Q1 2.83 Q2 2.11 Q3 2.65
+  [simple  31 | node 0.35 | ext     | base] posterior mean f_pm, clean quartiles: Q1 2.58 Q2 1.63 Q3 1.96
+  [simple 101 | node 0.10 | ext    | base] a_S 0.00 (0.03) D0 +0.00 X05 +19.71 X01 +1.61 | a_1 0.00 (0.05) a_2 0.00 (0.05) a_3 0.90 (0.75) | leak: a_F 0.50 (0.50) X01_F +0.00 | old: a_F 1.00 (1.00) X01_F +0.00 | top no | f_pm top mass max 0.972
+  [simple 101 | node 0.10 | env1.5 | base] a_S 0.20 (0.24) D0 +8.86 X05 +15.90 X01 +0.00 | a_1 0.10 (0.26) a_2 0.20 (0.20) a_3 1.00 (0.89) | leak: a_F 0.50 (0.50) X01_F +0.00 | old: a_F 1.00 (0.95) X01_F +0.00 | top no | f_pm top mass max 0.815
+  [simple 101 | node 0.10 | env1.8 | base] a_S 0.30 (0.27) D0 +6.85 X05 +15.97 X01 +0.00 | a_1 0.10 (0.21) a_2 0.00 (0.13) a_3 1.00 (0.93) | leak: a_F 0.50 (0.50) X01_F +0.00 | old: a_F 1.00 (0.99) X01_F +0.00 | top no | f_pm top mass max 0.985
+  [simple 101 | node 0.20 | ext    | base] a_S 0.00 (0.00) D0 +0.00 X05 +43.69 X01 +6.60 | a_1 0.00 (0.00) a_2 0.00 (0.02) a_3 0.10 (0.17) | leak: a_F 0.00 (0.16) X01_F +0.75 | old: a_F 0.50 (0.48) X01_F +0.00 | top no | f_pm top mass max 0.988
+  [simple 101 | node 0.20 | env1.5 | base] a_S 0.00 (0.07) D0 +0.00 X05 +36.81 X01 +0.52 | a_1 0.00 (0.10) a_2 0.00 (0.09) a_3 0.00 (0.18) | leak: a_F 0.50 (0.50) X01_F +0.00 | old: a_F 0.50 (0.50) X01_F +0.00 | top no | f_pm top mass max 0.801
+  [simple 101 | node 0.20 | env1.8 | base] a_S 0.00 (0.04) D0 +0.00 X05 +36.71 X01 +1.36 | a_1 0.20 (0.11) a_2 0.00 (0.05) a_3 0.30 (0.22) | leak: a_F 0.50 (0.50) X01_F +0.00 | old: a_F 0.50 (0.50) X01_F +0.00 | top no | f_pm top mass max 1.000
+  [simple 101 | node 0.35 | ext    | base] a_S 0.00 (0.00) D0 +0.00 X05 +67.39 X01 +14.73 | a_1 0.00 (0.00) a_2 0.00 (0.00) a_3 0.00 (0.02) | leak: a_F 0.00 (0.00) X01_F +52.39 | old: a_F 0.00 (0.00) X01_F +40.60 | top no | f_pm top mass max 0.995
+  [simple 101 | node 0.35 | env1.5 | base] a_S 0.00 (0.00) D0 +0.00 X05 +62.41 X01 +12.43 | a_1 0.00 (0.00) a_2 0.00 (0.00) a_3 0.00 (0.02) | leak: a_F 0.00 (0.00) X01_F +40.18 | old: a_F 0.00 (0.00) X01_F +36.19 | top no | f_pm top mass max 0.659
+  [simple 101 | node 0.35 | env1.8 | base] a_S 0.00 (0.00) D0 +0.00 X05 +62.22 X01 +12.96 | a_1 0.00 (0.00) a_2 0.00 (0.00) a_3 0.00 (0.02) | leak: a_F 0.00 (0.00) X01_F +40.27 | old: a_F 0.00 (0.00) X01_F +36.41 | top no | f_pm top mass max 0.877
+  [simple 101 | node 0.10 | ext     | base] posterior mean f_pm, clean quartiles: Q1 2.97 Q2 2.83 Q3 2.98
+  [simple 101 | node 0.20 | ext     | base] posterior mean f_pm, clean quartiles: Q1 2.99 Q2 2.45 Q3 2.87
+  [simple 101 | node 0.35 | ext     | base] posterior mean f_pm, clean quartiles: Q1 2.98 Q2 1.64 Q3 2.15
+  [BE      31 | node 0.10 | ext    | base] a_S 0.10 (0.17) D0 +3.47 X05 +6.02 X01 +0.00 | a_1 0.00 (0.21) a_2 0.10 (0.12) a_3 0.40 (0.51) | leak: a_F 0.50 (0.53) X01_F +0.00 | old: a_F 1.00 (1.00) X01_F +0.00 | top no | f_pm top mass max 0.995
+  [BE      31 | node 0.10 | env1.5 | base] a_S 0.30 (0.29) D0 +3.50 X05 +4.59 X01 +0.00 | a_1 0.50 (0.44) a_2 0.10 (0.07) a_3 0.60 (0.64) | leak: a_F 0.50 (0.52) X01_F +0.00 | old: a_F 1.00 (0.91) X01_F +0.00 | top no | f_pm top mass max 0.966
+  [BE      31 | node 0.10 | env1.8 | base] a_S 0.30 (0.29) D0 +3.56 X05 +4.31 X01 +0.00 | a_1 0.50 (0.42) a_2 0.10 (0.08) a_3 1.10 (0.77) | leak: a_F 0.50 (0.55) X01_F +0.00 | old: a_F 1.00 (0.97) X01_F +0.00 | top no | f_pm top mass max 0.996
+  [BE      31 | node 0.20 | ext    | base] a_S 0.00 (0.03) D0 +0.00 X05 +20.69 X01 +1.02 | a_1 0.00 (0.02) a_2 0.00 (0.05) a_3 0.10 (0.16) | leak: a_F 0.00 (0.00) X01_F +6.71 | old: a_F 0.50 (0.30) X01_F +0.00 | top no | f_pm top mass max 1.000
+  [BE      31 | node 0.20 | env1.5 | base] a_S 0.00 (0.00) D0 +0.00 X05 +18.66 X01 +5.75 | a_1 0.00 (0.03) a_2 0.00 (0.03) a_3 0.40 (0.24) | leak: a_F 0.50 (0.51) X01_F +0.00 | old: a_F 0.50 (0.51) X01_F +0.00 | top no | f_pm top mass max 0.979
+  [BE      31 | node 0.20 | env1.8 | base] a_S 0.00 (0.00) D0 +0.00 X05 +17.71 X01 +4.50 | a_1 0.00 (0.04) a_2 0.00 (0.04) a_3 0.00 (0.21) | leak: a_F 0.50 (0.51) X01_F +0.00 | old: a_F 0.50 (0.50) X01_F +0.00 | top no | f_pm top mass max 0.984
+  [BE      31 | node 0.35 | ext    | base] a_S 0.00 (0.00) D0 +0.00 X05 +35.45 X01 +4.98 | a_1 0.00 (0.00) a_2 0.00 (0.05) a_3 0.00 (0.06) | leak: a_F 0.00 (0.00) X01_F +32.84 | old: a_F 0.00 (0.00) X01_F +26.30 | top no | f_pm top mass max 1.000
+  [BE      31 | node 0.35 | env1.5 | base] a_S 0.00 (0.00) D0 +0.00 X05 +36.31 X01 +7.82 | a_1 0.00 (0.01) a_2 0.00 (0.04) a_3 0.00 (0.06) | leak: a_F 0.00 (0.00) X01_F +17.89 | old: a_F 0.00 (0.00) X01_F +19.86 | top no | f_pm top mass max 1.000
+  [BE      31 | node 0.35 | env1.8 | base] a_S 0.00 (0.00) D0 +0.00 X05 +35.55 X01 +7.74 | a_1 0.00 (0.01) a_2 0.00 (0.05) a_3 0.00 (0.03) | leak: a_F 0.00 (0.00) X01_F +17.81 | old: a_F 0.00 (0.00) X01_F +20.22 | top no | f_pm top mass max 0.766
+  [BE      31 | node 0.10 | ext     | base] posterior mean f_pm, clean quartiles: Q1 2.99 Q2 2.60 Q3 2.97
+  [BE      31 | node 0.20 | ext     | base] posterior mean f_pm, clean quartiles: Q1 2.84 Q2 2.06 Q3 2.65
+  [BE      31 | node 0.35 | ext     | base] posterior mean f_pm, clean quartiles: Q1 2.58 Q2 1.63 Q3 1.96
+  [BE     101 | node 0.10 | ext    | base] a_S 0.10 (0.11) D0 +1.40 X05 +14.74 X01 +0.00 | a_1 0.00 (0.10) a_2 0.30 (0.16) a_3 0.10 (0.58) | leak: a_F 0.50 (0.50) X01_F +0.00 | old: a_F 0.50 (0.53) X01_F +0.00 | top no | f_pm top mass max 0.999
+  [BE     101 | node 0.10 | env1.5 | base] a_S 0.30 (0.29) D0 +4.86 X05 +6.91 X01 +0.00 | a_1 0.20 (0.29) a_2 0.10 (0.12) a_3 0.40 (0.75) | leak: a_F 1.00 (0.98) X01_F +0.00 | old: a_F 1.00 (1.00) X01_F +0.00 | top no | f_pm top mass max 0.998
+  [BE     101 | node 0.10 | env1.8 | base] a_S 0.30 (0.27) D0 +4.82 X05 +8.71 X01 +0.00 | a_1 0.20 (0.23) a_2 0.00 (0.05) a_3 0.40 (0.69) | leak: a_F 1.00 (0.95) X01_F +0.00 | old: a_F 1.00 (1.00) X01_F +0.00 | top no | f_pm top mass max 0.980
+  [BE     101 | node 0.20 | ext    | base] a_S 0.00 (0.00) D0 +0.00 X05 +26.78 X01 +5.08 | a_1 0.00 (0.01) a_2 0.00 (0.02) a_3 0.10 (0.21) | leak: a_F 0.50 (0.48) X01_F +0.00 | old: a_F 0.50 (0.50) X01_F +0.00 | top no | f_pm top mass max 0.997
+  [BE     101 | node 0.20 | env1.5 | base] a_S 0.00 (0.00) D0 +0.00 X05 +21.49 X01 +3.40 | a_1 0.00 (0.09) a_2 0.00 (0.03) a_3 0.50 (0.32) | leak: a_F 0.50 (0.52) X01_F +0.00 | old: a_F 1.00 (0.89) X01_F +0.00 | top no | f_pm top mass max 0.990
+  [BE     101 | node 0.20 | env1.8 | base] a_S 0.00 (0.01) D0 +0.00 X05 +21.20 X01 +2.83 | a_1 0.20 (0.17) a_2 0.00 (0.01) a_3 0.30 (0.31) | leak: a_F 0.50 (0.50) X01_F +0.00 | old: a_F 1.00 (1.00) X01_F +0.00 | top no | f_pm top mass max 0.995
+  [BE     101 | node 0.35 | ext    | base] a_S 0.00 (0.00) D0 +0.00 X05 +43.19 X01 +11.68 | a_1 0.00 (0.00) a_2 0.00 (0.00) a_3 0.00 (0.04) | leak: a_F 0.00 (0.00) X01_F +32.32 | old: a_F 0.00 (0.00) X01_F +24.89 | top no | f_pm top mass max 0.995
+  [BE     101 | node 0.35 | env1.5 | base] a_S 0.00 (0.00) D0 +0.00 X05 +40.03 X01 +9.50 | a_1 0.00 (0.01) a_2 0.00 (0.00) a_3 0.00 (0.03) | leak: a_F 0.00 (0.00) X01_F +21.01 | old: a_F 0.00 (0.00) X01_F +25.13 | top no | f_pm top mass max 0.658
+  [BE     101 | node 0.35 | env1.8 | base] a_S 0.00 (0.00) D0 +0.00 X05 +40.13 X01 +9.07 | a_1 0.00 (0.02) a_2 0.00 (0.00) a_3 0.00 (0.03) | leak: a_F 0.00 (0.00) X01_F +22.55 | old: a_F 0.00 (0.00) X01_F +22.81 | top no | f_pm top mass max 0.877
+  [BE     101 | node 0.10 | ext     | base] posterior mean f_pm, clean quartiles: Q1 2.98 Q2 2.66 Q3 2.96
+  [BE     101 | node 0.20 | ext     | base] posterior mean f_pm, clean quartiles: Q1 2.99 Q2 2.45 Q3 2.87
+  [BE     101 | node 0.35 | ext     | base] posterior mean f_pm, clean quartiles: Q1 2.98 Q2 1.64 Q3 2.15
+  letter: unnamed
+  failing clauses at the 0.10 node:
+    DETECTION: clause 'a_S>=0.5' fails in 12 k at node 0.10 (e.g. simple 31 0.10 ext, simple 31 0.10 env1.5, simple 31 0.10 env1.8, simple 101 0.10 ext)
+    DETECTION: clause 'D0>=25' fails in 12 k at node 0.10 (e.g. simple 31 0.10 ext, simple 31 0.10 env1.5, simple 31 0.10 env1.8, simple 101 0.10 ext)
+    DETECTION: clause 'a_2>0' fails in 5 k at node 0.10 (e.g. simple 31 0.10 env1.5, simple 31 0.10 env1.8, simple 101 0.10 ext, simple 101 0.10 env1.8)
+    DETECTION: clause 'a_1>0' fails in 3 k at node 0.10 (e.g. simple 101 0.10 ext, BE 31 0.10 ext, BE 101 0.10 ext)
+    NULL: clause 'X01>=10' fails in 12 k at node 0.10 (e.g. simple 31 0.10 ext, simple 31 0.10 env1.5, simple 31 0.10 env1.8, simple 101 0.10 ext)
+    NULL: clause 'X01_F,leak>=10' fails in 12 k at node 0.10 (e.g. simple 31 0.10 ext, simple 31 0.10 env1.5, simple 31 0.10 env1.8, simple 101 0.10 ext)
+    NULL: clause 'X01_F,old>=10' fails in 12 k at node 0.10 (e.g. simple 31 0.10 ext, simple 31 0.10 env1.5, simple 31 0.10 env1.8, simple 101 0.10 ext)
+    LIMIT: clause 'X05>=10' fails in 7 k at node 0.10 (e.g. simple 31 0.10 env1.5, simple 31 0.10 env1.8, BE 31 0.10 ext, BE 31 0.10 env1.5)
+    SMALL-AMPLITUDE: clause 'D0>=10' fails in 12 k at node 0.10 (e.g. simple 31 0.10 ext, simple 31 0.10 env1.5, simple 31 0.10 env1.8, simple 101 0.10 ext)
+    SMALL-AMPLITUDE: clause 'X05>=10' fails in 7 k at node 0.10 (e.g. simple 31 0.10 env1.5, simple 31 0.10 env1.8, BE 31 0.10 ext, BE 31 0.10 env1.5)
+  edge rule (extended grid, f_pm top-node mass > 0.5): fires in 12 of 12 ext configurations (max 1.000); the grid would have to be extended before a letter is read
+
+| Gate | Result | Measured |
+|---|---|---|
+| R1 | PASS | 16/16 printed strings of data/stage11b_r1read.txt reproduced identically (M-DROP joint per quartile + joint, alpha_marg M-DROP and M-STD, Q-alone ladder); simple 31: joint -22.12 alpha_marg 0.036; simple 101: joint -34.48 alpha_marg 0.000; BE 31: joint -12.65 alpha_marg 0.027; BE 101: joint -26.54 alpha_marg 0.001 |
+| R2 | PASS | 12/12 ladder lines of data/stage11h_fcompladder.txt reproduced identically by this reader's lnZ paths (8 full-sample lines photow3+photow incl. the marginal, 4 stratified per-node lines); imported amarg_dn alone: 8/8 |
+| R3 | PASS | letter unnamed; at node 0.10 the LIMIT conjunction fails in 7 of 12 k, clause 'X05>=10' in 7 (e.g. simple 31 env1.5) |
+| R4 | PASS | identity resample (each of 14071 pairs once): histogram == loader data_2d: True; max|lnL - cube| over 4 x 43200 cells (a2id) = 4.37e-11 (bar 1e-9) |
+| R5 | PASS | cube rebuilt from stored log-probabilities x data histogram, a2id, 4 files: max|diff| = 0.00e+00 (bar 1e-9) |
+| R6 | PASS | stand-in full sample a2id, simple, draw 31 fit 101, truth and fit at companions 0.20, extended grid, 100 mocks: mean preferred amplitude 0.010 (alpha=0) vs 0.550 (alpha=0.5) |
+| R7 | PASS | strata lnL tables rebuilt from the stored log-probabilities x the per-quartile data histograms, every quartile, 4 cells (b2id): max|diff| 9i 9.09e-12, 9j 1.09e-11 (bar 1e-9); reader's quartile histograms vs the tables' D2: max|diff| 0.0e+00 |
+| R8 | PASS | identity resample (each pair once) through the bootstrap's strata + full-sample path: 36/36 printed k-lines (a_S, D0, X05, X01, a_1..a_3, a_F, X01_F, top) identical to the data read, config calcs/dr4_t3_cfg_identity.json |
+| R9 | PASS | noise-free self-fit (expected counts of the truth cell, same realization, companions 0.20, extended grid): a_S at truth alpha in 20/20; co-read at companions 0.10/0.35: 40/40 |
+| R10 | PASS | sum of the four quartile histograms of t3_strata(t3_load()) == data_2d bin by bin, exactly: True; reader's per-pair quartiles == t3_strata masks: True; reader's quartile histograms == t3_strata D2: True |
+
+Commands: py -X utf8 calcs/dr4_t3_read.py gates (this file); letters: py -X utf8 calcs/dr4_t3_read.py letters [--config C.json]; bootstrap: ... bootstrap [--config C.json]; mocks: ... mocks [--config C.json]
+protected committed outputs untouched (mtime): ('data/stage11b_r1read.txt', 'data/stage11h_fcompladder.txt')
