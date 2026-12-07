@@ -42,8 +42,8 @@ default the first), 'truth_fpm' (override of the truth f_pm node),
 cell is their best fit, carried onto the generating tables by node value).
 Mocks (Section 11): every quartile drawn per separation bin with the real
 counts from the generating realization's strata log-probabilities at the
-truth cell; full sample = sum of the quartiles; read with the other
-realization under every option, law, node and convention by decide().
+truth cell; full sample = sum of the quartiles; read with both
+realizations under every option, law, node and convention by decide().
 When an option lacks registered-grade full-sample tables, DETECTION and
 NULL counts are upper bounds and LIMIT/SMALL-AMPLITUDE are bracketed.
 
@@ -477,23 +477,26 @@ def run_letters(cfg, verbose=True):
                     mq = fpm_mean_strata(ALL[None], fi, cfg['clean'],
                                          CV['ext'], fpm)
                     vals = [float(mq[q][0]) for q in cfg['clean']]
-                    FPM_MEANS.append(vals)
+                    FPM_MEANS.append(((law, seed, node, 'ext', opt),
+                                      float(np.mean(vals))))
                     if verbose:
                         P(f"  [{law:<6} {seed:>3} | node {node:.2f} | ext    "
                           f" | {opt}] posterior mean f_pm, clean quartiles: "
                           + ' '.join(f'Q{q+1} {v:.2f}' for q, v in
-                                     zip(cfg['clean'], vals)))
+                                     zip(cfg['clean'], vals))
+                          + f" | mean {float(np.mean(vals)):.2f}")
     let, holds = decide(per_k)
     return let[0], holds, per_k, edge
 
 FPM_MEANS = []
 
 def fpm_switch_line():
-    x = float(np.mean(np.array(FPM_MEANS)))
-    return (f"mean posterior f_pm, clean quartiles, all extended-grid "
-            f"configurations: {x:.2f} -> reach gates read from the "
-            f"{'FIRST' if x < FPM_SWITCH else 'SECOND'} set (threshold "
-            f"{FPM_SWITCH:.1f}; FIRST below, SECOND at or above)")
+    k, x = max(FPM_MEANS, key=lambda t: t[1])
+    return (f"largest clean-quartile mean of posterior f_pm over the "
+            f"extended-grid configurations: {x:.2f} (k = {k[0]} {k[1]} "
+            f"node {k[2]:.2f} {k[3]} {k[4]}) -> second-set reach gates "
+            f"apply as well: {'yes' if x >= FPM_SWITCH else 'no'} "
+            f"(threshold {FPM_SWITCH:.1f})")
 
 def explain(per_k, node=None, maxk=4):
     """for each letter: the clauses that fail, with the k where they do"""
@@ -706,7 +709,7 @@ MOCK_FCOMPS = [0.10, 0.20, 0.35]
 MOCK_EXTRA = [(0.0, 0.50)]
 GATE_SPEC = {      # letter: (reach truths alpha, false-letter truths alpha)
     'DETECTION': ([1.0], [0.0]),
-    'NULL': ([0.0], [0.2, 0.5]),
+    'NULL': ([0.0], [0.1, 0.2, 0.5]),
     'LIMIT': ([0.0, 0.1, 0.2], [0.5, 1.0])}
 COLS = ('DET_L', 'DET_U', 'NULL', 'LIMIT', 'SMALL-AMPLITUDE', 'unnamed')
 
@@ -848,16 +851,18 @@ def node_clauses(per_k, L):
             d[nm] = v if nm not in d else (d[nm] & v)
     return out
 
-def read_mock(cfg, ctx, Hq, sf, complete):
+def read_mock(cfg, ctx, Hq, complete):
     """read one batch of mock skies (Hq: every quartile) with the tables
-    of realization sf under every option, law, node and convention ->
+    of BOTH realizations (as the data are read) under every option, law,
+    node and convention; the conjunction runs over all of them ->
     (lo, hi, why); why = {letter: node_clauses} for DETECTION (LOWER)
     and LIMIT"""
     clean = cfg['clean']
     Hfull = sum(Hq.values())
     per_k, waive = {}, {}
     for opt in cfg['options']:
-        for law_f in cfg['laws']:
+      for law_f in cfg['laws']:
+        for sf in cfg['seeds']:
             R = ctx[(opt, law_f, sf)]
             Ab = strata_from_hist({q: Hq[q] for q in clean}, R['mats'],
                                   R['shp'])
@@ -947,8 +952,9 @@ def run_mocks(cfg, nmock):
     comp = {o: full_complete(cfg, o) for o in opts}
     complete = all(ok for ok, _ in comp.values())
     P(f"mock seed {MOCK_SEED}; {nmock} mocks per truth and generating law "
-      f"({halves[0]} drawn from seed {s0} and read with {s1}, {halves[1]} "
-      f"drawn from {s1} and read with {s0}); generated under option "
+      f"({halves[0]} drawn from seed {s0}, {halves[1]} drawn from {s1}; "
+      f"each read with the tables of BOTH realizations, conjunction over "
+      f"both, as the data); generated under option "
       f"'{gen}', read under every option {opts}, both laws, nodes "
       f"{cfg['nodes']}, conventions ext/env1.5/env1.8; no bootstrap")
     if cfg.get('truth_fpm') is not None:
@@ -1036,7 +1042,7 @@ def run_mocks(cfg, nmock):
                 if not lost:
                     assert np.all(Hfull.reshape(nh, nsb, -1).sum(axis=2)
                                   == tot_data), 'mock pair count'
-                lo, hi, wy = read_mock(cfg, ctx, Hq, sf, complete)
+                lo, hi, wy = read_mock(cfg, ctx, Hq, complete)
                 los.append(lo); his.append(hi); whys.append(wy)
                 # medians: truth node, extended grid, first option, the
                 # generating law read with the other realization
@@ -1074,7 +1080,7 @@ def run_mocks(cfg, nmock):
     sfx = '' if complete else 's'
     for law_g in cfg['laws']:
         P('')
-        P(f"generated with law {law_g} (read with both laws); of {nmock} "
+        P(f"generated with law {law_g} (read with both laws and both realizations); of {nmock} "
           f"mocks per truth:")
         P(f'| alpha | f_comp | DETECTION LOWER/UPPER{" (s)" if sfx else ""}'
           ' | NULL | LIMIT | SMALL-AMPL. | unnamed | median a_S | '

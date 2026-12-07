@@ -1,0 +1,9 @@
+DR4 Test 3: the two-epoch wobble model against fitted Kepler orbits
+companions: 174577 (a_in < 130 AU, P > 0.05 yr); windows 2.83 yr at 0 and 5.28 yr at DT = 1.43 yr, 241 samples each
+model: C(DT=0) = 0.9248, C(DT=1.43) = 0.7314
+E1 circular orbits: summed squared slope / model, EDR3 window 0.9979, DR4 window 0.9978 (bar 1%); C = 0.7329 against the model's 0.7314 (bar 0.005) -> PASS
+uniform e in 0..0.9: summed squared slope / circular model, EDR3 window 0.8855, DR4 window 0.8806; C = 0.7298; shift of C in units of the shift from DT = 0 to 1.43: -0.0085; quadratic scaling of 23.4 / 26.2 units: 0.00 / 0.00 units
+f(e) = 2e, capped at 0.95: summed squared slope / circular model, EDR3 window 0.7738, DR4 window 0.7664; C = 0.7281; shift of C in units of the shift from DT = 0 to 1.43: -0.0170; quadratic scaling of 23.4 / 26.2 units: 0.01 / 0.01 units
+Reading: the amplitude ratios act like the wobble-scale parameter of the
+fit (grid 0.7, 1.0, 1.4); the shift of C is the part no fitted parameter
+absorbs.  The quadratic scaling is an order of magnitude.

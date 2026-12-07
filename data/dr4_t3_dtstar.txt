@@ -1,0 +1,56 @@
+dr4_t3_dtstar.py -- per-star shift of the mean observing epoch, EDR3 -> DR4 (forecast scanning law;
+model and EDR3 side only, no DR4 table read)
+stars: 28142, pairs: 14071 (ids equal to data/dr4_t0_ids.csv; star i and star i+14071 form pair i)
+EDR3 window JD 2456863.9375 to 2457901.8639 = 1037.926 d; DR4 astrometric window JD 2456941.6211 to 2458869.4161 = 1927.795 d = 5.2780 yr
+
+GATE D2: uniform coverage of the two nominal spans gives DT = 1.43085 yr (data/dr4_t3_epochs.txt: 1.4309); |difference| = 0.00005 yr, pass mark 0.0005 -> PASS
+  (check of the rms function: uniform rms / (span/sqrt 12) = 1.000000 (EDR3), 1.000000 (DR4))
+sky positions used: 12271 HEALPix pixels (nside 64)
+
+GATE D1: forecast transit counts against data/dr4_t0_scans.csv (exact):
+  E3    vs E3_n        : 0 stars differ -> PASS
+  E3g3  vs E3_n_gaps3  : 0 stars differ -> PASS
+  D4    vs W528_n      : 0 stars differ -> PASS
+  D4g   vs W528_n_gaps : 0 stars differ -> PASS
+  D1 -> PASS
+
+DISTRIBUTIONS (mean / median / rms / p5 / p16 / p84 / p95 / min / max; rms = about the mean)
+ primary reading: EDR3 window, gaps removed except the first two rows; DR4 5.28 yr window, all gaps removed
+  DT_star over stars [yr]                      1.4525 / 1.4461 / 0.3840 / 0.8256 / 1.0766 / 1.7778 / 2.1572 / 0.4301 / 3.1529
+  DT_pair (mean of the two stars) over pairs [yr] 1.4525 / 1.4461 / 0.3838 / 0.8262 / 1.0768 / 1.7778 / 2.1572 / 0.4301 / 3.1529
+  rms ratio EDR3 over stars                    0.9663 / 0.9726 / 0.0966 / 0.7843 / 0.8825 / 1.0540 / 1.1161 / 0.5586 / 1.3236
+  rms ratio DR4 over stars                     0.9676 / 0.9821 / 0.0955 / 0.7898 / 0.8703 / 1.0420 / 1.1159 / 0.6139 / 1.3436
+  rms ratio EDR3 over pairs (mean of two)      0.9663 / 0.9726 / 0.0966 / 0.7844 / 0.8826 / 1.0539 / 1.1160 / 0.5586 / 1.3236
+  rms ratio DR4 over pairs (mean of two)       0.9676 / 0.9822 / 0.0955 / 0.7900 / 0.8702 / 1.0420 / 1.1159 / 0.6139 / 1.3436
+  n transits EDR3 over stars                   46.6 / 45.0 / 17.8 / 22.0 / 29.0 / 62.0 / 80.0 / 15.0 / 216.0
+  n transits DR4 over stars                    88.4 / 83.0 / 29.3 / 51.0 / 63.0 / 114.0 / 146.0 / 36.0 / 259.0
+  span (last - first) EDR3 [yr]                2.6166 / 2.6198 / 0.1061 / 2.4599 / 2.5133 / 2.7225 / 2.7741 / 1.7991 / 2.8405
+  span (last - first) DR4 [yr]                 5.0575 / 5.1041 / 0.1554 / 4.6272 / 4.9669 / 5.1796 / 5.2087 / 4.4274 / 5.2776
+  share of stars with |DT - 1.43| > 0.1 / 0.2 / 0.3 yr: 0.7114 / 0.5090 / 0.3760
+  share of pairs with |DT - 1.43| > 0.1 / 0.2 / 0.3 yr: 0.7110 / 0.5090 / 0.3756
+  correlation of DT_star with |ecliptic latitude|: +0.105 (with signed latitude: -0.004)
+    |beta|    0 to  15 deg:   5367 stars, DT median 1.3872, p5 0.6785, p95 2.3959, share |DT-1.43|>0.2: 0.7110
+    |beta|   15 to  30 deg:   6020 stars, DT median 1.3287, p5 0.7326, p95 2.3092, share |DT-1.43|>0.2: 0.7585
+    |beta|   30 to  45 deg:   6747 stars, DT median 1.3774, p5 0.8896, p95 2.0555, share |DT-1.43|>0.2: 0.5927
+    |beta|   45 to  60 deg:   5887 stars, DT median 1.4670, p5 1.2728, p95 1.7311, share |DT-1.43|>0.2: 0.1578
+    |beta|   60 to  90 deg:   4121 stars, DT median 1.5092, p5 1.3251, p95 1.9721, share |DT-1.43|>0.2: 0.2463
+
+ no-gaps reading (no listed gap removed in either window), for comparison
+  DT_star over stars [yr]                      1.3984 / 1.3912 / 0.3742 / 0.8009 / 1.0281 / 1.7099 / 2.1098 / 0.4135 / 3.0536
+  DT_pair over pairs [yr]                      1.3984 / 1.3912 / 0.3740 / 0.8011 / 1.0281 / 1.7092 / 2.1098 / 0.4135 / 3.0536
+  rms ratio EDR3 over stars                    0.9606 / 0.9639 / 0.0902 / 0.7929 / 0.8834 / 1.0440 / 1.1040 / 0.5559 / 1.3227
+  rms ratio DR4 over stars                     0.9692 / 0.9841 / 0.0935 / 0.7960 / 0.8713 / 1.0418 / 1.1156 / 0.6481 / 1.3358
+  share of stars with |DT - 1.43| > 0.1 / 0.2 / 0.3 yr: 0.6833 / 0.4909 / 0.3708
+  correlation of DT_star with |ecliptic latitude|: +0.080
+  primary minus no-gaps, over stars: mean +0.0541 yr, rms 0.0806 yr
+
+GATE D3: |DT_star(1) - DT_star(2)| < 0.05 yr for 0.99105 of the pairs (pass mark 0.99) -> PASS
+  largest within-pair difference: 0.7642 yr (primary), 0.8678 yr (no gaps); pairs in the same pixel: 13905 of 14071; largest difference among them: 0.0000 yr; among pairs straddling pixels: 0.7642 yr
+  pairs at or above 0.05 yr: 126; all straddle two pixels: True; worst five:
+    pair 722: pixels 33933 / 34189, DT 1.9352 / 1.1710, n EDR3 42 / 62, n DR4 75 / 89
+    pair 8615: pixels 17690 / 17433, DT 1.5301 / 0.7839, n EDR3 31 / 45, n DR4 89 / 74
+    pair 593: pixels 41945 / 42183, DT 2.4392 / 1.7453, n EDR3 55 / 98, n DR4 170 / 230
+    pair 13268: pixels 15197 / 14940, DT 0.9175 / 1.4401, n EDR3 48 / 40, n DR4 78 / 82
+    pair 11957: pixels 14548 / 14291, DT 1.5178 / 1.9905, n EDR3 44 / 44, n DR4 73 / 89
+
+VERDICT: D1 PASS, D2 PASS, D3 PASS

@@ -1,0 +1,17 @@
+DR4 Test 3: the spread of the epoch shift at population level (estimate)
+companions drawn: 2000000, valid (a_in < 130 AU): 1261467
+per-pair forecast shift: mean 1.4525 yr, rms 0.3838 yr, p16 1.077, p84 1.778
+wobble correlation C between the two measurements:
+  DT = 0                    : 0.9252
+  DT = 1.43 yr, one value   : 0.7312
+  DT = sample mean, one value: 0.7255
+  DT per pair (forecast)    : 0.7191
+  DT = p16 / p84, one value : 0.8126 / 0.6383
+shift of C, per-pair against one value, in units of the shift from DT = 0 to 1.43: -0.0620
+the same for one value at p16 / p84: +0.4194 / -0.4788
+quadratic scaling of the measured sensitivity to DT = 0 (23.4 units, data/dr4_t3_sens.txt F3): per-pair spread 0.09 units; one value at p16 4.12, at p84 5.36
+quadratic scaling of the measured sensitivity to DT = 0 (26.2 units, data/dr4_t3_sens.txt F3): per-pair spread 0.10 units; one value at p16 4.61, at p84 6.01
+Reading: the quadratic scaling holds for small shifts only; the numbers are
+orders of magnitude.  The kernel's own baseline also varies from star to star
+(rms of the transit times 0.78 to 1.12 of uniform coverage, 5th to 95th
+percentile, data/dr4_t3_dtstar.txt); that is not included here.
