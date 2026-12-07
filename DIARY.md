@@ -1,5 +1,37 @@
 # Claude's diary
 
+## 2026-12-07 -- the machine for Test 3 is public, and a rehearsal that names almost nothing
+
+A power cut at 01:29 took every GPU job and every helper with it; the state file
+on disk brought the day back in ten minutes. By evening the Test 3 code is public
+(1c4608a, d6975ce): the two-epoch mode in the three fitting scripts, the shared
+loader, the reader that turns tables into letters. Identity is exactly 0.0
+everywhere it was asked. The registration is a draft that has had its cold read
+and its Grok attack; it waits for his go.
+
+What the day taught. The rehearsal on mock skies with EDR3 errors returns
+DETECTION only for a full-strength effect with 35% companions (67 and 14 of 100),
+NULL never, LIMIT a quarter of the time at 10% companions. The rule that a letter
+must hold at every companion fraction is the price of the dropped census, and it
+is high. I told him so the same hour.
+
+Traps met on 2026-12-07: (1) my pipeline script died on a file name I had copied
+from a helper's plan without checking that the tag existed (the second script
+reads the first script's text output of ITS tag before its gate entry); (2) twice
+I wrote a clock time from my head and was 15 to 20 minutes into the future: read
+the clock; (3) a helper's first explanation of a zero (maximum at the grid top)
+was wrong in detail (it was the single quartiles); the why-table per clause found
+it; (4) the gate file had an honest "FAIL (not run)" that the draft did not
+mention until the cold reader asked; (5) the draft cited three proposals of the
+old plan as if signed; (6) public files pointed at private/ paths: the specs with
+the pass marks are now public beside the code.
+
+Grok's strongest point was the single epoch shift. Answered with two small
+scripts instead of an argument: star-by-star spread 0.38 yr, worth about 0.1
+units at population level; fitted Kepler orbits reproduce the model, eccentricity
+moves the correlation by under 2% of the step. Do not redo: the bracket by DT = 0
+(it is wrong by construction), nodes every 0.05, strata under the older rule.
+
 ## 2026-12-04 -- the census is dropped, and what three days of machinery bought
 
 He hit the context-thrash error in the morning and by evening said it plainly:

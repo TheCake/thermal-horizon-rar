@@ -9,33 +9,33 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-04 19:25 UTC = 20:25 CET)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-07 20:35 UTC = 21:35 CET)
 
-- Gaia DR4 is out since 2026-12-02 11:00 UTC. The plan made public before it: DR4.md
-  §9A (commit 84f9de6; anomaly-real 35, mechanism 8; Zenodo 24745744). **No DR4 table
-  has been queried, row counts included.**
-- **Decided by the author on 12-04 (evening) and public: DR4.md §9B (commit 5f07a5c,
-  alone, pushed 20:22 CET).** Test 0 = POWER-FAIL (census dropped, said to be a failure
-  of the plan); Test 3 is read in the middle column of the table DR4.md L891-898, every
-  letter holding at companion fractions 0.10 to 0.35; no DR4 table before the
-  registrations of Tests 3 and 4 are public.
-- NEXT (critical path, nothing else): (1) Test 3 code on EDR3 only, helper block A then
-  B, with the identity regression; (2) mock gates and power forecast; (3) registration
-  of Tests 3 and 4 (one cold read, one Grok attack), committed alone, pushed; (4) pull
-  A (match, errors, quality, solution type), gates again; (5) pull B (proper motions),
-  fits (11 GPU h minimum set), letter; (6) publication with job ids. Start from
-  private/t3_prep/T3_RULINGS.md, then T3_SKELETON.md sections C, D, E by Grep.
-- Told to the author: first DR4 reading 12-08 to 12-10; likeliest outcome a sharper
-  ladder; a detection most likely pays +6 (to verify before it is written anywhere:
-  can Test 4 "support" fire on the frozen sample? DR4.md 9A.4, L866-889).
-- PARKED, uncommitted, off the path: emulator block 3 calcs/dr4_t0_orbit.py (40 of 41
-  checks, 19a fails; unfinished third version under private/scratch_backup_2026-12-04/),
-  six guard edits in calcs/dr4_t0_accel.py, drafts of dated additions to the two
-  reading records (same backup folder, b3/add_*_1204*). Papers: P1 0.21, P2 0.14;
-  MNRAS waits on the author's list.
-- Token thrift (author, 12-04): about two days of weekly budget left. One fresh session
-  per work block, opened with "continue from NOW"; helpers get an explicit cheaper
-  `model` (opus for code and drafting, sonnet for reads); mechanical checks by script.
+- Gaia DR4 is out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35,
+  mechanism 8) and §9B (5f07a5c: Test 0 = POWER-FAIL, census dropped, no DR4 table
+  before the registrations of Tests 3 and 4 are public). **No DR4 table has been
+  queried, row counts included.**
+- Public since 12-07 (1c4608a, d6975ce): the Test 3 code and its checks. Two-epoch mode
+  (T3MODE=two) in calcs/stage7j_marginal.py, stage9i_finealpha.py, stage9j_stdext.py;
+  loader calcs/dr4_t3_loader.py; reader calcs/dr4_t3_read.py; gate files
+  data/dr4_t3_gates_{A,B,R}.txt (identity 0.0 everywhere; one "FAIL (not run)" line
+  kept in A, its twin A5o passes); specs calcs/dr4_t3_spec_*.md.
+- The registration is a DRAFT: private/t3_prep/REG_T3T4_draft.md (to become
+  PREREG-DR4-T3T4.md), after one cold read and one Grok attack (rulings in
+  REVIEW-GROK-2026-12-07-T3T4.md, local). **It is committed and pushed only after the
+  author's go on a plain summary.**
+- STATE AND NEXT STEPS: private/t3_prep/STATE.md (top blocks first). In short: A2c seed
+  101 line; rehearsal forecasts on the tables made overnight (tags fcn, fc0, fc1, id20;
+  calcs/dr4_t3_cfg_forecast*.json); summary to the author, go, registration public;
+  then builder for pulled rows + regression on EDR3 + the anchor 1.078; pull A; binding
+  mock gates on real DR4 errors; pull B; fits per rho option; letter; job ids.
+- Told to the author: with EDR3-size errors the rehearsal vetoes every letter on reach;
+  likeliest DR4 outcome = numbers and a sharper ladder, no letter; a detection pays +6
+  at most (Test 4 cannot "support" on the frozen sample).
+- PARKED, uncommitted: calcs/dr4_t0_orbit.py, guard edits in calcs/dr4_t0_accel.py,
+  record additions (private/scratch_backup_2026-12-04/). Papers: P1 0.21, P2 0.14. For
+  the author's Paper 1 list: its clean-strata numbers were made with the ceiling
+  constant 1.4142 (code has 2.0 since 662e4af; PREREG-FIX2223.md A8).
 
 ## What binds (quote DR4.md, never paraphrase it from memory)
 
