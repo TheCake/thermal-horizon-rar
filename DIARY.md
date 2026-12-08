@@ -1,5 +1,40 @@
 # Claude's diary
 
+## 2026-12-08 (night) -- the plug for DR4 rows is built, and the rehearsal leaves the letters in the box
+
+Overnight the second-seed identity run came back at 0.0 (6b1c862), the EDR3 baseline
+tables in today's code finished, and a helper built the piece that was still owed
+before any DR4 fit: calcs/dr4_t3_build.py, which turns pulled rows into the loader's
+arrays. On the EDR3 catalogue dressed in the pull format every array hashes the same
+(73 of 73), the anchor 1.0784 (1.052-1.103) comes out line for line, the fitters
+reproduce the identity point through it, and they run with 7 pairs removed
+(acf7801; data/dr4_t3_gates_C.txt, 24 pass, 1 fail kept).
+
+The rehearsal on tables of the DR4 configuration (EDR3 errors / 2.7) is the news:
+every letter is still vetoed on reach. DETECTION 62 and 8 of 100 at full strength
+with 35% companions, none at 10% or 20%; LIMIT 35 and 38; NULL none; no false
+letter. Sharper proper motions are not the bottleneck. A letter must hold at every
+node of the companion ladder, and a full-strength effect with 10% companions reads
+as less than half strength once 35% are assumed. Test 3 will most likely print
+numbers and no letter. The draft says so in its Section 11; he decides with that
+in front of him.
+
+Traps of the night.
+- A pass mark that names a stored file is only as good as my knowledge of what is
+  in the file: data/stage4q_perspective.txt holds two scripts' outputs. C5 stays
+  FAIL, C5b is the comparison I meant. Look inside the reference before the spec.
+- I had specified "tables without data" for the pull-A stage while the registration
+  needs those tables FITTED to EDR3 velocities (second set of truths). Found by
+  asking what the binding step will actually read. Now a marked stand-in
+  (T3_VEL=edr3, tags ev*), and the no-data path is gone.
+- A test at the identity point cannot see a stale sample mask. The run with 7 pairs
+  removed (C10) is the one that could.
+- Clock: twice more the time I was about to write was minutes ahead. Read it.
+
+Do not redo: the forecasts (data/dr4_t3_read_forecast*_mocks.txt), block C, the
+EDR3 read on the extended grid (no letter, inflation at most 3.36 against 5.0).
+The fork is his: go as drafted (numbers, almost surely no letter), or not.
+
 ## 2026-12-07 -- the machine for Test 3 is public, and a rehearsal that names almost nothing
 
 A power cut at 01:29 took every GPU job and every helper with it; the state file

@@ -9,29 +9,29 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-07 20:35 UTC = 21:35 CET)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-08 02:48 UTC = 03:48 CET)
 
 - Gaia DR4 is out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35,
   mechanism 8) and §9B (5f07a5c: Test 0 = POWER-FAIL, census dropped, no DR4 table
   before the registrations of Tests 3 and 4 are public). **No DR4 table has been
   queried, row counts included.**
-- Public since 12-07 (1c4608a, d6975ce): the Test 3 code and its checks. Two-epoch mode
+- Public (1c4608a, d6975ce, 6b1c862, acf7801): all Test 3 code and checks. Two-epoch mode
   (T3MODE=two) in calcs/stage7j_marginal.py, stage9i_finealpha.py, stage9j_stdext.py;
-  loader calcs/dr4_t3_loader.py; reader calcs/dr4_t3_read.py; gate files
-  data/dr4_t3_gates_{A,B,R}.txt (identity 0.0 everywhere; one "FAIL (not run)" line
-  kept in A, its twin A5o passes); specs calcs/dr4_t3_spec_*.md.
-- The registration is a DRAFT: private/t3_prep/REG_T3T4_draft.md (to become
-  PREREG-DR4-T3T4.md), after one cold read and one Grok attack (rulings in
-  REVIEW-GROK-2026-12-07-T3T4.md, local). **It is committed and pushed only after the
-  author's go on a plain summary.**
-- STATE AND NEXT STEPS: private/t3_prep/STATE.md (top blocks first). In short: A2c seed
-  101 line; rehearsal forecasts on the tables made overnight (tags fcn, fc0, fc1, id20;
-  calcs/dr4_t3_cfg_forecast*.json); summary to the author, go, registration public;
-  then builder for pulled rows + regression on EDR3 + the anchor 1.078; pull A; binding
-  mock gates on real DR4 errors; pull B; fits per rho option; letter; job ids.
-- Told to the author: with EDR3-size errors the rehearsal vetoes every letter on reach;
-  likeliest DR4 outcome = numbers and a sharper ladder, no letter; a detection pays +6
-  at most (Test 4 cannot "support" on the frozen sample).
+  loader calcs/dr4_t3_loader.py; builder for pulled rows calcs/dr4_t3_build.py (T3_SRC=dr4,
+  T3_PULLDIR; T3_VEL=edr3 = marked stand-in for mock tables, tags `ev*`); reader
+  calcs/dr4_t3_read.py; gates data/dr4_t3_gates_{A,B,C,R}.txt (identity 0.0; FAIL lines
+  kept on purpose: A5 not run x2, A8 in block c10, C5); specs calcs/dr4_t3_spec_*.md.
+- The registration is a DRAFT, complete but for `[DATE]`: private/t3_prep/REG_T3T4_draft.md
+  (to become PREREG-DR4-T3T4.md). **It is committed alone and pushed only after the
+  author's go; the plain summary with that question was sent in the night of 12-08.**
+- Rehearsal at DR4-like errors (EDR3/2.7; data/dr4_t3_read_forecast*_mocks.txt): every
+  letter vetoed on reach (DETECTION 62 / 8 of 100, LIMIT 35 / 38, NULL 0; no false
+  letter). Likeliest outcome of Test 3: numbers for 108 configurations, no letter, no
+  credence move. The draft says so in its Section 11.
+- AFTER THE GO (private/t3_prep/STATE.md, top block): rename, date, qreg.py, commit alone,
+  push; pull A (ADQL in the builder); tables with real errors (T3_SRC=dr4 T3_VEL=edr3);
+  both mock sets = the binding gates; forecast commit; pull B; fits; reader; letter or
+  none; publication with job ids.
 - PARKED, uncommitted: calcs/dr4_t0_orbit.py, guard edits in calcs/dr4_t0_accel.py,
   record additions (private/scratch_backup_2026-12-04/). Papers: P1 0.21, P2 0.14. For
   the author's Paper 1 list: its clean-strata numbers were made with the ceiling
