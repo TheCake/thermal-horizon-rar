@@ -22,7 +22,8 @@ invariants (live recompute vs stage-of-record):
 DR4 inputs (separate manifest -> data/MANIFEST-DR4.sha256):
   [dr4_t0_ids.csv (reg S1) ] live = 1d06e423bdb6e121e442bb53fd36d18db19c8cb8f5579b71bbdce46a9af97ac5  record = 1d06e423bdb6e121e442bb53fd36d18db19c8cb8f5579b71bbdce46a9af97ac5  -> PASS
   [pullA.vot (job log)     ] live = 953b8eca22a1732dd283fbd30a0c71160b865b2262e2efea414f5c6fbc3ae989  record = 953b8eca22a1732dd283fbd30a0c71160b865b2262e2efea414f5c6fbc3ae989  -> PASS
+  [pullB.vot (job log)     ] live = a5de0087ac68e6ecea2a0417372c0e1eb3bccc9c014e9fd1b1ebeba0edf974db  record = a5de0087ac68e6ecea2a0417372c0e1eb3bccc9c014e9fd1b1ebeba0edf974db  -> PASS
 
 ==> 9H VERDICT: DATA-VERIFIED - 15 invariants match their stage-of-record values; 15 manifest entries written.  Any future input drift is one re-run away from detection.
-    DR4 inputs of Test 3: 2 checks match (registration Section 1, archive job record); 2 entries in data/MANIFEST-DR4.sha256.
+    DR4 inputs of Test 3: 3 checks match (registration Section 1, archive job record); 3 entries in data/MANIFEST-DR4.sha256.
     NO credence movement (pre-stated).

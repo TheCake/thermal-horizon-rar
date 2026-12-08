@@ -1296,5 +1296,343 @@
    "astrometric_duplicate_source_id",
    "raw_g_mean_mag"
   ]
+ },
+ {
+  "name": "pullB_part_3000_000",
+  "query": "SELECT u.star, a.source_id, a.pmra, a.pmdec, a.parallax\nFROM TAP_UPLOAD.t3cp AS u\nJOIN gaiadr4.all_source_astrometry AS a ON a.source_id = u.source_id\nWHERE a.astro_pipeline = 3",
+  "tap": "https://gea.esac.esa.int/tap-server/tap",
+  "upload_file": "data/dr4_t3_pull/parts/up_pullB_3000_000.csv",
+  "upload_table": "t3cp",
+  "upload_rows": 3000,
+  "upload_columns": [
+   "star",
+   "source_id"
+  ],
+  "upload_csv_sha256": "e927e4f033edcca28cf5caacabdddef73b2784fb77936e8a37fed3794626c7d9",
+  "submitted_utc": "2026-12-08 14:58:07",
+  "job_url": "https://gea.esac.esa.int/tap-server/tap/async/c77dc297-f317-11f1-9646-bc97e148b76b-O",
+  "job_id": "c77dc297-f317-11f1-9646-bc97e148b76b-O",
+  "phase": "COMPLETED",
+  "creation_time": "2026-12-08T14:58:08.190Z",
+  "start_time": "2026-12-08T14:58:08.705Z",
+  "end_time": "2026-12-08T14:58:17.875Z",
+  "wall_s": 13.2,
+  "result_file": "data/dr4_t3_pull/parts/pullB_3000_000.vot",
+  "result_sha256": "206bbd0d1f2090d0cb1bef01555e9493f1da49152b91c5ea3282db6e80d03795",
+  "result_rows": 3000,
+  "result_columns": [
+   "star",
+   "SOURCE_ID",
+   "pmra",
+   "pmdec",
+   "parallax"
+  ]
+ },
+ {
+  "name": "pullB_part_3000_001",
+  "query": "SELECT u.star, a.source_id, a.pmra, a.pmdec, a.parallax\nFROM TAP_UPLOAD.t3cp AS u\nJOIN gaiadr4.all_source_astrometry AS a ON a.source_id = u.source_id\nWHERE a.astro_pipeline = 3",
+  "tap": "https://gea.esac.esa.int/tap-server/tap",
+  "upload_file": "data/dr4_t3_pull/parts/up_pullB_3000_001.csv",
+  "upload_table": "t3cp",
+  "upload_rows": 3000,
+  "upload_columns": [
+   "star",
+   "source_id"
+  ],
+  "upload_csv_sha256": "1dc77324b9e6d6f8ec12c52528bd5bf8757de12d6220e27f106151b764046df6",
+  "submitted_utc": "2026-12-08 14:58:45",
+  "job_url": "https://gea.esac.esa.int/tap-server/tap/async/dddb791e-f317-11f1-9646-bc97e148b76b-O",
+  "job_id": "dddb791e-f317-11f1-9646-bc97e148b76b-O",
+  "phase": "COMPLETED",
+  "creation_time": "2026-12-08T14:58:45.714Z",
+  "start_time": "2026-12-08T14:58:46.015Z",
+  "end_time": "2026-12-08T14:58:52.644Z",
+  "wall_s": 8.9,
+  "result_file": "data/dr4_t3_pull/parts/pullB_3000_001.vot",
+  "result_sha256": "2ff57ae663bfc8434e470ae05ff67c872b2d30bba9a4ea977be00f184d8b8c5c",
+  "result_rows": 3000,
+  "result_columns": [
+   "star",
+   "SOURCE_ID",
+   "pmra",
+   "pmdec",
+   "parallax"
+  ]
+ },
+ {
+  "name": "pullB_part_3000_002",
+  "query": "SELECT u.star, a.source_id, a.pmra, a.pmdec, a.parallax\nFROM TAP_UPLOAD.t3cp AS u\nJOIN gaiadr4.all_source_astrometry AS a ON a.source_id = u.source_id\nWHERE a.astro_pipeline = 3",
+  "tap": "https://gea.esac.esa.int/tap-server/tap",
+  "upload_file": "data/dr4_t3_pull/parts/up_pullB_3000_002.csv",
+  "upload_table": "t3cp",
+  "upload_rows": 3000,
+  "upload_columns": [
+   "star",
+   "source_id"
+  ],
+  "upload_csv_sha256": "b28f457e980d739bffa9ecc518b2dd3b1217fdbe7552f99acd4cb6147910cc85",
+  "submitted_utc": "2026-12-08 14:58:55",
+  "job_url": "https://gea.esac.esa.int/tap-server/tap/async/e41a2362-f317-11f1-9646-bc97e148b76b-O",
+  "job_id": "e41a2362-f317-11f1-9646-bc97e148b76b-O",
+  "phase": "COMPLETED",
+  "creation_time": "2026-12-08T14:58:56.191Z",
+  "start_time": "2026-12-08T14:58:56.735Z",
+  "end_time": "2026-12-08T14:59:04.335Z",
+  "wall_s": 9.1,
+  "result_file": "data/dr4_t3_pull/parts/pullB_3000_002.vot",
+  "result_sha256": "346c31edc547b4423baa5b926c0ceff809ce6d1c85b7fd91d30cfd48a2ee208b",
+  "result_rows": 3000,
+  "result_columns": [
+   "star",
+   "SOURCE_ID",
+   "pmra",
+   "pmdec",
+   "parallax"
+  ]
+ },
+ {
+  "name": "pullB_part_3000_003",
+  "query": "SELECT u.star, a.source_id, a.pmra, a.pmdec, a.parallax\nFROM TAP_UPLOAD.t3cp AS u\nJOIN gaiadr4.all_source_astrometry AS a ON a.source_id = u.source_id\nWHERE a.astro_pipeline = 3",
+  "tap": "https://gea.esac.esa.int/tap-server/tap",
+  "upload_file": "data/dr4_t3_pull/parts/up_pullB_3000_003.csv",
+  "upload_table": "t3cp",
+  "upload_rows": 3000,
+  "upload_columns": [
+   "star",
+   "source_id"
+  ],
+  "upload_csv_sha256": "fdd8eff117320427fc333938f94845198362c2458b0b1adde39a37159871c66f",
+  "submitted_utc": "2026-12-08 14:59:06",
+  "job_url": "https://gea.esac.esa.int/tap-server/tap/async/ea98e3f3-f317-11f1-9646-bc97e148b76b-O",
+  "job_id": "ea98e3f3-f317-11f1-9646-bc97e148b76b-O",
+  "phase": "COMPLETED",
+  "creation_time": "2026-12-08T14:59:07.088Z",
+  "start_time": "2026-12-08T14:59:07.391Z",
+  "end_time": "2026-12-08T14:59:14.281Z",
+  "wall_s": 8.9,
+  "result_file": "data/dr4_t3_pull/parts/pullB_3000_003.vot",
+  "result_sha256": "b164e20998cabd195038e1c357e0be2be0d08d865232708f6a0325f2087393b5",
+  "result_rows": 3000,
+  "result_columns": [
+   "star",
+   "SOURCE_ID",
+   "pmra",
+   "pmdec",
+   "parallax"
+  ]
+ },
+ {
+  "name": "pullB_part_3000_004",
+  "query": "SELECT u.star, a.source_id, a.pmra, a.pmdec, a.parallax\nFROM TAP_UPLOAD.t3cp AS u\nJOIN gaiadr4.all_source_astrometry AS a ON a.source_id = u.source_id\nWHERE a.astro_pipeline = 3",
+  "tap": "https://gea.esac.esa.int/tap-server/tap",
+  "upload_file": "data/dr4_t3_pull/parts/up_pullB_3000_004.csv",
+  "upload_table": "t3cp",
+  "upload_rows": 3000,
+  "upload_columns": [
+   "star",
+   "source_id"
+  ],
+  "upload_csv_sha256": "22d1838c54d9609b9b48bbc02ad46ea58c83ae19535466e7bf71a0da77217a27",
+  "submitted_utc": "2026-12-08 14:59:17",
+  "job_url": "https://gea.esac.esa.int/tap-server/tap/async/f104b8b3-f317-11f1-9646-bc97e148b76b-O",
+  "job_id": "f104b8b3-f317-11f1-9646-bc97e148b76b-O",
+  "phase": "COMPLETED",
+  "creation_time": "2026-12-08T14:59:17.861Z",
+  "start_time": "2026-12-08T14:59:18.192Z",
+  "end_time": "2026-12-08T14:59:26.031Z",
+  "wall_s": 9.1,
+  "result_file": "data/dr4_t3_pull/parts/pullB_3000_004.vot",
+  "result_sha256": "239431e84d42aca75c68aab6be5b320a2dd1eb96ce50f7036478c16df7ab0d4d",
+  "result_rows": 3000,
+  "result_columns": [
+   "star",
+   "SOURCE_ID",
+   "pmra",
+   "pmdec",
+   "parallax"
+  ]
+ },
+ {
+  "name": "pullB_part_3000_005",
+  "query": "SELECT u.star, a.source_id, a.pmra, a.pmdec, a.parallax\nFROM TAP_UPLOAD.t3cp AS u\nJOIN gaiadr4.all_source_astrometry AS a ON a.source_id = u.source_id\nWHERE a.astro_pipeline = 3",
+  "tap": "https://gea.esac.esa.int/tap-server/tap",
+  "upload_file": "data/dr4_t3_pull/parts/up_pullB_3000_005.csv",
+  "upload_table": "t3cp",
+  "upload_rows": 3000,
+  "upload_columns": [
+   "star",
+   "source_id"
+  ],
+  "upload_csv_sha256": "a9ffe23b6c24dd73d119ee000e6a95471b36fb3ef2f02e6f590b86b8f8de1f6c",
+  "submitted_utc": "2026-12-08 14:59:28",
+  "job_url": "https://gea.esac.esa.int/tap-server/tap/async/f79e7b44-f317-11f1-9646-bc97e148b76b-O",
+  "job_id": "f79e7b44-f317-11f1-9646-bc97e148b76b-O",
+  "phase": "COMPLETED",
+  "creation_time": "2026-12-08T14:59:28.935Z",
+  "start_time": "2026-12-08T14:59:29.467Z",
+  "end_time": "2026-12-08T14:59:38.067Z",
+  "wall_s": 9.1,
+  "result_file": "data/dr4_t3_pull/parts/pullB_3000_005.vot",
+  "result_sha256": "312603aa746324eebd1a782d0314d34d57157ba1ec47466bf096b16d87e73d76",
+  "result_rows": 3000,
+  "result_columns": [
+   "star",
+   "SOURCE_ID",
+   "pmra",
+   "pmdec",
+   "parallax"
+  ]
+ },
+ {
+  "name": "pullB_part_3000_006",
+  "query": "SELECT u.star, a.source_id, a.pmra, a.pmdec, a.parallax\nFROM TAP_UPLOAD.t3cp AS u\nJOIN gaiadr4.all_source_astrometry AS a ON a.source_id = u.source_id\nWHERE a.astro_pipeline = 3",
+  "tap": "https://gea.esac.esa.int/tap-server/tap",
+  "upload_file": "data/dr4_t3_pull/parts/up_pullB_3000_006.csv",
+  "upload_table": "t3cp",
+  "upload_rows": 3000,
+  "upload_columns": [
+   "star",
+   "source_id"
+  ],
+  "upload_csv_sha256": "c2cb7c6bf393c9c5bbf9e2cb9e74413eb14c0c4f9eda9b1aa64906beb19b6b4d",
+  "submitted_utc": "2026-12-08 14:59:39",
+  "job_url": "https://gea.esac.esa.int/tap-server/tap/async/fe3e0a3c-f317-11f1-9646-bc97e148b76b-O",
+  "job_id": "fe3e0a3c-f317-11f1-9646-bc97e148b76b-O",
+  "phase": "COMPLETED",
+  "creation_time": "2026-12-08T14:59:40.047Z",
+  "start_time": "2026-12-08T14:59:40.523Z",
+  "end_time": "2026-12-08T14:59:46.443Z",
+  "wall_s": 9.0,
+  "result_file": "data/dr4_t3_pull/parts/pullB_3000_006.vot",
+  "result_sha256": "484b6fd39d4068f88f380a2afe368ed60cd820721e94cc6a05b120c4fbe65dec",
+  "result_rows": 3000,
+  "result_columns": [
+   "star",
+   "SOURCE_ID",
+   "pmra",
+   "pmdec",
+   "parallax"
+  ]
+ },
+ {
+  "name": "pullB_part_3000_007",
+  "query": "SELECT u.star, a.source_id, a.pmra, a.pmdec, a.parallax\nFROM TAP_UPLOAD.t3cp AS u\nJOIN gaiadr4.all_source_astrometry AS a ON a.source_id = u.source_id\nWHERE a.astro_pipeline = 3",
+  "tap": "https://gea.esac.esa.int/tap-server/tap",
+  "upload_file": "data/dr4_t3_pull/parts/up_pullB_3000_007.csv",
+  "upload_table": "t3cp",
+  "upload_rows": 3000,
+  "upload_columns": [
+   "star",
+   "source_id"
+  ],
+  "upload_csv_sha256": "4c8c65cdf87cb30264d57927d3ae0ec077e4ddcb4bc2b122f599c34e0d425c3c",
+  "submitted_utc": "2026-12-08 14:59:50",
+  "job_url": "https://gea.esac.esa.int/tap-server/tap/async/04b8ac05-f318-11f1-9646-bc97e148b76b-O",
+  "job_id": "04b8ac05-f318-11f1-9646-bc97e148b76b-O",
+  "phase": "COMPLETED",
+  "creation_time": "2026-12-08T14:59:50.917Z",
+  "start_time": "2026-12-08T14:59:51.389Z",
+  "end_time": "2026-12-08T14:59:58.389Z",
+  "wall_s": 9.1,
+  "result_file": "data/dr4_t3_pull/parts/pullB_3000_007.vot",
+  "result_sha256": "6b744624c42064a1000b049f8b241c2e65fb5fa1f051466227ba2f647087e59c",
+  "result_rows": 3000,
+  "result_columns": [
+   "star",
+   "SOURCE_ID",
+   "pmra",
+   "pmdec",
+   "parallax"
+  ]
+ },
+ {
+  "name": "pullB_part_3000_008",
+  "query": "SELECT u.star, a.source_id, a.pmra, a.pmdec, a.parallax\nFROM TAP_UPLOAD.t3cp AS u\nJOIN gaiadr4.all_source_astrometry AS a ON a.source_id = u.source_id\nWHERE a.astro_pipeline = 3",
+  "tap": "https://gea.esac.esa.int/tap-server/tap",
+  "upload_file": "data/dr4_t3_pull/parts/up_pullB_3000_008.csv",
+  "upload_table": "t3cp",
+  "upload_rows": 3000,
+  "upload_columns": [
+   "star",
+   "source_id"
+  ],
+  "upload_csv_sha256": "eee208ed746ea5e2f05f1eaa5ee9b3c2cc82ee5446faef3d84ec298139ab2fce",
+  "submitted_utc": "2026-12-08 15:00:01",
+  "job_url": "https://gea.esac.esa.int/tap-server/tap/async/0b4eec36-f318-11f1-9646-bc97e148b76b-O",
+  "job_id": "0b4eec36-f318-11f1-9646-bc97e148b76b-O",
+  "phase": "COMPLETED",
+  "creation_time": "2026-12-08T15:00:01.968Z",
+  "start_time": "2026-12-08T15:00:02.501Z",
+  "end_time": "2026-12-08T15:00:10.074Z",
+  "wall_s": 8.9,
+  "result_file": "data/dr4_t3_pull/parts/pullB_3000_008.vot",
+  "result_sha256": "0331b824d5b648544c4993d2bfabd3acc9c54a28b971c2cf33134fe6ca591398",
+  "result_rows": 3000,
+  "result_columns": [
+   "star",
+   "SOURCE_ID",
+   "pmra",
+   "pmdec",
+   "parallax"
+  ]
+ },
+ {
+  "name": "pullB_part_3000_009",
+  "query": "SELECT u.star, a.source_id, a.pmra, a.pmdec, a.parallax\nFROM TAP_UPLOAD.t3cp AS u\nJOIN gaiadr4.all_source_astrometry AS a ON a.source_id = u.source_id\nWHERE a.astro_pipeline = 3",
+  "tap": "https://gea.esac.esa.int/tap-server/tap",
+  "upload_file": "data/dr4_t3_pull/parts/up_pullB_3000_009.csv",
+  "upload_table": "t3cp",
+  "upload_rows": 1141,
+  "upload_columns": [
+   "star",
+   "source_id"
+  ],
+  "upload_csv_sha256": "b00ccdfd3c3339eacc5517e4d8e1d69f85447cd5c53ad9a612879114b674dfe2",
+  "submitted_utc": "2026-12-08 15:00:12",
+  "job_url": "https://gea.esac.esa.int/tap-server/tap/async/11b2355b-f318-11f1-9646-bc97e148b76b-O",
+  "job_id": "11b2355b-f318-11f1-9646-bc97e148b76b-O",
+  "phase": "COMPLETED",
+  "creation_time": "2026-12-08T15:00:12.685Z",
+  "start_time": "2026-12-08T15:00:13.131Z",
+  "end_time": "2026-12-08T15:00:17.296Z",
+  "wall_s": 4.8,
+  "result_file": "data/dr4_t3_pull/parts/pullB_3000_009.vot",
+  "result_sha256": "36dea41a7ef30fd235ee38e4541a644bc0f42313110dbd9b21b8e25672c96d7d",
+  "result_rows": 1141,
+  "result_columns": [
+   "star",
+   "SOURCE_ID",
+   "pmra",
+   "pmdec",
+   "parallax"
+  ]
+ },
+ {
+  "name": "pullB",
+  "stacked_from": {
+   "pullB": [
+    "c77dc297-f317-11f1-9646-bc97e148b76b-O",
+    "dddb791e-f317-11f1-9646-bc97e148b76b-O",
+    "e41a2362-f317-11f1-9646-bc97e148b76b-O",
+    "ea98e3f3-f317-11f1-9646-bc97e148b76b-O",
+    "f104b8b3-f317-11f1-9646-bc97e148b76b-O",
+    "f79e7b44-f317-11f1-9646-bc97e148b76b-O",
+    "fe3e0a3c-f317-11f1-9646-bc97e148b76b-O",
+    "04b8ac05-f318-11f1-9646-bc97e148b76b-O",
+    "0b4eec36-f318-11f1-9646-bc97e148b76b-O",
+    "11b2355b-f318-11f1-9646-bc97e148b76b-O"
+   ]
+  },
+  "result_file": "data/dr4_t3_pull/pullB.vot",
+  "result_rows": 28141,
+  "result_columns": [
+   "star",
+   "source_id",
+   "pmra",
+   "pmdec",
+   "parallax"
+  ],
+  "result_sha256": "a5de0087ac68e6ecea2a0417372c0e1eb3bccc9c014e9fd1b1ebeba0edf974db",
+  "stacked_utc": "2026-12-08 15:00:19"
  }
 ]
