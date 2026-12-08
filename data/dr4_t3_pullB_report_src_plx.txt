@@ -1,0 +1,14 @@
+builder report under T3_MATCH=src and T3_PLX=dr4, 2026-12-08 19:36:01 UTC  (pulls A and B; DR4 proper motions joined to the counterparts; first read of the parallax column of pull B, made after the addition of 19:35 UTC to calcs/dr4_t3_spec_D.md was public)
+MATCH RULE src: candidates only among the rows whose identifier is in gaia_source (dated addition of 2026-12-08 to PREREG-DR4-T3T4.md: descriptive read, Test 3 has stopped, no letter fires)
+DR4 build: 14071 frozen pairs, 14070 matched, 1 lost; quality statistic used: ruwe
+  lost by reason {'no candidate': 1, 'several candidates': 0, 'not six-parameter': 0, 'null ruwe': 0, 'null gof': 0}
+  lost by separation bin [[0.2, 2], [2, 6], [6, 20], [20, 50]]: [1, 0, 0, 0]
+  lost by EDR3 quality quartile (pair max ruwe, edges [1.0506, 1.1179, 1.2312]): [0, 0, 0, 1]
+  rows beyond 60.0 mas: 0; candidates with null G (position alone): 0; counterparts with null G: 0; largest counterpart distance 4.035e+01 mas
+  rows of pull A whose identifier is not in gaia_source: 1083
+  counterpart labels: {'astrometry_origin': {'all_source_astrometry': 26519, 'gaia_source_environment': 108, 'nss_acceleration_astro': 910, 'nss_multiple_orbits': 152, 'nss_two_body_orbit': 452}, 'quality_flag > 0': {'False': 28141}, 'unreliable_astrometry': {'False': 28137, 'True': 4}, 'blended': {'0': 28134, '1': 7}}
+PAIR PARALLAX: DR4 (T3_PLX=dr4; pull B parallax of the two counterparts in the velocity scale of vt_d and sigma_O and in the perspective factor; cuts, MG, masses, s_d, sigma_S EDR3)
+  kept pairs that would fail a cut on the DR4 parallax: 528 of 14070 (by term {'plx>5': 49, 'plx/err>20': 0, '|dplx|<3err': 393, 'MG window': 4, 'sigv<0.03': 96}; null DR4 parallax: 0; sep_AU and R_chance_align terms not evaluated)
+  pair parallax EDR3 / DR4: median 1.0035 (16% 1.0010, 84% 1.0069); the separation is not rescaled; rescaled by this ratio, 20 pairs would change separation bin and 0 would leave the range
+kept pairs 14070, velocities True
+exit code 0
