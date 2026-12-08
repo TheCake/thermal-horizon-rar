@@ -1,0 +1,101 @@
+DR4 Test 3, descriptive read: model-free velocity ratios on the DR4 proper motions, 2026-12-08 15:07:54 UTC
+DESCRIPTIVE READ (dated addition of 2026-12-08 to PREREG-DR4-T3T4.md): Test 3 has stopped under its lost-pair rule and contributes 0; no letter fires and no credence moves.
+MATCH RULE src: candidates only among the rows whose identifier is in gaia_source (dated addition of 2026-12-08 to PREREG-DR4-T3T4.md: descriptive read, Test 3 has stopped, no letter fires)
+DR4 build: 14071 frozen pairs, 14071 matched, 0 lost; quality statistic used: ruwe
+  lost by reason {'no candidate': 0, 'several candidates': 0, 'not six-parameter': 0, 'null ruwe': 0, 'null gof': 0}
+  lost by separation bin [[0.2, 2], [2, 6], [6, 20], [20, 50]]: [0, 0, 0, 0]
+  lost by EDR3 quality quartile (pair max ruwe, edges [1.0506, 1.1179, 1.2312]): [0, 0, 0, 0]
+  rows beyond 60.0 mas: 0; candidates with null G (position alone): 0; counterparts with null G: 0; largest counterpart distance 0.000e+00 mas
+  rows of pull A whose identifier is not in gaia_source: 0
+  counterpart labels: {'astrometry_origin': {'0': 28142}, 'quality_flag > 0': {'False': 28142}, 'unreliable_astrometry': {'False': 28142}, 'blended': {'False': 28142}}
+pairs kept under src 14071, under the rule of Section 1 14071, under both 14071
+
+=== sample 1: pairs matched through gaia_source (14071); output of calcs/stage4q_perspective.py on its view
+RV columns present: True
+pairs after stage2c cuts: 14071
+pairs with a systemic RV: 14071 (100.0%); RV 16/50/84 pct: [-20.6   0.   19.8]
+
+--- G1: exposure kappa = 25 km/s * theta / v_c by bin ---
+   0.2-2    kAU  N= 9950  median kappa 0.0006  84th pct 0.0017
+     2-6    kAU  N= 2684  median kappa 0.0059  84th pct 0.0129
+     6-20   kAU  N= 1223  median kappa 0.0293  84th pct 0.0654
+    20-50   kAU  N=  214  median kappa 0.1188  84th pct 0.2245
+G1 anchor median kappa = 0.00058  ->  PASS
+
+--- Q1: Newton+perspective-only prediction for the boost ratio ---
+  predicted Newton+perspective boost ratio (6-30 kAU / anchor): 1.0162
+  observed ratio (stage2c): 1.086 (CI 1.064-1.110)
+
+--- Q2: the component split (perspective lives ONLY in vt_rad) ---
+    stat  anchor med  wide med   ratio          68% CI
+      vt      0.5550    0.6029   1.086   1.061-1.110  
+ vt_perp      0.2979    0.3430   1.151   1.115-1.197  
+  vt_rad      0.3320    0.3491   1.052   1.008-1.088  
+
+--- per-bin medians of the immune statistic vt_perp ---
+   0.2-2    kAU  N= 9950  median vt_perp 0.2979  CI 0.2940-0.3010
+     2-6    kAU  N= 2684  median vt_perp 0.3015  CI 0.2941-0.3068
+     6-20   kAU  N= 1223  median vt_perp 0.3320  CI 0.3227-0.3438
+    20-50   kAU  N=  214  median vt_perp 0.3842  CI 0.3640-0.4059
+
+--- Q3: direct test on the RV subsample ---
+  wide (>6 kAU) RV pairs: 1437
+  slope of observed widening vs -RV*theta: 0.923 (CI 0.795-1.082; expect ~1)
+  G3: PASS (effect present, right sign/size)
+  RV-subsample boost ratio  raw:       1.0863   (N 1361/9950)
+  RV-subsample boost ratio  corrected: 1.0784
+  corrected CI: 1.052-1.103
+  G2 round-trip: base 0.5550  injected 0.5546  corrected 0.5550  ->  PASS
+
+Interpretation key:
+  boost real + perspective small : vt_perp ratio ~ vt ratio ~ 1.086, Q1 ~ 1.00x
+  boost = perspective artifact   : vt_perp ratio ~ 1.00, vt_rad carries all,
+                                   Q1 predicts ~1.08, corrected Q3 ratio -> ~1.00
+check: pairs in the four separation bins 14071 (pass: 14071) -> PASS
+  of the 14071 pairs of the view, 0 do not pass the script's own cut sig_vp < 0.03 km/s with the view's proper-motion errors (largest sig_vp 0.0300 km/s; not finite 0); 14071 - 0 = 14071
+identity: lines differing from a fresh run on the catalogue 0 of 40 (pass: 0) -> PASS
+
+=== sample 2: pairs kept under both matching rules (14071); output of calcs/stage4q_perspective.py on its view
+RV columns present: True
+pairs after stage2c cuts: 14071
+pairs with a systemic RV: 14071 (100.0%); RV 16/50/84 pct: [-20.6   0.   19.8]
+
+--- G1: exposure kappa = 25 km/s * theta / v_c by bin ---
+   0.2-2    kAU  N= 9950  median kappa 0.0006  84th pct 0.0017
+     2-6    kAU  N= 2684  median kappa 0.0059  84th pct 0.0129
+     6-20   kAU  N= 1223  median kappa 0.0293  84th pct 0.0654
+    20-50   kAU  N=  214  median kappa 0.1188  84th pct 0.2245
+G1 anchor median kappa = 0.00058  ->  PASS
+
+--- Q1: Newton+perspective-only prediction for the boost ratio ---
+  predicted Newton+perspective boost ratio (6-30 kAU / anchor): 1.0162
+  observed ratio (stage2c): 1.086 (CI 1.064-1.110)
+
+--- Q2: the component split (perspective lives ONLY in vt_rad) ---
+    stat  anchor med  wide med   ratio          68% CI
+      vt      0.5550    0.6029   1.086   1.061-1.110  
+ vt_perp      0.2979    0.3430   1.151   1.115-1.197  
+  vt_rad      0.3320    0.3491   1.052   1.008-1.088  
+
+--- per-bin medians of the immune statistic vt_perp ---
+   0.2-2    kAU  N= 9950  median vt_perp 0.2979  CI 0.2940-0.3010
+     2-6    kAU  N= 2684  median vt_perp 0.3015  CI 0.2941-0.3068
+     6-20   kAU  N= 1223  median vt_perp 0.3320  CI 0.3227-0.3438
+    20-50   kAU  N=  214  median vt_perp 0.3842  CI 0.3640-0.4059
+
+--- Q3: direct test on the RV subsample ---
+  wide (>6 kAU) RV pairs: 1437
+  slope of observed widening vs -RV*theta: 0.923 (CI 0.795-1.082; expect ~1)
+  G3: PASS (effect present, right sign/size)
+  RV-subsample boost ratio  raw:       1.0863   (N 1361/9950)
+  RV-subsample boost ratio  corrected: 1.0784
+  corrected CI: 1.052-1.103
+  G2 round-trip: base 0.5550  injected 0.5546  corrected 0.5550  ->  PASS
+
+Interpretation key:
+  boost real + perspective small : vt_perp ratio ~ vt ratio ~ 1.086, Q1 ~ 1.00x
+  boost = perspective artifact   : vt_perp ratio ~ 1.00, vt_rad carries all,
+                                   Q1 predicts ~1.08, corrected Q3 ratio -> ~1.00
+check: pairs in the four separation bins 14071 (pass: 14071) -> PASS
+  of the 14071 pairs of the view, 0 do not pass the script's own cut sig_vp < 0.03 km/s with the view's proper-motion errors (largest sig_vp 0.0300 km/s; not finite 0); 14071 - 0 = 14071
+identity: lines differing from a fresh run on the catalogue 0 of 40 (pass: 0) -> PASS

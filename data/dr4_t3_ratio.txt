@@ -1,0 +1,99 @@
+DR4 Test 3, descriptive read: model-free velocity ratios on the DR4 proper motions, 2026-12-08 15:07:36 UTC
+DESCRIPTIVE READ (dated addition of 2026-12-08 to PREREG-DR4-T3T4.md): Test 3 has stopped under its lost-pair rule and contributes 0; no letter fires and no credence moves.
+MATCH RULE src: candidates only among the rows whose identifier is in gaia_source (dated addition of 2026-12-08 to PREREG-DR4-T3T4.md: descriptive read, Test 3 has stopped, no letter fires)
+DR4 build: 14071 frozen pairs, 14070 matched, 1 lost; quality statistic used: ruwe
+  lost by reason {'no candidate': 1, 'several candidates': 0, 'not six-parameter': 0, 'null ruwe': 0, 'null gof': 0}
+  lost by separation bin [[0.2, 2], [2, 6], [6, 20], [20, 50]]: [1, 0, 0, 0]
+  lost by EDR3 quality quartile (pair max ruwe, edges [1.0506, 1.1179, 1.2312]): [0, 0, 0, 1]
+  rows beyond 60.0 mas: 0; candidates with null G (position alone): 0; counterparts with null G: 0; largest counterpart distance 4.035e+01 mas
+  rows of pull A whose identifier is not in gaia_source: 1083
+  counterpart labels: {'astrometry_origin': {'all_source_astrometry': 26519, 'gaia_source_environment': 108, 'nss_acceleration_astro': 910, 'nss_multiple_orbits': 152, 'nss_two_body_orbit': 452}, 'quality_flag > 0': {'False': 28141}, 'unreliable_astrometry': {'False': 28137, 'True': 4}, 'blended': {'0': 28134, '1': 7}}
+pairs kept under src 14070, under the rule of Section 1 13330, under both 13329
+
+=== sample 1: pairs matched through gaia_source (14070); output of calcs/stage4q_perspective.py on its view
+RV columns present: True
+pairs after stage2c cuts: 14001
+pairs with a systemic RV: 14001 (100.0%); RV 16/50/84 pct: [-20.6   0.   19.8]
+
+--- G1: exposure kappa = 25 km/s * theta / v_c by bin ---
+   0.2-2    kAU  N= 9884  median kappa 0.0006  84th pct 0.0017
+     2-6    kAU  N= 2681  median kappa 0.0059  84th pct 0.0128
+     6-20   kAU  N= 1222  median kappa 0.0293  84th pct 0.0655
+    20-50   kAU  N=  214  median kappa 0.1188  84th pct 0.2245
+G1 anchor median kappa = 0.00058  ->  PASS
+
+--- Q1: Newton+perspective-only prediction for the boost ratio ---
+  predicted Newton+perspective boost ratio (6-30 kAU / anchor): 1.0073
+  observed ratio (stage2c): 1.086 (CI 1.064-1.110)
+
+--- Q2: the component split (perspective lives ONLY in vt_rad) ---
+    stat  anchor med  wide med   ratio          68% CI
+      vt      0.5521    0.5862   1.062   1.039-1.094  
+ vt_perp      0.2967    0.3264   1.100   1.059-1.133  
+  vt_rad      0.3293    0.3370   1.023   0.995-1.059  
+
+--- per-bin medians of the immune statistic vt_perp ---
+   0.2-2    kAU  N= 9884  median vt_perp 0.2967  CI 0.2937-0.3009
+     2-6    kAU  N= 2681  median vt_perp 0.3017  CI 0.2917-0.3092
+     6-20   kAU  N= 1222  median vt_perp 0.3144  CI 0.3008-0.3283
+    20-50   kAU  N=  214  median vt_perp 0.3882  CI 0.3731-0.4318
+
+--- Q3: direct test on the RV subsample ---
+  wide (>6 kAU) RV pairs: 1436
+  slope of observed widening vs -RV*theta: 0.961 (CI 0.821-1.124; expect ~1)
+  G3: PASS (effect present, right sign/size)
+  RV-subsample boost ratio  raw:       1.0616   (N 1360/9884)
+  RV-subsample boost ratio  corrected: 1.0534
+  corrected CI: 1.026-1.087
+  G2 round-trip: base 0.5521  injected 0.5527  corrected 0.5521  ->  PASS
+
+Interpretation key:
+  boost real + perspective small : vt_perp ratio ~ vt ratio ~ 1.086, Q1 ~ 1.00x
+  boost = perspective artifact   : vt_perp ratio ~ 1.00, vt_rad carries all,
+                                   Q1 predicts ~1.08, corrected Q3 ratio -> ~1.00
+check: pairs in the four separation bins 14001 (pass: 14070) -> FAIL
+  of the 14070 pairs of the view, 69 do not pass the script's own cut sig_vp < 0.03 km/s with the view's proper-motion errors (largest sig_vp 0.1319 km/s; not finite 0); 14070 - 69 = 14001
+
+=== sample 2: pairs kept under both matching rules (13329); output of calcs/stage4q_perspective.py on its view
+RV columns present: True
+pairs after stage2c cuts: 13267
+pairs with a systemic RV: 13267 (100.0%); RV 16/50/84 pct: [-20.6   0.   19.7]
+
+--- G1: exposure kappa = 25 km/s * theta / v_c by bin ---
+   0.2-2    kAU  N= 9363  median kappa 0.0006  84th pct 0.0017
+     2-6    kAU  N= 2540  median kappa 0.0060  84th pct 0.0130
+     6-20   kAU  N= 1160  median kappa 0.0292  84th pct 0.0660
+    20-50   kAU  N=  204  median kappa 0.1225  84th pct 0.2331
+G1 anchor median kappa = 0.00058  ->  PASS
+
+--- Q1: Newton+perspective-only prediction for the boost ratio ---
+  predicted Newton+perspective boost ratio (6-30 kAU / anchor): 1.0264
+  observed ratio (stage2c): 1.086 (CI 1.064-1.110)
+
+--- Q2: the component split (perspective lives ONLY in vt_rad) ---
+    stat  anchor med  wide med   ratio          68% CI
+      vt      0.5511    0.5944   1.078   1.052-1.110  
+ vt_perp      0.2958    0.3306   1.117   1.077-1.166  
+  vt_rad      0.3294    0.3389   1.029   1.004-1.068  
+
+--- per-bin medians of the immune statistic vt_perp ---
+   0.2-2    kAU  N= 9363  median vt_perp 0.2958  CI 0.2919-0.3002
+     2-6    kAU  N= 2540  median vt_perp 0.3024  CI 0.2949-0.3105
+     6-20   kAU  N= 1160  median vt_perp 0.3241  CI 0.3091-0.3321
+    20-50   kAU  N=  204  median vt_perp 0.3850  CI 0.3646-0.4276
+
+--- Q3: direct test on the RV subsample ---
+  wide (>6 kAU) RV pairs: 1364
+  slope of observed widening vs -RV*theta: 0.933 (CI 0.808-1.112; expect ~1)
+  G3: PASS (effect present, right sign/size)
+  RV-subsample boost ratio  raw:       1.0785   (N 1289/9363)
+  RV-subsample boost ratio  corrected: 1.0684
+  corrected CI: 1.045-1.104
+  G2 round-trip: base 0.5511  injected 0.5513  corrected 0.5511  ->  PASS
+
+Interpretation key:
+  boost real + perspective small : vt_perp ratio ~ vt ratio ~ 1.086, Q1 ~ 1.00x
+  boost = perspective artifact   : vt_perp ratio ~ 1.00, vt_rad carries all,
+                                   Q1 predicts ~1.08, corrected Q3 ratio -> ~1.00
+check: pairs in the four separation bins 13267 (pass: 13329) -> FAIL
+  of the 13329 pairs of the view, 62 do not pass the script's own cut sig_vp < 0.03 km/s with the view's proper-motion errors (largest sig_vp 0.1024 km/s; not finite 0); 13329 - 62 = 13267

@@ -64,3 +64,16 @@ realizations, read with a copy of the reader's config under its own tag.
 Main fits, letters, bootstrap; model-free ratios (CPU, can run beside the fits); then the
 co-reads DT = 0, EDR3 quartile membership, DR4 parallax, and T = 5.49 yr last. Every
 result is published with the archive job identifiers and creation times of pulls A and B.
+
+## Addition, 2026-12-08 15:10 UTC: the pair-count check of the model-free ratios failed
+
+The pass mark "the first printed pair count is 14,070, the second 13,329" was wrong about
+the code: calcs/stage4q_perspective.py applies its own cuts to the view, among them
+sig_vp < 0.03 km/s on the velocity error formed from the view's proper-motion errors. With
+the DR4 errors 69 of the 14,070 pairs and 62 of the 13,329 do not pass it, so the script
+describes 14,001 and 13,267 pairs (data/dr4_t3_ratio.txt prints the two FAIL lines and the
+counts behind them). On the EDR3 data in pull format no pair fails the cut and the output
+equals a fresh run on the catalogue line for line (data/dr4_t3_ratio_identity.txt). The
+ratios had been printed before the check was read. They are reported beside the failed
+check, as a description of the pairs that pass the script's own cuts; the pass mark is not
+changed after the fact.
