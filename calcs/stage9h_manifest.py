@@ -5,6 +5,7 @@ invariants LIVE (verbatim loader expressions) vs stage-of-record
 printed values.  Verdict: DATA-VERIFIED iff every invariant
 matches; DRIFT-DETECTED else.  NO credence movement.
 Output: data/stage9h_manifest.txt + data/MANIFEST.sha256
+        + data/MANIFEST-DR4.sha256 (DR4 inputs, added 2026-12-08)
 """
 import csv as _csv
 import glob, hashlib, math, os
@@ -214,12 +215,50 @@ chk('Chae GD matched (9G)',
 chk('Chae DD matched (9G)',
     sum(1 for g_ in dd_set if gname.get(g_) in chae), 70)
 
+# ---------------- DR4 inputs (PREREG-DR4-T3T4.md Section 10 (b)) ----
+# Hashed into a SEPARATE data/MANIFEST-DR4.sha256: data/MANIFEST.sha256
+# stays as it was (calcs/fetch_inputs.py verifies every entry of it on a
+# fresh clone, and the archive pulls are not in a fresh clone).
+import json as _json
+n_rec = len(checks)   # the stage-of-record invariants; the verdict line
+#                       keeps their count (LEDGER.csv spot-checks its text)
+PULLDIR = os.environ.get('T3_PULLDIR', 'data/dr4_t3_pull')
+IDS_SHA = '1d06e423bdb6e121e442bb53fd36d18db19c8cb8f5579b71bbdce46a9af97ac5'
+def _sha_or_missing(p):
+    return sha(p) if os.path.exists(p) else 'MISSING'
+P("DR4 inputs (separate manifest -> data/MANIFEST-DR4.sha256):")
+chk('dr4_t0_ids.csv (reg S1)', _sha_or_missing('data/dr4_t0_ids.csv'),
+    IDS_SHA)
+man4 = [('data/dr4_t0_ids.csv',)]
+pA = os.path.join(PULLDIR, 'pullA.vot').replace(os.sep, '/')
+pB = os.path.join(PULLDIR, 'pullB.vot').replace(os.sep, '/')
+if not os.path.exists(pA):
+    P(f"  DR4 pull files absent ({pA}); only the id-list hash checked")
+else:
+    jobs = _json.load(open('data/dr4_t3_jobs.json'))
+    def _stacked(name):   # the stacked record of a pull (job log)
+        r = [j for j in jobs if j.get('name') == name and 'stacked_utc' in j]
+        return r[-1]['result_sha256'] if r else 'NO-RECORD'
+    chk('pullA.vot (job log)', sha(pA), _stacked('pullA'))
+    man4.append((pA,))
+    if os.path.exists(pB):
+        chk('pullB.vot (job log)', sha(pB), _stacked('pullB'))
+        man4.append((pB,))
+man4 = [(p, os.path.getsize(p), sha(p)) for (p,) in man4
+        if os.path.exists(p)]
+with open('data/MANIFEST-DR4.sha256', 'w') as f:
+    for p, sz, hx in man4:
+        f.write(f"{hx}  {sz:>12}  {p}\n")
+
 P("")
 if ok_files and all(checks):
-    P(f"==> 9H VERDICT: DATA-VERIFIED - {len(checks)} invariants "
+    P(f"==> 9H VERDICT: DATA-VERIFIED - {n_rec} invariants "
       f"match their stage-of-record values; {len(man)} manifest "
       f"entries written.  Any future input drift is one re-run "
       f"away from detection.")
+    P(f"    DR4 inputs of Test 3: {len(checks) - n_rec} checks match "
+      f"(registration Section 1, archive job record); {len(man4)} "
+      f"entries in data/MANIFEST-DR4.sha256.")
 else:
     P("==> 9H VERDICT: DRIFT-DETECTED - STOP; do not run further "
       "stages until resolved.")
