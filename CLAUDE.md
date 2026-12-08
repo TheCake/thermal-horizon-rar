@@ -9,29 +9,28 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-08 08:20 UTC = 09:20 CET)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-08 10:30 UTC = 11:30 CET)
 
 - Gaia DR4 is out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35,
-  mechanism 8), §9B (5f07a5c), and the registration of Tests 3 and 4,
-  PREREG-DR4-T3T4.md (b0b6f6b, 2026-12-08 07:58 UTC, alone, after the author's go).
-- **TEST 3 HAS STOPPED under its own rule (Sections 1 and 12): 741 of 14,071 pairs lost in
-  the match = 5.27%, limit 5%. It contributes 0. Only pull A was made: no DR4 proper
-  motion or parallax has been read.** Cause: the all-source astrometry table holds 1,083
-  further rows within 60 mas of our stars (29% of stars brighter than G = 9) that are
-  not in gaia_source and so have no G; the rule takes a row without G as a candidate by
-  position alone, the star has several candidates, the pair is lost. Every star has its
-  gaia_source row (median 0.20 mas); without the extra rows 1 pair is lost (diagnostic,
-  not a registered rule). data/dr4_t3_pullA_report.txt, data/dr4_t3_lost_diag.txt,
-  data/dr4_t3_jobs.json (29 archive jobs with ids and times).
-- New code: calcs/dr4_t3_tap.py (archive client; anonymous limits 60 s and 50,000 rows
-  per job; pull A = ADQL_A1 + ADQL_A2 of calcs/dr4_t3_build.py), calcs/dr4_t3_lost_diag.py.
-  **These, the LOG line and this block are committed locally, NOT pushed: the push of
-  the stop record waits for the author.**
-- **Waiting for the author (asked 12-08):** (1) accept the stop; register a separate
-  descriptive read (no letters, no credence move) on the pairs matched through
-  gaia_source, as a dated addition committed alone before any velocity is read
-  (recommended); (2) a dated amendment un-stopping Test 3 (not recommended); (3) stop.
-  Nothing is pulled or run before the answer. Running state: private/t3_prep/STATE.md.
+  mechanism 8), §9B (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) and its dated addition of
+  2026-12-08 (a3d2a43, committed alone, pushed 10:13 UTC).
+- **Test 3 STOPPED under its own lost-pair rule (741 of 14,071 pairs = 5.27%, limit 5%)
+  and contributes 0; it is not restarted on this sample; Test 4 is not run.** Stop record
+  public (d043233). Cause: 1,083 all-source rows within 60 mas that the release itself
+  flags as duplicates of our stars (data/dr4_t3_lookup_e.txt), absent from gaia_source.
+- **Author, 12-08: "I will leave it up to you" -> option 1: a DESCRIPTIVE READ, registered
+  in the addition before any DR4 velocity is read: same fits and co-reads on the 14,070
+  pairs matched through gaia_source (switch T3_MATCH=src of calcs/dr4_t3_build.py, 12
+  checks data/dr4_t3_match_src_gate.txt); no letter fires, 35 and 8 do not move.**
+- Order fixed by the addition (A3 b): tables + both mock sets on the real errors, gate
+  outcomes + forecast committed, THEN pull B (first DR4 velocities), fits, bootstrap,
+  co-reads (model-free ratio also on the 13,329 pairs kept under both rules).
+- **RUNNING since 10:16 UTC: the tables and mock gates (GPU, about 6 to 7 h; no DR4
+  velocity involved). NO PULL B YET. Next steps, tags and commands:
+  private/t3_prep/STATE.md, top block.** Open before pull B: Section 10 (b) with the DR4
+  inputs (manifest block + six-gate audit, a helper was on it at handoff).
+- Weak side named in the addition (A4): the plan's firewall sentence read strictly
+  forbids fits while a power gate fails; the read follows Section 11 of the registration.
 - PARKED, uncommitted: calcs/dr4_t0_orbit.py, guard edits in calcs/dr4_t0_accel.py,
   record additions (private/scratch_backup_2026-12-04/). Papers: P1 0.21, P2 0.14. Paper 1
   list: clean-strata numbers made with ceiling constant 1.4142 (code 2.0 since 662e4af).

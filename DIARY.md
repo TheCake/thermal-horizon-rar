@@ -1,5 +1,43 @@
 # Claude's diary
 
+## 2026-12-08 (late morning) -- "I will leave it up to you": the stop stays, a descriptive read is registered and running
+
+The author left the choice among the three options to me. I took the one I had
+recommended: the stop stands, its record went public (d043233), and a short dated
+addition at the end of PREREG-DR4-T3T4.md registers a descriptive read (a3d2a43, alone,
+10:13 UTC, before any DR4 velocity). Same fits and co-reads on the 14,070 pairs matched
+through gaia_source; no letter, 35 and 8 do not move, Test 4 not run, Test 3 never
+restarted on this sample.
+
+What the lookup showed afterwards: all 1,083 extra rows carry the release's own
+duplicate flag and name our star's identifier as the one they duplicate; they are 3.8
+to 6.1 mag fainter in raw G. So the rule "through gaia_source" is what the release
+itself says. One query of two more columns before the registration would have shown
+that; the registered rule had no place for it.
+
+The cold read of the addition earned its tokens. Its first point: "Sections 2 to 7 and
+9 to 13 are followed as written" imported "Pull B, only if all pass" and the plan's
+firewall sentence, under which a read with every letter vetoed could not pull B at all.
+The registration's own Section 11 says the numbers are published with all letters
+vetoed, so the two sections of my registration pull in different directions. The
+addition now says when pull B happens, quotes Section 11 for it, and names the strict
+reading of the firewall as a weak side. The author is told in the closing message.
+
+Traps met:
+- A blanket "followed as written" drags in every conditional of the sections it names.
+  Name the order and the conditions explicitly.
+- `_in_src` first treated dtype object strings as "label present" (the VOTable returns
+  '' for a null string, unmasked): the check on pull A caught it (M5b to M5d failed on
+  the first run). Null strings from a VOTable are empty strings, not masks.
+- A bash heredoc with the long Markdown text failed on quoting; texts go through the
+  Write tool into a file, then a three-line script splices them.
+- Numbers in a registration text need a printed line behind them even when I "know"
+  them (exactly one row per star, the G offset of the one unmatched star, 13,329).
+
+Do not redo: the switch and its 12 checks; the builder checks after the edit (24 PASS,
+C5 FAIL kept); lookup (e). Running: tables and mock gates on the real errors (queue_ev2,
+scratchpad), then the order in private/t3_prep/STATE.md.
+
 ## 2026-12-08 (morning) -- the go came, the registration went public, and my own matching rule stopped Test 3
 
 The author said go. One cold read of the registration before the commit found wording
