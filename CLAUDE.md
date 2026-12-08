@@ -9,33 +9,32 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-08 02:48 UTC = 03:48 CET)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-08 08:20 UTC = 09:20 CET)
 
 - Gaia DR4 is out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35,
-  mechanism 8) and §9B (5f07a5c: Test 0 = POWER-FAIL, census dropped, no DR4 table
-  before the registrations of Tests 3 and 4 are public). **No DR4 table has been
-  queried, row counts included.**
-- Public (1c4608a, d6975ce, 6b1c862, acf7801): all Test 3 code and checks. Two-epoch mode
-  (T3MODE=two) in calcs/stage7j_marginal.py, stage9i_finealpha.py, stage9j_stdext.py;
-  loader calcs/dr4_t3_loader.py; builder for pulled rows calcs/dr4_t3_build.py (T3_SRC=dr4,
-  T3_PULLDIR; T3_VEL=edr3 = marked stand-in for mock tables, tags `ev*`); reader
-  calcs/dr4_t3_read.py; gates data/dr4_t3_gates_{A,B,C,R}.txt (identity 0.0; FAIL lines
-  kept on purpose: A5 not run x2, A8 in block c10, C5); specs calcs/dr4_t3_spec_*.md.
-- The registration is a DRAFT, complete but for `[DATE]`: private/t3_prep/REG_T3T4_draft.md
-  (to become PREREG-DR4-T3T4.md). **It is committed alone and pushed only after the
-  author's go; the plain summary with that question was sent in the night of 12-08.**
-- Rehearsal at DR4-like errors (EDR3/2.7; data/dr4_t3_read_forecast*_mocks.txt): every
-  letter vetoed on reach (DETECTION 62 / 8 of 100, LIMIT 35 / 38, NULL 0; no false
-  letter). Likeliest outcome of Test 3: numbers for 108 configurations, no letter, no
-  credence move. The draft says so in its Section 11.
-- AFTER THE GO (private/t3_prep/STATE.md, top block): rename, date, qreg.py, commit alone,
-  push; pull A (ADQL in the builder); tables with real errors (T3_SRC=dr4 T3_VEL=edr3);
-  both mock sets = the binding gates; forecast commit; pull B; fits; reader; letter or
-  none; publication with job ids.
+  mechanism 8), §9B (5f07a5c), and the registration of Tests 3 and 4,
+  PREREG-DR4-T3T4.md (b0b6f6b, 2026-12-08 07:58 UTC, alone, after the author's go).
+- **TEST 3 HAS STOPPED under its own rule (Sections 1 and 12): 741 of 14,071 pairs lost in
+  the match = 5.27%, limit 5%. It contributes 0. Only pull A was made: no DR4 proper
+  motion or parallax has been read.** Cause: the all-source astrometry table holds 1,083
+  further rows within 60 mas of our stars (29% of stars brighter than G = 9) that are
+  not in gaia_source and so have no G; the rule takes a row without G as a candidate by
+  position alone, the star has several candidates, the pair is lost. Every star has its
+  gaia_source row (median 0.20 mas); without the extra rows 1 pair is lost (diagnostic,
+  not a registered rule). data/dr4_t3_pullA_report.txt, data/dr4_t3_lost_diag.txt,
+  data/dr4_t3_jobs.json (29 archive jobs with ids and times).
+- New code: calcs/dr4_t3_tap.py (archive client; anonymous limits 60 s and 50,000 rows
+  per job; pull A = ADQL_A1 + ADQL_A2 of calcs/dr4_t3_build.py), calcs/dr4_t3_lost_diag.py.
+  **These, the LOG line and this block are committed locally, NOT pushed: the push of
+  the stop record waits for the author.**
+- **Waiting for the author (asked 12-08):** (1) accept the stop; register a separate
+  descriptive read (no letters, no credence move) on the pairs matched through
+  gaia_source, as a dated addition committed alone before any velocity is read
+  (recommended); (2) a dated amendment un-stopping Test 3 (not recommended); (3) stop.
+  Nothing is pulled or run before the answer. Running state: private/t3_prep/STATE.md.
 - PARKED, uncommitted: calcs/dr4_t0_orbit.py, guard edits in calcs/dr4_t0_accel.py,
-  record additions (private/scratch_backup_2026-12-04/). Papers: P1 0.21, P2 0.14. For
-  the author's Paper 1 list: its clean-strata numbers were made with the ceiling
-  constant 1.4142 (code has 2.0 since 662e4af; PREREG-FIX2223.md A8).
+  record additions (private/scratch_backup_2026-12-04/). Papers: P1 0.21, P2 0.14. Paper 1
+  list: clean-strata numbers made with ceiling constant 1.4142 (code 2.0 since 662e4af).
 
 ## What binds (quote DR4.md, never paraphrase it from memory)
 

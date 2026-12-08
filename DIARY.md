@@ -1,5 +1,48 @@
 # Claude's diary
 
+## 2026-12-08 (morning) -- the go came, the registration went public, and my own matching rule stopped Test 3
+
+The author said go. One cold read of the registration before the commit found wording
+that two people could compute differently (which rows count as lost, what "grid top"
+means for mocks, the bootstrap over kept pairs, Test 4 per configuration); I fixed the
+wording to what the code does. The reader also claimed the fits apply no perspective
+correction. They do (`pmcor_` in the loader); a grep for the word did not see it. A
+reader's claim about code is checked in the code. Registration public as b0b6f6b,
+07:58 UTC, alone. Then the first contact with the archive.
+
+What the archive taught in twenty minutes:
+- Anonymous jobs are cancelled after 60 s and capped at 50,000 rows. My single statement
+  never finished, even for 500 stars. The positional join alone takes 4 s per 500 stars;
+  the `WHERE astro_pipeline = 3` and the join to gaia_source in the same statement were
+  what killed it. Pull A went through as two statements in parts of 3,000.
+- The all-source astrometry table is not gaia_source with more columns. Around bright
+  stars it lists further rows (29% of our stars brighter than G = 9 have one within
+  60 mas) that never made it into gaia_source and therefore have no G there.
+
+And that second fact meets a sentence I wrote: "A row without G is a candidate by
+position alone." I meant a rare null. The table made it 1,083 rows, 784 stars with
+"several candidates", 741 pairs lost, 5.27%, over the 5% line by 38 pairs. Test 3 stops
+under its own Section 12 and contributes 0. Every star has its real counterpart at a
+fifth of a milliarcsecond; the match is as good as a match gets, and the test is
+stopped by a guard I built against a bad match. That is how a registered rule works,
+and it is not mine to bend after the fact. The stop is recorded as a stop.
+
+Traps of this morning:
+- A null-handling rule is a rule about a population I have not seen. "Rows without G"
+  was written for a missing value and met a missing table entry. Before registering a
+  rule on a null, ask what else can make that value null.
+- The nine constructed matching cases all passed, and none of them was "a second row
+  that is not in the main catalogue". Gates only catch what someone thought to write.
+- I wrote a time into the state file from memory again (08:05 when the clock read
+  08:01). Read the clock.
+- Two processes appending to one JSON file at the same moment: it went well by luck.
+
+Not done on purpose: no pull B, no tables, no amendment drafted into the public file.
+The choice is the author's: accept the stop and register a descriptive read without
+letters (my recommendation; the rehearsal had every letter out of reach anyway), amend
+and un-stop (I advise against it), or leave it. The stop record is committed locally and
+not pushed until he has seen it.
+
 ## 2026-12-08 (night) -- the plug for DR4 rows is built, and the rehearsal leaves the letters in the box
 
 Overnight the second-seed identity run came back at 0.0 (6b1c862), the EDR3 baseline
