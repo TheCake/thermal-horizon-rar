@@ -996,5 +996,305 @@
   ],
   "result_sha256": "953b8eca22a1732dd283fbd30a0c71160b865b2262e2efea414f5c6fbc3ae989",
   "stacked_utc": "2026-12-08 08:15:49"
+ },
+ {
+  "name": "lookupE_part_3000_000",
+  "query": "SELECT a.source_id, a.in_gaia_source, a.duplicated_source,\n  a.astrometric_duplicate_source_id, a.raw_g_mean_mag\nFROM TAP_UPLOAD.t3id AS u\nJOIN gaiadr4.all_source_astrometry AS a ON a.source_id = u.source_id",
+  "tap": "https://gea.esac.esa.int/tap-server/tap",
+  "upload_file": "data/dr4_t3_pull/parts/up_lookupE_3000_000.csv",
+  "upload_table": "t3id",
+  "upload_rows": 3000,
+  "upload_columns": [
+   "source_id"
+  ],
+  "upload_csv_sha256": "594227541efeb78dfaf1e8375e90889d83949d8081efa365dded856ef6c25dec",
+  "submitted_utc": "2026-12-08 10:16:21",
+  "job_url": "https://gea.esac.esa.int/tap-server/tap/async/6acc6b4d-f2f0-11f1-9646-bc97e148b76b-O",
+  "job_id": "6acc6b4d-f2f0-11f1-9646-bc97e148b76b-O",
+  "phase": "COMPLETED",
+  "creation_time": "2026-12-08T10:16:22.305Z",
+  "start_time": "2026-12-08T10:16:22.782Z",
+  "end_time": "2026-12-08T10:16:29.882Z",
+  "wall_s": 9.1,
+  "result_file": "data/dr4_t3_pull/parts/lookupE_3000_000.vot",
+  "result_sha256": "251f6cd30acdcc7386ef77c8e129da98c5f9758d750d2113bc7255f9b5c1655c",
+  "result_rows": 3000,
+  "result_columns": [
+   "SOURCE_ID",
+   "in_gaia_source",
+   "duplicated_source",
+   "astrometric_duplicate_source_id",
+   "raw_g_mean_mag"
+  ]
+ },
+ {
+  "name": "lookupE_part_3000_001",
+  "query": "SELECT a.source_id, a.in_gaia_source, a.duplicated_source,\n  a.astrometric_duplicate_source_id, a.raw_g_mean_mag\nFROM TAP_UPLOAD.t3id AS u\nJOIN gaiadr4.all_source_astrometry AS a ON a.source_id = u.source_id",
+  "tap": "https://gea.esac.esa.int/tap-server/tap",
+  "upload_file": "data/dr4_t3_pull/parts/up_lookupE_3000_001.csv",
+  "upload_table": "t3id",
+  "upload_rows": 3000,
+  "upload_columns": [
+   "source_id"
+  ],
+  "upload_csv_sha256": "428e689172b9e56cbf88d7ee304d31e660ec32c92cebc10b20569c2522d0e70f",
+  "submitted_utc": "2026-12-08 10:16:32",
+  "job_url": "https://gea.esac.esa.int/tap-server/tap/async/715eb3e4-f2f0-11f1-9646-bc97e148b76b-O",
+  "job_id": "715eb3e4-f2f0-11f1-9646-bc97e148b76b-O",
+  "phase": "COMPLETED",
+  "creation_time": "2026-12-08T10:16:33.330Z",
+  "start_time": "2026-12-08T10:16:33.728Z",
+  "end_time": "2026-12-08T10:16:39.906Z",
+  "wall_s": 9.0,
+  "result_file": "data/dr4_t3_pull/parts/lookupE_3000_001.vot",
+  "result_sha256": "ea077957e5be974c1adbc92d84c8a35f5ebbc5581cb9109daa1f76cb454c548d",
+  "result_rows": 3000,
+  "result_columns": [
+   "SOURCE_ID",
+   "in_gaia_source",
+   "duplicated_source",
+   "astrometric_duplicate_source_id",
+   "raw_g_mean_mag"
+  ]
+ },
+ {
+  "name": "lookupE_part_3000_002",
+  "query": "SELECT a.source_id, a.in_gaia_source, a.duplicated_source,\n  a.astrometric_duplicate_source_id, a.raw_g_mean_mag\nFROM TAP_UPLOAD.t3id AS u\nJOIN gaiadr4.all_source_astrometry AS a ON a.source_id = u.source_id",
+  "tap": "https://gea.esac.esa.int/tap-server/tap",
+  "upload_file": "data/dr4_t3_pull/parts/up_lookupE_3000_002.csv",
+  "upload_table": "t3id",
+  "upload_rows": 3000,
+  "upload_columns": [
+   "source_id"
+  ],
+  "upload_csv_sha256": "2abb7cd70a09e4c5642400b2d057127c69e66b5e80726be90965767b8812d30b",
+  "submitted_utc": "2026-12-08 10:16:43",
+  "job_url": "https://gea.esac.esa.int/tap-server/tap/async/77c187f9-f2f0-11f1-9646-bc97e148b76b-O",
+  "job_id": "77c187f9-f2f0-11f1-9646-bc97e148b76b-O",
+  "phase": "COMPLETED",
+  "creation_time": "2026-12-08T10:16:44.044Z",
+  "start_time": "2026-12-08T10:16:44.483Z",
+  "end_time": "2026-12-08T10:16:50.538Z",
+  "wall_s": 9.2,
+  "result_file": "data/dr4_t3_pull/parts/lookupE_3000_002.vot",
+  "result_sha256": "3bec42d4bf23f4c9b93ae17ae15c8edcab6d651c3ee61ff1043f16f1ae67a32b",
+  "result_rows": 3000,
+  "result_columns": [
+   "SOURCE_ID",
+   "in_gaia_source",
+   "duplicated_source",
+   "astrometric_duplicate_source_id",
+   "raw_g_mean_mag"
+  ]
+ },
+ {
+  "name": "lookupE_part_3000_003",
+  "query": "SELECT a.source_id, a.in_gaia_source, a.duplicated_source,\n  a.astrometric_duplicate_source_id, a.raw_g_mean_mag\nFROM TAP_UPLOAD.t3id AS u\nJOIN gaiadr4.all_source_astrometry AS a ON a.source_id = u.source_id",
+  "tap": "https://gea.esac.esa.int/tap-server/tap",
+  "upload_file": "data/dr4_t3_pull/parts/up_lookupE_3000_003.csv",
+  "upload_table": "t3id",
+  "upload_rows": 3000,
+  "upload_columns": [
+   "source_id"
+  ],
+  "upload_csv_sha256": "b4142eca97e0562934bb0950e382472325eb5647134e8fcd1f02e1a7ac312459",
+  "submitted_utc": "2026-12-08 10:16:54",
+  "job_url": "https://gea.esac.esa.int/tap-server/tap/async/7e4ccbb5-f2f0-11f1-9646-bc97e148b76b-O",
+  "job_id": "7e4ccbb5-f2f0-11f1-9646-bc97e148b76b-O",
+  "phase": "COMPLETED",
+  "creation_time": "2026-12-08T10:16:55.023Z",
+  "start_time": "2026-12-08T10:16:55.559Z",
+  "end_time": "2026-12-08T10:17:03.870Z",
+  "wall_s": 9.1,
+  "result_file": "data/dr4_t3_pull/parts/lookupE_3000_003.vot",
+  "result_sha256": "f5a03145e2cfad0fbbf8b2bc4f9e3e15b665502196f0ce55d096f619a9ecb91f",
+  "result_rows": 3000,
+  "result_columns": [
+   "SOURCE_ID",
+   "in_gaia_source",
+   "duplicated_source",
+   "astrometric_duplicate_source_id",
+   "raw_g_mean_mag"
+  ]
+ },
+ {
+  "name": "lookupE_part_3000_004",
+  "query": "SELECT a.source_id, a.in_gaia_source, a.duplicated_source,\n  a.astrometric_duplicate_source_id, a.raw_g_mean_mag\nFROM TAP_UPLOAD.t3id AS u\nJOIN gaiadr4.all_source_astrometry AS a ON a.source_id = u.source_id",
+  "tap": "https://gea.esac.esa.int/tap-server/tap",
+  "upload_file": "data/dr4_t3_pull/parts/up_lookupE_3000_004.csv",
+  "upload_table": "t3id",
+  "upload_rows": 3000,
+  "upload_columns": [
+   "source_id"
+  ],
+  "upload_csv_sha256": "42c460bee58f71e9cd75c05791fd5a76e0436ddf7ef3e2eebe30b84202aa373d",
+  "submitted_utc": "2026-12-08 10:17:05",
+  "job_url": "https://gea.esac.esa.int/tap-server/tap/async/84f8b6e7-f2f0-11f1-9646-bc97e148b76b-O",
+  "job_id": "84f8b6e7-f2f0-11f1-9646-bc97e148b76b-O",
+  "phase": "COMPLETED",
+  "creation_time": "2026-12-08T10:17:06.216Z",
+  "start_time": "2026-12-08T10:17:06.635Z",
+  "end_time": "2026-12-08T10:17:15.339Z",
+  "wall_s": 9.2,
+  "result_file": "data/dr4_t3_pull/parts/lookupE_3000_004.vot",
+  "result_sha256": "d58161f45888154e77a826ec310558fde3ea688fd12373e6362eeecaffbd1a13",
+  "result_rows": 3000,
+  "result_columns": [
+   "SOURCE_ID",
+   "in_gaia_source",
+   "duplicated_source",
+   "astrometric_duplicate_source_id",
+   "raw_g_mean_mag"
+  ]
+ },
+ {
+  "name": "lookupE_part_3000_005",
+  "query": "SELECT a.source_id, a.in_gaia_source, a.duplicated_source,\n  a.astrometric_duplicate_source_id, a.raw_g_mean_mag\nFROM TAP_UPLOAD.t3id AS u\nJOIN gaiadr4.all_source_astrometry AS a ON a.source_id = u.source_id",
+  "tap": "https://gea.esac.esa.int/tap-server/tap",
+  "upload_file": "data/dr4_t3_pull/parts/up_lookupE_3000_005.csv",
+  "upload_table": "t3id",
+  "upload_rows": 3000,
+  "upload_columns": [
+   "source_id"
+  ],
+  "upload_csv_sha256": "f5226dea573ee3d45c527375719b10bdeb1f3c8495b32763608b7d77c0cb7ea7",
+  "submitted_utc": "2026-12-08 10:17:16",
+  "job_url": "https://gea.esac.esa.int/tap-server/tap/async/8b80c663-f2f0-11f1-9646-bc97e148b76b-O",
+  "job_id": "8b80c663-f2f0-11f1-9646-bc97e148b76b-O",
+  "phase": "COMPLETED",
+  "creation_time": "2026-12-08T10:17:17.174Z",
+  "start_time": "2026-12-08T10:17:17.716Z",
+  "end_time": "2026-12-08T10:17:23.914Z",
+  "wall_s": 9.1,
+  "result_file": "data/dr4_t3_pull/parts/lookupE_3000_005.vot",
+  "result_sha256": "0f26b0154170c1741b841d377c68cce43062318b4c79fae59a4dc8822bf40395",
+  "result_rows": 3000,
+  "result_columns": [
+   "SOURCE_ID",
+   "in_gaia_source",
+   "duplicated_source",
+   "astrometric_duplicate_source_id",
+   "raw_g_mean_mag"
+  ]
+ },
+ {
+  "name": "lookupE_part_3000_006",
+  "query": "SELECT a.source_id, a.in_gaia_source, a.duplicated_source,\n  a.astrometric_duplicate_source_id, a.raw_g_mean_mag\nFROM TAP_UPLOAD.t3id AS u\nJOIN gaiadr4.all_source_astrometry AS a ON a.source_id = u.source_id",
+  "tap": "https://gea.esac.esa.int/tap-server/tap",
+  "upload_file": "data/dr4_t3_pull/parts/up_lookupE_3000_006.csv",
+  "upload_table": "t3id",
+  "upload_rows": 3000,
+  "upload_columns": [
+   "source_id"
+  ],
+  "upload_csv_sha256": "e9fa8de0fc03ff26fe752e6743be0e9658e5d4e9a76acaca244235c649975213",
+  "submitted_utc": "2026-12-08 10:17:27",
+  "job_url": "https://gea.esac.esa.int/tap-server/tap/async/91ff11be-f2f0-11f1-9646-bc97e148b76b-O",
+  "job_id": "91ff11be-f2f0-11f1-9646-bc97e148b76b-O",
+  "phase": "COMPLETED",
+  "creation_time": "2026-12-08T10:17:28.068Z",
+  "start_time": "2026-12-08T10:17:28.515Z",
+  "end_time": "2026-12-08T10:17:36.032Z",
+  "wall_s": 8.9,
+  "result_file": "data/dr4_t3_pull/parts/lookupE_3000_006.vot",
+  "result_sha256": "53c9f890f996acc5a965cdfc97e56c15d1e197410b9c0dc46d15a5471fa5ed4b",
+  "result_rows": 3000,
+  "result_columns": [
+   "SOURCE_ID",
+   "in_gaia_source",
+   "duplicated_source",
+   "astrometric_duplicate_source_id",
+   "raw_g_mean_mag"
+  ]
+ },
+ {
+  "name": "lookupE_part_3000_007",
+  "query": "SELECT a.source_id, a.in_gaia_source, a.duplicated_source,\n  a.astrometric_duplicate_source_id, a.raw_g_mean_mag\nFROM TAP_UPLOAD.t3id AS u\nJOIN gaiadr4.all_source_astrometry AS a ON a.source_id = u.source_id",
+  "tap": "https://gea.esac.esa.int/tap-server/tap",
+  "upload_file": "data/dr4_t3_pull/parts/up_lookupE_3000_007.csv",
+  "upload_table": "t3id",
+  "upload_rows": 3000,
+  "upload_columns": [
+   "source_id"
+  ],
+  "upload_csv_sha256": "e5e52e94b6dfc1ee74f7ded9fada3bc3f247074e9b106c5bc31bf01f1e12ca4a",
+  "submitted_utc": "2026-12-08 10:17:38",
+  "job_url": "https://gea.esac.esa.int/tap-server/tap/async/986986fc-f2f0-11f1-9646-bc97e148b76b-O",
+  "job_id": "986986fc-f2f0-11f1-9646-bc97e148b76b-O",
+  "phase": "COMPLETED",
+  "creation_time": "2026-12-08T10:17:38.832Z",
+  "start_time": "2026-12-08T10:17:39.275Z",
+  "end_time": "2026-12-08T10:17:47.264Z",
+  "wall_s": 9.2,
+  "result_file": "data/dr4_t3_pull/parts/lookupE_3000_007.vot",
+  "result_sha256": "331df1eca75560a42fd095f8bfa4f896448a2f092df3cce59ee1ffceab1fe023",
+  "result_rows": 3000,
+  "result_columns": [
+   "SOURCE_ID",
+   "in_gaia_source",
+   "duplicated_source",
+   "astrometric_duplicate_source_id",
+   "raw_g_mean_mag"
+  ]
+ },
+ {
+  "name": "lookupE_part_3000_008",
+  "query": "SELECT a.source_id, a.in_gaia_source, a.duplicated_source,\n  a.astrometric_duplicate_source_id, a.raw_g_mean_mag\nFROM TAP_UPLOAD.t3id AS u\nJOIN gaiadr4.all_source_astrometry AS a ON a.source_id = u.source_id",
+  "tap": "https://gea.esac.esa.int/tap-server/tap",
+  "upload_file": "data/dr4_t3_pull/parts/up_lookupE_3000_008.csv",
+  "upload_table": "t3id",
+  "upload_rows": 3000,
+  "upload_columns": [
+   "source_id"
+  ],
+  "upload_csv_sha256": "468df0a25c870aa9b5b27484de98399438b2eeb75fd0f899af6effac7c309dc9",
+  "submitted_utc": "2026-12-08 10:17:49",
+  "job_url": "https://gea.esac.esa.int/tap-server/tap/async/9eea4365-f2f0-11f1-9646-bc97e148b76b-O",
+  "job_id": "9eea4365-f2f0-11f1-9646-bc97e148b76b-O",
+  "phase": "COMPLETED",
+  "creation_time": "2026-12-08T10:17:49.742Z",
+  "start_time": "2026-12-08T10:17:50.227Z",
+  "end_time": "2026-12-08T10:17:56.561Z",
+  "wall_s": 9.0,
+  "result_file": "data/dr4_t3_pull/parts/lookupE_3000_008.vot",
+  "result_sha256": "c47dbe98ba213d1323bc4daf054647a057aa3aa498b3efba6417fda61e8afad0",
+  "result_rows": 3000,
+  "result_columns": [
+   "SOURCE_ID",
+   "in_gaia_source",
+   "duplicated_source",
+   "astrometric_duplicate_source_id",
+   "raw_g_mean_mag"
+  ]
+ },
+ {
+  "name": "lookupE_part_3000_009",
+  "query": "SELECT a.source_id, a.in_gaia_source, a.duplicated_source,\n  a.astrometric_duplicate_source_id, a.raw_g_mean_mag\nFROM TAP_UPLOAD.t3id AS u\nJOIN gaiadr4.all_source_astrometry AS a ON a.source_id = u.source_id",
+  "tap": "https://gea.esac.esa.int/tap-server/tap",
+  "upload_file": "data/dr4_t3_pull/parts/up_lookupE_3000_009.csv",
+  "upload_table": "t3id",
+  "upload_rows": 2225,
+  "upload_columns": [
+   "source_id"
+  ],
+  "upload_csv_sha256": "96e322ed7577b212da12f16e5ed01174f95eda38de07056b255a2a1f43ebac62",
+  "submitted_utc": "2026-12-08 10:18:00",
+  "job_url": "https://gea.esac.esa.int/tap-server/tap/async/a55c32ae-f2f0-11f1-9646-bc97e148b76b-O",
+  "job_id": "a55c32ae-f2f0-11f1-9646-bc97e148b76b-O",
+  "phase": "COMPLETED",
+  "creation_time": "2026-12-08T10:18:00.555Z",
+  "start_time": "2026-12-08T10:18:00.871Z",
+  "end_time": "2026-12-08T10:18:06.586Z",
+  "wall_s": 9.0,
+  "result_file": "data/dr4_t3_pull/parts/lookupE_3000_009.vot",
+  "result_sha256": "313c5f06cda82e41bd63aa0d17cd8fd7fc198556241bc20c01dba2ff913fc377",
+  "result_rows": 2225,
+  "result_columns": [
+   "SOURCE_ID",
+   "in_gaia_source",
+   "duplicated_source",
+   "astrometric_duplicate_source_id",
+   "raw_g_mean_mag"
+  ]
  }
 ]

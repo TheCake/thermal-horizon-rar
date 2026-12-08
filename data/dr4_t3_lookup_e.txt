@@ -1,0 +1,12 @@
+DR4 Test 3, lookup (e) of the dated addition of 2026-12-08, 2026-12-08 10:18:29 UTC (no kinematic column; decides nothing)
+rows of pull A 29225; identifiers returned 29225 (distinct 29225); rows of pull A found 29225
+in_gaia_source true: 28142 rows; equal to 'identifier found in gaia_source by pull A' in 29225 of 29225 rows
+rows in gaia_source: 28142
+  duplicated_source true: 1226
+  astrometric_duplicate_source_id present: 1226; of these equal to the identifier of the star's row in gaia_source: 1226
+  raw_g_mean_mag present: 28142; median 12.74
+rows not in gaia_source: 1083
+  duplicated_source true: 1083
+  astrometric_duplicate_source_id present: 1083; of these equal to the identifier of the star's row in gaia_source: 1083
+  raw_g_mean_mag present: 1083; median 13.93
+  raw_g_mean_mag minus that of the star's own row (1083 rows): 10th, 50th, 90th percentile +3.80, +5.84, +6.11 mag
