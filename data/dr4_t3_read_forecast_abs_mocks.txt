@@ -1,0 +1,108 @@
+DR4 Test 3 reader, mode mocks, tag forecast_abs, 2026-12-08 02:12:30 UTC
+config: {"tag": "forecast_abs", "laws": ["simple", "BE"], "seeds": [31, 101], "nodes": [0.1, 0.2, 0.35], "fcomp_grid": [0.0, 0.1, 0.2, 0.35, 0.5, 0.7], "fpm_nodes": [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], "clean": [0, 1, 2], "rules": ["leak", "old"], "generate": "fcn", "truth_fpm": null, "options": {"fcn": {"strata": {"tables": ["data/stage9i_tables_t3fcn_{seed}_{law}.npz#STD#A_FINE", "data/stage9j_tables_t3fcn_{seed}_{law}.npz#STDX#A_EXT"], "lpp": ["data/stage9i_lpp_t3fcn_{seed}_{law}.npy", "data/stage9j_lpp_t3fcn_{seed}_{law}.npy"]}, "full": {}}, "fc0": {"strata": {"tables": ["data/stage9i_tables_t3fc0_{seed}_{law}.npz#STD#A_FINE", "data/stage9j_tables_t3fc0_{seed}_{law}.npz#STDX#A_EXT"], "lpp": ["data/stage9i_lpp_t3fc0_{seed}_{law}.npy", "data/stage9j_lpp_t3fc0_{seed}_{law}.npy"]}, "full": {}}, "fc1": {"strata": {"tables": ["data/stage9i_tables_t3fc1_{seed}_{law}.npz#STD#A_FINE", "data/stage9j_tables_t3fc1_{seed}_{law}.npz#STDX#A_EXT"], "lpp": ["data/stage9i_lpp_t3fc1_{seed}_{law}.npy", "data/stage9j_lpp_t3fc1_{seed}_{law}.npy"]}, "full": {}}}}
+mock seed 20261207; 100 mocks per truth and generating law (50 drawn from seed 31, 50 drawn from 101; each read with the tables of BOTH realizations, conjunction over both, as the data); generated under option 'fcn', read under every option ['fcn', 'fc0', 'fc1'], both laws, nodes [0.1, 0.2, 0.35], conventions ext/env1.5/env1.8; no bootstrap
+DETECTION in mocks (tables not extended past their top amplitude node, Section 7 extends only the data's): the grid-top clause is dropped; LOWER = the conjunction at the tabulated values; UPPER = LOWER with D0>=25 waived in every k whose strata maximum is at the top node. Reach gate on LOWER, false-letter gate on UPPER. The data path (letters, bootstrap) keeps the grid-top clause.
+STRATA CLAUSES ONLY: the full-sample clauses are not evaluated (fcn: rule leak absent; rule old absent | fc0: rule leak absent; rule old absent | fc1: rule leak absent; rule old absent). DETECTION LOWER/UPPER and NULL are then upper bounds of the full conjunction (marked s / <=n); LIMIT, SMALL-AMPLITUDE and unnamed are printed lo-hi (not-NULL read on the strata only gives the lower end). Such a bound below the reach mark vetoes; it never passes a reach gate; a false-letter bound <= the mark passes.
+tables loaded (4 s)
+truth cells (generating option 'fcn'; fitted in the generating tables themselves): f_fly, kw, ws2 as grid indices; f_pm and sq per quartile Q1/Q2/Q3/Q4 as values
+  [simple 31 f_comp 0.10] a=0.0: ff0 kw0 ws1 fpm 8.4/4.2/8.4/8.4 sq 0/0.1/0.2/0.3 | a=0.1: ff0 kw0 ws1 fpm 8.4/6/8.4/8.4 sq 0/0.1/0.2/0.3 | a=0.2: ff0 kw0 ws1 fpm 8.4/6/2.4/8.4 sq 0/0.1/0.2/0.3 | a=0.5: ff0 kw0 ws0 fpm 8.4/3/8.4/8.4 sq 0/0.1/0.2/0.3 | a=1.0: ff0 kw0 ws0 fpm 8.4/1.2/8.4/8.4 sq 0/0.1/0.1/0.3
+  [simple 31 f_comp 0.20] a=0.0: ff0 kw0 ws1 fpm 4.2/3/8.4/8.4 sq 0/0/0.1/0.3 | a=0.1: ff0 kw0 ws1 fpm 3/1.5/3/8.4 sq 0/0/0.1/0.3 | a=0.2: ff0 kw0 ws1 fpm 6/1.2/3/8.4 sq 0/0.1/0.1/0.3 | a=0.5: ff0 kw0 ws0 fpm 8.4/4.2/6/8.4 sq 0/0/0.1/0.3 | a=1.0: ff0 kw0 ws0 fpm 8.4/1.2/4.2/8.4 sq 0/0/0.1/0.3
+  [simple 31 f_comp 0.35] a=0.0: ff0 kw0 ws0 fpm 6/6/6/8.4 sq 0/0/0/0.2 | a=0.1: ff0 kw0 ws0 fpm 8.4/2.4/8.4/8.4 sq 0/0/0/0.3 | a=0.2: ff0 kw0 ws0 fpm 6/6/6/8.4 sq 0/0/0/0.2 | a=0.5: ff0 kw0 ws0 fpm 3/4.2/1.2/8.4 sq 0/0/0/0.2 | a=1.0: ff0 kw0 ws0 fpm 1.5/1.2/1.5/8.4 sq 0/0/0/0.2
+  [simple 31 f_comp 0.50] a=0.0: ff0 kw0 ws0 fpm 6/6/6/8.4 sq 0/0/0/0.2
+  [simple 101 f_comp 0.10] a=0.0: ff0 kw0 ws1 fpm 8.4/8.4/8.4/8.4 sq 0/0.1/0.2/0.3 | a=0.1: ff0 kw0 ws1 fpm 8.4/1.2/8.4/8.4 sq 0/0.1/0.2/0.3 | a=0.2: ff0 kw0 ws1 fpm 8.4/6/8.4/8.4 sq 0/0.1/0.2/0.3 | a=0.5: ff0 kw0 ws1 fpm 6/1.2/2.1/8.4 sq 0/0.1/0.2/0.3 | a=1.0: ff0 kw0 ws0 fpm 8.4/6/8.4/8.4 sq 0/0.1/0.1/0.3
+  [simple 101 f_comp 0.20] a=0.0: ff0 kw0 ws1 fpm 6/3/8.4/8.4 sq 0/0/0.1/0.3 | a=0.1: ff0 kw0 ws1 fpm 6/4.2/8.4/8.4 sq 0/0/0.1/0.3 | a=0.2: ff0 kw0 ws1 fpm 4.2/1.2/8.4/8.4 sq 0/0/0.1/0.3 | a=0.5: ff0 kw0 ws1 fpm 4.2/1.2/2.1/8.4 sq 0/0/0/0.3 | a=1.0: ff0 kw0 ws0 fpm 8.4/3/1.8/8.4 sq 0/0/0.1/0.3
+  [simple 101 f_comp 0.35] a=0.0: ff0 kw0 ws1 fpm 1.8/3/1.2/8.4 sq 0/0/0/0.3 | a=0.1: ff0 kw0 ws0 fpm 4.2/1.2/8.4/8.4 sq 0/0/0/0.3 | a=0.2: ff0 kw0 ws0 fpm 4.2/4.2/4.2/8.4 sq 0/0/0/0.2 | a=0.5: ff0 kw0 ws0 fpm 2.1/4.2/3/8.4 sq 0/0/0/0.2 | a=1.0: ff0 kw0 ws0 fpm 1.2/3/1.8/8.4 sq 0/0/0/0.2
+  [simple 101 f_comp 0.50] a=0.0: ff0 kw0 ws0 fpm 2.1/3/3/8.4 sq 0/0/0/0.2
+  [BE 31 f_comp 0.10] a=0.0: ff0 kw0 ws1 fpm 8.4/4.2/8.4/8.4 sq 0/0.1/0.2/0.3 | a=0.1: ff0 kw0 ws1 fpm 8.4/6/6/8.4 sq 0/0.1/0.2/0.3 | a=0.2: ff0 kw0 ws1 fpm 8.4/8.4/8.4/8.4 sq 0/0.1/0.2/0.3 | a=0.5: ff0 kw0 ws1 fpm 1.8/4.2/6/8.4 sq 0/0.1/0.2/0.3 | a=1.0: ff0 kw0 ws0 fpm 8.4/1.8/6/8.4 sq 0/0.1/0.2/0.3
+  [BE 31 f_comp 0.20] a=0.0: ff0 kw0 ws1 fpm 4.2/3/8.4/8.4 sq 0/0/0.1/0.3 | a=0.1: ff0 kw0 ws1 fpm 6/2.1/8.4/8.4 sq 0/0/0/0.3 | a=0.2: ff0 kw0 ws1 fpm 6/6/2.4/8.4 sq 0/0/0.1/0.3 | a=0.5: ff0 kw0 ws0 fpm 4.2/1.2/6/8.4 sq 0/0/0.1/0.3 | a=1.0: ff0 kw0 ws0 fpm 6/1.2/6/8.4 sq 0/0/0/0.3
+  [BE 31 f_comp 0.35] a=0.0: ff0 kw0 ws0 fpm 6/6/6/8.4 sq 0/0/0/0.2 | a=0.1: ff0 kw0 ws0 fpm 6/2.4/6/8.4 sq 0/0/0/0.2 | a=0.2: ff0 kw0 ws0 fpm 4.2/4.2/4.2/8.4 sq 0/0/0/0.2 | a=0.5: ff0 kw0 ws0 fpm 4.2/2.1/6/8.4 sq 0/0/0/0.2 | a=1.0: ff0 kw0 ws0 fpm 6/1.2/6/8.4 sq 0/0/0/0.2
+  [BE 31 f_comp 0.50] a=0.0: ff0 kw0 ws0 fpm 6/6/6/8.4 sq 0/0/0/0.2
+  [BE 101 f_comp 0.10] a=0.0: ff0 kw0 ws1 fpm 8.4/8.4/8.4/8.4 sq 0/0.1/0.2/0.3 | a=0.1: ff0 kw0 ws1 fpm 8.4/2.4/8.4/8.4 sq 0/0.1/0.2/0.3 | a=0.2: ff0 kw0 ws1 fpm 8.4/2.4/8.4/8.4 sq 0/0.1/0.2/0.3 | a=0.5: ff0 kw0 ws1 fpm 6/2.4/8.4/8.4 sq 0/0.1/0.2/0.3 | a=1.0: ff0 kw0 ws0 fpm 8.4/1.2/8.4/8.4 sq 0/0.1/0.2/0.3
+  [BE 101 f_comp 0.20] a=0.0: ff0 kw0 ws1 fpm 6/3/8.4/8.4 sq 0/0/0.1/0.3 | a=0.1: ff0 kw0 ws1 fpm 8.4/1.2/8.4/8.4 sq 0/0/0.1/0.3 | a=0.2: ff0 kw0 ws1 fpm 6/3/8.4/8.4 sq 0/0/0.1/0.3 | a=0.5: ff0 kw0 ws0 fpm 8.4/4.2/8.4/8.4 sq 0/0/0.1/0.3 | a=1.0: ff0 kw0 ws0 fpm 4.2/1.2/1.5/8.4 sq 0/0/0.1/0.3
+  [BE 101 f_comp 0.35] a=0.0: ff0 kw0 ws1 fpm 1.8/3/1.2/8.4 sq 0/0/0/0.3 | a=0.1: ff0 kw0 ws0 fpm 4.2/3/8.4/8.4 sq 0/0/0/0.3 | a=0.2: ff0 kw0 ws0 fpm 3/6/1.8/8.4 sq 0/0/0/0.3 | a=0.5: ff0 kw0 ws0 fpm 1.8/4.2/1.5/8.4 sq 0/0/0/0.3 | a=1.0: ff0 kw0 ws0 fpm 4.2/1.2/2.1/8.4 sq 0/0/0/0.2
+  [BE 101 f_comp 0.50] a=0.0: ff0 kw0 ws0 fpm 2.1/3/3/8.4 sq 0/0/0/0.2
+  truth alpha 0.0, companions 0.10 done (80 s)
+  truth alpha 0.0, companions 0.20 done (160 s)
+  truth alpha 0.0, companions 0.35 done (236 s)
+  truth alpha 0.1, companions 0.10 done (316 s)
+  truth alpha 0.1, companions 0.20 done (396 s)
+  truth alpha 0.1, companions 0.35 done (475 s)
+  truth alpha 0.2, companions 0.10 done (556 s)
+  truth alpha 0.2, companions 0.20 done (636 s)
+  truth alpha 0.2, companions 0.35 done (715 s)
+  truth alpha 0.5, companions 0.10 done (793 s)
+  truth alpha 0.5, companions 0.20 done (872 s)
+  truth alpha 0.5, companions 0.35 done (949 s)
+  truth alpha 1.0, companions 0.10 done (1026 s)
+  truth alpha 1.0, companions 0.20 done (1104 s)
+  truth alpha 1.0, companions 0.35 done (1179 s)
+  truth alpha 0.0, companions 0.50 done (1259 s)
+
+generated with law simple (read with both laws and both realizations); of 100 mocks per truth:
+| alpha | f_comp | DETECTION LOWER/UPPER (s) | NULL | LIMIT | SMALL-AMPL. | unnamed | median a_S | median D0 |
+|---|---|---|---|---|---|---|---|---|
+| 0.0 | 0.10 | 0/0s | 0 | 11 | 0 | 89 | 0.10 | +2.67 |
+| 0.0 | 0.20 | 0/0s | 0 | 1 | 0 | 99 | 0.10 | +1.62 |
+| 0.0 | 0.35 | 0/0s | 0 | 0 | 0 | 100 | 0.10 | +0.57 |
+| 0.1 | 0.10 | 0/0s | 0 | 0 | 0 | 100 | 0.20 | +4.29 |
+| 0.1 | 0.20 | 0/0s | 0 | 0 | 0 | 100 | 0.10 | +3.40 |
+| 0.1 | 0.35 | 0/0s | 0 | 0 | 0 | 100 | 0.10 | +2.28 |
+| 0.2 | 0.10 | 0/0s | 0 | 0 | 0 | 100 | 0.30 | +6.69 |
+| 0.2 | 0.20 | 0/0s | 0 | 0 | 0 | 100 | 0.20 | +5.65 |
+| 0.2 | 0.35 | 0/0s | 0 | 0 | 0 | 100 | 0.20 | +3.79 |
+| 0.5 | 0.10 | 0/0s | 0 | 0 | 0 | 100 | 0.60 | +22.86 |
+| 0.5 | 0.20 | 0/0s | 0 | 0 | 0 | 100 | 0.50 | +19.48 |
+| 0.5 | 0.35 | 0/0s | 0 | 0 | 0 | 100 | 0.50 | +16.02 |
+| 1.0 | 0.10 | 0/0s | 0 | 0 | 0 | 100 | 1.00 | +45.10 |
+| 1.0 | 0.20 | 0/0s | 0 | 0 | 0 | 100 | 1.00 | +38.64 |
+| 1.0 | 0.35 | 69/69s | 0 | 0 | 0 | 31-100 | 1.00 | +33.78 |
+| 0.0 | 0.50* | 0/0s | 0 | 0 | 0 | 100 | 0.10 | +1.39 |
+(* no gate; medians at the truth node, extended grid, option 'fcn', read with the other realization under the generating law)
+
+generated with law BE (read with both laws and both realizations); of 100 mocks per truth:
+| alpha | f_comp | DETECTION LOWER/UPPER (s) | NULL | LIMIT | SMALL-AMPL. | unnamed | median a_S | median D0 |
+|---|---|---|---|---|---|---|---|---|
+| 0.0 | 0.10 | 0/0s | 0 | 3 | 0 | 97 | 0.10 | +2.68 |
+| 0.0 | 0.20 | 0/0s | 0 | 0 | 0 | 100 | 0.10 | +2.24 |
+| 0.0 | 0.35 | 0/0s | 0 | 0 | 0 | 100 | 0.10 | +0.86 |
+| 0.1 | 0.10 | 0/0s | 0 | 1 | 0 | 99 | 0.20 | +4.00 |
+| 0.1 | 0.20 | 0/0s | 0 | 0 | 0 | 100 | 0.20 | +3.77 |
+| 0.1 | 0.35 | 0/0s | 0 | 0 | 0 | 100 | 0.10 | +2.72 |
+| 0.2 | 0.10 | 0/0s | 0 | 0 | 0 | 100 | 0.30 | +6.76 |
+| 0.2 | 0.20 | 0/0s | 0 | 0 | 0 | 100 | 0.20 | +4.59 |
+| 0.2 | 0.35 | 0/0s | 0 | 0 | 0 | 100 | 0.10 | +2.20 |
+| 0.5 | 0.10 | 0/0s | 0 | 0 | 0 | 100 | 0.50 | +14.75 |
+| 0.5 | 0.20 | 0/0s | 0 | 0 | 0 | 100 | 0.50 | +11.43 |
+| 0.5 | 0.35 | 0/0s | 0 | 0 | 0 | 100 | 0.50 | +10.24 |
+| 1.0 | 0.10 | 0/0s | 0 | 0 | 0 | 100 | 1.00 | +26.78 |
+| 1.0 | 0.20 | 0/0s | 0 | 0 | 0 | 100 | 1.00 | +23.74 |
+| 1.0 | 0.35 | 11/11s | 0 | 0 | 0 | 89-100 | 1.00 | +22.20 |
+| 0.0 | 0.50* | 0/0s | 0 | 0 | 0 | 100 | 0.10 | +0.37 |
+(* no gate; medians at the truth node, extended grid, option 'fcn', read with the other realization under the generating law)
+
+Why, of 100 mocks per truth and generating law; per pinned node (every convention, fitting law and option inside): mocks passing the node's conjunction, and among the failures the clause failing most often (count):
+  DETECTION LOWER (s) at truth alpha 1.0:
+    f_comp 0.10, simple 0.10: 95 (fails D0>=25: 5); 0.20: 21 (fails D0>=25: 78); 0.35: 0 (fails D0>=25: 100)
+    f_comp 0.10, BE     0.10: 31 (fails D0>=25: 69); 0.20: 1 (fails D0>=25: 99); 0.35: 0 (fails a_S>=0.5: 100)
+    f_comp 0.20, simple 0.10: 99 (fails D0>=25: 1); 0.20: 82 (fails D0>=25: 18); 0.35: 0 (fails D0>=25: 100)
+    f_comp 0.20, BE     0.10: 91 (fails D0>=25: 9); 0.20: 18 (fails D0>=25: 82); 0.35: 0 (fails a_S>=0.5: 100)
+    f_comp 0.35, simple 0.10: 100; 0.20: 100; 0.35: 69 (fails D0>=25: 31)
+    f_comp 0.35, BE     0.10: 100; 0.20: 94 (fails D0>=25: 6); 0.35: 11 (fails D0>=25: 89)
+  LIMIT clauses (X05>=10, D0<10) at truth alpha 0:
+    f_comp 0.10, simple 0.10: 11 (fails X05>=10: 88); 0.20: 56 (fails X05>=10: 43); 0.35: 98 (fails X05>=10: 2)
+    f_comp 0.10, BE     0.10: 3 (fails X05>=10: 97); 0.20: 50 (fails X05>=10: 46); 0.35: 98 (fails X05>=10: 1)
+    f_comp 0.20, simple 0.10: 1 (fails X05>=10: 99); 0.20: 26 (fails X05>=10: 71); 0.35: 90 (fails X05>=10: 8)
+    f_comp 0.20, BE     0.10: 0 (fails X05>=10: 100); 0.20: 20 (fails X05>=10: 77); 0.35: 92 (fails X05>=10: 7)
+    f_comp 0.35, simple 0.10: 0 (fails X05>=10: 100); 0.20: 0 (fails X05>=10: 100); 0.35: 35 (fails X05>=10: 65)
+    f_comp 0.35, BE     0.10: 0 (fails X05>=10: 100); 0.20: 0 (fails X05>=10: 100); 0.35: 41 (fails X05>=10: 57)
+
+Section 11 gates (every generating law must pass; reach >= 50/100 at one gated truth, false letter <= 5/100 at every gated truth):
+  DETECTION: reach at alpha [1.0] -> FAIL; false letter at alpha [0.0] -> PASS  (simple: reach max 0-69, false max 0-0; BE: reach max 0-11, false max 0-0)
+  NULL: reach at alpha [0.0] -> FAIL; false letter at alpha [0.1, 0.2, 0.5] -> PASS  (simple: reach max 0-0, false max 0-0; BE: reach max 0-0, false max 0-0)
+  LIMIT: reach at alpha [0.0, 0.1, 0.2] -> FAIL; false letter at alpha [0.5, 1.0] -> PASS  (simple: reach max 11-11, false max 0-0; BE: reach max 3-3, false max 0-0)
+
+DETECTION: vetoed (reach)
+NULL: vetoed (reach)
+LIMIT: vetoed (reach)
+SMALL-AMPLITUDE: no gate (it moves nothing); rates reported
+(mocks: 1259 s)

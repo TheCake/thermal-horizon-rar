@@ -62,3 +62,5 @@ data/cf4/
 data/flynn_corpus/
 data/musedark_release/
 data/xcop/
+# DR4 Test 3: pulled DR4 rows and the EDR3 stand-in in pull format (2026-12-08)
+data/dr4_t3_pull*/

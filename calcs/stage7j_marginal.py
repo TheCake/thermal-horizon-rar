@@ -434,6 +434,12 @@ if LKERF:
 T3MODE = os.environ.get('T3MODE', '')
 assert T3MODE in ('', 'two'), T3MODE
 T3TWO = (T3MODE == 'two')
+# T3 (block C, calcs/dr4_t3_spec_C.md): T3_SRC = 'edr3' (default) | 'dr4'
+# (the pulled DR4 rows in env T3_PULLDIR through calcs/dr4_t3_build.py);
+# 'dr4' only in T3MODE=two and with T3_SIGO=table
+T3_SRC = os.environ.get('T3_SRC', 'edr3')
+assert T3_SRC in ('edr3', 'dr4'), T3_SRC
+assert T3_SRC == 'edr3' or T3TWO, 'T3_SRC=dr4 needs T3MODE=two'
 T3_TAG = os.environ.get('T3_TAG', '')
 if T3_TAG:
     assert re.fullmatch(r'[a-z0-9]+', T3_TAG), T3_TAG
@@ -465,6 +471,8 @@ else:
     T3['sigo'] = os.environ['T3_SIGO']
     assert T3['sigo'] == 'table' or T3['sigo'].startswith('scale:'), \
         T3['sigo']
+    if T3_SRC == 'dr4':
+        assert T3['sigo'] == 'table', 'T3_SRC=dr4 needs T3_SIGO=table'
     T3['agrid'] = os.environ.get('T3_AGRID', '')
     assert T3['agrid'] in ('', 'fine'), T3['agrid']
     T3['laws'] = os.environ.get('T3_LAWS', '')
@@ -559,6 +567,28 @@ for b in SBINS:
     h,_,_ = np.histogram2d(np.clip(vt_d[m],0.021,5.9), gam_d[m], bins=[VE, GE])
     data_2d.append(h.astype(float))
     noise_pool.append(sig_c[ok][m])
+if T3TWO and T3_SRC == 'dr4':
+    # T3 on DR4 (block C): the kept pairs, data velocities and histograms
+    # come from the DR4 build; sig_c stays EDR3, so sig_c[ok] = sigma_S.
+    # T3_VEL=edr3 (pull A only): EDR3 velocities as a marked stand-in for
+    # the mock gates, first line of the saved text, tags starting 'ev'.
+    from dr4_t3_loader import t3_load
+    from dr4_t3_build import EV_LINE
+    _LD = t3_load('dr4', T3['sigo'], d=d)
+    if not _LD['has_vel']:
+        raise SystemExit('T3_SRC=dr4: no velocities (no pull B in '
+                         'T3_PULLDIR, and T3_VEL is not edr3); the '
+                         'fits need them: add pull B, or set '
+                         'T3_VEL=edr3 (pull A only) for the marked '
+                         'EDR3 stand-in. Stopped before any GPU work.')
+    if _LD['vel_source'] == 'edr3':
+        assert T3_TAG.startswith('ev'), \
+            'T3_VEL=edr3 (EDR3 velocity stand-in): T3_TAG must start with ev'
+        with open(OUT, 'a') as _f:    # printed by the build; saved here
+            _f.write(EV_LINE + '\n')
+    ok, s_d, Mtot_d = _LD['ok'], _LD['s_d'], _LD['Mtot_d']
+    vt_d, gam_d = _LD['vt_d'], _LD['gam_d']
+    data_2d, noise_pool = _LD['data_2d'], _LD['noise_pool']
 vcen = np.sqrt(VE[:-1]*VE[1:]); gcen = 0.5*(GE[:-1]+GE[1:])
 FLY = np.zeros((NV, NG))
 for i in range(NV):
@@ -586,7 +616,7 @@ NOISE_O = None
 T3_RANGE = {}
 if T3TWO:
     from dr4_t3_loader import t3_load
-    _L = t3_load('edr3', T3['sigo'], d=d)
+    _L = _LD if T3_SRC == 'dr4' else t3_load('edr3', T3['sigo'], d=d)
     assert np.array_equal(_L['ok'], ok) \
         and all(np.array_equal(_L[k_], v_) for k_, v_ in (
             ('s_d', s_d), ('Mtot_d', Mtot_d), ('vt_d', vt_d),

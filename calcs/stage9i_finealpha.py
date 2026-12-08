@@ -56,6 +56,12 @@ import os
 T3MODE = os.environ.get('T3MODE', '')
 assert T3MODE in ('', 'two'), T3MODE
 T3TWO = (T3MODE == 'two')
+# T3 (block C, calcs/dr4_t3_spec_C.md): T3_SRC = 'edr3' (default) | 'dr4'
+# (the pulled DR4 rows in env T3_PULLDIR through calcs/dr4_t3_build.py);
+# 'dr4' only in T3MODE=two and with T3_SIGO=table
+T3_SRC = os.environ.get('T3_SRC', 'edr3')
+assert T3_SRC in ('edr3', 'dr4'), T3_SRC
+assert T3_SRC == 'edr3' or T3TWO, 'T3_SRC=dr4 needs T3MODE=two'
 T3_TAG = os.environ.get('T3_TAG', '')
 TAGS = ''
 if T3_TAG:
@@ -92,6 +98,8 @@ else:
     T3['sigo'] = os.environ['T3_SIGO']
     assert T3['sigo'] == 'table' or T3['sigo'].startswith('scale:'), \
         T3['sigo']
+    if T3_SRC == 'dr4':
+        assert T3['sigo'] == 'table', 'T3_SRC=dr4 needs T3_SIGO=table'
     _x = os.environ.get('T3_FPMX', '')
     T3['fpmx'] = tuple(float(x) for x in _x.split(',')) if _x else ()
     _e = os.environ.get('T3_ETAWR', '')
@@ -192,6 +200,26 @@ for i in range(NV):
                    * max(30.0-gcen[j], 0.0)
 FLY /= max(FLY.sum(), 1e-12)
 UNI = np.ones((NV, NG))/(NV*NG)
+if T3TWO and T3_SRC == 'dr4':
+    # T3 on DR4 (block C): the kept pairs and data velocities come from the
+    # DR4 build; sig_c stays EDR3, so sig_c[ok] = sigma_S. T3_VEL=edr3
+    # (pull A only): EDR3 velocities as a marked stand-in for the mock
+    # gates, first line of the saved text, tags starting with 'ev'.
+    from dr4_t3_loader import t3_load
+    from dr4_t3_build import EV_LINE
+    _LD = t3_load('dr4', T3['sigo'], d=d)
+    if not _LD['has_vel']:
+        raise SystemExit('T3_SRC=dr4: no velocities (no pull B in '
+                         'T3_PULLDIR, and T3_VEL is not edr3); the '
+                         'fits need them: add pull B, or set '
+                         'T3_VEL=edr3 (pull A only) for the marked '
+                         'EDR3 stand-in. Stopped before any GPU work.')
+    if _LD['vel_source'] == 'edr3':
+        assert T3_TAG.startswith('ev'), \
+            'T3_VEL=edr3 (EDR3 velocity stand-in): T3_TAG must start with ev'
+        L_.append(EV_LINE)      # printed by the build; saved here first
+    ok, s_d, Mtot_d = _LD['ok'], _LD['s_d'], _LD['Mtot_d']
+    vt_d, gam_d = _LD['vt_d'], _LD['gam_d']
 sig_ok = sig_c[ok]
 vc_ok = 0.9417*np.sqrt(Mtot_d/s_d)
 
@@ -488,6 +516,8 @@ assert len(ship) == 4, ship
 okv = ok
 ruwe = np.maximum(_pick('ruwe1', 'RUWE1'),
                   _pick('ruwe2', 'RUWE2'))[okv]
+if T3TWO and T3_SRC == 'dr4':
+    ruwe = _LD['qual']      # T3 on DR4: the quality statistic of the build
 qs_ = np.percentile(ruwe, [25, 50, 75])
 QMASKS = [ruwe <= qs_[0],
           (ruwe > qs_[0]) & (ruwe <= qs_[1]),
@@ -503,7 +533,7 @@ NOISE_O = None; STRATA_O = None; NFPM0 = len(FPM_GRID)
 FPM_G9 = FPM_GRID
 if T3TWO:
     from dr4_t3_loader import t3_load, t3_strata
-    _L = t3_load('edr3', T3['sigo'], d=d)
+    _L = _LD if T3_SRC == 'dr4' else t3_load('edr3', T3['sigo'], d=d)
     _Q = t3_strata(_L)
     assert np.array_equal(_L['ok'], ok) \
         and all(np.array_equal(_L[k_], v_) for k_, v_ in (

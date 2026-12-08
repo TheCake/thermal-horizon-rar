@@ -30,10 +30,15 @@ Gates:
       and size) OR |slope| < 0.5 with a stated caveat (effect not detectable
       in our subsample).
 """
+import os
+
 import numpy as np
 from astropy.io import fits
 
 PATH = 'data/edr3_binaries.fits.gz'
+# env STAGE4Q_PATH: another table with the same columns (DR4 Test 3, block C:
+# the view of the pulled DR4 proper motions written by calcs/dr4_t3_build.py)
+PATH = os.environ.get('STAGE4Q_PATH', PATH)
 rng = np.random.default_rng(11)
 
 with fits.open(PATH, memmap=False) as hdul:

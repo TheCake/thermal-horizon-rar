@@ -520,12 +520,20 @@ def explain(per_k, node=None, maxk=4):
 # ---------------------------------------------- pairs and histograms
 _PAIRS = {}
 def pairs(cfg):
-    """per-pair cell indices from t3_load('edr3'): full-sample bin
-    (sepbin*NV*NG + v*NG + g) and quality stratum (stage9i L380-384)"""
+    """per-pair cell indices from t3_load(): full-sample bin
+    (sepbin*NV*NG + v*NG + g) and quality stratum (stage9i L380-384).
+    Config key "source": "edr3" (default, t3_load('edr3', 'scale:1')) or
+    "dr4" (t3_load('dr4', 'table'): the pulled DR4 rows in env T3_PULLDIR,
+    through calcs/dr4_t3_build.py)"""
     if 'p' in _PAIRS:
         return _PAIRS['p']
     from dr4_t3_loader import t3_load, SBINS, VE, GE, NV, NG
-    L = t3_load('edr3', 'scale:1')
+    src = cfg.get('source', 'edr3')
+    assert src in ('edr3', 'dr4'), src
+    L = t3_load('edr3', 'scale:1') if src == 'edr3' else \
+        t3_load('dr4', 'table')
+    assert L['vt_d'] is not None, \
+        'source dr4 without pull B: no velocities, no per-pair cells'
     s, vt, gm, qual = L['s_d'], L['vt_d'], L['gam_d'], L['qual']
     n = len(s)
     sb = np.full(n, -1)
@@ -602,7 +610,8 @@ def boot_hists(pp, nboot, strata_needed, identity=False):
 
 def run_bootstrap(cfg, nboot):
     pp = pairs(cfg)
-    P(f"pairs from t3_load('edr3'): {pp['n']}; per-pair cells rebuild the "
+    P(f"pairs from t3_load('{cfg.get('source', 'edr3')}'): {pp['n']}; "
+      f"per-pair cells rebuild the "
       f"loader histograms exactly: {pp['same']}")
     standin = any(not cfg['options'][o]['strata'].get('lpp')
                   for o in cfg['options'])

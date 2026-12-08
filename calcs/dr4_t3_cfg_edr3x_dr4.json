@@ -1,0 +1,63 @@
+{
+ "tag": "edr3xdr4",
+ "laws": [
+  "simple",
+  "BE"
+ ],
+ "seeds": [
+  31,
+  101
+ ],
+ "nodes": [
+  0.1,
+  0.2,
+  0.35
+ ],
+ "fcomp_grid": [
+  0.0,
+  0.1,
+  0.2,
+  0.35,
+  0.5,
+  0.7
+ ],
+ "fpm_nodes": [
+  1.2,
+  1.5,
+  1.8,
+  2.1,
+  2.4,
+  3.0,
+  4.2,
+  6.0,
+  8.4
+ ],
+ "clean": [
+  0,
+  1,
+  2
+ ],
+ "rules": [
+  "leak",
+  "old"
+ ],
+ "generate": "base",
+ "truth_fpm": null,
+ "options": {
+  "base": {
+   "strata": {
+    "tables": [
+     "data/stage9i_tables_t3id20_{seed}_{law}.npz#STD#A_FINE",
+     "data/stage9j_tables_t3id20_{seed}_{law}.npz#STDX#A_EXT"
+    ],
+    "lpp": [
+     "data/stage9i_lpp_t3id20_{seed}_{law}.npy",
+     "data/stage9j_lpp_t3id20_{seed}_{law}.npy"
+    ]
+   },
+   "full": {}
+  }
+ },
+ "note": "as calcs/dr4_t3_cfg_edr3x.json with the per-pair cells and strata from t3_load('dr4', 'table') (env T3_PULLDIR; gate C6 runs it on the EDR3 stand-in pulls)",
+ "source": "dr4"
+}
