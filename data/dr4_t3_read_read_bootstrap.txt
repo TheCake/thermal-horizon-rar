@@ -1,0 +1,49 @@
+DR4 Test 3 reader, mode bootstrap, tag read, 2026-12-08 19:01:18 UTC
+config: {"tag": "read", "laws": ["simple", "BE"], "seeds": [31, 101], "nodes": [0.1, 0.2, 0.35], "fcomp_grid": [0.0, 0.1, 0.2, 0.35, 0.5, 0.7], "fpm_nodes": [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], "clean": [0, 1, 2], "rules": ["leak", "old"], "options": {"dn": {"strata": {"tables": ["data/stage9i_tables_t3dn_{seed}_{law}.npz#STD#A_FINE", "data/stage9j_tables_t3dn_{seed}_{law}.npz#STDX#A_EXT"], "lpp": ["data/stage9i_lpp_t3dn_{seed}_{law}.npy", "data/stage9j_lpp_t3dn_{seed}_{law}.npy"]}, "full": {}}, "d0": {"strata": {"tables": ["data/stage9i_tables_t3d0_{seed}_{law}.npz#STD#A_FINE", "data/stage9j_tables_t3d0_{seed}_{law}.npz#STDX#A_EXT"], "lpp": ["data/stage9i_lpp_t3d0_{seed}_{law}.npy", "data/stage9j_lpp_t3d0_{seed}_{law}.npy"]}, "full": {}}, "d1": {"strata": {"tables": ["data/stage9i_tables_t3d1_{seed}_{law}.npz#STD#A_FINE", "data/stage9j_tables_t3d1_{seed}_{law}.npz#STDX#A_EXT"], "lpp": ["data/stage9i_lpp_t3d1_{seed}_{law}.npy", "data/stage9j_lpp_t3d1_{seed}_{law}.npy"]}, "full": {}}}, "note": "descriptive read on the DR4 velocities of pull B (T3_MATCH=src, T3_VEL=pull): clean-strata tables dn, d0, d1 (rho nested, 0, 1) from calcs/stage9i_finealpha.py and calcs/stage9j_stdext.py; per-pair cells for the bootstrap from t3_load('dr4', 'table') (env T3_PULLDIR); keys as calcs/dr4_t3_cfg_gates.json without the mock-only keys generate, truth_fpm, truth_from; full-sample cubes not yet made (Section 7: afterwards)", "source": "dr4", "descriptive": "dated addition of 2026-12-08 to PREREG-DR4-T3T4.md: Test 3 has stopped under its lost-pair rule and contributes 0; this is the descriptive read on the pairs matched through gaia_source (T3_MATCH=src); no letter fires and no credence moves"}
+DESCRIPTIVE READ: dated addition of 2026-12-08 to PREREG-DR4-T3T4.md: Test 3 has stopped under its lost-pair rule and contributes 0; this is the descriptive read on the pairs matched through gaia_source (T3_MATCH=src); no letter fires and no credence moves
+pairs from t3_load('dr4'): 14070; per-pair cells rebuild the loader histograms exactly: True
+NOTE: the full-sample clauses use only the rules present (dn: rule leak absent; rule old absent | d0: rule leak absent; rule old absent | d1: rule leak absent; rule old absent); the letter below is the machinery's, not a registered-grade letter.
+2000 resamples drawn (seed 20261206) in 0 s
+  [dn simple 31] strata identity rebuild max|diff| = 1.09e-11 (bar 1e-9)
+  [dn simple 31] 2000 resamples read (54 s)
+  [dn simple 101] strata identity rebuild max|diff| = 9.09e-12 (bar 1e-9)
+  [dn simple 101] 2000 resamples read (107 s)
+  [dn BE 31] strata identity rebuild max|diff| = 1.09e-11 (bar 1e-9)
+  [dn BE 31] 2000 resamples read (160 s)
+  [dn BE 101] strata identity rebuild max|diff| = 1.09e-11 (bar 1e-9)
+  [dn BE 101] 2000 resamples read (214 s)
+  [d0 simple 31] strata identity rebuild max|diff| = 1.09e-11 (bar 1e-9)
+  [d0 simple 31] 2000 resamples read (267 s)
+  [d0 simple 101] strata identity rebuild max|diff| = 1.09e-11 (bar 1e-9)
+  [d0 simple 101] 2000 resamples read (320 s)
+  [d0 BE 31] strata identity rebuild max|diff| = 1.27e-11 (bar 1e-9)
+  [d0 BE 31] 2000 resamples read (374 s)
+  [d0 BE 101] strata identity rebuild max|diff| = 1.09e-11 (bar 1e-9)
+  [d0 BE 101] 2000 resamples read (427 s)
+  [d1 simple 31] strata identity rebuild max|diff| = 1.09e-11 (bar 1e-9)
+  [d1 simple 31] 2000 resamples read (480 s)
+  [d1 simple 101] strata identity rebuild max|diff| = 1.09e-11 (bar 1e-9)
+  [d1 simple 101] 2000 resamples read (533 s)
+  [d1 BE 31] strata identity rebuild max|diff| = 1.09e-11 (bar 1e-9)
+  [d1 BE 31] 2000 resamples read (587 s)
+  [d1 BE 101] strata identity rebuild max|diff| = 1.09e-11 (bar 1e-9)
+  [d1 BE 101] 2000 resamples read (640 s)
+
+letter on the data [descriptive: Test 3 has stopped, no letter fires]: LIMIT
+  DETECTION        data fails; resamples where the whole conjunction holds: 0 / 2000 (share 0.0000; needs >= 1900)
+  NULL             data fails; resamples where the whole conjunction holds: 0 / 2000 (share 0.0000; needs >= 1900)
+  LIMIT            data holds; resamples where the whole conjunction holds: 352 / 2000 (share 0.1760; needs >= 1900)
+  SMALL-AMPLITUDE  data fails; resamples where the whole conjunction holds: 0 / 2000 (share 0.0000; needs >= 1900)
+  per-clause shares over resamples (all k jointly):
+    DETECTION        a_S>=0.5               0.0000
+    DETECTION        D0>=25                 0.0000
+    DETECTION        a_1>0                  0.0000
+    DETECTION        a_2>0                  0.0000
+    DETECTION        a_3>0                  0.0000
+    DETECTION        no grid-top maximum    0.9930
+    NULL             X01>=10                0.0000
+    LIMIT            X05>=10                0.3010
+    LIMIT            D0<10                  0.3575
+    SMALL-AMPLITUDE  X05>=10                0.3010
+    SMALL-AMPLITUDE  D0>=10                 0.0000
+bootstrap verdict: unnamed [descriptive: Test 3 has stopped, no letter fires]

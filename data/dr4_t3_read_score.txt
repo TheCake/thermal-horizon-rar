@@ -1,0 +1,70 @@
+DR4 Test 3, descriptive read: the reader's lines on the DR4 velocities and the forecast F2 to F4, 2026-12-08 19:19:49 UTC
+DESCRIPTIVE READ (dated addition of 2026-12-08 to PREREG-DR4-T3T4.md): Test 3 has stopped under its lost-pair rule and contributes 0; no letter fires and no credence moves.
+data/dr4_t3_read_read_letters.txt: DR4 Test 3 reader, mode letters, tag read, 2026-12-08 19:01:17 UTC
+
+TABLE TEXTS (first line; the build prints its stand-in line only with EDR3 velocities)
+  data/stage9i_finealpha_t3dn.txt: stand-in line False (expected False) -> PASS
+  data/stage9j_stdext_t3dn.txt: stand-in line False (expected False) -> PASS
+  data/stage9i_finealpha_t3d0.txt: stand-in line False (expected False) -> PASS
+  data/stage9j_stdext_t3d0.txt: stand-in line False (expected False) -> PASS
+  data/stage9i_finealpha_t3d1.txt: stand-in line False (expected False) -> PASS
+  data/stage9j_stdext_t3d1.txt: stand-in line False (expected False) -> PASS
+  data/stage9i_finealpha_t3evn.txt: stand-in line True (expected True) -> PASS
+  data/stage9j_stdext_t3evn.txt: stand-in line True (expected True) -> PASS
+  data/stage9i_finealpha_t3ev0.txt: stand-in line True (expected True) -> PASS
+  data/stage9j_stdext_t3ev0.txt: stand-in line True (expected True) -> PASS
+  data/stage9i_finealpha_t3ev1.txt: stand-in line True (expected True) -> PASS
+  data/stage9j_stdext_t3ev1.txt: stand-in line True (expected True) -> PASS
+
+ROWS (a_S: preferred amplitude on the grid, posterior mean in brackets in the reader's file)
+  DR4 velocities, option dn: 36 configurations
+    node 0.10: a_S grid value smallest 0.00, median 0.20, largest 0.20; posterior mean smallest 0.01, largest 0.20
+    node 0.20: a_S grid value smallest 0.00, median 0.00, largest 0.10; posterior mean smallest 0.00, largest 0.08
+    node 0.35: a_S grid value smallest 0.00, median 0.00, largest 0.10; posterior mean smallest 0.00, largest 0.07
+    D0 smallest +0.00, largest +8.41 (BE 101 node 0.10 env1.5); X05 smallest +12.71, largest +64.51; X01 largest +13.71
+    36 rows parsed: PASS
+  DR4 velocities, option d0: 36 configurations
+    node 0.10: a_S grid value smallest 0.00, median 0.00, largest 0.20; posterior mean smallest 0.00, largest 0.11
+    node 0.20: a_S grid value smallest 0.00, median 0.00, largest 0.10; posterior mean smallest 0.00, largest 0.09
+    node 0.35: a_S grid value smallest 0.00, median 0.00, largest 0.10; posterior mean smallest 0.00, largest 0.08
+    D0 smallest +0.00, largest +2.02 (BE 31 node 0.20 ext); X05 smallest +11.08, largest +64.19; X01 largest +13.18
+    36 rows parsed: PASS
+  DR4 velocities, option d1: 36 configurations
+    node 0.10: a_S grid value smallest 0.00, median 0.10, largest 0.10; posterior mean smallest 0.00, largest 0.13
+    node 0.20: a_S grid value smallest 0.00, median 0.00, largest 0.10; posterior mean smallest 0.00, largest 0.10
+    node 0.35: a_S grid value smallest 0.00, median 0.00, largest 0.00; posterior mean smallest 0.00, largest 0.03
+    D0 smallest +0.00, largest +8.22 (simple 101 node 0.10 env1.5); X05 smallest +12.22, largest +62.38; X01 largest +12.72
+    36 rows parsed: PASS
+  EDR3 velocities of the frozen 14,071 pairs, option base (data/dr4_t3_read_edr3x_letters.txt): 36 configurations
+    node 0.10: a_S grid value smallest 0.00, median 0.30, largest 0.40; posterior mean smallest 0.10, largest 0.30
+    node 0.20: a_S grid value smallest 0.00, median 0.00, largest 0.20; posterior mean smallest 0.00, largest 0.20
+    node 0.35: a_S grid value smallest 0.00, median 0.00, largest 0.00; posterior mean smallest 0.00, largest 0.01
+    D0 smallest +0.00, largest +11.01 (BE 101 node 0.10 env1.5); X05 smallest +6.78, largest +54.31; X01 largest +8.52
+    36 rows parsed: PASS
+
+READER'S LINES (verbatim)
+  DESCRIPTIVE READ: dated addition of 2026-12-08 to PREREG-DR4-T3T4.md: Test 3 has stopped under its lost-pair rule and contributes 0; this is the descriptive read on the pairs matched through gaia_source (T3_MATCH=src); no letter fires and no credence moves
+  DETECTION        conjunction over every k: fails
+  NULL             conjunction over every k: fails
+  LIMIT            conjunction over every k: holds
+  SMALL-AMPLITUDE  conjunction over every k: fails
+  DETECTION: clause 'a_S>=0.5' fails in 108 k (e.g. simple 31 0.10 ext, simple 31 0.10 env1.5, simple 31 0.10 env1.8, simple 31 0.20 ext)
+  DETECTION: clause 'D0>=25' fails in 108 k (e.g. simple 31 0.10 ext, simple 31 0.10 env1.5, simple 31 0.10 env1.8, simple 31 0.20 ext)
+  DETECTION: clause 'a_1>0' fails in 54 k (e.g. simple 31 0.10 ext, simple 31 0.20 ext, simple 101 0.10 ext, simple 101 0.10 env1.5)
+  DETECTION: clause 'a_2>0' fails in 63 k (e.g. simple 31 0.20 ext, simple 31 0.20 env1.5, simple 31 0.20 env1.8, simple 31 0.35 ext)
+  DETECTION: clause 'a_3>0' fails in 57 k (e.g. simple 31 0.20 ext, simple 31 0.20 env1.5, simple 31 0.20 env1.8, simple 31 0.35 ext)
+  NULL: clause 'X01>=10' fails in 89 k (e.g. simple 31 0.10 ext, simple 31 0.10 env1.5, simple 31 0.10 env1.8, simple 31 0.20 ext)
+  LIMIT: every clause holds in every k
+  SMALL-AMPLITUDE: clause 'D0>=10' fails in 108 k (e.g. simple 31 0.10 ext, simple 31 0.10 env1.5, simple 31 0.10 env1.8, simple 31 0.20 ext)
+  EDGE RULE (Section 5): f_pm top-node mass > 0.5 in 14 extended-grid configurations (max 0.937): the grid must be extended (x1.4) before any letter is read; the letter below is NOT readable as final
+  LETTER (data, before bootstrap and power-gate vetoes) [descriptive: Test 3 has stopped, no letter fires]: LIMIT
+  largest clean-quartile mean of posterior f_pm over the extended-grid configurations: 5.64 (k = BE 31 node 0.10 ext dn) -> second-set reach gates apply as well: yes (threshold 5.0)
+  one LETTER line and option dn present: PASS
+
+FORECAST (data/dr4_t3_gates_forecast.txt, committed before pull B)
+  F2 reader's line before the vetoes: LIMIT (given 0.10)
+  F3 node 0.35, largest a_S over 12 configurations of the nested option: 0.10; 'at most 0.1 in all' was given 0.70 -> hit
+  F3 node 0.10, largest a_S over 12 configurations of the nested option: 0.20 (0.2 to 0.6, given 0.55)
+  F4 largest D0 over the 36 configurations of the nested option: +8.41 (below 10, given 0.35)
+
+checks of this script: PASS

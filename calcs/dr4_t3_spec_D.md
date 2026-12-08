@@ -77,3 +77,40 @@ equals a fresh run on the catalogue line for line (data/dr4_t3_ratio_identity.tx
 ratios had been printed before the check was read. They are reported beside the failed
 check, as a description of the pairs that pass the script's own cuts; the pass mark is not
 changed after the fact.
+
+## Addition, 2026-12-08 19:19 UTC: the edge rule of Section 5 fires on the DR4 velocities; what is run next, written before it is run
+
+The main fits of section 1 finished at 19:12 UTC (tables dn, d0, d1; reader outputs
+data/dr4_t3_read_read_letters.txt and data/dr4_t3_read_read_bootstrap.txt; summary and
+forecast scores in data/dr4_t3_read_score.txt). The reader prints: "EDGE RULE (Section 5):
+f_pm top-node mass > 0.5 in 14 extended-grid configurations (max 0.937): the grid must be
+extended (x1.4) before any letter is read; the letter below is NOT readable as final".
+Section 5 of the registration: "while more than half of the f_pm posterior of any fit lies
+on the top node, a node 1.4 times higher is added (11.8, 16.5 and so on) before any letter
+is read; extensions are reported."
+
+No letter is read in this read in any case. The rule is followed because the numbers of
+the extended-grid convention are otherwise taken at the edge of a grid.
+
+- The numbers of the first pass (grid ending at 8.4) stay published as they are, with the
+  reader's line that they are not final.
+- Round dx: the main fits of section 1 with `T3_FPMX=4.2,6.0,8.4,11.8`, nothing else
+  changed; tags dxn, dx0, dx1; reader config calcs/dr4_t3_cfg_read_dx.json (tag
+  `read_dx`), modes `letters` and `bootstrap --nboot 2000`.
+- Round dy, only if the reader prints its EDGE RULE line for round dx: the same with
+  `T3_FPMX=4.2,6.0,8.4,11.8,16.5`; tags dyn, dy0, dy1; reader config
+  calcs/dr4_t3_cfg_read_dy.json (tag `read_dy`).
+- If the line is printed for round dy as well, nothing further is started automatically;
+  it is reported and decided then.
+- Check of each round, pass mark fixed here: the conventions "f_pm at most 1.5" and "f_pm
+  at most 1.8" use only nodes that both grids have, so their 72 rows (24 per option) must
+  reproduce the first pass: a_S equal as printed, and D0, X05 and X01 within 0.01 of the
+  printed values. A failed check is reported as failed.
+- The co-reads of section 2 are run on the last grid of the main fits, so that "nothing
+  else changes" is said against numbers that are final. The DT = 0 block that had started
+  at 19:12 UTC on the grid ending at 8.4 was stopped at 19:17 UTC; it had written no
+  file. Order after the extension: DT = 0, EDR3 quartile membership, DR4 parallax,
+  T = 5.49 yr.
+- The mock gates of Section 11 and the forecast were made on the grid ending at 8.4. They
+  are not repeated on the extended grid: both mock sets veto all three letters, and no
+  letter fires in this read.
