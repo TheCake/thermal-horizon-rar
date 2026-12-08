@@ -9,7 +9,7 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-08 19:23 UTC = 20:23 CET)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-08 19:39 UTC = 20:39 CET)
 
 - Gaia DR4 is out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35,
   mechanism 8), §9B (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated addition (a3d2a43).
@@ -18,20 +18,21 @@ are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
   -> the DESCRIPTIVE READ of the addition on the 14,070 pairs matched through gaia_source
   (T3_MATCH=src). **No letter fires; 35 and 8 do not move, whatever it shows.**
 - Gates + forecast public before pull B (52b46f3): all three letters vetoed on reach.
-  Pull B 14:58 to 15:00 UTC (b9ff11c); **its parallax column is still unread.** Model-free
-  ratio 1.062 (EDR3 1.086); its pair-count check failed and is reported (c8b5f5a).
+  Pull B 14:58 to 15:00 UTC (b9ff11c); its parallax column was first read 19:36 UTC,
+  counts only (99f2f98). Model-free ratio 1.062 (EDR3 1.086); its pair-count check
+  failed and is reported (c8b5f5a).
 - **FIRST PASS OF THE FITS ON THE DR4 VELOCITIES (54ceab7, data/dr4_t3_read_score.txt):
   preferred amplitude at most 0.20 in all 108 configurations (EDR3: 0.40), largest D0
   +8.41, smallest X05 +11.08. Reader's line LIMIT, kept in 352 of 2,000 resamples (1,900
   needed), vetoed by both mock sets. The EDGE RULE of Section 5 fires (noise-factor
   posterior on the top node 8.4 in 14 of 36 configurations): NOT FINAL.**
 - **RUNNING since 19:19 UTC: round dx (node 11.8 added, about 4.5 h), then dy (16.5) by
-  itself if the rule fires again; a helper builds the switches T3_QMEM / T3_PLX. The
-  co-reads (DT = 0, EDR3 quartiles, DR4 parallax, T = 5.49 yr) follow on the last grid.
-  Steps, logs, commands: private/t3_prep/STATE.md, top block.**
-- With the author: the firewall sentence read strictly forbids fits while a power gate
-  fails (addition A4). Strict line offered three times (last: "stop" before 19:15 UTC);
-  no answer; outputs read from 19:15 UTC and published.
+  itself if the rule fires again. Switches T3_QMEM / T3_PLX built, checked, public
+  (9d8938e). The co-reads (DT = 0, EDR3 quartiles, DR4 parallax, T = 5.49 yr) are queued
+  behind it on the last grid and start by themselves. Steps, logs, commands:
+  private/t3_prep/STATE.md, top block.**
+- With the author: read strictly, the firewall sentence forbids fits while a power gate
+  fails (A4). Strict line offered three times, no answer; outputs read from 19:15 UTC.
 - PARKED, uncommitted: calcs/dr4_t0_orbit.py, guard edits in calcs/dr4_t0_accel.py,
   record additions (private/scratch_backup_2026-12-04/). Papers: P1 0.21, P2 0.14. Paper 1
   list: clean-strata numbers made with ceiling constant 1.4142 (code 2.0 since 662e4af).
