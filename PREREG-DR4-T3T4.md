@@ -577,3 +577,135 @@ dated amendment of §9A.
   underestimated toward 80% within 4 arcsec (Paper 1 L93), close pairs
   not modelled (either); (vii) dropped unmatched pairs are likely
   companion-rich (down).
+
+---
+
+## Dated addition of 2026-12-08: Test 3 has stopped; a descriptive read is registered
+
+Appended on 2026-12-08, committed alone and pushed before any DR4
+proper motion or parallax of the sample was read. Sections 0 to 15
+above are unchanged. One reference in them is corrected here: rules 4
+and 7, which Section 0 places in 9A.3 of DR4.md, stand in 9A.2.
+
+### A1. The stop
+
+Pull A was made on 2026-12-08, after this file was public (commit
+b0b6f6b). The archive ends anonymous jobs at 60 s and the single
+statement of pull A did not finish within that, so the pull was asked
+as two statements: the rows by position in parts of 3,000 stars, then
+G and astrometry_origin by identifier in parts of 3,000 identifiers.
+Rows and columns are those of Section 2; no proper motion and no
+parallax was requested. Two rows with astro_pipeline other than 3 were
+dropped. data/dr4_t3_jobs.json holds the 29 archive jobs with their
+identifiers and times: 3 reads of the table metadata, 2 trial queries,
+the 20 parts of the pull, and 4 jobs that the archive ended at its time
+limit.
+
+Under the rule of Section 1 as written, 784 stars have several
+candidates, no star is without a candidate, no counterpart lacks a
+six-parameter solution, no quality statistic is null, and 741 of the
+14,071 pairs are lost: 5.27%, above the 5% of Section 1
+(data/dr4_t3_pullA_report.txt). Test 3 has stopped under Section 12 and
+contributes 0 (rule 4). This addition does not change that and amends
+neither Section 1 nor Section 12. No letter of Test 3 will be quoted
+for this sample, and Test 4, which "is read only beside a DETECTION"
+(Section 14), is not read. Test 3 will not be restarted on this sample:
+after the pull B of A3 its velocities are no longer unread.
+
+### A2. The cause
+
+Each of the 28,142 stars has exactly one row within 60 mas whose
+identifier is in gaia_source (median distance from the moved EDR3
+position 0.20 mas, largest 40.35 mas). all_source_astrometry holds
+1,083 further rows within 60 mas of our stars (median distance 29.34
+mas, smallest 0.07 mas) whose identifiers are not in gaia_source. Pull
+A has no G for these rows, and the sentence of Section 1 on a row
+without G made each of them a candidate by position alone. They lie
+beside bright stars: 28.7% of the stars with EDR3 G below 9 have one,
+2.6% of those between 9 and 11, and 0.2% to 0.4% of the fainter ones.
+The lost pairs are spread evenly over the separation bins, 4.7% to 5.3%
+(data/dr4_t3_lost_diag.txt). That sentence had been written for a
+missing magnitude in a row of gaia_source; a second row that
+gaia_source does not hold was not among the constructed cases the
+matching code was checked on.
+
+### A3. The descriptive read
+
+Registered here, before any DR4 proper motion or parallax is read: the
+fits and co-reads of this file on the pairs matched through
+gaia_source, as a description. It is not Test 3 and has no cell in
+DR4.md §9A.
+
+(a) Counterpart. As in Section 1 with one change: a candidate must be
+a row whose identifier is in gaia_source. The 60 mas, the G window, the
+single candidate, the six-parameter condition, the null rule of Section
+3 and the 5% limit are kept. On pull A this rule leaves 1 star without
+a candidate (its row in gaia_source is 0.470 mag fainter in G than in
+EDR3, outside the window) and loses 1 pair. 14,070 pairs are kept, no
+quality statistic among them is null, and ruwe is used. These counts
+were computed from pull A before this addition was written. The rule is
+the switch `T3_MATCH=src` of calcs/dr4_t3_build.py; the switch, its
+checks against the rule of Section 1
+(data/dr4_t3_match_src_gate.txt) and the report on pull A
+(data/dr4_t3_pullA_report_src.txt) are in the commit that follows this
+one.
+
+(b) Procedure and order. Sections 2 to 7 and 9 to 13 are followed with
+"the read" in place of "Test 3"; where they speak of a letter that
+fires or is vetoed, (c) governs. The order is: strata and noise pools
+on the real DR4 errors; the model tables and both mock sets of Section
+11; the gate outcomes and the forecast committed; pull B (pmra, pmdec
+and parallax of the counterpart rows); the fits, the bootstrap and the
+co-reads. Pull B is made when the checks of Section 10 (a) and (b)
+stand, the lost pairs are within the limit and the gate outcomes are
+committed. It does not wait for a gate to pass: Section 11 states for
+Test 3 itself that with all three letters vetoed "every number of
+Section 8 is published, and no letter", and the read has no letter to
+veto. The gates are reported as the measure of what the fits can tell
+apart at these errors.
+
+(c) What is printed. Every number of Section 8 for every configuration,
+the outcome of every gate of Section 11, and the bootstrap shares of
+Section 9. Every output of the reader opens with a line saying that the
+read is descriptive, and the lines that give the letter on the data and
+the bootstrap verdict carry the words "descriptive: Test 3 has stopped,
+no letter fires". Whatever those lines show, no letter fires, this read
+moves neither the anomaly-real number (35) nor the mechanism number (8)
+of DR4.md §9A, and its result is quoted neither as an outcome of Test 3
+nor of the chain of Tests 0, 3 and 4. Test 4 is not run.
+
+(d) Second sample. The model-free velocity ratios of Section 9 are
+printed for the 14,070 pairs and also for the 13,329 of them that the
+rule of Section 1 as written keeps as well, to show what the 741 pairs
+with a further row change.
+
+(e) One further lookup, with no kinematic column: for the rows of pull
+A, in_gaia_source, duplicated_source, astrometric_duplicate_source_id
+and raw_g_mean_mag of all_source_astrometry by identifier, to report
+what the release itself says about the 1,083 rows. It decides nothing.
+
+### A4. Weak sides of the read
+
+- The matching rule of A3 (a) was written after the match counts of
+  pull A were seen, though before any velocity. The model, the grids,
+  the gates and the reader are those registered above; the differences
+  are A3 (a) to (e). That is why the read is a description and moves no
+  number.
+- The firewall sentence quoted in Section 10 can be read more strictly
+  than Section 11 reads it: as forbidding any fit to DR4 velocities
+  while a power gate fails. In the rehearsal of Section 11 all three
+  letters would have been vetoed. If the gates on the real errors read
+  the same way, the fits of this read are, under the strict reading,
+  not ones the plan allows a test. They are run as Section 11 announced
+  for Test 3 before any DR4 table was read, and they count for nothing
+  in the plan.
+- By the same rehearsal the stop most likely removed no letter that was
+  within reach. If the gates on the real errors show otherwise, the
+  stop stands all the same.
+- The 784 stars with a further row stay in the read. If such rows mark
+  disturbed astrometry of bright stars, the disturbance enters through
+  the stars' own rows; the quality strata and the second sample of A3
+  (d) show only part of it.
+- A striking number in this read establishes nothing here. A test of
+  it would need its own registration on data this program has not
+  read.
