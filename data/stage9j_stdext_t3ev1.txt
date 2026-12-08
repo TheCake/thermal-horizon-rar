@@ -1,0 +1,52 @@
+DATA VELOCITIES: EDR3 (stand-in for the mock gates; no DR4 velocity read)
+9J THE FINE-STD EXTENSION (pre-reg committed BEFORE any run; measurement round; NO credence movement)
+
+G9J-1 combiner analytic unit check: lse = 0.916290731874 vs ln(2.5) = 0.916290731874 -> PASS
+
+T3 [simple 31] log-prob table data/stage9j_lpp_t3ev1_31_simple.npy float64 shape (6, 4, 6, 2, 9, 3, 4, 2, 4, 20, 6) (239 MB); kept model draws outside the histogram range: 1.048e-03 of 11214359352
+[simple 31] G9J-0 9I reload + new round-trip -> PASS  (21.5 min)
+[simple 31] G9J-2 subset regression: STD 0.262 vs 9I 0.262, DROP 0.146 vs 0.146 -> PASS
+[simple 31] M-STD  full: w(a) = 0.00/0.04/0.37/0.01/0.13/0.04/0.00/0.00/0.40/0.00/0.00/0.00/0.00; a_marg = 0.481, peak a = 0.8, P(top) = 0.000, dN = +4.1
+[simple 31] M-DROP full: a_marg = 0.146, P(a=0) = 0.352, P(a<=0.1) = 0.372, peak a = 0.2
+    Q1-alone full: a_marg = 0.157, peak = 0.2, P(top) = 0.000
+    Q2-alone full: a_marg = 0.221, peak = 0.3, P(top) = 0.000
+    Q3-alone full: a_marg = 0.432, peak = 0.4, P(top) = 0.000
+    Q4-alone full: a_marg = 1.181, peak = 1.2 TOP, P(top) = 0.813
+
+T3 [BE 31] log-prob table data/stage9j_lpp_t3ev1_31_BE.npy float64 shape (6, 4, 6, 2, 9, 3, 4, 2, 4, 20, 6) (239 MB); kept model draws outside the histogram range: 1.085e-03 of 11227736196
+[BE 31] G9J-0 9I reload + new round-trip -> PASS  (43.3 min)
+[BE 31] G9J-2 subset regression: STD 0.110 vs 9I 0.110, DROP 0.216 vs 0.216 -> PASS
+[BE 31] M-STD  full: w(a) = 0.00/0.93/0.00/0.05/0.00/0.00/0.00/0.00/0.00/0.02/0.00/0.00/0.00; a_marg = 0.122, peak a = 0.1, P(top) = 0.000, dN = +8.4
+[BE 31] M-DROP full: a_marg = 0.216, P(a=0) = 0.015, P(a<=0.1) = 0.411, peak a = 0.3
+    Q1-alone full: a_marg = 0.147, peak = 0.1, P(top) = 0.000
+    Q2-alone full: a_marg = 0.318, peak = 0.5, P(top) = 0.000
+    Q3-alone full: a_marg = 0.529, peak = 0.9, P(top) = 0.000
+    Q4-alone full: a_marg = 1.190, peak = 1.2 TOP, P(top) = 0.909
+
+T3 [simple 101] log-prob table data/stage9j_lpp_t3ev1_101_simple.npy float64 shape (6, 4, 6, 2, 9, 3, 4, 2, 4, 20, 6) (239 MB); kept model draws outside the histogram range: 1.097e-03 of 11238686280
+[simple 101] G9J-0 9I reload + new round-trip -> PASS  (65.2 min)
+[simple 101] G9J-2 subset regression: STD 0.197 vs 9I 0.197, DROP 0.128 vs 0.128 -> PASS
+[simple 101] M-STD  full: w(a) = 0.00/0.04/0.94/0.02/0.00/0.00/0.00/0.00/0.00/0.00/0.00/0.00/0.00; a_marg = 0.197, peak a = 0.2, P(top) = 0.000, dN = +6.7
+[simple 101] M-DROP full: a_marg = 0.128, P(a=0) = 0.160, P(a<=0.1) = 0.742, peak a = 0.1
+    Q1-alone full: a_marg = 0.138, peak = 0.0, P(top) = 0.000
+    Q2-alone full: a_marg = 0.202, peak = 0.2, P(top) = 0.000
+    Q3-alone full: a_marg = 0.198, peak = 0.3, P(top) = 0.000
+    Q4-alone full: a_marg = 1.198, peak = 1.2 TOP, P(top) = 0.987
+
+T3 [BE 101] log-prob table data/stage9j_lpp_t3ev1_101_BE.npy float64 shape (6, 4, 6, 2, 9, 3, 4, 2, 4, 20, 6) (239 MB); kept model draws outside the histogram range: 1.090e-03 of 11244088080
+[BE 101] G9J-0 9I reload + new round-trip -> PASS  (87.3 min)
+[BE 101] G9J-2 subset regression: STD 0.150 vs 9I 0.150, DROP 0.160 vs 0.160 -> PASS
+[BE 101] M-STD  full: w(a) = 0.00/0.66/0.21/0.10/0.03/0.00/0.00/0.00/0.00/0.00/0.00/0.00/0.00; a_marg = 0.150, peak a = 0.1, P(top) = 0.000, dN = +4.5
+[BE 101] M-DROP full: a_marg = 0.160, P(a=0) = 0.064, P(a<=0.1) = 0.668, peak a = 0.1
+    Q1-alone full: a_marg = 0.151, peak = 0.1, P(top) = 0.000
+    Q2-alone full: a_marg = 0.317, peak = 0.4, P(top) = 0.000
+    Q3-alone full: a_marg = 0.257, peak = 0.3, P(top) = 0.001
+    Q4-alone full: a_marg = 1.193, peak = 1.2 TOP, P(top) = 0.940
+
+GATES: G9J-0 4/4, G9J-1, G9J-2 4/4 - ALL PASS
+
+J-bars: INTERIOR-rows 4/4; STILL-EDGE-rows 0/4
+==> 9J VERDICT (locked grammar): J-INTERIOR - the extended axis localizes the full-strata posterior; the 9I co-read edge was a grid artifact and the M-STD numbers are now quotable.
+    NO credence movement (pre-stated; measurement round).
+
+done (87.3 min)
