@@ -1,0 +1,89 @@
+{
+  "tag": "gates_abs",
+  "laws": [
+    "simple",
+    "BE"
+  ],
+  "seeds": [
+    31,
+    101
+  ],
+  "nodes": [
+    0.1,
+    0.2,
+    0.35
+  ],
+  "fcomp_grid": [
+    0.0,
+    0.1,
+    0.2,
+    0.35,
+    0.5,
+    0.7
+  ],
+  "fpm_nodes": [
+    1.2,
+    1.5,
+    1.8,
+    2.1,
+    2.4,
+    3.0,
+    4.2,
+    6.0,
+    8.4
+  ],
+  "clean": [
+    0,
+    1,
+    2
+  ],
+  "rules": [
+    "leak",
+    "old"
+  ],
+  "generate": "evn",
+  "truth_fpm": null,
+  "options": {
+    "evn": {
+      "strata": {
+        "tables": [
+          "data/stage9i_tables_t3evn_{seed}_{law}.npz#STD#A_FINE",
+          "data/stage9j_tables_t3evn_{seed}_{law}.npz#STDX#A_EXT"
+        ],
+        "lpp": [
+          "data/stage9i_lpp_t3evn_{seed}_{law}.npy",
+          "data/stage9j_lpp_t3evn_{seed}_{law}.npy"
+        ]
+      },
+      "full": {}
+    },
+    "ev0": {
+      "strata": {
+        "tables": [
+          "data/stage9i_tables_t3ev0_{seed}_{law}.npz#STD#A_FINE",
+          "data/stage9j_tables_t3ev0_{seed}_{law}.npz#STDX#A_EXT"
+        ],
+        "lpp": [
+          "data/stage9i_lpp_t3ev0_{seed}_{law}.npy",
+          "data/stage9j_lpp_t3ev0_{seed}_{law}.npy"
+        ]
+      },
+      "full": {}
+    },
+    "ev1": {
+      "strata": {
+        "tables": [
+          "data/stage9i_tables_t3ev1_{seed}_{law}.npz#STD#A_FINE",
+          "data/stage9j_tables_t3ev1_{seed}_{law}.npz#STDX#A_EXT"
+        ],
+        "lpp": [
+          "data/stage9i_lpp_t3ev1_{seed}_{law}.npy",
+          "data/stage9j_lpp_t3ev1_{seed}_{law}.npy"
+        ]
+      },
+      "full": {}
+    }
+  },
+  "source": "dr4",
+ "descriptive": "dated addition of 2026-12-08 to PREREG-DR4-T3T4.md: Test 3 has stopped under its lost-pair rule and contributes 0; this is the descriptive read on the pairs matched through gaia_source (T3_MATCH=src); no letter fires and no credence moves"
+}

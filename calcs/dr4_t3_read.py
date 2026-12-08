@@ -337,6 +337,8 @@ def clauses(n, rules, standin=False):
             'SMALL-AMPLITUDE': sma}
 
 LETTERS = ('DETECTION', 'NULL', 'LIMIT', 'SMALL-AMPLITUDE')
+# suffix of the letter lines when the config has the key "descriptive"
+DESC_TAG = ' [descriptive: Test 3 has stopped, no letter fires]'
 
 def decide(per_k):
     """per_k: {k: clause dict}; returns (letter (B,) array of str,
@@ -690,7 +692,8 @@ def run_bootstrap(cfg, nboot):
     # 95% (L861); 1,900 of the registered 2,000
     BOOT_PASS = BOOT_PASS_2000 if nboot == NBOOT else math.ceil(0.95*nboot)
     P('')
-    P(f"letter on the data{' (stand-in)' if standin else ''}: {let_d[0]}")
+    P(f"letter on the data{' (stand-in)' if standin else ''}"
+      f"{DESC_TAG if cfg.get('descriptive') else ''}: {let_d[0]}")
     for L in LETTERS:
         nb_ = int(hold_b[L].sum())
         P(f"  {L:<16} data {'holds' if hold_d[L][0] else 'fails'}; "
@@ -706,7 +709,8 @@ def run_bootstrap(cfg, nboot):
     fire = let_d[0] != 'unnamed' and \
         int(hold_b[let_d[0]].sum()) >= BOOT_PASS
     P(f"bootstrap verdict: {let_d[0] if fire else 'unnamed'}"
-      f"{' (stand-in, not a registered letter)' if standin else ''}")
+      f"{' (stand-in, not a registered letter)' if standin else ''}"
+      f"{DESC_TAG if cfg.get('descriptive') else ''}")
     return let_d[0], hold_b
 
 # ------------------------------------------------------------- mocks
@@ -1535,6 +1539,9 @@ def main():
     P(f"DR4 Test 3 reader, mode {a.mode}, tag {cfg['tag']}, "
       f"{time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime())} UTC")
     P(f"config: {json.dumps(cfg)}")
+    if cfg.get('descriptive'):
+        # dated addition of 2026-12-08 to PREREG-DR4-T3T4.md, A3 (c)
+        P(f"DESCRIPTIVE READ: {cfg['descriptive']}")
     if a.mode == 'letters':
         P('per k: a_S (posterior mean) D0 X05 X01 | a_1 a_2 a_3 | per rule '
           'a_F (mean) X01_F | grid-top flag | f_pm top-node mass (max over '
@@ -1551,7 +1558,8 @@ def main():
               f"{max(m for _, m in edge):.3f}): the grid must be extended "
               f"(x1.4) before any letter is read; the letter below is NOT "
               f"readable as final")
-        P(f"LETTER (data, before bootstrap and power-gate vetoes): {let}")
+        P(f"LETTER (data, before bootstrap and power-gate vetoes)"
+          f"{DESC_TAG if cfg.get('descriptive') else ''}: {let}")
         P(fpm_switch_line())
     elif a.mode == 'bootstrap':
         run_bootstrap(cfg, a.nboot)

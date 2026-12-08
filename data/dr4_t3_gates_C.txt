@@ -1,4 +1,4 @@
-DR4 Test 3, code block C gates (calcs/dr4_t3_spec_C.md s. C.2), written 2026-12-08 08:18:50 UTC by calcs/dr4_t3_build.py gates; EDR3 data only, no DR4 table read
+DR4 Test 3, code block C gates (calcs/dr4_t3_spec_C.md s. C.2), written 2026-12-08 10:13:37 UTC by calcs/dr4_t3_build.py gates; EDR3 data only, no DR4 table read
 C0 loader after the edit vs before (stored data/dr4_t3_gates_C0_before.json, made with the unedited loader; recomputed now from git HEAD: identical True): 73/73 array SHA-256 identical (mask 14071 pairs) -> PASS
 C1 frozen(d): 14071 pairs, ids equal data/dr4_t0_ids.csv in order -> PASS
 C2 stand-in pulls A+B (data/dr4_t3_pull_edr3) through build: 73/73 SHA-256 equal to C0; sig_O == sig_S bit for bit True; lost 0; largest counterpart distance 0.00e+00 mas (bar < 1e-6); statistic ruwe -> PASS
@@ -21,8 +21,8 @@ C5b view run vs fresh catalogue run of stage4q_perspective.py: 0 differing lines
 C6 reader letters, config edr3x with "source": "edr3" vs "dr4" (T3_PULLDIR=data/dr4_t3_pull_edr3): 65 vs 65 lines from the first '[simple' line, identical True -> PASS
 C6b (added) reader bootstrap --nboot 20, same two configs: 29 vs 29 lines after the 'pairs from t3_load(...)' line (elapsed seconds masked), identical True -> PASS
 C7 the three scripts parse (ast): exit 0; diff vs HEAD: 0 lines added, 0 changed or removed (each read in the diff: new code sits behind T3_SRC == 'dr4', apart from the T3_SRC definition; see the report) -> PASS
-(gates C0-C7: 98 s)
-GPU gates C8-C10 read 2026-12-08 08:20:28 UTC by calcs/dr4_t3_gates_c_gpu.py
+(gates C0-C7: 99 s)
+GPU gates C8-C10 read 2026-12-08 10:15:16 UTC by calcs/dr4_t3_gates_c_gpu.py
 C8 fast gates of calcs/stage7j_marginal.py with T3_SRC=dr4 on the EDR3 stand-in (pulls A+B), block of tag c8 in data/dr4_t3_gates_A.txt: X1 identity = 0.00e+00 True; lines marked FAIL: 0 (expect 0) -> PASS
 C10 fast gates of calcs/stage7j_marginal.py with T3_SRC=dr4 on the stand-in with 7 pairs removed (pulls A+B), block of tag c10 in data/dr4_t3_gates_A.txt: X1 identity = 0.00e+00 True; lines marked FAIL: ['A8'] (expect ['A8']: that gate compares with the full EDR3 sample of 14,071 pairs) -> PASS
 C9 9i then 9j, cell 31:simple, pull A only with T3_VEL=edr3 (tag evc9) against the EDR3 baseline run (tag id20): 9i bin log-probability file SHA-256 equal True (4f10ca1b138e03fe), 11 printed lines of the cell compared, 0 differ, stand-in line first True; 9j bin log-probability file SHA-256 equal True (3bad167f813190d9), 8 printed lines of the cell compared, 0 differ, stand-in line first True -> PASS

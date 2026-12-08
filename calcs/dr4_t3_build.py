@@ -24,6 +24,7 @@ Commands (py -X utf8 calcs/dr4_t3_build.py ...):
   report <pulldir>           build from a pull directory, print the report
   gates                      gates C0-C7 -> data/dr4_t3_gates_C.txt
 Env T3_VEL = pull (default) | edr3: see build().
+Env T3_MATCH = reg (default) | src: see match().
 """
 import glob
 import hashlib
@@ -61,6 +62,12 @@ STANDIN = 'data/dr4_t3_pull_edr3'        # pulls A and B from EDR3
 STANDIN_A = 'data/dr4_t3_pull_edr3a'     # pull A only
 STANDIN_D7 = 'data/dr4_t3_pull_edr3d7'   # A+B, one star dropped in 7 pairs
 REASONS = ('no candidate', 'several candidates', 'not six-parameter')
+MATCH_RULES = ('reg', 'src')
+# first line of the build report under T3_MATCH=src
+SRC_LINE = ("MATCH RULE src: candidates only among the rows whose "
+            "identifier is in gaia_source (dated addition of 2026-12-08 "
+            "to PREREG-DR4-T3T4.md: descriptive read, Test 3 has stopped, "
+            "no letter fires)")
 DROP_SEED = 20261208
 # first line of every output made with T3_VEL=edr3 (see build)
 EV_LINE = ("DATA VELOCITIES: EDR3 (stand-in for the mock gates; no DR4 "
@@ -239,13 +246,37 @@ def _dist_mas(ra, dec, ra0, dec0):
     return np.hypot(xi, eta)*(180.0/np.pi)*3.6e6
 
 
-def match(up, A, out=print):
+def _in_src(A):
+    """rows of pull A whose identifier is in gaia_source: G or
+    astrometry_origin present (the client leaves both null where the
+    lookup by identifier found nothing)"""
+    o = A['astrometry_origin']
+    if isinstance(o, np.ma.MaskedArray):
+        m, o = ~np.ma.getmaskarray(o), np.asarray(o.data)
+    else:
+        o = np.asarray(o)
+        m = np.ones(len(o), dtype=bool)
+    if o.dtype.kind in 'USO':
+        m &= np.char.strip(o.astype(str)) != ''
+    elif o.dtype.kind == 'f':
+        m &= ~np.isnan(o)
+    return m | ~np.isnan(_f64(A['phot_g_mean_mag']))
+
+
+def match(up, A, out=print, rule=None):
     """per star: counterpart row of pull A or a reason. Candidate = row
     with astro_pipeline == 3 within R_MATCH_MAS (+0.01 mas; distance
     recomputed here) whose G - g_edr3 lies in [DG_LO, DG_HI] or whose G
     is null. Exactly one candidate -> counterpart; then six-parameter
     test (astrometric_params == SIXPAR, or, if no row of the pull has
-    that value, pmra_error and pmdec_error not null)."""
+    that value, pmra_error and pmdec_error not null).
+    rule (default env T3_MATCH, else 'reg'): 'reg' -> the rule of the
+    registration, Section 1, as above; 'src' -> the same with the
+    candidates taken only among the rows whose identifier is in
+    gaia_source (dated addition of 2026-12-08, the descriptive read)."""
+    rule = rule or os.environ.get('T3_MATCH', 'reg')
+    if rule not in MATCH_RULES:
+        raise ValueError(f"T3_MATCH: unknown {rule!r}")
     ep = _f64(A['ref_epoch'])
     if not np.all(ep == REF_EPOCH):
         raise ValueError(f"ref_epoch: {int(np.sum(ep != REF_EPOCH))} rows "
@@ -261,6 +292,9 @@ def match(up, A, out=print):
     dg = G - up['g_edr3'][star]
     gok = gnull | ((dg >= DG_LO) & (dg <= DG_HI))
     cand = pipe & within & gok
+    insrc = _in_src(A)
+    if rule == 'src':
+        cand &= insrc
     ncand = np.bincount(star[cand], minlength=nstar)
     rows = np.nonzero(cand)[0]
     cp = np.full(nstar, -1, dtype=np.int64)
@@ -282,7 +316,8 @@ def match(up, A, out=print):
     bad6 = np.zeros(nstar, dtype=bool)
     bad6[hit] = ~six[cp[hit]]
     reason[bad6] = REASONS[2]
-    return dict(cp=cp, reason=reason, has95=has95,
+    return dict(cp=cp, reason=reason, has95=has95, rule=rule,
+                n_notsrc=int(np.count_nonzero(~insrc)),
                 n_beyond=int(np.count_nonzero(~within)),
                 n_cand_nullG=int(np.count_nonzero(cand & gnull)),
                 n_cp_nullG=int(np.count_nonzero(gnull[cp[hit]])),
@@ -375,6 +410,8 @@ def build(d, pulls, out=print, vel=None):
                n_cand_nullG=M['n_cand_nullG'], n_cp_nullG=M['n_cp_nullG'],
                fallback6=not M['has95'], max_cp_dist=M['max_cp_dist'],
                labels=labels)
+    if M['rule'] == 'src':
+        out(SRC_LINE)
     out(f"DR4 build: {npair} frozen pairs, {n_matched} matched, {nlost} "
         f"lost; quality statistic used: {stat}")
     out(f"  lost by reason {cnt}")
@@ -385,10 +422,15 @@ def build(d, pulls, out=print, vel=None):
         f"with null G (position alone): {M['n_cand_nullG']}; counterparts "
         f"with null G: {M['n_cp_nullG']}; largest counterpart distance "
         f"{M['max_cp_dist']:.3e} mas")
+    out(f"  rows of pull A whose identifier is not in gaia_source: "
+        f"{M['n_notsrc']}")
     out(f"  counterpart labels: {labels}")
     if nlost > LOST_STOP*npair:
         out(f"STOP: {nlost} of {npair} pairs lost (more than "
-            f"{LOST_STOP:.0%}); Test 3 stops (registration Section 12)")
+            f"{LOST_STOP:.0%}); "
+            + ("Test 3 stops (registration Section 12)"
+               if M['rule'] == 'reg' else
+               "the descriptive read stops (dated addition of 2026-12-08)"))
         raise SystemExit(3)
     # ---- arrays
     n = len(d)

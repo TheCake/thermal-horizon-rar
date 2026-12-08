@@ -1,0 +1,14 @@
+DR4 Test 3, checks of the matching rule T3_MATCH=src, 2026-12-08 10:11:56 UTC (pull A and EDR3 stand-in pulls only; no DR4 proper motion or parallax read)
+M1: stand-in pull, 28142 rows, rows not in gaia_source 0: counterparts and reasons of src equal reg (pass: identical, 0 rows outside) -> PASS
+M2: 50 stars with a second row absent from gaia_source: reg changes 50 stars, all to 'several candidates': True; src equals the untouched pull: True (pass: exactly these 50 under reg, no change under src) -> PASS
+M3: 50 stars with a second row that is in gaia_source: both rules give 'several candidates' for them and agree everywhere (pass: yes) -> PASS
+M4: 50 stars whose only row is absent from gaia_source: reg keeps the counterpart by position alone True; src changes 50 stars, all to 'no candidate' (pass: yes, exactly these 50) -> PASS
+M5a: pull A under reg: unmatched stars {'no candidate': 0, 'several candidates': 784, 'not six-parameter': 0}, pairs lost 741 (pass: 784 stars with several candidates, 741 pairs, as in data/dr4_t3_pullA_report.txt) -> PASS
+M5b: pull A under src: unmatched stars {'no candidate': 1, 'several candidates': 0, 'not six-parameter': 0}, pairs lost 1 (pass: 1 star without candidate, 1 pair, as in the diagnostic of data/dr4_t3_lost_diag.txt) -> PASS
+M5c: pull A: rows with G 28142, rows with G or a label 28142, rows with neither 1083 (pass: the same 28,142 rows, 1,083 outside) -> PASS
+M5d: pull A under src: 28141 counterparts, all in gaia_source True, with null G 0, largest distance 40.35 mas (pass: all in gaia_source, none with null G) -> PASS
+M5e: pull A: where reg has a counterpart that is in gaia_source, src has the same row (stars matched under both: 27357; reg counterparts absent from gaia_source: 1) (pass: the same rows) -> PASS
+M5f: pull A: stars with exactly one row in gaia_source within 60 mas: 28142 of 28142 (pass: all) -> PASS
+M5g: pull A under src: the 1 star without a candidate has 1 row in gaia_source, at 1.44 mas, with G minus EDR3 G = +0.470 mag (EDR3 G 13.17; window -0.25 to +0.35) (pass: one row, outside the window) -> PASS
+M5h: pull A: pairs kept under reg 13330, under src 14070, under both 13329 (pass: 13330, 14070, 13329) -> PASS
+checks: 12 PASS, 0 FAIL
