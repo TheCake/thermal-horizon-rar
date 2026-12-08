@@ -1,0 +1,26 @@
+STAGE 7J-B full seeds [101]: wr=[0.1, 0.2, 0.3, 0.4, 0.5], fcomp=[0.0, 0.1, 0.2, 0.35, 0.5, 0.7], fpm=[1.2, 1.5, 1.8, 2.1, 2.4, 3.0]; ln pi(fcomp) = [-1584.82, -768.17, -268.1, -7.78, -1.06, -42.57]
+STAGE 7J-B full seeds [31]: wr=[0.1, 0.2, 0.3, 0.4, 0.5], fcomp=[0.0, 0.1, 0.2, 0.35, 0.5, 0.7], fpm=[1.2, 1.5, 1.8, 2.1, 2.4, 3.0]; ln pi(fcomp) = [-1584.82, -768.17, -268.1, -7.78, -1.06, -42.57]
+G8Lb-2 kernel magnitude (slot-1 draws): L q25/50/75/90 = [0.895, 1.0, 1.0, 1.0] vs S_legacy [0.478, 1.0, 1.0, 1.0]; mean L/S at P 3-18 yr = 1.66
+G8Lb-2 kernel magnitude (slot-1 draws): L q25/50/75/90 = [0.895, 1.0, 1.0, 1.0] vs S_legacy [0.478, 1.0, 1.0, 1.0]; mean L/S at P 3-18 yr = 1.66
+STAGE 7J-B full seeds [31]: wr=[0.1, 0.2, 0.3, 0.4, 0.5], fcomp=[0.0, 0.1, 0.2, 0.35, 0.5, 0.7], fpm=[1.2, 1.5, 1.8, 2.1, 2.4, 3.0]; ln pi(fcomp) = [-1584.82, -768.17, -268.1, -7.78, -1.06, -42.57]
+G8Lb-2 kernel magnitude (slot-1 draws): L q25/50/75/90 = [0.895, 1.0, 1.0, 1.0] vs S_legacy [0.478, 1.0, 1.0, 1.0]; mean L/S at P 3-18 yr = 1.66
+T3 simple seed 31: log-prob table data/stage7j_logpp_full_lker90_t3a2c_31_simple.npy float64 (5, 2, 5, 6, 1, 2, 6, 3, 4, 4, 20, 6) (166 MB); max|cube rebuilt from table - cube| = 0.00e+00; kept model draws outside the histogram range [0.020000000000000004, 6.0]: 9.736e-04 of all cells' draws (max per cell 3.096e-03; Newton cells reused for BE are not recounted)
+GB0w/GB0e full seed 31 simple: SKIPPED under LKER (G12A-1 substitutes at the fcomp=0 column)
+G12A-1 full seed 31 simple: max|lker90(fcomp=0)-photow3| = 0.00e+00 / vt 0.00e+00 -> PASS; max|lker90-photow3| at fcomp>0 = 1.27e+02 -> PASS
+PROF full seed 31 simple: a_hat=0.00 (interior=False), dN=+0.0, wr=0.2, fcomp=0.2, fpm=3.0, sq=0.1
+T3 BE seed 31: log-prob table data/stage7j_logpp_full_lker90_t3a2c_31_BE.npy float64 (5, 2, 5, 6, 1, 2, 6, 3, 4, 4, 20, 6) (166 MB); max|cube rebuilt from table - cube| = 0.00e+00; kept model draws outside the histogram range [0.020000000000000004, 6.0]: 9.706e-04 of all cells' draws (max per cell 3.096e-03; Newton cells reused for BE are not recounted)
+GB0w/GB0e full seed 31 BE: SKIPPED under LKER (G12A-1 substitutes at the fcomp=0 column)
+G12A-1 full seed 31 BE: max|lker90(fcomp=0)-photow3| = 0.00e+00 / vt 0.00e+00 -> PASS; max|lker90-photow3| at fcomp>0 = 1.22e+02 -> PASS
+PROF full seed 31 BE: a_hat=0.56 (interior=True), dN=+3.0, wr=0.2, fcomp=0.2, fpm=3.0, sq=0.1
+  seed 31 done (327.8 min)
+STAGE 7J-B full seeds [101]: wr=[0.1, 0.2, 0.3, 0.4, 0.5], fcomp=[0.0, 0.1, 0.2, 0.35, 0.5, 0.7], fpm=[1.2, 1.5, 1.8, 2.1, 2.4, 3.0]; ln pi(fcomp) = [-1584.82, -768.17, -268.1, -7.78, -1.06, -42.57]
+G8Lb-2 kernel magnitude (slot-1 draws): L q25/50/75/90 = [0.895, 1.0, 1.0, 1.0] vs S_legacy [0.478, 1.0, 1.0, 1.0]; mean L/S at P 3-18 yr = 1.66
+T3 simple seed 101: log-prob table data/stage7j_logpp_full_lker90_t3a2c_101_simple.npy float64 (5, 2, 5, 6, 1, 2, 6, 3, 4, 4, 20, 6) (166 MB); max|cube rebuilt from table - cube| = 0.00e+00; kept model draws outside the histogram range [0.020000000000000004, 6.0]: 1.037e-03 of all cells' draws (max per cell 2.667e-03; Newton cells reused for BE are not recounted)
+GB0w/GB0e full seed 101 simple: SKIPPED under LKER (G12A-1 substitutes at the fcomp=0 column)
+G12A-1 full seed 101 simple: max|lker90(fcomp=0)-photow3| = 0.00e+00 / vt 0.00e+00 -> PASS; max|lker90-photow3| at fcomp>0 = 1.26e+02 -> PASS
+PROF full seed 101 simple: a_hat=0.64 (interior=True), dN=+6.4, wr=0.2, fcomp=0.2, fpm=2.1, sq=0.1
+T3 BE seed 101: log-prob table data/stage7j_logpp_full_lker90_t3a2c_101_BE.npy float64 (5, 2, 5, 6, 1, 2, 6, 3, 4, 4, 20, 6) (166 MB); max|cube rebuilt from table - cube| = 0.00e+00; kept model draws outside the histogram range [0.020000000000000004, 6.0]: 1.053e-03 of all cells' draws (max per cell 2.769e-03; Newton cells reused for BE are not recounted)
+GB0w/GB0e full seed 101 BE: SKIPPED under LKER (G12A-1 substitutes at the fcomp=0 column)
+G12A-1 full seed 101 BE: max|lker90(fcomp=0)-photow3| = 0.00e+00 / vt 0.00e+00 -> PASS; max|lker90-photow3| at fcomp>0 = 1.26e+02 -> PASS
+PROF full seed 101 BE: a_hat=0.46 (interior=True), dN=+6.9, wr=0.2, fcomp=0.2, fpm=3.0, sq=0.1
+  seed 101 done (298.4 min)
