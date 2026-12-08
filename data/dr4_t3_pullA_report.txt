@@ -1,0 +1,9 @@
+DR4 Test 3, pull A through calcs/dr4_t3_build.py report, the registered rule as written, 2026-12-08 08:16:11 UTC
+DR4 build: 14071 frozen pairs, 13330 matched, 741 lost; quality statistic used: ruwe
+  lost by reason {'no candidate': 0, 'several candidates': 741, 'not six-parameter': 0, 'null ruwe': 0, 'null gof': 0}
+  lost by separation bin [[0.2, 2], [2, 6], [6, 20], [20, 50]]: [527, 142, 62, 10]
+  lost by EDR3 quality quartile (pair max ruwe, edges [1.0506, 1.1179, 1.2312]): [229, 178, 145, 189]
+  rows beyond 60.0 mas: 0; candidates with null G (position alone): 1083; counterparts with null G: 1; largest counterpart distance 2.095e+01 mas
+  counterpart labels: {'astrometry_origin': {'': 1, 'all_source_astrometry': 25810, 'gaia_source_environment': 102, 'nss_acceleration_astro': 865, 'nss_multiple_orbits': 147, 'nss_two_body_orbit': 433}, 'quality_flag > 0': {'False': 27357, 'True': 1}, 'unreliable_astrometry': {'False': 27355, 'True': 2, 'null': 1}, 'blended': {'0': 27356, '1': 2}}
+STOP: 741 of 14071 pairs lost (more than 5%); Test 3 stops (registration Section 12)
+exit code 3

@@ -67,7 +67,17 @@ EV_LINE = ("DATA VELOCITIES: EDR3 (stand-in for the mock gates; no DR4 "
            "velocity read)")
 
 # Pull A: columns of Section 2 of the registration plus `star`. The
-# upload table is t3up (star, ra_t, dec_t, g_edr3).
+# upload table is t3up (star, ra_t, dec_t, g_edr3). The circle is drawn
+# around the catalogue position and the uploaded position is the point:
+# the same 60 mas cone as the other way round, in the form for which
+# the archive uses its positional index on the catalogue.
+# 2026-12-08: as one statement the archive does not finish this within
+# its anonymous limit of 60 s per job, in either form and also for 500
+# stars (three cancelled jobs, kept in data/dr4_t3_jobs.json), while the
+# positional join on the astrometry table alone takes seconds. Pull A is
+# therefore asked as ADQL_A1 then ADQL_A2 below: the same rows and the
+# same columns, and a row whose identifier is not in gaia_source keeps G
+# and astrometry_origin null, as the LEFT OUTER JOIN here leaves them.
 ADQL_A = f"""SELECT u.star, a.source_id, a.ra, a.dec, a.ref_epoch,
   a.astro_pipeline, a.astrometric_params, a.quality_flag,
   a.pmra_error, a.pmdec_error, a.pmra_pmdec_corr, a.ruwe,
@@ -76,10 +86,28 @@ ADQL_A = f"""SELECT u.star, a.source_id, a.ra, a.dec, a.ref_epoch,
   s.phot_g_mean_mag, s.astrometry_origin
 FROM TAP_UPLOAD.t3up AS u
 JOIN {T_AGIS} AS a
-  ON 1 = CONTAINS(POINT('ICRS', a.ra, a.dec),
-                  CIRCLE('ICRS', u.ra_t, u.dec_t, {R_MATCH_MAS}/3600000.0))
+  ON 1 = CONTAINS(POINT('ICRS', u.ra_t, u.dec_t),
+                  CIRCLE('ICRS', a.ra, a.dec, {R_MATCH_MAS}/3600000.0))
 LEFT OUTER JOIN {T_SRC} AS s ON s.source_id = a.source_id
 WHERE a.astro_pipeline = 3"""
+
+ADQL_A1 = f"""SELECT u.star, a.source_id, a.ra, a.dec, a.ref_epoch,
+  a.astro_pipeline, a.astrometric_params, a.quality_flag,
+  a.pmra_error, a.pmdec_error, a.pmra_pmdec_corr, a.ruwe,
+  a.astrometric_gof_al, a.visibility_periods_used,
+  a.unreliable_astrometry, a.blended
+FROM TAP_UPLOAD.t3up AS u
+JOIN {T_AGIS} AS a
+  ON 1 = CONTAINS(POINT('ICRS', u.ra_t, u.dec_t),
+                  CIRCLE('ICRS', a.ra, a.dec, {R_MATCH_MAS}/3600000.0))"""
+# (no WHERE a.astro_pipeline = 3 in ADQL_A1: with it the job is cancelled
+# at 60 s too; calcs/dr4_t3_tap.py keeps the rows with astro_pipeline = 3
+# and records how many others came back)
+
+# upload table t3id (source_id): the identifiers of the rows of ADQL_A1
+ADQL_A2 = f"""SELECT s.source_id, s.phot_g_mean_mag, s.astrometry_origin
+FROM TAP_UPLOAD.t3id AS u
+JOIN {T_SRC} AS s ON s.source_id = u.source_id"""
 
 # Pull B: proper motions and parallax of the counterparts. The upload
 # table is t3cp (star, source_id), written by `cpupload`.
@@ -153,7 +181,8 @@ def write_csv(path, cols, names):
 # ------------------------------------------------------------- pulls
 def _read_one(path):
     """one pull file -> {column: array}; nulls become NaN in float
-    columns, other columns keep their mask; dtypes as delivered"""
+    columns, other columns keep their mask; dtypes as delivered; column
+    names in lower case (the archive returns SOURCE_ID)"""
     from astropy.table import Table
     t = Table.read(path)
     out = {}
@@ -161,12 +190,12 @@ def _read_one(path):
         c = t[n]
         if hasattr(c, 'mask') and np.any(c.mask):
             if c.dtype.kind == 'f':
-                out[n] = np.asarray(c.filled(np.nan))
+                out[n.lower()] = np.asarray(c.filled(np.nan))
             else:
-                out[n] = np.ma.MaskedArray(np.asarray(c.data.data),
-                                           mask=np.asarray(c.mask))
+                out[n.lower()] = np.ma.MaskedArray(np.asarray(c.data.data),
+                                                   mask=np.asarray(c.mask))
         else:
-            out[n] = np.asarray(c)
+            out[n.lower()] = np.asarray(c)
     return out
 
 

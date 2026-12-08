@@ -1,0 +1,16 @@
+DR4 Test 3, lost pairs of pull A, 2026-12-08 08:19:51 UTC (pull A only; no DR4 proper motion or parallax read)
+rows of pull A (astro_pipeline = 3, within 60 mas): 29225 for 28142 stars; identifier in gaia_source (G present): 28142; not in gaia_source (no G): 1083
+distance to the moved EDR3 position: rows with G median 0.20 mas, largest 40.35; rows without G median 29.34 mas, smallest 0.07
+registered rule: unmatched stars {'no candidate': 0, 'several candidates': 784, 'not six-parameter': 0}; pairs lost 741 of 14071 = 5.27% (Test 3 stops above 5%, that is from 704 pairs)
+diagnostic, not a registered rule: candidates only among the rows whose identifier is in gaia_source: unmatched stars {'no candidate': 1, 'several candidates': 0, 'not six-parameter': 0}; pairs lost 1 of 14071
+lost under the registered rule, by separation bin (kAU):
+  0.2-2: 527 of 9950 pairs = 5.3%
+  2-6: 142 of 2684 pairs = 5.3%
+  6-20: 62 of 1223 pairs = 5.1%
+  20-50: 10 of 214 pairs = 4.7%
+stars with several candidates under the registered rule, by EDR3 G:
+  G 0-9: 573 of 1999 stars = 28.7%
+  G 9-11: 146 of 5670 stars = 2.6%
+  G 11-13: 22 of 7481 stars = 0.3%
+  G 13-15: 34 of 9390 stars = 0.4%
+  G 15-25: 9 of 3602 stars = 0.2%
