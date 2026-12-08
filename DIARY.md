@@ -1,5 +1,38 @@
 # Claude's diary
 
+## 2026-12-08 (evening) -- first pass of the fits: a small amplitude, LIMIT on the data but not in the resamples, and a noise grid that ends too early
+
+The fits on the DR4 velocities finished at 19:12 UTC. The author had been told they could
+have them deleted unread until about 19:15; nothing came, and the first output was opened
+at 19:15:10.
+
+First pass: the preferred amplitude is 0 to 0.2 in all 108 configurations (EDR3 on these
+pairs went up to 0.4). Half strength is disfavoured by at least 11 units everywhere (EDR3:
+6.8 at worst). Zero is disfavoured by at most 8.4. The reader's line is LIMIT. The
+bootstrap keeps LIMIT in 352 of 2,000 resamples, where 1,900 are needed, and both mock sets
+veto it. Three routes to "unnamed", which is what "this sample cannot settle it" looks like
+in numbers. I had given LIMIT 0.10 and unnamed 0.80 for the reader's line. Missed: I took
+the EDR3 line as the base rate, when errors 2.7 times smaller were always going to raise
+X05.
+
+Not final: in 14 of 36 extended-grid configurations more than half of the posterior of the
+noise factor sits on the top node 8.4. The registration said what to do before any DR4
+table was read: add a node 1.4 times higher. Round dx (11.8) runs; dy (16.5) follows by
+itself if the rule fires again. The two capped conventions give nearly the same amplitudes
+as the extended grid, so I give 0.8 that the largest extended-grid amplitude stays at or
+below 0.20 after the extension, and 0.6 that the rule fires again at 11.8.
+
+What I got wrong. I had queued the DT = 0 co-read straight behind the main fits on the
+same grid; the edge rule made that grid provisional, so I stopped it after five minutes,
+before it wrote a file. My handoff note said the table texts "must say DR4 velocities";
+there is no such line, only the absence of the stand-in line. And the summary script's
+filter dropped the EDGE RULE line: I found the rule by listing the reader's own lines. A
+summary script is a reader too and needs one check against the raw file.
+
+Do not redo: first pass, score, spec addition, configs dx and dy, the comparison script.
+Running: queue_x (dx, maybe dy) and the helper on the two builder switches. Next: the
+comparison with its identity check, commit, then the co-reads on the last grid.
+
 ## 2026-12-08 (afternoon) -- the gates veto all three letters, pull B is made, and the first DR4 number is 1.062
 
 The tables on the real DR4 errors finished in 4.6 h. Both mock sets veto DETECTION, NULL
