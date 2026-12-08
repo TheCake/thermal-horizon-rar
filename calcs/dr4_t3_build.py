@@ -25,6 +25,8 @@ Commands (py -X utf8 calcs/dr4_t3_build.py ...):
   gates                      gates C0-C7 -> data/dr4_t3_gates_C.txt
 Env T3_VEL = pull (default) | edr3: see build().
 Env T3_MATCH = reg (default) | src: see match().
+Env T3_QMEM = (unset) | edr3, T3_PLX = (unset) | dr4: co-reads of
+calcs/dr4_t3_spec_D.md Section 2, see build().
 """
 import glob
 import hashlib
@@ -72,6 +74,14 @@ DROP_SEED = 20261208
 # first line of every output made with T3_VEL=edr3 (see build)
 EV_LINE = ("DATA VELOCITIES: EDR3 (stand-in for the mock gates; no DR4 "
            "velocity read)")
+# co-reads of calcs/dr4_t3_spec_D.md Section 2 (printed by the build)
+QMEM_LINE = ("QUALITY QUARTILES: EDR3 membership (T3_QMEM=edr3; qual = pair "
+             "max of the catalogue ruwe in place of the DR4 statistic; "
+             "nothing else changes)")
+QMEM_EDGES = (1.0506, 1.1179, 1.2312)    # spec D: the frozen sample's
+PLX_LINE = ("PAIR PARALLAX: DR4 (T3_PLX=dr4; pull B parallax of the two "
+            "counterparts in the velocity scale of vt_d and sigma_O and in "
+            "the perspective factor; cuts, MG, masses, s_d, sigma_S EDR3)")
 
 # Pull A: columns of Section 2 of the registration plus `star`. The
 # upload table is t3up (star, ra_t, dec_t, g_edr3). The circle is drawn
@@ -325,6 +335,80 @@ def match(up, A, out=print, rule=None):
                 else float('nan'))
 
 
+# ----------------------------------------------------------- co-reads
+def _quart(q, e):
+    """quartile index 0..3 of q for edges e (the rule of t3_strata:
+    Q1 q <= e0, Q2 e0 < q <= e1, Q3 e1 < q <= e2, Q4 q > e2)"""
+    return np.searchsorted(e, q, side='left')
+
+
+def _qmem_edr3(Ar, qd, qs_f, out):
+    """T3_QMEM=edr3: the quality statistic of the kept pairs = pair max
+    of the catalogue ruwe (as t3_load('edr3')) in place of qd (the DR4
+    statistic); prints the kept-pair edges and the membership changes
+    (qs_f = the edges over all frozen pairs, EDR3 ruwe)"""
+    qe = np.maximum(Ar['pick']('ruwe1', 'RUWE1'),
+                    Ar['pick']('ruwe2', 'RUWE2'))[Ar['ok']]
+    ek = np.percentile(qe, [25, 50, 75])
+    ed = np.percentile(qd, [25, 50, 75])
+    ek4 = [round(float(x), 4) for x in ek]
+    out(QMEM_LINE)
+    out(f"  edges over the {len(qe)} kept pairs {ek4}; spec D "
+        f"{list(QMEM_EDGES)}: {'match' if tuple(ek4) == QMEM_EDGES else 'DIFFER'}")
+    out(f"  kept pairs whose quartile differs, DR4 statistic (edges "
+        f"{[round(float(x), 4) for x in ed]}) against EDR3 ruwe: "
+        f"{int(np.sum(_quart(qd, ed) != _quart(qe, ek)))}")
+    out(f"  kept pairs whose EDR3 quartile would differ with the edges of "
+        f"all frozen pairs {[round(float(x), 4) for x in qs_f]}: "
+        f"{int(np.sum(_quart(qe, ek) != _quart(qe, qs_f)))}")
+    return qe
+
+
+def _plx_report(d, rows_k, px, out):
+    """T3_PLX=dr4: the kept pairs that would fail a cut of the loader if
+    the DR4 parallaxes stood in its parallax terms (every other column,
+    errors included, the catalogue's; the sep_AU and R_chance_align terms
+    are not evaluated). The terms are a copy of the cut expression of
+    _arrays; with the catalogue parallaxes every kept pair passes them
+    (asserted)."""
+    def terms(p1, p2):
+        e1 = d['parallax_error1'][rows_k]; e2 = d['parallax_error2'][rows_k]
+        G1m, G2m = d['phot_g_mean_mag1'][rows_k], d['phot_g_mean_mag2'][rows_k]
+        plx = 0.5*(p1+p2)
+        MG1 = G1m+5*np.log10(np.maximum(p1,1e-6))-10
+        MG2 = G2m+5*np.log10(np.maximum(p2,1e-6))-10
+        sigv = 4.74047/plx*np.sqrt(
+            d['pmra_error1'][rows_k]**2+d['pmdec_error1'][rows_k]**2
+            +d['pmra_error2'][rows_k]**2+d['pmdec_error2'][rows_k]**2)
+        return {'plx>5': (p1>5)&(p2>5),
+                'plx/err>20': (p1/np.maximum(e1,1e-6)>20)
+                              &(p2/np.maximum(e2,1e-6)>20),
+                '|dplx|<3err': np.abs(p1-p2)<3*np.hypot(e1,e2),
+                'MG window': (MG1>2.6)&(MG1<14.2)&(MG2>2.6)&(MG2<14.2),
+                'sigv<0.03': sigv<0.03}
+    te = terms(d['parallax1'][rows_k], d['parallax2'][rows_k])
+    assert all(np.all(v) for v in te.values()), 'cut terms: copy differs'
+    p1, p2 = px['parallax1'][rows_k], px['parallax2'][rows_k]
+    tx = terms(p1, p2)
+    fail = ~np.logical_and.reduce(list(tx.values()))
+    out(f"  kept pairs that would fail a cut on the DR4 parallax: "
+        f"{int(fail.sum())} of {len(rows_k)} (by term "
+        f"{ {k: int(np.sum(~v)) for k, v in tx.items()} }; null DR4 "
+        f"parallax: {int(np.sum(np.isnan(p1) | np.isnan(p2)))}; sep_AU and "
+        f"R_chance_align terms not evaluated)")
+    # the separation stays the catalogue's (spec D, addition of 2026-12-08
+    # on the two switches): what a rescaling with the pair parallax would move
+    r = 0.5*(d['parallax1'][rows_k]+d['parallax2'][rows_k])/(0.5*(p1+p2))
+    s = np.asarray(d['sep_AU'][rows_k], dtype=np.float64)/1e3
+    e = np.array(sorted({x for b in SBINS for x in b}))
+    b0, b1 = np.digitize(s, e), np.digitize(s*r, e)
+    q = np.nanpercentile(r, [16, 50, 84])
+    out(f"  pair parallax EDR3 / DR4: median {q[1]:.4f} (16% {q[0]:.4f}, 84% "
+        f"{q[2]:.4f}); the separation is not rescaled; rescaled by this "
+        f"ratio, {int(np.sum(b0 != b1))} pairs would change separation bin "
+        f"and {int(np.sum((b1 == 0) | (b1 == len(e))))} would leave the range")
+
+
 # ------------------------------------------------------------- build
 def build(d, pulls, out=print, vel=None):
     """the dict of t3_load('edr3') plus `lost` (report), `has_vel`,
@@ -336,7 +420,14 @@ def build(d, pulls, out=print, vel=None):
     (ValueError otherwise) and the velocities, angles and data histograms
     come from the catalogue's own EDR3 proper motions (vel_source 'edr3',
     a marked stand-in for the mock gates). STOP (SystemExit(3)) when more
-    than LOST_STOP of the frozen pairs are lost."""
+    than LOST_STOP of the frozen pairs are lost.
+    Co-reads (calcs/dr4_t3_spec_D.md Section 2; unset = the main fits):
+    env T3_QMEM=edr3 -> `qual` = pair max of the catalogue ruwe (kept
+    sample, errors, velocities, pools unchanged; see _qmem_edr3); env
+    T3_PLX=dr4 (pull B needed) -> the pair parallax of pull B at the kept
+    rows in the velocity scale of vt_d and sigma_O and in the perspective
+    factor (see LDR._arrays, px); cuts unchanged, the count of kept pairs
+    failing them on the DR4 parallax is printed (_plx_report)."""
     A, B = pulls['A'], pulls.get('B')
     vel = vel or os.environ.get('T3_VEL', 'pull')
     if vel not in ('pull', 'edr3'):
@@ -346,6 +437,15 @@ def build(d, pulls, out=print, vel=None):
                          "velocities are never mixed")
     if vel == 'edr3':
         out(EV_LINE)
+    # co-reads (spec D Section 2); unset = the main fits
+    qmem = os.environ.get('T3_QMEM', '')
+    if qmem not in ('', 'edr3'):
+        raise ValueError(f"T3_QMEM: unknown {qmem!r}")
+    plxsw = os.environ.get('T3_PLX', '')
+    if plxsw not in ('', 'dr4'):
+        raise ValueError(f"T3_PLX: unknown {plxsw!r}")
+    if plxsw == 'dr4' and B is None:
+        raise ValueError("T3_PLX=dr4 needs pull B")
     okf = frozen(d)
     idx = np.nonzero(okf)[0]
     npair = len(idx)
@@ -445,33 +545,51 @@ def build(d, pulls, out=print, vel=None):
             rows[nm + c] = a
     keep = np.zeros(n, dtype=bool)
     keep[rows_k] = True
-    pm = None
+    pm = px = None
     if B is not None:
         key = {(int(s), int(i)): j for j, (s, i) in
                enumerate(zip(B['star'], B['source_id']))}
         if len(key) != len(B['star']):
             raise ValueError("pull B: repeated (star, source_id)")
         sid = np.asarray(A['source_id'], dtype=np.int64)
+
+        def _jj(st):
+            # rows of pull B of the counterparts of stars st
+            try:
+                return np.array([key[(int(s), int(sid[cp[s]]))]
+                                 for s in st], dtype=np.int64)
+            except KeyError as e:
+                raise ValueError(f"pull B lacks counterpart {e}")
         pm = {}
         for nm in ('pmra', 'pmdec'):
             col = B[nm]
             for c, st in (('1', st1), ('2', st2)):
-                try:
-                    jj = np.array([key[(int(s), int(sid[cp[s]]))]
-                                   for s in st], dtype=np.int64)
-                except KeyError as e:
-                    raise ValueError(f"pull B lacks counterpart {e}")
+                jj = _jj(st)
                 a = np.full(n, np.nan, dtype=col.dtype)
                 a[rows_k] = col[jj]
                 pm[nm + c] = a
         rows.update(pm)
+        # T3_PLX=dr4 only: the parallax column of pull B (untouched else)
+        if plxsw == 'dr4':
+            col = B['parallax']
+            px = {}
+            for c, st in (('1', st1), ('2', st2)):
+                a = np.full(n, np.nan, dtype=col.dtype)
+                a[rows_k] = col[_jj(st)]
+                px['parallax' + c] = a
     # T3_VEL=edr3: pm stays None, so _arrays takes the catalogue's own
     # proper motions for the velocities
     src = 'pull' if B is not None else ('edr3' if vel == 'edr3' else None)
-    Ar = LDR._arrays(d, keep=keep, pm=pm, vel=src is not None)
+    Ar = LDR._arrays(d, keep=keep, pm=pm, vel=src is not None, px=px)
     assert np.array_equal(Ar['ok'], keep)
-    sig_O = LDR._sig_c(Ar['plx'], rows)[Ar['ok']]
+    # plxv = plx unless T3_PLX=dr4 (then the DR4 pair parallax)
+    sig_O = LDR._sig_c(Ar['plxv'], rows)[Ar['ok']]
     qual = np.maximum(q1, q2)[kept]
+    if plxsw == 'dr4':
+        out(PLX_LINE)
+        _plx_report(d, rows_k, px, out)
+    if qmem == 'edr3':
+        qual = _qmem_edr3(Ar, qual, qs_, out)
     L = LDR._assemble(Ar, sig_O, qual)
     L.update(lost=rep, has_vel=src is not None, vel_source=src, stat=stat,
              rows=rows)

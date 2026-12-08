@@ -1,0 +1,15 @@
+builder report under T3_MATCH=src and T3_QMEM=edr3, 2026-12-08  (pulls A and B; DR4 proper motions joined to the counterparts; quality quartiles from the EDR3 ruwe; the parallax column of pull B is not read)
+MATCH RULE src: candidates only among the rows whose identifier is in gaia_source (dated addition of 2026-12-08 to PREREG-DR4-T3T4.md: descriptive read, Test 3 has stopped, no letter fires)
+DR4 build: 14071 frozen pairs, 14070 matched, 1 lost; quality statistic used: ruwe
+  lost by reason {'no candidate': 1, 'several candidates': 0, 'not six-parameter': 0, 'null ruwe': 0, 'null gof': 0}
+  lost by separation bin [[0.2, 2], [2, 6], [6, 20], [20, 50]]: [1, 0, 0, 0]
+  lost by EDR3 quality quartile (pair max ruwe, edges [1.0506, 1.1179, 1.2312]): [0, 0, 0, 1]
+  rows beyond 60.0 mas: 0; candidates with null G (position alone): 0; counterparts with null G: 0; largest counterpart distance 4.035e+01 mas
+  rows of pull A whose identifier is not in gaia_source: 1083
+  counterpart labels: {'astrometry_origin': {'all_source_astrometry': 26519, 'gaia_source_environment': 108, 'nss_acceleration_astro': 910, 'nss_multiple_orbits': 152, 'nss_two_body_orbit': 452}, 'quality_flag > 0': {'False': 28141}, 'unreliable_astrometry': {'False': 28137, 'True': 4}, 'blended': {'0': 28134, '1': 7}}
+QUALITY QUARTILES: EDR3 membership (T3_QMEM=edr3; qual = pair max of the catalogue ruwe in place of the DR4 statistic; nothing else changes)
+  edges over the 14070 kept pairs [1.0506, 1.1179, 1.2311]; spec D [1.0506, 1.1179, 1.2312]: DIFFER
+  kept pairs whose quartile differs, DR4 statistic (edges [1.0226, 1.054, 1.127]) against EDR3 ruwe: 7416
+  kept pairs whose EDR3 quartile would differ with the edges of all frozen pairs [1.0506, 1.1179, 1.2312]: 2
+kept pairs 14070, velocities True
+exit code 0

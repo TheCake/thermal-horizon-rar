@@ -74,13 +74,22 @@ def _sig_c(plx, e):
     return sig_c
 
 
-def _arrays(d, extra_mask=None, keep=None, pm=None, vel=True):
+def _arrays(d, extra_mask=None, keep=None, pm=None, vel=True, px=None):
     """The verbatim block. d = the catalogue (cuts, separations, masses,
     radial velocities, directions, sig_c all from it); extra_mask and
     keep are AND-ed after the cuts; pm = mapping with pmra1, pmra2,
     pmdec1, pmdec2 over all catalogue rows used for the velocities (None
     = the catalogue's own); vel=False skips velocities, angles and data
-    histograms (returned as None)."""
+    histograms (returned as None). px = mapping with parallax1,
+    parallax2 over all catalogue rows (env T3_PLX=dr4 in the build; None
+    = the catalogue's): its pair parallax replaces the catalogue's at the
+    kept rows in the velocity scale of vt_d and in the parallax factor
+    of the perspective term; returned as `plxv` (the build scales sigma_O
+    with it). NOT switched: the cuts, MG1/MG2 and the masses, the angle
+    th_ (sep_AU converted with the catalogue's pair parallax), s_d
+    (sep_AU as stored: how to rescale it is open, see the build) and
+    sig_c (sigma_S, EDR3, the selection side; the fit scripts assert it
+    equal to their inline block)."""
     dp = d if pm is None else pm
     vt_d = gam_d = None
     # ---- verbatim block (stage7j_marginal.py L434-L508) ----
@@ -124,12 +133,15 @@ def _arrays(d, extra_mask=None, keep=None, pm=None, vel=True):
     w2_ = np.where(h2_, 1.0/np.maximum(er2_, 0.5)**2, 0.0)
     rvs_ = (np.where(h1_, r1_, 0.0)*w1_ + np.where(h2_, r2_, 0.0)*w2_) \
            / np.maximum(w1_+w2_, 1e-12)
+    # T3_PLX=dr4: the pair parallax after the cuts (px None -> plx itself)
+    plxv = plx if px is None else \
+        np.where(ok, 0.5*(px['parallax1']+px['parallax2']), plx)
     th_ = sep/(2.06265e8/plx)
-    pmcor_ = rvs_*th_*plx/4.74047
+    pmcor_ = rvs_*th_*plxv/4.74047
     if vel:
         vx_ = dp['pmra2']-dp['pmra1'] + pmcor_*sux_
         vy_ = dp['pmdec2']-dp['pmdec1'] + pmcor_*suy_
-        vt_d = (4.74047/plx[ok]*np.hypot(vx_[ok], vy_[ok]))/(0.9417*np.sqrt(Mtot_d/s_d))
+        vt_d = (4.74047/plxv[ok]*np.hypot(vx_[ok], vy_[ok]))/(0.9417*np.sqrt(Mtot_d/s_d))
         cosg = np.abs(sx_*vx_+sy_*vy_)/np.maximum(np.hypot(sx_,sy_)*np.hypot(vx_,vy_),
                                                   1e-12)
         gam_d = np.degrees(np.arccos(np.clip(cosg, 0, 1)))[ok]
@@ -144,7 +156,7 @@ def _arrays(d, extra_mask=None, keep=None, pm=None, vel=True):
     # ---- end of the verbatim block ----
     return dict(ok=ok, s_d=s_d, Mtot_d=Mtot_d, vt_d=vt_d, gam_d=gam_d,
                 sig_c=sig_c, data_2d=data_2d, noise_pool=noise_pool,
-                plx=plx, pick=_pick)
+                plx=plx, plxv=plxv, pick=_pick)
 
 
 def _assemble(A, sig_O, qual):

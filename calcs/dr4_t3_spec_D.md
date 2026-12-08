@@ -114,3 +114,53 @@ the extended-grid convention are otherwise taken at the edge of a grid.
 - The mock gates of Section 11 and the forecast were made on the grid ending at 8.4. They
   are not repeated on the extended grid: both mock sets veto all three letters, and no
   letter fires in this read.
+
+## Addition, 2026-12-08 19:35 UTC: the two builder switches; where section 2 did not fit the code, decided before the DR4 parallax is read
+
+The switches are `T3_QMEM=edr3` and `T3_PLX=dr4` (calcs/dr4_t3_build.py,
+calcs/dr4_t3_loader.py; unset = the main fits). Identity checks of section 3, script
+calcs/dr4_t3_switch_check.py, output data/dr4_t3_switch_check.txt: with both switches
+unset, all 85 arrays of the loader and its strata equal those made with the code before
+the switches, on the EDR3 data in pull format and on the real pulls; with each switch set
+on the EDR3 data in pull format, all 85 equal the unset build. PASS. The parallax switch
+has not been run on the real pulls.
+
+Three points of section 2 did not fit the code. They are decided here.
+
+1. Projected separation. Section 2 lists it among the places where the loader uses the
+   pair parallax. It does not: the loader takes the separation from the catalogue
+   (sep_AU), which the catalogue made with the parallax of the first star. Section 2 was
+   wrong about the code. Decision: the separation is not rescaled in this co-read.
+   Rescaling moves pairs between separation bins and out of the range, against "no pair
+   enters or leaves" of the same bullet, and there are at least three ways to do it
+   (ratio of the pair parallaxes; the catalogue's angle over the DR4 pair parallax; ratio
+   of the first star's parallaxes), none of them named beforehand. Switched are the
+   velocity scale 4.74047 / parallax of the velocities and of the observation-side errors
+   and the parallax factor of the perspective term. Left out by this: the scaled velocity
+   goes with the square root of the separation, so half of the fractional parallax change
+   of a pair. The build prints the ratio of the pair parallaxes (median, 16%, 84%) and how
+   many pairs would change bin or leave the range if the separation were rescaled with it.
+2. Selection-side width. It stays on EDR3 as well (besides the cuts, absolute magnitudes
+   and masses that section 2 names): it describes the selection, which was made on EDR3,
+   and the fit scripts compare it with their own EDR3 block.
+3. Count of pairs that would fail a cut. The loader's own cut terms in which a parallax
+   stands (both parallaxes above 5 mas, parallax over error above 20, parallax difference
+   within 3 sigma, the absolute-magnitude window, velocity error below 0.03 km/s) are
+   evaluated with the DR4 parallaxes and every other column, errors included, from EDR3.
+   The catalogue's separation and chance-alignment terms are not evaluated again. The
+   count is printed by term. If any kept pair has a null DR4 parallax the co-read is not
+   run until that is decided.
+
+EDR3 quartile membership, the edges. Section 2 says "edges 1.0506, 1.1179, 1.2312, the
+frozen sample's". The switch replaces the statistic and leaves the edges to the rule the
+registration has for every quality statistic (Section 6: percentiles over the kept pairs).
+On the 14,070 kept pairs the third edge prints as 1.2311, and 2 pairs would sit in another
+quartile with the frozen sample's edges. The parenthesis of section 2 is not met by these
+2 pairs; that is reported and not repaired. For scale: 7,416 of the 14,070 pairs change
+quartile between the DR4 statistic (edges 1.0226, 1.054, 1.127) and the EDR3 ruwe.
+
+The lines the build prints under a switch go to the logs of the fits, not into the table
+texts. The build report under each switch is therefore saved before its fits
+(data/dr4_t3_pullB_report_src_qmem.txt, data/dr4_t3_pullB_report_src_plx.txt). The report
+with `T3_PLX=dr4` is the first read of the parallax column of pull B and is made after
+this addition is public.
