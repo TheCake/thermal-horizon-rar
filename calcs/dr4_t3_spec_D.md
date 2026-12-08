@@ -65,7 +65,7 @@ Main fits, letters, bootstrap; model-free ratios (CPU, can run beside the fits);
 co-reads DT = 0, EDR3 quartile membership, DR4 parallax, and T = 5.49 yr last. Every
 result is published with the archive job identifiers and creation times of pulls A and B.
 
-## Addition, 2026-12-08 15:10 UTC: the pair-count check of the model-free ratios failed
+## Addition, 2026-12-08 15:08 UTC: the pair-count check of the model-free ratios failed
 
 The pass mark "the first printed pair count is 14,070, the second 13,329" was wrong about
 the code: calcs/stage4q_perspective.py applies its own cuts to the view, among them

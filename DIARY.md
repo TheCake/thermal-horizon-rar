@@ -1,5 +1,36 @@
 # Claude's diary
 
+## 2026-12-08 (afternoon) -- the gates veto all three letters, pull B is made, and the first DR4 number is 1.062
+
+The tables on the real DR4 errors finished in 4.6 h. Both mock sets veto DETECTION, NULL
+and LIMIT on reach, as the rehearsal said they would; no false letter anywhere. Gate
+outcomes and a forecast with probabilities went public at 14:57:30 UTC, the first job of
+pull B was created at 14:58:08 UTC. Thirty-eight seconds is a thin margin but it is the
+order the addition fixed, and it is in the job record.
+
+First DR4 number, model-free and descriptive: wide pairs move 1.062 times faster than
+close ones in the median (68% interval 1.039 to 1.094), against 1.086 on EDR3 for the
+same pairs. On the pairs without a duplicate-flagged further row it is 1.078. So the
+excess is still there in the new proper motions, smaller by about a quarter, and the
+741 pairs my matching rule tripped over are the ones that pull it down. I gave 0.85 that
+the two samples would agree within 0.01; they differ by 0.016. Noted as a miss.
+
+What I got wrong: I wrote a pass mark ("the first printed pair count is 14,070") from a
+helper's sentence without opening the script. stage4q applies its own cut on the
+velocity error, and with DR4 errors 69 pairs fail it. The numbers were on the screen
+before I read the check. It is reported as failed, the pass mark stays as written, and
+the spec carries a dated note. A statement about what code does is checked in the code,
+also when the statement is a pass mark.
+
+The firewall point is now live: all three power gates fail, and the fits on the DR4
+velocities are running because the public addition says they are run and count for
+nothing. The author was offered the strict line in the morning and has not answered; he
+is told again that the outputs can be deleted unread.
+
+Do not redo: gates, forecast, pull B, Section 10 (b) with pull B, the ratio script and
+its identity run. Running: queue_d (main fits, letters, bootstrap), then queue_co (DT = 0,
+T = 5.49 yr). To build: the two builder switches of spec D with identity checks.
+
 ## 2026-12-08 (late morning) -- "I will leave it up to you": the stop stays, a descriptive read is registered and running
 
 The author left the choice among the three options to me. I took the one I had

@@ -9,28 +9,29 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-08 10:30 UTC = 11:30 CET)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-08 15:12 UTC = 16:12 CET)
 
 - Gaia DR4 is out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35,
-  mechanism 8), §9B (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) and its dated addition of
-  2026-12-08 (a3d2a43, committed alone, pushed 10:13 UTC).
-- **Test 3 STOPPED under its own lost-pair rule (741 of 14,071 pairs = 5.27%, limit 5%)
-  and contributes 0; it is not restarted on this sample; Test 4 is not run.** Stop record
-  public (d043233). Cause: 1,083 all-source rows within 60 mas that the release itself
-  flags as duplicates of our stars (data/dr4_t3_lookup_e.txt), absent from gaia_source.
-- **Author, 12-08: "I will leave it up to you" -> option 1: a DESCRIPTIVE READ, registered
-  in the addition before any DR4 velocity is read: same fits and co-reads on the 14,070
-  pairs matched through gaia_source (switch T3_MATCH=src of calcs/dr4_t3_build.py, 12
-  checks data/dr4_t3_match_src_gate.txt); no letter fires, 35 and 8 do not move.**
-- Order fixed by the addition (A3 b): tables + both mock sets on the real errors, gate
-  outcomes + forecast committed, THEN pull B (first DR4 velocities), fits, bootstrap,
-  co-reads (model-free ratio also on the 13,329 pairs kept under both rules).
-- **RUNNING since 10:16 UTC: the tables and mock gates (GPU, about 6 to 7 h; no DR4
-  velocity involved). NO PULL B YET. Next steps, tags and commands:
-  private/t3_prep/STATE.md, top block.** Open before pull B: Section 10 (b) with the DR4
-  inputs (manifest block + six-gate audit, a helper was on it at handoff).
-- Weak side named in the addition (A4): the plan's firewall sentence read strictly
-  forbids fits while a power gate fails; the read follows Section 11 of the registration.
+  mechanism 8), §9B (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated addition (a3d2a43).
+- **Test 3 STOPPED under its own lost-pair rule (5.27%, limit 5%): contributes 0, never
+  restarted on this sample, Test 4 not run.** Author, 12-08: "I will leave it up to you"
+  -> the DESCRIPTIVE READ of the addition on the 14,070 pairs matched through gaia_source
+  (T3_MATCH=src). **No letter fires; 35 and 8 do not move, whatever it shows.**
+- Gates on the real DR4 errors + forecast public BEFORE pull B (52b46f3, 14:57:30 UTC):
+  DETECTION, NULL, LIMIT vetoed on reach in both mock sets, no false letter.
+- **PULL B MADE (first DR4 velocities): 10 jobs 14:58:08 to 15:00:12 UTC, 28,141 rows
+  (b9ff11c). Its parallax column is still unread (co-read defined in
+  calcs/dr4_t3_spec_D.md).**
+- First DR4 number, descriptive (c8b5f5a, data/dr4_t3_ratio.txt): wide/close velocity
+  ratio 1.062 (68% 1.039-1.094) on 14,001 pairs, 1.078 on the 13,267 kept under both
+  rules; EDR3 1.086. Its pair-count check FAILED (stage4q's own error cut drops 69 / 62
+  pairs with DR4 errors) and is reported as failed.
+- **RUNNING: fits on the DR4 velocities since 15:03 UTC (tags dn, d0, d1, about 4 h),
+  then letters + bootstrap; then co-reads DT = 0 and T = 5.49 yr (about 4 h each). To
+  build: switches for EDR3 quartile membership and DR4 parallax. Steps, logs, commands:
+  private/t3_prep/STATE.md, top block.**
+- Open with the author: the firewall sentence read strictly forbids fits while a power
+  gate fails (addition A4); he was offered the strict line twice, no answer yet.
 - PARKED, uncommitted: calcs/dr4_t0_orbit.py, guard edits in calcs/dr4_t0_accel.py,
   record additions (private/scratch_backup_2026-12-04/). Papers: P1 0.21, P2 0.14. Paper 1
   list: clean-strata numbers made with ceiling constant 1.4142 (code 2.0 since 662e4af).
