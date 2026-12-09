@@ -9,7 +9,7 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-09 07:22 UTC = 08:22 CET)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-09 12:30 UTC = 13:30 CET)
 
 - Gaia DR4 is out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35,
   mechanism 8), §9B (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated addition (a3d2a43).
@@ -18,19 +18,19 @@ are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
   -> the DESCRIPTIVE READ of the addition on the 14,070 pairs matched through gaia_source
   (T3_MATCH=src). **No letter fires; 35 and 8 do not move, whatever it shows.**
 - Gates + forecast public before pull B (52b46f3): all three letters vetoed on reach.
-  Model-free ratio 1.062 (EDR3 1.086), pair-count check failed and reported (c8b5f5a).
-  Parallax column of pull B first read 12-08 19:36 UTC, counts only (99f2f98).
-- **FITS ON THE DR4 VELOCITIES: first pass (54ceab7) and first grid extension to 11.8
-  (18deaa7): preferred amplitude at most 0.20 in all 108 configurations (EDR3: 0.40),
-  reader's line LIMIT, kept in 352 and 337 of 2,000 resamples (1,900 needed), vetoed by
-  both mock sets. The EDGE RULE of Section 5 fired at 8.4 and again at 11.8 (19 of 36
-  configurations, share up to 0.994): NOT FINAL.**
-- **Windows Update restarted the machine 12-09 00:29 UTC and killed the round with the
-  node 16.5 (no file written). RUNNING AGAIN since 07:20 UTC: that round (dy, about 5 h);
-  the four co-reads (DT = 0, EDR3 quartiles, DR4 parallax, T = 5.49 yr) start by
-  themselves after it unless the rule fires at 16.5 too; then it is decided first.
-  Steps, logs, commands: private/t3_prep/STATE.md, top block. After any gap: check the
-  queue logs and the process list first.**
+- **FITS ON THE DR4 VELOCITIES, three grids of the noise factor (to 8.4: 54ceab7; 11.8:
+  18deaa7; 16.5: d0e3bac): preferred amplitude at most 0.20 in all 108 configurations each
+  time (EDR3: 0.40); reader's line LIMIT, kept in 352, 337, 370 of 2,000 resamples (1,900
+  needed), vetoed by both mock sets. EDGE RULE of Section 5 fired all three times (14, 19,
+  12 of 36): NOT FINAL.**
+- **Where it fires (d0e3bac, d80a640): third clean quartile, companion fraction pinned at
+  0.10 (factor about 15, follows the grid top) or 0.20; never at 0.35. Table read at every
+  fraction: my three statements all MISSED; the fits prefer fraction 0.10 AND a large
+  factor, so the factor is not standing in for companions. What it absorbs is open.**
+- **RUNNING since 12-09 12:25 UTC (scratchpad queue_co3.sh): four co-reads on the grid
+  ending at 16.5 (DT = 0, EDR3 quartiles, DR4 parallax, T = 5.49 yr), then the round with
+  a node at 23.1; ends about 12-10 12:50 UTC. Steps, logs, forecasts: top block of
+  private/t3_prep/STATE.md. After any gap: queue log and process list first.**
 - With the author: read strictly, the firewall sentence forbids fits while a power gate
   fails (A4). Strict line offered three times, no answer; outputs read from 12-08 19:15 UTC.
 - PARKED, uncommitted: calcs/dr4_t0_orbit.py, guard edits in calcs/dr4_t0_accel.py,

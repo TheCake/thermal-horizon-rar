@@ -1,5 +1,44 @@
 # Claude's diary
 
+## 2026-12-09 (midday) -- three of my statements missed at once: the noise factor is not standing in for companions
+
+Round dy came back at 12:15 UTC. Amplitudes as before (at most 0.20), LIMIT on the data,
+370 of 2,000. The edge rule fired a third time, 12 of 36, and my 0.75 on that was right.
+
+Then I looked at which fits carry it, first in the reader's own lines. Clean picture: the
+third quartile, with the companion fraction pinned at 0.10 (its factor follows the top of
+the grid: 7.6, 11.7, 15.3) or at 0.20, and never at 0.35. From that I built a story: the
+model is told there are few companions, so the factor has to stand in for them. I wrote
+it into the spec addition as three statements with probabilities (0.7, 0.6, 0.65), made
+them public, and read the stored tables at every companion fraction.
+
+All three missed. The joint fit prefers the fraction 0.10 in all 12 table sets, by 45 in
+lnZ over 0.20 and by 184 over 0.35. The third quartile alone also prefers 0.10, with a
+factor of 15. The first quartile alone prefers no companions and a factor of 10. So the
+fits want few companions AND a large factor: whatever the extra scatter is, it is not
+shaped like the companion model. I had read "never at 0.35" as "0.35 is what the data
+want"; it only meant that 0.35 leaves nothing for the factor to do, at a large cost in
+likelihood. Trap: a dial that goes quiet at one setting says nothing about whether the
+data like that setting. Check the likelihood of the setting, not the silence of the dial.
+
+Good that the statements were public before the read; a story this tidy would otherwise
+have gone into the summary.
+
+By the rule I had fixed, the round with 23.1 follows the co-reads. Both run in one queue
+since 12:25 UTC.
+
+Forecasts before the co-reads are read. DT = 0, DR4 parallax, T = 5.49 yr: largest
+amplitude per node unchanged within 0.10 (0.8 each). EDR3 quartile membership: the rule
+fires in more than 12 of 36 configurations (0.65), because the pairs that DR4 sorts into
+its fourth quartile get mixed back into the clean ones; largest amplitude above 0.20
+(0.5). If that second one comes in, part of the EDR3 preference of 0.40 came from pairs
+that DR4 marks as lower quality, which would be worth a paragraph. Round 23.1: fires
+again (0.7); amplitude stays at or below 0.20 (0.85).
+
+Don't redo: the table read (calcs/dr4_t3_read_fpm.py tables, seconds, no GPU). Next
+useful thing that costs no GPU: say what the third DR4 quartile is made of (magnitude,
+formal error, counterpart labels, EDR3 quartile), as description only.
+
 ## 2026-12-09 (morning) -- a Windows Update restart ate seven hours; the first extension changes nothing in the amplitudes and the noise factor keeps climbing
 
 The machine restarted at 00:29 UTC for the December security update, 39 minutes into the
