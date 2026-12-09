@@ -74,6 +74,40 @@ def _sig_c(plx, e):
     return sig_c
 
 
+def _rot_switch():
+    """env T3_ROT: unset or '' -> False; '1' -> True; anything else raises"""
+    rot = os.environ.get('T3_ROT', '')
+    if rot not in ('', '1'):
+        raise ValueError(f"T3_ROT: unknown {rot!r}")
+    return rot == '1'
+
+
+def _triad_turn(d, dp):
+    """the spurious (2 minus 1) proper-motion components [mas/yr] of a
+    co-moving pair from the turn of the local east/north triad between the
+    two positions; exact and symmetric (mean of star 1 seen in star 2's
+    triad and star 2 seen in star 1's), first order dalpha*sin(dec)*
+    (pmdec, -pmra). Positions from the catalogue d, proper motions from dp
+    (the same ones that enter the difference). All rows, float64."""
+    f8 = lambda a: np.asarray(a, dtype=np.float64)  # noqa: E731
+    pa1, pd1 = f8(dp['pmra1']), f8(dp['pmdec1'])
+    pa2, pd2 = f8(dp['pmra2']), f8(dp['pmdec2'])
+
+    def triad(ra, de):
+        a, b = np.deg2rad(f8(ra)), np.deg2rad(f8(de))
+        p = np.stack([-np.sin(a), np.cos(a), np.zeros_like(a)], 1)
+        q = np.stack([-np.sin(b)*np.cos(a), -np.sin(b)*np.sin(a),
+                      np.cos(b)], 1)
+        return p, q
+    p1, q1 = triad(d['ra1'], d['dec1'])
+    p2, q2 = triad(d['ra2'], d['dec2'])
+    V1 = pa1[:, None]*p1 + pd1[:, None]*q1
+    V2 = pa2[:, None]*p2 + pd2[:, None]*q2
+    s12x = np.sum(V1*p2, 1) - pa1; s12y = np.sum(V1*q2, 1) - pd1
+    s21x = pa2 - np.sum(V2*p1, 1); s21y = pd2 - np.sum(V2*q1, 1)
+    return 0.5*(s12x + s21x), 0.5*(s12y + s21y)
+
+
 def _arrays(d, extra_mask=None, keep=None, pm=None, vel=True, px=None):
     """The verbatim block. d = the catalogue (cuts, separations, masses,
     radial velocities, directions, sig_c all from it); extra_mask and
@@ -89,7 +123,11 @@ def _arrays(d, extra_mask=None, keep=None, pm=None, vel=True, px=None):
     th_ (sep_AU converted with the catalogue's pair parallax), s_d
     (sep_AU as stored: how to rescale it is open, see the build) and
     sig_c (sigma_S, EDR3, the selection side; the fit scripts assert it
-    equal to their inline block)."""
+    equal to their inline block).
+    Env T3_ROT (read here, at call time): unset or '' = off (the verbatim
+    block); '1' = subtract the turn of the east/north triad between the
+    two sky positions from the proper-motion difference (_triad_turn)."""
+    rot = _rot_switch()
     dp = d if pm is None else pm
     vt_d = gam_d = None
     # ---- verbatim block (stage7j_marginal.py L434-L508) ----
@@ -139,8 +177,13 @@ def _arrays(d, extra_mask=None, keep=None, pm=None, vel=True, px=None):
     th_ = sep/(2.06265e8/plx)
     pmcor_ = rvs_*th_*plxv/4.74047
     if vel:
-        vx_ = dp['pmra2']-dp['pmra1'] + pmcor_*sux_
-        vy_ = dp['pmdec2']-dp['pmdec1'] + pmcor_*suy_
+        if not rot:
+            vx_ = dp['pmra2']-dp['pmra1'] + pmcor_*sux_
+            vy_ = dp['pmdec2']-dp['pmdec1'] + pmcor_*suy_
+        else:
+            spx, spy = _triad_turn(d, dp)
+            vx_ = dp['pmra2']-dp['pmra1'] - spx + pmcor_*sux_
+            vy_ = dp['pmdec2']-dp['pmdec1'] - spy + pmcor_*suy_
         vt_d = (4.74047/plxv[ok]*np.hypot(vx_[ok], vy_[ok]))/(0.9417*np.sqrt(Mtot_d/s_d))
         cosg = np.abs(sx_*vx_+sy_*vy_)/np.maximum(np.hypot(sx_,sy_)*np.hypot(vx_,vy_),
                                                   1e-12)
@@ -156,7 +199,7 @@ def _arrays(d, extra_mask=None, keep=None, pm=None, vel=True, px=None):
     # ---- end of the verbatim block ----
     return dict(ok=ok, s_d=s_d, Mtot_d=Mtot_d, vt_d=vt_d, gam_d=gam_d,
                 sig_c=sig_c, data_2d=data_2d, noise_pool=noise_pool,
-                plx=plx, plxv=plxv, pick=_pick)
+                plx=plx, plxv=plxv, pick=_pick, rot=rot)
 
 
 def _assemble(A, sig_O, qual):
@@ -171,7 +214,8 @@ def _assemble(A, sig_O, qual):
     return dict(ok=A['ok'], s_d=s_d, Mtot_d=A['Mtot_d'], vt_d=A['vt_d'],
                 gam_d=A['gam_d'], sig_c=A['sig_c'], sig_S=sig_S,
                 sig_O=sig_O, qual=qual, data_2d=A['data_2d'],
-                noise_pool=A['noise_pool'], noise_pool_O=noise_pool_O)
+                noise_pool=A['noise_pool'], noise_pool_O=noise_pool_O,
+                rot=A['rot'])
 
 
 def t3_load(source='edr3', sigo='scale:1', d=None, extra_mask=None):
@@ -189,6 +233,8 @@ def t3_load(source='edr3', sigo='scale:1', d=None, extra_mask=None):
       data_2d   list of 4 (NV, NG) data histograms (SBINS)
       noise_pool, noise_pool_O   per-bin pools of sig_S / sig_O,
                 same pair order (one index picks the pair (S, O))
+      rot       True if env T3_ROT=1: the turn of the east/north triad
+                between the two stars was removed from the velocities
     and for source='dr4' also `lost` (the lost-pair report of the build),
     `has_vel` (False without pull B and T3_VEL=pull: vt_d, gam_d, data_2d
     None) and `vel_source` ('pull', 'edr3' with T3_VEL=edr3, or None).

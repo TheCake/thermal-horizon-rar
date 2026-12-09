@@ -26,7 +26,12 @@ Modes (run from the repository root):
   py -X utf8 calcs/dr4_t3_read.py letters  [--config C.json]
   py -X utf8 calcs/dr4_t3_read.py bootstrap [--config C.json] [--nboot 2000]
   py -X utf8 calcs/dr4_t3_read.py mocks    [--config C.json] [--nmock 100]
+  py -X utf8 calcs/dr4_t3_read.py rebuild  --config C.json [--nboot N]
   letters/bootstrap/mocks -> data/dr4_t3_read_<tag>_<mode>.txt
+  rebuild -> data/dr4_t3_read_<tag>_rebuild[_rot][_boot].txt: the tables
+  rebuilt from the loader's histogram (current environment, T3_ROT
+  included) x the stored cell log-probabilities, printed as letters
+  (and with --nboot as bootstrap); with T3_ROT set only this mode runs.
 Without --config: letters = the committed EDR3 tables (tag edr3);
 bootstrap/mocks = calcs/dr4_t3_cfg_identity.json (strata b2id with their
 stored log-probabilities, full sample a2id). The config format is the
@@ -449,14 +454,17 @@ def full_complete(cfg, opt):
             miss.append(f'rule {t} only on a coarse amplitude grid')
     return (not miss), '; '.join(miss)
 
-def run_letters(cfg, verbose=True):
+def run_letters(cfg, verbose=True, tables=None):
+    """tables: None (the stored tables, load_option) or a dict
+    {(opt, law, seed): load_option-shaped tuple} (mode rebuild)"""
     rules = None
     per_k, edge = {}, []
     for opt in cfg['options']:
         for law in cfg['laws']:
             for seed in cfg['seeds']:
-                ALL, gS, _, cubes, gF, _, fpm = load_option(cfg, opt, law,
-                                                            seed)
+                ALL, gS, _, cubes, gF, _, fpm = load_option(
+                    cfg, opt, law, seed) if tables is None else \
+                    tables[(opt, law, seed)]
                 rules = list(cubes)
                 res = eval_tables(cfg, ALL[None], gS,
                                   {t: c[None] for t, c in cubes.items()}, gF,
@@ -610,7 +618,10 @@ def boot_hists(pp, nboot, strata_needed, identity=False):
             Hq[q][b] = hist_from_idx(pp, idx, pp['strat'] == q)
     return Hf, Hq
 
-def run_bootstrap(cfg, nboot):
+def run_bootstrap(cfg, nboot, tables=None, strict=True):
+    """tables: None, or the rebuilt tables of mode rebuild (the data
+    letter is then read from them; the identity guard still compares the
+    stored tables with the loader's histogram, asserted only if strict)"""
     pp = pairs(cfg)
     P(f"pairs from t3_load('{cfg.get('source', 'edr3')}'): {pp['n']}; "
       f"per-pair cells rebuild the "
@@ -642,6 +653,8 @@ def run_bootstrap(cfg, nboot):
             for seed in cfg['seeds']:
                 ALL, gS, _, cubes, gF, lpps, fpm = load_option(cfg, opt, law,
                                                                seed)
+                ALLd, cubesd = (ALL, cubes) if tables is None else \
+                    (tables[(opt, law, seed)][0], tables[(opt, law, seed)][3])
                 if standin:
                     rules = [t for t in cubes if t in lpps]
                     assert 'leak' in rules, 'stand-in needs the leak lpp'
@@ -650,8 +663,8 @@ def run_bootstrap(cfg, nboot):
                     missing = [t for t in rules if t not in lpps]
                     assert not missing, f'no lpp for rule(s) {missing}'
                 rules_used = rules
-                res_d = eval_tables(cfg, None if standin else ALL[None], gS,
-                                    {t: cubes[t][None] for t in rules}, gF,
+                res_d = eval_tables(cfg, None if standin else ALLd[None], gS,
+                                    {t: cubesd[t][None] for t in rules}, gF,
                                     standin, fpm_nodes=fpm)
                 for key, (n, c, _) in res_d.items():
                     data_k[(law, seed) + key + (opt,)] = c
@@ -667,7 +680,8 @@ def run_bootstrap(cfg, nboot):
                     d0 = float(np.max(np.abs(A0[:, cl] - ALL[:, cl])))
                     P(f"  [{opt} {law} {seed}] strata identity rebuild "
                       f"max|diff| = {d0:.2e} (bar 1e-9)")
-                    assert d0 <= 1e-9, 'stratified lpp does not rebuild'
+                    assert d0 <= 1e-9 or not strict, \
+                        'stratified lpp does not rebuild'
                 CH = 100
                 acc = {}
                 for b0 in range(0, nboot, CH):
@@ -712,6 +726,62 @@ def run_bootstrap(cfg, nboot):
       f"{' (stand-in, not a registered letter)' if standin else ''}"
       f"{DESC_TAG if cfg.get('descriptive') else ''}")
     return let_d[0], hold_b
+
+# ------------------------------------------------------------ rebuild
+def rot_on():
+    """the loader's reading of env T3_ROT: unset or '' = off"""
+    return os.environ.get('T3_ROT', '') != ''
+
+def rot_state():
+    """T3_ROT as the header prints it: its value, or 'unset'"""
+    v = os.environ.get('T3_ROT', '')
+    return v if v else 'unset'
+
+def rebuild_tables(cfg):
+    """the tables of every (option, law, seed) rebuilt from the loader's
+    unresampled per-pair histogram (current environment) x the stored
+    cell log-probabilities, as the bootstrap's identity guard builds them
+    (boot_hists identity=True, strata_mats, strata_from_hist; full-sample
+    cubes by lpp_matrix and cubes_from_hist) -> (tables {(opt, law, seed):
+    load_option-shaped tuple}, largest |rebuilt - stored| over the strata
+    tables, the same for the rebuilt full-sample cubes or None, notes)"""
+    pp = pairs(cfg)
+    tables, dmax, dfull, notes = {}, 0.0, None, []
+    H0f = H0q = None
+    for opt in cfg['options']:
+        oc = cfg['options'][opt]
+        assert oc['strata'].get('lpp'), \
+            f'option {opt}: no stratified log-probabilities, nothing to rebuild'
+        for law in cfg['laws']:
+            for seed in cfg['seeds']:
+                ALL, gS, LNPI, cubes, gF, lpps, fpm = load_option(
+                    cfg, opt, law, seed)
+                mats, shp, _ = strata_mats(
+                    load_strata_lpp(oc['strata'], seed, law))
+                assert shp == ALL.shape, (shp, ALL.shape)
+                if H0q is None:
+                    H0f, H0q = boot_hists(pp, 1, list(range(shp[1])),
+                                          identity=True)
+                A0 = strata_from_hist(H0q, mats, shp)[0]
+                del mats
+                d = float(np.max(np.abs(A0 - ALL)))
+                dmax = max(dmax, d)
+                c0 = {}
+                for t, cb in cubes.items():
+                    if t in lpps:
+                        c0[t] = cubes_from_hist(H0f, *lpp_matrix(lpps[t]))[0]
+                        assert c0[t].shape == cb.shape, (t, c0[t].shape,
+                                                         cb.shape)
+                        df = float(np.max(np.abs(c0[t] - cb)))
+                        dfull = df if dfull is None else max(dfull, df)
+                    else:
+                        assert not rot_on(), \
+                            f'rule {t} has no lpp: cannot rebuild under T3_ROT'
+                        c0[t] = cb
+                        notes.append(f'{opt} {law} {seed} rule {t}: stored '
+                                     f'cube kept (no log-probabilities)')
+                tables[(opt, law, seed)] = (A0, gS, LNPI, c0, gF, lpps, fpm)
+    return tables, dmax, dfull, notes
 
 # ------------------------------------------------------------- mocks
 # Registration Section 11 (PREREG-DR4-T3T4.md) and
@@ -1518,12 +1588,34 @@ def gates():
     return res
 
 # -------------------------------------------------------------- main
+def letters_report(cfg, tables=None):
+    """the printed body of mode letters (stored tables), or of mode
+    rebuild (tables from rebuild_tables)"""
+    P('per k: a_S (posterior mean) D0 X05 X01 | a_1 a_2 a_3 | per rule '
+      'a_F (mean) X01_F | grid-top flag | f_pm top-node mass (max over '
+      'the fits of k)')
+    let, holds, per_k, edge = run_letters(cfg, tables=tables)
+    P('')
+    for L in LETTERS:
+        P(f"  {L:<16} conjunction over every k: "
+          f"{'holds' if holds[L][0] else 'fails'}")
+    explain(per_k)
+    if edge:
+        P(f"EDGE RULE (Section 5): f_pm top-node mass > 0.5 in "
+          f"{len(edge)} extended-grid configurations (max "
+          f"{max(m for _, m in edge):.3f}): the grid must be extended "
+          f"(x1.4) before any letter is read; the letter below is NOT "
+          f"readable as final")
+    P(f"LETTER (data, before bootstrap and power-gate vetoes)"
+      f"{DESC_TAG if cfg.get('descriptive') else ''}: {let}")
+    P(fpm_switch_line())
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('mode', choices=('gates', 'letters', 'bootstrap',
-                                     'mocks'))
+                                     'mocks', 'rebuild'))
     ap.add_argument('--config')
-    ap.add_argument('--nboot', type=int, default=NBOOT)
+    ap.add_argument('--nboot', type=int, default=None)   # NBOOT when absent
     ap.add_argument('--nmock', type=int, default=NMOCK)
     a = ap.parse_args()
     if a.mode == 'gates':
@@ -1533,7 +1625,16 @@ def main():
     else:
         cfg = EDR3_CFG if a.mode == 'letters' else \
             json.load(io.open(IDENTITY_CFG, encoding='utf-8'))
-    open_out(f"data/dr4_t3_read_{cfg['tag']}_{a.mode}.txt")
+    # the stored tables were made without T3_ROT: with the switch on only
+    # `rebuild` is consistent (its tables come from the loaded histogram)
+    assert a.mode == 'rebuild' or not rot_on(), \
+        'T3_ROT is set: only the rebuild mode reads corrected velocities'
+    if a.mode == 'rebuild':
+        open_out(f"data/dr4_t3_read_{cfg['tag']}_rebuild"
+                 f"{'_rot' if rot_on() else ''}"
+                 f"{'_boot' if a.nboot is not None else ''}.txt")
+    else:
+        open_out(f"data/dr4_t3_read_{cfg['tag']}_{a.mode}.txt")
     if cfg.get('dry_run') and a.mode == 'mocks':
         P(f"DRY RUN: {cfg['dry_run']}")
     P(f"DR4 Test 3 reader, mode {a.mode}, tag {cfg['tag']}, "
@@ -1543,26 +1644,30 @@ def main():
         # dated addition of 2026-12-08 to PREREG-DR4-T3T4.md, A3 (c)
         P(f"DESCRIPTIVE READ: {cfg['descriptive']}")
     if a.mode == 'letters':
-        P('per k: a_S (posterior mean) D0 X05 X01 | a_1 a_2 a_3 | per rule '
-          'a_F (mean) X01_F | grid-top flag | f_pm top-node mass (max over '
-          'the fits of k)')
-        let, holds, per_k, edge = run_letters(cfg)
-        P('')
-        for L in LETTERS:
-            P(f"  {L:<16} conjunction over every k: "
-              f"{'holds' if holds[L][0] else 'fails'}")
-        explain(per_k)
-        if edge:
-            P(f"EDGE RULE (Section 5): f_pm top-node mass > 0.5 in "
-              f"{len(edge)} extended-grid configurations (max "
-              f"{max(m for _, m in edge):.3f}): the grid must be extended "
-              f"(x1.4) before any letter is read; the letter below is NOT "
-              f"readable as final")
-        P(f"LETTER (data, before bootstrap and power-gate vetoes)"
-          f"{DESC_TAG if cfg.get('descriptive') else ''}: {let}")
-        P(fpm_switch_line())
+        letters_report(cfg)
+    elif a.mode == 'rebuild':
+        t0 = time.time()
+        tables, dmax, dfull, notes = rebuild_tables(cfg)
+        P(f"REBUILT from the loader's histogram and the stored cell "
+          f"probabilities; T3_ROT={rot_state()}; largest difference between "
+          f"rebuilt and stored strata tables: {dmax:.3e}")
+        if dfull is not None:
+            P(f"  (full-sample cubes rebuilt as well; largest difference to "
+              f"the stored cubes: {dfull:.3e})")
+        for s in notes:
+            P(f"  NOTE: {s}")
+        if not rot_on():
+            assert dmax <= 1e-9, 'rebuilt strata tables differ from stored'
+            assert dfull is None or dfull <= 1e-9, \
+                'rebuilt full-sample cubes differ from stored'
+        letters_report(cfg, tables)
+        P(f"rebuild and letters read in {time.time()-t0:.0f} s")
+        if a.nboot is not None:
+            P('')
+            run_bootstrap(cfg, a.nboot, tables,
+                          strict=not rot_on())
     elif a.mode == 'bootstrap':
-        run_bootstrap(cfg, a.nboot)
+        run_bootstrap(cfg, NBOOT if a.nboot is None else a.nboot)
     else:
         run_mocks(cfg, a.nmock)
 

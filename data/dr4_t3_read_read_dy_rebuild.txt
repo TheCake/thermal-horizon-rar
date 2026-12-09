@@ -1,0 +1,166 @@
+DR4 Test 3 reader, mode rebuild, tag read_dy, 2026-12-09 14:12:22 UTC
+config: {"tag": "read_dy", "laws": ["simple", "BE"], "seeds": [31, 101], "nodes": [0.1, 0.2, 0.35], "fcomp_grid": [0.0, 0.1, 0.2, 0.35, 0.5, 0.7], "fpm_nodes": [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5], "clean": [0, 1, 2], "rules": ["leak", "old"], "options": {"dyn": {"strata": {"tables": ["data/stage9i_tables_t3dyn_{seed}_{law}.npz#STD#A_FINE", "data/stage9j_tables_t3dyn_{seed}_{law}.npz#STDX#A_EXT"], "lpp": ["data/stage9i_lpp_t3dyn_{seed}_{law}.npy", "data/stage9j_lpp_t3dyn_{seed}_{law}.npy"]}, "full": {}}, "dy0": {"strata": {"tables": ["data/stage9i_tables_t3dy0_{seed}_{law}.npz#STD#A_FINE", "data/stage9j_tables_t3dy0_{seed}_{law}.npz#STDX#A_EXT"], "lpp": ["data/stage9i_lpp_t3dy0_{seed}_{law}.npy", "data/stage9j_lpp_t3dy0_{seed}_{law}.npy"]}, "full": {}}, "dy1": {"strata": {"tables": ["data/stage9i_tables_t3dy1_{seed}_{law}.npz#STD#A_FINE", "data/stage9j_tables_t3dy1_{seed}_{law}.npz#STDX#A_EXT"], "lpp": ["data/stage9i_lpp_t3dy1_{seed}_{law}.npy", "data/stage9j_lpp_t3dy1_{seed}_{law}.npy"]}, "full": {}}}, "note": "descriptive read on the DR4 velocities of pull B (T3_MATCH=src, T3_VEL=pull): clean-strata tables dyn, dy0, dy1 (rho nested, 0, 1) from calcs/stage9i_finealpha.py and calcs/stage9j_stdext.py; per-pair cells for the bootstrap from t3_load('dr4', 'table') (env T3_PULLDIR); keys as calcs/dr4_t3_cfg_gates.json without the mock-only keys generate, truth_fpm, truth_from; full-sample cubes not yet made (Section 7: afterwards); f_pm grid extended under the edge rule of Section 5 by 11.8 and 16.5 (calcs/dr4_t3_spec_D.md, addition of 2026-12-08)", "source": "dr4", "descriptive": "dated addition of 2026-12-08 to PREREG-DR4-T3T4.md: Test 3 has stopped under its lost-pair rule and contributes 0; this is the descriptive read on the pairs matched through gaia_source (T3_MATCH=src); no letter fires and no credence moves"}
+DESCRIPTIVE READ: dated addition of 2026-12-08 to PREREG-DR4-T3T4.md: Test 3 has stopped under its lost-pair rule and contributes 0; this is the descriptive read on the pairs matched through gaia_source (T3_MATCH=src); no letter fires and no credence moves
+REBUILT from the loader's histogram and the stored cell probabilities; T3_ROT=unset; largest difference between rebuilt and stored strata tables: 1.637e-11
+per k: a_S (posterior mean) D0 X05 X01 | a_1 a_2 a_3 | per rule a_F (mean) X01_F | grid-top flag | f_pm top-node mass (max over the fits of k)
+  [simple  31 | node 0.10 | ext    | dyn] a_S 0.00 (0.00) D0 +0.00 X05 +18.53 X01 +4.93 | a_1 0.00 (0.03) a_2 0.50 (0.34) a_3 0.00 (0.08) | top no | f_pm top mass max 0.736
+  [simple  31 | node 0.10 | env1.5 | dyn] a_S 0.20 (0.20) D0 +3.74 X05 +13.62 X01 +0.00 | a_1 0.20 (0.10) a_2 0.50 (0.46) a_3 0.20 (0.31) | top no | f_pm top mass max 0.727
+  [simple  31 | node 0.10 | env1.8 | dyn] a_S 0.20 (0.19) D0 +3.49 X05 +13.02 X01 +0.00 | a_1 0.20 (0.10) a_2 0.50 (0.48) a_3 0.20 (0.30) | top no | f_pm top mass max 0.655
+  [simple  31 | node 0.20 | ext    | dyn] a_S 0.00 (0.00) D0 +0.00 X05 +31.52 X01 +7.53 | a_1 0.00 (0.05) a_2 0.00 (0.00) a_3 0.00 (0.01) | top no | f_pm top mass max 0.485
+  [simple  31 | node 0.20 | env1.5 | dyn] a_S 0.00 (0.00) D0 +0.00 X05 +25.85 X01 +5.16 | a_1 0.10 (0.08) a_2 0.00 (0.05) a_3 0.00 (0.03) | top no | f_pm top mass max 0.746
+  [simple  31 | node 0.20 | env1.8 | dyn] a_S 0.00 (0.00) D0 +0.00 X05 +24.91 X01 +5.47 | a_1 0.10 (0.08) a_2 0.00 (0.02) a_3 0.00 (0.04) | top no | f_pm top mass max 0.698
+  [simple  31 | node 0.35 | ext    | dyn] a_S 0.00 (0.00) D0 +0.00 X05 +54.98 X01 +8.83 | a_1 0.10 (0.08) a_2 0.00 (0.00) a_3 0.00 (0.01) | top no | f_pm top mass max 0.001
+  [simple  31 | node 0.35 | env1.5 | dyn] a_S 0.00 (0.00) D0 +0.00 X05 +51.90 X01 +6.64 | a_1 0.10 (0.10) a_2 0.00 (0.00) a_3 0.00 (0.01) | top no | f_pm top mass max 0.906
+  [simple  31 | node 0.35 | env1.8 | dyn] a_S 0.00 (0.00) D0 +0.00 X05 +50.81 X01 +7.75 | a_1 0.10 (0.09) a_2 0.00 (0.00) a_3 0.00 (0.01) | top no | f_pm top mass max 0.672
+  [simple  31 | node 0.10 | ext     | dyn] posterior mean f_pm, clean quartiles: Q1 4.27 Q2 5.02 Q3 13.77 | mean 7.69
+  [simple  31 | node 0.20 | ext     | dyn] posterior mean f_pm, clean quartiles: Q1 6.22 Q2 2.94 Q3 13.83 | mean 7.67
+  [simple  31 | node 0.35 | ext     | dyn] posterior mean f_pm, clean quartiles: Q1 4.80 Q2 2.42 Q3 3.80 | mean 3.67
+  [simple 101 | node 0.10 | ext    | dyn] a_S 0.20 (0.11) D0 +0.09 X05 +21.45 X01 +0.00 | a_1 0.00 (0.06) a_2 0.40 (0.40) a_3 0.00 (0.10) | top no | f_pm top mass max 0.689
+  [simple 101 | node 0.10 | env1.5 | dyn] a_S 0.20 (0.20) D0 +6.22 X05 +23.43 X01 +0.00 | a_1 0.00 (0.02) a_2 0.40 (0.37) a_3 0.20 (0.20) | top no | f_pm top mass max 0.549
+  [simple 101 | node 0.10 | env1.8 | dyn] a_S 0.20 (0.20) D0 +6.47 X05 +22.82 X01 +0.00 | a_1 0.00 (0.02) a_2 0.40 (0.38) a_3 0.20 (0.20) | top no | f_pm top mass max 0.383
+  [simple 101 | node 0.20 | ext    | dyn] a_S 0.00 (0.00) D0 +0.00 X05 +38.41 X01 +6.44 | a_1 0.00 (0.02) a_2 0.20 (0.11) a_3 0.20 (0.11) | top no | f_pm top mass max 0.130
+  [simple 101 | node 0.20 | env1.5 | dyn] a_S 0.00 (0.00) D0 +0.00 X05 +39.36 X01 +8.40 | a_1 0.00 (0.01) a_2 0.20 (0.17) a_3 0.10 (0.10) | top no | f_pm top mass max 0.613
+  [simple 101 | node 0.20 | env1.8 | dyn] a_S 0.00 (0.00) D0 +0.00 X05 +37.69 X01 +7.84 | a_1 0.00 (0.01) a_2 0.20 (0.16) a_3 0.10 (0.10) | top no | f_pm top mass max 0.330
+  [simple 101 | node 0.35 | ext    | dyn] a_S 0.00 (0.00) D0 +0.00 X05 +62.49 X01 +12.62 | a_1 0.00 (0.00) a_2 0.00 (0.01) a_3 0.00 (0.02) | top no | f_pm top mass max 0.001
+  [simple 101 | node 0.35 | env1.5 | dyn] a_S 0.00 (0.00) D0 +0.00 X05 +64.51 X01 +12.70 | a_1 0.00 (0.00) a_2 0.00 (0.01) a_3 0.00 (0.01) | top no | f_pm top mass max 0.516
+  [simple 101 | node 0.35 | env1.8 | dyn] a_S 0.00 (0.00) D0 +0.00 X05 +63.10 X01 +13.07 | a_1 0.00 (0.00) a_2 0.00 (0.01) a_3 0.00 (0.01) | top no | f_pm top mass max 0.654
+  [simple 101 | node 0.10 | ext     | dyn] posterior mean f_pm, clean quartiles: Q1 4.22 Q2 3.70 Q3 14.05 | mean 7.33
+  [simple 101 | node 0.20 | ext     | dyn] posterior mean f_pm, clean quartiles: Q1 2.61 Q2 3.76 Q3 7.13 | mean 4.50
+  [simple 101 | node 0.35 | ext     | dyn] posterior mean f_pm, clean quartiles: Q1 3.13 Q2 1.71 Q3 2.95 | mean 2.59
+  [BE      31 | node 0.10 | ext    | dyn] a_S 0.00 (0.00) D0 +0.00 X05 +21.22 X01 +5.01 | a_1 0.00 (0.05) a_2 0.00 (0.25) a_3 0.00 (0.11) | top no | f_pm top mass max 0.619
+  [BE      31 | node 0.10 | env1.5 | dyn] a_S 0.20 (0.16) D0 +1.37 X05 +15.01 X01 +0.00 | a_1 0.10 (0.10) a_2 0.20 (0.26) a_3 0.90 (0.52) | top no | f_pm top mass max 0.561
+  [BE      31 | node 0.10 | env1.8 | dyn] a_S 0.20 (0.16) D0 +1.34 X05 +15.65 X01 +0.00 | a_1 0.10 (0.10) a_2 0.20 (0.25) a_3 0.90 (0.52) | top no | f_pm top mass max 0.533
+  [BE      31 | node 0.20 | ext    | dyn] a_S 0.00 (0.02) D0 +0.00 X05 +28.55 X01 +1.54 | a_1 0.10 (0.10) a_2 0.00 (0.02) a_3 0.00 (0.00) | top no | f_pm top mass max 0.421
+  [BE      31 | node 0.20 | env1.5 | dyn] a_S 0.00 (0.04) D0 +0.00 X05 +28.19 X01 +0.36 | a_1 0.10 (0.09) a_2 0.10 (0.09) a_3 0.00 (0.01) | top no | f_pm top mass max 0.544
+  [BE      31 | node 0.20 | env1.8 | dyn] a_S 0.00 (0.02) D0 +0.00 X05 +28.28 X01 +1.71 | a_1 0.10 (0.09) a_2 0.10 (0.06) a_3 0.00 (0.01) | top no | f_pm top mass max 0.525
+  [BE      31 | node 0.35 | ext    | dyn] a_S 0.10 (0.07) D0 +0.65 X05 +47.41 X01 +0.00 | a_1 0.10 (0.09) a_2 0.00 (0.01) a_3 0.10 (0.06) | top no | f_pm top mass max 0.000
+  [BE      31 | node 0.35 | env1.5 | dyn] a_S 0.10 (0.06) D0 +0.38 X05 +47.17 X01 +0.00 | a_1 0.10 (0.09) a_2 0.00 (0.04) a_3 0.00 (0.02) | top no | f_pm top mass max 0.664
+  [BE      31 | node 0.35 | env1.8 | dyn] a_S 0.00 (0.03) D0 +0.00 X05 +46.25 X01 +1.02 | a_1 0.10 (0.08) a_2 0.00 (0.02) a_3 0.00 (0.03) | top no | f_pm top mass max 0.563
+  [BE      31 | node 0.10 | ext     | dyn] posterior mean f_pm, clean quartiles: Q1 4.26 Q2 5.02 Q3 13.77 | mean 7.68
+  [BE      31 | node 0.20 | ext     | dyn] posterior mean f_pm, clean quartiles: Q1 5.78 Q2 2.76 Q3 12.71 | mean 7.08
+  [BE      31 | node 0.35 | ext     | dyn] posterior mean f_pm, clean quartiles: Q1 3.67 Q2 2.11 Q3 4.12 | mean 3.30
+  [BE     101 | node 0.10 | ext    | dyn] a_S 0.20 (0.19) D0 +2.81 X05 +13.17 X01 +0.00 | a_1 0.20 (0.13) a_2 0.20 (0.30) a_3 0.20 (0.13) | top no | f_pm top mass max 0.892
+  [BE     101 | node 0.10 | env1.5 | dyn] a_S 0.20 (0.20) D0 +8.41 X05 +13.84 X01 +0.00 | a_1 0.20 (0.12) a_2 0.20 (0.28) a_3 0.20 (0.24) | top no | f_pm top mass max 0.487
+  [BE     101 | node 0.10 | env1.8 | dyn] a_S 0.20 (0.20) D0 +8.22 X05 +13.29 X01 +0.00 | a_1 0.20 (0.13) a_2 0.20 (0.29) a_3 0.20 (0.25) | top no | f_pm top mass max 0.302
+  [BE     101 | node 0.20 | ext    | dyn] a_S 0.00 (0.00) D0 +0.00 X05 +23.12 X01 +4.38 | a_1 0.00 (0.04) a_2 0.00 (0.05) a_3 0.00 (0.10) | top no | f_pm top mass max 0.157
+  [BE     101 | node 0.20 | env1.5 | dyn] a_S 0.00 (0.03) D0 +0.00 X05 +24.19 X01 +1.87 | a_1 0.00 (0.04) a_2 0.00 (0.09) a_3 0.20 (0.17) | top no | f_pm top mass max 0.606
+  [BE     101 | node 0.20 | env1.8 | dyn] a_S 0.00 (0.02) D0 +0.00 X05 +23.59 X01 +2.02 | a_1 0.00 (0.04) a_2 0.00 (0.09) a_3 0.20 (0.17) | top no | f_pm top mass max 0.315
+  [BE     101 | node 0.35 | ext    | dyn] a_S 0.00 (0.00) D0 +0.00 X05 +40.06 X01 +12.58 | a_1 0.00 (0.00) a_2 0.00 (0.00) a_3 0.00 (0.05) | top no | f_pm top mass max 0.001
+  [BE     101 | node 0.35 | env1.5 | dyn] a_S 0.00 (0.00) D0 +0.00 X05 +39.61 X01 +13.71 | a_1 0.00 (0.00) a_2 0.00 (0.00) a_3 0.00 (0.05) | top no | f_pm top mass max 0.492
+  [BE     101 | node 0.35 | env1.8 | dyn] a_S 0.00 (0.00) D0 +0.00 X05 +39.67 X01 +13.23 | a_1 0.00 (0.00) a_2 0.00 (0.00) a_3 0.00 (0.06) | top no | f_pm top mass max 0.654
+  [BE     101 | node 0.10 | ext     | dyn] posterior mean f_pm, clean quartiles: Q1 2.32 Q2 2.37 Q3 15.09 | mean 6.59
+  [BE     101 | node 0.20 | ext     | dyn] posterior mean f_pm, clean quartiles: Q1 2.60 Q2 3.75 Q3 7.08 | mean 4.47
+  [BE     101 | node 0.35 | ext     | dyn] posterior mean f_pm, clean quartiles: Q1 3.13 Q2 1.71 Q3 2.95 | mean 2.59
+  [simple  31 | node 0.10 | ext    | dy0] a_S 0.00 (0.01) D0 +0.00 X05 +18.31 X01 +2.80 | a_1 0.10 (0.10) a_2 0.50 (0.33) a_3 0.00 (0.11) | top no | f_pm top mass max 0.874
+  [simple  31 | node 0.10 | env1.5 | dy0] a_S 0.00 (0.00) D0 +0.00 X05 +16.24 X01 +6.16 | a_1 0.10 (0.07) a_2 0.00 (0.25) a_3 0.40 (0.40) | top no | f_pm top mass max 0.594
+  [simple  31 | node 0.10 | env1.8 | dy0] a_S 0.00 (0.00) D0 +0.00 X05 +14.47 X01 +6.03 | a_1 0.10 (0.07) a_2 0.50 (0.30) a_3 0.80 (0.43) | top no | f_pm top mass max 0.392
+  [simple  31 | node 0.20 | ext    | dy0] a_S 0.00 (0.01) D0 +0.00 X05 +29.29 X01 +2.36 | a_1 0.10 (0.10) a_2 0.00 (0.01) a_3 0.00 (0.03) | top no | f_pm top mass max 0.396
+  [simple  31 | node 0.20 | env1.5 | dy0] a_S 0.00 (0.00) D0 +0.00 X05 +28.88 X01 +7.13 | a_1 0.10 (0.09) a_2 0.00 (0.01) a_3 0.00 (0.04) | top no | f_pm top mass max 0.837
+  [simple  31 | node 0.20 | env1.8 | dy0] a_S 0.00 (0.00) D0 +0.00 X05 +27.56 X01 +7.09 | a_1 0.10 (0.09) a_2 0.00 (0.01) a_3 0.00 (0.05) | top no | f_pm top mass max 0.411
+  [simple  31 | node 0.35 | ext    | dy0] a_S 0.00 (0.00) D0 +0.00 X05 +55.15 X01 +6.09 | a_1 0.10 (0.09) a_2 0.00 (0.00) a_3 0.00 (0.00) | top no | f_pm top mass max 0.000
+  [simple  31 | node 0.35 | env1.5 | dy0] a_S 0.00 (0.00) D0 +0.00 X05 +55.08 X01 +7.40 | a_1 0.10 (0.10) a_2 0.00 (0.00) a_3 0.00 (0.00) | top no | f_pm top mass max 0.723
+  [simple  31 | node 0.35 | env1.8 | dy0] a_S 0.00 (0.00) D0 +0.00 X05 +53.95 X01 +7.62 | a_1 0.10 (0.10) a_2 0.00 (0.00) a_3 0.00 (0.00) | top no | f_pm top mass max 0.388
+  [simple  31 | node 0.10 | ext     | dy0] posterior mean f_pm, clean quartiles: Q1 6.59 Q2 2.86 Q3 15.89 | mean 8.45
+  [simple  31 | node 0.20 | ext     | dy0] posterior mean f_pm, clean quartiles: Q1 4.72 Q2 3.17 Q3 12.88 | mean 6.92
+  [simple  31 | node 0.35 | ext     | dy0] posterior mean f_pm, clean quartiles: Q1 2.41 Q2 2.25 Q3 3.16 | mean 2.61
+  [simple 101 | node 0.10 | ext    | dy0] a_S 0.00 (0.00) D0 +0.00 X05 +28.03 X01 +5.60 | a_1 0.00 (0.02) a_2 0.40 (0.35) a_3 0.00 (0.04) | top no | f_pm top mass max 0.871
+  [simple 101 | node 0.10 | env1.5 | dy0] a_S 0.20 (0.11) D0 +0.12 X05 +23.17 X01 +0.00 | a_1 0.00 (0.01) a_2 0.40 (0.36) a_3 0.20 (0.22) | top no | f_pm top mass max 0.621
+  [simple 101 | node 0.10 | env1.8 | dy0] a_S 0.20 (0.10) D0 +0.09 X05 +24.31 X01 +0.00 | a_1 0.00 (0.01) a_2 0.40 (0.33) a_3 0.20 (0.22) | top no | f_pm top mass max 0.595
+  [simple 101 | node 0.20 | ext    | dy0] a_S 0.00 (0.00) D0 +0.00 X05 +41.57 X01 +6.27 | a_1 0.00 (0.00) a_2 0.00 (0.10) a_3 0.00 (0.06) | top no | f_pm top mass max 0.384
+  [simple 101 | node 0.20 | env1.5 | dy0] a_S 0.00 (0.00) D0 +0.00 X05 +44.22 X01 +12.45 | a_1 0.00 (0.00) a_2 0.20 (0.11) a_3 0.20 (0.17) | top no | f_pm top mass max 0.673
+  [simple 101 | node 0.20 | env1.8 | dy0] a_S 0.00 (0.00) D0 +0.00 X05 +43.02 X01 +13.18 | a_1 0.00 (0.00) a_2 0.20 (0.10) a_3 0.20 (0.16) | top no | f_pm top mass max 0.605
+  [simple 101 | node 0.35 | ext    | dy0] a_S 0.00 (0.00) D0 +0.00 X05 +60.31 X01 +10.91 | a_1 0.00 (0.00) a_2 0.00 (0.01) a_3 0.00 (0.03) | top no | f_pm top mass max 0.004
+  [simple 101 | node 0.35 | env1.5 | dy0] a_S 0.00 (0.00) D0 +0.00 X05 +64.19 X01 +10.13 | a_1 0.00 (0.00) a_2 0.00 (0.01) a_3 0.00 (0.03) | top no | f_pm top mass max 0.557
+  [simple 101 | node 0.35 | env1.8 | dy0] a_S 0.00 (0.00) D0 +0.00 X05 +61.68 X01 +9.59 | a_1 0.00 (0.00) a_2 0.00 (0.02) a_3 0.00 (0.04) | top no | f_pm top mass max 0.430
+  [simple 101 | node 0.10 | ext     | dy0] posterior mean f_pm, clean quartiles: Q1 2.54 Q2 2.80 Q3 15.84 | mean 7.06
+  [simple 101 | node 0.20 | ext     | dy0] posterior mean f_pm, clean quartiles: Q1 2.38 Q2 1.98 Q3 11.56 | mean 5.31
+  [simple 101 | node 0.35 | ext     | dy0] posterior mean f_pm, clean quartiles: Q1 4.66 Q2 1.88 Q3 3.58 | mean 3.38
+  [BE      31 | node 0.10 | ext    | dy0] a_S 0.00 (0.01) D0 +0.00 X05 +16.44 X01 +3.18 | a_1 0.20 (0.16) a_2 0.50 (0.38) a_3 0.00 (0.05) | top no | f_pm top mass max 0.873
+  [BE      31 | node 0.10 | env1.5 | dy0] a_S 0.00 (0.01) D0 +0.00 X05 +12.53 X01 +3.03 | a_1 0.00 (0.12) a_2 0.50 (0.34) a_3 0.00 (0.46) | top no | f_pm top mass max 0.573
+  [BE      31 | node 0.10 | env1.8 | dy0] a_S 0.00 (0.02) D0 +0.00 X05 +12.40 X01 +2.53 | a_1 0.00 (0.12) a_2 0.50 (0.37) a_3 0.90 (0.48) | top no | f_pm top mass max 0.373
+  [BE      31 | node 0.20 | ext    | dy0] a_S 0.10 (0.07) D0 +0.97 X05 +23.19 X01 +0.00 | a_1 0.10 (0.10) a_2 0.00 (0.04) a_3 0.00 (0.02) | top no | f_pm top mass max 0.465
+  [BE      31 | node 0.20 | env1.5 | dy0] a_S 0.00 (0.01) D0 +0.00 X05 +25.53 X01 +1.98 | a_1 0.10 (0.11) a_2 0.00 (0.05) a_3 0.00 (0.07) | top no | f_pm top mass max 0.793
+  [BE      31 | node 0.20 | env1.8 | dy0] a_S 0.00 (0.02) D0 +0.00 X05 +23.09 X01 +1.38 | a_1 0.10 (0.11) a_2 0.00 (0.04) a_3 0.00 (0.07) | top no | f_pm top mass max 0.445
+  [BE      31 | node 0.35 | ext    | dy0] a_S 0.10 (0.08) D0 +1.45 X05 +43.28 X01 +0.00 | a_1 0.10 (0.10) a_2 0.00 (0.03) a_3 0.00 (0.03) | top no | f_pm top mass max 0.000
+  [BE      31 | node 0.35 | env1.5 | dy0] a_S 0.00 (0.02) D0 +0.00 X05 +44.27 X01 +1.12 | a_1 0.10 (0.09) a_2 0.00 (0.02) a_3 0.00 (0.04) | top no | f_pm top mass max 0.759
+  [BE      31 | node 0.35 | env1.8 | dy0] a_S 0.00 (0.03) D0 +0.00 X05 +42.07 X01 +0.86 | a_1 0.10 (0.09) a_2 0.00 (0.02) a_3 0.00 (0.05) | top no | f_pm top mass max 0.475
+  [BE      31 | node 0.10 | ext     | dy0] posterior mean f_pm, clean quartiles: Q1 6.49 Q2 2.74 Q3 15.89 | mean 8.37
+  [BE      31 | node 0.20 | ext     | dy0] posterior mean f_pm, clean quartiles: Q1 4.36 Q2 2.49 Q3 12.18 | mean 6.34
+  [BE      31 | node 0.35 | ext     | dy0] posterior mean f_pm, clean quartiles: Q1 3.73 Q2 2.22 Q3 3.53 | mean 3.16
+  [BE     101 | node 0.10 | ext    | dy0] a_S 0.00 (0.00) D0 +0.00 X05 +18.16 X01 +7.52 | a_1 0.00 (0.05) a_2 0.50 (0.42) a_3 0.00 (0.08) | top no | f_pm top mass max 0.920
+  [BE     101 | node 0.10 | env1.5 | dy0] a_S 0.00 (0.04) D0 +0.00 X05 +11.08 X01 +1.65 | a_1 0.00 (0.04) a_2 0.50 (0.36) a_3 0.40 (0.39) | top no | f_pm top mass max 0.588
+  [BE     101 | node 0.10 | env1.8 | dy0] a_S 0.00 (0.04) D0 +0.00 X05 +11.56 X01 +1.72 | a_1 0.00 (0.04) a_2 0.50 (0.34) a_3 0.40 (0.38) | top no | f_pm top mass max 0.453
+  [BE     101 | node 0.20 | ext    | dy0] a_S 0.00 (0.00) D0 +0.00 X05 +29.37 X01 +7.71 | a_1 0.00 (0.00) a_2 0.00 (0.09) a_3 0.00 (0.07) | top no | f_pm top mass max 0.554
+  [BE     101 | node 0.20 | env1.5 | dy0] a_S 0.00 (0.00) D0 +0.00 X05 +27.56 X01 +9.28 | a_1 0.00 (0.00) a_2 0.10 (0.08) a_3 0.00 (0.08) | top no | f_pm top mass max 0.647
+  [BE     101 | node 0.20 | env1.8 | dy0] a_S 0.00 (0.00) D0 +0.00 X05 +28.61 X01 +9.85 | a_1 0.00 (0.00) a_2 0.00 (0.06) a_3 0.00 (0.08) | top no | f_pm top mass max 0.605
+  [BE     101 | node 0.35 | ext    | dy0] a_S 0.00 (0.00) D0 +0.00 X05 +39.14 X01 +10.93 | a_1 0.00 (0.00) a_2 0.00 (0.02) a_3 0.00 (0.03) | top no | f_pm top mass max 0.004
+  [BE     101 | node 0.35 | env1.5 | dy0] a_S 0.00 (0.00) D0 +0.00 X05 +38.35 X01 +10.11 | a_1 0.00 (0.00) a_2 0.00 (0.02) a_3 0.00 (0.04) | top no | f_pm top mass max 0.569
+  [BE     101 | node 0.35 | env1.8 | dy0] a_S 0.00 (0.00) D0 +0.00 X05 +38.26 X01 +9.79 | a_1 0.00 (0.00) a_2 0.00 (0.02) a_3 0.00 (0.04) | top no | f_pm top mass max 0.387
+  [BE     101 | node 0.10 | ext     | dy0] posterior mean f_pm, clean quartiles: Q1 2.52 Q2 2.79 Q3 15.84 | mean 7.05
+  [BE     101 | node 0.20 | ext     | dy0] posterior mean f_pm, clean quartiles: Q1 2.37 Q2 1.98 Q3 11.55 | mean 5.30
+  [BE     101 | node 0.35 | ext     | dy0] posterior mean f_pm, clean quartiles: Q1 4.66 Q2 1.88 Q3 3.58 | mean 3.38
+  [simple  31 | node 0.10 | ext    | dy1] a_S 0.00 (0.00) D0 +0.00 X05 +20.02 X01 +3.73 | a_1 0.10 (0.08) a_2 0.00 (0.08) a_3 0.00 (0.08) | top no | f_pm top mass max 0.618
+  [simple  31 | node 0.10 | env1.5 | dy1] a_S 0.00 (0.00) D0 +0.00 X05 +17.19 X01 +4.12 | a_1 0.00 (0.06) a_2 0.00 (0.20) a_3 0.50 (0.43) | top no | f_pm top mass max 0.723
+  [simple  31 | node 0.10 | env1.8 | dy1] a_S 0.00 (0.00) D0 +0.00 X05 +17.77 X01 +5.05 | a_1 0.00 (0.05) a_2 0.00 (0.19) a_3 0.50 (0.44) | top no | f_pm top mass max 0.636
+  [simple  31 | node 0.20 | ext    | dy1] a_S 0.00 (0.00) D0 +0.00 X05 +33.50 X01 +4.98 | a_1 0.10 (0.06) a_2 0.00 (0.00) a_3 0.00 (0.04) | top no | f_pm top mass max 0.440
+  [simple  31 | node 0.20 | env1.5 | dy1] a_S 0.00 (0.00) D0 +0.00 X05 +30.93 X01 +8.67 | a_1 0.10 (0.05) a_2 0.00 (0.03) a_3 0.00 (0.05) | top no | f_pm top mass max 0.745
+  [simple  31 | node 0.20 | env1.8 | dy1] a_S 0.00 (0.00) D0 +0.00 X05 +31.47 X01 +8.70 | a_1 0.00 (0.04) a_2 0.00 (0.03) a_3 0.00 (0.05) | top no | f_pm top mass max 0.529
+  [simple  31 | node 0.35 | ext    | dy1] a_S 0.00 (0.00) D0 +0.00 X05 +59.04 X01 +7.35 | a_1 0.10 (0.08) a_2 0.00 (0.00) a_3 0.00 (0.03) | top no | f_pm top mass max 0.000
+  [simple  31 | node 0.35 | env1.5 | dy1] a_S 0.00 (0.00) D0 +0.00 X05 +53.31 X01 +5.96 | a_1 0.10 (0.08) a_2 0.00 (0.00) a_3 0.00 (0.04) | top no | f_pm top mass max 0.822
+  [simple  31 | node 0.35 | env1.8 | dy1] a_S 0.00 (0.00) D0 +0.00 X05 +53.70 X01 +4.94 | a_1 0.10 (0.08) a_2 0.00 (0.00) a_3 0.00 (0.04) | top no | f_pm top mass max 0.494
+  [simple  31 | node 0.10 | ext     | dy1] posterior mean f_pm, clean quartiles: Q1 2.49 Q2 4.88 Q3 13.97 | mean 7.11
+  [simple  31 | node 0.20 | ext     | dy1] posterior mean f_pm, clean quartiles: Q1 5.10 Q2 3.61 Q3 11.69 | mean 6.80
+  [simple  31 | node 0.35 | ext     | dy1] posterior mean f_pm, clean quartiles: Q1 4.47 Q2 2.57 Q3 4.80 | mean 3.95
+  [simple 101 | node 0.10 | ext    | dy1] a_S 0.10 (0.11) D0 +5.38 X05 +25.91 X01 +0.00 | a_1 0.10 (0.11) a_2 0.40 (0.33) a_3 0.30 (0.23) | top no | f_pm top mass max 0.875
+  [simple 101 | node 0.10 | env1.5 | dy1] a_S 0.10 (0.10) D0 +8.22 X05 +26.90 X01 +0.00 | a_1 0.10 (0.09) a_2 0.40 (0.33) a_3 0.10 (0.28) | top no | f_pm top mass max 0.573
+  [simple 101 | node 0.10 | env1.8 | dy1] a_S 0.10 (0.10) D0 +7.08 X05 +25.10 X01 +0.00 | a_1 0.10 (0.08) a_2 0.40 (0.33) a_3 0.10 (0.27) | top no | f_pm top mass max 0.342
+  [simple 101 | node 0.20 | ext    | dy1] a_S 0.00 (0.04) D0 +0.00 X05 +33.87 X01 +0.61 | a_1 0.00 (0.01) a_2 0.00 (0.18) a_3 0.20 (0.17) | top no | f_pm top mass max 0.233
+  [simple 101 | node 0.20 | env1.5 | dy1] a_S 0.10 (0.10) D0 +3.83 X05 +35.83 X01 +0.00 | a_1 0.00 (0.01) a_2 0.40 (0.27) a_3 0.10 (0.13) | top no | f_pm top mass max 0.740
+  [simple 101 | node 0.20 | env1.8 | dy1] a_S 0.10 (0.09) D0 +2.71 X05 +33.35 X01 +0.00 | a_1 0.00 (0.01) a_2 0.40 (0.23) a_3 0.10 (0.13) | top no | f_pm top mass max 0.346
+  [simple 101 | node 0.35 | ext    | dy1] a_S 0.00 (0.00) D0 +0.00 X05 +60.18 X01 +12.69 | a_1 0.00 (0.00) a_2 0.00 (0.00) a_3 0.00 (0.02) | top no | f_pm top mass max 0.000
+  [simple 101 | node 0.35 | env1.5 | dy1] a_S 0.00 (0.00) D0 +0.00 X05 +62.38 X01 +11.25 | a_1 0.00 (0.00) a_2 0.00 (0.00) a_3 0.00 (0.01) | top no | f_pm top mass max 0.900
+  [simple 101 | node 0.35 | env1.8 | dy1] a_S 0.00 (0.00) D0 +0.00 X05 +59.49 X01 +10.71 | a_1 0.00 (0.00) a_2 0.00 (0.00) a_3 0.00 (0.01) | top no | f_pm top mass max 0.413
+  [simple 101 | node 0.10 | ext     | dy1] posterior mean f_pm, clean quartiles: Q1 2.36 Q2 1.86 Q3 15.66 | mean 6.63
+  [simple 101 | node 0.20 | ext     | dy1] posterior mean f_pm, clean quartiles: Q1 3.39 Q2 2.24 Q3 9.06 | mean 4.90
+  [simple 101 | node 0.35 | ext     | dy1] posterior mean f_pm, clean quartiles: Q1 3.03 Q2 2.14 Q3 3.19 | mean 2.79
+  [BE      31 | node 0.10 | ext    | dy1] a_S 0.00 (0.04) D0 +0.00 X05 +17.71 X01 +1.34 | a_1 0.10 (0.10) a_2 0.00 (0.14) a_3 0.00 (0.14) | top no | f_pm top mass max 0.489
+  [BE      31 | node 0.10 | env1.5 | dy1] a_S 0.00 (0.05) D0 +0.00 X05 +19.01 X01 +0.78 | a_1 0.10 (0.10) a_2 0.30 (0.27) a_3 0.40 (0.36) | top no | f_pm top mass max 0.664
+  [BE      31 | node 0.10 | env1.8 | dy1] a_S 0.00 (0.04) D0 +0.00 X05 +19.22 X01 +0.97 | a_1 0.10 (0.09) a_2 0.30 (0.29) a_3 0.40 (0.36) | top no | f_pm top mass max 0.589
+  [BE      31 | node 0.20 | ext    | dy1] a_S 0.10 (0.09) D0 +2.28 X05 +25.58 X01 +0.00 | a_1 0.10 (0.10) a_2 0.00 (0.02) a_3 0.10 (0.11) | top no | f_pm top mass max 0.077
+  [BE      31 | node 0.20 | env1.5 | dy1] a_S 0.00 (0.04) D0 +0.00 X05 +26.09 X01 +0.59 | a_1 0.10 (0.10) a_2 0.10 (0.08) a_3 0.00 (0.05) | top no | f_pm top mass max 0.704
+  [BE      31 | node 0.20 | env1.8 | dy1] a_S 0.00 (0.03) D0 +0.00 X05 +24.97 X01 +0.76 | a_1 0.10 (0.09) a_2 0.10 (0.09) a_3 0.00 (0.05) | top no | f_pm top mass max 0.495
+  [BE      31 | node 0.35 | ext    | dy1] a_S 0.00 (0.00) D0 +0.00 X05 +42.59 X01 +3.71 | a_1 0.10 (0.07) a_2 0.00 (0.00) a_3 0.00 (0.06) | top no | f_pm top mass max 0.000
+  [BE      31 | node 0.35 | env1.5 | dy1] a_S 0.00 (0.03) D0 +0.00 X05 +41.41 X01 +1.03 | a_1 0.10 (0.06) a_2 0.00 (0.05) a_3 0.00 (0.04) | top no | f_pm top mass max 0.763
+  [BE      31 | node 0.35 | env1.8 | dy1] a_S 0.00 (0.02) D0 +0.00 X05 +39.84 X01 +1.60 | a_1 0.00 (0.05) a_2 0.00 (0.04) a_3 0.00 (0.05) | top no | f_pm top mass max 0.449
+  [BE      31 | node 0.10 | ext     | dy1] posterior mean f_pm, clean quartiles: Q1 2.58 Q2 4.40 Q3 13.80 | mean 6.93
+  [BE      31 | node 0.20 | ext     | dy1] posterior mean f_pm, clean quartiles: Q1 2.77 Q2 2.12 Q3 11.76 | mean 5.55
+  [BE      31 | node 0.35 | ext     | dy1] posterior mean f_pm, clean quartiles: Q1 4.43 Q2 2.55 Q3 4.87 | mean 3.95
+  [BE     101 | node 0.10 | ext    | dy1] a_S 0.10 (0.11) D0 +3.38 X05 +12.22 X01 +0.00 | a_1 0.10 (0.12) a_2 0.40 (0.37) a_3 0.20 (0.18) | top no | f_pm top mass max 0.799
+  [BE     101 | node 0.10 | env1.5 | dy1] a_S 0.10 (0.12) D0 +4.09 X05 +13.71 X01 +0.00 | a_1 0.10 (0.10) a_2 0.50 (0.42) a_3 0.30 (0.23) | top no | f_pm top mass max 0.717
+  [BE     101 | node 0.10 | env1.8 | dy1] a_S 0.10 (0.11) D0 +3.42 X05 +13.85 X01 +0.00 | a_1 0.10 (0.09) a_2 0.50 (0.42) a_3 0.10 (0.22) | top no | f_pm top mass max 0.542
+  [BE     101 | node 0.20 | ext    | dy1] a_S 0.00 (0.05) D0 +0.00 X05 +20.09 X01 +1.01 | a_1 0.00 (0.03) a_2 0.00 (0.17) a_3 0.20 (0.14) | top no | f_pm top mass max 0.354
+  [BE     101 | node 0.20 | env1.5 | dy1] a_S 0.00 (0.03) D0 +0.00 X05 +16.12 X01 +2.03 | a_1 0.00 (0.01) a_2 0.20 (0.24) a_3 0.20 (0.14) | top no | f_pm top mass max 0.731
+  [BE     101 | node 0.20 | env1.8 | dy1] a_S 0.00 (0.03) D0 +0.00 X05 +17.30 X01 +2.01 | a_1 0.00 (0.01) a_2 0.20 (0.21) a_3 0.20 (0.13) | top no | f_pm top mass max 0.548
+  [BE     101 | node 0.35 | ext    | dy1] a_S 0.00 (0.00) D0 +0.00 X05 +39.06 X01 +10.22 | a_1 0.00 (0.00) a_2 0.00 (0.00) a_3 0.00 (0.03) | top no | f_pm top mass max 0.000
+  [BE     101 | node 0.35 | env1.5 | dy1] a_S 0.00 (0.00) D0 +0.00 X05 +37.22 X01 +12.72 | a_1 0.00 (0.00) a_2 0.00 (0.00) a_3 0.00 (0.02) | top no | f_pm top mass max 0.900
+  [BE     101 | node 0.35 | env1.8 | dy1] a_S 0.00 (0.00) D0 +0.00 X05 +37.16 X01 +12.36 | a_1 0.00 (0.00) a_2 0.00 (0.00) a_3 0.00 (0.02) | top no | f_pm top mass max 0.413
+  [BE     101 | node 0.10 | ext     | dy1] posterior mean f_pm, clean quartiles: Q1 2.99 Q2 3.20 Q3 15.40 | mean 7.19
+  [BE     101 | node 0.20 | ext     | dy1] posterior mean f_pm, clean quartiles: Q1 4.27 Q2 2.38 Q3 11.74 | mean 6.13
+  [BE     101 | node 0.35 | ext     | dy1] posterior mean f_pm, clean quartiles: Q1 3.03 Q2 2.14 Q3 3.19 | mean 2.79
+
+  DETECTION        conjunction over every k: fails
+  NULL             conjunction over every k: fails
+  LIMIT            conjunction over every k: holds
+  SMALL-AMPLITUDE  conjunction over every k: fails
+    DETECTION: clause 'a_S>=0.5' fails in 108 k (e.g. simple 31 0.10 ext, simple 31 0.10 env1.5, simple 31 0.10 env1.8, simple 31 0.20 ext)
+    DETECTION: clause 'D0>=25' fails in 108 k (e.g. simple 31 0.10 ext, simple 31 0.10 env1.5, simple 31 0.10 env1.8, simple 31 0.20 ext)
+    DETECTION: clause 'a_1>0' fails in 54 k (e.g. simple 31 0.10 ext, simple 31 0.20 ext, simple 101 0.10 ext, simple 101 0.10 env1.5)
+    DETECTION: clause 'a_3>0' fails in 67 k (e.g. simple 31 0.10 ext, simple 31 0.20 ext, simple 31 0.20 env1.5, simple 31 0.20 env1.8)
+    DETECTION: clause 'a_2>0' fails in 64 k (e.g. simple 31 0.20 ext, simple 31 0.20 env1.5, simple 31 0.20 env1.8, simple 31 0.35 ext)
+    NULL: clause 'X01>=10' fails in 90 k (e.g. simple 31 0.10 ext, simple 31 0.10 env1.5, simple 31 0.10 env1.8, simple 31 0.20 ext)
+    LIMIT: every clause holds in every k
+    SMALL-AMPLITUDE: clause 'D0>=10' fails in 108 k (e.g. simple 31 0.10 ext, simple 31 0.10 env1.5, simple 31 0.10 env1.8, simple 31 0.20 ext)
+EDGE RULE (Section 5): f_pm top-node mass > 0.5 in 12 extended-grid configurations (max 0.920): the grid must be extended (x1.4) before any letter is read; the letter below is NOT readable as final
+LETTER (data, before bootstrap and power-gate vetoes) [descriptive: Test 3 has stopped, no letter fires]: LIMIT
+largest clean-quartile mean of posterior f_pm over the extended-grid configurations: 8.45 (k = simple 31 node 0.10 ext dy0) -> second-set reach gates apply as well: yes (threshold 5.0)
+rebuild and letters read in 20 s

@@ -1,0 +1,60 @@
+STAGE 4QB: the turn of the east/north triad between the two stars
+(EDR3 catalogue only; the radial-velocity part of the perspective
+effect is stage 4Q and already in the pipeline)
+spurious (2 minus 1) term of a co-moving pair, first order:
+  dalpha * sin(dec) * (pmdec, -pmra); exact symmetric form used
+kept pairs: 14071
+
+G1 loader vt_d (switch off) vs own naive recomputation: max |diff| 0.000e+00 -> PASS
+G2 first-order formula vs exact term: median relative difference 7.017e-07 (mark < 1e-5) -> PASS
+
+G3 slope of (relative proper motion along the predicted direction) on
+   (predicted size), through the origin; 1 = term present, 0 = absent;
+   bootstrap 68% interval, 400 resamples, seed 1 (same resamples before
+   and after)
+     6-50   kAU (GATE) pairs  1437: before +0.903 (+0.636 to +1.218), after -0.097 (-0.364 to +0.218); the 5 largest predicted terms carry 0.75 of the sum of squares
+   0.2-2    kAU (info) pairs  9950: before +9.808 (+6.963 to +12.991), after +8.808 (+5.963 to +11.991); the 5 largest predicted terms carry 0.45 of the sum of squares
+     2-6    kAU (info) pairs  2684: before +1.069 (+0.574 to +1.641), after +0.069 (-0.426 to +0.641); the 5 largest predicted terms carry 0.81 of the sum of squares
+     6-20   kAU (info) pairs  1223: before +1.008 (+0.656 to +1.435), after +0.008 (-0.344 to +0.435); the 5 largest predicted terms carry 0.79 of the sum of squares
+    20-50   kAU (info) pairs   214: before +0.535 (+0.459 to +0.936), after -0.465 (-0.541 to -0.064); the 5 largest predicted terms carry 0.88 of the sum of squares
+G3 before: interval inside [0.5, 1.5] True; after: inside [-0.5, 0.5] True -> PASS
+G4 loader T3_ROT=1 vs own corrected vt: same pairs True, max |diff| 6.661e-16 (mark <= 1e-12), rot flag True -> PASS
+
+the same without the weighting (information): ratio (relative proper motion along the predicted direction) / (predicted size), before the correction, 16% / median / 84%
+  kappa above 0.1:  230 pairs: -1.67 / +1.33 / +3.71
+  kappa above 0.2:   98 pairs: -0.90 / +0.86 / +2.86
+  kappa above 0.5:   29 pairs: +0.34 / +0.85 / +1.47
+
+threshold for 'fast' = LDR.VE[15] = 1.4417; kappa = |term| / velocity scale
+separation bin: pairs | kappa 50/84/97.5% | median vt before -> after | above threshold before -> after (left, entered)
+   0.2-2      9950 | 0.0002 0.0013 0.0068 | 0.5550 -> 0.5551 | 178 -> 178 (0, 0)
+     2-6      2684 | 0.0024 0.0119 0.0559 | 0.5815 -> 0.5820 | 101 -> 100 (2, 1)
+     6-20     1223 | 0.0104 0.0612 0.2590 | 0.5877 -> 0.5824 | 41 -> 39 (3, 1)
+    20-50      214 | 0.0597 0.2263 0.9782 | 0.6428 -> 0.6412 | 13 -> 5 (8, 0)
+
+ratio of medians 6-30 kAU over 0.2-2 kAU (stage 4Q definition and bootstrap, 68%)
+  quantity   before (68%)             after (68%)
+  vt         1.0784 (1.0537-1.1012)   1.0600 (1.0368-1.0844)
+  vt_perp    1.1512 (1.1061-1.1888)   1.1296 (1.0836-1.1808)
+  vt_rad     1.0425 (1.0066-1.0685)   1.0251 (0.9940-1.0659)
+  (vt here = loader vt_d: max |diff| before 4.4e-16, after 8.9e-16)
+
+EDR3 ruwe quartile x wide bin: pairs | above threshold before -> after
+  Q1  6-20: 399 | 8 -> 8   20-50: 81 | 3 -> 1
+  Q2  6-20: 356 | 8 -> 8   20-50: 54 | 2 -> 0
+  Q3  6-20: 242 | 7 -> 6   20-50: 38 | 3 -> 2
+  Q4  6-20: 226 | 18 -> 17   20-50: 41 | 5 -> 2
+
+radial-velocity coverage (column dr2_radial_velocity1)
+  missing values are stored as the fill value 1.000000e+20, not NaN: NaN count star 1/2 0/0, fill count 4396/10103 of 14071
+  so np.isfinite (the loader's test) counts every star as having an RV
+  cross-check: rows with fill value == rows with dr2_rv_nb_transits1 == 0: True
+  effect on the 4Q term: pairs with no usable RV: max |systemic RV| used 2.0e-08 km/s, max |4Q term| 6.4e-10 mas/yr (fill-value weights 1e-40); pairs with one usable RV: max |RV used - the usable RV| 1.4e-14 km/s
+  separation bin: pairs | usable RV for at least one star (fraction) | both
+   0.2-2      9950 | 7060 (0.710) | 2157
+     2-6      2684 | 2101 (0.783) | 758
+     6-20     1223 | 950 (0.777) | 361
+    20-50      214 | 179 (0.836) | 77
+
+gates: G1 PASS, G2 PASS, G3 PASS, G4 PASS
+gates PASS

@@ -370,3 +370,103 @@ it expects about 7, without the many fast close pairs that a larger companion fr
 brings. The share of pairs above 1.442 at 6-20 kAU is 0.013 and 0.006 in the first two
 quartiles, 0.047 in the third and 0.132 in the fourth. What the fast wide pairs of the
 third quartile are is not known from this table.
+
+## Addition, 2026-12-09 14:16 UTC: a correction missing from the loader (the turn of the coordinate axes between the two stars); a corrected read from the stored tables, written before it is made
+
+What was found. calcs/dr4_t3_loader.py forms the relative proper motion of a pair as the
+difference of the catalogue components (pmra, pmdec) of the two stars and adds the
+radial-velocity part of the perspective effect (stage 4Q). It does not remove the turn of
+the local east and north directions between the two sky positions. For a co-moving pair
+the component difference (star 2 minus star 1) carries, to first order,
+dalpha*sin(dec)*(pmdec, -pmra). The term does not depend on the data release. It was
+found today on the EDR3 velocities of the 14,071 frozen pairs while following the
+per-cell read above to the wide pairs (calcs/stage4qb_rotation.py ->
+data/stage4qb_rotation.txt, four gates PASS):
+
+- the first-order formula agrees with the exact projection to 7e-7 (median);
+- the term is in the velocities: the slope of the relative proper motion along the
+  predicted direction on the predicted size is +0.90 at 6-50 kAU (68% interval 0.64 to
+  1.22; 1 if present, 0 if absent); five pairs carry 0.75 of that fit's weight, so the
+  output also gives the unweighted ratio for the pairs with a large predicted term
+  (medians 0.85 to 1.33);
+- its size over the velocity scale, 50 / 84 / 97.5 percent points: 0.0002 / 0.0013 /
+  0.0068 at 0.2-2 kAU, 0.0024 / 0.0119 / 0.0559 at 2-6 kAU, 0.010 / 0.061 / 0.259 at
+  6-20 kAU, 0.060 / 0.226 / 0.978 at 20-50 kAU;
+- EDR3 pairs above 1.442 before and after its removal: 178 and 178, 101 and 100, 41 and
+  39, 13 and 5 in the four separation bins;
+- the ratio of the median scaled velocity at 6-30 kAU to that at 0.2-2 kAU (the quantity
+  of stage 4Q, same interval method) goes from 1.0784 (1.0537 to 1.1012) to 1.0600
+  (1.0368 to 1.0844); the component across the separation, which stage 4Q called immune
+  to the radial-velocity term, is not immune to this one (1.1512 to 1.1296);
+- the same output shows that 16 to 29 percent of the pairs per separation bin have no
+  catalogue radial velocity for either star (missing values are stored as 1e20, which
+  the loader's test counted as present; the weights make their correction zero), so for
+  those pairs the radial-velocity part is not corrected either. Nothing is changed for
+  that here.
+
+Naive component differences of this kind are in the EDR3 scripts of the earlier stages
+too. What follows for the EDR3 results and the papers is not decided here.
+
+What it means for this read. Every round of the descriptive read so far used velocities
+with this term in them. The running co-reads and the round with a node at 23.1 do so too
+and continue as written. The term is large where the velocity scale is small and the
+separation on the sky large, that is beyond 6 kAU, in the pairs that carry most of the
+gain of the large factor.
+
+The switch. With env T3_ROT=1 the loader subtracts the term (exact form: the tangential
+velocity of each star projected on the east and north directions of the other, mean of
+the two directions; positions of the catalogue, the proper motions that enter the
+difference). Unset, the loader's output is bit-identical to before, on the EDR3 load and
+on the DR4 load (compared for equality only).
+
+The corrected read needs no new fit. The stored log-probabilities of the histogram cells
+do not depend on the data velocities (the model takes from the data the error pools and
+the counts). The reader's new mode `rebuild` forms the likelihood tables as (histogram of
+the loaded pairs) times (stored cell log-probabilities), as the bootstrap already does
+for resampled histograms. With the switch unset it reproduces the stored tables of the
+round ending at 16.5 to 1.6e-11 and the reader's 108 rows, quartile-mean lines and
+edge-rule line exactly (data/dr4_t3_read_read_dy_rebuild.txt). What stays uncorrected:
+the frozen sample was selected on EDR3 velocities with the term in them, and the model's
+selection step is unchanged.
+
+A third term of the same order is neither in the data correction nor in the model: the
+two stars of a pair are at slightly different distances, and converting both proper
+motions with one distance leaves (systemic tangential velocity) times (difference in
+distance over distance) along the systemic motion. The difference in distance is not
+measurable per pair, so this term cannot be removed from the data; it would have to be
+put into the model. Its scale, kappa_geo = (systemic tangential velocity) times (angular
+separation) over the velocity scale, is printed by step 1 below (EDR3 pairs, 16 / 50 / 84
+percent points: 0.012 / 0.034 / 0.103 at 6-20 kAU and 0.067 / 0.183 / 0.435 at 20-50
+kAU). The noise factor multiplies formal errors that are smaller than this in the wide
+bins, so it may be standing in for geometry there. That is a candidate, not a result.
+
+Steps, in this order, after this addition is public:
+
+1. calcs/dr4_t3_rot_counts.py dr4: without a model, pairs in the two upper velocity
+   bands by quartile and separation bin before and after (two checks: same pairs in both
+   loads; the load with the switch unset reproduces the fitted histograms); and the pairs
+   beyond 6 kAU split at their median kappa_geo, velocities with the switch on.
+2. calcs/dr4_t3_read.py rebuild with T3_ROT=1 on calcs/dr4_t3_cfg_read_dy.json with 2,000
+   resamples.
+
+Statements, with my probability:
+
+- (o) third quartile, 6-20 kAU: at least 10 of the 12 pairs above 1.442 stay above it:
+  0.75;
+- (p) third quartile, 20-50 kAU: at most 1 of the 3 stays above it: 0.5;
+- (q) the edge rule still fires on the corrected tables (more than half of the factor's
+  posterior on the top node in at least one configuration): 0.6; in fewer than 12 of 36
+  configurations (0 included): 0.7;
+- (r) the largest preferred amplitude per companion node (rows of the external
+  convention; uncorrected 0.20, 0.10, 0.10) changes by at most 0.10 at every node: 0.7;
+- (s) the reader's line on the data stays LIMIT: 0.8; it is kept in 200 to 600 of 2,000
+  resamples: 0.6.
+
+- (t) quartiles 1 to 3 together, beyond 6 kAU, switch on: the median scaled velocity of
+  the half with the larger kappa_geo exceeds that of the other half by at least 5
+  percent: 0.75 (the EDR3 velocities of the same pairs, EDR3 quartiles, give 0.591
+  against 0.549);
+- (u) same pairs: the half with the larger kappa_geo holds at least 1.5 times as many
+  pairs above 1.442 as the other half: 0.65.
+
+No letter fires in any case; 35 and 8 do not move.
