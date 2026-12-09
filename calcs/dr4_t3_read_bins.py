@@ -408,6 +408,54 @@ def main():
     P(f"  (m) third quartile, H has the WS node 0.045: {nm_} of {ns} table "
       f"sets")
 
+    # ----------------------------------------------------------- 4b
+    # added after the first run (2026-12-09 13:52:47 UTC), not covered by
+    # the statements: D of a cell also grows where H merely predicts more
+    # pairs than L. The expected counts sum to the observed total in every
+    # separation bin at both points, so Dv = D - (expected at H - expected
+    # at L) has the same sum per separation bin as D, and per cell it is
+    # half the drop of the Poisson deviance from L to H.
+    P()
+    P("4b. (added after the first run of 13:52:47 UTC; no statement covers "
+      "it) THE SPLIT OF G IN DEVIANCE FORM, fraction "
+      f"{fg[FI_MAIN]:.2f}: Dv = D - (expected at H - expected at L)")
+    worstC, nskipC = 0.0, 0
+    DV = {}
+    for q in (0, 1, 2):
+        for k in sets:
+            r = res[k + (q, FI_MAIN)]
+            both = ~(r['skH'] | r['skL'])
+            nskipC += int(np.sum(r['skH'] != r['skL']))
+            dv = r['D'] - (r['expH'] - r['expL'])
+            dv[~both] = 0.0
+            worstC = max(worstC, float(np.max(np.abs(
+                dv[both].sum(axis=(1, 2)) - r['D'][both].sum(axis=(1, 2))),
+                initial=0.0)))
+            DV[k + (q,)] = dv
+    passC = worstC <= TOL_A
+    ok &= passC
+    P(f"   CHECK C (pass mark {TOL_A:g}): Dv and D have the same sum in every "
+      f"separation bin kept at both points: largest difference "
+      f"{worstC:.3e} -> {'PASS' if passC else 'FAIL'}; separation bins "
+      f"skipped at exactly one of the two points: {nskipC}")
+    for q in (0, 1, 2):
+        tot = np.array([band_sum(DV[k + (q,)]) for k in sets])
+        wide = np.array([band_sum(DV[k + (q,)][2:]) for k in sets])
+        near = np.array([band_sum(DV[k + (q,)][:2]) for k in sets])
+        P(f"  Q{q + 1} median over the table sets, bands A-E, all separation "
+          f"bins: " + ' '.join(f"{v:+.2f}" for v in np.median(tot, axis=0))
+          + " | below 6 kAU: " + ' '.join(
+              f"{v:+.2f}" for v in np.median(near, axis=0))
+          + " | beyond 6 kAU: " + ' '.join(
+              f"{v:+.2f}" for v in np.median(wide, axis=0)))
+    P("  third quartile, per table set, Dv by band A-E in the 6-20 kAU bin "
+      "| in the 20-50 kAU bin:")
+    for k in sets:
+        dv = DV[k + (2,)]
+        P(f"    [{k[0]} {k[1]} {k[2]}] " + ' '.join(
+            f"{v:+.2f}" for v in band_sum(dv, 2)) + " | " + ' '.join(
+            f"{v:+.2f}" for v in band_sum(dv, 3)))
+
     # ------------------------------------------------------------ 5
     P()
     P("5a. NO MODEL: observed share of pairs per velocity band A-E, by "

@@ -326,3 +326,47 @@ the 12 table sets" unless said otherwise:
 What it can show: where the gain in likelihood sits (which separations, which
 velocities). What it cannot show: the cause. Nothing is decided by this table; the
 reader's line stays "not readable as final".
+
+## Addition, 2026-12-09 13:59 UTC: the per-cell read is in; a caution on its band split
+
+Run 13:52:47 UTC, after the addition above was public (6ae2d91, 13:52:37 UTC). The file
+in the repository, data/dr4_t3_read_bins.txt, is a second run of 13:54:26 UTC that is
+identical outside its time stamp and its section 4b (see the caution below). Checks A and
+B PASS (2,544 points, largest difference 0).
+
+Third quartile, companion fraction 0.10, over the 12 table sets:
+
+- G is 6.89 at the median (3.40 to 8.92). (k) missed: I had given 0.8 to "above 10". The
+  run of the factor to the top of its grid rests on about 7 units of log-likelihood.
+- Shares of G by separation bin, medians: 0.07, 0.08, 0.64, 0.17. (h) hit, 12 of 12.
+  The 293 pairs beyond 6 kAU (of 3,517) carry 0.75 of the gain at the median of the
+  sets (0.39 to 1.18).
+- Cells. At 6-20 kAU, 12 pairs are observed above 1.442; the model expects 4.7 to 6.5
+  with the factor at 3.0, 6.3 to 9.6 at H and 11.8 to 13.0 at a companion fraction of
+  0.35. At 20-50 kAU, 3 are observed and 1.7 to 1.9 expected at L. At 0.2-2 kAU, 13 are
+  observed above 1.442, 16.0 to 17.1 are expected at L and 46.0 to 47.3 at a companion
+  fraction of 0.35. (j) and (l) hit, 12 of 12 each.
+- (m) hit, 9 of 12. (n) hit: 0.2037. (i1): 10 of 12, a hit as defined. (i2): 0 of 12, as
+  I expected (0.15).
+- With the factor held at 3.0 the third quartile alone prefers an amplitude of 0.1 to 0.9
+  (0.2 in 7 of the 12 sets); at H it prefers 0 in 9 of 12. In this quartile the factor and
+  the amplitude trade against each other.
+- All 108 best points of the three clean quartiles (H, L and C in 12 sets) take the kick
+  scale of the companion model at its lowest node, 0.7. No rule of the registration
+  watches that edge.
+- First and second quartile: G is 1.50 (0.57 to 3.26) and 2.05 (0.21 to 3.21).
+
+Caution, mine, on (i1) and (i2). The split by band as I defined it does not say where the
+fit improves: a cell's term also grows where H merely predicts more pairs than L. The
+split by separation bin is not affected, because the expected counts sum to the observed
+total in every separation bin. Section 4b of the output, added after the first run and
+covered by no statement, gives the split in deviance form (check C PASS). Third quartile,
+medians, bands A to E: -0.32, +1.78, +3.30, -0.91, +3.08; of which beyond 6 kAU: +0.31,
++1.32, +1.43, -0.89, +3.27. The largest single term is the fast band of the wide pairs.
+
+Reading, mine, not a result. The factor is not describing noise in the bulk of the pairs.
+It is the one way the model has to make about 15 fast wide pairs in this quartile where
+it expects about 7, without the many fast close pairs that a larger companion fraction
+brings. The share of pairs above 1.442 at 6-20 kAU is 0.013 and 0.006 in the first two
+quartiles, 0.047 in the third and 0.132 in the fourth. What the fast wide pairs of the
+third quartile are is not known from this table.
