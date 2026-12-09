@@ -1,0 +1,67 @@
+DR4 Test 3, descriptive read: what each quality quartile is made of, 2026-12-09 12:32:38 UTC
+DESCRIPTIVE READ (dated addition of 2026-12-08 to PREREG-DR4-T3T4.md): Test 3 has stopped under its lost-pair rule and contributes 0; no letter fires and no credence moves.
+archive jobs of the pulls: data/dr4_t3_jobs.json
+env: T3_MATCH=src, T3_VEL=pull, T3_PULLDIR=data/dr4_t3_pull, T3_QMEM=(unset), T3_PLX=(unset)
+pull directory read: data/dr4_t3_pull; velocity source: pull; quality statistic: ruwe
+lines printed by the builder:
+    MATCH RULE src: candidates only among the rows whose identifier is in gaia_source (dated addition of 2026-12-08 to PREREG-DR4-T3T4.md: descriptive read, Test 3 has stopped, no letter fires)
+    DR4 build: 14071 frozen pairs, 14070 matched, 1 lost; quality statistic used: ruwe
+      lost by reason {'no candidate': 1, 'several candidates': 0, 'not six-parameter': 0, 'null ruwe': 0, 'null gof': 0}
+      lost by separation bin [[0.2, 2], [2, 6], [6, 20], [20, 50]]: [1, 0, 0, 0]
+      lost by EDR3 quality quartile (pair max ruwe, edges [1.0506, 1.1179, 1.2312]): [0, 0, 0, 1]
+      rows beyond 60.0 mas: 0; candidates with null G (position alone): 0; counterparts with null G: 0; largest counterpart distance 4.035e+01 mas
+      rows of pull A whose identifier is not in gaia_source: 1083
+      counterpart labels: {'astrometry_origin': {'all_source_astrometry': 26519, 'gaia_source_environment': 108, 'nss_acceleration_astro': 910, 'nss_multiple_orbits': 152, 'nss_two_body_orbit': 452}, 'quality_flag > 0': {'False': 28141}, 'unreliable_astrometry': {'False': 28137, 'True': 4}, 'blended': {'0': 28134, '1': 7}}
+
+kept pairs: 14070
+
+1-4. PAIRS, FAINTER G, sigma_O, SEPARATION, DISTANCE, MASS (16% / median / 84%; medians only for the last three)
+  group            pairs | G fainter (EDR3)      | sigma_O per axis [km/s]   | sigma_O / velocity scale | sep [kAU] dist [pc] mass [Msun]
+  quartile 1        3518 |  10.92  13.50  15.30 |  0.0027  0.0043  0.0062 |  0.0022  0.0050  0.0103 |    1.525   122.83    1.497
+  quartile 2        3517 |  11.87  14.17  15.45 |  0.0026  0.0042  0.0062 |  0.0021  0.0046  0.0097 |    1.179   108.25    1.275
+  quartile 3        3517 |  12.26  14.19  15.36 |  0.0021  0.0039  0.0058 |  0.0016  0.0034  0.0076 |    0.756    92.48    1.150
+  quartile 4        3518 |  11.85  13.62  15.05 |  0.0029  0.0050  0.0080 |  0.0018  0.0036  0.0095 |    0.533    99.12    1.335
+  all kept pairs   14070 |  11.68  13.89  15.30 |  0.0025  0.0043  0.0065 |  0.0019  0.0041  0.0093 |    0.941   105.47    1.314
+  velocity scale = 0.9417*sqrt(total mass / separation in kAU) km/s, the denominator of the scaled velocity vt_d in the loader
+
+5. SCALED VELOCITY vt_d: share above 1.4142, 2.0, 3.0; then split at the median scaled error of all kept pairs (0.00414): at or below it, above it
+  quartile 1      all (3518): 0.0063 0.0003 0.0000 | error at or below median (1438): 0.0021 0.0000 0.0000 | error above median (2080): 0.0091 0.0005 0.0000
+  quartile 2      all (3517): 0.0080 0.0003 0.0000 | error at or below median (1563): 0.0032 0.0000 0.0000 | error above median (1954): 0.0118 0.0005 0.0000
+  quartile 3      all (3517): 0.0111 0.0006 0.0003 | error at or below median (2093): 0.0048 0.0000 0.0000 | error above median (1424): 0.0204 0.0014 0.0007
+  quartile 4      all (3518): 0.0762 0.0131 0.0009 | error at or below median (1941): 0.0268 0.0005 0.0000 | error above median (1577): 0.1370 0.0285 0.0019
+  all kept pairs  all (14070): 0.0254 0.0036 0.0003 | error at or below median (7035): 0.0100 0.0001 0.0000 | error above median (7035): 0.0408 0.0070 0.0006
+
+6. PAIRS PER SEPARATION BIN (kAU) [[0.2, 2], [2, 6], [6, 20], [20, 50]]
+  quartile 1      [2035, 949, 450, 84]  (sum 3518)
+  quartile 2      [2312, 771, 360, 74]  (sum 3517)
+  quartile 3      [2711, 513, 254, 39]  (sum 3517)
+  quartile 4      [2891, 451, 159, 17]  (sum 3518)
+  all kept pairs  [9949, 2684, 1223, 214]  (sum 14070)
+
+7. QUARTILE OF THE FITS (rows) AGAINST THE QUARTILE UNDER THE EDR3-RUWE MEMBERSHIP (columns); the rule of the builder's _qmem_edr3, env switch not set; its lines:
+    QUALITY QUARTILES: EDR3 membership (T3_QMEM=edr3; qual = pair max of the catalogue ruwe in place of the DR4 statistic; nothing else changes)
+      edges over the 14070 kept pairs [1.0506, 1.1179, 1.2311]; spec D [1.0506, 1.1179, 1.2312]: DIFFER
+      kept pairs whose quartile differs, DR4 statistic (edges [1.0226, 1.054, 1.127]) against EDR3 ruwe: 7416
+      kept pairs whose EDR3 quartile would differ with the edges of all frozen pairs [1.0506, 1.1179, 1.2312]: 2
+                    EDR3 q1   EDR3 q2   EDR3 q3   EDR3 q4   row sum
+  quartile 1           1852      1038       477       151      3518
+  quartile 2            954      1293       902       368      3517
+  quartile 3            440       847      1370       860      3517
+  quartile 4            272       339       768      2139      3518
+  pairs on the diagonal: 6654 of 14070
+
+8. COUNTERPART astrometry_origin, labels over the 28140 components: {'all_source_astrometry': 26518, 'gaia_source_environment': 108, 'nss_acceleration_astro': 910, 'nss_multiple_orbits': 152, 'nss_two_body_orbit': 452}; most common: all_source_astrometry
+  share of pairs with at least one component whose label is not the most common one (any other; then by label)
+  quartile 1      any other 73 (0.0208); gaia_source_environment: 0 (0.0000); nss_acceleration_astro: 61 (0.0173); nss_multiple_orbits: 9 (0.0026); nss_two_body_orbit: 4 (0.0011)
+  quartile 2      any other 146 (0.0415); gaia_source_environment: 2 (0.0006); nss_acceleration_astro: 115 (0.0327); nss_multiple_orbits: 9 (0.0026); nss_two_body_orbit: 20 (0.0057)
+  quartile 3      any other 333 (0.0947); gaia_source_environment: 6 (0.0017); nss_acceleration_astro: 256 (0.0728); nss_multiple_orbits: 26 (0.0074); nss_two_body_orbit: 48 (0.0136)
+  quartile 4      any other 1007 (0.2862); gaia_source_environment: 96 (0.0273); nss_acceleration_astro: 453 (0.1288); nss_multiple_orbits: 108 (0.0307); nss_two_body_orbit: 372 (0.1057)
+  all kept pairs  any other 1559 (0.1108); gaia_source_environment: 104 (0.0074); nss_acceleration_astro: 885 (0.0629); nss_multiple_orbits: 152 (0.0108); nss_two_body_orbit: 444 (0.0316)
+
+CHECKS
+  counterparts recorded here give the error columns the build used: PASS
+  quartile counts sum to the number of kept pairs: PASS
+  quartile masks are disjoint: PASS
+  row sums of the 4 x 4 table equal the quartile counts: PASS
+  no NaN in the scaled velocity or the scaled error: PASS
+checks of this script: PASS
