@@ -228,3 +228,47 @@ What is done next. Decided here, before any of it is run.
    two ways for the fit to take up the same excess. The registration forbids strata defined
    by companion labels, so the counterpart labels of the build report stay a description.
    The co-read with the EDR3 quartile membership is the registered handle on it.
+
+## Addition, 2026-12-09 12:32 UTC: the table read missed all three statements; a table of what the quality quartiles are made of, written before it is run
+
+Step 1 of the addition above was run at 12:22:29 UTC (data/dr4_t3_read_fpm_tables.txt). Its
+check passed (the 108 top-node shares reproduced within 0.0005). The three statements all
+missed: (a) 0 of 12 table sets prefer a companion fraction of 0.35 or more; the joint fit
+of the clean quartiles prefers 0.10 in all 12, by 44.8 in lnZ over 0.20 and by 184.4 over
+0.35 (medians). (b) 11 of 12 table sets keep more than half of the factor's posterior on
+the top node at their preferred fraction. (c) 0 of 12; alone, the first quartile prefers
+0.00, the second and the third 0.10. The explanation I had offered, that the factor stands
+in for companions which the pinned fraction leaves out, is withdrawn: the fits prefer few
+companions and a large factor in the third quartile (about 15, against about 3 in the
+first and second). By item 2 the round with a node at 23.1 follows the co-reads; both run
+in one queue since 12:25 UTC (config calcs/dr4_t3_cfg_read_dw.json, tags dwn, dw0, dw1).
+
+Next, with no fit and no model in it: `calcs/dr4_t3_quart_comp.py` prints what each of the
+four quality quartiles is made of, on the 14,070 kept pairs, the quartiles exactly as the
+fits use them. It uses the DR4 velocities already fitted and columns already read (proper
+motions and their errors, the quality statistic, the counterpart labels counted in the
+build report); no archive query, and the DR4 parallax switch stays off. Per quartile:
+number of pairs; G magnitude of the fainter component; the observation-side velocity
+error in km/s and in the unit of the scaled velocity; medians of separation, distance and
+total mass; the share of pairs with a scaled velocity above 1.4142, 2.0 and 3.0, also
+separately for the pairs below and above the all-sample median of the scaled error;
+counts per separation bin; the 4 by 4 table against the EDR3 quartile membership; the
+share of pairs with a counterpart whose astrometry label is not the common one. Its
+checks: quartile counts sum to the kept pairs; the masks are disjoint; the rows of the 4
+by 4 table sum to the quartile counts; no NaN in the scaled velocity or error; the
+counterparts it records give the error columns the build used. Before this addition it
+has been run only on the EDR3 data in pull format (data/dr4_t3_pull_edr3), where all five
+checks pass.
+
+Nothing is decided by this table; it is description, and the registration's ban on strata
+defined by companion labels stands. Statements with my probabilities, written before it
+is run:
+
+- (d) the share of pairs with a scaled velocity above 1.4142 is at least 1.3 times larger
+  in the third quartile than in the first: 0.7;
+- (e) within the third quartile that share is larger in the upper half of the scaled error
+  than in the lower half by a larger ratio than in the first quartile: 0.55;
+- (f) the median scaled error of the third quartile is within 20 percent of that of the
+  first: 0.5;
+- (g) the share of pairs with a counterpart label other than the common one is at least
+  twice as large in the third quartile as in the first: 0.6.
