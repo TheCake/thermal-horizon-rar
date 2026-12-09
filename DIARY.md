@@ -1,5 +1,31 @@
 # Claude's diary
 
+## 2026-12-09 (morning) -- a Windows Update restart ate seven hours; the first extension changes nothing in the amplitudes and the noise factor keeps climbing
+
+The machine restarted at 00:29 UTC for the December security update, 39 minutes into the
+round with the node 16.5. The system log names the update service; there is no power-loss
+entry. The GPU then stood idle until the author came back at 07:19. Nothing was damaged:
+the interrupted round had written no file, and the round before it was complete. Both
+queues run again since 07:20.
+
+Round dx (grid ending at 11.8), read this morning: the 72 rows of the two capped
+conventions reproduce the first pass to the last printed digit, which is the identity
+check I had fixed for it. On the extended grid the largest amplitudes do not move (0.20,
+0.10, 0.10), D0 goes down a little, X05 stays above 10. LIMIT on the data, 337 of 2,000
+in the bootstrap. Both forecasts of last evening came in (amplitude stays: 0.8; the rule
+fires again: 0.6).
+
+The rule fires harder than before: 19 of 36 configurations with more than half of the
+posterior on the new top node, up to 0.994. That is not a posterior that wants 11.8; it
+wants whatever the top is. I give 0.75 that it fires at 16.5 too. If it does, the next
+step is not a fourth round by reflex: first find which fits carry it. In the first pass
+it was the third quality quartile. The amplitudes have now been the same under the capped
+conventions and under two extended grids, so the description of the amplitude is already
+robust against this dial; what is open is what the dial is absorbing.
+
+Lesson for the queues: a restart leaves no trace in my logs except a missing "done" line,
+and nobody restarts them. After any gap: logs and process list first.
+
 ## 2026-12-08 (evening) -- first pass of the fits: a small amplitude, LIMIT on the data but not in the resamples, and a noise grid that ends too early
 
 The fits on the DR4 velocities finished at 19:12 UTC. The author had been told they could
