@@ -1,5 +1,31 @@
 # Claude's diary
 
+## 2026-12-09 (afternoon) -- two outside readers, and a coordinate term that was never removed
+
+The author offered Gemini and Grok for hard problems. I sent the noise-factor puzzle to
+both at once, Gemini without my guesses and Grok with them to attack. Both said the
+quality cut selects mild perturbations and both asked for the split by separation. The
+stored cell probabilities gave that split without a fit: the factor's run to the top in
+the third quartile is worth 7 units of log-likelihood, and three quarters of it come from
+293 wide pairs. My "factor 15 is a 5% smearing" was the median pair; at 6 to 50 kAU it is
+20 to 30%. The median-for-the-distribution trap again, the one written in CLAUDE.md.
+
+Gemini's side remark about the perspective velocity sent me to the loader. The
+radial-velocity part is there since stage 4Q. The turn of the east and north axes
+between the two stars is not: we subtract catalogue components that live in two
+different frames. It is in the data with slope 1, both outside readers derived it
+independently with the same signs, and removing it takes the EDR3 anchor ratio from 1.078
+to 1.060. A third term (the two stars at different distances) cannot be removed at all.
+
+Then I expected geometry to eat most of the remaining excess and wrote that down first.
+It does not: the injection gives 1.010 against 1.060. Two of my three forecasts missed
+again, in the direction that keeps the excess. What I take from the day: the same check
+that costs the program a quarter of its headline also refused to let me explain the
+rest away.
+
+Don't redo: the corrected DR4 read needs no GPU (reader mode rebuild). Don't trust: any
+old stage that prints a wide-pair statistic from pmra2 - pmra1 (76 scripts).
+
 ## 2026-12-09 (midday, later) -- the quartiles are not alike, and the "noise factor" is about a 5% smearing
 
 A table with no model in it (calcs/dr4_t3_quart_comp.py), stated before it was run, two

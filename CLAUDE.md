@@ -9,33 +9,33 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-09 12:35 UTC = 13:35 CET)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-09 14:36 UTC = 15:36 CET)
 
 - Gaia DR4 is out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35,
   mechanism 8), §9B (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated addition (a3d2a43).
-- **Test 3 STOPPED under its own lost-pair rule (5.27%, limit 5%): contributes 0, never
-  restarted on this sample, Test 4 not run.** Author, 12-08: "I will leave it up to you"
-  -> the DESCRIPTIVE READ of the addition on the 14,070 pairs matched through gaia_source
+- **Test 3 STOPPED (lost pairs 5.27%, limit 5%): contributes 0, never restarted, Test 4 not
+  run.** Author 12-08: "I will leave it up to you" -> DESCRIPTIVE READ on the 14,070 pairs
   (T3_MATCH=src). **No letter fires; 35 and 8 do not move, whatever it shows.**
-- Gates + forecast public before pull B (52b46f3): all three letters vetoed on reach.
-- **FITS ON THE DR4 VELOCITIES, three grids of the noise factor (to 8.4: 54ceab7; 11.8:
-  18deaa7; 16.5: d0e3bac): preferred amplitude at most 0.20 in all 108 configurations each
-  time (EDR3: 0.40); reader's line LIMIT, kept in 352, 337, 370 of 2,000 resamples (1,900
-  needed), vetoed by both mock sets. EDGE RULE of Section 5 fired all three times (14, 19,
-  12 of 36): NOT FINAL.**
-- **Where it fires (d0e3bac, d80a640): third clean quartile at companion fraction 0.10 or
-  0.20 (factor about 15, follows the grid top). My three statements on why all MISSED: the
-  fits want few companions AND a large factor. Quartile table without a model (7099b0c):
-  formal errors are 0.4% of the velocity scale; Q3 = closer pairs, more companion labels.**
-- **RUNNING since 12-09 12:25 UTC (scratchpad queue_co3.sh): four co-reads on the grid
-  ending at 16.5 (DT = 0, EDR3 quartiles, DR4 parallax, T = 5.49 yr), then the round with
-  a node at 23.1; ends about 12-10 12:50 UTC. Steps, logs, forecasts: top block of
-  private/t3_prep/STATE.md. After any gap: queue log and process list first.**
-- With the author: read strictly, the firewall sentence forbids fits while a power gate
-  fails (A4). Strict line offered three times, no answer; outputs read from 12-08 19:15 UTC.
-- PARKED, uncommitted: calcs/dr4_t0_orbit.py, guard edits in calcs/dr4_t0_accel.py,
-  record additions (private/scratch_backup_2026-12-04/). Papers: P1 0.21, P2 0.14. Paper 1
-  list: clean-strata numbers made with ceiling constant 1.4142 (code 2.0 since 662e4af).
+- **FOUND 12-09 (stage 4QB, eead484): the loader differenced pmra/pmdec components of the
+  two stars without removing the turn of the east/north axes between them (4Q had only
+  the RV part; 16-29% of pairs have no catalogue RV). EDR3 anchor ratio 1.0784 -> 1.0600
+  (1.037-1.084). Stage 4QC (309aa97): depth term + missing RVs predict 1.010; observed
+  over predicted 1.049. PAPER 1'S ANCHOR CHANGES; what to do with the papers is the
+  author's decision, not taken.** Switch T3_ROT=1 (unset = bit-identical); reader mode
+  `rebuild` = corrected tables without a new fit.
+- DR4 fits, uncorrected, grids to 8.4, 11.8, 16.5: amplitude at most 0.20, LIMIT in about
+  350 of 2,000 resamples, edge rule fired each time (14, 19, 12 of 36): NOT FINAL. Per-cell
+  read (410a7d6): the factor's gain in the third quartile is 7 lnL, 3/4 of it from 293
+  pairs beyond 6 kAU. **Corrected read (eaa4980): edge rule 7 of 36; largest amplitude per
+  node 0.20, 0.00, 0.00; LIMIT fails by one configuration (D0 10.03), 369 of 2,000.**
+- RUNNING (scratchpad queue_co3.sh since 12-09 12:25 UTC, UNCORRECTED velocities as
+  registered): co-reads dz, dq, dp, dt, then the round with 23.1; ends about 12-10 12:50
+  UTC. After any gap: queue log and process list first (Windows Update restarts).
+- NEXT: geometry in the model (depth term, missing RVs), fits on corrected velocities,
+  rest of Sections 5 and 7. State and forecasts: top blocks of private/t3_prep/STATE.md.
+- PARKED, uncommitted: calcs/dr4_t0_orbit.py, guard edits in calcs/dr4_t0_accel.py, record
+  additions. Papers: P1 0.21, P2 0.14. Paper 1 list: ceiling constant 1.4142 (code 2.0);
+  loader angle convention; AXIS TURN, MISSING RVs, DEPTH TERM (stages 4QB, 4QC).
 
 ## What binds (quote DR4.md, never paraphrase it from memory)
 

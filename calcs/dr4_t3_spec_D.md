@@ -508,3 +508,16 @@ sits in the half with the large scale. That half is also the wider half in separ
 so this table does not separate geometry from a dependence on separation. A table that
 holds the internal acceleration fixed and splits by the systemic proper motion would,
 and it can be made on the EDR3 velocities first.
+
+## Addition, 2026-12-09 14:36 UTC: bootstrap of the corrected read
+
+data/dr4_t3_read_read_dy_rebuild_rot_boot.txt (T3_ROT=1, 2,000 resamples, ended 14:34:31
+UTC). No line holds on the data. Over the resamples the whole LIMIT conjunction holds in
+369 of 2,000 (uncorrected round ending at 16.5: 370 of 2,000; 1,900 would be needed), the
+other three lines in 0. The second part of (s) hit (200 to 600). The edge-rule line is
+the one of the corrected read above (7 of 36 configurations).
+
+The same day two stages on the EDR3 catalogue followed (LOG.md, stages 4QB and 4QC):
+with the axis turn removed, the remaining geometric terms (the depth term and the
+radial-velocity term of the pairs without a catalogue radial velocity) account for about
+one point of the six-point excess of the wide pairs' median scaled velocity.
