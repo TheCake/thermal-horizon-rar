@@ -164,3 +164,67 @@ texts. The build report under each switch is therefore saved before its fits
 (data/dr4_t3_pullB_report_src_qmem.txt, data/dr4_t3_pullB_report_src_plx.txt). The report
 with `T3_PLX=dr4` is the first read of the parallax column of pull B and is made after
 this addition is public.
+
+## Addition, 2026-12-09 12:22 UTC: the edge rule is printed a third time (grid ending at 16.5); which fits carry it; what is done next, written before it is done
+
+The round with the node 16.5 (tags dyn, dy0, dy1; started again 07:20 UTC after the Windows
+Update restart, fits done 12:03 UTC, reader's lines and 2,000 resamples done 12:15 UTC):
+
+- The identity check of the addition of 12-08 19:19 UTC: PASS (the 72 rows of the two capped
+  conventions reproduce the first pass, differences 0.00;
+  data/dr4_t3_read_cmp_read_read_dy.txt).
+- Extended-grid rows: largest preferred amplitude unchanged (0.20, 0.10, 0.10 at the
+  companion nodes 0.10, 0.20, 0.35); largest D0 +5.38; smallest X05 +12.22. Reader's line
+  LIMIT, kept in 370 of 2,000 resamples.
+- The reader prints the EDGE RULE line again: 12 of 36 extended-grid configurations, largest
+  share 0.920 (grid ending at 8.4: 14, 0.937; at 11.8: 19, 0.994).
+
+By the addition of 19:19 UTC nothing was started; the queue of the co-reads refused, as
+built.
+
+Which fits carry it, from the reader's own lines of the three rounds
+(`py -X utf8 calcs/dr4_t3_read_fpm.py lines` -> data/dr4_t3_read_fpm_lines.txt):
+
+- By companion node, configurations with more than half of the posterior on the top node, in
+  the rounds ending at 8.4, 11.8, 16.5: node 0.10: 9, 12, 11 of 12; node 0.20: 5, 7, 1 of
+  12; node 0.35: 0, 0, 0 of 12 (largest share there 0.279, 0.073, 0.004).
+- By quartile: the third clean quartile. At node 0.10 its posterior mean (median over the 12
+  configurations) is 7.62, 11.68, 15.25 as the grid ends at 8.4, 11.8, 16.5, so it follows
+  the top; the first and second quartile stay between 2.6 and 3.1. At node 0.35 the third
+  quartile sits at 3.35, 3.53, 3.55.
+
+So the rule fires where the companion fraction is pinned at 0.10 (and, weaker and receding,
+at 0.20), through the third quartile, and in no round at 0.35.
+
+What is done next. Decided here, before any of it is run.
+
+1. A read of stored tables, no new fits: `py -X utf8 calcs/dr4_t3_read_fpm.py tables` reads
+   the clean-strata tables of this round with the reader's own combiners at all six values
+   of the companion fraction grid (0, 0.10, 0.20, 0.35, 0.50, 0.70; the reader pins the
+   three registered nodes only). Its check, with the pass mark: the top-node shares the
+   reader printed in the three rounds (108 values) are reproduced within 0.0015 from these
+   tables and their sub-grids ending at 8.4 and 11.8. Three statements with my
+   probabilities, counted by the script: (a) the joint fit of the clean quartiles prefers a
+   fraction of 0.35 or more in at least 9 of the 12 table sets: 0.7; (b) at the fraction
+   each table set prefers, no top-node share is above 0.5: 0.6; (c) the third quartile
+   alone prefers a larger fraction than the first alone and the second alone in at least 9
+   of 12: 0.65. A maximum at the top of the fraction grid (0.70) is counted and printed as
+   such.
+2. The extension. The registered rule (Section 5: a node 1.4 times higher is added while
+   more than half of the posterior of any fit lies on the top node, before any letter is
+   read) is not met at 16.5, and nothing here says it is. No letter is read in this
+   descriptive read. A round with a node at 23.1 is run, after the co-reads, only if (b)
+   fails, that is if some table set has more than half of the factor's posterior on the
+   top node at its own preferred fraction. If (b) holds, the extension ends at 16.5:
+   further nodes would then measure how far the factor has to go to stand in for
+   companions that the pinned fraction leaves out. In both cases the reader's line stays
+   "not readable as final" in every report, with the counts above.
+3. The co-reads. The four co-reads of section 2 start when the output of step 1 is public,
+   whatever it shows, on the grid ending at 16.5 (the grid of the main fits they are
+   compared with), in the order fixed on 12-08: DT = 0, EDR3 quartile membership, DR4
+   parallax, T = 5.49 yr. About 5 h each on the GPU.
+4. What this cannot show. The tables do not say whether the extra scatter of the third
+   quartile is unseen companions or something else: the companion model and the factor are
+   two ways for the fit to take up the same excess. The registration forbids strata defined
+   by companion labels, so the counterpart labels of the build report stay a description.
+   The co-read with the EDR3 quartile membership is the registered handle on it.
