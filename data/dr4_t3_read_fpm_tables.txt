@@ -1,0 +1,63 @@
+DR4 Test 3, descriptive read: the noise factor f_pm in the stored clean-strata tables of the round ending at 16.5, at every node of the companion fraction grid
+DESCRIPTIVE READ (dated addition of 2026-12-08 to PREREG-DR4-T3T4.md): Test 3 has stopped under its lost-pair rule and contributes 0; no letter fires and no credence moves.
+config calcs/dr4_t3_cfg_read_dy.json; 12 table sets (options n, 0, 1; families simple, BE; realizations 31, 101); companion fraction grid [0.0, 0.1, 0.2, 0.35, 0.5, 0.7]; clean quartiles [1, 2, 3] of 4; every lnZ is marginal over the amplitude nodes with equal weights, as in the reader's f_pm numbers
+
+CHECK: the reader's top-node shares of the three rounds reproduced from the tables of the last round (sub-grids ending at 8.4 and 11.8); pass mark 0.0015 on each of the 108 values
+  grid ending at 8.4: 36 values, largest difference 0.0005; configurations above 0.5: 14 -> PASS
+  grid ending at 11.8: 36 values, largest difference 0.0005; configurations above 0.5: 19 -> PASS
+  grid ending at 16.5: 36 values, largest difference 0.0005; configurations above 0.5: 12 -> PASS
+
+A. JOINT FIT OF THE CLEAN QUARTILES, grid ending at 16.5, companion fraction pinned at each grid value (median over the 12 table sets [smallest, largest])
+  fraction | lnZ minus the set's best | best in | mean f_pm Q1 | Q2 | Q3 | largest top-node share (joint and single clean fits) | sets above 0.5
+  0.00 | -19.89 [-24.84, -16.47] | 0 of 12 | 9.17 [5.67, 11.95] | 5.07 [2.47, 7.81] | 16.20 [13.89, 16.38] | 0.974 | 12 of 12
+  0.10 | 0.00 [0.00, 0.00] | 12 of 12 | 2.79 [2.32, 6.59] | 3.03 [1.86, 5.02] | 15.24 [13.77, 15.89] | 0.920 | 11 of 12
+  0.20 | -44.84 [-46.68, -43.68] | 0 of 12 | 3.83 [2.37, 6.22] | 2.63 [1.98, 3.76] | 11.72 [7.08, 13.83] | 0.554 | 1 of 12
+  0.35 | -184.42 [-189.23, -180.27] | 0 of 12 | 3.70 [2.41, 4.80] | 2.14 [1.71, 2.57] | 3.56 [2.95, 4.87] | 0.004 | 0 of 12
+  0.50 | -394.75 [-397.99, -386.85] | 0 of 12 | 1.86 [1.51, 3.88] | 2.11 [1.54, 2.45] | 2.53 [2.11, 3.76] | 0.000 | 0 of 12
+  0.70 | -747.16 [-753.45, -739.59] | 0 of 12 | 1.72 [1.27, 3.40] | 1.99 [1.36, 2.30] | 2.20 [1.91, 2.58] | 0.000 | 0 of 12
+
+B. EACH QUARTILE ALONE, grid ending at 16.5 (quartile 4 is not in the clean set; shown for comparison)
+  quartile 1: fraction | lnZ minus the set's best | best in | mean f_pm | largest top-node share
+    0.00 | 0.00 [0.00, 0.00] | 12 of 12 | 10.36 [6.97, 12.61] | 0.504
+    0.10 | -3.95 [-5.72, -1.69] | 0 of 12 | 4.14 [2.92, 7.19] | 0.000
+    0.20 | -33.15 [-34.49, -29.89] | 0 of 12 | 3.83 [2.53, 4.45] | 0.000
+    0.35 | -100.99 [-103.30, -98.96] | 0 of 12 | 3.06 [2.25, 3.99] | 0.000
+    0.50 | -189.66 [-192.84, -186.52] | 0 of 12 | 1.85 [1.52, 3.38] | 0.000
+    0.70 | -329.79 [-334.73, -327.05] | 0 of 12 | 1.72 [1.27, 3.29] | 0.000
+  quartile 2: fraction | lnZ minus the set's best | best in | mean f_pm | largest top-node share
+    0.00 | -14.82 [-15.93, -13.50] | 0 of 12 | 5.37 [3.84, 7.93] | 0.193
+    0.10 | 0.00 [0.00, 0.00] | 12 of 12 | 3.68 [2.74, 5.31] | 0.001
+    0.20 | -9.71 [-10.88, -7.98] | 0 of 12 | 2.78 [2.20, 3.63] | 0.000
+    0.35 | -50.01 [-51.77, -48.83] | 0 of 12 | 2.19 [1.69, 2.57] | 0.000
+    0.50 | -116.32 [-117.40, -115.21] | 0 of 12 | 2.12 [1.54, 2.45] | 0.000
+    0.70 | -230.72 [-232.98, -229.09] | 0 of 12 | 1.99 [1.36, 2.30] | 0.000
+  quartile 3: fraction | lnZ minus the set's best | best in | mean f_pm | largest top-node share
+    0.00 | -5.44 [-7.26, -3.98] | 0 of 12 | 16.16 [14.91, 16.35] | 0.970
+    0.10 | 0.00 [0.00, 0.00] | 12 of 12 | 15.27 [13.87, 16.11] | 0.920
+    0.20 | -6.23 [-7.19, -4.72] | 0 of 12 | 9.12 [4.86, 13.68] | 0.554
+    0.35 | -38.88 [-39.92, -37.07] | 0 of 12 | 3.30 [2.13, 4.07] | 0.001
+    0.50 | -94.41 [-95.73, -92.85] | 0 of 12 | 2.54 [2.08, 3.12] | 0.000
+    0.70 | -192.76 [-195.03, -191.10] | 0 of 12 | 2.24 [1.91, 2.60] | 0.000
+  quartile 4: fraction | lnZ minus the set's best | best in | mean f_pm | largest top-node share
+    0.00 | -185.06 [-198.15, -171.89] | 0 of 12 | 16.50 [16.50, 16.50] | 1.000
+    0.10 | -124.88 [-134.50, -115.49] | 0 of 12 | 16.50 [16.50, 16.50] | 1.000
+    0.20 | -86.02 [-93.85, -80.63] | 0 of 12 | 16.50 [16.50, 16.50] | 1.000
+    0.35 | -41.21 [-45.80, -35.62] | 0 of 12 | 16.50 [16.50, 16.50] | 1.000
+    0.50 | -13.55 [-15.72, -9.32] | 0 of 12 | 16.50 [16.49, 16.50] | 1.000
+    0.70 | 0.00 [0.00, 0.00] | 12 of 12 | 16.34 [15.56, 16.47] | 0.994
+
+C. BY GRID END: mean f_pm of the third quartile in the joint clean fit (median over the 12 table sets), largest top-node share, sets above 0.5
+  fraction 0.00: to 8.4: 7.82, 0.980, 12 of 12; to 11.8: 11.61, 0.998, 12 of 12; to 16.5: 16.20, 0.974, 12 of 12
+  fraction 0.10: to 8.4: 7.63, 0.937, 9 of 12; to 11.8: 11.68, 0.994, 12 of 12; to 16.5: 15.24, 0.920, 11 of 12
+  fraction 0.20: to 8.4: 5.28, 0.655, 5 of 12; to 11.8: 9.54, 0.930, 7 of 12; to 16.5: 11.72, 0.554, 1 of 12
+  fraction 0.35: to 8.4: 3.35, 0.279, 0 of 12; to 11.8: 3.53, 0.073, 0 of 12; to 16.5: 3.56, 0.004, 0 of 12
+  fraction 0.50: to 8.4: 2.52, 0.087, 0 of 12; to 11.8: 2.53, 0.003, 0 of 12; to 16.5: 2.53, 0.000, 0 of 12
+  fraction 0.70: to 8.4: 2.20, 0.019, 0 of 12; to 11.8: 2.20, 0.000, 0 of 12; to 16.5: 2.20, 0.000, 0 of 12
+
+COUNTS FOR THE STATEMENTS OF THE ADDITION (grid ending at 16.5)
+  (a) table sets whose joint clean fit prefers a companion fraction of 0.35 or more: 0 of 12 (at the top of the fraction grid, 0.7: 0 of 12)
+  (b) table sets with a top-node share above 0.5 at their own preferred fraction: 11 of 12 (largest share 0.920, option 0, BE 101, fraction 0.10)
+  (c) table sets where the third quartile alone prefers a larger fraction than the first alone and the second alone: 0 of 12
+  rule of the addition: a round with a node at 23.1 follows the co-reads only if (b) is not 0 -> the round follows
+
+checks of this script: PASS
