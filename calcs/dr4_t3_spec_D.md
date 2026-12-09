@@ -470,3 +470,41 @@ Statements, with my probability:
   pairs above 1.442 as the other half: 0.65.
 
 No letter fires in any case; 35 and 8 do not move.
+
+## Addition, 2026-12-09 14:20 UTC: the corrected read is in
+
+Step 1 (calcs/dr4_t3_rot_counts.py dr4 -> data/dr4_t3_rot_counts.txt, run 14:18:02 UTC,
+after the addition above was public in eead484 at 14:17:48 UTC; two checks PASS).
+
+- Third quartile, pairs above 1.442: 12 before and 10 after at 6-20 kAU ((o) hit), 3 and
+  0 at 20-50 kAU ((p) hit).
+- All kept pairs: 41 and 37, 14 and 8 in the two wide bins; unchanged below 6 kAU (175
+  and 101).
+- Pairs beyond 6 kAU of quartiles 1 to 3, split at the median kappa_geo (0.0410), switch
+  on: the median scaled velocity is 0.5378 in the lower half and 0.5931 in the upper; 6
+  and 17 pairs lie above 1.442. (t) and (u) hit. By quartile the lower half has 0.543,
+  0.527, 0.543 and the upper half 0.562, 0.584, 0.666; the medians at 0.2-2 kAU are
+  0.512, 0.537, 0.527.
+
+Step 2 (calcs/dr4_t3_read.py rebuild with T3_ROT=1, run 14:19:00 UTC ->
+data/dr4_t3_read_read_dy_rebuild_rot.txt; the run with 2,000 resamples is reported when
+it ends). Against the uncorrected round ending at 16.5:
+
+- the largest change of a table entry is 18.25 in lnL;
+- the edge rule fires in 7 of 36 configurations (largest share 0.737), down from 12
+  (0.920); (q) hit in both parts;
+- preferred amplitude, rows of the external convention, largest per companion node:
+  0.20, 0.00, 0.00 (uncorrected 0.20, 0.10, 0.10); 18 of the 108 rows change and all
+  stay at or below 0.20; (r) hit;
+- the reader's line is no longer LIMIT. Its clause D0 < 10 fails in one configuration
+  (BE, 101, node 0.10, env1.5: 10.03), so none of the four lines holds. (s) missed: I
+  had given 0.8 to LIMIT staying.
+
+The line still reads "not readable as final", and no letter fires.
+
+Reading, mine, not a result. The split by kappa_geo is the new fact: the wide pairs
+with a small geometric scale are within a few percent of the close pairs, and the excess
+sits in the half with the large scale. That half is also the wider half in separation,
+so this table does not separate geometry from a dependence on separation. A table that
+holds the internal acceleration fixed and splits by the systemic proper motion would,
+and it can be made on the EDR3 velocities first.
