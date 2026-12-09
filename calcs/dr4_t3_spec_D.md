@@ -272,3 +272,57 @@ is run:
   first: 0.5;
 - (g) the share of pairs with a counterpart label other than the common one is at least
   twice as large in the third quartile as in the first: 0.6.
+
+## Addition, 2026-12-09 13:52 UTC: which histogram cells pay for the large factor; written before it is run
+
+The table of what the quartiles are made of (data/dr4_t3_quart_comp.txt, run 12:32:38 UTC)
+passed its five checks; of the four statements above, (d) and (g) hit, (e) and (f) missed.
+
+A caution on a sentence I wrote with that table (log line and commit message of 7099b0c):
+"a factor of 15 is about 0.05 of the velocity scale" holds for the median pair. The
+velocity scale falls with separation, so for the pairs beyond 6 kAU the same factor is a
+several times larger share of the scale. The median hides this; the table below prints the
+scaled error by separation bin.
+
+The fits stored the model's log-probability of every histogram cell at every grid point
+(data/stage9i_lpp_*.npy and data/stage9j_lpp_*.npy, kept locally, about 630 MB per table
+set). calcs/dr4_t3_read_bins.py reads them for the round ending at 16.5
+(calcs/dr4_t3_cfg_read_dy.json). No new fit is made. Per table set (12) and quality
+quartile, with the companion fraction at 0.10:
+
+- H is the grid point with the largest log-likelihood of that quartile alone; L is the
+  same with the factor held at 3.0; C is the best point with the companion fraction at
+  0.35.
+- G = lnL(H) - lnL(L) is split exactly into the contributions of the histogram cells
+  (observed count times the difference of the model log-probabilities) and summed by
+  separation bin (0.2-2, 2-6, 6-20, 20-50 kAU), by band of the scaled velocity (A: below
+  0.111; B: 0.111 to 0.461; C: 0.461 to 1.084; D: 1.084 to 1.442, which holds the bound
+  limit 1.4142; E: above 1.442) and by angle bin. GC = lnL(H) - lnL(C) likewise.
+- For the third quartile: observed counts and the counts expected at L, H and C in each
+  of the 20 cells (separation bin times band).
+- Without a model: the observed share of pairs per band by quartile and separation bin,
+  and the 16%, 50% and 84% points of the scaled formal error by quartile and separation
+  bin.
+
+Checks, pass marks fixed here: (A) the stored cell probabilities rebuild the stored
+log-likelihood tables at H, L, C and at 50 random grid points per table set and quartile
+to 1e-6; (B) the observed histograms are identical in all table files. The script was
+written by a helper and tried only on the EDR3 stand-in tables
+(calcs/dr4_t3_cfg_edr3x.json) before this addition was public; I read it once.
+
+Statements about the third quartile, with my probability; each means "in at least 9 of
+the 12 table sets" unless said otherwise:
+
+- (h) the separation bins beyond 2 kAU carry more than half of G: 0.65;
+- (i1) bands D and E together carry more than half of G: 0.4;
+- (i2) band A carries more than half of G: 0.15;
+- (j) at L the model expects fewer pairs in band E than are observed: 0.7;
+- (k) G is above 10: 0.8;
+- (l) at C the model expects more pairs in band E than are observed: 0.8;
+- (m) H takes the extra dispersion of 0.045 km/s: 0.7;
+- (n) one number, not a count: the median scaled formal error of the third quartile in
+  the 6-20 kAU bin, times 16.5, is above 0.15: 0.8.
+
+What it can show: where the gain in likelihood sits (which separations, which
+velocities). What it cannot show: the cause. Nothing is decided by this table; the
+reader's line stays "not readable as final".
