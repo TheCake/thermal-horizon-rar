@@ -827,3 +827,38 @@ flagged pairs: 1.059 and 1.056 unflagged, against about 1.01 from the geometric 
 The unflagged pairs of the fourth quartile, with a poor astrometric fit and no solved
 companion, have 1.21. So what is left in the clean quartiles is either companions the
 release could not solve or something else, and this table cannot say which.
+
+## Addition, 2026-12-10 12:21 UTC: stage 4QD on the cube behind Paper 1's full-sample numbers
+
+calcs/stage4qd_edr3_refit.py --cube a2c -> data/stage4qd_edr3_refit_a2c.txt, run 12:20:09
+UTC, after the addition naming it was public at 12:15:01 UTC. G1 PASS (1.1e-11 and
+5.1e-11), G2 strata PASS (12 of 12), G2 full sample PASS (with the switch unset the six
+printed values of data/stage12a_kernel_read.txt are reproduced), G3 PASS.
+
+Full sample under the adopted companion prior, uncorrected -> corrected:
+
+| run | amplitude | gain over Newton |
+|---|---|---|
+| simple, 31 | 0.593 -> 0.517 | +5.42 -> +7.62 |
+| simple, 101 | 0.690 -> 0.618 | +14.48 -> +13.99 |
+| BE, 31 | 0.729 -> 0.773 | +8.26 -> +10.21 |
+| BE, 101 | 0.633 -> 0.760 | +9.09 -> +9.97 |
+| simple, seed mean | 0.642 -> 0.567 | +9.95 -> +10.80 |
+| BE, seed mean | 0.681 -> 0.767 | +8.67 -> +10.09 |
+
+The companion fraction stays on the node 0.20 in every run. With the fraction pinned at
+0.10 the amplitude is 0.71 to 0.92 before and 0.77 to 0.86 after, at a gain of +28 to
++35 before and +24 to +32 after; pinned at 0.35 it is 0 in every run, before and after.
+
+Statements. (E2) missed: the gain does not fall, it rises by 0.85 and 1.41. (E3): below
+0.55 missed (0.567 and 0.767), above 0.20 hit. (E5): amplitude change below 0.08 missed
+(-0.074 and +0.086), gain change below 3 hit. (E4) as in the first run.
+
+Reading, mine, not a result. The fit numbers behind Paper 1 move by less than they
+differ between the two realizations of the model: the clean strata still prefer zero and
+exclude an amplitude of 0.5 by 13 to 32, and the full-sample amplitude is 0.57 and 0.77
+at a gain of about +10. I had expected the correction to cost the full-sample fit a
+third of its gain and it cost nothing. What changed in the EDR3 results is the
+model-free ratio (1.078 to 1.060, stage 4QB) and the count of fast pairs at 20-50 kAU
+(13 to 5). The comparison of that count with the model in Paper 1 has not been redone.
+What happens to Paper 1 is the author's decision.

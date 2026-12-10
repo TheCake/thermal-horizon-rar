@@ -51,16 +51,35 @@ MISSED, on unrounded values; a different outcome on the printed digits is
 said in the line). The script exits non-zero if G1, G3 or a checkable part
 of G2 fails, and then does not read the corrected tables.
 
+Option --cube a2c (second run; addition of 2026-12-10 12:14 UTC headed
+"stage 4QD, first run"). The first run found that the identity cube a2id is
+not the cube behind data/stage12a_kernel_read.txt. With --cube a2c the
+full-sample entry of the identity config points at
+data/stage7j_cube_full_lker90_t3a2c_{seed}_{law}.npy and its cell
+log-probabilities data/stage7j_logpp_full_lker90_t3a2c_{seed}_{law}.npy
+(check A2c of calcs/dr4_t3_cmp.py: the two-epoch build at the identity
+point, equal to the lker90 cubes); the config is changed in memory, in the
+legs and in the parent, and nothing else in it changes (same five amplitude
+nodes 0, 0.5, 1, 1.5, 2; the strata block as it is). Pass marks as above,
+with the full-sample part of G2 checkable: the six printed values must be
+reproduced with the switch unset (PASS or FAIL), and the corrected tables
+are read only if G1, both parts of G2 and G3 pass. Statements E2 to E4 as
+written at 11:59 and E5 of the addition of 12:14. Without the option
+(--cube a2id) the script is the first run.
+
 run from the repo root:  py -X utf8 calcs/stage4qd_edr3_refit.py
+                         py -X utf8 calcs/stage4qd_edr3_refit.py --cube a2c
 reads  calcs/dr4_t3_cfg_identity.json and the tables, cubes and cell
-       log-probabilities it names; data/edr3_binaries.fits.gz (through
-       calcs/dr4_t3_loader.py); data/stage9i_tables_*, data/stage9j_tables_*
-       and data/stage7j_cube_full_lker90_* (the tables behind the two
-       printed files); data/stage11b_r1read.txt,
+       log-probabilities it names (with --cube a2c the a2c cube and its
+       cell log-probabilities in place of a2id's); data/edr3_binaries.fits.gz
+       (through calcs/dr4_t3_loader.py); data/stage9i_tables_*,
+       data/stage9j_tables_* and data/stage7j_cube_full_lker90_* (the tables
+       behind the two printed files); data/stage11b_r1read.txt,
        data/stage12a_kernel_read.txt; data/stage7jz_prior.npz and
        data/stage7j_prior.npz (the companion priors, read by
        calcs/stage7jz_read.py)
-writes data/stage4qd_edr3_refit.txt
+writes data/stage4qd_edr3_refit.txt; with --cube a2c
+       data/stage4qd_edr3_refit_a2c.txt
 """
 import argparse
 import contextlib
@@ -79,8 +98,9 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-OUT = 'data/stage4qd_edr3_refit.txt'
-RUNS = [('simple', 31), ('simple', 101), ('BE', 31), ('BE', 101)]
+OUTS = {'a2id': 'data/stage4qd_edr3_refit.txt',
+        'a2c': 'data/stage4qd_edr3_refit_a2c.txt'}
+RUNS =[('simple', 31), ('simple', 101), ('BE', 31), ('BE', 101)]
 FAMS = ('simple', 'BE')
 QN = ('Q1', 'Q2', 'Q3', 'Q4')
 NPAIRS = 14071                 # G3
@@ -101,8 +121,25 @@ def out(s=''):
     lines.append(s)
 
 
+def config(R, cube):
+    """the identity config; with cube 'a2c' its full-sample entry (leakage
+    rule) points at the a2c cube and its cell log-probabilities. Built in
+    memory; no other key changes: the amplitude grid of the entry is the
+    five-node grid the a2c cube was built on (calcs/stage7j_marginal.py,
+    A_GRID without T3_AGRID=fine; load_option of the reader asserts the
+    cube's first axis against it), and its flag 'coarse' (a grid other than
+    the registered fine one) holds for a2c as for a2id and is not read by
+    rebuild_tables"""
+    cfg = json.load(io.open(R.IDENTITY_CFG, encoding='utf-8'))
+    assert cube in OUTS, cube
+    if cube == 'a2c':
+        fc = cfg['options']['base']['full']['leak']
+        fc['cube'], fc['lpp'] = CUBE_A2C, LPP_A2C
+    return cfg
+
+
 # ------------------------------------------------------------- one leg
-def leg(state, store):
+def leg(state, store, cube):
     """one state of the switch in one process: T3_ROT is set or removed
     BEFORE the reader (and with it the loader) is imported; the rebuilt
     tables and the per-pair arrays go to the file `store`"""
@@ -113,7 +150,7 @@ def leg(state, store):
     sys.path.insert(0, HERE)
     import dr4_t3_read as R
     from dr4_t3_loader import NV, NG
-    cfg = json.load(io.open(R.IDENTITY_CFG, encoding='utf-8'))
+    cfg = config(R, cube)
     assert cfg.get('source', 'edr3') == 'edr3'
     assert R.rot_on() == (state == 'on')
     t0 = time.time()
@@ -135,14 +172,14 @@ def leg(state, store):
           f"{time.time() - t0:.0f} s", flush=True)
 
 
-def run_leg(state, tmp):
+def run_leg(state, tmp, cube):
     """run this script as a child for one leg -> dict of its arrays"""
     store = os.path.join(tmp, f'leg_{state}.npz')
     env = dict(os.environ)
     env.pop('T3_ROT', None)
     r = subprocess.run([sys.executable, '-X', 'utf8',
                         os.path.abspath(__file__), '--leg', state,
-                        '--store', store], env=env, cwd=ROOT)
+                        '--store', store, '--cube', cube], env=env, cwd=ROOT)
     if r.returncode != 0:
         sys.exit(f"stage 4QD: the leg '{state}' did not finish")
     with np.load(store) as z:
@@ -219,7 +256,8 @@ def full_read(S12, ld):
     digits = [line[c].split(' P(sq)=')[0] for c in RUNS] + \
              [mline[law].split(' | ')[0] for law in FAMS]
     return dict(cell=cell, line=line, mean=mean, mline=mline, pin=pin,
-                digits=digits, textA=la, textC=txC.strip('\n'))
+                digits=digits, textA=la, textC=txC.strip('\n'),
+                agrid=np.asarray(nsA['A_GRID'], float))
 
 
 def share(line, name):
@@ -227,14 +265,14 @@ def share(line, name):
     return re.search(r'P\(' + name + r'\)=(\[[^\]]*\])', line).group(1)
 
 
-def finish(gates):
+def finish(gates, cube):
     bad = [g for g, v in gates.items() if v == 'FAIL']
     out(f"\nruntime {time.time() - T0:.0f} s")
     out("gates: " + ', '.join(f"{g} {v}" for g, v in gates.items()))
     out(f"gates {'FAIL' if bad else 'PASS'}"
         + ('' if bad or 'NOT CHECKABLE' not in gates.values() else
            ' where checkable (a part reported NOT CHECKABLE is not a pass)'))
-    with open(OUT, 'w', encoding='ascii', errors='backslashreplace',
+    with open(OUTS[cube], 'w', encoding='ascii', errors='backslashreplace',
               newline='\n') as f:
         f.write('\n'.join(lines) + '\n')
     sys.exit(1 if bad else 0)
@@ -248,7 +286,7 @@ def verdict(raw, printed):
 
 
 # -------------------------------------------------------------- parent
-def main():
+def main(cube='a2id'):
     for k in ('T3_SRC', 'T3_MATCH', 'T3_VEL', 'T3_PULLDIR'):
         if k in os.environ:
             sys.exit(f"stage 4QD is EDR3 only: unset {k} and run again")
@@ -265,7 +303,8 @@ def main():
         inject=dict(os=os, io=io, contextlib=contextlib, HERE=R.HERE))
     sha = lambda n: hashlib.sha256(                         # noqa: E731
         S12['src_of'](n).encode('utf-8')).hexdigest()[:16]
-    cfg = json.load(io.open(R.IDENTITY_CFG, encoding='utf-8'))
+    first = cube == 'a2id'           # the first run, wording unchanged
+    cfg = config(R, cube)
     sc = cfg['options']['base']['strata']
     fc = cfg['options']['base']['full']['leak']
     assert [(l, s) for l in cfg['laws'] for s in cfg['seeds']] == RUNS
@@ -275,24 +314,41 @@ def main():
 
     out(f"STAGE 4QD: the EDR3 fit numbers behind Paper 1 on velocities with "
         f"the axis turn removed. Run {stamp}")
-    out("EDR3 catalogue only, no DR4 table. Tables = histogram of the pairs "
-        "x stored cell log-probabilities")
-    out(f"of the identity regression ({R.IDENTITY_CFG}: strata tables b2id, "
-        f"full-sample cube a2id,")
-    out("leakage rule), rebuilt by rebuild_tables of calcs/dr4_t3_read.py "
-        "with the loader switch T3_ROT unset")
-    out('("before") and set to 1 ("after"), each in its own process.')
+    if first:
+        out("EDR3 catalogue only, no DR4 table. Tables = histogram of the "
+            "pairs x stored cell log-probabilities")
+        out(f"of the identity regression ({R.IDENTITY_CFG}: strata tables "
+            f"b2id, full-sample cube a2id,")
+        out("leakage rule), rebuilt by rebuild_tables of "
+            "calcs/dr4_t3_read.py with the loader switch T3_ROT unset")
+        out('("before") and set to 1 ("after"), each in its own process.')
+    else:
+        out(f"Second run, option --cube {cube}. EDR3 catalogue only, no DR4 "
+            f"table. Tables = histogram of the pairs x stored")
+        out(f"cell log-probabilities: strata tables b2id of the identity "
+            f"regression ({R.IDENTITY_CFG});")
+        out(f"full-sample cube {cube}, leakage rule ({fc['cube']}")
+        out(f"with {fc['lpp']}), in place of the identity")
+        out("cube a2id. Rebuilt by rebuild_tables of calcs/dr4_t3_read.py "
+            "with the loader switch T3_ROT unset")
+        out('("before") and set to 1 ("after"), each in its own process.')
     out(f"readers from source: strata combiner calcs/stage11b_r1read.py "
         f"(sha256 {R.H11B}); full sample")
     out(f"calcs/stage7jz_read.py (sha256 {sha('stage7jz_read.py')}) and the "
         f"pinned-fraction block of calcs/paper1_figures.py")
     out(f"(sha256 {sha('paper1_figures.py')}), run through reader_A, "
         f"reader_C and loaders of calcs/stage12a_kernel_read.py")
-    out(f"(sha256 {H12}). Pass marks and statements: "
-        f"calcs/dr4_t3_spec_D.md, addition of 2026-12-10 11:59 UTC.")
+    if first:
+        out(f"(sha256 {H12}). Pass marks and statements: "
+            f"calcs/dr4_t3_spec_D.md, addition of 2026-12-10 11:59 UTC.")
+    else:
+        out(f"(sha256 {H12}). Pass marks and statements: "
+            f"calcs/dr4_t3_spec_D.md, additions of 2026-12-10 11:59 UTC and")
+        out('12:14 UTC (the one headed "stage 4QD, first run").')
 
     # ---------------- which stored tables are behind the printed files
-    out("\nare the identity tables the tables behind the printed files? "
+    out(f"\nare the {'identity tables' if first else 'tables read here'} "
+        f"the tables behind the printed files? "
         "(max |difference| per run, in the order")
     out("simple 31, simple 101, BE 31, BE 101)")
     ds, grid_same = [], True
@@ -320,13 +376,13 @@ def main():
     dc = [float(np.max(np.abs(stored_c[c] - printed_c[c]))) if shp_same
           else float('nan') for c in RUNS]
     c_ident = shp_same and max(dc) == 0.0
-    out(f"  full sample: a2id against data/stage7j_cube_full_{CUBE_PRINTED}_"
-        f"{{seed}}_{{law}}.npy")
+    out(f"  full sample: {cube} against data/stage7j_cube_full_"
+        f"{CUBE_PRINTED}_{{seed}}_{{law}}.npy")
     out(f"    (the cubes {PRINTED_F} was printed from): "
         + ("same shape; " if shp_same else "THE SHAPES DIFFER; ")
         + ', '.join(f"{v:.2e}" for v in dc)
         + (" -> identical" if c_ident else " -> NOT identical"))
-    if not c_ident:
+    if first and not c_ident:
         # which cube the identity cube is, and where a rebuild of the
         # printed file's cubes with stored cell probabilities lies
         p_old = R.EDR3_CFG['options']['base']['full']['leak']['cube']
@@ -354,7 +410,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix='stage4qd_') as tmp:
         # ------------------------------------------- leg before, G1, G2
         out('\nleg "before" (T3_ROT unset)')
-        B = run_leg('off', tmp)
+        B = run_leg('off', tmp, cube)
         gates['G1'] = 'PASS' if (float(B['dmax']) <= TOL
                                  and float(B['dfull']) <= TOL) else 'FAIL'
         out(f"G1 rebuilt against stored, largest |difference|: strata tables "
@@ -362,7 +418,7 @@ def main():
             f"{float(B['dfull']):.3e} (mark {TOL:g} each) -> {gates['G1']}")
         if gates['G1'] == 'FAIL':
             out("stopped: the corrected tables are not read")
-            finish(gates)
+            finish(gates, cube)
 
         sb, n_ok, n_all, miss = {}, 0, 0, []
         for law, seed in RUNS:
@@ -390,18 +446,24 @@ def main():
             c: B[f'CUBE_{c[0]}_{c[1]}'] for c in RUNS}))
         fs = full_read(S12, shelf_loaders(R, stored_c))
         fp = full_read(S12, ld_printed)
+        # the amplitude nodes of the config entry are the reader's own
+        assert all(np.array_equal(B[f'gF_{l}_{s}'], fb['agrid'])
+                   for l, s in RUNS)
 
         def nhit(fr):
             return sum(any(l.startswith('  ' + s + ' ') for l in ref_f)
                        for s in fr['digits'])
         n_text = sum(('  ' + l) in ref_f for l in fp['textA'][:-1])
-        if c_ident:
+        if c_ident or not first:
+            # second run: checkable by its pass mark, PASS or FAIL
             gb = 'PASS' if nhit(fb) == 6 else 'FAIL'
         else:
             gb = 'NOT CHECKABLE'
         out(f"G2 full sample: {nhit(fb)}/6 printed values of {PRINTED_F} "
             f"reproduced (amplitude and gain: four runs, two seed means)"
-            + ('' if c_ident else f"; the identity cube is not the cube "
+            + ('' if c_ident else
+               f"; the {'identity cube' if first else 'cube ' + cube} is "
+               f"not the cube "
                f"behind the file (it differs by up to {np.nanmax(dc):.2e})")
             + f" -> {gb}")
         out(f"   reader check, not a gate: the same reader path on the "
@@ -416,23 +478,29 @@ def main():
                       for c in RUNS for i in (0, 1)),
                   max(abs(fs['mean'][l][i] - fb['mean'][l][i])
                       for l in FAMS for i in (0, 1)))
-        out("   the stored (not rebuilt) identity cube a2id through the "
-            "same reader, the like-for-like \"before\":")
+        if first:
+            out("   the stored (not rebuilt) identity cube a2id through the "
+                "same reader, the like-for-like \"before\":")
+        else:
+            out(f"   the stored (not rebuilt) cube {cube} through the same "
+                f"reader:")
         for s in fs['digits']:
             out(f"     {s}")
         out(f"   rebuilt with the switch unset: "
             f"{'the same six printed values' if same_sb else 'DIFFERENT'}"
             f" (largest |difference| of an unrounded value {dsb:.1e})")
         gates['G2 strata'], gates['G2 full sample'] = ga, gb
-        if 'FAIL' in (ga, gb) or not same_sb:
+        # second run: the corrected tables are read only on PASS of both
+        if 'FAIL' in (ga, gb) or not same_sb or (
+                not first and (ga, gb) != ('PASS', 'PASS')):
             if not same_sb:
                 gates['G2 full sample'] = 'FAIL'
             out("stopped: the corrected tables are not read")
-            finish(gates)
+            finish(gates, cube)
 
         # ----------------------------------------------- leg after, G3
         out('\nleg "after" (T3_ROT=1)')
-        A = run_leg('on', tmp)
+        A = run_leg('on', tmp, cube)
     g3 = (int(B['n']) == int(A['n']) == NPAIRS
           and np.array_equal(B['rows'], A['rows'])
           and np.array_equal(B['strat'], A['strat'])
@@ -447,7 +515,7 @@ def main():
         f"{np.array_equal(B['sepbin'], A['sepbin'])} -> {gates['G3']}")
     if not g3:
         out("stopped: the corrected tables are not read")
-        finish(gates)
+        finish(gates, cube)
     out(f"   pairs in another (velocity, angle) cell after the correction: "
         f"{int(moved.sum())} of {len(moved)}; by separation bin "
         + ', '.join(str(int(moved[B['sepbin'] == b].sum()))
@@ -482,7 +550,7 @@ def main():
         b, a = sb[c], sa[c]
         out(f"  [{c[0]} {c[1]}] M-DROP {b['mdrop']:.3f} -> {a['mdrop']:.3f}"
             f" | M-STD {b['mstd']:.3f} -> {a['mstd']:.3f}")
-    out("\nfull sample (cube a2id, leakage rule; reader "
+    out(f"\nfull sample (cube {cube}, leakage rule; reader "
         "calcs/stage7jz_read.py, companion prior LANDED-CONV, five-node")
     out("noise grid): amplitude a_marg, gain over Newton dN, posterior "
         "shares of the noise-factor nodes")
@@ -520,9 +588,17 @@ def main():
             for fv in (0.10, 0.20, 0.35)))
 
     # ------------------------------------------------- statements
-    out("\nstatements of the addition (probability given there in "
-        "brackets), on unrounded values")
-    if not c_ident:
+    if first:
+        out("\nstatements of the addition (probability given there in "
+            "brackets), on unrounded values")
+    else:
+        out("\nstatements of the additions (probability given there in "
+            "brackets), on unrounded values: E2, E3 and E4 as")
+        out("written at 11:59 (E2 and E3 with the starting values 0.64 at "
+            "+10.0 and 0.68 at +8.7 as seed means, which")
+        out(f"the cube {cube} reproduces with the switch unset: G2, full "
+            f"sample), E5 from the addition of 12:14")
+    if first and not c_ident:
         out("  E2 and E3 name +10.0, +8.7, 0.64 and 0.68 as the uncorrected "
             f"values. Those are the values of the {CUBE_PRINTED}")
         out("  cubes (G2, full sample: NOT CHECKABLE). They are read here "
@@ -564,15 +640,34 @@ def main():
         + ', '.join(f"{v:.3f}" for v in md) + " -> "
         + verdict(all(v <= 0.05 for v in md),
                   all(r1(v, 3) <= 0.05 for v in md)))
-    finish(gates)
+    if not first:
+        # E5: the size of the change of the seed means between the legs
+        da = {l: fa['mean'][l][0] - fb['mean'][l][0] for l in FAMS}
+        dn = {l: fa['mean'][l][1] - fb['mean'][l][1] for l in FAMS}
+        da_p = {l: round(abs(r1(fa['mean'][l][0], 2)
+                             - r1(fb['mean'][l][0], 2)), 6) for l in FAMS}
+        dn_p = {l: round(abs(r1(fa['mean'][l][1], 1)
+                             - r1(fb['mean'][l][1], 1)), 6) for l in FAMS}
+        out(f"  E5 [0.8] full sample on {cube}: the seed-mean amplitude "
+            f"changes by less than 0.08 in both families: "
+            + ', '.join(f"{l} {da[l]:+.3f}" for l in FAMS) + " -> "
+            + verdict(all(abs(da[l]) < 0.08 for l in FAMS),
+                      all(da_p[l] < 0.08 for l in FAMS))
+            + "; [0.65] the seed-mean gain over Newton changes by less than "
+            "3 in size in both: "
+            + ', '.join(f"{l} {dn[l]:+.2f}" for l in FAMS) + " -> "
+            + verdict(all(abs(dn[l]) < 3 for l in FAMS),
+                      all(dn_p[l] < 3 for l in FAMS)))
+    finish(gates, cube)
 
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('--leg', choices=('off', 'on'))
     ap.add_argument('--store')
+    ap.add_argument('--cube', choices=tuple(OUTS), default='a2id')
     a = ap.parse_args()
     if a.leg:
-        leg(a.leg, a.store)
+        leg(a.leg, a.store, a.cube)
     else:
-        main()
+        main(a.cube)
