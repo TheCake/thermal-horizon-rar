@@ -745,3 +745,44 @@ a2id I now expect (E2) and the first part of (E3) to miss, and I add:
 
 - (E5) On a2c the seed-mean amplitude changes by less than 0.08 in both families. 0.8.
   The seed-mean gain over Newton changes by less than 3 in size in both. 0.65.
+
+## Addition, 2026-12-10 12:19 UTC: the split of the kinematics by companion label (DR4.md 9A.5 and 9B item 6), written before it is run
+
+DR4.md 9A.5 announced "a split of the EDR3 kinematics by label (pairs with and without a
+flagged companion)", and 9B item 6 kept it: "reported as planned and carries no cell".
+It has not been made yet. The labels are in hand: pull A carries the astrometry_origin
+of every counterpart, and the table of 2026-12-09 printed their counts (1,481 kept pairs
+have at least one component whose astrometry in gaia_source comes from a non-single-star
+solution: 885 acceleration, 444 two-body orbit, 152 multiple orbits; some pairs carry
+two types).
+
+Why now. With the axis turn removed the wide pairs are faster than the close pairs by
+6.0 percent (EDR3 velocities) and 4.7 percent (DR4 velocities), and the geometric terms
+left in the data give about 1 percent. The model has one companion fraction per stratum
+at every separation. If flagged companions are more common among the wide pairs, or
+their pairs faster there, part of the excess is theirs.
+
+Script: calcs/dr4_t3_label_split.py -> data/dr4_t3_label_split.txt. A pair is flagged if
+at least one counterpart has an astrometry_origin beginning with nss_. Tables: flagged
+share by separation bin; median scaled velocity of flagged and unflagged pairs by bin;
+the ratio of medians 6-30 kAU over 0.2-2 kAU for all, unflagged and flagged pairs, on
+the DR4 and the EDR3 velocities of the same 14,070 pairs, with the switch T3_ROT unset
+and set. Pass marks: the five checks of the script (same pairs; counterparts; label
+counts equal to the table of 2026-12-09; the DR4 row of all pairs equal to
+data/dr4_t3_rot_ratio.txt; the EDR3 load equal to stage 4QB).
+
+Two limits, known before the run. The DR4 velocities of this read come from the
+single-star solution of every star, flagged or not, so a flagged star's proper motion
+still holds its orbital motion. And the label finds only the companions that the
+release could solve; a pair without a label is not a pair without a companion.
+
+Statements with probabilities, written before the run.
+
+- (L1) The flagged share is larger at 6-30 kAU than at 0.2-2 kAU. 0.5.
+- (L2) On the corrected DR4 velocities the flagged pairs have a median scaled velocity
+  more than 5 percent above the unflagged pairs of the same bin: at 0.2-2 kAU, 0.8; at
+  6-30 kAU, 0.7.
+- (L3) On the corrected DR4 velocities the ratio of medians of the unflagged pairs is
+  lower than that of all pairs (1.0467). 0.55. It stays above 1.02. 0.7.
+
+The split carries no cell. No letter fires and no credence moves.
