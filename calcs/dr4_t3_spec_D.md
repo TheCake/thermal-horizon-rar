@@ -521,3 +521,49 @@ The same day two stages on the EDR3 catalogue followed (LOG.md, stages 4QB and 4
 with the axis turn removed, the remaining geometric terms (the depth term and the
 radial-velocity term of the pairs without a catalogue radial velocity) account for about
 one point of the six-point excess of the wide pairs' median scaled velocity.
+
+## Addition, 2026-12-10 11:55 UTC: the round with a node at 23.1 and the four co-reads are in; the same five reads with the axis turn removed, written before they are made
+
+What is in (velocities as registered, without the axis-turn correction; commits 07007da
+and 8e46a39, LOG.md lines of 2026-12-10).
+
+- Round with a node at 23.1 (tags dwn, dw0, dw1): the edge rule is not printed. No
+  extended-grid configuration keeps more than half of the factor's posterior on the top
+  node (largest share 0.342). The capped rows reproduce the first pass exactly, and
+  against the round ending at 16.5 nothing moves by more than 0.08. The grid extension
+  ends here. The reader's line on the data is LIMIT and it is kept in 375 of 2,000
+  resamples, so no line stands.
+- Co-reads on the grid ending at 16.5: DT = 0, the DR4 parallax and T = 5.49 yr leave the
+  largest preferred amplitude per companion node within 0.10 of the main round. With the
+  quality quartiles formed from the EDR3 ruwe the capped conventions prefer up to 0.40,
+  X05 falls to +4.68, and the edge rule is printed in 2 of 36 configurations instead of
+  12. So both the size of the noise factor and how firmly an amplitude of 0.5 is
+  disfavoured depend on which release's quality statistic sorts the pairs.
+
+What is run next. The reader's mode `rebuild` with `T3_ROT=1` on the five configs
+(calcs/dr4_t3_cfg_read_dw.json, _dz, _dq, _dp, _dt), from the stored cell probabilities
+of each round, no new fit. The environment of each read is the one of its round
+(`T3_QMEM=edr3` for dq, `T3_PLX=dr4` for dp). The config dw is also run with 2,000
+resamples.
+
+Pass mark, fixed here: each corrected rebuild is preceded by the same command with the
+switch unset, and the largest difference between rebuilt and stored strata tables must
+be below 1e-9 (the bar of the reader). A config that misses it is not read corrected.
+
+Statements with probabilities, written before the runs.
+
+- (v) Round with 23.1, corrected: the edge rule is not printed. 0.9.
+- (w) Same read: the largest preferred amplitude per companion node on the rows of the
+  external convention is 0.20, 0.00, 0.00, as in the corrected read on the grid ending
+  at 16.5. 0.8.
+- (x) Same read: LIMIT fails on the data through one configuration only (BE, 101, node
+  0.10, env1.5, D0 = 10.03), because the capped rows do not depend on the added nodes.
+  0.95. Over 2,000 resamples the LIMIT conjunction holds in 300 to 450. 0.8.
+- (y) DT = 0, DR4 parallax, T = 5.49 yr, corrected: the largest preferred amplitude over
+  all rows is at most 0.20 in each of the three. 0.85. The edge rule is printed in fewer
+  configurations than in the uncorrected co-read (14, 13, 15) in each of the three. 0.8.
+- (z) EDR3 quartile membership, corrected: the largest preferred amplitude over all rows
+  is at least 0.30. 0.55. The edge rule is printed in at most 2 of 36. 0.75. LIMIT
+  fails. 0.85.
+
+Nothing here restarts Test 3. No letter fires and no credence moves.
