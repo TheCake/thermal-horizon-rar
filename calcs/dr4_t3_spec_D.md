@@ -786,3 +786,44 @@ Statements with probabilities, written before the run.
   lower than that of all pairs (1.0467). 0.55. It stays above 1.02. 0.7.
 
 The split carries no cell. No letter fires and no credence moves.
+
+## Addition, 2026-12-10 12:20 UTC: the split by companion label is in
+
+calcs/dr4_t3_label_split.py -> data/dr4_t3_label_split.txt, run 12:19:26 UTC, after the
+addition above was public at 12:19:21 UTC; five checks PASS. A correction to that
+addition: the flagged pairs are 1,460 of 14,070 (0.104; 54 with both components
+flagged), not 1,481, which was the sum over solution types.
+
+- Share of flagged pairs by separation: 0.105 at 0.2-2 kAU, 0.104 at 2-6, 0.100 at 6-20,
+  0.075 at 20-50; 0.097 at 6-30. It does not rise with separation. (L1) missed. In
+  quartiles 1 to 3 the share is 0.05 at every separation. In the fourth quartile it
+  rises from 0.23 at 0.2-2 kAU to 0.40 at 6-30 kAU.
+- Flagged pairs are faster than unflagged pairs of the same separation, and more so the
+  wider the pair: by a factor 1.20, 1.32, 1.38 at 0.2-2, 2-6, 6-20 kAU on the corrected
+  DR4 velocities (1.34 at 6-30) and 1.24, 1.39, 1.50 on the corrected EDR3 velocities
+  (1.41 at 6-30). Both parts of (L2) hit.
+- Ratio of medians 6-30 kAU over 0.2-2 kAU, corrected velocities, 68% interval:
+
+  | pairs | DR4 velocities | EDR3 velocities |
+  |---|---|---|
+  | all 14,070 | 1.0467 (1.0221-1.0686) | 1.0601 (1.0381-1.0828) |
+  | unflagged, 12,610 | 1.0406 (1.0206-1.0661) | 1.0427 (1.0194-1.0727) |
+  | flagged, 1,460 | 1.1677 (1.1026-1.2202) | 1.1877 (1.1463-1.2600) |
+  | quartiles 1 to 3 | 1.0600 (1.0386-1.0770) | 1.0637 (1.0413-1.0907) |
+  | quartiles 1 to 3, unflagged | 1.0590 (1.0323-1.0780) | 1.0559 (1.0408-1.0875) |
+  | quartile 4, unflagged | 1.2149 (1.1275-1.2901) | 1.2204 (1.1447-1.2872) |
+
+  Both parts of (L3) hit. (The intervals of the first row differ in the fourth decimal
+  from data/dr4_t3_rot_ratio.txt because every row here starts its own generator; check
+  4 reproduces that file with its order of draws.)
+
+Reading, mine, not a result. The pairs in which the release itself solved a companion
+show, model-free, what a companion does: the wider the pair, the larger the excess in
+units of its orbital velocity, 17 to 19 percent between the two separation ranges. That
+is the signature a low-acceleration boost would have. Taking those pairs out lowers the
+ratio of the whole sample (to 1.041 and 1.043), almost all of it through the fourth
+quartile. It does not lower the ratio of the three clean quartiles, which keep few
+flagged pairs: 1.059 and 1.056 unflagged, against about 1.01 from the geometric terms.
+The unflagged pairs of the fourth quartile, with a poor astrometric fit and no solved
+companion, have 1.21. So what is left in the clean quartiles is either companions the
+release could not solve or something else, and this table cannot say which.

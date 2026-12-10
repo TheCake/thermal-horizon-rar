@@ -1,0 +1,83 @@
+Split of the kinematics by companion label (DR4.md 9A.5, 9B item 6), 2026-12-10 12:19:45 UTC
+DESCRIPTIVE READ (dated addition of 2026-12-08 to PREREG-DR4-T3T4.md): Test 3 has stopped under its lost-pair rule and contributes 0; no letter fires and no credence moves. The split carries no cell.
+archive jobs of the pulls: data/dr4_t3_jobs.json
+
+kept pairs 14070; labels over the 28140 components: {'all_source_astrometry': 26518, 'gaia_source_environment': 108, 'nss_acceleration_astro': 910, 'nss_multiple_orbits': 152, 'nss_two_body_orbit': 452}
+flagged pairs (at least one component with an nss_ label): 1460 (0.1038); both components flagged: 54; by solution type {'nss_acceleration_astro': 885, 'nss_multiple_orbits': 152, 'nss_two_body_orbit': 444}
+
+A. FLAGGED PAIRS BY SEPARATION BIN (kAU): pairs, flagged, share; then the share by solution type
+  all kept pairs
+     0.2-2     9949  1042 0.1047 | acceleration_astro 662 (0.0665); multiple_orbits 108 (0.0109); two_body_orbit 286 (0.0287)
+       2-6     2684   280 0.1043 | acceleration_astro 154 (0.0574); multiple_orbits 26 (0.0097); two_body_orbit 106 (0.0395)
+       6-20    1223   122 0.0998 | acceleration_astro 61 (0.0499); multiple_orbits 17 (0.0139); two_body_orbit 45 (0.0368)
+      20-50     214    16 0.0748 | acceleration_astro 8 (0.0374); multiple_orbits 1 (0.0047); two_body_orbit 7 (0.0327)
+       6-30    1361   132 0.0970 | acceleration_astro 65 (0.0478); multiple_orbits 18 (0.0132); two_body_orbit 50 (0.0367)
+  quartiles 1 to 3
+     0.2-2     7058   375 0.0531 | acceleration_astro 306 (0.0434); multiple_orbits 29 (0.0041); two_body_orbit 42 (0.0060)
+       2-6     2233   104 0.0466 | acceleration_astro 80 (0.0358); multiple_orbits 8 (0.0036); two_body_orbit 17 (0.0076)
+       6-20    1064    57 0.0536 | acceleration_astro 40 (0.0376); multiple_orbits 6 (0.0056); two_body_orbit 11 (0.0103)
+      20-50     197     9 0.0457 | acceleration_astro 6 (0.0305); multiple_orbits 1 (0.0051); two_body_orbit 2 (0.0102)
+       6-30    1190    63 0.0529 | acceleration_astro 43 (0.0361); multiple_orbits 7 (0.0059); two_body_orbit 13 (0.0109)
+  quartile 4
+     0.2-2     2891   667 0.2307 | acceleration_astro 356 (0.1231); multiple_orbits 79 (0.0273); two_body_orbit 244 (0.0844)
+       2-6      451   176 0.3902 | acceleration_astro 74 (0.1641); multiple_orbits 18 (0.0399); two_body_orbit 89 (0.1973)
+       6-20     159    65 0.4088 | acceleration_astro 21 (0.1321); multiple_orbits 11 (0.0692); two_body_orbit 34 (0.2138)
+      20-50      17     7 0.4118 | acceleration_astro 2 (0.1176); multiple_orbits 0 (0.0000); two_body_orbit 5 (0.2941)
+       6-30     171    69 0.4035 | acceleration_astro 22 (0.1287); multiple_orbits 11 (0.0643); two_body_orbit 37 (0.2164)
+
+B. MEDIAN SCALED VELOCITY, velocities with T3_ROT=1: unflagged (pairs, median), flagged (pairs, median), flagged over unflagged
+  DR4 corrected
+     0.2-2     8907 0.5416 |  1042 0.6487 | 1.1978
+       2-6     2404 0.5577 |   280 0.7374 | 1.3223
+       6-20    1101 0.5525 |   122 0.7636 | 1.3821
+      20-50     198 0.6357 |    16 0.6765 | 1.0641
+       6-30    1229 0.5636 |   132 0.7575 | 1.3441
+  EDR3 corrected
+     0.2-2     8907 0.5430 |  1042 0.6712 | 1.2362
+       2-6     2404 0.5624 |   280 0.7790 | 1.3852
+       6-20    1101 0.5552 |   122 0.8325 | 1.4994
+      20-50     198 0.6319 |    16 0.6828 | 1.0805
+       6-30    1229 0.5662 |   132 0.7972 | 1.4081
+
+C. RATIO OF MEDIANS 6-30 kAU OVER 0.2-2 kAU (68% interval, 400 resamples, seed 11 for every row): pairs at 0.2-2, pairs at 6-30 | ratio per velocity set
+  DR4 uncorrected
+    all kept pairs                9949  1361 | 1.0521 (1.0300-1.0868)
+    unflagged                     8907  1229 | 1.0459 (1.0263-1.0764)
+    flagged                       1042   132 | 1.1784 (1.0823-1.2563)
+    quartiles 1 to 3              7058  1190 | 1.0641 (1.0468-1.0891)
+    quartiles 1 to 3, unflagged   6683  1127 | 1.0653 (1.0465-1.0846)
+    quartile 4, unflagged         2224   102 | 1.2705 (1.1772-1.3412)
+  DR4 corrected
+    all kept pairs                9949  1361 | 1.0467 (1.0221-1.0686)
+    unflagged                     8907  1229 | 1.0406 (1.0206-1.0661)
+    flagged                       1042   132 | 1.1677 (1.1026-1.2202)
+    quartiles 1 to 3              7058  1190 | 1.0600 (1.0386-1.0770)
+    quartiles 1 to 3, unflagged   6683  1127 | 1.0590 (1.0323-1.0780)
+    quartile 4, unflagged         2224   102 | 1.2149 (1.1275-1.2901)
+  EDR3 uncorrected
+    all kept pairs                9949  1361 | 1.0786 (1.0541-1.1021)
+    unflagged                     8907  1229 | 1.0589 (1.0294-1.0899)
+    flagged                       1042   132 | 1.1910 (1.1400-1.2883)
+    quartiles 1 to 3              7058  1190 | 1.0738 (1.0485-1.1074)
+    quartiles 1 to 3, unflagged   6683  1127 | 1.0609 (1.0461-1.0981)
+    quartile 4, unflagged         2224   102 | 1.2461 (1.1990-1.4213)
+  EDR3 corrected
+    all kept pairs                9949  1361 | 1.0601 (1.0381-1.0828)
+    unflagged                     8907  1229 | 1.0427 (1.0194-1.0727)
+    flagged                       1042   132 | 1.1877 (1.1463-1.2600)
+    quartiles 1 to 3              7058  1190 | 1.0637 (1.0413-1.0907)
+    quartiles 1 to 3, unflagged   6683  1127 | 1.0559 (1.0408-1.0875)
+    quartile 4, unflagged         2224   102 | 1.2204 (1.1447-1.2872)
+
+STATEMENTS of the dated addition (calcs/dr4_t3_spec_D.md), computed here
+  (L1) flagged share at 6-30 kAU 0.0970 against 0.1047 at 0.2-2 kAU: larger at 6-30 kAU -> MISSED
+  (L2) flagged over unflagged median, DR4 corrected: 1.1978 at 0.2-2 kAU (above 1.05 -> HIT), 1.3441 at 6-30 kAU (above 1.05 -> HIT)
+  (L3) DR4 corrected, unflagged 1.0406 against all 1.0467: lower -> HIT; above 1.02 -> HIT
+
+CHECKS
+  the two DR4 loads keep the same pairs and the EDR3 load holds them all with the same separations: PASS
+  counterparts recorded here give the error columns the build used: PASS
+  label counts over the components and flagged pairs by solution type equal data/dr4_t3_quart_comp.txt: PASS
+  all kept pairs on DR4, drawn as in calcs/dr4_t3_rot_ratio.py: ('1.0521 (1.0300-1.0868)', '1.0467 (1.0198-1.0665)') against ('1.0521 (1.0300-1.0868)', '1.0467 (1.0198-1.0665)'): PASS
+  EDR3 load, all 14071 pairs: ('1.0784 (1.0537-1.1012)', '1.0600 (1.0368-1.0844)') against ('1.0784 (1.0537-1.1012)', '1.0600 (1.0368-1.0844)'): PASS
+checks of this script: PASS
