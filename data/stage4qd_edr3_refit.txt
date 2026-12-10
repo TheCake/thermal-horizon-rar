@@ -1,0 +1,107 @@
+STAGE 4QD: the EDR3 fit numbers behind Paper 1 on velocities with the axis turn removed. Run 2026-12-10 12:11:09 UTC
+EDR3 catalogue only, no DR4 table. Tables = histogram of the pairs x stored cell log-probabilities
+of the identity regression (calcs/dr4_t3_cfg_identity.json: strata tables b2id, full-sample cube a2id,
+leakage rule), rebuilt by rebuild_tables of calcs/dr4_t3_read.py with the loader switch T3_ROT unset
+("before") and set to 1 ("after"), each in its own process.
+readers from source: strata combiner calcs/stage11b_r1read.py (sha256 ea15be6ace110731); full sample
+calcs/stage7jz_read.py (sha256 26b0246a8b26b835) and the pinned-fraction block of calcs/paper1_figures.py
+(sha256 63798c705a5b275f), run through reader_A, reader_C and loaders of calcs/stage12a_kernel_read.py
+(sha256 da8fc5c5271a5e09). Pass marks and statements: calcs/dr4_t3_spec_D.md, addition of 2026-12-10 11:59 UTC.
+
+are the identity tables the tables behind the printed files? (max |difference| per run, in the order
+simple 31, simple 101, BE 31, BE 101)
+  strata: b2id against data/stage9i_tables_{seed}_{law}.npz + data/stage9j_tables_{seed}_{law}.npz
+    (the tables data/stage11b_r1read.txt was printed from): same 13 amplitude nodes, same companion prior, same shape; 0.00e+00, 0.00e+00, 0.00e+00, 0.00e+00 -> identical
+  full sample: a2id against data/stage7j_cube_full_lker90_{seed}_{law}.npy
+    (the cubes data/stage12a_kernel_read.txt was printed from): same shape; 1.22e+03, 1.21e+03, 1.23e+03, 1.23e+03 -> NOT identical
+    a2id against data/stage7j_cube_full_lker_{seed}_{law}.npy: 0.00e+00, 0.00e+00, 0.00e+00, 0.00e+00
+    (the cube of stage 8L-b, tag lker: legacy selection switches and the eccentricity sector at 0.95, checks A1
+    and A2 of calcs/dr4_t3_cmp.py; the lker90 cubes are the build of stage 12A with the sector at 0.90)
+    the lker90 cubes against data/stage7j_cube_full_lker90_t3a2c_{seed}_{law}.npy: 0.00e+00, 0.00e+00, 0.00e+00, 0.00e+00
+    (check A2c of calcs/dr4_t3_cmp.py; its cell log-probabilities are stored, so the same rebuild is possible on
+    that cube; the addition names the identity cube, and only that one is read here)
+
+leg "before" (T3_ROT unset)
+G1 rebuilt against stored, largest |difference|: strata tables 1.091e-11, full-sample cubes 4.366e-11 (mark 1e-09 each) -> PASS
+G2 strata: 12/12 printed strings of data/stage11b_r1read.txt reproduced (per run: the row of drops Q1-Q4 with the joint, M-DROP, M-STD) -> PASS
+G2 full sample: 0/6 printed values of data/stage12a_kernel_read.txt reproduced (amplitude and gain: four runs, two seed means); the identity cube is not the cube behind the file (it differs by up to 1.23e+03) -> NOT CHECKABLE
+   reader check, not a gate: the same reader path on the stored lker90 cubes reproduces 6/6 of these values,
+   34/34 lines of reader A's text and the pinned-fraction line (yes) of data/stage12a_kernel_read.txt
+   the stored (not rebuilt) identity cube a2id through the same reader, the like-for-like "before":
+     [simple 31] LANDED-CONV: a_marg=0.65 dN=+22.5
+     [simple 101] LANDED-CONV: a_marg=0.58 dN=+26.5
+     [BE 31] LANDED-CONV: a_marg=0.68 dN=+19.5
+     [BE 101] LANDED-CONV: a_marg=0.66 dN=+22.3
+     simple seed-mean @ LANDED-CONV: a_marg=0.61 dN=+24.5
+     BE seed-mean @ LANDED-CONV: a_marg=0.67 dN=+20.9
+   rebuilt with the switch unset: the same six printed values (largest |difference| of an unrounded value 7.3e-12)
+
+leg "after" (T3_ROT=1)
+G3 pairs 14071 and 14071 (mark 14071); same catalogue rows: True; same quality quartile for every pair: True; same separation bin: True -> PASS
+   pairs in another (velocity, angle) cell after the correction: 640 of 14071; by separation bin 99, 180, 259, 102
+   rebuilt "after" against stored, largest |difference|: strata tables 16.81, full-sample cubes 47.66 (the size of the correction in lnL)
+
+BEFORE -> AFTER (T3_ROT unset -> T3_ROT=1), same stored cell log-probabilities, same pairs
+
+strata (tables b2id, stage11b combiner): drop lnZ(0.5) - lnZ(0) per quality quartile alone and for the
+joint of the clean strata Q1-Q3
+  [simple 31] Q1 -4.39 -> -3.79 | Q2 -10.89 -> -10.05 | Q3 -5.19 -> -6.89 | Q4 +4.72 -> +3.61 | joint -22.12 -> -21.67
+  [simple 101] Q1 -5.49 -> -6.53 | Q2 -15.79 -> -14.82 | Q3 -6.94 -> -7.12 | Q4 +4.32 -> +2.40 | joint -34.48 -> -31.93
+  [BE 31] Q1 -1.07 -> -2.22 | Q2 -3.87 -> -4.95 | Q3 -2.52 -> -2.99 | Q4 +5.49 -> +4.01 | joint -12.65 -> -13.48
+  [BE 101] Q1 -6.02 -> -5.55 | Q2 -10.44 -> -9.87 | Q3 -1.51 -> -3.65 | Q4 +5.45 -> +2.38 | joint -26.54 -> -26.91
+strata: marginal amplitude, clean strata (M-DROP) and all four (M-STD)
+  [simple 31] M-DROP 0.036 -> 0.002 | M-STD 0.116 -> 0.136
+  [simple 101] M-DROP 0.000 -> 0.000 | M-STD 0.087 -> 0.041
+  [BE 31] M-DROP 0.027 -> 0.001 | M-STD 0.106 -> 0.099
+  [BE 101] M-DROP 0.001 -> 0.011 | M-STD 0.069 -> 0.091
+
+full sample (cube a2id, leakage rule; reader calcs/stage7jz_read.py, companion prior LANDED-CONV, five-node
+noise grid): amplitude a_marg, gain over Newton dN, posterior shares of the noise-factor nodes
+(1.2, 1.5, 1.8, 2.1, 2.4) and of the companion-fraction nodes (0, 0.10, 0.20, 0.35, 0.50, 0.70)
+  [simple 31] a_marg 0.650 -> 0.642 | dN +22.48 -> +17.12
+      P(fpm) [0.0, 0.0, 0.0, 0.17, 0.83] -> [0.0, 0.01, 0.15, 0.14, 0.69]
+      P(fcomp) [0.0, 1.0, 0.0, 0.0, 0.0, 0.0] -> [0.0, 1.0, 0.0, 0.0, 0.0, 0.0]
+  [simple 101] a_marg 0.576 -> 0.567 | dN +26.46 -> +27.77
+      P(fpm) [0.0, 0.0, 0.0, 0.73, 0.27] -> [0.0, 0.0, 0.0, 0.29, 0.71]
+      P(fcomp) [0.0, 1.0, 0.0, 0.0, 0.0, 0.0] -> [0.0, 1.0, 0.0, 0.0, 0.0, 0.0]
+  [BE 31] a_marg 0.679 -> 0.599 | dN +19.47 -> +18.01
+      P(fpm) [0.0, 0.0, 0.0, 0.01, 0.99] -> [0.0, 0.0, 0.0, 0.04, 0.96]
+      P(fcomp) [0.0, 1.0, 0.0, 0.0, 0.0, 0.0] -> [0.0, 1.0, 0.0, 0.0, 0.0, 0.0]
+  [BE 101] a_marg 0.658 -> 0.631 | dN +22.33 -> +25.50
+      P(fpm) [0.0, 0.0, 0.0, 0.01, 0.99] -> [0.0, 0.0, 0.0, 0.02, 0.98]
+      P(fcomp) [0.0, 1.0, 0.0, 0.0, 0.0, 0.0] -> [0.0, 1.0, 0.0, 0.0, 0.0, 0.0]
+  simple seed mean: a_marg 0.613 -> 0.604 | dN +24.47 -> +22.44
+  BE seed mean: a_marg 0.668 -> 0.615 | dN +20.90 -> +21.75
+the reader's own lines, before:
+  [simple 31] LANDED-CONV: a_marg=0.65 dN=+22.5 P(sq)=[0.0, 0.0, 1.0, 0.0] P(fpm)=[0.0, 0.0, 0.0, 0.17, 0.83] P(wr)=[0.0, 0.0, 1.0, 0.0, 0.0] P(fcomp)=[0.0, 1.0, 0.0, 0.0, 0.0, 0.0]
+  [simple 101] LANDED-CONV: a_marg=0.58 dN=+26.5 P(sq)=[0.0, 0.0, 1.0, 0.0] P(fpm)=[0.0, 0.0, 0.0, 0.73, 0.27] P(wr)=[0.0, 0.0, 1.0, 0.0, 0.0] P(fcomp)=[0.0, 1.0, 0.0, 0.0, 0.0, 0.0]
+  [BE 31] LANDED-CONV: a_marg=0.68 dN=+19.5 P(sq)=[0.0, 0.0, 1.0, 0.0] P(fpm)=[0.0, 0.0, 0.0, 0.01, 0.99] P(wr)=[0.0, 0.0, 1.0, 0.0, 0.0] P(fcomp)=[0.0, 1.0, 0.0, 0.0, 0.0, 0.0]
+  [BE 101] LANDED-CONV: a_marg=0.66 dN=+22.3 P(sq)=[0.0, 0.0, 1.0, 0.0] P(fpm)=[0.0, 0.0, 0.0, 0.01, 0.99] P(wr)=[0.0, 0.0, 1.0, 0.0, 0.0] P(fcomp)=[0.0, 1.0, 0.0, 0.0, 0.0, 0.0]
+  simple seed-mean @ LANDED-CONV: a_marg=0.61 dN=+24.5 | D1 P(sq>0)=1.00 edge P(sq=0.3)=0.00 | D3 P(fpm=2.4)=0.55 | D2 ratio=1.23
+  BE seed-mean @ LANDED-CONV: a_marg=0.67 dN=+20.9 | D1 P(sq>0)=1.00 edge P(sq=0.3)=0.00 | D3 P(fpm=2.4)=0.99 | D2 ratio=1.24
+the reader's own lines, after:
+  [simple 31] LANDED-CONV: a_marg=0.64 dN=+17.1 P(sq)=[0.0, 0.0, 1.0, 0.0] P(fpm)=[0.0, 0.01, 0.15, 0.14, 0.69] P(wr)=[0.0, 0.0, 1.0, 0.0, 0.0] P(fcomp)=[0.0, 1.0, 0.0, 0.0, 0.0, 0.0]
+  [simple 101] LANDED-CONV: a_marg=0.57 dN=+27.8 P(sq)=[0.0, 0.0, 1.0, 0.0] P(fpm)=[0.0, 0.0, 0.0, 0.29, 0.71] P(wr)=[0.0, 0.0, 1.0, 0.0, 0.0] P(fcomp)=[0.0, 1.0, 0.0, 0.0, 0.0, 0.0]
+  [BE 31] LANDED-CONV: a_marg=0.60 dN=+18.0 P(sq)=[0.0, 0.0, 1.0, 0.0] P(fpm)=[0.0, 0.0, 0.0, 0.04, 0.96] P(wr)=[0.0, 0.0, 1.0, 0.0, 0.0] P(fcomp)=[0.0, 1.0, 0.0, 0.0, 0.0, 0.0]
+  [BE 101] LANDED-CONV: a_marg=0.63 dN=+25.5 P(sq)=[0.0, 0.0, 1.0, 0.0] P(fpm)=[0.0, 0.0, 0.0, 0.02, 0.98] P(wr)=[0.0, 0.0, 1.0, 0.0, 0.0] P(fcomp)=[0.0, 1.0, 0.0, 0.0, 0.0, 0.0]
+  simple seed-mean @ LANDED-CONV: a_marg=0.60 dN=+22.4 | D1 P(sq>0)=1.00 edge P(sq=0.3)=0.00 | D3 P(fpm=2.4)=0.70 | D2 ratio=1.25
+  BE seed-mean @ LANDED-CONV: a_marg=0.61 dN=+21.8 | D1 P(sq>0)=1.00 edge P(sq=0.3)=0.00 | D3 P(fpm=2.4)=0.97 | D2 ratio=1.25
+
+full sample, companion fraction pinned at a node (pinned-fraction block of calcs/paper1_figures.py, six-node
+noise grid): a_marg/dN
+  [simple 31] 0.10: 0.58/+11.4 -> 0.57/+8.9 | 0.20: 0.00/+0.0 -> 0.00/+0.0 | 0.35: 0.00/+0.0 -> 0.00/+0.0
+  [simple 101] 0.10: 0.54/+19.2 -> 0.52/+18.5 | 0.20: 0.00/+0.0 -> 0.00/+0.0 | 0.35: 0.00/+0.0 -> 0.00/+0.0
+  [BE 31] 0.10: 0.63/+8.4 -> 0.54/+9.7 | 0.20: 0.00/+0.0 -> 0.00/+0.0 | 0.35: 0.00/+0.0 -> 0.00/+0.0
+  [BE 101] 0.10: 0.58/+21.8 -> 0.57/+18.9 | 0.20: 0.38/+3.3 -> 0.35/+2.5 | 0.35: 0.00/+0.0 -> 0.00/+0.0
+
+statements of the addition (probability given there in brackets), on unrounded values
+  E2 and E3 name +10.0, +8.7, 0.64 and 0.68 as the uncorrected values. Those are the values of the lker90
+  cubes (G2, full sample: NOT CHECKABLE). They are read here on the identity cube, as the change between
+  the two legs on the same cube; its uncorrected values are the "before" column above.
+  E2 [0.65] full sample: the gain over Newton (seed mean) falls by at least 3 in both families: simple +24.47 -> +22.44 (fall +2.03), BE +20.90 -> +21.75 (fall -0.85) -> MISSED
+  E3 [0.5] full sample: the amplitude (seed mean) is below 0.55 in both families: simple 0.613 -> 0.604, BE 0.668 -> 0.615 -> MISSED; [0.75] it stays above 0.20 in both -> HIT
+  E4 [0.7] strata: the joint drop at amplitude 0.5 is larger in size than uncorrected in at least three of the four runs: -22.12 -> -21.67, -34.48 -> -31.93, -12.65 -> -13.48, -26.54 -> -26.91 (2 of 4 larger) -> MISSED; [0.85] the marginal amplitude of the clean strata stays at or below 0.05 in all four: 0.002, 0.000, 0.001, 0.011 -> HIT
+
+runtime 33 s
+gates: G1 PASS, G2 strata PASS, G2 full sample NOT CHECKABLE, G3 PASS
+gates PASS where checkable (a part reported NOT CHECKABLE is not a pass)

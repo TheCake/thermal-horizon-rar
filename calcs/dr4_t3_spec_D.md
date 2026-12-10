@@ -702,3 +702,46 @@ predict about 1 percent (stage 4QC, EDR3). The fits put this either into an ampl
 of 0.2 to 0.4 at a D0 of 10 to 16 when the noise factor is capped, or into the noise
 factor when it is free. They cannot tell the two apart on this sample, and that is
 what the read shows.
+
+## Addition, 2026-12-10 12:14 UTC: stage 4QD, first run; the addition of 11:59 named the wrong full-sample cube; the run on the right one, written before it is made
+
+Stage 4QD ran once (calcs/stage4qd_edr3_refit.py -> data/stage4qd_edr3_refit.txt,
+12:11:09 UTC, after the addition of 11:59 was public at 11:59:32 UTC).
+
+An error of mine in that addition. It called the full-sample cube of the identity
+regression (a2id) the cube behind Paper 1's full-sample numbers. It is not. The script
+checked before reading anything: a2id equals the cube of stage 8L-b (tag lker, the
+older selection switches and the eccentricity sector at 0.95) to the last bit and
+differs by up to 1.2e3 in lnL from the cubes of stage 12A (tag lker90), which Paper 1's
+adopted numbers 0.64 at +10.0 and 0.68 at +8.7 were printed from. So the full-sample
+part of G2 is NOT CHECKABLE on a2id, as the pass mark provided for, and is not passed.
+
+Gates. G1 PASS (strata tables 1.1e-11, cubes 4.4e-11). G2 strata PASS: the strata tables
+b2id are the tables behind data/stage11b_r1read.txt exactly, and 12 of 12 printed
+strings are reproduced. G2 full sample not checkable; the same reader path on the
+stored lker90 cubes reproduces all six printed values. G3 PASS (14,071 pairs, same
+quartile and separation bin; 640 pairs change their velocity cell).
+
+Strata, uncorrected -> corrected (the numbers of Paper 1's Section 6.3):
+
+- joint drop at amplitude 0.5 of the clean strata: -22.12 -> -21.67, -34.48 -> -31.93,
+  -12.65 -> -13.48, -26.54 -> -26.91;
+- marginal amplitude of the clean strata: 0.036 -> 0.002, 0.000 -> 0.000, 0.027 ->
+  0.001, 0.001 -> 0.011.
+- (E4): the drop is larger in size in two of four runs, so the first part missed; the
+  second part hit.
+
+Full sample on a2id, uncorrected -> corrected, seed means: amplitude 0.613 -> 0.604 and
+0.668 -> 0.615, gain over Newton +24.47 -> +22.44 and +20.90 -> +21.75. These are not
+Paper 1's adopted numbers and (E2), (E3) are not scored on them.
+
+What is run next. The same script on the cube a2c
+(data/stage7j_cube_full_lker90_t3a2c_{seed}_{law}.npy, with its stored cell
+probabilities), which equals the lker90 cubes to the last bit (printed by the first
+run). Pass marks as fixed at 11:59, with the full-sample part of G2 now checkable: with
+the switch unset the six printed values of data/stage12a_kernel_read.txt must be
+reproduced. (E2) and (E3) are scored on this run as written. Having seen the numbers on
+a2id I now expect (E2) and the first part of (E3) to miss, and I add:
+
+- (E5) On a2c the seed-mean amplitude changes by less than 0.08 in both families. 0.8.
+  The seed-mean gain over Newton changes by less than 3 in size in both. 0.65.
