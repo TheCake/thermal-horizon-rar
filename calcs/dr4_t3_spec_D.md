@@ -567,3 +567,54 @@ Statements with probabilities, written before the runs.
   fails. 0.85.
 
 Nothing here restarts Test 3. No letter fires and no credence moves.
+
+## Addition, 2026-12-10 11:59 UTC: the EDR3 fits with the axis turn removed (the EDR3 co-read and stage 4QD), pass marks and statements written before they are made
+
+The stages 4QB and 4QC changed the model-free ratio of the EDR3 sample. The fitted
+numbers of the EDR3 sample have not been read on corrected velocities yet. The stored
+cell probabilities allow it without a new fit, on EDR3 as on DR4. No DR4 table is read
+here.
+
+(1) The EDR3 co-read of this file (calcs/dr4_t3_cfg_edr3x.json, strata tables id20,
+noise grid ending at 8.4): the reader's `rebuild`, first with the switch unset (pass
+mark below 1e-9), then with `T3_ROT=1`. Uncorrected, the largest preferred amplitude at
+the companion node 0.10 is 0.40 over all rows and 0.30 on the external rows, the largest
+D0 is +11.01, the smallest X05 +6.78, and no line holds.
+
+(2) Stage 4QD, a new script calcs/stage4qd_edr3_refit.py -> data/stage4qd_edr3_refit.txt.
+It rebuilds the tables of the identity regression of the registration (strata tables
+b2id; full-sample cube a2id, leakage rule) from the loader's histogram with the switch
+unset and set, and reads them with the two readers behind Paper 1's fit numbers, taken
+from their source: the combiner of calcs/stage11b_r1read.py for the strata and the one
+of calcs/stage12a_kernel_read.py for the full sample.
+
+Pass marks of stage 4QD, fixed here.
+
+- G1: with the switch unset the rebuilt strata tables and full-sample cubes equal the
+  stored ones within 1e-9.
+- G2: with the switch unset the printed numbers are reproduced to their printed digits:
+  for the strata the "new" rows of data/stage11b_r1read.txt (the drop at amplitude 0.5
+  per quartile and joint, the marginal amplitudes); for the full sample the per-run and
+  seed-mean values of the amplitude and of the gain over Newton under the adopted
+  companion prior in data/stage12a_kernel_read.txt (0.64 at +10.0 and 0.68 at +8.7 as
+  seed means). If the identity tables are not the tables behind a printed file, the
+  script says which and by how much, and that part of G2 is reported as not checkable,
+  not as passed.
+- G3: the two loads hold the same 14,071 pairs with the same quality quartile and the
+  same separation bin.
+
+Statements with probabilities, written before either run.
+
+- (E1) EDR3 co-read, corrected: the largest preferred amplitude over all rows at the node
+  0.10 is at most 0.30. 0.6. The largest D0 is below 8. 0.6. No line holds. 0.85.
+- (E2) Full sample, corrected: the gain over Newton (seed mean) falls by at least 3 in
+  both families (from +10.0 and +8.7). 0.65.
+- (E3) Full sample, corrected: the amplitude (seed mean) is below 0.55 in both families
+  (from 0.64 and 0.68). 0.5. It stays above 0.20 in both. 0.75.
+- (E4) Strata, corrected: the joint drop at amplitude 0.5 is larger in size than
+  uncorrected in at least three of the four runs (uncorrected -22.12, -34.48, -12.65,
+  -26.54). 0.7. The marginal amplitude of the clean strata stays at or below 0.05 in all
+  four. 0.85.
+
+What happens to Paper 1 with these numbers is the author's decision. Nothing in the
+papers is edited here.
