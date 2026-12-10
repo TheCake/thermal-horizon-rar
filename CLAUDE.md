@@ -9,33 +9,33 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-09 14:36 UTC = 15:36 CET)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-10 12:23 UTC = 13:23 CET)
 
 - Gaia DR4 is out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35,
   mechanism 8), §9B (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated addition (a3d2a43).
 - **Test 3 STOPPED (lost pairs 5.27%, limit 5%): contributes 0, never restarted, Test 4 not
   run.** Author 12-08: "I will leave it up to you" -> DESCRIPTIVE READ on the 14,070 pairs
   (T3_MATCH=src). **No letter fires; 35 and 8 do not move, whatever it shows.**
-- **FOUND 12-09 (stage 4QB, eead484): the loader differenced pmra/pmdec components of the
-  two stars without removing the turn of the east/north axes between them (4Q had only
-  the RV part; 16-29% of pairs have no catalogue RV). EDR3 anchor ratio 1.0784 -> 1.0600
-  (1.037-1.084). Stage 4QC (309aa97): depth term + missing RVs predict 1.010; observed
-  over predicted 1.049. PAPER 1'S ANCHOR CHANGES; what to do with the papers is the
-  author's decision, not taken.** Switch T3_ROT=1 (unset = bit-identical); reader mode
-  `rebuild` = corrected tables without a new fit.
-- DR4 fits, uncorrected, grids to 8.4, 11.8, 16.5: amplitude at most 0.20, LIMIT in about
-  350 of 2,000 resamples, edge rule fired each time (14, 19, 12 of 36): NOT FINAL. Per-cell
-  read (410a7d6): the factor's gain in the third quartile is 7 lnL, 3/4 of it from 293
-  pairs beyond 6 kAU. **Corrected read (eaa4980): edge rule 7 of 36; largest amplitude per
-  node 0.20, 0.00, 0.00; LIMIT fails by one configuration (D0 10.03), 369 of 2,000.**
-- RUNNING (scratchpad queue_co3.sh since 12-09 12:25 UTC, UNCORRECTED velocities as
-  registered): co-reads dz, dq, dp, dt, then the round with 23.1; ends about 12-10 12:50
-  UTC. After any gap: queue log and process list first (Windows Update restarts).
-- NEXT: geometry in the model (depth term, missing RVs), fits on corrected velocities,
-  rest of Sections 5 and 7. State and forecasts: top blocks of private/t3_prep/STATE.md.
-- PARKED, uncommitted: calcs/dr4_t0_orbit.py, guard edits in calcs/dr4_t0_accel.py, record
-  additions. Papers: P1 0.21, P2 0.14. Paper 1 list: ceiling constant 1.4142 (code 2.0);
-  loader angle convention; AXIS TURN, MISSING RVs, DEPTH TERM (stages 4QB, 4QC).
+- Axis turn (4QB): loader switch T3_ROT=1; reader mode `rebuild` = corrected, no GPU.
+- **DR4 READ, STATE 12-10 (queue done, GPU idle):** grid to 23.1: edge rule no longer
+  printed. Corrected: amplitude at most 0.20 (0.40 in the capped rows of two co-reads:
+  DR4 parallax, EDR3 quartiles), D0 at most 16 capped and 6 with a free noise factor,
+  LIMIT fails by one configuration, 370 of 2,000 resamples. Model-free wide/close ratio
+  on DR4, corrected: 1.047 (1.020-1.067); clean quartiles 1.060.
+- **EDR3 FITS CORRECTED (stage 4QD, 8c5834c): Paper 1's fit numbers barely move** (strata
+  drop at 0.5: 13-34 -> 13-32; full sample 0.64/0.68 at +10.0/+8.7 -> 0.57/0.77 at
+  +10.8/+10.1). Its model-free ratio is 1.060, not 1.078; fast pairs at 20-50 kAU 13 -> 5.
+  WHAT TO DO WITH THE PAPERS IS THE AUTHOR'S DECISION, NOT TAKEN.
+- Label split (DR4.md 9A.5, a3d28b2, no cell): pairs with a solved companion 1.20 (close)
+  to 1.34 (wide) times faster; unflagged ratio 1.041, 1.043; clean quartiles 1.059, 1.056.
+- NOT RUNNABLE AS REGISTERED: full-sample DR4 fits (7j noise grid ends at 3.0; reader
+  asserts equal node counts): code change + identity check + 42-60 GPU-h. Author's call.
+  Recipe: private/t3_prep/spec_sec7.md.
+- NEXT, none started: companion-corrected proper motions of the flagged stars from
+  gaia_source (new pull); geometry in the fit model; Paper 1. State: top block of
+  private/t3_prep/STATE.md. After any gap: process list first (Windows Update restarts).
+- PARKED, uncommitted: calcs/dr4_t0_orbit.py, guard edits in calcs/dr4_t0_accel.py. Paper 1
+  list: ceiling constant 1.4142 (code 2.0); loader angle; AXIS TURN, MISSING RVs, DEPTH TERM.
 
 ## What binds (quote DR4.md, never paraphrase it from memory)
 

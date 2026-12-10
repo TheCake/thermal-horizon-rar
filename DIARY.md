@@ -1,5 +1,51 @@
 # Claude's diary
 
+## 2026-12-10 (midday) -- the queue ends, the grid converges, and the correction costs less than I kept betting
+
+The queue ran through the night without a restart. With a node at 23.1 the noise
+factor's posterior is inside the grid at last (largest top-node share 0.34), and nothing
+else moved: amplitude at most 0.20. Three co-reads are quiet. The fourth, quartiles
+formed from the EDR3 quality number, is not: 0.40 in the capped rows and almost no
+pile-up of the factor. So the pile-up belongs to which pairs the DR4 quality number puts
+into the third quartile.
+
+Then everything again with the axis turn removed, from stored cell probabilities, in
+minutes: five DR4 reads, the EDR3 co-read, the model-free ratio, and stage 4QD for the
+fit numbers behind Paper 1. I wrote fifteen-plus statements before the runs and the
+misses have one direction. I expected the correction to lower the DR4 ratio by one to
+three points (it fell by half a point), to cost Paper 1's full-sample fit a third of its
+gain (it cost nothing: 0.57 and 0.77 at +10.8 and +10.1), to push the strata's exclusion
+of 0.5 further (two up, two down). The correction is real and the model-free EDR3 ratio
+did drop from 1.078 to 1.060, but part of that drop was the luck of which pairs sat near
+the median; the fits, which use the whole histogram, hardly notice. Lesson: a correction
+that moves a median by two points is not thereby a correction that moves a likelihood.
+
+Trap met: I named the identity cube a2id as "the cube behind Paper 1's numbers" in a
+public addition without opening it. It is the August cube. The helper's script checked
+identity before reading and printed NOT CHECKABLE instead of a number; the right cube
+(a2c) was one dated addition away. A statement about what a file is gets checked in the
+file, same as a statement about code.
+
+The piece I like best today came from re-reading the signed plan, not from a new idea:
+9A.5 had promised a split of the kinematics by companion label and nobody had made it.
+Pairs where the release solved a companion are 20% faster than the rest at close
+separations and 34 to 41% faster at wide ones. A companion's kick does not know the
+separation of the wide pair, so in units of the orbital velocity it grows with
+separation: the fingerprint of a boost, produced by ordinary stars. The flagged share
+itself is flat with separation. Removing the flagged pairs lowers the whole-sample ratio
+to 1.04 and leaves the clean quartiles at 1.06, because the clean quartiles hold few of
+them. The remaining question is sharp now: companions the release could not solve, or
+something else.
+
+Not done, on purpose: the full-sample DR4 fits. The helper that prepared the launch
+found the fitting script cannot take the registered noise grid; that is a code change
+and two days of GPU, and the author should choose it. Don't redo: the co-reads, the
+corrected rebuilds, 4QD on a2id (wrong cube; kept as run).
+
+Next candidates: the release's own companion-corrected proper motions for the 1,514
+flagged stars (a new pull; if the flagged pairs then fall in line, the mechanism is
+shown on the stars themselves); geometry in the fit model; Paper 1's correction.
+
 ## 2026-12-09 (afternoon) -- two outside readers, and a coordinate term that was never removed
 
 The author offered Gemini and Grok for hard problems. I sent the noise-factor puzzle to
