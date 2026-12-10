@@ -30,7 +30,9 @@
   3.0,
   4.2,
   6.0,
-  8.4
+  8.4,
+  11.8,
+  16.5
  ],
  "clean": [
   0,
@@ -82,7 +84,7 @@
    "full": {}
   }
  },
- "note": "descriptive read on the DR4 velocities of pull B, co-read DT = 0 (T3_DT=0) of Section 9 (no letter); everything else as calcs/dr4_t3_cfg_read.json; tags dzn, dz0, dz1",
+ "note": "descriptive read on the DR4 velocities of pull B (T3_MATCH=src, T3_VEL=pull): clean-strata tables dzn, dz0, dz1 (rho nested, 0, 1) from calcs/stage9i_finealpha.py and calcs/stage9j_stdext.py; per-pair cells for the bootstrap from t3_load('dr4', 'table') (env T3_PULLDIR); keys as calcs/dr4_t3_cfg_gates.json without the mock-only keys generate, truth_fpm, truth_from; full-sample cubes not yet made (Section 7: afterwards); co-read DT = 0 (T3_DT=0) on the last grid of the main fits (f_pm nodes added under the edge rule of Section 5: 11.8, 16.5; calcs/dr4_t3_spec_D.md, additions of 2026-12-08)",
  "source": "dr4",
  "descriptive": "dated addition of 2026-12-08 to PREREG-DR4-T3T4.md: Test 3 has stopped under its lost-pair rule and contributes 0; this is the descriptive read on the pairs matched through gaia_source (T3_MATCH=src); no letter fires and no credence moves"
 }

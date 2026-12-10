@@ -1,0 +1,40 @@
+DR4 Test 3, descriptive read: data/dr4_t3_read_read_dq_letters.txt against data/dr4_t3_read_read_dy_letters.txt
+DESCRIPTIVE READ (dated addition of 2026-12-08 to PREREG-DR4-T3T4.md): Test 3 has stopped under its lost-pair rule and contributes 0; no letter fires and no credence moves.
+first:  DR4 Test 3 reader, mode letters, tag read_dy, 2026-12-09 12:03:05 UTC
+second: DR4 Test 3 reader, mode letters, tag read_dq, 2026-12-09 21:43:43 UTC
+rows: 108 and 108, same keys: True -> PASS
+
+PER OPTION AND CONVENTION (first -> second): largest a_S; largest D0; smallest X05; largest X01; rows whose a_S differs; largest absolute difference of D0, X05, X01
+  option n ext    (12 rows): a_S 0.20 -> 0.20; D0 +2.81 -> +5.72; X05 +13.17 -> +8.81; X01 +12.62 -> +9.92; a_S differs in 2; |dD0| 5.63 |dX05| 14.35 |dX01| 3.78
+  option n env1.5 (12 rows): a_S 0.20 -> 0.40; D0 +8.41 -> +7.43; X05 +13.62 -> +8.04; X01 +13.71 -> +7.58; a_S differs in 2; |dD0| 1.83 |dX05| 15.88 |dX01| 6.13
+  option n env1.8 (12 rows): a_S 0.20 -> 0.40; D0 +8.22 -> +7.28; X05 +13.02 -> +7.64; X01 +13.23 -> +7.03; a_S differs in 1; |dD0| 1.50 |dX05| 17.56 |dX01| 6.72
+  option 0 ext    (12 rows): a_S 0.10 -> 0.20; D0 +1.45 -> +3.71; X05 +16.44 -> +12.66; X01 +10.93 -> +11.08; a_S differs in 3; |dD0| 3.71 |dX05| 13.25 |dX01| 7.90
+  option 0 env1.5 (12 rows): a_S 0.20 -> 0.20; D0 +0.12 -> +9.45; X05 +11.08 -> +4.77; X01 +12.45 -> +9.57; a_S differs in 2; |dD0| 9.33 |dX05| 17.73 |dX01| 7.35
+  option 0 env1.8 (12 rows): a_S 0.20 -> 0.40; D0 +0.09 -> +9.23; X05 +11.56 -> +4.68; X01 +13.18 -> +8.38; a_S differs in 3; |dD0| 9.14 |dX05| 15.69 |dX01| 7.34
+  option 1 ext    (12 rows): a_S 0.10 -> 0.10; D0 +5.38 -> +5.40; X05 +12.22 -> +7.42; X01 +12.69 -> +8.62; a_S differs in 3; |dD0| 5.40 |dX05| 14.41 |dX01| 7.29
+  option 1 env1.5 (12 rows): a_S 0.10 -> 0.30; D0 +8.22 -> +11.88; X05 +13.71 -> +7.55; X01 +12.72 -> +8.18; a_S differs in 4; |dD0| 5.85 |dX05| 15.43 |dX01| 6.63
+  option 1 env1.8 (12 rows): a_S 0.10 -> 0.30; D0 +7.08 -> +11.60; X05 +13.85 -> +6.90; X01 +12.36 -> +7.97; a_S differs in 4; |dD0| 5.65 |dX05| 13.03 |dX01| 5.59
+
+PER NODE, all options and conventions (first -> second): largest a_S
+  node 0.10: 0.20 -> 0.40
+  node 0.20: 0.10 -> 0.10
+  node 0.35: 0.10 -> 0.10
+
+READER'S LINES, first (verbatim)
+  DETECTION        conjunction over every k: fails
+  NULL             conjunction over every k: fails
+  LIMIT            conjunction over every k: holds
+  SMALL-AMPLITUDE  conjunction over every k: fails
+  EDGE RULE (Section 5): f_pm top-node mass > 0.5 in 12 extended-grid configurations (max 0.920): the grid must be extended (x1.4) before any letter is read; the letter below is NOT readable as final
+  LETTER (data, before bootstrap and power-gate vetoes) [descriptive: Test 3 has stopped, no letter fires]: LIMIT
+  largest clean-quartile mean of posterior f_pm over the extended-grid configurations: 8.45 (k = simple 31 node 0.10 ext dy0) -> second-set reach gates apply as well: yes (threshold 5.0)
+READER'S LINES, second (verbatim)
+  DETECTION        conjunction over every k: fails
+  NULL             conjunction over every k: fails
+  LIMIT            conjunction over every k: fails
+  SMALL-AMPLITUDE  conjunction over every k: fails
+  EDGE RULE (Section 5): f_pm top-node mass > 0.5 in 2 extended-grid configurations (max 0.582): the grid must be extended (x1.4) before any letter is read; the letter below is NOT readable as final
+  LETTER (data, before bootstrap and power-gate vetoes) [descriptive: Test 3 has stopped, no letter fires]: unnamed
+  largest clean-quartile mean of posterior f_pm over the extended-grid configurations: 9.00 (k = simple 31 node 0.10 ext dq0) -> second-set reach gates apply as well: yes (threshold 5.0)
+
+checks of this script: PASS
