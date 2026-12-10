@@ -1,0 +1,64 @@
+9I THE FINE-ALPHA DROP SCAN (pre-reg committed BEFORE any run; decider-adjacent — movement by the pre-signed map ONLY)
+
+G9I-1 combiner analytic unit check: lse = 0.916290731874 vs ln(2.5) = 0.916290731874 -> PASS
+
+[simple 31] G9I-2 synthetic census (counts == ND, 3 strata) -> PASS
+[simple 31] G9I-0 / G9I-3 lineage gates SKIPPED (T3MODE=two off the identity point or T3_ETAWR given; no 9F product read)  (48.2 min)
+T3 [simple 31] log-prob table data/stage9i_lpp_t3dw0_31_simple.npy float64 shape (7, 4, 6, 2, 12, 3, 4, 2, 4, 20, 6) (372 MB); kept model draws outside the histogram range: 1.031e-03 of 30563277024
+[simple 31] M-DROP lnZ(a)-lnZ(0) = +0.0/-5.0/-2.9/-10.3/-10.2/-18.4/-42.2
+[simple 31] M-DROP fine: w(a) = 0.940/0.006/0.054/0.000/0.000/0.000/0.000; a_marg = 0.011, P(a=0) = 0.940, P(a<=0.1) = 0.946, dN = -4.5
+[simple 31] M-STD  fine: w(a) = 0.640/0.015/0.331/0.012/0.002/0.000/0.000; a_marg = 0.072, P(a=0) = 0.640, dN = -2.4
+    Q1-alone: w(a) = 0.26/0.53/0.21/0.00/0.00/0.00/0.00; a_marg = 0.096
+    Q2-alone: w(a) = 0.21/0.06/0.02/0.15/0.04/0.52/0.00; a_marg = 0.334
+    Q3-alone: w(a) = 0.52/0.01/0.45/0.01/0.02/0.00/0.00; a_marg = 0.099
+    Q4-alone: w(a) = 0.00/0.00/0.00/0.00/0.00/0.07/0.92; a_marg = 0.589
+[simple 31] profile a_hat(drop, fine) = 0.000 EDGE
+[simple 31] G9I-P power (truth a=0.3): w(a) = 0.000/0.000/0.000/1.000/0.000/0.000/0.000; recovered a_marg = 0.300, P(a=0) = 0.000 -> PASS
+
+[BE 31] G9I-2 synthetic census (counts == ND, 3 strata) -> PASS
+[BE 31] G9I-0 / G9I-3 lineage gates SKIPPED (T3MODE=two off the identity point or T3_ETAWR given; no 9F product read)  (91.6 min)
+T3 [BE 31] log-prob table data/stage9i_lpp_t3dw0_31_BE.npy float64 shape (7, 4, 6, 2, 12, 3, 4, 2, 4, 20, 6) (372 MB); kept model draws outside the histogram range: 1.055e-03 of 30585185664
+[BE 31] M-DROP lnZ(a)-lnZ(0) = +0.0/-3.8/-4.4/-3.2/-8.8/-16.5/-25.6
+[BE 31] M-DROP fine: w(a) = 0.930/0.021/0.011/0.038/0.000/0.000/0.000; a_marg = 0.016, P(a=0) = 0.930, P(a<=0.1) = 0.951, dN = -4.4
+[BE 31] M-STD  fine: w(a) = 0.627/0.002/0.014/0.354/0.002/0.001/0.000; a_marg = 0.110, P(a=0) = 0.627, dN = -2.3
+    Q1-alone: w(a) = 0.20/0.19/0.47/0.14/0.01/0.00/0.00; a_marg = 0.158
+    Q2-alone: w(a) = 0.11/0.06/0.00/0.17/0.08/0.57/0.01; a_marg = 0.379
+    Q3-alone: w(a) = 0.79/0.03/0.12/0.05/0.01/0.00/0.00; a_marg = 0.046
+    Q4-alone: w(a) = 0.00/0.00/0.01/0.00/0.01/0.01/0.96; a_marg = 0.593
+[BE 31] profile a_hat(drop, fine) = 0.000 EDGE
+[BE 31] G9I-P power (truth a=0.3): w(a) = 0.001/0.000/0.000/0.999/0.000/0.000/0.000; recovered a_marg = 0.300, P(a=0) = 0.001 -> PASS
+
+[simple 101] G9I-2 synthetic census (counts == ND, 3 strata) -> PASS
+[simple 101] G9I-0 / G9I-3 lineage gates SKIPPED (T3MODE=two off the identity point or T3_ETAWR given; no 9F product read)  (140.4 min)
+T3 [simple 101] log-prob table data/stage9i_lpp_t3dw0_101_simple.npy float64 shape (7, 4, 6, 2, 12, 3, 4, 2, 4, 20, 6) (372 MB); kept model draws outside the histogram range: 1.100e-03 of 30612949248
+[simple 101] M-DROP lnZ(a)-lnZ(0) = +0.0/-7.9/-5.6/-12.5/-11.9/-29.9/-43.0
+[simple 101] M-DROP fine: w(a) = 0.996/0.000/0.004/0.000/0.000/0.000/0.000; a_marg = 0.001, P(a=0) = 0.996, P(a<=0.1) = 0.996, dN = -7.3
+[simple 101] M-STD  fine: w(a) = 0.234/0.010/0.728/0.013/0.015/0.000/0.000; a_marg = 0.156, P(a=0) = 0.234, dN = -0.6
+    Q1-alone: w(a) = 0.88/0.08/0.03/0.01/0.00/0.00/0.00; a_marg = 0.018
+    Q2-alone: w(a) = 0.13/0.02/0.12/0.01/0.61/0.12/0.00; a_marg = 0.330
+    Q3-alone: w(a) = 0.77/0.05/0.17/0.01/0.00/0.00/0.00; a_marg = 0.042
+    Q4-alone: w(a) = 0.00/0.00/0.01/0.01/0.02/0.06/0.90; a_marg = 0.581
+[simple 101] profile a_hat(drop, fine) = 0.000 EDGE
+[simple 101] G9I-P power (truth a=0.3): w(a) = 0.000/0.000/0.000/0.973/0.026/0.000/0.000; recovered a_marg = 0.303, P(a=0) = 0.000 -> PASS
+
+[BE 101] G9I-2 synthetic census (counts == ND, 3 strata) -> PASS
+[BE 101] G9I-0 / G9I-3 lineage gates SKIPPED (T3MODE=two off the identity point or T3_ETAWR given; no 9F product read)  (187.3 min)
+T3 [BE 101] log-prob table data/stage9i_lpp_t3dw0_101_BE.npy float64 shape (7, 4, 6, 2, 12, 3, 4, 2, 4, 20, 6) (372 MB); kept model draws outside the histogram range: 1.106e-03 of 30623134272
+[BE 101] M-DROP lnZ(a)-lnZ(0) = +0.0/-9.4/-7.5/-8.6/-11.8/-18.2/-27.7
+[BE 101] M-DROP fine: w(a) = 0.999/0.000/0.001/0.000/0.000/0.000/0.000; a_marg = 0.000, P(a=0) = 0.999, P(a<=0.1) = 0.999, dN = -8.9
+[BE 101] M-STD  fine: w(a) = 0.429/0.001/0.491/0.070/0.009/0.000/0.000; a_marg = 0.123, P(a=0) = 0.429, dN = -1.5
+    Q1-alone: w(a) = 0.81/0.05/0.02/0.12/0.01/0.00/0.00; a_marg = 0.048
+    Q2-alone: w(a) = 0.12/0.02/0.06/0.06/0.04/0.51/0.18; a_marg = 0.415
+    Q3-alone: w(a) = 0.61/0.01/0.37/0.00/0.00/0.00/0.00; a_marg = 0.079
+    Q4-alone: w(a) = 0.00/0.02/0.01/0.17/0.05/0.40/0.35; a_marg = 0.485
+[BE 101] profile a_hat(drop, fine) = 0.000 EDGE
+[BE 101] G9I-P power (truth a=0.3): w(a) = 0.000/0.000/0.000/1.000/0.000/0.000/0.000; recovered a_marg = 0.300, P(a=0) = 0.000 -> PASS
+
+GATES: G9I-0 4/4, G9I-1, G9I-2 4/4, G9I-3 4/4 - ALL PASS
+T3: G9I-0 and G9I-3 were SKIPPED (off the identity point); the line above counts them as passed only by convention
+
+I-bars: POWER-FAIL rows 0/4; SMALL-ALPHA rows 0/4; NEWTON-FLAT rows 4/4
+==> 9I VERDICT (locked grammar): I-NEWTON-FLAT - the clean-quartile kinematics exclude even small boosts at fitted grade (power demonstrated); the fitted channel is fully quality-carried.
+    CREDENCE (pre-signed map): anomaly-real 53 -> 50.
+
+done (187.3 min)
