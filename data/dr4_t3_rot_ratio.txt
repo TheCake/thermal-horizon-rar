@@ -1,0 +1,14 @@
+DR4 Test 3, descriptive read: ratio of medians 6-30 kAU over 0.2-2 kAU with and without the axis turn, source dr4, 2026-12-10 12:02:52 UTC
+DESCRIPTIVE READ (dated addition of 2026-12-08 to PREREG-DR4-T3T4.md): Test 3 has stopped under its lost-pair rule and contributes 0; no letter fires and no credence moves.
+kept pairs 14070; T3_ROT of the two loads: False and True
+check 1, same pairs, separations, masses and quality statistic in both loads: PASS
+
+rows: pairs at 0.2-2 kAU, pairs at 6-30 kAU | medians before | ratio before (68%) | medians after | ratio after (68%)
+  all kept pairs     9949  1361 | 0.5529 0.5817 | 1.0521 (1.0300-1.0868) | 0.5529 0.5787 | 1.0467 (1.0198-1.0665)
+  quartiles 1 to 3   7058  1190 | 0.5270 0.5608 | 1.0641 (1.0465-1.0894) | 0.5271 0.5588 | 1.0600 (1.0376-1.0788)
+  quartile 1         2035   499 | 0.5122 0.5511 | 1.0760 (1.0372-1.1001) | 0.5119 0.5471 | 1.0689 (1.0347-1.0955)
+  quartile 2         2312   410 | 0.5364 0.5652 | 1.0537 (1.0151-1.0865) | 0.5368 0.5479 | 1.0206 (0.9933-1.0638)
+  quartile 3         2711   281 | 0.5273 0.6080 | 1.1530 (1.0870-1.1875) | 0.5269 0.6077 | 1.1533 (1.0980-1.2301)
+  quartile 4         2891   171 | 0.6269 0.7868 | 1.2550 (1.1875-1.3060) | 0.6276 0.7516 | 1.1977 (1.1687-1.2710)
+
+checks of this script: PASS

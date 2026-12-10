@@ -643,3 +643,62 @@ Statements with probabilities, written before the DR4 run.
   0.6.
 
 No letter fires and no credence moves.
+
+## Addition, 2026-12-10 12:14 UTC: the corrected reads are in (five DR4 reads, the EDR3 co-read, the model-free ratio)
+
+Each run was made after the addition naming it was public (11:55:33, 11:59:32 and
+12:02:51 UTC; runs 11:56 to 11:59, 12:00 and 12:03 UTC, resamples ended 12:13:31 UTC).
+
+Five DR4 reads with the axis turn removed (data/dr4_t3_read_read_<key>_rebuild_rot.txt;
+the pass mark was met by all five: with the switch unset the rebuilt tables equal the
+stored ones within 1.1e-11 to 1.3e-11).
+
+- Round with a node at 23.1: the edge rule is not printed (largest top-node share
+  0.012). (v) hit. Largest preferred amplitude per companion node on the external rows
+  0.20, 0.00, 0.00. (w) hit. LIMIT fails on the data through one configuration (BE, 101,
+  node 0.10, env1.5, D0 = 10.03). First part of (x) hit. Over 2,000 resamples the LIMIT
+  conjunction holds in 370 (data/dr4_t3_read_read_dw_rebuild_rot_boot.txt); second
+  part of (x) hit (300 to 450; the uncorrected round had 375).
+- DT = 0: largest preferred amplitude over all rows 0.20; edge rule in 10 of 36
+  configurations (uncorrected 14); LIMIT holds.
+- DR4 parallax: the two capped conventions prefer 0.40 at the node 0.10 (D0 up to
+  +12.54); edge rule in 9 of 36 (13); LIMIT fails (D0 at or above 10 in four
+  configurations).
+- T = 5.49 yr: largest preferred amplitude 0.20; edge rule in 7 of 36 (15); LIMIT fails
+  (D0 up to +10.24, two configurations).
+- First part of (y) missed, to which I had given 0.85: the read with the DR4 parallax
+  reaches 0.40. Second part hit (10, 9, 7 against 14, 13, 15).
+- EDR3 quartile membership: largest preferred amplitude 0.40 over all rows (0.20 on the
+  external rows), D0 up to +15.76, X05 down to +5.41, edge rule in 3 of 36, LIMIT fails.
+  (z): first part hit, second missed (3, not at most 2), third hit.
+
+In the capped conventions the correction raises D0 in some configurations (main round:
++8.41 to +10.03; EDR3 quartiles: +11.88 to +15.76) while the rows with a free noise
+factor stay at or below +6.26. No configuration comes near the marks of a detection
+(amplitude at least 0.5 and D0 at least 25).
+
+EDR3 co-read with the axis turn removed (data/dr4_t3_read_edr3x_rebuild_rot.txt; pass
+mark met, 1.3e-11): at the node 0.10 the largest preferred amplitude over all rows
+stays 0.40 (external rows 0.30 to 0.40); the largest D0 falls from +11.01 to +7.68; the
+smallest X05 rises from +6.78 to +8.94; no line holds. (E1): first part missed, second
+and third hit.
+
+Model-free ratio on DR4 (calcs/dr4_t3_rot_ratio.py dr4 -> data/dr4_t3_rot_ratio.txt,
+check 1 PASS), median scaled velocity at 6-30 kAU over 0.2-2 kAU, 68% interval:
+
+- all 14,070 kept pairs: 1.0521 (1.0300 to 1.0868) uncorrected, 1.0467 (1.0198 to
+  1.0665) corrected. (R1) missed: the correction lowers the DR4 ratio by 0.005, not by
+  0.010 to 0.030. (R2) and (R3) hit.
+- quartiles 1 to 3: 1.0641 to 1.0600 (1.0376 to 1.0788); EDR3 for comparison 1.0772 to
+  1.0631 (1.0414 to 1.0923).
+- by quartile, corrected: 1.069, 1.021, 1.153, 1.198 (EDR3 quartiles of the EDR3
+  velocities: 1.096, 1.034, 1.056, 1.105). The third quartile, the one that asks for the
+  large noise factor, has the largest ratio of the three clean ones on DR4.
+
+Reading, mine, not a result. With the axis turn removed the wide pairs of the same
+frozen sample are faster than the close pairs by 6.0 percent in the EDR3 velocities and
+by 4.7 percent in the DR4 velocities, where the geometric terms left in the data
+predict about 1 percent (stage 4QC, EDR3). The fits put this either into an amplitude
+of 0.2 to 0.4 at a D0 of 10 to 16 when the noise factor is capped, or into the noise
+factor when it is free. They cannot tell the two apart on this sample, and that is
+what the read shows.
