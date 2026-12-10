@@ -1,0 +1,15 @@
+DR4 Test 3, descriptive read: ratio of medians 6-30 kAU over 0.2-2 kAU with and without the axis turn, source edr3, 2026-12-10 12:02:20 UTC
+kept pairs 14071; T3_ROT of the two loads: False and True
+check 1, same pairs, separations, masses and quality statistic in both loads: PASS
+
+rows: pairs at 0.2-2 kAU, pairs at 6-30 kAU | medians before | ratio before (68%) | medians after | ratio after (68%)
+  all kept pairs     9950  1361 | 0.5550 0.5985 | 1.0784 (1.0537-1.1012) | 0.5551 0.5884 | 1.0600 (1.0368-1.0844)
+  quartiles 1 to 3   7210  1110 | 0.5356 0.5769 | 1.0772 (1.0408-1.1111) | 0.5359 0.5698 | 1.0631 (1.0414-1.0923)
+  quartile 1         2203   453 | 0.5387 0.6124 | 1.1369 (1.0828-1.1829) | 0.5394 0.5910 | 1.0956 (1.0552-1.1517)
+  quartile 2         2372   388 | 0.5351 0.5542 | 1.0357 (1.0061-1.0787) | 0.5350 0.5533 | 1.0342 (1.0062-1.0721)
+  quartile 3         2635   269 | 0.5329 0.5702 | 1.0700 (1.0165-1.1610) | 0.5325 0.5621 | 1.0557 (1.0126-1.1344)
+  quartile 4         2740   251 | 0.6068 0.6861 | 1.1307 (1.0762-1.1998) | 0.6064 0.6703 | 1.1054 (1.0411-1.1800)
+
+check 2, the row of all kept pairs against data/stage4qb_rotation.txt ('1.0784 (1.0537-1.1012)', '1.0600 (1.0368-1.0844)'): PASS
+
+checks of this script: PASS

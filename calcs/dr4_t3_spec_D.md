@@ -618,3 +618,28 @@ Statements with probabilities, written before either run.
 
 What happens to Paper 1 with these numbers is the author's decision. Nothing in the
 papers is edited here.
+
+## Addition, 2026-12-10 12:02 UTC: the model-free ratio of medians on the DR4 velocities with the axis turn removed, written before it is run
+
+The model-free ratio of this read (median scaled velocity at 6-30 kAU over the one at
+0.2-2 kAU) was printed on 2026-12-08 for the DR4 proper motions without the axis-turn
+correction: 1.062 (1.039 to 1.094) on the 14,001 pairs that pass the error cut of
+calcs/stage4q_perspective.py. On EDR3 the correction took the ratio from 1.0784 to
+1.0600 (stage 4QB).
+
+Script: calcs/dr4_t3_rot_ratio.py. It takes the scaled velocity of the loader for the
+14,070 kept pairs, with the switch unset and set, and prints the ratio with the
+definition and bootstrap of stage 4QB, for all pairs and by quality quartile. Its run
+on EDR3 (data/dr4_t3_rot_ratio_edr3.txt) reproduces both values of stage 4QB with their
+intervals (check 2 PASS). The pass mark for the DR4 run is check 1 (the two loads hold
+the same pairs).
+
+Statements with probabilities, written before the DR4 run.
+
+- (R1) All kept pairs: the correction lowers the ratio by 0.010 to 0.030. 0.75.
+- (R2) All kept pairs, corrected: the 68% interval lies entirely above 1.010, the value
+  that the remaining geometric terms gave on EDR3 (stage 4QC). 0.75.
+- (R3) All kept pairs, corrected: the ratio is below the corrected EDR3 value 1.0600.
+  0.6.
+
+No letter fires and no credence moves.
