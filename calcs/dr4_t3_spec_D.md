@@ -1139,3 +1139,39 @@ separation and the relative velocity (0 to 90 degrees; 45 for directions at rand
 - (G3) At 0.2-2 kAU its median angle is lower than that of each of the other two. 0.65.
 
 Part of the descriptive read. No letter fires and no credence moves.
+
+## Addition, 2026-12-11 12:42 UTC: table G is in
+
+data/dr4_t3_clean_twins.txt (run 2026-12-11 12:41:35 UTC, after the addition defining it
+was public at 12:41:18 UTC; same checks, same failed mark). Unflagged pairs, DR4
+velocities, 68 percent intervals.
+
+Third with the most alike stars (median difference 0.34 mag): median scaled velocity
+0.529 (0.523-0.535) at 0.2-2 kAU, 0.527 at 2-6 kAU, 0.626 (0.615-0.676) at 6-30 kAU (325
+pairs); median angle 39.9 (39.2-40.6), 36.2 (34.0-37.6) and 43.2 degrees. Middle third:
+0.558, 0.594, 0.535; angles 44.2, 43.9, 43.4. Most unlike third: 0.540, 0.549, 0.559;
+angles 43.2, 38.4, 43.2. EDR3 velocities give the same picture (0.531, 0.524, 0.644 for
+the alike third).
+
+Statements: (G1) hit; (G2) missed; (G3) hit.
+
+Reading. Below 6 kAU the pairs of two alike stars move more slowly than the others, by 2
+to 11 percent, and more along the line joining them (40 and 36 degrees where the others
+have 43 to 44 at 0.2-2 kAU): what very eccentric orbits look like. That lowers the
+denominator of their ratio. But the larger part of their 1.18 is the numerator: at 6-30
+kAU the alike pairs are faster than the other two thirds by 12 to 17 percent, with
+directions at random, on 325 pairs. Nothing in today's tables says why. It is one
+contrast among the many ratios printed today, and it was looked for only after table E
+had shown the magnitude classes.
+
+Where the day leaves the question. No cut that removes known or suspected companions
+lowers the ratio; several raise it. Three splits carry the excess: the pairs of alike
+stars (1.18 against 0.96 and 1.03), the farther half (1.07 against 1.00) and the pairs
+with a high DR4 image-asymmetry rank (1.11 against 1.00 in the lowest third). Each
+has an ordinary reading (eccentric orbits of alike pairs; companions and errors that are
+harder to see farther away; companions inside a few tenths of an arcsec), and none of
+these readings has been tested here on its own data. The follow-ups were chosen after
+looking, so their intervals understate the play in them. With 1,229 unflagged pairs at
+6-30 kAU the sample cannot carry a finer division.
+
+Part of the descriptive read. No letter fires and no credence moves.
