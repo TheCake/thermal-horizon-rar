@@ -27,7 +27,7 @@ are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
   47 points, 15 galaxies); outskirts of galaxies dense as objects: 1.01 (0.86-1.22; 404, 30).
   The line between clusters and dwarfs describes two KINDS, it is not a rule. Standing: a
   substance, birth history; a size switch near 40 pc has Segue 1 against it. Author 12-11:
-  dark matter "lazy", not excluded, not where our time goes (memory: founding heuristic).
+  a substance is not excluded, the program's time goes to the alternatives (memory file).
 - TRAPS 12-11: gaia_source pm NULL for acceleration stars; DR4 columns with EDR3 names
   differ in scale; nulls are 1e20; 1D external-field formula understates the recipe where the
   host dominates; read the clock BEFORE stamping; equal density + equal pull = equal size.

@@ -22,9 +22,10 @@ Do not redo: the host-pull check, the pericentre door, the density switch in SPA
 
 Where it stands: every structural variable tried (place, time, number of bodies, density)
 fails to separate star systems from galaxies; what separates them is the kind. That favours
-a substance or a birth story, and I said so to the author, who finds dark matter a lazy
-answer. My honest view: lazy in galaxies, not lazy where it predicted. The sameness in plain
-sight is the law holding in every galaxy and in no star system. Next is reading, not
+a substance or a birth story, and I said so to the author, whose instinct runs the other
+way. My honest view: a substance explains the galaxies only afterwards, and it predicted
+well elsewhere. The sameness in plain sight is the law holding in every galaxy and in no
+star system. Next is reading, not
 computing: galaxies born without a halo, and dwarfs of cluster size.
 
 ## 2026-12-11 (evening) -- the author's intuition gets its test, and it is the kind of object that decides
