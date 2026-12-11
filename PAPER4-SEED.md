@@ -697,3 +697,23 @@ optimistic; a cluster on an eccentric orbit may remember the stronger
 host pull at its pericentre (next note); the dwarf side assumes
 equilibrium. None of the cited results is new; they were not in this
 program's record. Moves no credence and fires nothing.
+
+Second dated note to Addendum 4 (2026-12-11, 18:07 UTC by the clock;
+written before the orbit table named here is downloaded): the pericentre
+door. Item (j) of the outcome leaves one door open for candidate 1: a
+cluster on an eccentric orbit may still carry the state set by the
+stronger host pull at its pericentre. Check: H. Baumgardt's orbit table
+of the same catalogue (pericentre and apocentre distances, from Gaia
+proper motions in his Galactic potential). For the clusters used in
+class C: x_peri = sqrt(V^2/R_peri/a0) with V = 200 km/s. Sample P: the
+clusters used in class C whose pericentre lies at 30 kpc or beyond
+(x_peri <= 0.60, where the examples exp(-x) and exp(-2x) still leave
+0.55 and 0.30). Statistic: the inverse-variance mean of f over sample P,
+under both forms. DOOR CLOSED: at least 3 clusters in P and
+mean + 2 se < 0.3 under both forms. DOOR OPEN: fewer than 3 clusters in
+P, or mean + 2 se >= 0.3 under either form. Also printed, without a
+mark: the Spearman correlation of f with x_peri over all used clusters
+(the door predicts a negative one). Forecasts: at least 3 clusters in P,
+0.55; DOOR CLOSED, 0.45. Walls: the pericentres depend on the adopted
+potential and on the proper motions of faint, distant clusters; the
+dwarfs' pericentres are not read.
