@@ -9,31 +9,31 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-10 12:23 UTC = 13:23 CET)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-11 12:44 UTC = 13:44 CET)
 
-- Gaia DR4 is out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35,
-  mechanism 8), §9B (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated addition (a3d2a43).
+- Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8),
+  §9B (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions (a3d2a43, 1a235e7).
 - **Test 3 STOPPED (lost pairs 5.27%, limit 5%): contributes 0, never restarted, Test 4 not
-  run.** Author 12-08: "I will leave it up to you" -> DESCRIPTIVE READ on the 14,070 pairs
-  (T3_MATCH=src). **No letter fires; 35 and 8 do not move, whatever it shows.**
-- Axis turn (4QB): loader switch T3_ROT=1; reader mode `rebuild` = corrected, no GPU.
-- **DR4 READ, STATE 12-10 (queue done, GPU idle):** grid to 23.1: edge rule no longer
-  printed. Corrected: amplitude at most 0.20 (0.40 in the capped rows of two co-reads:
-  DR4 parallax, EDR3 quartiles), D0 at most 16 capped and 6 with a free noise factor,
-  LIMIT fails by one configuration, 370 of 2,000 resamples. Model-free wide/close ratio
-  on DR4, corrected: 1.047 (1.020-1.067); clean quartiles 1.060.
-- **EDR3 FITS CORRECTED (stage 4QD, 8c5834c): Paper 1's fit numbers barely move** (strata
-  drop at 0.5: 13-34 -> 13-32; full sample 0.64/0.68 at +10.0/+8.7 -> 0.57/0.77 at
-  +10.8/+10.1). Its model-free ratio is 1.060, not 1.078; fast pairs at 20-50 kAU 13 -> 5.
-  WHAT TO DO WITH THE PAPERS IS THE AUTHOR'S DECISION, NOT TAKEN.
-- Label split (DR4.md 9A.5, a3d28b2, no cell): pairs with a solved companion 1.20 (close)
-  to 1.34 (wide) times faster; unflagged ratio 1.041, 1.043; clean quartiles 1.059, 1.056.
-- NOT RUNNABLE AS REGISTERED: full-sample DR4 fits (7j noise grid ends at 3.0; reader
-  asserts equal node counts): code change + identity check + 42-60 GPU-h. Author's call.
-  Recipe: private/t3_prep/spec_sec7.md.
-- NEXT, none started: companion-corrected proper motions of the flagged stars from
-  gaia_source (new pull); geometry in the fit model; Paper 1. State: top block of
-  private/t3_prep/STATE.md. After any gap: process list first (Windows Update restarts).
+  run.** DESCRIPTIVE READ on 14,070 pairs (T3_MATCH=src): **no letter fires; 35 and 8 do not
+  move.** Author 12-11: "Ok do whetever needed" (third pull, Paper 1 draft, full-sample fits).
+- Fits (12-10): amplitude at most 0.20 (0.40 capped, two co-reads), nothing near detection.
+  Paper 1's EDR3 fits barely move with the axis turn removed (4QD, 8c5834c); its model-free
+  ratio is 1.060, not 1.078; fast pairs 13 -> 5. PAPERS: AUTHOR'S DECISION, NOTHING EDITED.
+- **THIRD PULL + CLEAN-PAIR TABLES 12-11 (66786bd..8a2f05f; calcs/dr4_t3_clean.py ->
+  data/dr4_t3_clean{,_follow,_twins}.txt; intervals are 68%):** the wide/close ratio is not
+  one number: alike-brightness third 1.18 vs 0.96, 1.03; nearer half 1.00 vs farther 1.07;
+  lowest third in DR4 image-asymmetry rank 1.00 vs 1.07, 1.11. No companion cut lowers it
+  (RUWE, CMD, stable PM: 1.06). Orbit-solution proper motions do not remove the flagged
+  pairs' excess. Alike pairs below 6 kAU are slow and radial (angle 40, 36 deg: eccentric
+  orbits); at 6-30 kAU 12-17% fast, unexplained. Post hoc after table E: leads, not results.
+- TRAPS 12-11: gaia_source pm is NULL for the 910 acceleration stars; DR4
+  ipd_gof_harmonic_amplitude has median 0.11 (EDR3 0.017), EDR3 thresholds do not carry
+  over; catalogue nulls are 1e20; EDR3 bright-frame spin confirmed (slope 1.375), ratio moves
+  < 0.008. One check failed by a factor 3 (loader reads 1e20 RVs; stated in the output).
+- NEXT, none started: (1) larger sample on DR4 errors = NEW SAMPLE, OWN REGISTRATION (author's
+  call); (2) Paper 1 correction draft; (3) full-sample DR4 fits (7j noise grid ends at 3.0:
+  code change + identity check + 42-60 GPU-h; private/t3_prep/spec_sec7.md). GPU idle.
+  State: top block of private/t3_prep/STATE.md. After any gap: process list first.
 - PARKED, uncommitted: calcs/dr4_t0_orbit.py, guard edits in calcs/dr4_t0_accel.py. Paper 1
   list: ceiling constant 1.4142 (code 2.0); loader angle; AXIS TURN, MISSING RVs, DEPTH TERM.
 

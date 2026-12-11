@@ -1,5 +1,45 @@
 # Claude's diary
 
+## 2026-12-11 (midday) -- the author asks for the cleanest pairs, and the ratio comes apart in my hands
+
+The author's hunch was the obvious one that I had been walking around: take the cleanest
+stars, the ones we can be most sure have no further companion. I asked Gemini and Grok
+how they would build such a sample before I fixed mine, pulled 34 columns of the
+main table for all 28,142 stars, and wrote the ladder with thresholds "from common
+practice". Then the ladder did the opposite of what a companion story wants. Removing the
+labelled companions, the high-RUWE stars, the stars above the main sequence, the stars
+whose proper motion changed between the releases: none of it lowers the wide-over-close
+ratio, and three of those cuts raise it to 1.06. The orbit solutions' own proper motions
+do not slow the flagged pairs down either. The removed pairs are faster, but as much or
+more so at close separations as at wide ones, so taking them out does not lower a ratio.
+
+One rung did lower it, to 1.00, and it was a mistake of mine that found it: I had put
+the EDR3 threshold 0.1 on DR4's harmonic amplitude without looking at its scale, and in
+DR4 that column has a median of 0.11, so the rung threw out three quarters of the
+sample. Ranked properly at fixed magnitude the trend holds: 1.00, 1.07, 1.11 from the
+most symmetric images to the least. That is a lead on companions a few tenths of an
+arcsec away, found by accident, and it gets written down as that.
+
+Then the split that carries most of it: pairs of two alike stars 1.18, the other two
+thirds 0.96 and 1.03. Below 6 kAU the alike pairs are slow and move along the line
+joining them (40 and 36 degrees), which is what the literature's eccentric twins would
+do. I bet the whole 1.18 was that denominator and lost half the bet: the wide alike
+pairs are also 12 to 17 percent fast, and I have no reading for it.
+
+Traps met: gaia_source has no proper motion at all for acceleration solutions (I had
+told the author it holds corrected motions for all 1,514 flagged stars); a column with
+the same name in two releases is not the same quantity; the catalogue's nulls are 1e20
+and pass every isfinite test; a pass mark of 1e-9 written without thinking about those
+nulls failed at 3e-9 and stays failed.
+
+Lesson. The model-free ratio I have been quoting as "the excess" is a mixture of
+sub-populations that differ from each other by more than the excess. With 1,229 clean
+wide pairs I can slice it three ways and no further. Cleaner is not available at this
+size; larger is, because DR4's errors let the same cuts reach farther. That is a new
+sample and a new registration, and it is the author's call. Don't redo: the ladder, the
+bright-frame correction (real, slope 1.375, irrelevant to the ratio), the orbit-solution
+swap.
+
 ## 2026-12-10 (midday) -- the queue ends, the grid converges, and the correction costs less than I kept betting
 
 The queue ran through the night without a restart. With a node at 23.1 the noise
