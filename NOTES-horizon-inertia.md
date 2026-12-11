@@ -18368,3 +18368,13 @@ release was announced for 12:00 CET. No DR4 data had been read.**
 - **Next.** Block 3 (the orbit fit of route 1 with its model choice and
   publication criteria), route 2's gate and filters, the option list, the
   external validation gates, then the counting rule (due 2026-12-31).
+
+## Correction (2026-12-11): the author of arXiv:1703.06110
+
+The literature note of 2026-07-31 (8E primary reads) lists "Mancera-Piña 2017
+(arXiv:1703.06110)" in its scout survey backing. The arXiv page of that ID, read
+2026-12-11, is M. Milgrom, "High-redshift rotation curves and MOND" (sole author). The
+ID was right and the name wrong; it was scout-level then and was never used in a
+paper. Its abstract says the findings of Genzel et al. "all but exclude a value of the
+MOND constant of ~4a_0 at z~2, excluding, e.g., a_0 ∝ (1+z)^{3/2}". Booked the same day
+as an annotation to P3 in PREDICTIONS.md. The original entry is left as written.
