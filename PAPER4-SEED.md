@@ -717,3 +717,25 @@ mark: the Spearman correlation of f with x_peri over all used clusters
 0.55; DOOR CLOSED, 0.45. Walls: the pericentres depend on the adopted
 potential and on the proper motions of faint, distant clusters; the
 dwarfs' pericentres are not read.
+
+Outcome of the pericentre door (2026-12-11, 18:08 UTC by the clock; run
+18:07:55 UTC, after the second note was public at 18:07:15 UTC and the
+orbit table was downloaded at 18:07:18 UTC; 12 of 12 checks passed;
+usage with the orbit table as a fourth argument, in the script's head).
+DOOR CLOSED under both forms. Five of the clusters used never come
+within 30 kpc of the Galactic centre on these orbits: Crater (pericentre
+83 +- 47 kpc), Palomar 4 (70 +- 33), Sagittarius II (60 +- 2), Palomar 3
+(45 +- 9), Pyxis (39 +- 1). Their mean f is -0.125 +- 0.021
+(one-dimensional) and -0.067 +- 0.012 (angle-averaged), against a mark of
+mean + 2 se < 0.3. The Spearman correlation of f with x_peri over all
+used clusters is -0.21 (p = 0.46, 15 clusters) and +0.01 (p = 0.96, 26).
+Both forecasts hit. What the door did show: Palomar 14 dives to 3.8 kpc,
+NGC 2419 to 13 kpc and Eridanus to 12 kpc, so for those three the memory
+argument was available; for the five above it is not. Walls: the two
+largest pericentres have errors of about half their value; the three
+well-determined ones carry f of 0.13 +- 0.12 (Sagittarius II), -0.07 +-
+0.05 (Palomar 3) and 0.21 +- 0.16 (Pyxis) in the one-dimensional form;
+the orbits depend on the adopted Galactic potential. One cluster stands
+out without deciding anything: AM 4, the least dense of all, with
+f = 1.02 +- 0.44 (one-dimensional) and 0.51 +- 0.22 (angle-averaged).
+Moves no credence and fires nothing.

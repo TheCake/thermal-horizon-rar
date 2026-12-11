@@ -11,7 +11,12 @@ Quantities, samples, pass marks and forecasts are those of the addendum and were
 public before this script was written. Intuition-grade: moves no credence.
 
 Usage (the tables are outside data, hence -I):
-    py -I -X utf8 calcs/seed_hostgate.py <dwarf_mw.csv> <combined_table.txt> <output>
+    py -I -X utf8 calcs/seed_hostgate.py <dwarf_mw.csv> <combined_table.txt> <output> [<orbits_table.txt>]
+
+With the orbit table the pericentre door of the second dated note is added
+(downloaded 2026-12-11 18:07:18 UTC, after that note was public):
+    https://people.smp.uq.edu.au/HolgerBaumgardt/globular/orbits_table.txt
+        sha256 c95a085586e11e29a655a69fb9c31116072f774209ce561c11c92de1ede4bda3
 
 Sources, downloaded 2026-12-11 17:47:38 UTC:
     https://raw.githubusercontent.com/apace7/local_volume_database/main/data/dwarf_mw.csv
@@ -34,7 +39,9 @@ MYR = 0.9778                       # pc/(km/s) in Myr
 V_HOST = (200.0, 170.0, 230.0)     # km/s; first is the adopted value
 UPS_D = (2.0, 1.0, 3.0)            # dwarfs, Msun/Lsun in V; first is adopted
 SHA = {'dwarf': 'e1869e62549bd52d2cb19972c1102d046f6655f1b6a838aa6005ecc9d157a2e0',
-       'clust': '783099d2ed825991b41d0c5f0c08d4ddf462b3b64e69984988aabd155c9ed7cc'}
+       'clust': '783099d2ed825991b41d0c5f0c08d4ddf462b3b64e69984988aabd155c9ed7cc',
+       'orbit': 'c95a085586e11e29a655a69fb9c31116072f774209ce561c11c92de1ede4bda3'}
+R_PERI_MIN = 30.0                  # kpc, sample P of the second dated note
 BRIGHT = ('leo_1', 'leo_2', 'fornax_1', 'sculptor_1', 'carina_1', 'draco_1', 'ursa_minor_1', 'sextans_1')
 OUT = []
 CHECKS = []
@@ -264,7 +271,7 @@ def main():
     m = float(np.median(dd))
     check('database stellar mass is 2 Msun per Lsun of V light', m < 0.02, f'median {m:.4f} dex over {len(dd)}, mark 0.02')
 
-    results = {}
+    results, classes = {}, {}
     for fname, form in FORMS:
         text('')
         text('=' * 100)
@@ -334,6 +341,7 @@ def main():
             text(f'    confirmed galaxies without the Magellanic Clouds and Sagittarius ({s2["n"]}): rho {s2["rho"]:+.3f}, p {s2["p"]:.4f}, '
                  f'median f {s2["medall"]:.2f}, thirds {s2["med"][0]:.2f}, {s2["med"][1]:.2f}, {s2["med"][2]:.2f} -> {s2["verdict"]}')
         results[fname] = (cres, st)
+        classes[fname] = c
 
         # ---- added after the first run (descriptive, not in the addendum): the two kinds side by side
         gi = np.where(c['good'])[0]
@@ -420,6 +428,55 @@ def main():
         text(f'  {n}: class C {cres["verdict"]} (forecast FAIL 0.50, UNDECIDED 0.40, HOLD 0.10); clusters passing the cuts {cres["n"]} '
              f'(at least 3: 0.65 -> {"hit" if cres["n"] >= 3 else "missed"}); dwarfs rho > 0 with p < 0.05 (0.60) -> '
              f'{"hit" if st["rho"] > 0 and st["p"] < 0.05 else "missed"}; median f of the dwarfs above 1 (0.75) -> {"hit" if st["medall"] > 1 else "missed"}')
+    # ---- pericentre door (second dated note)
+    if len(sys.argv) > 4:
+        p_or = sys.argv[4]
+        text('')
+        text('=' * 100)
+        text('Pericentre door (second dated note): do far clusters that never come near the Galaxy show the effect?')
+        text('=' * 100)
+        check('orbit table is the downloaded file', sha256(p_or) == SHA['orbit'], 'sha256')
+        orb = {}
+        for line in open(p_or, encoding='utf-8', errors='replace'):
+            t = line.split()
+            if line.startswith('#') or len(t) < 31:
+                continue
+            try:
+                orb[t[0]] = (float(t[27]), float(t[28]), float(t[29]))
+            except ValueError:
+                continue
+        doors = []
+        for fname, _ in FORMS:
+            c = classes[fname]
+            gi = [i for i in np.where(c['good'])[0] if cl[i]['name'] in orb]
+            miss = [cl[i]['name'] for i in np.where(c['good'])[0] if cl[i]['name'] not in orb]
+            text('')
+            text(f'{fname} form: {len(gi)} of the clusters used have an orbit' + (f' (none for {", ".join(miss)})' if miss else ''))
+            text(f'  {"cluster":<16}{"R_GC":>7}{"R_per":>7}{"err":>6}{"R_apo":>7}{"x_per":>7}{"f":>8}{"se":>7}  in P')
+            xp, ff, ss, inp = [], [], [], []
+            for i in sorted(gi, key=lambda i: -orb[cl[i]['name']][0]):
+                rp, drp, ra = orb[cl[i]['name']]
+                x = np.sqrt(V_HOST[0] ** 2 / (rp * 1000.0) / A0)
+                xp.append(x), ff.append(c['f'][i]), ss.append(c['se'][i]), inp.append(rp >= R_PERI_MIN)
+                text(f'  {cl[i]["name"]:<16}{cl[i]["rgc"]:>7.1f}{rp:>7.1f}{drp:>6.1f}{ra:>7.1f}{x:>7.2f}{c["f"][i]:>8.2f}{c["se"][i]:>7.2f}  {"yes" if rp >= R_PERI_MIN else "no"}')
+            xp, ff, ss, inp = np.array(xp), np.array(ff), np.array(ss), np.array(inp)
+            n_p = int(inp.sum())
+            if n_p >= 1:
+                m, s = wmean(ff[inp], ss[inp])
+                door = 'CLOSED' if n_p >= 3 and m + 2 * s < 0.3 else 'OPEN'
+                text(f'  sample P (R_per >= {R_PERI_MIN:.0f} kpc): {n_p} clusters, mean f = {m:.3f} +- {s:.3f}, mean + 2 se = {m + 2 * s:.3f}')
+            else:
+                door = 'OPEN'
+                text(f'  sample P (R_per >= {R_PERI_MIN:.0f} kpc): no cluster')
+            rho, p = spearmanr(xp, ff)
+            text(f'  Spearman rho(f, x_per) over the {len(ff)} clusters: {rho:+.2f} (p {p:.3f}); the door predicts a negative one')
+            doors.append((door, n_p))
+        final = 'CLOSED' if all(d == 'CLOSED' for d, _ in doors) else 'OPEN'
+        text('')
+        text(f'  DOOR {final} (marks: CLOSED needs at least 3 clusters in P and mean + 2 se < 0.3 under both forms)')
+        text(f'  forecasts: at least 3 clusters in P (0.55) -> {"hit" if all(n >= 3 for _, n in doors) else "missed"}; '
+             f'DOOR CLOSED (0.45) -> {"hit" if final == "CLOSED" else "missed"}')
+
     text('')
     nfail = len(CHECKS) - sum(CHECKS)
     text(f'Checks: {sum(CHECKS)} of {len(CHECKS)} passed' + ('' if nfail == 0 else f'; {nfail} FAILED'))
