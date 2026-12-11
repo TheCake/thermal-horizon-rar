@@ -1,0 +1,32 @@
+seed_boundary.py, run 2026-12-11 21:24:26 UTC
+the boundary flavor; PAPER4-SEED.md Part B Addendum 4, sixth dated note; intuition-grade
+
+  CHECK pass: without gas the expressions reproduce calcs/seed_hostgate.py on the Milky Way table (46 dwarfs, largest relative difference 0.0e+00)
+  CHECK pass: needed s of Draco as in data/seed_whichh.txt (15.314)
+  CHECK pass: Eridanus II is among the isolated dwarfs (14 isolated with a dispersion, 11 in W; 45 satellites, 24 in W)
+
+satellites in W: log10 s = 2.62 + 0.231 M_V (the line a common halo scale would give both groups)
+
+ISOLATED DWARFS (farther than 300 kpc from the Milky Way and from M31), ordered by M_V
+  ngc_6822         d   563 /   951 kpc  M_V  -15.7  sigma  23.2  gas/stars  0.83  Gamma_obs     2.9 +-    0.3  s    0.37 (0.28 to 0.47)  W  no  vs satellite line +0.58 dex
+  ic_1613          d   734 /   511 kpc  M_V  -15.1  sigma  10.8  gas/stars  0.43  Gamma_obs     1.1 +-    0.2  s    0.01 (0.00 to 0.02)  -    vs satellite line -1.12 dex
+  wlm              d   989 /   870 kpc  M_V  -14.4  sigma  17.5  gas/stars  0.95  Gamma_obs     2.4 +-    0.6  s    0.34 (0.16 to 0.57)  W  no  vs satellite line +0.23 dex
+  ugc_04879        d  1225 /  1275 kpc  M_V  -12.2  sigma   9.6  gas/stars  0.08  Gamma_obs     3.6 +-    0.9  s    0.49 (0.23 to 0.83)  W  at today  vs satellite line -0.10 dex
+  pegasus_dirr     d   888 /   457 kpc  M_V  -12.1  sigma  12.3  gas/stars  0.60  Gamma_obs     9.4 +-    1.8  s    1.18 (0.76 to 1.70)  W  at today  vs satellite line +0.26 dex
+  leo_a            d   803 /  1195 kpc  M_V  -12.1  sigma   9.0  gas/stars  1.22  Gamma_obs     2.3 +-    0.4  s    0.16 (0.10 to 0.24)  W  no  vs satellite line -0.61 dex
+  sagittarius_dirr d  1189 /  1461 kpc  M_V  -11.8  sigma   9.4  gas/stars  1.64  Gamma_obs     1.8 +-    0.5  s    0.18 (0.06 to 0.36)  -    vs satellite line -0.64 dex
+  cetus_1          d   756 /   677 kpc  M_V  -11.2  sigma   8.3  gas/stars  0.00  Gamma_obs    14.4 +-    3.5  s    0.98 (0.55 to 1.52)  W  at today  vs satellite line -0.04 dex
+  aquarius_1       d   981 /  1105 kpc  M_V  -10.5  sigma   7.8  gas/stars  1.75  Gamma_obs     5.0 +-    1.9  s    0.46 (0.16 to 0.93)  W  at today  vs satellite line -0.53 dex
+  phoenix_1        d   409 /   859 kpc  M_V   -9.9  sigma   9.3  gas/stars  0.10  Gamma_obs    23.3 +-    3.5  s    4.84 (3.46 to 6.44)  W  no  vs satellite line +0.35 dex
+  antlia_b         d  1350 /  2014 kpc  M_V   -9.8  sigma   8.0  gas/stars  0.29  Gamma_obs    15.4 +-    5.8  s    2.38 (0.89 to 4.58)  W  at today  vs satellite line +0.02 dex
+  tucana_1         d   883 /  1350 kpc  M_V   -9.5  sigma   6.2  gas/stars  0.00  Gamma_obs    13.0 +-    6.1  s    1.38 (0.36 to 3.05)  -    vs satellite line -0.27 dex
+  leo_t            d   418 /   982 kpc  M_V   -8.0  sigma   6.0  gas/stars  1.99  Gamma_obs    13.3 +-    4.2  s    1.76 (0.79 to 3.12)  W  at today  vs satellite line -0.53 dex
+  eridanus_2       d   372 /   883 kpc  M_V   -7.1  sigma   6.9  gas/stars  0.00  Gamma_obs   131.5 +-   40.0  s   21.10 (10.18 to 35.96)  W  no  vs satellite line +0.35 dex
+
+ALL isolated in W: 11; at today's value 6; median s 0.98; satellites of the same M_V range (12): median s 2.10  ->  the flavor UNDECIDED
+gas-poor isolated in W (no mark): 8; at today's value 4; median s 1.08; satellites (12): median s 2.10; the marks would say UNDECIDED
+isolated in W against the satellite line (no mark): median +0.02 dex, 5 of 11 below it
+median M_V (added after the first run): isolated in W -11.2, the satellites compared -9.4; the satellite line at the isolated median gives s = 1.08, at the satellites' median 2.74
+
+VERDICT: the boundary flavor UNDECIDED; forecasts of the note: HOLDS 0.2, UNDECIDED 0.45, FAILS 0.35
+checks: 3 of 3 passed

@@ -1121,3 +1121,57 @@ isolated today may have been a satellite of something else; the
 standard recipe with tides (equilibrium lost near the host) predicts the
 same sign, and separating it from this flavor needs more than this
 test. Intuition-grade; moves no credence and fires nothing.
+
+Outcome of the boundary flavor (2026-12-11, 21:29 UTC by the clock;
+the sixth note was committed at 21:22:36 UTC; its push and the download
+of the local-field table carry the same second, 21:22:38, and their
+order rests on one chained command line in which the push ran first, not
+on the stamps; first run 21:23:22 UTC; committed output from the run of
+21:24:26 UTC, which adds one line marked as added, every result line of
+the first run unchanged by my own comparison against its output, kept
+outside the repository; 3 of 3 checks; calcs/seed_boundary.py ->
+data/seed_boundary.txt; a second computation written independently from
+the two tables returns every printed digit). By the note's marks the
+flavor is UNDECIDED, and narrowly: 6 of the 11 isolated dwarfs in W are
+at today's value, and 5 would have read FAILS. Isolated dwarfs with a
+dispersion: 14, of which 11 in W. At today's value: Cetus (s = 0.98,
+range 0.55 to 1.52) and the Pegasus irregular (1.18, 0.76 to 1.70) with
+their central values; UGC 4879 (0.49, upper end 0.83 against the 0.70 of
+the window), Aquarius (0.46), Leo T (1.76) and Antlia B (2.38) through
+their ranges. Not at today's value: Eridanus II (21.1, range 10.2 to
+36.0) and Phoenix (4.84, 3.46 to 6.44) above it; NGC 6822 (0.37), WLM
+(0.34) and Leo A (0.16) below it. Tucana (1.38, range 0.36 to 3.05),
+IC 1613 and the Sagittarius irregular are outside W. Median s of the
+isolated dwarfs in W: 0.98; of the 12 satellites in W within the same
+range of M_V: 2.10. Without a mark: gas-poor isolated dwarfs alone, 4 of
+8 at today's value (the script compares 1.33 times the HI mass with the
+stellar mass where the note says the HI mass; by the note's wording Leo
+A joins them and it is 4 of 9, second computation); at 3.0 Msun/Lsun 5
+of 11 are at today's value, which the marks would call FAILS, and at 1.0
+it is 8 of 13 (second computation, outside the note). Against the line
+fitted to the satellites in W, log10 s = 2.62 + 0.231 M_V, the isolated
+dwarfs in W have a median offset of +0.02 dex, 5 of 11 below it.
+Reading. The factor of two between the medians is the one the note asked
+for, but the satellites' own trend with luminosity gives it: the
+isolated dwarfs in W have a median M_V of -11.2 and the satellites
+compared -9.4, where that line reads 1.08 and 2.74. The isolated dwarfs
+show no offset from the satellites' line that these data resolve; a fit
+with a common slope gives -0.04 +- 0.22 dex (second computation), so a
+factor of two either way is not excluded, and for NGC 6822 and WLM the
+line is extrapolated. The test as I wrote it does not separate the
+flavor from the luminosity trend, which a common halo scale predicts for
+both groups alike. The three isolated dwarfs nearest to the Milky Way
+(Eridanus II at 372 kpc, Phoenix at 409, Leo T at 418) lie +0.35, +0.35
+and -0.53 dex from the line, inside the satellites' own scatter about it
+(0.57 dex rms, second computation): no pattern with distance. NGC 6822,
+WLM and Leo A, all rich in gas, fall below today's value; the note's
+wall about rotation named the risk without a direction. Forecast:
+UNDECIDED had 0.45; from memory I had expected Cetus near 1, Tucana near
+1.5 and Eridanus II near 20. Where the author's question stands: a link
+to the local expansion rate, in this boundary form, is neither shown nor
+excluded tonight. What would separate it from the luminosity trend:
+faint isolated dwarfs without gas and with good dispersions. This table
+has two. Eridanus II is in W and needs 21, against the flavor unless the
+note's wall about a past passage through the Milky Way sets it aside,
+which is unread; Tucana is outside W because its error is too large.
+Moves no credence and fires nothing.
