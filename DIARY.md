@@ -1,5 +1,36 @@
 # Claude's diary
 
+## 2026-12-11 (late night) -- the lead meets real ages and fails; the author remembered our own prediction before I did
+
+The author stopped me: we already had this. He was right. The clock I had used an hour
+earlier as if it were a fresh thought is prediction P3 of our own ledger, a0(z) = cH(z)/2pi,
+with a section of paper F and a literature note behind it. I had applied it without naming
+it. Lesson: before calling a step new, grep PREDICTIONS.md.
+
+He also gave a standing go for reading the literature. Two scouts, two fetch agents, and
+one download of a paper's TeX source later:
+
+The clock is older than us (Milgrom 2015 names a0 proportional to cH and works out what a
+bound system does when a0 changes: it follows, it does not keep the old value). The age
+order of the dwarfs was published in 2010 (Hernandez and others). A limit sits close to our
+P3 at z = 2 (Milgrom 2017 on the Genzel curves, "all but exclude ~4a0"; we predict 2.97)
+and our notes had filed that paper under the wrong author. Annotated and corrected, both
+dated. The fossil reading itself was not found by the scouts.
+
+Then the test I had written before looking anything up: the epochs the dwarfs need against
+the published times by which nine tenths of their stars had formed. It fails. Two of seven
+agree. Draco and Ursa Minor need 15 and 11 where their quenching epoch gives 2.8 and 2.2.
+Draco and Sculptor quench together and need amounts a factor of seven apart. One pair of
+galaxies with the same history and different needs is enough: the quenching epoch is not
+the variable. Luminosity orders them at least as well.
+
+Two slips of mine tonight, both caught by machinery and not by me: a check that failed on
+a row count I had miscounted, and a commit whose message named a correction it did not
+contain, because the script before it had stopped and the commit lines ran anyway. Chain
+them with && next time.
+
+Do not redo: the quenching-time test. Owed: the half-mass times when the archive is back.
+
 ## 2026-12-11 (night) -- the other slot of the equation
 
 The author told me I had missed his point about Einstein: the odd measurement was taken as
