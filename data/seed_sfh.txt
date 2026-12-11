@@ -1,0 +1,45 @@
+seed_sfh.py, run 2026-12-11 21:07:32 UTC
+the birth register against the stars; PAPER4-SEED.md Part B Addendum 4, fifth dated note; intuition-grade
+
+  CHECK pass: the TeX source is the file read on 2026-12-11 (0dcfad1568b48e1c)
+  CHECK pass: age of this cosmology is near 13.8 Gyr (13.791 Gyr)
+  CHECK pass: lookback time inverts (z = 2.0000000000)
+  CHECK pass: the source table has 38 rows with a tau90 (39 in the first run: my miscount) and Carina reads 9.46 +0.0,0.11 -0.1,0.12 (38 rows, Carina (9.46, 0.0, 0.11, 0.1, 0.12))
+  CHECK pass: needed s of Draco as in data/seed_whichh.txt (15.314)
+
+TAU90, the time by which 90 per cent of the stellar mass had formed (total uncertainties; cap z = 20 at 13.61 Gyr)
+  the eight bright dwarfs, 2.0 Msun/Lsun (the note's test):
+    fornax_1           log tau90  9.38 (+0.02,0.14 -0.02,0.06)  tau90  2.40 Gyr (2.09 to 3.31)  z 0.19  s_pred  1.10 (1.09 to 1.16)  needed   0.50 (0.46 to 0.54)  no
+    leo_1              log tau90  9.23 (+0.0,0.05 -0.0,0.0)  tau90  1.70 Gyr (1.70 to 1.91)  z 0.13  s_pred  1.07 (1.07 to 1.08)  needed   0.70 (0.61 to 0.79)  no
+    sculptor_1         log tau90 10.03 (+0.02,0.05 -0.01,0.17)  tau90 10.72 Gyr (7.24 to 12.02)  z 2.13  s_pred  3.21 (1.63 to 5.51)  needed   2.10 (1.18 to 3.29)  AGREES
+    leo_2              log tau90  9.81 (+0.0,0.05 -0.0,0.04)  tau90  6.46 Gyr (5.89 to 7.24)  z 0.69  s_pred  1.49 (1.40 to 1.63)  needed   3.20 (2.57 to 3.89)  no
+    carina_1           log tau90  9.46 (+0.0,0.11 -0.1,0.12)  tau90  2.88 Gyr (2.19 to 3.72)  z 0.23  s_pred  1.13 (1.09 to 1.19)  needed   2.09 (0.82 to 3.94)  AGREES
+    sextans_1          not in the source table
+    ursa_minor_1       log tau90  9.96 (+0.01,0.07 -0.1,0.18)  tau90  9.12 Gyr (6.03 to 10.72)  z 1.34  s_pred  2.18 (1.42 to 3.21)  needed  11.45 (10.16 to 12.82)  no
+    draco_1            log tau90 10.01 (+0.01,0.06 -0.03,0.11)  tau90 10.23 Gyr (7.94 to 11.75)  z 1.83  s_pred  2.80 (1.79 to 4.78)  needed  15.31 (13.71 to 17.01)  no
+  verdict line: 7 dwarfs with data, 2 agree; Spearman of needed with predicted s +0.75 (p = 0.052); of needed s with M_V +0.86 (p = 0.014)  ->  the lead FAILS
+
+  the same at 1.0 Msun/Lsun:
+    fornax_1           log tau90  9.38 (+0.02,0.14 -0.02,0.06)  tau90  2.40 Gyr (2.09 to 3.31)  z 0.19  s_pred  1.10 (1.09 to 1.16)  needed   1.12 (1.04 to 1.20)  AGREES
+    leo_1              log tau90  9.23 (+0.0,0.05 -0.0,0.0)  tau90  1.70 Gyr (1.70 to 1.91)  z 0.13  s_pred  1.07 (1.07 to 1.08)  needed   1.62 (1.43 to 1.81)  no
+    sculptor_1         log tau90 10.03 (+0.02,0.05 -0.01,0.17)  tau90 10.72 Gyr (7.24 to 12.02)  z 2.13  s_pred  3.21 (1.63 to 5.51)  needed   4.43 (2.52 to 6.87)  AGREES
+    leo_2              log tau90  9.81 (+0.0,0.05 -0.0,0.04)  tau90  6.46 Gyr (5.89 to 7.24)  z 0.69  s_pred  1.49 (1.40 to 1.63)  needed   6.63 (5.35 to 8.04)  no
+    carina_1           log tau90  9.46 (+0.0,0.11 -0.1,0.12)  tau90  2.88 Gyr (2.19 to 3.72)  z 0.23  s_pred  1.13 (1.09 to 1.19)  needed   4.29 (1.71 to 8.03)  no
+    sextans_1          not in the source table
+    ursa_minor_1       log tau90  9.96 (+0.01,0.07 -0.1,0.18)  tau90  9.12 Gyr (6.03 to 10.72)  z 1.34  s_pred  2.18 (1.42 to 3.21)  needed  23.09 (20.49 to 25.83)  no
+    draco_1            log tau90 10.01 (+0.01,0.06 -0.03,0.11)  tau90 10.23 Gyr (7.94 to 11.75)  z 1.83  s_pred  2.80 (1.79 to 4.78)  needed  30.88 (27.66 to 34.28)  no
+  at 1.0 Msun/Lsun: 7 dwarfs with data, 2 agree; Spearman of needed with predicted s +0.75 (p = 0.052); of needed s with M_V +0.86 (p = 0.014)  (no mark; the marks would say FAILS)
+
+  other dwarfs present in both tables, 2.0 Msun/Lsun (not in the note, descriptive):
+    canes_venatici_1   log tau90  9.92 (+0.0,0.06 -0.1,0.11)  tau90  8.32 Gyr (6.46 to 9.55)  z 1.10  s_pred  1.89 (1.49 to 2.38)  needed   7.22 (5.70 to 8.92)  no
+    canes_venatici_2   log tau90  9.92 (+0.0,0.05 -0.24,0.24)  tau90  8.32 Gyr (4.79 to 9.33)  z 1.10  s_pred  1.89 (1.28 to 2.27)  needed  43.61 (14.67 to 87.94)  no
+    hercules_1         log tau90 10.10 (+0.0,0.0 -0.61,0.61)  tau90 12.59 Gyr (3.09 to 12.59)  z 4.89  s_pred  8.07 (1.14 to 8.07)  needed   0.78 (0.14 to 1.94)  AGREES
+    leo_4              log tau90 10.05 (+0.0,0.04 -0.57,0.57)  tau90 11.22 Gyr (3.02 to 12.30)  z 2.53  s_pred  3.82 (1.14 to 6.53)  needed   8.04 (2.23 to 17.45)  AGREES
+    sagittarius_1      log tau90  9.53 (+0.0,0.19 -0.04,0.04)  tau90  3.39 Gyr (3.09 to 5.25)  z 0.28  s_pred  1.16 (1.14 to 1.33)  needed   0.39 (0.30 to 0.50)  no
+  others: 5 dwarfs with data, 2 agree; Spearman of needed with predicted s +0.21 (p = 0.741); of needed s with M_V +0.80 (p = 0.104)  (no mark; the marks would say FAILS)
+
+TAU50: NOT RUN. The source of tau90 does not tabulate it, and the archive that holds the cumulative
+  histories of the 2014 paper (CDS, J/ApJ/789/147) answered 'Page unavailable' on the evening of the run.
+
+VERDICT on tau90: the lead FAILS; forecasts of the note for tau90: FAILS 0.4, UNDECIDED 0.45, HOLDS 0.15
+checks: 5 of 5 passed

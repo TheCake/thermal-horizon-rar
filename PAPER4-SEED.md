@@ -1004,3 +1004,78 @@ populations are uncertain by 1 to 2 Gyr, which at those ages is a factor
 of 2 or more in H; isochrone ages can exceed the age of the universe;
 the observed fields cover parts of the galaxies. Intuition-grade; moves
 no credence and fires nothing.
+
+Outcome of the birth register against the stars (2026-12-11, 21:12
+UTC by the clock; the fifth note was committed at 20:58:11 UTC and
+pushed within two seconds, before any star-formation history was looked
+up; calcs/seed_sfh.py -> data/seed_sfh.txt; a second computation written
+independently from the two source files returns every printed digit).
+Source. A scout sent for the cumulative histories of the 2014 paper of
+the series came back without them: its printed tables are samples, and
+the archive that holds the full ones (CDS, J/ApJ/789/147) answered "Page
+unavailable" all evening; the scout also corrected an identifier I had
+given it from memory. The paper of the same series that tabulates tau90
+is Weisz et al. 2015 (arXiv:1503.05195, Table 1, column 8, log(tau90/yr)
+with random and total uncertainties; in its words the values "were
+computed by interpolating the cumulative SFHs in linear time"). The rows
+are parsed by the script from the paper's own TeX source, downloaded at
+21:04:26 UTC (checksum in the script), not typed in. It has seven of the
+eight bright dwarfs; Sextans is absent and is left out, as the note
+says. The tau50 read of the note is NOT made: no table of it was
+reachable. First run 21:06:43 UTC, in which one check FAILED: I had
+written 39 rows for a table that has 38. Committed output from the run
+of 21:07:32 UTC with that count corrected, 5 of 5 checks, every result
+line unchanged by my own comparison against the first run's output, kept
+outside the repository. Result on tau90, the note's test at 2.0
+Msun/Lsun: the lead FAILS. Of 7 dwarfs, 2 agree (Sculptor, Carina). As
+tau90 in Gyr, the predicted s with its range, and the needed s with its
+range: Leo I 1.70, 1.07 (1.07 to 1.08), 0.70 (0.61 to 0.79); Fornax
+2.40, 1.10 (1.09 to 1.16), 0.50 (0.46 to 0.54); Carina 2.88, 1.13 (1.09
+to 1.19), 2.09 (0.82 to 3.94); Leo II 6.46, 1.49 (1.40 to 1.63), 3.20
+(2.57 to 3.89); Ursa Minor 9.12, 2.18 (1.42 to 3.21), 11.4 (10.2 to
+12.8); Draco 10.2, 2.80 (1.79 to 4.78), 15.3 (13.7 to 17.0); Sculptor
+10.7, 3.21 (1.63 to 5.51), 2.10 (1.18 to 3.29). A flaw of the test as I
+wrote it: Fornax and Leo I need s below 1 at 2.0 Msun/Lsun and could
+agree at no epoch, so HOLDS (6 of 7) was out of reach before the
+look-up; on the five that could agree, 2 do, and the mark still reads
+FAILS. Spearman correlation of needed with predicted s: +0.75; of needed
+s with M_V: +0.86 (p = 0.05 and 0.01 by the usual approximation, 0.07
+and 0.02 by exact permutation in the second computation); with seven
+objects and two near-ties the epoch orders the dwarfs no better than
+luminosity, which by the note's own remark does not separate the
+readings. Without a mark: at 1.0 Msun/Lsun again 2 of 7 agree (Fornax,
+Sculptor); of five further dwarfs present in both tables (not in the
+note) two agree, both through wide ranges (Hercules, Leo IV), and Canes
+Venatici I needs 7.2 against a predicted 1.9. Forecast: FAILS had 0.4.
+Reading. Version (ii) of the fourth note, a freeze at the loss of gas,
+fails on sizes: Draco and Ursa Minor had formed nine tenths of their
+stars by z of 1.8 and 1.3 (ranges 1.0 to 3.1 and 0.6 to 2.1), where the
+clock gives 2.8 and 2.2, at most 4.8 and 3.2, and they need 15 and 11,
+at least 13.7 and 10.2; Leo II needs 3.2 where the clock gives 1.5. The
+plainest line of the table: Draco and Sculptor have the same tau90
+within their errors (10.2 and 10.7 Gyr) and need 15.3 and 2.1, a factor
+of seven apart, which no account by the quenching epoch alone can hold;
+their luminosities differ by a factor of 5.75 (from the M_V of the dwarf
+table, second computation). Version (i), the epoch at which an object
+condensed, is not reached by tau90; by my memory, unread, all of these
+dwarfs began forming stars early, in which case version (i) alone gives
+Fornax and Leo I the large s of Draco, and the clause that would spare
+them is the one that has just failed. The family has lost its first test
+against numbers looked up after its marks were written; the tau50 read
+stays owed. Prior publications, read at the arXiv abstract pages the
+same evening (abstracts only). The clock itself: Milgrom 2015
+(arXiv:1412.4344) names a0 proportional to cH as a possibility and
+derives the adiabatic response of deep-regime systems to a changing a0
+(they expand and slow as a0 falls): a system follows the change, the
+opposite of a fossil. Milgrom 2017 (arXiv:1703.06110): the rotation
+curves of Genzel et al. "all but exclude a value of the MOND constant of
+~4a_0 at z~2", where this program's P3 has 2.97. The order found here:
+Hernandez, Mendoza, Suarez and Bernal (arXiv:0904.1434) reported "a
+previously unrecognised correlation of the inferred mass-to-light ratios
+of local dSph's with the ages of their stellar populations" under
+modified gravity. Nearest to an early fixing of the state: Wong
+(arXiv:2409.19324), a0 replaced by H^2(z) r/2, a core that reaches a
+quasi-stationary state by z > 7. A fossil a0 in gas-free systems, and an
+a0 set by the local expansion rate, were not found by two scouts after
+about thirty queries, which is scout-grade and no proof of absence.
+Moves no credence and fires nothing.
