@@ -593,3 +593,107 @@ verdicts differ the class counts as UNDECIDED.
 mass uses (checked in the script). The statistic is also quoted for the
 confirmed galaxies without the Magellanic Clouds and Sagittarius, as a
 variant that changes no verdict.
+
+Outcome of the check of Addendum 4 (2026-12-11, 18:07 UTC by the clock;
+calcs/seed_hostgate.py -> data/seed_hostgate.txt; first run 17:51:13 UTC,
+11 of 11 checks passed; the committed output is the run of 18:06:06 UTC,
+see (a); the tables stay outside the repository, their addresses and
+checksums are in the script).
+(a) Timing and changes after the first run. The dated note above says
+17:52 UTC; it was public at 17:49:14 UTC (commit beb22db). Both stamps of
+this addendum were guessed ahead of the clock; this one is read from it.
+A fresh read of code and claims after the first run found that ten rows
+of the cluster table carry an assumed mass-to-light ratio (1.80 with
+zero error) and that six of them sat among the calibrators. They are now
+left out, as the addendum's word "dynamical" requires: the calibrated
+ratio moves from 1.83 to 1.87 and the first run's mean f of -0.148 to
+-0.154 (one-dimensional form; the angle-averaged mean is unchanged).
+Descriptive lines were added in three further runs (17:54:32, 17:58:15,
+18:06:06 UTC); by my comparison of the outputs no line of the registered
+part changed except through that calibration.
+(b) Class C, star clusters: FAIL under both forms. One-dimensional: 20
+clusters with Gamma_std >= 1.5, 15 pass the cuts, mean f = -0.154 +-
+0.017 (sensitivity runs -0.088 to -0.234, all FAIL). Angle-averaged: 33
+and 26, mean f = -0.084 +- 0.009 (-0.034 to -0.148, all FAIL). In the
+one-dimensional form the recipe asks the 15 clusters for 1.5 to 5.4
+times their stellar mass and they hold 0.40 to 1.92 times (median 0.91);
+in the angle-averaged form it asks the 26 for 1.6 to 8.7.
+(c) Class D, dwarf galaxies (46 with a measured dispersion): FAIL under
+both forms. rho(f, x_h) = +0.57 and +0.55, p <= 0.0001; median f in
+thirds of x_h 11, 38, 93 (one-dimensional) and 5.9, 21, 50
+(angle-averaged). What rises towards the Galaxy is f, not the observed
+ratio itself (rho of Gamma_obs with x_h +0.22, p = 0.15): the recipe
+predicts less for a dwarf nearer the Galaxy and the dwarfs do not
+follow. Walls: fainter dwarfs lie nearer (rho of M_V with distance
+-0.35, p = 0.018) and f rises steeply towards faint systems (+0.80),
+whose dispersions rest on few stars and on unresolved binaries. The
+eight bright, well-measured dwarfs (72 to 262 kpc) in the angle-averaged
+form: Leo I 0.81, Fornax 0.69, Sculptor 1.7, Leo II 1.9, Carina 2.5,
+Draco 9.9, Ursa Minor 11, Sextans 16. Six far clusters (69 to 147 kpc),
+same form: Crater -0.04, Palomar 3 -0.04, Palomar 14 -0.02, Eridanus
+-0.14, Palomar 4 -0.14, NGC 2419 -0.19 +- 0.18.
+(d) Reading rule: candidate 1 FAILS as the single reason. The split runs
+between kinds of object, not between places.
+(e) Forecasts: all four hit under both forms (class C FAIL had 0.50).
+(f) Descriptive lines added after the first run, not in the addendum,
+so leads and not verdicts. Time: the clusters' crossing times (median
+31 Myr, 6 to 61) overlap those of the eight bright dwarfs (26 to 80),
+which hold 4.0 to 107 times their stellar mass. Number of bodies: 11
+dwarfs with less stellar mass than the clusters' median (2.4e4 Msun) and
+a ratio measured above two of its own errors hold 54 to 1,011 times
+their stellar mass. Room: five dwarfs fall inside the clusters' ranges of
+radius (11 to 39 pc) and host pull, but only Segue 1 is measured above
+two of its own errors. So candidates 2 (time) and 3 in its plain form
+(number of bodies) do not separate the two kinds on these tables;
+candidate 4 (room) is not separated from them by more than one object.
+(g) One variable comes close to separating them, and it was not on my
+list: the mean stellar density inside the half radius (an outside
+reader's candidate, see (i)). Clusters 0.032 to 5.9 Msun/pc3; dwarfs,
+leaving out the two Magellanic Clouds (they rotate, and the dispersion
+estimator does not apply to them), up to 0.038. The ranges overlap
+slightly: AM 4 0.032 (Gamma_obs 1.92), Sagittarius II 0.046 (1.30),
+Palomar 14 0.047 (0.91) against Leo I 0.038 (4.0), Leo II 0.017 (14.7).
+Found after looking. A switch near 0.04 Msun/pc3 would have to act on
+top of the acceleration law, which alone orders the galaxies. A star
+pair reaches that density only beyond about 2 pc of separation (hand
+estimate), wider than a pair stays bound near the Sun.
+(h) Published studies of single objects, read at their abstract pages
+the same hour, agree in direction. Palomar 14: 0.38 +- 0.12 km/s from 16
+stars, "argue against MOND" for a circular orbit (Jordi et al. 2009,
+arXiv:0903.4448); excluded only "with a very low confidence level"
+(Gentile et al. 2009, arXiv:0911.4485). Palomar 4: 0.87 +- 0.18 km/s
+from 23 stars, consistent with Newton and below MOND (Frank et al. 2012,
+arXiv:1205.2693). NGC 2419: best MOND model 10,000 times less likely
+than the Newtonian one, 350 in more general models (Ibata et al. 2011,
+arXiv:1106.4909); mass-to-light ratio 2.05 +- 0.50 (Baumgardt et al.
+2009, arXiv:0904.3329). Crater: 2.04 (+2.19, -1.06) km/s, no significant
+evidence of dark matter (Voggel et al. 2016, arXiv:1604.06806). The
+catalogue's masses come from N-body fits to velocity-dispersion and
+surface-density profiles (Baumgardt & Hilker 2018, arXiv:1804.08359).
+Tidal dwarf galaxies, galaxy material without a halo of its own: a dark
+component of "about twice the visible matter" (Bournaud et al. 2007,
+arXiv:0705.1356), read as a success of MOND without free parameters
+(Gentile et al. 2007, arXiv:0706.1976); the later study of six finds
+masses "consistent with the observed baryonic masses" if the discs are
+in equilibrium, after less than one rotation (Lelli et al. 2015,
+arXiv:1509.05404). NGC 1052-DF2: a galaxy with a halo-to-stellar mass
+ratio "of order unity" (van Dokkum et al. 2018, arXiv:1803.10237).
+(i) Outside readers, each from an empty folder holding only a brief of
+public facts, told not to use the network. Gemini, given no candidates,
+put a pure host-pull switch below dark matter, a dark medium and a
+screening by mean density, and named NGC 2419 and Palomar 14 against it
+from memory, independently of my tables. Grok, given the seven candidates,
+ranked dark matter first (0.32), smoothing 0.13, a sharpened host switch
+0.12, and noted that a period threshold leaves the Cassini quadrupole
+standing. Their numbers were from memory and none is used here.
+(j) Where this leaves the list. Only candidate 1 was tested against
+marks written beforehand, and it failed. Candidates 2 and 3 are set
+aside on the descriptive lines of (f), candidate 4 is weakened by one
+object. Not touched by these tables: a substance (candidate 6), birth
+history (candidate 5; the later tidal-dwarf study leans against it), and
+the density switch of (g). Walls that remain: the N-body models behind
+the cluster masses are Newtonian; errors of sparse clusters may be
+optimistic; a cluster on an eccentric orbit may remember the stronger
+host pull at its pericentre (next note); the dwarf side assumes
+equilibrium. None of the cited results is new; they were not in this
+program's record. Moves no credence and fires nothing.

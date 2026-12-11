@@ -1,0 +1,269 @@
+Host-pull check of PAPER4-SEED.md, Part B Addendum 4 (calcs/seed_hostgate.py)
+f = share of the standard recipe's residual effect that is seen; x_h = sqrt(host pull / a0)
+
+Checks
+  CHECK PASS: dwarf table is the downloaded file (sha256)
+  CHECK PASS: cluster table is the downloaded file (sha256)
+  CHECK PASS: one-dimensional: no host, deep limit equals nu(y_i) (1.0e-07, mark 1e-5)
+  CHECK PASS: one-dimensional: Newtonian limit (8.6e-04, mark 1e-3)
+  CHECK PASS: angle-averaged: no host, deep limit equals nu(y_i) (0.0e+00, mark 1e-5)
+  CHECK PASS: angle-averaged: Newtonian limit (4.5e-05, mark 1e-3)
+  CHECK PASS: host solve reproduces the pull (2.2e-16, mark 1e-10)
+  CHECK PASS: one-dimensional form, host-dominated limit nu_e(1 + K_e) (6.9e-08, mark 1e-4; value 1.0893)
+  CHECK PASS: angle-averaged form, host-dominated limit nu_e(1 + K_e/3) (1.9e-14, mark 1e-4; value 1.3653)
+  dwarf table rows 71; cluster table rows read 167, skipped 0
+  database Wolf mass against 4 sigma^2 R/G with rhalf_sph_physical: median |dex| 0.0048 over 46
+  database Wolf mass against 4 sigma^2 R/G with rhalf_physical: median |dex| 0.1018 over 46
+  CHECK PASS: one radius column reproduces the database Wolf mass (rhalf_sph_physical, 0.0048 dex, mark 0.02)
+  CHECK PASS: database stellar mass is 2 Msun per Lsun of V light (median 0.0030 dex over 71, mark 0.02)
+
+====================================================================================================
+Standard recipe in its one-dimensional form
+====================================================================================================
+
+Class C, star clusters (V = 200 km/s). Stellar mass-to-light ratio from 115 clusters the recipe
+calls Newtonian: median 1.870, 16th to 84th percentile 1.49 to 2.55.
+Clusters with Gamma_std >= 1.5: 20; of these with relative M/L error < 0.5 (and not zero) and N_RV >= 10: 15
+  cluster        R_GC   r_hm  N_RV    M/L   err      y_i    x_h  G_std  G_obs       f     se  used
+  Crater        147.0   27.6    33   1.29  0.29   0.0134  0.271   5.36   0.69   -0.07   0.04  yes
+  Pal_3          98.2   27.6    22   1.45  0.27   0.0182  0.332   4.15   0.78   -0.07   0.05  yes
+  Pal_14         68.5   37.7    16   1.70  0.32   0.0086  0.397   3.65   0.91   -0.03   0.06  yes
+  Pal_4         104.0   21.1    23   0.81  0.15   0.0460  0.322   3.51   0.43   -0.23   0.03  yes
+  Eridanus       89.8   18.8    14   0.74  0.15   0.0385  0.347   3.46   0.40   -0.25   0.03  yes
+  AM_1          120.3   20.3     2   0.83  0.17   0.0621  0.300   3.38   0.44   -0.23   0.04  no
+  Sagittarius_II   59.5   39.4    23   2.43  0.52   0.0088  0.426   3.31   1.30    0.13   0.12  yes
+  Laevens_3      58.9    9.8     9   1.80  0.00   0.0167  0.428   3.15   0.96   -0.02   0.00  no
+  Pyxis          38.6   23.5    43   2.41  0.40   0.0262  0.529   2.37   1.29    0.21   0.16  yes
+  Pal_15         37.3   27.0     5   3.62  0.73   0.0216  0.538   2.35   1.94    0.69   0.29  no
+  Whiting_1      35.1   16.5     3   0.34  0.07   0.0160  0.554   2.30   0.18   -0.63   0.03  no
+  AM_4           24.6   11.3    14   3.59  0.74   0.0018  0.663   1.90   1.92    1.02   0.44  yes
+  Pal_13         24.6   15.7    20   1.79  0.34   0.0069  0.663   1.89   0.96   -0.05   0.20  yes
+  Arp_2          21.4   19.3    49   1.89  0.32   0.0595  0.711   1.67   1.01    0.02   0.25  yes
+  Ter_8          20.4   21.2    73   2.19  0.48   0.0834  0.727   1.61   1.17    0.28   0.42  yes
+  NGC_7492       23.6   10.6    25   1.02  0.18   0.1870  0.677   1.60   0.55   -0.75   0.16  yes
+  NGC_2419       95.9   26.4   183   1.61  0.24   0.7596  0.336   1.59   0.86   -0.24   0.22  yes
+  Pal_5          17.3   27.6    46   1.66  0.30   0.0115  0.791   1.56   0.89   -0.20   0.28  yes
+  Pal_1          17.4    3.4     7   2.15  0.43   0.0398  0.788   1.54   1.15    0.28   0.42  no
+  NGC_5053       18.0   17.0    55   2.16  0.50   0.1093  0.774   1.51   1.16    0.30   0.52  yes
+  inverse-variance mean f = -0.154 +- 0.017 over 15 clusters -> FAIL
+  (pass marks: HOLD mean >= 0.4 and mean - 2 se > 0; FAIL mean + 2 se < 0.4)
+  host pull of these clusters: x_h 0.27 to 0.79; exp(-x_h) 0.45 to 0.76, exp(-2 x_h) 0.21 to 0.58
+  sensitivity:
+    V = 170 km/s: 20 clusters, mean f = -0.131 +- 0.014 -> FAIL
+    V = 230 km/s: 10 clusters, mean f = -0.182 +- 0.020 -> FAIL
+    stellar M/L = 1.49: 16 clusters, mean f = -0.088 +- 0.020 -> FAIL
+    stellar M/L = 2.55: 13 clusters, mean f = -0.234 +- 0.013 -> FAIL
+
+Class D, Milky Way dwarf galaxies with a measured dispersion (V = 200 km/s, M/L = 2, radius rhalf_sph_physical): 46
+  key                      D_GC    R_h  sigma      y_i    x_h   G_std    G_obs        f      se
+  eridanus_2              371.6    179    6.9   0.0012  0.170   14.03    131.5    10.02    3.07
+  leo_1                   262.0    229    9.3   0.0569  0.203    4.06      4.0     0.99    0.07
+  pegasus_3               212.8     82    2.8   0.0004  0.225   10.24    146.1    15.72   12.33
+  leo_2                   211.5    148    7.5   0.0159  0.226    5.91     14.7     2.79    0.30
+  canes_venatici_1        210.6    326    7.7   0.0016  0.226    9.26     67.1     8.01    0.90
+  columba_1               187.3     97    6.0   0.0003  0.240    9.23    785.7    95.32   73.51
+  pisces_2                181.9     56    3.7   0.0009  0.244    8.65    164.5    21.37   19.13
+  leo_5                   169.8     35    3.4   0.0026  0.252    7.57     75.6    11.36    9.43
+  canes_venatici_2        160.6     54    5.3   0.0022  0.259    7.38    140.1    21.82    9.20
+  leo_4                   151.9    101    3.3   0.0005  0.267    7.59    124.6    18.75    8.90
+  fornax_1                144.6    695   12.1   0.0262  0.273    4.53      4.9     1.10    0.05
+  antlia_2                125.2   2379    6.0   0.0001  0.294    6.53    118.7    21.28    2.62
+  hercules_1              125.0    119    2.2   0.0008  0.294    6.37     31.0     5.58    3.28
+  grus_1                  122.7    113    2.5   0.0002  0.297    6.39    171.8    31.67   26.76
+  crater_2                115.5   1054    2.3   0.0001  0.306    6.08     33.6     6.41    2.03
+  centaurus_1             114.1     71    4.2   0.0015  0.308    5.80     98.6    20.34    5.38
+  leo_6                   113.7     87    2.9   0.0002  0.308    5.98    289.1    57.80   58.61
+  carina_1                105.3    244    6.6   0.0054  0.320    5.06     20.2     4.74    1.81
+  aquarius_2              105.1    124    4.7   0.0002  0.321    5.59    535.8   116.43   74.46
+  ursa_major_1            101.9    150    7.2   0.0003  0.326    5.44    735.9   165.60   52.11
+  pegasus_4                89.1     42    3.3   0.0016  0.348    4.75    100.2    26.43   16.43
+  sextans_1                88.9    486    7.9   0.0007  0.349    4.81    107.2    27.87    9.26
+  sculptor_1               84.0    223    9.2   0.0228  0.359    3.70     10.1     3.38    0.90
+  draco_1                  81.5    220    9.6   0.0041  0.364    4.30     61.9    18.46    1.00
+  horologium_1             79.7     32    4.9   0.0013  0.368    4.37    367.7   108.73   82.32
+  eridanus_4               76.2     56    6.1   0.0005  0.376    4.26    864.5   264.81   91.27
+  ursa_minor_1             72.1    250    8.9   0.0031  0.387    3.96     61.1    20.30    1.19
+  delve_2                  69.3     20    2.1   0.0009  0.395    3.93    141.9    48.10   55.37
+  bootes_1                 64.0    215    4.0   0.0003  0.411    3.71    146.2    53.60    9.44
+  smc                      59.5   1070   27.6   0.2469  0.426    1.99      1.8     0.76    0.06
+  tucana_2                 52.5    162    3.8   0.0001  0.454    3.19    803.0   366.82  173.97
+  tucana_5                 51.8     23    1.2   0.0003  0.456    3.15    129.7    59.77   75.29
+  lmc                      49.1   2544   20.2   0.1472  0.469    2.12      0.7    -0.30    0.03
+  bootes_3                 47.5    467    1.7   0.0001  0.477    2.96     67.5    33.99   38.38
+  pictor_2                 45.6     32    3.5   0.0006  0.486    2.86    369.7   197.74  113.30
+  tucana_4                 44.5     98    4.3   0.0001  0.493    2.82   1244.9   684.88  430.39
+  coma_berenices_1         43.5     55    3.3   0.0010  0.499    2.76    127.4    71.79   22.60
+  willman_1                42.7     20    4.7   0.0014  0.503    2.72    467.0   270.36  161.41
+  ursa_major_2             40.8     92    6.3   0.0004  0.515    2.65    678.0   411.39  131.45
+  bootes_2                 39.5     33    1.9   0.0008  0.523    2.58     88.2    55.09   39.76
+  carina_2                 38.3     77    3.4   0.0006  0.531    2.53    143.0    92.92   55.04
+  reticulum_2              33.0     36    3.6   0.0007  0.572    2.29    295.7   229.19  108.60
+  carina_3                 29.0     20    5.6   0.0013  0.611    2.10    729.7   662.06  757.67
+  segue_1                  27.8     20    4.0   0.0005  0.624    2.05   1010.6   961.91  443.84
+  hydrus_1                 25.7     52    2.7   0.0016  0.649    1.95     54.3    56.01   19.87
+  sagittarius_1            18.6   1566   11.4   0.0057  0.762    1.63      8.8    12.45    1.72
+  Spearman rho(f, x_h) = +0.567, p = 0.0000; median f = 29.77
+  thirds of x_h (median x_h 0.25, 0.36, 0.51): median f 11.36, 37.99, 92.92 -> FAIL
+  (pass marks: FAIL rho > 0 with p < 0.05; HOLD-compatible upper third below lower third)
+  sensitivity and variant:
+    V = 170 km/s: rho +0.556, p 0.0001, thirds 8.92, 27.17, 64.59 -> FAIL
+    V = 230 km/s: rho +0.577, p 0.0000, thirds 14.40, 51.18, 128.80 -> FAIL
+    M/L = 1: rho +0.572, p 0.0000, median f 59.44, thirds 21.40, 75.76, 186.18 -> FAIL
+    M/L = 3: rho +0.562, p 0.0000, median f 19.88, thirds 7.97, 25.39, 61.83 -> FAIL
+    confirmed galaxies without the Magellanic Clouds and Sagittarius (43): rho +0.725, p 0.0000, median f 33.99, thirds 13.54, 27.87, 213.47 -> FAIL
+
+Added after the first run, descriptive (not in the addendum): the two kinds of object side by side
+  clusters used (15): 3D half radius 11 to 39 pc, x_h 0.27 to 0.79, stellar mass median 2.39e+04 Msun,
+    crossing time r/sigma median 31 Myr (6 to 61); Gamma_obs 0.40 to 1.92, median 0.91
+  dwarfs inside the same ranges of radius and x_h (5: carina_3, delve_2, segue_1, tucana_5, willman_1):
+    stellar mass median 1.18e+03 Msun, crossing time median 6 Myr; Gamma_obs 130 to 1011, median 467
+    of these, with Gamma_obs above 2 of its own errors: segue_1
+  dwarfs with less stellar mass than the clusters' median and Gamma_obs above 2 of its own errors: 11, Gamma_obs 54 to 1011
+  the 8 bright dwarfs (carina_1, draco_1, fornax_1, leo_1, leo_2, sculptor_1, sextans_1, ursa_minor_1):
+    D_GC 72 to 262 kpc, stellar mass 5.3e+05 to 3.9e+07 Msun, crossing time 26 to 80 Myr, Gamma_obs 4.0 to 107.2, Gamma_std 3.7 to 5.9
+    clusters used: R_GC 17 to 147 kpc, Gamma_std 1.5 to 5.4
+  dwarfs, Spearman: Gamma_obs with x_h +0.22 (p 0.150); M_V with D_GC -0.35 (p 0.018); M_V with f +0.80 (p 0.0000)
+  mean stellar density inside the half radius: clusters 0.0322 to 5.92 Msun/pc3, dwarfs without the Magellanic Clouds 0.00000 to 0.0383
+    least dense clusters: AM_4 0.0322 (Gamma_obs 1.92); Sagittarius_II 0.0457 (Gamma_obs 1.30); Pal_14 0.0467 (Gamma_obs 0.91); Pal_5 0.0854 (Gamma_obs 0.89)
+    densest dwarfs: leo_1 0.0383 (Gamma_obs 4.0); leo_2 0.0166 (Gamma_obs 14.7); sculptor_1 0.0157 (Gamma_obs 10.1); leo_5 0.0113 (Gamma_obs 75.6)
+    Magellanic Clouds (rotating; estimator not valid): lmc 0.0089 (Gamma_obs 0.7); smc 0.0356 (Gamma_obs 1.8)
+  all 46 dwarfs: crossing time median 30 Myr (5 to 587), stellar mass median 1.23e+04 Msun
+
+====================================================================================================
+Standard recipe in its angle-averaged form
+====================================================================================================
+
+Class C, star clusters (V = 200 km/s). Stellar mass-to-light ratio from 55 clusters the recipe
+calls Newtonian: median 1.870, 16th to 84th percentile 1.45 to 2.56.
+Clusters with Gamma_std >= 1.5: 33; of these with relative M/L error < 0.5 (and not zero) and N_RV >= 10: 26
+  cluster        R_GC   r_hm  N_RV    M/L   err      y_i    x_h  G_std  G_obs       f     se  used
+  Crater        147.0   27.6    33   1.29  0.29   0.0134  0.271   8.71   0.69   -0.04   0.02  yes
+  Pal_3          98.2   27.6    22   1.45  0.27   0.0182  0.332   7.08   0.78   -0.04   0.02  yes
+  Pal_14         68.5   37.7    16   1.70  0.32   0.0086  0.397   6.14   0.91   -0.02   0.03  yes
+  Sagittarius_II   59.5   39.4    23   2.43  0.52   0.0088  0.426   5.48   1.30    0.07   0.06  yes
+  Eridanus       89.8   18.8    14   0.74  0.15   0.0385  0.347   5.40   0.40   -0.14   0.02  yes
+  Laevens_3      58.9    9.8     9   1.80  0.00   0.0167  0.428   5.34   0.96   -0.01   0.00  no
+  Pal_4         104.0   21.1    23   0.81  0.15   0.0460  0.322   5.10   0.43   -0.14   0.02  yes
+  AM_1          120.3   20.3     2   0.83  0.17   0.0621  0.300   4.51   0.44   -0.16   0.03  no
+  Pyxis          38.6   23.5    43   2.41  0.40   0.0262  0.529   3.85   1.29    0.10   0.08  yes
+  Pal_15         37.3   27.0     5   3.62  0.73   0.0216  0.538   3.76   1.94    0.34   0.14  no
+  Whiting_1      35.1   16.5     3   0.34  0.07   0.0160  0.554   3.61   0.18   -0.31   0.01  no
+  AM_4           24.6   11.3    14   3.59  0.74   0.0018  0.663   2.80   1.92    0.51   0.22  yes
+  Pal_13         24.6   15.7    20   1.79  0.34   0.0069  0.663   2.80   0.96   -0.02   0.10  yes
+  Arp_2          21.4   19.3    49   1.89  0.32   0.0595  0.711   2.54   1.01    0.01   0.11  yes
+  NGC_7492       23.6   10.6    25   1.02  0.18   0.1870  0.677   2.47   0.55   -0.31   0.07  yes
+  Ter_8          20.4   21.2    73   2.19  0.48   0.0834  0.727   2.46   1.17    0.12   0.18  yes
+  NGC_5053       18.0   17.0    55   2.16  0.50   0.1093  0.774   2.27   1.16    0.12   0.21  yes
+  Pal_1          17.4    3.4     7   2.15  0.43   0.0398  0.788   2.24   1.15    0.12   0.18  no
+  Pal_5          17.3   27.6    46   1.66  0.30   0.0115  0.791   2.24   0.89   -0.09   0.13  yes
+  Ter_7          16.9   12.2    45   2.00  0.35   0.0816  0.801   2.19   1.07    0.06   0.16  yes
+  Rup_106        18.0   11.1    31   1.38  0.24   0.2156  0.774   2.18   0.74   -0.22   0.11  yes
+  Pal_12         15.3   10.5    24   1.25  0.24   0.0484  0.841   2.08   0.67   -0.31   0.12  yes
+  NGC_5466       16.5   13.8    68   1.35  0.19   0.2387  0.810   2.08   0.72   -0.26   0.09  yes
+  IC_1257        19.3    5.5     5   1.80  0.00   0.3492  0.749   2.06   0.96   -0.04   0.00  no
+  IC_4499        15.8   15.0    68   2.21  0.38   0.3294  0.828   1.97   1.18    0.19   0.21  yes
+  ESO_280-SC06   13.4    9.7    18   5.29  2.39   0.0877  0.898   1.93   2.83    1.96   1.37  yes
+  NGC_2419       95.9   26.4   183   1.61  0.24   0.7596  0.336   1.72   0.86   -0.19   0.18  yes
+  NGC_6426       14.4    7.9    33   2.03  0.68   0.6298  0.865   1.72   1.09    0.12   0.51  yes
+  NGC_6101       10.4   13.9    71   2.50  0.45   0.3929  1.021   1.66   1.34    0.51   0.36  yes
+  NGC_288        12.2    8.6   549   2.22  0.12   0.6423  0.941   1.66   1.19    0.28   0.10  yes
+  E_3             9.1    5.5    15   1.13  0.21   0.0810  1.090   1.60   0.60   -0.66   0.19  yes
+  Pal_11          8.7    9.8    13   1.50  0.61   0.1082  1.114   1.57   0.80   -0.35   0.57  yes
+  Gran_2          7.8   12.3     1   1.80  0.00   0.1678  1.173   1.51   0.96   -0.07   0.00  no
+  inverse-variance mean f = -0.084 +- 0.009 over 26 clusters -> FAIL
+  (pass marks: HOLD mean >= 0.4 and mean - 2 se > 0; FAIL mean + 2 se < 0.4)
+  host pull of these clusters: x_h 0.27 to 1.11; exp(-x_h) 0.33 to 0.76, exp(-2 x_h) 0.11 to 0.58
+  sensitivity:
+    V = 170 km/s: 29 clusters, mean f = -0.066 +- 0.008 -> FAIL
+    V = 230 km/s: 23 clusters, mean f = -0.097 +- 0.010 -> FAIL
+    stellar M/L = 1.45: 26 clusters, mean f = -0.034 +- 0.011 -> FAIL
+    stellar M/L = 2.56: 26 clusters, mean f = -0.148 +- 0.007 -> FAIL
+
+Class D, Milky Way dwarf galaxies with a measured dispersion (V = 200 km/s, M/L = 2, radius rhalf_sph_physical): 46
+  key                      D_GC    R_h  sigma      y_i    x_h   G_std    G_obs        f      se
+  eridanus_2              371.6    179    6.9   0.0012  0.170   25.17    131.5     5.40    1.66
+  leo_1                   262.0    229    9.3   0.0569  0.203    4.71      4.0     0.81    0.06
+  pegasus_3               212.8     82    2.8   0.0004  0.225   17.31    146.1     8.90    6.98
+  leo_2                   211.5    148    7.5   0.0159  0.226    8.37     14.7     1.86    0.20
+  canes_venatici_1        210.6    326    7.7   0.0016  0.226   16.66     67.1     4.22    0.48
+  columba_1               187.3     97    6.0   0.0003  0.240   15.36    785.7    54.64   42.14
+  pisces_2                181.9     56    3.7   0.0009  0.244   14.89    164.5    11.77   10.54
+  leo_5                   169.8     35    3.4   0.0026  0.252   13.57     75.6     5.94    4.93
+  canes_venatici_2        160.6     54    5.3   0.0022  0.259   13.06    140.1    11.53    4.86
+  leo_4                   151.9    101    3.3   0.0005  0.267   12.63    124.6    10.63    5.05
+  fornax_1                144.6    695   12.1   0.0262  0.273    6.59      4.9     0.69    0.03
+  antlia_2                125.2   2379    6.0   0.0001  0.294   10.57    118.7    12.30    1.51
+  hercules_1              125.0    119    2.2   0.0008  0.294   10.55     31.0     3.14    1.84
+  grus_1                  122.7    113    2.5   0.0002  0.297   10.38    171.8    18.21   15.39
+  crater_2                115.5   1054    2.3   0.0001  0.306    9.82     33.6     3.69    1.17
+  centaurus_1             114.1     71    4.2   0.0015  0.308    9.70     98.6    11.22    2.97
+  leo_6                   113.7     87    2.9   0.0002  0.308    9.68    289.1    33.18   33.64
+  carina_1                105.3    244    6.6   0.0054  0.320    8.85     20.2     2.45    0.94
+  aquarius_2              105.1    124    4.7   0.0002  0.321    9.02    535.8    66.67   42.63
+  ursa_major_1            101.9    150    7.2   0.0003  0.326    8.77    735.9    94.52   29.74
+  pegasus_4                89.1     42    3.3   0.0016  0.348    7.78    100.2    14.63    9.10
+  sextans_1                88.9    486    7.9   0.0007  0.349    7.77    107.2    15.69    5.21
+  sculptor_1               84.0    223    9.2   0.0228  0.359    6.29     10.1     1.72    0.46
+  draco_1                  81.5    220    9.6   0.0041  0.364    7.18     61.9     9.85    0.53
+  horologium_1             79.7     32    4.9   0.0013  0.368    7.06    367.7    60.51   45.82
+  eridanus_4               76.2     56    6.1   0.0005  0.376    6.79    864.5   149.04   51.37
+  ursa_minor_1             72.1    250    8.9   0.0031  0.387    6.46     61.1    11.00    0.64
+  delve_2                  69.3     20    2.1   0.0009  0.395    6.26    141.9    26.79   30.83
+  bootes_1                 64.0    215    4.0   0.0003  0.411    5.85    146.2    29.95    5.28
+  smc                      59.5   1070   27.6   0.2469  0.426    2.54      1.8     0.49    0.04
+  tucana_2                 52.5    162    3.8   0.0001  0.454    4.96    803.0   202.60   96.09
+  tucana_5                 51.8     23    1.2   0.0003  0.456    4.91    129.7    32.91   41.46
+  lmc                      49.1   2544   20.2   0.1472  0.469    3.06      0.7    -0.16    0.02
+  bootes_3                 47.5    467    1.7   0.0001  0.477    4.57     67.5    18.61   21.02
+  pictor_2                 45.6     32    3.5   0.0006  0.486    4.43    369.7   107.48   61.58
+  tucana_4                 44.5     98    4.3   0.0001  0.493    4.34   1244.9   372.65  234.18
+  coma_berenices_1         43.5     55    3.3   0.0010  0.499    4.26    127.4    38.76   12.20
+  willman_1                42.7     20    4.7   0.0014  0.503    4.21    467.0   145.35   86.78
+  ursa_major_2             40.8     92    6.3   0.0004  0.515    4.06    678.0   221.54   70.79
+  bootes_2                 39.5     33    1.9   0.0008  0.523    3.96     88.2    29.51   21.30
+  carina_2                 38.3     77    3.4   0.0006  0.531    3.86    143.0    49.63   29.40
+  reticulum_2              33.0     36    3.6   0.0007  0.572    3.45    295.7   120.23   56.97
+  carina_3                 29.0     20    5.6   0.0013  0.611    3.14    729.7   340.40  389.57
+  segue_1                  27.8     20    4.0   0.0005  0.624    3.05   1010.6   492.80  227.39
+  hydrus_1                 25.7     52    2.7   0.0016  0.649    2.89     54.3    28.24   10.02
+  sagittarius_1            18.6   1566   11.4   0.0057  0.762    2.34      8.8     5.83    0.81
+  Spearman rho(f, x_h) = +0.552, p = 0.0001; median f = 16.95
+  thirds of x_h (median x_h 0.25, 0.36, 0.51): median f 5.94, 21.24, 49.63 -> FAIL
+  (pass marks: FAIL rho > 0 with p < 0.05; HOLD-compatible upper third below lower third)
+  sensitivity and variant:
+    V = 170 km/s: rho +0.546, p 0.0001, thirds 4.89, 15.28, 35.53 -> FAIL
+    V = 230 km/s: rho +0.559, p 0.0001, thirds 7.68, 28.23, 66.37 -> FAIL
+    M/L = 1: rho +0.559, p 0.0001, median f 34.03, thirds 11.63, 42.64, 99.61 -> FAIL
+    M/L = 3: rho +0.547, p 0.0001, median f 11.26, thirds 4.13, 14.11, 32.97 -> FAIL
+    confirmed galaxies without the Magellanic Clouds and Sagittarius (43): rho +0.714, p 0.0000, median f 18.61, thirds 7.42, 15.69, 113.85 -> FAIL
+
+Added after the first run, descriptive (not in the addendum): the two kinds of object side by side
+  clusters used (26): 3D half radius 6 to 39 pc, x_h 0.27 to 1.11, stellar mass median 2.44e+04 Msun,
+    crossing time r/sigma median 12 Myr (3 to 61); Gamma_obs 0.40 to 2.83, median 0.93
+  dwarfs inside the same ranges of radius and x_h (5: carina_3, delve_2, segue_1, tucana_5, willman_1):
+    stellar mass median 1.18e+03 Msun, crossing time median 6 Myr; Gamma_obs 130 to 1011, median 467
+    of these, with Gamma_obs above 2 of its own errors: segue_1
+  dwarfs with less stellar mass than the clusters' median and Gamma_obs above 2 of its own errors: 11, Gamma_obs 54 to 1011
+  the 8 bright dwarfs (carina_1, draco_1, fornax_1, leo_1, leo_2, sculptor_1, sextans_1, ursa_minor_1):
+    D_GC 72 to 262 kpc, stellar mass 5.3e+05 to 3.9e+07 Msun, crossing time 26 to 80 Myr, Gamma_obs 4.0 to 107.2, Gamma_std 4.7 to 8.9
+    clusters used: R_GC 9 to 147 kpc, Gamma_std 1.6 to 8.7
+  dwarfs, Spearman: Gamma_obs with x_h +0.22 (p 0.150); M_V with D_GC -0.35 (p 0.018); M_V with f +0.80 (p 0.0000)
+  mean stellar density inside the half radius: clusters 0.0322 to 16.43 Msun/pc3, dwarfs without the Magellanic Clouds 0.00000 to 0.0383
+    least dense clusters: AM_4 0.0322 (Gamma_obs 1.92); Sagittarius_II 0.0457 (Gamma_obs 1.30); Pal_14 0.0467 (Gamma_obs 0.91); Pal_5 0.0854 (Gamma_obs 0.89)
+    densest dwarfs: leo_1 0.0383 (Gamma_obs 4.0); leo_2 0.0166 (Gamma_obs 14.7); sculptor_1 0.0157 (Gamma_obs 10.1); leo_5 0.0113 (Gamma_obs 75.6)
+    Magellanic Clouds (rotating; estimator not valid): lmc 0.0089 (Gamma_obs 0.7); smc 0.0356 (Gamma_obs 1.8)
+  all 46 dwarfs: crossing time median 30 Myr (5 to 587), stellar mass median 1.23e+04 Msun
+
+====================================================================================================
+Reading rule of the addendum (a class whose verdicts differ between the two forms is UNDECIDED)
+====================================================================================================
+  class C: FAIL; class D: FAIL; overall: candidate 1 FAILS as the single reason
+  local anchors from the record, not measured here: cleanest wide pairs f <= 0.20 (0.40 in two side readings);
+  Cassini quadrupole f <= 0.19 to 0.25; both at the Sun, where the measured pull is 1.8 a0 (233 km/s at 8.2 kpc,
+  not the V = 200 km/s adopted for the halo): x_h = 1.34, exp(-x_h) = 0.26, exp(-2 x_h) = 0.07
+
+Forecasts of the addendum
+  one-dimensional: class C FAIL (forecast FAIL 0.50, UNDECIDED 0.40, HOLD 0.10); clusters passing the cuts 15 (at least 3: 0.65 -> hit); dwarfs rho > 0 with p < 0.05 (0.60) -> hit; median f of the dwarfs above 1 (0.75) -> hit
+  angle-averaged: class C FAIL (forecast FAIL 0.50, UNDECIDED 0.40, HOLD 0.10); clusters passing the cuts 26 (at least 3: 0.65 -> hit); dwarfs rho > 0 with p < 0.05 (0.60) -> hit; median f of the dwarfs above 1 (0.75) -> hit
+
+Checks: 11 of 11 passed
