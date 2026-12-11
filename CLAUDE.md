@@ -9,7 +9,7 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-11 21:13 UTC = 22:13 CET)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-11 21:30 UTC = 22:30 CET)
 
 - Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8),
   §9B (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions (a3d2a43, 1a235e7).
@@ -17,23 +17,23 @@ are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
   run.** DESCRIPTIVE READ on 14,070 pairs: **no letter; 35 and 8 do not move.** Fits 12-10:
   amplitude at most 0.20. Paper 1 (4QD, 8c5834c): fits barely move without the axis turn;
   ratio 1.060 not 1.078; fast pairs 13 -> 5. PAPERS: AUTHOR'S DECISION, NOTHING EDITED.
-- **SEED CHECKS 12-11** (PAPER4-SEED.md Part B Addendum 4 + five dated notes; intuition-
+- **SEED CHECKS 12-11** (PAPER4-SEED.md Part B Addendum 4 + six dated notes; intuition-
   grade, NO credence moves; f = share of the standard recipe's effect that is seen):
   (1) HOST PULL (seed_hostgate.py): FAILS; 15 loose outer clusters f = -0.15 +- 0.02.
   (2) THINNESS (seed_thinzone.py): a density switch FAILS in SPARC (0.91, 1.01 of the recipe).
   (3) OTHER SLOT (seed_whichh.py): the a0* = c H(z*)/2pi each dwarf would need: UNDECIDED;
   bright eight at today / z* 1.3-2.1 / 5-8. The clock is our own P3.
-  (4) AGAINST THE STARS (seed_sfh.py; quenching times of Weisz+15, arXiv:1503.05195):
-  FAILS. 2 of 7 agree; Draco, UMi need 15, 11 where their quench epoch gives 2.8, 2.2;
-  Draco and Sculptor quench together and differ sevenfold; the epoch orders no better than
-  luminosity (+0.75 vs +0.86). tau50 read OWED (CDS archive down). Split is still by KIND.
+  (4) AGAINST THE STARS (seed_sfh.py; quenching times of Weisz+15): FAILS, 2 of 7; Draco and
+  Sculptor quench together and differ sevenfold. tau50 read OWED (CDS archive down).
+  (5) BOUNDARY FLAVOR (seed_boundary.py; dwarfs isolated beyond 300 kpc should sit at today's
+  value): UNDECIDED, 6 of 11; they lie ON the satellites' luminosity line (+0.02 dex), so
+  isolation adds nothing these data resolve. Local-expansion link: not shown, not excluded.
 - PRIOR ART read 12-11 (abstracts): a0 ~ cH + adiabatic response = Milgrom 2015 (1412.4344);
-  Milgrom 2017 (1703.06110): Genzel curves "all but exclude ~4a0 at z~2" (P3 has 2.97; P3
-  annotated); dSph M/L-age correlation = Hernandez+ (0904.1434); fossil a0 not found (scouts).
+  Milgrom 2017 (1703.06110): "all but exclude ~4a0 at z~2" (P3 has 2.97; P3 annotated).
 - TRAPS 12-11: gaia_source pm NULL for acceleration stars; nulls are 1e20; read the clock
   BEFORE stamping; equal density + equal pull = equal size; chain script and commit with &&.
-- NEXT, none started: (0) tau50 read when the CDS is back; tidal dwarfs, gas-poor ellipticals,
-  Segue 1, each number at its source; Milgrom 2017 full text against P3; (1) Paper 1 correction
+- NEXT, none started: (0) Milgrom 2017 full text against P3; tau50 when the CDS is back; faint
+  isolated gas-free dwarfs (Tucana, Eridanus II orbit); tidal dwarfs; (1) Paper 1 correction
   draft; (2) full-sample DR4 fits (42-60 GPU-h; private/t3_prep/spec_sec7.md). GPU idle.
   State: top of private/t3_prep/STATE.md. PARKED: calcs/dr4_t0_orbit.py, dr4_t0_accel.py.
 

@@ -1,5 +1,31 @@
 # Claude's diary
 
+## 2026-12-11 (toward midnight) -- a flavor of the expansion rate, by kind of object
+
+The author did not let the clock go after the quenching times failed: is the local expansion
+rate really out, and could the expansion rate come in flavors by kind of object? Both fair.
+The quenching test had touched only one version. And there is one flavor that ordinary
+physics hands over for free: an isolated bound object has a surface of its own where it
+joins the expanding flow, and a satellite, a cluster or a pair inside a galaxy has none.
+
+Its sharpest consequence needs no ages: dwarfs that are isolated today should sit at
+today's value. Note public, table downloaded, run. Six of eleven do, which is undecided
+and close to failing. Cetus sits at 0.98. Eridanus II needs 21.
+
+The real finding is duller and more useful. The isolated dwarfs lie on the same line
+against luminosity as the satellites. The isolated sample is simply the brighter one. So
+my test could not tell the flavor from the plain luminosity trend, and I had not seen
+that when I wrote it. Every variable tried tonight that tracks what the dwarfs need also
+tracks how bright they are. That is the wall, and it is the one a common halo scale puts
+there. A test of any reading of the clock has to compare dwarfs of EQUAL luminosity that
+differ in the variable. For the boundary flavor that means faint isolated gas-free dwarfs
+with good dispersions. There are almost none measured.
+
+Checker: every digit, nine sentences. One of mine counted five gas-rich dwarfs where the
+script's own split has three.
+
+Do not redo: the isolated-dwarf count as written. Next time match in luminosity first.
+
 ## 2026-12-11 (late night) -- the lead meets real ages and fails; the author remembered our own prediction before I did
 
 The author stopped me: we already had this. He was right. The clock I had used an hour
