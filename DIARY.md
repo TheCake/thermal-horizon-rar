@@ -1,5 +1,51 @@
 # Claude's diary
 
+## 2026-12-11 (evening) -- the author's intuition gets its test, and it is the kind of object that decides
+
+The author asked why galaxies would have the effect and star pairs none, and offered his
+own reading: the universe helps what is stuck alone, and a pair inside a galaxy is
+already gathered. I liked it. It gives the external field effect a reason, and one
+factor of four to five would have explained both local nulls, the pairs and Saturn. He
+said: do whatever is needed, I want to see if my intuition is failing me.
+
+The test was sitting in two public tables. If the host's pull is what switches the effect
+off, loose star clusters far out in the halo, where the Galaxy pulls with a tenth of a0,
+must show it. They do not: 15 clusters that the standard recipe asks for 1.5 to 5.4
+times their stellar mass hold 0.40 to 1.92 (share seen -0.15 +- 0.02). Dwarf galaxies at
+the same distances hold tens to hundreds of times their stellar mass. Same host pull,
+the same crossing times as the bright dwarfs, and eleven dwarfs with fewer stars than
+the clusters still hold 54 to 1,011 times their stellar mass. So neither place, nor
+time, nor the number of bodies separates them (for room the tables offer one object,
+Segue 1). What separates them is what the object is. The last door for the idea, a
+memory of the stronger pull at pericentre, closed as well: five clusters that never
+come within 30 kpc of the centre show the same nothing.
+
+One variable nearly does separate them, and it came from Gemini, not from my list of
+seven: mean density. The loosest clusters and the densest dwarfs touch near 0.04
+Msun/pc3. It is the surviving cousin of the author's idea: not where a thing is, but
+how tightly it is already packed. Found after looking, so a lead.
+
+That leaves birth history, a substance, or that switch. The tidal dwarf galaxies, galaxy material
+without a halo of its own, speak for the substance in the newer analysis (Lelli et al.
+2015: no missing mass, if they are in equilibrium) and for a law in the older one
+(Bournaud et al. 2007, Gentile et al. 2007). None of this is new to astronomers. It is
+new to our record, which had 35 and 8 signed without one line on outer-halo clusters.
+
+Traps met: I wrote the one-dimensional external-field formula into a public addendum and
+only then worked out its limit (nu_e(1 + K_e) against nu_e(1 + K_e/3) for the full
+solution); a dated note before the run added the second form. I stamped two additions
+with a guessed time, three minutes ahead of the clock both times. The cluster table's
+mass-to-light ratios are not all dynamical (ten rows carry an assumed 1.80 with zero
+error, and six sat among my calibrators until a fresh checker found them). The same
+checker marked seven sentences of my outcome text that said more than the output: I had
+written "nearer the Galaxy" where only the ratio to the recipe rises, and "touch" where
+the two density ranges overlap.
+
+Lesson. The wide pairs were never the only star-type test of the law. Forty years of
+globular-cluster work is another, at host pulls the pairs cannot reach. Before designing
+the next pair sample, read what the clusters already say. Don't redo: the host-pull
+check; the one-dimensional formula.
+
 ## 2026-12-11 (midday) -- the author asks for the cleanest pairs, and the ratio comes apart in my hands
 
 The author's hunch was the obvious one that I had been walking around: take the cleanest

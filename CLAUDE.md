@@ -9,33 +9,33 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-11 12:44 UTC = 13:44 CET)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-11 18:09 UTC = 19:09 CET)
 
 - Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8),
   §9B (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions (a3d2a43, 1a235e7).
 - **Test 3 STOPPED (lost pairs 5.27%, limit 5%): contributes 0, never restarted, Test 4 not
-  run.** DESCRIPTIVE READ on 14,070 pairs (T3_MATCH=src): **no letter fires; 35 and 8 do not
-  move.** Author 12-11: "Ok do whetever needed" (third pull, Paper 1 draft, full-sample fits).
-- Fits (12-10): amplitude at most 0.20 (0.40 capped, two co-reads), nothing near detection.
-  Paper 1's EDR3 fits barely move with the axis turn removed (4QD, 8c5834c); its model-free
-  ratio is 1.060, not 1.078; fast pairs 13 -> 5. PAPERS: AUTHOR'S DECISION, NOTHING EDITED.
-- **THIRD PULL + CLEAN-PAIR TABLES 12-11 (66786bd..8a2f05f; calcs/dr4_t3_clean.py ->
-  data/dr4_t3_clean{,_follow,_twins}.txt; intervals are 68%):** the wide/close ratio is not
-  one number: alike-brightness third 1.18 vs 0.96, 1.03; nearer half 1.00 vs farther 1.07;
-  lowest third in DR4 image-asymmetry rank 1.00 vs 1.07, 1.11. No companion cut lowers it
-  (RUWE, CMD, stable PM: 1.06). Orbit-solution proper motions do not remove the flagged
-  pairs' excess. Alike pairs below 6 kAU are slow and radial (angle 40, 36 deg: eccentric
-  orbits); at 6-30 kAU 12-17% fast, unexplained. Post hoc after table E: leads, not results.
-- TRAPS 12-11: gaia_source pm is NULL for the 910 acceleration stars; DR4
-  ipd_gof_harmonic_amplitude has median 0.11 (EDR3 0.017), EDR3 thresholds do not carry
-  over; catalogue nulls are 1e20; EDR3 bright-frame spin confirmed (slope 1.375), ratio moves
-  < 0.008. One check failed by a factor 3 (loader reads 1e20 RVs; stated in the output).
-- NEXT, none started: (1) larger sample on DR4 errors = NEW SAMPLE, OWN REGISTRATION (author's
-  call); (2) Paper 1 correction draft; (3) full-sample DR4 fits (7j noise grid ends at 3.0:
-  code change + identity check + 42-60 GPU-h; private/t3_prep/spec_sec7.md). GPU idle.
-  State: top block of private/t3_prep/STATE.md. After any gap: process list first.
-- PARKED, uncommitted: calcs/dr4_t0_orbit.py, guard edits in calcs/dr4_t0_accel.py. Paper 1
-  list: ceiling constant 1.4142 (code 2.0); loader angle; AXIS TURN, MISSING RVs, DEPTH TERM.
+  run.** DESCRIPTIVE READ on 14,070 pairs: **no letter; 35 and 8 do not move.** Fits 12-10:
+  amplitude at most 0.20 (0.40 capped, two co-reads). Paper 1 (4QD, 8c5834c): fits barely
+  move without the axis turn; ratio 1.060 not 1.078; fast pairs 13 -> 5. PAPERS: AUTHOR'S
+  DECISION, NOTHING EDITED.
+- CLEAN-PAIR TABLES 12-11 (66786bd..8a2f05f; calcs/dr4_t3_clean.py; 68% intervals): no
+  companion cut lowers the wide/close ratio (1.04-1.06); alike-mass third 1.18 vs 0.96,
+  1.03; nearer half 1.00 vs farther 1.07; image-asymmetry rank 1.00/1.07/1.11. Leads only.
+- **SEED CHECK 12-11 evening** (author: why galaxies and not star pairs; PAPER4-SEED.md
+  Part B Addendum 4 with two dated notes; calcs/seed_hostgate.py -> data/seed_hostgate.txt;
+  intuition-grade, NO credence moves): the author's reading (the host's pull switches the
+  effect off) FAILS as the single reason. 15 loose outer clusters hold 0.40-1.92x their
+  stellar mass where the standard recipe asks 1.5-5.4x (share seen -0.15 +- 0.02); dwarf
+  galaxies at the same host pull and crossing time hold far more than the recipe. The split
+  is between KINDS of object: a substance, birth history, or a switch on mean density (the
+  kinds touch near 0.04 Msun/pc3; post hoc). Pericentre door CLOSED (5 clusters, -0.13).
+- TRAPS 12-11: gaia_source pm NULL for acceleration stars; DR4 columns with EDR3 names
+  differ in scale; nulls are 1e20; the 1D external-field formula understates the recipe
+  where the host dominates; read the clock BEFORE stamping an addition.
+- NEXT, none started: (1) larger DR4 sample = NEW SAMPLE, OWN REGISTRATION (author's yes
+  needed); (2) Paper 1 correction draft; (3) full-sample DR4 fits (42-60 GPU-h;
+  private/t3_prep/spec_sec7.md). GPU idle. State and the Paper 1 list: top block of
+  private/t3_prep/STATE.md. PARKED, uncommitted: calcs/dr4_t0_orbit.py, calcs/dr4_t0_accel.py.
 
 ## What binds (quote DR4.md, never paraphrase it from memory)
 
