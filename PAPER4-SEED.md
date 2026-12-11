@@ -477,3 +477,97 @@ priors. (c) WALL, stated: AdS tools do not port naively (no spatial
 boundary, observer-dependent horizons, no boundary theory for dS);
 nothing here computes today. P4 remains FROZEN through DR4; this
 addendum books the idea, fires nothing.
+
+## PART B ADDENDUM 4 (2026-12-11, 17:50 UTC: the author's question after
+## the DR4 descriptive read, "why galaxies and not star pairs";
+## intuition-grade, dated; written BEFORE the tables named below are opened)
+
+Where it comes from. The descriptive read of the DR4 wide pairs fired no
+letter and moved no credence (PREREG-DR4-T3T4.md and its additions;
+calcs/dr4_t3_spec_D.md). Its fits put the cleanest pairs at no more than
+0.20 of the full template (0.40 in two side readings), and the small
+model-free excess sits in sub-samples a law of acceleration alone should
+not single out. The author asked what could give galaxies the effect and
+star pairs none, and recalled the frugality reading of Addendum 2 in his
+own words: matter is helped to gather, and what is stuck alone gets the
+boost. His reading of the pairs: a pair inside a galaxy is not stuck, it
+is already gathered.
+
+Candidate reasons, as listed to the author (hand numbers, no script):
+1. HOST PULL. Each star of a nearby pair falls around the Galaxy at about
+   1.8 a0. The fits already carry a standard external-field recipe; the
+   rule would have to be stricter ("one account per bound structure").
+   The Galaxy's pull drops below a0 beyond about 13 to 15 kpc.
+2. TIME. The response cannot follow an orbit of 0.4 to 4 Myr; a threshold
+   in period between 1e6 and 1e8 yr; orbit shape would matter.
+3. MANY BODIES. The effect belongs to a medium, not to two points.
+4. ROOM. The correction is computed on a smoothed map; the smoothing
+   length would lie between 0.15 pc (the pairs) and about 30 pc (the
+   smallest dwarf galaxies).
+5. HISTORY. A cloud that grows over Gyr around a quiet system and is reset
+   by jolts; pairs are born at high acceleration and drift wide later.
+6. A SUBSTANCE. Ordinary dark matter; a pair encloses about 4e-5 Msun.
+7. PRESENT BUT HIDDEN. The mix of orbit shapes moves medians by a few
+   percent; it cannot hide a full-strength effect.
+
+The author's intuition is candidate 1. A first check of it against
+published tables, defined here before they are opened:
+
+Quantities. a0 = 1.2e-10 m/s2. For a system of stellar mass M and 3D half
+radius r inside the Galaxy at Galactocentric distance D: y_i = G(M/2)/r^2
+/a0; host pull g_h = V^2/D with V = 200 km/s (170 and 230 as the
+sensitivity pair); x_h = sqrt(g_h/a0); y_e from nu(y_e) y_e = g_h/a0 with
+nu(y) = 1/(1 - exp(-sqrt(y))). The standard recipe in its one-dimensional
+form: Gamma_std = [nu(y_i + y_e)(y_i + y_e) - nu(y_e) y_e]/y_i. Observed:
+Gamma_obs = dynamical over stellar mass. Then
+f = (Gamma_obs - 1)/(Gamma_std - 1), the share of the standard recipe's
+residual effect that is seen. The standard recipe says f = 1 at every
+x_h. Candidate 1 says f falls with x_h; examples exp(-x_h) and
+exp(-2 x_h), which give 0.26 and 0.07 at the Sun (x_h = 1.34). Local
+anchors already in the record, not new measurements: the cleanest pairs
+(at most 0.20) and the Cassini quadrupole (the standard recipe overshoots
+by 4.0 to 5.3, so at most 0.19 to 0.25).
+
+Class C, star clusters (taken as deciding between candidate 1 and
+candidates 3, 4, 6). Source: H. Baumgardt's catalogue of fundamental
+parameters of Galactic globular clusters (mass and V-band mass-to-light
+ratio from fits to the velocity data, half-mass radius, Galactocentric
+distance, number of radial velocities). The stellar mass-to-light ratio is
+calibrated inside the table: the median dynamical value of the clusters
+the recipe calls Newtonian (Gamma_std < 1.05); its 16th to 84th
+percentile range is the systematic band. Sample: clusters with
+Gamma_std >= 1.5, relative error of the mass-to-light ratio below 0.5 and
+at least 10 radial velocities. Statistic: the inverse-variance mean of f
+and its standard error. HOLD: mean >= 0.4 and mean - 2 se > 0. FAIL:
+mean + 2 se < 0.4. Otherwise UNDECIDED. (At the clusters' host pulls the
+examples give 0.4 to 0.75; candidates 3, 4 and 6 give 0.)
+
+Class D, Milky Way dwarf galaxies. Source: the Local Volume Database
+(A. Pace), Milky Way dwarf table. Gamma_obs = 6 sigma^2 r/(G M) with
+r = 4/3 of the projected half-light radius and M = 2.0 Msun per Lsun of
+V-band light (1 and 3 as the sensitivity pair); systems with a measured
+dispersion only, no upper limits. Statistic: Spearman rank correlation of
+f with x_h and the median f in thirds of x_h. FAIL: f rises with x_h
+(rho > 0, p < 0.05). HOLD-compatible: the upper third's median is below
+the lower third's. Otherwise UNDECIDED.
+
+Reading rule. Candidate 1 HOLDS as the single reason if C is HOLD and D is
+not FAIL. It FAILS as the single reason if C is FAIL. Everything else is
+UNDECIDED. If C is FAIL while the dwarfs show f of order 1 or more at the
+same host pulls, the split runs between kinds of object and not between
+places.
+
+Forecasts, not blind (the general state of the literature is in memory:
+Palomar 14 and NGC 2419 reported as leaning Newtonian, the closest
+ultra-faint dwarfs as more discrepant than any recipe): C comes out FAIL
+0.50, UNDECIDED 0.40, HOLD 0.10; at least 3 clusters pass the cuts 0.65;
+dwarfs: rho > 0 with p < 0.05, 0.60; median f of the dwarfs above 1, 0.75.
+
+Walls, stated. A comparison with published tables chosen after the pairs
+were read: a lead, not a test of record. It assumes equilibrium; tides and
+unresolved binaries inflate the dispersions of the faintest dwarfs; masses
+of sparse clusters rest on few stars; clusters and dwarfs differ in birth
+and not only in place; the recipe is one-dimensional. Moves no credence
+and fires nothing. Two outside readers (Gemini, Grok) are asked for their
+own lists in parallel. The frugality framing stays in this file and in
+conversation (Addendum 2).
