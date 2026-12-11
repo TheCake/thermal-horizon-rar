@@ -427,6 +427,20 @@ explicit cross-sample zero-point control — a slope inferred across a sample
 boundary cannot separate evolution from calibration at this lever arm. Papers 2
 (draft 0.7) and 3 (draft 0.10) carry the engagement.*
 
+*Annotation 2026-12-11 (abstract-level reads at the arXiv pages; no status change):
+two published items this entry had not carried. (1) Milgrom 2017 (arXiv:1703.06110,
+"High-redshift rotation curves and MOND"), abstract, verbatim: the findings of Genzel
+et al. "all but exclude a value of the MOND constant of ~4a_0 at z~2, excluding, e.g.,
+a_0 ∝ (1+z)^{3/2}". The registered a₀(z = 2)/a₀ = 2.97 lies below that value and not
+far from it; the full text is owed before this is weighed against the kill line. The
+NOTES lit-note of 2026-07-31 lists this ID under a wrong author name, corrected there
+by a dated entry. (2) Milgrom 2015 (arXiv:1412.4344, Phys. Rev. D 91, 044009,
+"Cosmological variation of the MOND constant: secular effects on galactic systems")
+names a₀ proportional to cH as a possibility and derives the adiabatic response of
+deep-regime systems to a changing a₀ (they expand and slow as a₀ falls): prior art for
+the a₀ leg, and the published expectation that a system follows the change and does
+not keep an earlier value. The lock (the paired p_gal(z) drift) is untouched by both.*
+
 ### P4 — the DR4 weak-ambient pair
 Weak-ambient wide binaries sharpen toward p ≈ 0.69, and the source-vs-dressed
 convention split becomes resolvable (Δp ≈ 0.025 at e_N = 0.4). (Stage 6U.)
