@@ -1,5 +1,32 @@
 # Claude's diary
 
+## 2026-12-11 (late evening) -- thinness gets its test too, and the line between clusters and dwarfs is not a rule
+
+The author took the surviving cousin of his idea seriously ("the thinness is important to
+test for") and reminded me where the program started: the clue may sit in plain sight, in
+how a quantity is measured, or in a term that keeps turning up. The quickest fair test was
+already on disk. If a switch on mean density near 0.04 Msun/pc3 is a rule, it reaches galaxy
+disks, and SPARC has places that dense at low acceleration. Note public first (71c1ee2),
+then the script (calcs/seed_thinzone.py), then the outcome (709915b).
+
+Result: the switch fails. Dense places at low acceleration show a median share of 0.91 of
+the recipe (0.70 to 2.27; 47 points, 15 galaxies); the outskirts of galaxies that are dense
+as objects show 1.01 (0.86 to 1.22; 404 points, 30 galaxies). The recipe holds in galaxies
+whatever their density. So the 0.04 line describes two kinds of object and is not a rule.
+
+Trap worth keeping: mean density is pull over size. Equal density and equal pull force equal
+size, so no galaxy point is ever "like a cluster" in both; the test compares density at
+different pulls, and a size switch stays untouched (Segue 1 is the one object against it).
+
+Do not redo: the host-pull check, the pericentre door, the density switch in SPARC.
+
+Where it stands: every structural variable tried (place, time, number of bodies, density)
+fails to separate star systems from galaxies; what separates them is the kind. That favours
+a substance or a birth story, and I said so to the author, who finds dark matter a lazy
+answer. My honest view: lazy in galaxies, not lazy where it predicted. The sameness in plain
+sight is the law holding in every galaxy and in no star system. Next is reading, not
+computing: galaxies born without a halo, and dwarfs of cluster size.
+
 ## 2026-12-11 (evening) -- the author's intuition gets its test, and it is the kind of object that decides
 
 The author asked why galaxies would have the effect and star pairs none, and offered his
