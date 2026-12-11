@@ -873,3 +873,97 @@ is not done here: the order of s against measured star-formation
 histories, and the place of gas-poor ellipticals and of tidal dwarfs
 against the galaxy relation, which need the literature read at its
 sources. Moves no credence and fires nothing.
+
+Outcome of the other-slot computation (2026-12-11, 20:44 UTC by the
+clock; the fourth note was committed at 20:25:45 UTC and pushed within
+two seconds; a first attempt at 20:26:47 UTC stopped inside one of the
+script's own checks, before any result, on a search bracket I had set
+too wide; first complete run 20:27:07 UTC, in which one check FAILED:
+the reference for the dwarfs' median f was my rounded 16.9, the value
+printed in data/seed_hostgate.txt is 16.95, and the tolerance was 0.05;
+reference and tolerance were then set to 16.95 and 0.005. Committed
+output from the run of 20:36:35 UTC, 6 of 6 checks, with descriptive
+lines and one further form marked as added, every result line of the
+first complete run unchanged by my own comparison against its output,
+kept outside the repository; calcs/seed_whichh.py ->
+data/seed_whichh.txt; a second computation written independently from
+the table returns the isolated form digit for digit). By the note's
+marks the reading is UNDECIDED under both forms. Sample W: 26 dwarfs.
+Isolated form: 17 fit, 4 ask the impossible (Eridanus IV, Segue 1, Ursa
+Major I and II), 5 need less than today's value (Crater II, Fornax,
+Leo I, Sagittarius, the Small Magellanic Cloud); s over W has a median
+of 8.2, quartiles 2.1 to 37.9, range 0.10 to 495. Angle-averaged form,
+which converts the host's observed pull under a0* (the note did not say
+which pull): 17 fit, 6 ask the impossible (the same four, Reticulum II,
+Tucana II), 3 need less; median s 16.2. The other convention, keeping
+the host's Newtonian pull and rescaling it, added after the first run
+and without a mark: 9 fit and 14 ask the impossible (Draco and Sextans
+among them; median s 110); the marks would call that form DEAD. The
+reading therefore lives only where the host's field does not act on what
+the dwarf carries. The eight bright dwarfs in the isolated form, as s,
+its range and the epoch at which H(z)/H0 = s: Fornax 0.50 (0.46 to 0.54)
+and Leo I 0.70 (0.61 to 0.79), both below today's value; Sculptor 2.1
+(1.2 to 3.3), z* 1.3; Carina 2.1 (0.8 to 3.9), z* 1.3; Leo II 3.2 (2.6
+to 3.9), z* 2.1; Sextans 8.3 (3.7 to 14.7), z* 5.0; Ursa Minor 11.4
+(10.2 to 12.8), z* 6.4; Draco 15.3 (13.7 to 17.0), z* 8.0. In the
+angle-averaged form Ursa Minor, Draco and Sextans need 13.8, 16.2 and
+16.3 (z* 7.5 to 8.4). s falls as the assumed stellar mass-to-light ratio
+rises (the note fixed 2.0; roughly as its inverse at large Gamma): at
+1.0 Msun/Lsun Fornax and Leo I need 1.12 and 1.62, Draco 30.9, and 21 of
+27 fit, which is above the three-quarter mark, so the isolated verdict
+depends on that ratio; at 3.0, 17 of 26 fit. Fornax needs s = 1 at 1.11
+Msun/Lsun, Leo I at 1.50. Spearman correlation of s with M_V over W:
++0.82 (isolated) and +0.89 (angle-averaged): the fainter the dwarf, the
+larger the s it needs. Galaxies (1,767 SPARC points at y <= 0.5): median
+s 0.96; by Hubble type, points pooled, 1.10 (0.78 to 1.64) for S0 to Sb,
+0.97 (0.85 to 1.10) for Sbc to Sd, 0.82 (0.56 to 1.10) for Sdm to BCD;
+early over late +0.13 dex (-0.08 to +0.37 from resampling galaxies),
+inside the forecast of flat within 0.15 dex on the point estimate only;
+the medians of the galaxies' own medians are 0.75, 1.00 and 0.76, so
+there is no trend to speak of. Forecasts: UNDECIDED had 0.35; the SPARC
+forecast hit on its point estimate. What this is and is not. By my
+memory of the literature, unread here: Fornax and Leo I, which need less
+than today's value at 2.0 Msun/Lsun and today's value at 1.1 and 1.5,
+are the two with young stars; Carina and Leo II (z* 1.3 and 2.1) have
+stars of intermediate age; Sculptor (1.3), Sextans, Ursa Minor and Draco
+(5 to 8) are old. Every one of these epochs is one at which stars
+existed. But the order was not blind; it is also the order of
+luminosity, which a common halo scale gives as well; Sculptor does not
+sit with the other old ones; and no star-formation history has been read
+at its source. Four to six of the faintest dwarfs ask for z* above 20;
+s goes as the fourth power of the dispersion, so a dispersion too high
+by a third moves a dwarf from s = 170 to the window's edge, which is a
+wall and not a rescue. Version (ii) read literally cannot give s below 1
+and has no host term; Crater II needs less than today's value in the
+isolated form and not in the angle-averaged one, the pattern a host term
+gives. Outside readers, asked in parallel on the public facts and told
+not to use the network; their numbers were from memory and none is used
+here. Gemini, asked blind (the equation and the facts, no candidates, a
+halo of particles excluded by the question), put first a thermalisation
+through gas with a freeze when the gas is lost (0.35; its form adds a
+factor for baryons lost after the freeze) and second an a0 set by the
+expansion rate at the boundary where an object joined the Hubble flow,
+zero for fragments born inside virialized space (0.25): the two versions
+of the note, reached without them. Its other three: a healing length
+near 50 pc, a cavity closed against the host's field, a mode count that
+differs between rotating and non-rotating systems. The problems it named
+for its first two: gas-poor ellipticals near f = 1, and isolated
+irregulars that sit on the relation after losing most of their baryons.
+Grok, given five candidates (whose H; frozen occupation; a size
+threshold; a Bose medium carried by primordial objects; coherent against
+granular), rated all of them low (0.02 to 0.12): against (i), disks
+assembled over z of 0 to 2 show one a0; against (ii), Carina's late gas
+and Segue 1; a size threshold cannot give f above 1. Its own variant
+scored highest with it (0.16): an added mass locked at the last
+dissipation, followed by a loss of baryons. It named the rotation curves
+of tidal dwarfs as the data that split a carried origin from an acquired
+one. A third model, asked to formalise version (ii): the only
+self-consistent thing to freeze is n itself, an adiabatic invariant; a
+cluster then stays Newtonian only if it was born compact; n cannot fall
+below today's equilibrium; and which body holds n is undefined without a
+field theory. Grok and the third model took f of the recipe with its
+host term as the baseline and so asked the old dwarfs for z of 30 to 60,
+which is the other convention above; without the host term the third
+model's Draco-like case gives z of 7.6, the script 8.0. That three
+readers land on the same family says what the form suggests to a reader;
+it is not evidence. Moves no credence and fires nothing.

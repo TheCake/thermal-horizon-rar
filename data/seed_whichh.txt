@@ -1,0 +1,72 @@
+seed_whichh.py, run 2026-12-11 20:36:35 UTC
+the other slot of the equation; PAPER4-SEED.md Part B Addendum 4, fourth dated note; intuition-grade
+
+  CHECK pass: s of the isolated form inverts nu (nu = 60.0000000000 for 60)
+  CHECK pass: angle-averaged form without a host equals the isolated form (ratio 1.00000000)
+  CHECK pass: H(z)/H0 is 1 today and 54 at z = 20 (1.00005 and 54.18)
+  CHECK pass: dwarf sample and median f as in data/seed_hostgate.txt (46 dwarfs, median f 16.95 against 46 and 16.95)
+
+DWARFS: the s = a0*/a0 each would need; window 1 to s20 = 54.2 (z = 0 to 20)
+isolated form: 46 dwarfs with an error, sample W 26; fit 17, ask the impossible 4, need less than today's 5  ->  UNDECIDED
+  s over W: median 8.2, quartiles 2.1 to 37.9, range 0.10 to 495; median epoch z*    4.9
+  Spearman of s with M_V over W: +0.82 (p = 2.47e-07); positive means fainter dwarfs need a larger s
+  ask the impossible (added after the first run): eridanus_4, segue_1, ursa_major_1, ursa_major_2
+  need less than today's (added after the first run): crater_2, fornax_1, leo_1, sagittarius_1, smc
+  the eight bright dwarfs (not blind, see the note):
+    leo_1          M_V  -11.8  Gamma_obs    4.0 +-   0.2  y_i 0.0569  s    0.70 (0.61 to 0.79)  below today
+    leo_2          M_V   -9.5  Gamma_obs   14.7 +-   1.5  y_i 0.0159  s    3.20 (2.57 to 3.89)  z*    2.1
+    fornax_1       M_V  -13.4  Gamma_obs    4.9 +-   0.2  y_i 0.0262  s    0.50 (0.46 to 0.54)  below today
+    sculptor_1     M_V  -10.8  Gamma_obs   10.1 +-   2.4  y_i 0.0228  s    2.10 (1.18 to 3.29)  z*    1.3
+    carina_1       M_V   -9.4  Gamma_obs   20.2 +-   7.4  y_i 0.0054  s    2.09 (0.82 to 3.94)  z*    1.3
+    draco_1        M_V   -8.9  Gamma_obs   61.9 +-   3.3  y_i 0.0041  s   15.31 (13.71 to 17.01)  z*    8.0
+    ursa_minor_1   M_V   -8.9  Gamma_obs   61.1 +-   3.5  y_i 0.0031  s   11.45 (10.16 to 12.82)  z*    6.4
+    sextans_1      M_V   -8.7  Gamma_obs  107.2 +-  35.3  y_i 0.0007  s    8.29 (3.71 to 14.68)  z*    5.0
+
+angle-averaged form: 46 dwarfs with an error, sample W 26; fit 17, ask the impossible 6, need less than today's 3  ->  UNDECIDED
+  s over W: median 16.2, quartiles 4.1 to 42.4, range 0.36 to 600; median epoch z*    8.4
+  Spearman of s with M_V over W: +0.89 (p = 7.64e-10); positive means fainter dwarfs need a larger s
+  ask the impossible (added after the first run): eridanus_4, reticulum_2, segue_1, tucana_2, ursa_major_1, ursa_major_2
+  need less than today's (added after the first run): fornax_1, leo_1, smc
+  the eight bright dwarfs (not blind, see the note):
+    leo_1          M_V  -11.8  Gamma_obs    4.0 +-   0.2  y_i 0.0569  s    0.70 (0.61 to 0.79)  below today
+    leo_2          M_V   -9.5  Gamma_obs   14.7 +-   1.5  y_i 0.0159  s    3.21 (2.58 to 3.90)  z*    2.1
+    fornax_1       M_V  -13.4  Gamma_obs    4.9 +-   0.2  y_i 0.0262  s    0.55 (0.51 to 0.58)  below today
+    sculptor_1     M_V  -10.8  Gamma_obs   10.1 +-   2.4  y_i 0.0228  s    2.26 (1.39 to 3.41)  z*    1.4
+    carina_1       M_V   -9.4  Gamma_obs   20.2 +-   7.4  y_i 0.0054  s    2.81 (1.56 to 4.51)  z*    1.8
+    draco_1        M_V   -8.9  Gamma_obs   61.9 +-   3.3  y_i 0.0041  s   16.19 (14.66 to 17.82)  z*    8.4
+    ursa_minor_1   M_V   -8.9  Gamma_obs   61.1 +-   3.5  y_i 0.0031  s   13.83 (12.65 to 15.08)  z*    7.5
+    sextans_1      M_V   -8.7  Gamma_obs  107.2 +-  35.3  y_i 0.0007  s   16.29 (10.55 to 22.81)  z*    8.4
+
+the angle-averaged form above converts the host's observed pull under a0*; the other convention follows
+angle-averaged, host's Newtonian pull kept (added after the first run), form: 46 dwarfs with an error, sample W 26; fit 9, ask the impossible 14, need less than today's 3  (no mark in the note; the marks would say DEAD)
+  s over W: median 109.5, quartiles 13.7 to 1050.5, range 0.35 to 161104; median epoch z*   32.5
+  Spearman of s with M_V over W: +0.88 (p = 3.94e-09); positive means fainter dwarfs need a larger s
+  ask the impossible (added after the first run): antlia_2, bootes_1, centaurus_1, coma_berenices_1, draco_1, eridanus_4, hydrus_1, reticulum_2, segue_1, sextans_1, tucana_2, ursa_major_1, ursa_major_2, ursa_minor_1
+  need less than today's (added after the first run): fornax_1, leo_1, smc
+  the eight bright dwarfs (not blind, see the note):
+    leo_1          M_V  -11.8  Gamma_obs    4.0 +-   0.2  y_i 0.0569  s    0.70 (0.61 to 0.79)  below today
+    leo_2          M_V   -9.5  Gamma_obs   14.7 +-   1.5  y_i 0.0159  s    3.26 (2.62 to 3.97)  z*    2.2
+    fornax_1       M_V  -13.4  Gamma_obs    4.9 +-   0.2  y_i 0.0262  s    0.51 (0.48 to 0.55)  below today
+    sculptor_1     M_V  -10.8  Gamma_obs   10.1 +-   2.4  y_i 0.0228  s    2.76 (1.54 to 4.33)  z*    1.8
+    carina_1       M_V   -9.4  Gamma_obs   20.2 +-   7.4  y_i 0.0054  s    5.60 (2.20 to 10.56)  z*    3.6
+    draco_1        M_V   -8.9  Gamma_obs   61.9 +-   3.3  y_i 0.0041  s   84.79 (75.91 to 94.17)  z*   27.3
+    ursa_minor_1   M_V   -8.9  Gamma_obs   61.1 +-   3.5  y_i 0.0031  s  103.70 (92.01 to 116.09)  z*   31.3
+    sextans_1      M_V   -8.7  Gamma_obs  107.2 +-  35.3  y_i 0.0007  s  216.17 (96.85 to 382.76)  z*   51.7
+
+isolated form with 1.0 Msun/Lsun (added after the first run, no mark): W 27, fit 21, ask the impossible 4; s of Fornax 1.12, Leo I 1.62, Draco 30.9, Ursa Minor 23.1
+isolated form with 3.0 Msun/Lsun (added after the first run, no mark): W 26, fit 17, ask the impossible 3; s of Fornax 0.29, Leo I 0.39, Draco 10.1, Ursa Minor 7.6
+
+VERDICT: the reading is UNDECIDED (isolated UNDECIDED, angle-averaged UNDECIDED); forecasts ALIVE 0.45, UNDECIDED 0.35, DEAD 0.2
+isolated form: fornax_1 needs s = 1 at 1.11 Msun/Lsun (added after the first run)
+isolated form: leo_1 needs s = 1 at 1.50 Msun/Lsun (added after the first run)
+
+GALAXIES (SPARC, y <= 0.5), the s each point would need, by Hubble type; no mark
+  CHECK pass: galaxy loader count (153 and 2700)
+  CHECK pass: galaxies need today's value overall (median s in 0.7 to 1.3) (median s 0.956 over 1767 points)
+  types 0 to 3 (S0 to Sb)       26 galaxies  352 points   median s  1.10   95% [ 0.78,  1.64]
+  types 4 to 7 (Sbc to Sd)      61 galaxies  870 points   median s  0.97   95% [ 0.85,  1.10]
+  types 8 to 11 (Sdm to BCD)    59 galaxies  545 points   median s  0.82   95% [ 0.56,  1.10]
+  early over late: +0.126 dex (the note's forecast: flat within 0.15 dex)
+  medians of the galaxies' own medians (added after the first run): 0.75, 1.00, 0.76
+  early over late, 95% from resampling galaxies (added after the first run): -0.08 to +0.37 dex
+checks: 6 of 6 passed
