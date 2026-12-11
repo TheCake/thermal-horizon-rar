@@ -571,3 +571,25 @@ and not only in place; the recipe is one-dimensional. Moves no credence
 and fires nothing. Two outside readers (Gemini, Grok) are asked for their
 own lists in parallel. The frugality framing stays in this file and in
 conversation (Addendum 2).
+
+Dated note to Addendum 4 (2026-12-11, 17:52 UTC; the two tables were
+downloaded at 17:47:38 UTC, and so far only their column names and the
+first two cluster rows, NGC 104 and NGC 288, have been printed; no number
+has been computed from them). Three points.
+(a) The heading above says 17:50 UTC; the addendum was public at 17:47 UTC
+(commit f4626a7).
+(b) The one-dimensional form understates the standard recipe where the
+host pull dominates. Its limit there is nu_e (1 + K_e), with
+K = dln nu/dln y taken at y_e, while the angle average of the full
+solution in that limit is nu_e (1 + K_e/3): at the Sun 1.09 against 1.36
+in acceleration, by hand. A second form is therefore computed beside it:
+Gamma_avg = nu(y_t) [1 + (K(y_t)/3)(y_e/y_t)^2] with
+y_t = sqrt(y_i^2 + y_e^2). It is an interpolation of my own that has the
+two right limits and is not derived in between. Every statistic and
+verdict is given under both forms, the sample cuts (Gamma_std >= 1.5 and
+< 1.05) are applied under each form separately, and where the two
+verdicts differ the class counts as UNDECIDED.
+(c) Dwarfs: the half-light radius is the one the database's own Wolf
+mass uses (checked in the script). The statistic is also quoted for the
+confirmed galaxies without the Magellanic Clouds and Sagittarius, as a
+variant that changes no verdict.
