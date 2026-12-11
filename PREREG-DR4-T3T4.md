@@ -709,3 +709,30 @@ what the release itself says about the 1,083 rows. It decides nothing.
 - A striking number in this read establishes nothing here. A test of
   it would need its own registration on data this program has not
   read.
+
+## Dated addition of 2026-12-11 (12:24 UTC): a third pull for the descriptive read
+
+The descriptive read of the addition of 2026-12-08 made pull A, pull B and the lookup of
+A3 (e). A third pull is added here, before it is made: for the rows of pull A, by
+identifier, these columns of gaia_source: astrometry_origin, astrometric_params, pmra,
+pmdec, pmra_error, pmdec_error, pmra_pmdec_corr, parallax, parallax_error, ruwe,
+astrometric_excess_noise, visibility_periods_used, blended, unreliable_astrometry,
+ipd_frac_multi_peak, ipd_frac_odd_win, ipd_gof_harmonic_amplitude, ipd_frac_high_gof,
+radial_velocity, radial_velocity_error, radial_velocity_origin, rv_nb_transits,
+rv_renormalised_gof, rv_single_outlier_probability, rv_assumed_sb2,
+fraction_double_lined, has_systemic_rv, rv_used_in_astrometry, vbroad, phot_g_mean_mag,
+phot_bp_mean_mag, phot_rp_mean_mag, bp_rp, phot_variable_flag.
+
+Why. The velocities of the read come from the single-star solution of every star. For
+the stars with a companion solution, gaia_source holds the proper motion of that
+solution; the split by companion label of 2026-12-10 named this as not yet read. The
+other columns serve a ladder of cuts towards the cleanest pairs and the perspective term
+with the radial velocities of DR4. The tables, their pass marks and the statements with
+probabilities are in the addition of the same date to calcs/dr4_t3_spec_D.md, which is
+committed after this one and before the pull is made.
+
+A3 (c) holds unchanged. This is part of the descriptive read: Test 3 has stopped and
+contributes 0, no letter fires, neither the anomaly-real number (35) nor the mechanism
+number (8) of DR4.md §9A moves, and Test 4 is not run. A4 holds as well: a striking
+number in these tables establishes nothing here. The archive job ids and creation times
+of the pull are recorded in data/dr4_t3_jobs.json and published with the tables.
