@@ -16,8 +16,9 @@ descriptive: Test 3 has stopped, no letter fires, no credence moves.
 
 Usage (repo root):
   T3_MATCH=src T3_VEL=pull T3_PULLDIR=data/dr4_t3_pull \
-  py -X utf8 calcs/dr4_t3_clean.py <output path> [follow]
-(follow: also the tables F of the second addition of 2026-12-11)
+  py -X utf8 calcs/dr4_t3_clean.py <output path> [follow [twins]]
+(follow: also the tables F of the second addition of 2026-12-11;
+twins: also table G of the third)
 """
 import io
 import os
@@ -152,11 +153,13 @@ def width(txt):
 
 
 def main():
-    if len(sys.argv) not in (2, 3) or sys.argv[2:] not in ([], ['follow']):
+    if sys.argv[2:] not in ([], ['follow'], ['follow', 'twins']) \
+            or len(sys.argv) < 2:
         print(__doc__)
         return 2
     outpath = sys.argv[1]
-    follow = sys.argv[2:] == ['follow']
+    follow = 'follow' in sys.argv[2:]
+    twins = 'twins' in sys.argv[2:]
     from astropy.io import fits
     d = fits.open(LDR.CATALOGUE, memmap=False)[1].data
     f8 = lambda a: np.asarray(a, dtype=np.float64)  # noqa: E731
@@ -735,6 +738,43 @@ def main():
                    f"{resF[('farther', 1)][0]:.4f} against lower "
                    f"{resF[('farther', 0)][0]:.4f} (DR4); larger -> "
                    f"{hit(resF[('farther', 1)][0] > resF[('farther', 0)][0])}")
+
+    # ---------------------------------------------------------------- G
+    if follow and twins:
+        gam = D1['gam_d']
+
+        def med(x):
+            rng = np.random.default_rng(11)
+            r = [np.median(rng.choice(x, len(x))) for _ in range(400)]
+            lo, hi = np.percentile(r, [16, 84])
+            return f"{np.median(x):.4f} ({lo:.4f}-{hi:.4f})"
+        P()
+        P("G. THIRDS OF THE MAGNITUDE DIFFERENCE, numerator and denominator "
+          "(third addition of 2026-12-11), unflagged pairs: per bin pairs | "
+          "median scaled velocity on DR4 | on EDR3 | median angle between "
+          "separation and relative velocity on DR4 [deg]")
+        resG = {}
+        for i, g in enumerate(parts(dg, base, 3)):
+            P(f"  {('most alike', 'middle', 'most unlike')[i]} (median "
+              f"{np.median(dg[g]):.2f} mag)")
+            for b in BINS:
+                m = g & sel(b)
+                resG[(i, b)] = (np.median(vD[m]), np.median(gam[m]))
+                P(f"    {b[0]:>4}-{b[1]:<3} {int(m.sum()):>5} | {med(vD[m])} "
+                  f"| {med(vE[m])} | {med(gam[m])}")
+        c_ = [resG[(i, CLOSE)][0] for i in range(3)]
+        w_ = [resG[(i, WIDE)][0] for i in range(3)]
+        a_ = [resG[(i, CLOSE)][1] for i in range(3)]
+        hit = lambda c: 'HIT' if c else 'MISSED'  # noqa: E731
+        stm.append(f"(G1) median scaled velocity at 0.2-2 kAU: most alike "
+                   f"{c_[0]:.4f}, others {c_[1]:.4f}, {c_[2]:.4f}; lower than "
+                   f"both -> {hit(c_[0] < min(c_[1:]))}")
+        stm.append(f"(G2) at 6-30 kAU: most alike {w_[0]:.4f}, others "
+                   f"{w_[1]:.4f}, {w_[2]:.4f}; not more than 5 percent above "
+                   f"the larger -> {hit(w_[0] <= 1.05*max(w_[1:]))}")
+        stm.append(f"(G3) median angle at 0.2-2 kAU: most alike {a_[0]:.2f}, "
+                   f"others {a_[1]:.2f}, {a_[2]:.2f} deg; lower than both -> "
+                   f"{hit(a_[0] < min(a_[1:]))}")
 
     P()
     P("STATEMENTS of the dated addition (calcs/dr4_t3_spec_D.md), computed "

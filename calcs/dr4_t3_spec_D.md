@@ -1093,3 +1093,49 @@ F4. the nearer and the farther half, each split at the median of the DR4 rank.
 - (F4) In the farther half, the upper half of the rank has the larger ratio. 0.65.
 
 All of this is part of the descriptive read. No letter fires and no credence moves.
+
+## Addition, 2026-12-11 12:41 UTC: the follow-up tables F are in; one more table (G) on the pairs of two alike stars, written before it is run
+
+Tables F: data/dr4_t3_clean_follow.txt (run 2026-12-11 12:38:50 UTC, after the addition
+defining them was public at 12:38:44 UTC; same checks, same failed mark as before).
+Unflagged pairs, ratio on DR4 velocities with EDR3 in brackets.
+
+F1. Thirds of the pair's rank in the DR4 harmonic amplitude at fixed magnitude: lowest
+1.002, interval 0.985-1.043 (1.019); middle 1.068 (1.051); highest 1.112, interval
+1.030-1.169 (1.138). Wide pairs per third: 566, 399, 258; close pairs: 2,529, 2,926,
+3,371, so the rank also follows the separation (a close partner raises it). With the
+EDR3 column in place of the DR4 one: 1.010, 1.066, 1.035.
+F2. Magnitude classes, lower and upper half of the DR4 rank: both fainter than 13: 1.049
+and 1.152; both brighter: 1.115 and 1.168; one of each: 0.984 and 0.934.
+F3. Thirds of the magnitude difference of the two stars: most alike (median 0.34 mag)
+1.182, interval 1.158-1.269 (1.213); middle (1.70 mag) 0.958, interval 0.933-0.991
+(0.983); most unlike (3.99 mag) 1.034, interval 0.993-1.069 (1.019).
+F4. Nearer half: 0.997 and 1.035 for the lower and upper half of the rank; farther half:
+1.060 and 1.120.
+
+Statements: (F1) both parts hit; (F1b) hit; (F2) two of three classes: first part
+missed, second hit; (F3) hit; (F4) hit.
+
+The largest contrast of the day is F3. The excess of the wide over the close pairs sits
+in the third of the pairs whose two stars are most alike in brightness (1.18), and the
+other two thirds have none (0.96 and 1.03). A ratio can be high because its numerator is
+high or because its denominator is low. Wide binaries of two nearly equal stars are
+reported to be over-abundant out to some thousand AU and to have very eccentric orbits
+(El-Badry et al. 2019; Hwang et al. 2022; references from memory, to be checked at the
+source before any use outside this file). A pair on a very eccentric orbit spends most
+of its time near its largest separation, moving slowly and nearly along the line joining
+the stars. If that population is in the close bin, it lowers the median there, and the
+angle between separation and relative velocity is small.
+
+G. Option `follow twins` of calcs/dr4_t3_clean.py -> data/dr4_t3_clean_twins.txt. For
+the three thirds of F3 and the bins 0.2-2, 2-6 and 6-30 kAU: pairs, the median scaled
+velocity on DR4 and on EDR3 with 68 percent intervals, and the median angle between the
+separation and the relative velocity (0 to 90 degrees; 45 for directions at random).
+
+- (G1) At 0.2-2 kAU the third with the most alike stars has a lower median scaled
+  velocity than each of the other two. 0.7.
+- (G2) At 6-30 kAU its median is not more than 5 percent above the larger of the other
+  two. 0.6.
+- (G3) At 0.2-2 kAU its median angle is lower than that of each of the other two. 0.65.
+
+Part of the descriptive read. No letter fires and no credence moves.
