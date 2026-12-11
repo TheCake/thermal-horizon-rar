@@ -862,3 +862,123 @@ third of its gain and it cost nothing. What changed in the EDR3 results is the
 model-free ratio (1.078 to 1.060, stage 4QB) and the count of fast pairs at 20-50 kAU
 (13 to 5). The comparison of that count with the model in Paper 1 has not been redone.
 What happens to Paper 1 is the author's decision.
+
+## Addition, 2026-12-11 12:25 UTC: a third pull (columns of gaia_source for the stars of pull A) and five tables towards the cleanest pairs, written before the pull is made
+
+The pull is named in the dated addition of 2026-12-11 to PREREG-DR4-T3T4.md. Script:
+calcs/dr4_t3_pull_c.py (the stars of pull A by identifier, parts of 3,000 rows, jobs
+recorded in data/dr4_t3_jobs.json; its report prints row and null counts only). The
+tables: calcs/dr4_t3_clean.py -> data/dr4_t3_clean.txt. All velocities with the axis
+turn removed (T3_ROT=1), on the 14,070 pairs, from DR4 and from EDR3 proper motions.
+"Ratio" is the median scaled velocity at 6-30 kAU over that at 0.2-2 kAU with the 16th
+and 84th percentile of 400 resamples (a 68 percent interval, as in the tables so far).
+
+Where the read stands. Ratio 1.047 (1.022-1.069) on DR4 and 1.060 (1.038-1.083) on EDR3;
+the geometric terms left in the data give about 1.01. Pairs in which the release solved
+a companion are faster than the others by a factor 1.20 at close and 1.34 at wide
+separations; without them the ratio is 1.041 and 1.043. The question of these tables:
+does the remaining excess shrink when the pairs are made cleaner, and by which cut.
+
+A. Proper motions of the companion solutions. The stars with an nss_ label take pmra and
+pmdec of gaia_source in place of the single-star solution: orbit stars only (two-body
+and multiple orbits), acceleration stars only, all flagged stars, and all stars. Printed
+per group of pairs (unflagged; at least one orbit star; acceleration only) and
+separation bin: pairs, median scaled velocity, the same over the unflagged median; and
+the ratio of all pairs. Known before the run: an orbit solution gives the motion of the
+centre of mass; an acceleration solution gives the proper motion at the reference epoch,
+which still holds the orbital motion; and a companion adds mass that the photometric
+masses do not count, a factor that does not depend on the separation of the wide pair.
+
+B. A ladder of cumulative cuts, thresholds fixed here from common practice and not from
+these data:
+1. no star with an nss_ label;
+2. the pair at least 3 arcsec apart on the sky, and neither star flagged blended or
+   unreliable_astrometry in DR4;
+3. RUWE below 1.2 for both stars in EDR3 and in DR4;
+4. image shape: ipd_frac_multi_peak at most 2 percent and ipd_gof_harmonic_amplitude
+   below 0.1 for both stars in EDR3 and in DR4 (the DR4 column ipd_frac_multi_peak is
+   read as percent if its largest value in the pull exceeds 1, as a fraction otherwise);
+5. spectroscopy: no star with rv_assumed_sb2 set, with fraction_double_lined above 0.1,
+   or with rv_renormalised_gof above 4 on at least 10 transits; and, where both stars
+   have a DR4 radial velocity, their difference not larger than the escape velocity at
+   the projected separation (1.414 times the circular velocity) plus 3 times its error;
+6. colour-magnitude diagram: no star more than 0.4 mag brighter than the ridge of the
+   sample at its colour (ridge = median absolute G magnitude in bins of 0.1 mag in
+   BP-RP over the 28,140 stars, bins of at least 20 stars, interpolated; EDR3
+   photometry and parallaxes; a star without a colour does not pass);
+7. proper motion stable between the releases: for both stars the chi-square of the
+   difference of the EDR3 and DR4 single-star proper motions at most 9.21 (two degrees
+   of freedom, 1 percent), with the covariance C(EDR3) - C(DR4) (the EDR3 covariance
+   alone where that difference is not positive definite), rescaled so that the median
+   over the unflagged stars with RUWE below 1.2 is that of a chi-square with two degrees
+   of freedom; EDR3 proper motions of stars brighter than G = 13 first put on the frame
+   of the faint stars (table E);
+8. quiet sky: the catalogue's density of sources around the pair (Sigma18) not above
+   the median of the 14,070 pairs.
+Printed per rung: pairs at 0.2-2 and at 6-30 kAU, the ratio on both velocity sets, and
+the median total mass, distance and DR4 velocity error of the pairs in the two bins.
+And every cut alone on the unflagged pairs: pairs removed, the median scaled velocity
+of the removed over the kept pairs per bin, the ratio of the kept.
+
+Known before the run. There are 1,361 pairs at 6-30 kAU. The interval of the ratio is
+0.047 wide now and grows as the rungs remove pairs, so the ladder can show a large
+change and cannot tell 1.05 from 1.01 at its upper rungs. A cut also changes the mix of
+masses and distances, and rung 2 removes pairs from the close bin only. A pair that
+passes every rung is not a pair known to be without a companion: faint companions with
+periods of decades to centuries pass all of them.
+
+C. Three splits that keep the numbers large, on the unflagged pairs and on the pairs of
+rung 6: the ratio at the 25th, 50th, 75th and 90th percentile and the share of pairs above
+1.414 per bin (a boost of all velocities moves every quantile by the same factor; a
+minority of pairs with a kick moves the upper quantiles and the share above 1.414 more);
+the ratio for the nearer and the farther half of the pairs; the ratio for the lower and
+the upper half in total mass.
+
+D. The perspective term with DR4 radial velocities: share of pairs with a radial
+velocity for at least one star (catalogue against DR4) and the ratio with the DR4 values.
+
+E. EDR3 proper motions of the bright stars. Cantat-Gaudin and Brandt (2021,
+arXiv:2103.07432) give a rotation of the EDR3 proper-motion frame of stars brighter
+than G = 13 against that of the faint stars, up to 0.08 mas/yr, with a correction (their
+Table 1 and appendix function, taken from version 1 of the arXiv text). It has never
+been applied in this program. A pair with one star on each side of G = 13 carries a
+spurious relative proper motion. Needs no DR4 column beyond those in hand. Printed: the
+EDR3 ratio before and after for all pairs and for pairs with both stars fainter, both
+brighter, one of each; and the slope of the difference of the EDR3 and DR4 proper motions
+on the published correction over the unflagged stars brighter than G = 13 with RUWE
+below 1.2 (1 if DR4 is on the frame of the faint stars and the published values hold;
+control: stars at 13 to 14 with the last row of the table, where 0 is expected).
+
+Pass marks: the same pairs in every load; every star of the kept pairs found in the
+pull with the label of pull A; the unchanged proper-motion mappings reproduce the
+loader's velocities exactly, for DR4 and for EDR3; the rows "all pairs" and "unflagged"
+reproduce the strings of data/dr4_t3_rot_ratio.txt and data/dr4_t3_label_split.txt; the
+catalogue's own radial velocities passed through the replacement path reproduce the
+velocities within 1e-9; stars at G of 13 or fainter are unchanged by the correction of
+E. Reported without a mark: the share of single stars whose proper motion in gaia_source
+equals that of the single-star table within 1e-6 mas/yr.
+
+Statements with probabilities, written before the pull.
+
+- (A1) Pairs with an orbit star, 0.2-2 kAU: the median scaled velocity changes by less
+  than 5 percent when the orbit stars take the proper motion of their solution. 0.65.
+- (A2) The same pairs at 6-30 kAU: it falls by more than 5 percent. 0.5.
+- (A3) Acceleration-only pairs, 0.2-2 kAU: it changes by less than 5 percent. 0.75.
+- (A4) All pairs, all flagged stars on their solutions: ratio within 0.010 of 1.0467.
+  0.75.
+- (B1) Rung 6 on DR4: ratio below that of the unflagged pairs (1.0406). 0.35. Above
+  1.02. 0.75.
+- (B2) Rung 8 on DR4: the interval is wider than 0.07. 0.85.
+- (B3) A cut alone, 6-30 kAU, DR4: the removed pairs have the larger median. RUWE 0.85;
+  image shape 0.7; spectroscopy 0.6; colour-magnitude 0.7; stable proper motion 0.75;
+  quiet sky 0.5.
+- (C1) Unflagged pairs on DR4: the ratio at the 75th percentile is larger than at the
+  25th. 0.6.
+- (C2) Unflagged pairs on DR4: the farther half has the larger ratio. 0.55.
+- (D1) With DR4, more than 95 percent of the pairs have a radial velocity for at least
+  one star. 0.6. The ratio on DR4 changes by less than 0.010. 0.8.
+- (E1) EDR3, all pairs: the ratio with the correction is lower than without. 0.75. Lower
+  by more than 0.004. 0.45.
+- (E2) The slope lies between 0.5 and 1.5. 0.6.
+
+These tables are part of the descriptive read. No letter fires and no credence moves.
