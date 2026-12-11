@@ -827,3 +827,49 @@ only at those lower accelerations, is therefore untouched here; the
 first has one measured object against it (Segue 1, in the outcome
 above). Version A is the weaker of the two: 47 points, a wide interval,
 one variant undecided. Moves no credence and fires nothing.
+
+Fourth dated note to Addendum 4 (2026-12-11, 20:25 UTC by the clock;
+written before the script named here exists): the other slot of the
+equation. The author's reply to the thinness outcome: take the anomaly
+at face value, as Einstein took the constancy of the speed of light, and
+ask what our own equation hints at; with a reminder of Addendum 1 (the
+bath rides the horizon, a0(t) = c H(t)/2 pi, and inertia froze out as H
+fell). Reading, intuition-grade. The equation has two slots: the
+object's own g_bar and the horizon's H. A loose cluster and a dwarf can
+share g_bar and the place. If the equation is to hold for both, they
+differ in the other slot. Two versions. (i) Whose H: a bound object
+carries the a0 of the epoch and the medium it condensed from. (ii)
+Frozen occupation: the n of nu = 1 + n is a population, and a population
+changes only through emission and absorption, that is through
+dissipation. A system with gas follows today's equilibrium. A gas-free
+stellar system keeps the n it had when it lost its gas: born dense
+(y >> 1), n was near 0 and stays there (clusters, pairs); quenched early
+under a larger a0, it holds more than today's law (old dwarfs), with no
+host term, since nothing can change n. For a dwarf of unchanged
+structure both versions say Gamma_obs = nu(y_i/s), s = a0*/a0 =
+H(z*)/H0. Computation: for the dwarfs of class D (same loader, V = 200
+km/s, 2.0 Msun/Lsun), s from Gamma_obs in that isolated form, and in the
+angle-averaged form with a0* in both of its terms; the range of s from
+Gamma_obs plus and minus its error; z* from H(z)/H0 = sqrt(0.315 (1+z)^3
++ 9.2e-5 (1+z)^4 + 0.685). Sample W: dwarfs whose Gamma_obs - 1 exceeds
+2 of its errors. A dwarf FITS if its range of s overlaps 1 to s20 =
+H(20)/H0 = 54 (no stars before z = 20); it ASKS THE IMPOSSIBLE if the
+lower end of its range lies above s20. Per form: ALIVE if at least three
+quarters of W fit, DEAD if more than half ask the impossible, otherwise
+UNDECIDED; the reading is ALIVE or DEAD only if both forms agree. ALIVE
+means a lead and nothing more, since the window is wide. Printed without
+a mark: the eight bright dwarfs one by one; the Spearman correlation of
+s with M_V; and, for the SPARC points at y <= 0.5 (loader of the
+thinness door), the median s by Hubble type (0 to 3, 4 to 7, 8 to 11)
+with intervals from resampling galaxies: version (i) alone asks older
+types for a larger s, version (ii) asks s = 1 for all, since all have
+gas. Forecasts: ALIVE 0.45, UNDECIDED 0.35, DEAD 0.2; SPARC flat within
+0.15 dex, 0.7. Walls: s goes as the fourth power of the velocity
+dispersion; unseen pairs of stars and tides inflate the dispersions of
+faint dwarfs; structure is taken as unchanged since the freeze; I have
+seen f of the eight bright dwarfs (item (e) region of the first
+outcome), so their order is not blind. The test of the reading itself
+is not done here: the order of s against measured star-formation
+histories, and the place of gas-poor ellipticals and of tidal dwarfs
+against the galaxy relation, which need the literature read at its
+sources. Moves no credence and fires nothing.
