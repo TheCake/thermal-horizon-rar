@@ -967,3 +967,40 @@ which is the other convention above; without the host term the third
 model's Draco-like case gives z of 7.6, the script 8.0. That three
 readers land on the same family says what the form suggests to a reader;
 it is not evidence. Moves no credence and fires nothing.
+
+Fifth dated note to Addendum 4 (2026-12-11, 20:58 UTC by the clock;
+written before any star-formation history is looked up; the author's go
+for reading the literature was given the same evening): the birth
+register against the stars. The author's reminder: the clock of the
+fourth note is this program's own registered prediction P3, a0(z) =
+c H(z)/2 pi (PREDICTIONS.md; paper F, section 8). What the fourth note
+adds is only its use on objects that no longer have gas. Test: for the
+eight bright dwarfs, the lookback times by which 50 and 90 per cent of
+the stellar mass had formed (tau50, tau90), from one homogeneous
+published set of star-formation histories if one covers them (the Local
+Group set of Weisz and collaborators is the first choice; a dwarf it
+lacks is left out, not filled from another source), each number copied
+from the source table with its uncertainty and checked at the source by
+a second reader. Conversion: lookback time to z in flat LCDM (H0 = 67.4
+km/s/Mpc, Omega_m = 0.315, Omega_r = 9.2e-5), capped at z = 20;
+s_pred = H(z)/H0. Version (ii) of the fourth note freezes at the loss of
+gas and is read on tau90; tau50 is read beside it as the epoch of the
+bulk of the stars. A dwarf AGREES if the range of the needed s
+(data/seed_whichh.txt, isolated form, 2.0 Msun/Lsun) overlaps the range
+of s_pred that follows from the quoted uncertainty of the lookback time.
+Per epoch measure: the lead HOLDS if at least three quarters of the
+dwarfs with data agree and the Spearman correlation of needed with
+predicted s is at least 0.6; it FAILS if fewer than half agree;
+otherwise UNDECIDED. Printed without a mark: the same at 1.0 Msun/Lsun;
+and the Spearman correlation of the needed s with M_V over the same
+dwarfs, which is the rival's order (a common halo scale): an epoch
+measure that orders the dwarfs no better than luminosity does not
+separate the readings. Forecasts, from my memory of these histories,
+which is why this is not blind (I recall Draco and Ursa Minor ending
+their star formation near z of 2, where H/H0 is about 3 against a needed
+11 to 15): tau90 FAILS 0.4, UNDECIDED 0.45, HOLDS 0.15; tau50 FAILS 0.2,
+UNDECIDED 0.5, HOLDS 0.3. Walls: eight objects at most; ages of old
+populations are uncertain by 1 to 2 Gyr, which at those ages is a factor
+of 2 or more in H; isochrone ages can exceed the age of the universe;
+the observed fields cover parts of the galaxies. Intuition-grade; moves
+no credence and fires nothing.
