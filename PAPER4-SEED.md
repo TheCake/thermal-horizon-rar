@@ -739,3 +739,46 @@ the orbits depend on the adopted Galactic potential. One cluster stands
 out without deciding anything: AM 4, the least dense of all, with
 f = 1.02 +- 0.44 (one-dimensional) and 0.51 +- 0.22 (angle-averaged).
 Moves no credence and fires nothing.
+
+Third dated note to Addendum 4 (2026-12-11, 19:46 UTC by the clock;
+written before the script named here exists): the thinness door. The
+author's reply to the outcome: the thinness is the thing to test; with a
+reminder of this program's starting heuristic, that the obstacle may be
+an assumption in how a quantity is measured (as with the constancy of
+the speed of light and simultaneity), or a term that keeps turning up.
+Booked here as a heuristic, in this file's register. Item (g) left a
+density switch standing: the standard recipe's effect is present only
+where matter is spread thinner than rho_c, with rho_c near 0.04 Msun/pc3
+where loose clusters and dwarfs meet. If that is a rule and not a
+description of two kinds of object, it reaches galaxy disks. Check on
+the SPARC rotation curves (Lelli, McGaugh and Schombert 2016; files and
+sha256 in data/MANIFEST.sha256), selected as in calcs/sparc_rar_fit.py
+(quality 1 or 2, inclination at least 30 degrees, velocity error at most
+10 per cent; stellar mass-to-light ratios 0.5 for disks and 0.7 for
+bulges at 3.6 micron). Per point: g_bar = V_bar^2/R, y = g_bar/a0,
+Gamma_obs = V_obs^2/V_bar^2, Gamma_std = nu(y) (no host term),
+f = (Gamma_obs - 1)/(Gamma_std - 1), and rho_enc = 3 g_bar/(4 pi G R),
+the mean density of the sphere that would give the same pull, which is
+the quantity of item (g) at the half radius. Version A, the place:
+zone A = points with y <= 0.5 and rho_enc >= rho_c. Version B, the
+object: M(R) = V_bar^2 R/G, R_half where M reaches half its value at the
+last point, rho_obj = 3 (M_last/2)/(4 pi R_half^3); zone B = points with
+y <= 0.5 and R > R_half in galaxies with rho_obj >= rho_c (at least 5
+points per galaxy). Statistic for each zone: the median f, with a 95 per
+cent interval from 2,000 resamplings of whole galaxies (fixed seed). The
+switch HOLDS in a version if the interval's upper end is below 0.4; it
+FAILS if the lower end is above 0.4 with at least 5 galaxies and 15
+points in the zone; otherwise UNDECIDED. The verdict is read at
+rho_c = 0.04, the ratios above and y <= 0.5; printed beside it, without
+a mark: rho_c = 0.02 and 0.08, disk ratios 0.35 and 0.7 (bulge 1.4 times
+the disk), y <= 0.3 and y <= 1, and the same statistic for the thin
+points at y <= 0.5. Reading rule: if a version fails, mean density (of
+the place, or of the object) is not what switches the effect, and the
+line of item (g) describes the two kinds and not a rule. Forecasts:
+A FAILS, 0.75 (UNDECIDED 0.2); B FAILS, 0.85. Walls: the galaxy file has
+been read many times in this program, so this is no blind test, only the
+cut and the marks are fixed beforehand; disks rotate and the clusters
+and dwarfs do not, so a rule for pressure-supported systems only is not
+reached; inner points carry the largest dependence on the mass-to-light
+ratio; rho_enc of a disk is an equivalent, not a local density.
+Intuition-grade; moves no credence and fires nothing.
