@@ -782,3 +782,48 @@ and dwarfs do not, so a rule for pressure-supported systems only is not
 reached; inner points carry the largest dependence on the mass-to-light
 ratio; rho_enc of a disk is an equivalent, not a local density.
 Intuition-grade; moves no credence and fires nothing.
+
+Outcome of the thinness door (2026-12-11, 19:59 UTC by the clock;
+first run 19:47:53 UTC, after the third note was committed at 19:46:31
+and pushed at 19:46:33 UTC; committed output from the run of 19:58:47
+UTC, which relabels the comparison and variant lines, prints one more
+digit of the density range and adds four descriptive lines marked as
+added, with every marked line unchanged by my own comparison against
+the first-run output, kept outside the repository; 6 of 6 checks passed;
+calcs/seed_thinzone.py -> data/seed_thinzone.txt; a second computation
+written independently from the files returns the same counts and
+medians). The density switch FAILS in galaxy disks in both versions.
+Selection: 153 galaxies, 2,700 points, as the loader it copies; 1,767
+points at y <= 0.5 with median f 0.975. Version A, the place: 47 points
+in 15 galaxies have y <= 0.5 and rho_enc of 0.041 to 0.30 Msun/pc3
+(median 0.069; radii 0.26 to 2.2 kpc); their median f is 0.91, interval
+0.70 to 2.27; the 1,720 thin points at the same cap give 0.98 (0.90 to
+1.04). Version B, the object: of the 149 galaxies with at least 5
+profile rows (counted before the error cut; the note did not say which),
+33 are denser as objects than the line (for example NGC 2903 at 0.33 and
+UGC 6787 at 0.40 Msun/pc3); the 404 points beyond R_half in 30 of them
+give a median f of 1.01, interval 0.86 to 1.22; 403 of these 404 points
+are thin as places, so version B speaks to the object reading only. A
+comparison the note did not name: 0.92 (0.84 to 1.01) beyond R_half in
+thin objects. Variants, to which the note gives no mark (the output
+shows what the marks would say): eleven of twelve would read FAILS, with
+medians of 0.71 to 1.26 (version A at y <= 0.3 with a lower end of
+0.403); version A with heavy disks (0.7) would read UNDECIDED (median
+0.83, interval 0.36 to 1.73), and version B with heavy disks gives 0.79
+(0.65 to 0.89), above the mark and below 1. Galaxy by galaxy, among the
+twelve listed for zone A the medians run from 0.27 (NGC 5585) to 2.9
+(NGC 6789); three galaxies (NGC 2976, NGC 0024, NGC 5585) carry 28 of
+the 47 points; one galaxy of 15 lies below 0.4 in zone A and one of 30
+in zone B. Both forecasts hit. Reading, by the note's rule: mean
+density, of the place or of the object, is not what switches the effect,
+and the line of item (g) describes the two kinds and is not a rule. What
+the door does not reach: a rule for pressure-supported systems only;
+and, since rho_enc is g_bar/R up to a constant, equal density and equal
+acceleration force equal size, so a galaxy point is never like a cluster
+in both. The zone-A points sit at 0.26 to 2.2 kpc and y of 0.058 to
+0.49; a sphere of 11 to 39 pc at the zone's median density sits at y of
+0.004 to 0.013. A switch on size alone, or a density switch that acts
+only at those lower accelerations, is therefore untouched here; the
+first has one measured object against it (Segue 1, in the outcome
+above). Version A is the weaker of the two: 47 points, a wide interval,
+one variant undecided. Moves no credence and fires nothing.

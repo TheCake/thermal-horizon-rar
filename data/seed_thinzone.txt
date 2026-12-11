@@ -1,0 +1,70 @@
+seed_thinzone.py, run 2026-12-11 19:58:47 UTC
+thinness door of PAPER4-SEED.md Part B Addendum 4, third dated note; intuition-grade
+
+galaxies kept 153, points 2700
+  CHECK pass: loader matches calcs/sparc_rar_fit.py (153 and 2700 against 153 and 2700)
+  CHECK pass: nu at small y is 1/sqrt(y) + 1/2 (10000.5000)
+  CHECK pass: rho_enc of a point mass is its mass over the sphere (0.7132 Msun/pc3)
+  CHECK pass: galaxy relation holds for the bulk at y <= 0.5 (median f in 0.7 to 1.3) (median f 0.975 over 1767 points)
+  CHECK pass: dense and thin points make up the y <= 0.5 set (47 + 1720 = 1767)
+  CHECK pass: zone A lies inside R <= y times the bound (max R/y 5.027 kpc, bound 5.138 kpc)
+
+VERSION A, the place (verdict line: rho_c 0.04, disk 0.5, bulge 0.7, y <= 0.5)
+  zone A, dense points                          15 galaxies   47 points   median f  0.914   95% [ 0.700,  2.270]   FAILS
+    medians in the zone: y 0.331, R 0.94 kpc, rho_enc 0.069 Msun/pc3, Gamma_obs 2.40, nu(y) 2.29
+    ranges: R 0.26 to 2.24 kpc, rho_enc 0.0409 to 0.2987, y 0.058 to 0.487
+    per galaxy (added after the first run): median of the galaxies' medians 1.01; 1 of 15 galaxies below 0.4
+      NGC2976       12 points, median f   0.63
+      NGC0024        9 points, median f   2.49
+      NGC5585        7 points, median f   0.27
+      UGC05721       4 points, median f   1.78
+      UGC08490       3 points, median f   1.65
+      UGC07151       2 points, median f   0.62
+      UGC07690       2 points, median f   1.09
+      ESO116-G012    1 points, median f   0.91
+      ESO444-G084    1 points, median f   1.36
+      NGC3198        1 points, median f   0.75
+      NGC6789        1 points, median f   2.90
+      UGC05986       1 points, median f   0.40
+    a sphere of 11 to 39 pc at the zone's median density sits at y 0.0037 to 0.0130 (added after the first run)
+  thin points at the same y cap                145 galaxies 1720 points   median f  0.975   95% [ 0.903,  1.041]   (comparison, no mark)
+
+VERSION B, the object (same verdict settings)
+  galaxies with a profile of at least 5 points: 149; of these dense as objects: 33
+  zone B, outer points of dense objects         30 galaxies  404 points   median f  1.012   95% [ 0.860,  1.216]   FAILS
+    medians in the zone: y 0.166, R 20.91 kpc, rho_enc 0.002 Msun/pc3, Gamma_obs 3.09, nu(y) 2.99
+    ranges: R 2.10 to 108.31 kpc, rho_enc 0.0000 to 0.0471, y 0.021 to 0.499
+    per galaxy (added after the first run): median of the galaxies' medians 1.01; 1 of 30 galaxies below 0.4
+      UGC02953      33 points, median f   1.30, rho_obj 0.121, R_half 5.31 kpc
+      UGC09133      29 points, median f   0.82, rho_obj 0.051, R_half 8.06 kpc
+      NGC4013       28 points, median f   0.85, rho_obj 0.086, R_half 4.06 kpc
+      NGC6503       26 points, median f   1.00, rho_obj 0.118, R_half 2.16 kpc
+      NGC6946       26 points, median f   0.71, rho_obj 0.059, R_half 4.39 kpc
+      NGC2841       23 points, median f   1.59, rho_obj 0.041, R_half 7.98 kpc
+      UGC06787      21 points, median f   1.75, rho_obj 0.398, R_half 2.77 kpc
+      UGC03205      18 points, median f   1.16, rho_obj 0.045, R_half 5.94 kpc
+      NGC7331       17 points, median f   0.82, rho_obj 0.217, R_half 4.40 kpc
+      NGC2903       16 points, median f   1.06, rho_obj 0.327, R_half 2.58 kpc
+      NGC5033       15 points, median f   1.11, rho_obj 0.214, R_half 3.56 kpc
+      NGC7793       15 points, median f   1.01, rho_obj 0.042, R_half 2.55 kpc
+    of these points, thin as places: 403 of 404 (added after the first run)
+  outer points of thin objects                 110 galaxies  866 points   median f  0.919   95% [ 0.837,  1.014]   (comparison, no mark)
+
+PRINTED BESIDE THE VERDICT (the note gives these no mark; the label shows what the marks would say)
+  A, rho_c 0.02                                 33 galaxies  117 points   median f  1.020   95% [ 0.779,  1.607]   FAILS
+  B, rho_c 0.02                                 43 galaxies  513 points   median f  1.007   95% [ 0.881,  1.146]   FAILS
+  A, rho_c 0.08                                  5 galaxies   19 points   median f  0.708   95% [ 0.666,  1.609]   FAILS
+  B, rho_c 0.08                                 17 galaxies  213 points   median f  1.025   95% [ 0.898,  1.289]   FAILS
+  A, y <= 0.3                                   12 galaxies   16 points   median f  0.849   95% [ 0.403,  1.651]   FAILS
+  B, y <= 0.3                                   27 galaxies  300 points   median f  1.003   95% [ 0.864,  1.255]   FAILS
+  A, y <= 1.0                                   31 galaxies  125 points   median f  0.887   95% [ 0.726,  1.446]   FAILS
+  B, y <= 1.0                                   32 galaxies  520 points   median f  1.009   95% [ 0.849,  1.217]   FAILS
+  A, disk 0.35, bulge 0.49                      14 galaxies   55 points   median f  1.237   95% [ 1.134,  2.056]   FAILS
+  B, disk 0.35, bulge 0.49                      22 galaxies  293 points   median f  1.258   95% [ 1.118,  1.605]   FAILS
+  A, disk 0.7, bulge 0.98                       19 galaxies   50 points   median f  0.833   95% [ 0.364,  1.733]   UNDECIDED
+  B, disk 0.7, bulge 0.98                       34 galaxies  412 points   median f  0.788   95% [ 0.651,  0.889]   FAILS
+
+VERDICT, version A (the place): the density switch FAILS in galaxy disks
+VERDICT, version B (the object): the density switch FAILS in galaxy disks
+forecasts of the note: A FAILS 0.75 (UNDECIDED 0.2); B FAILS 0.85
+checks: 6 of 6 passed
