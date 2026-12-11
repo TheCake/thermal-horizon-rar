@@ -1,0 +1,36 @@
+DR4 Test 3, third pull (dated addition of 2026-12-11), 2026-12-11 12:38:42 UTC (row and null counts; no kinematic value)
+rows of pull A 29225, of which in gaia_source 28142; rows returned 28142 (distinct identifiers 28142); rows of pull A found 28142; found equals 'in gaia_source' in 29225 rows
+  astrometry_origin: dtype O, null 0
+  astrometric_params: dtype i, null 0
+  pmra: dtype f, null 981
+  pmdec: dtype f, null 981
+  pmra_error: dtype f, null 981
+  pmdec_error: dtype f, null 981
+  pmra_pmdec_corr: dtype f, null 982
+  parallax: dtype f, null 981
+  parallax_error: dtype f, null 981
+  ruwe: dtype f, null 1622
+  astrometric_excess_noise: dtype f, null 1622
+  visibility_periods_used: dtype i, null 0
+  blended: dtype i, null 0
+  unreliable_astrometry: dtype b, null 1622
+  ipd_frac_multi_peak: dtype i, null 0
+  ipd_frac_odd_win: dtype i, null 0
+  ipd_gof_harmonic_amplitude: dtype f, null 1622
+  ipd_frac_high_gof: dtype i, null 0
+  radial_velocity: dtype f, null 1707
+  radial_velocity_error: dtype f, null 1707
+  radial_velocity_origin: dtype O, null 0
+  rv_nb_transits: dtype i, null 1707
+  rv_renormalised_gof: dtype f, null 12056
+  rv_single_outlier_probability: dtype f, null 16435
+  rv_assumed_sb2: dtype b, null 295
+  fraction_double_lined: dtype f, null 1415
+  has_systemic_rv: dtype b, null 295
+  rv_used_in_astrometry: dtype f, null 1622
+  vbroad: dtype f, null 20527
+  phot_g_mean_mag: dtype f, null 0
+  phot_bp_mean_mag: dtype f, null 92
+  phot_rp_mean_mag: dtype f, null 112
+  bp_rp: dtype f, null 123
+  phot_variable_flag: dtype O, null 0

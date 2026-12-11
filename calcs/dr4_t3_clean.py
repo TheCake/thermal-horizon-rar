@@ -16,7 +16,8 @@ descriptive: Test 3 has stopped, no letter fires, no credence moves.
 
 Usage (repo root):
   T3_MATCH=src T3_VEL=pull T3_PULLDIR=data/dr4_t3_pull \
-  py -X utf8 calcs/dr4_t3_clean.py <output path>
+  py -X utf8 calcs/dr4_t3_clean.py <output path> [follow]
+(follow: also the tables F of the second addition of 2026-12-11)
 """
 import io
 import os
@@ -151,10 +152,11 @@ def width(txt):
 
 
 def main():
-    if len(sys.argv) != 2:
+    if len(sys.argv) not in (2, 3) or sys.argv[2:] not in ([], ['follow']):
         print(__doc__)
         return 2
     outpath = sys.argv[1]
+    follow = sys.argv[2:] == ['follow']
     from astropy.io import fits
     d = fits.open(LDR.CATALOGUE, memmap=False)[1].data
     f8 = lambda a: np.asarray(a, dtype=np.float64)  # noqa: E731
@@ -260,12 +262,21 @@ def main():
                    f"against {REF_UNFL}", gu == REF_UNFL))
 
     # ---------------------------------------------------------------- A
+    has_pm = tuple(np.isfinite(cf['pmra'][ic[j]])
+                   & np.isfinite(cf['pmdec'][ic[j]]) for j in (0, 1))
+
     def pm_with(m1, m2):
+        """the mapping with the stars of m1, m2 on the proper motion of
+        gaia_source where it has one (a star whose proper motion is null
+        there keeps the single-star solution); and the stars replaced"""
         pm = {k: v.copy() for k, v in pm0.items()}
+        k = 0
         for c, m, j in (('1', m1, 0), ('2', m2, 1)):
+            m = m & has_pm[j]
+            k += int(m.sum())
             pm['pmra' + c][rows_k[m]] = cf['pmra'][ic[j]][m]
             pm['pmdec' + c][rows_k[m]] = cf['pmdec'][ic[j]][m]
-        return pm
+        return pm, k
     dev = [np.hypot(cf['pmra'][ic[j]] - f8(pm0['pmra' + c][rows_k]),
                     cf['pmdec'][ic[j]] - f8(pm0['pmdec' + c][rows_k]))
            for j, c in ((0, '1'), (1, '2'))]
@@ -274,8 +285,14 @@ def main():
     for name, mm in (('single stars (label all_source_astrometry)', single),
                      ('orbit stars', orb), ('acceleration stars', acc)):
         x = np.concatenate([dev[0][mm[0]], dev[1][mm[1]]])
+        nstar = len(x)
         x = x[np.isfinite(x)]
-        P(f"  {name}: {len(x)} stars; gaia_source against the single-star "
+        if not len(x):
+            P(f"  {name}: {nstar} stars; gaia_source has a proper motion "
+              f"for none of them")
+            continue
+        P(f"  {name}: {nstar} stars, {len(x)} with a proper motion in "
+          f"gaia_source; gaia_source against the single-star "
           f"table within 1e-6 mas/yr in {np.mean(x <= 1e-6):.4f}; median "
           f"and 90th percentile of the difference {np.median(x):.4f}, "
           f"{np.percentile(x, 90):.4f} mas/yr")
@@ -289,11 +306,13 @@ def main():
               ('acceleration only', g_acc)]
     P("  per variant and group of pairs: pairs per bin 0.2-2 / 2-6 / 6-30 "
       "kAU | median scaled velocity | the same over the unflagged median")
-    resA = {}
+    resA, nrepl = {}, {}
     for vn, mm in variants:
-        v = vt_of(d, keep, pm_with(*mm))
+        pmv, nrep = pm_with(*mm)
+        v = vt_of(d, keep, pmv)
         resA[vn] = v
-        P(f"  {vn}")
+        nrepl[vn] = nrep
+        P(f"  {vn} ({nrep} stars take the proper motion of gaia_source)")
         mu = [np.median(v[~flag & sel(b)]) for b in BINS]
         for gn, g in groups:
             k = [int((g & sel(b)).sum()) for b in BINS]
@@ -318,7 +337,10 @@ def main():
     x = chg(va, g_acc, CLOSE)
     stm.append(f"(A3) acceleration-only pairs at 0.2-2 kAU: median changes "
                f"by {x:+.4f}; less than 5 percent -> "
-               f"{'HIT' if abs(x) < 0.05 else 'MISSED'}")
+               + (('HIT' if abs(x) < 0.05 else 'MISSED')
+                  if nrepl[variants[2][0]] else
+                  'NOT TESTABLE (gaia_source has no proper motion for '
+                  'acceleration stars)'))
     r0, rf = LS.ratio(vb, a0, w0)[0], LS.ratio(vf, a0, w0)[0]
     stm.append(f"(A4) all pairs, flagged stars on their solutions: ratio "
                f"{rf:.4f} against {r0:.4f}; within 0.010 -> "
@@ -377,7 +399,8 @@ def main():
     mg = tuple(f8(d['phot_g_mean_mag' + c])[rows_k]
                + 5*np.log10(np.maximum(f8(d['parallax' + c])[rows_k], 1e-6))
                - 10 for c in ('1', '2'))
-    col = (f8(d['bp_rp1'])[rows_k], f8(d['bp_rp2'])[rows_k])
+    col = tuple(np.where(np.abs(x) < 50, x, np.nan)   # null is 1e20
+                for x in (f8(d['bp_rp1'])[rows_k], f8(d['bp_rp2'])[rows_k]))
     ca, ma = np.concatenate(col), np.concatenate(mg)
     fin = np.isfinite(ca) & np.isfinite(ma)
     ed = np.arange(np.floor(ca[fin].min()*10)/10, ca[fin].max() + 0.1, 0.1)
@@ -540,9 +563,18 @@ def main():
     v_id = vt_of(WithRV(d, rv_over(
         tuple(np.where(has_c[j], crv[j], np.nan) for j in (0, 1)), cer)),
         keep, pm0)
-    c6 = bool(np.max(np.abs(v_id/vD - 1)) <= 1e-9)
-    checks.append(('the catalogue\'s own radial velocities through the '
-                   'replacement path give the velocities within 1e-9', c6))
+    rid_ = np.abs(v_id/vD - 1)
+    c6 = bool(np.max(rid_) <= 1e-9)
+    anyc = has_c[0] | has_c[1]
+    checks.append((f"the catalogue's own radial velocities through the "
+                   f"replacement path give the velocities within 1e-9 "
+                   f"(largest difference {rid_.max():.1e}; "
+                   f"{int((rid_ > 1e-9).sum())} pairs above 1e-9, of which "
+                   f"{int(((rid_ > 1e-9) & ~anyc).sum())} have no catalogue "
+                   f"radial velocity for either star, where the loader "
+                   f"reads the null value 1e20 with weight 1e-40; largest "
+                   f"difference among pairs with one: "
+                   f"{rid_[anyc].max():.1e})", c6))
     vR = vt_of(WithRV(d, rv_over(rv, erv)), keep, pm0)
     sh_c = np.mean(has_c[0] | has_c[1])
     sh_d = np.mean(np.isfinite(rv[0]) | np.isfinite(rv[1]))
@@ -615,6 +647,94 @@ def main():
                f"than 0.004 -> {'HIT' if e0 - e1 > 0.004 else 'MISSED'}")
     stm.append(f"(E2) slope {sl[0]:.3f}; between 0.5 and 1.5 -> "
                f"{'HIT' if 0.5 < sl[0] < 1.5 else 'MISSED'}")
+
+    # ---------------------------------------------------------------- F
+    if follow:
+        P()
+        P("F. FOLLOW-UP TABLES of the second addition of 2026-12-11 (written "
+          "after tables A to E were read), unflagged pairs")
+        g2 = np.concatenate(gmag)
+        gb = np.clip(np.floor(g2), 8, 16).astype(int)
+
+        def pairstat(h1, h2):
+            """the larger of the two stars' ranks (0 to 1) of h among the
+            stars of the same 1-mag bin in G; NaN if one is null"""
+            h = np.concatenate([h1, h2])
+            r = np.full(len(h), np.nan)
+            for b in np.unique(gb):
+                m = (gb == b) & np.isfinite(h)
+                if m.sum():
+                    r[m] = (np.argsort(np.argsort(h[m])) + 0.5)/m.sum()
+            return np.maximum(r[:n], r[n:])
+        base = ~flag
+        HD, HE = pairstat(haD[0], haD[1]), pairstat(haE[0], haE[1])
+        P(f"  pairs with the DR4 harmonic amplitude of both stars: "
+          f"{int((base & np.isfinite(HD)).sum())} of {int(base.sum())}; "
+          f"EDR3: {int((base & np.isfinite(HE)).sum())}")
+
+        def parts(x, g, k):
+            m = g & np.isfinite(x)
+            e = np.percentile(x[m], [100.0*i/k for i in range(1, k)])
+            lo = np.concatenate([[-np.inf], e])
+            hi = np.concatenate([e, [np.inf]])
+            return [m & (x > lo[i]) & (x <= hi[i]) for i in range(k)]
+
+        def row(name, g):
+            rd, re_ = LS.ratio(vD, g & a0, g & w0), LS.ratio(vE, g & a0, g & w0)
+            P(f"    {name:<34} {int((g & a0).sum()):>5} "
+              f"{int((g & w0).sum()):>5} | {rd[1]} | {re_[1]} | "
+              + ' / '.join(f"{np.median(mtot[g & m]):.2f}" for m in (a0, w0))
+              + " Msun, "
+              + ' / '.join(f"{np.median(1000.0/plx[g & m]):.0f}"
+                           for m in (a0, w0)) + " pc")
+            return rd[0], re_[0]
+        hdr = ("pairs at 0.2-2, at 6-30 kAU | ratio on DR4 | ratio on EDR3 | "
+               "median total mass and distance in the two bins")
+        resF = {}
+        for nm, H in (('DR4', HD), ('EDR3', HE)):
+            P(f"  F1 ({nm}). thirds of the pair's rank in the {nm} harmonic "
+              f"amplitude at fixed magnitude: {hdr}")
+            for i, g in enumerate(parts(H, base, 3)):
+                resF[(nm, i)] = row(('lowest', 'middle', 'highest')[i]
+                                    + ' third', g)
+        P(f"  F2. magnitude classes, lower and upper half of the DR4 rank: "
+          f"{hdr}")
+        for cn, cm in cls:
+            for i, g in enumerate(parts(HD, base & cm, 2)):
+                resF[(cn, i)] = row(f"{cn[:22]}, {('lower', 'upper')[i]}", g)
+        dg = np.abs(gmag[0] - gmag[1])
+        P(f"  F3. thirds of the magnitude difference of the two stars: {hdr}")
+        for i, g in enumerate(parts(dg, base, 3)):
+            resF[('dG', i)] = row(('most alike', 'middle', 'most unlike')[i]
+                                  + f" (median {np.median(dg[g]):.2f} mag)", g)
+        dist = 1000.0/plx
+        md = np.median(dist[base])
+        P(f"  F4. nearer and farther half (median {md:.1f} pc), lower and "
+          f"upper half of the DR4 rank: {hdr}")
+        for dn, dm in (('nearer', dist <= md), ('farther', dist > md)):
+            for i, g in enumerate(parts(HD, base & dm, 2)):
+                resF[(dn, i)] = row(f"{dn}, {('lower', 'upper')[i]}", g)
+        hit = lambda c: 'HIT' if c else 'MISSED'  # noqa: E731
+        stm.append(f"(F1) DR4 amplitude, DR4 velocities: highest third "
+                   f"{resF[('DR4', 2)][0]:.4f} against lowest "
+                   f"{resF[('DR4', 0)][0]:.4f}; larger -> "
+                   f"{hit(resF[('DR4', 2)][0] > resF[('DR4', 0)][0])}; lowest "
+                   f"below 1.03 -> {hit(resF[('DR4', 0)][0] < 1.03)}")
+        stm.append(f"(F1b) EDR3 amplitude, DR4 velocities: highest third "
+                   f"{resF[('EDR3', 2)][0]:.4f} against lowest "
+                   f"{resF[('EDR3', 0)][0]:.4f}; larger -> "
+                   f"{hit(resF[('EDR3', 2)][0] > resF[('EDR3', 0)][0])}")
+        k = sum(resF[(cn, 1)][0] > resF[(cn, 0)][0] for cn, _ in cls)
+        stm.append(f"(F2) magnitude classes in which the upper half has the "
+                   f"larger ratio (DR4): {k} of 3; all three -> {hit(k == 3)}; "
+                   f"at least two -> {hit(k >= 2)}")
+        stm.append(f"(F3) most alike {resF[('dG', 0)][0]:.4f} against most "
+                   f"unlike {resF[('dG', 2)][0]:.4f} (DR4); larger -> "
+                   f"{hit(resF[('dG', 0)][0] > resF[('dG', 2)][0])}")
+        stm.append(f"(F4) farther half: upper half of the rank "
+                   f"{resF[('farther', 1)][0]:.4f} against lower "
+                   f"{resF[('farther', 0)][0]:.4f} (DR4); larger -> "
+                   f"{hit(resF[('farther', 1)][0] > resF[('farther', 0)][0])}")
 
     P()
     P("STATEMENTS of the dated addition (calcs/dr4_t3_spec_D.md), computed "

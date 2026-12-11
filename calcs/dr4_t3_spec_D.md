@@ -982,3 +982,114 @@ Statements with probabilities, written before the pull.
 - (E2) The slope lies between 0.5 and 1.5. 0.6.
 
 These tables are part of the descriptive read. No letter fires and no credence moves.
+
+## Addition, 2026-12-11 12:38 UTC: the third pull and tables A to E are in; rung 4 of the ladder did not cut what it was meant to cut; follow-up tables F, written before they are run
+
+The pull: ten archive jobs created 2026-12-11 12:25:11 to 12:30:19 UTC (ids and times in
+data/dr4_t3_jobs.json), 28,142 rows, one for every row of pull A that is in gaia_source
+(data/dr4_t3_pullC_report.txt). The tables: data/dr4_t3_clean.txt. Two runs stopped on
+errors of the script and printed nothing (a star without a proper motion in gaia_source;
+the catalogue's null colour, stored as 1e20); the third ran through at 12:33 UTC; the
+file is the rerun of 12:37 UTC with one more line of diagnosis under the failed check
+and the same numbers.
+
+One check FAILED: the catalogue's own radial velocities passed through the replacement
+path reproduce the velocities within 3.2e-9, not 1e-9. The 3 pairs above the mark have
+no catalogue radial velocity for either star; there the loader reads the catalogue's
+null value 1e20 as a velocity with weight 1e-40, which leaves 2e-8 km/s where the
+replacement path has 0. For the pairs with at least one catalogue radial velocity the
+difference is 0. The other six checks pass.
+
+A correction. The addition of today to PREREG-DR4-T3T4.md says that for the stars with a
+companion solution gaia_source holds the proper motion of that solution. It does so for
+533 of the 604 orbit stars (all 152 with multiple orbits, 381 of 452 with a two-body
+orbit). For the 910 acceleration stars and 71 two-body stars the proper motion in
+gaia_source is null. So the acceleration solutions could not be tried and statement (A3)
+is not testable.
+
+A. For the 26,518 single stars the two tables give the same proper motion. For the orbit
+stars the solution's proper motion differs from the single-star one by 0.033 mas/yr in
+the median (0.22 at the 90th percentile). With it, the median scaled velocity of the
+595 pairs with an orbit star changes by +0.1 percent at 0.2-2 kAU and by -3.4 percent at
+6-30 kAU (68 pairs); they stay faster than the unflagged pairs by a factor 1.16, 1.32
+and 1.30 in the three bins (1.16, 1.30, 1.34 before). Ratio of all pairs 1.0467 ->
+1.0438. The motion of the centre of mass does not remove the excess of these pairs.
+
+B. The ladder on DR4 (EDR3 in brackets), pairs at 0.2-2 / 6-30 kAU:
+0 all 1.0467 (1.0601), 9,949 / 1,361; 1 no label 1.0406 (1.0427), 8,907 / 1,229;
+2 three arcsec 1.0431 (1.0454), 7,672 / 1,229; 3 RUWE 1.0654 (1.0641), 5,129 / 977;
+4 image shape 0.9966, interval 0.976-1.034 (1.0168), 1,628 / 397; 5 spectroscopy 0.9996
+(1.0081), 1,521 / 361; 6 colour-magnitude 1.0231, interval 0.995-1.070 (1.0411),
+1,347 / 323; 7 stable proper motion 1.0265 (1.0452), 1,303 / 307; 8 quiet sky 1.1021,
+interval 1.028-1.209 (1.0835), 600 / 146.
+
+Rung 4 removed 73 percent of the unflagged pairs, and not for the reason it was written
+for. Counted afterwards, without velocities: of the 12,610 unflagged pairs, 995 fail on
+the EDR3 multi-peak share, 203 on the EDR3 harmonic amplitude, 1,083 on the DR4
+multi-peak share, and 9,167 on the DR4 harmonic amplitude. The DR4 column
+ipd_gof_harmonic_amplitude has a median of 0.111 over these stars (0.12 to 0.19 for
+stars brighter than G = 13, 0.07 to 0.09 for fainter ones) where the EDR3 column has
+0.017. The threshold 0.1 is EDR3 practice and does not mean in DR4 what it means there.
+I had fixed the scale rule for the multi-peak column and not looked for one here. Rungs
+4 to 8 are therefore "DR4 harmonic amplitude below 0.1" plus the later cuts, a selection
+whose meaning is not known; they are reported as run. That selection alone leaves a
+ratio of 0.9988 (0.9753-1.0344) on 27 percent of the unflagged pairs, and the removed
+pairs are faster than the kept ones by a factor 0.997, 1.044 and 1.066 in the three bins.
+
+Every cut alone (removed over kept median at 0.2-2 / 2-6 / 6-30 kAU): RUWE 1.11 / 1.17 /
+1.09 (4,019 pairs removed); spectroscopy 1.07 / 1.06 / 1.05 (1,432); colour-magnitude
+1.11 / 1.04 / 1.02 (2,579); stable proper motion 1.25 / 1.44 / 1.01 (1,543); quiet sky
+0.97 / 1.00 / 0.91 (the removed half lies in the denser sky). No cut alone except the
+harmonic amplitude lowers the ratio of the kept pairs; RUWE, colour-magnitude and stable
+proper motion raise it to 1.06.
+
+C. Unflagged pairs: ratio at the 25th, 50th, 75th, 90th percentile 1.012 (0.974-1.048),
+1.041, 1.038, 1.038; share above 1.414: 0.014 at 0.2-2 kAU, 0.030 at 2-6, 0.025 at 6-30.
+Nearer half (within 105 pc) 0.998 (0.967-1.037), farther half 1.067 (1.037-1.103).
+Lower half in total mass 1.034, upper half 1.056.
+
+D. A radial velocity for at least one star: 73.1 percent of the pairs in the catalogue,
+99.3 percent with DR4 (both stars: 23.8 and 88.6). Ratio of all pairs 1.0467 -> 1.0438,
+unflagged 1.0406 -> 1.0359.
+
+E. EDR3, all pairs: 1.0601 -> 1.0659 with the correction; unflagged 1.0427 -> 1.0351.
+By class, as read: both stars at 13 or fainter 1.098 (1.050-1.164), both brighter 1.121
+(1.081-1.179), one of each 0.995 (0.966-1.036); on DR4 proper motions 1.094, 1.124 and
+0.974 (0.953-1.006). The slope of the EDR3 minus DR4 proper motions on the published
+correction is 1.375 (1.369-1.380) over 11,280 bright single stars and 0.020 in the
+control at 13 to 14: the rotation of the EDR3 bright frame is in these data, 37 percent
+larger against DR4 than the published table, and it does not move the ratio by more than
+0.008 in either direction.
+
+Statements: (A1) hit; (A2) missed (-3.4 percent); (A3) not testable; (A4) hit; (B1) both
+parts hit, through rung 4 as described; (B2) hit (0.18); (B3) five of six hit, quiet sky
+missed; (C1) hit; (C2) hit; (D1) both hit; (E1) both missed (the ratio rose by 0.006);
+(E2) hit.
+
+What the tables show together. The ratio is not one number. It is 0.97 to 1.12 between
+the magnitude classes, 1.00 and 1.07 for the nearer and the farther half, 1.00 and 1.07
+below and above 0.1 in the DR4 harmonic amplitude. These differences are as large as the
+excess under study, and the intervals of the upper rungs are 0.07 to 0.18 wide.
+
+F. Follow-up tables, defined after reading A to E, so their statements are informed by
+what was seen and prove less than those above. Option `follow` of the same script ->
+data/dr4_t3_clean_follow.txt. On the unflagged pairs, ratio on both velocity sets with
+the median mass and distance of the two bins:
+F1. thirds of the pair's rank in the harmonic amplitude at fixed magnitude (each star
+ranked among the sample's stars of the same 1-mag bin in G, the pair taking the larger
+rank), for the DR4 column and, separately, for the EDR3 column;
+F2. the three magnitude classes of E, each split at the median of the DR4 rank;
+F3. thirds of the magnitude difference of the two stars;
+F4. the nearer and the farther half, each split at the median of the DR4 rank.
+
+- (F1) DR4 rank, DR4 velocities: the highest third has a larger ratio than the lowest.
+  0.7. The lowest third is below 1.03. 0.6.
+- (F1b) EDR3 rank, DR4 velocities: the highest third has a larger ratio than the lowest.
+  0.55.
+- (F2) The upper half has the larger ratio in all three magnitude classes. 0.4. In at
+  least two. 0.75.
+- (F3) The third with the most alike stars has a larger ratio than the third with the
+  most unlike. 0.7.
+- (F4) In the farther half, the upper half of the rank has the larger ratio. 0.65.
+
+All of this is part of the descriptive read. No letter fires and no credence moves.

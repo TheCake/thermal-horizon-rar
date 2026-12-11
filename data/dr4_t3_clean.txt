@@ -1,0 +1,123 @@
+Towards the cleanest pairs: tables A to E of the dated addition of 2026-12-11, 2026-12-11 12:37:27 UTC
+DESCRIPTIVE READ (dated additions of 2026-12-08 and 2026-12-11 to PREREG-DR4-T3T4.md): Test 3 has stopped under its lost-pair rule and contributes 0; no letter fires and no credence moves.
+archive jobs of the pulls: data/dr4_t3_jobs.json. All velocities with the axis turn removed. Intervals: 16th to 84th percentile of 400 resamples, seed 11 for every row.
+
+kept pairs 14070; flagged 1460; with an orbit star 595; acceleration only 865; pairs at 0.2-2 kAU 9949, at 6-30 kAU 1361
+
+A. PROPER MOTIONS OF THE COMPANION SOLUTIONS
+  single stars (label all_source_astrometry): 26518 stars, 26518 with a proper motion in gaia_source; gaia_source against the single-star table within 1e-6 mas/yr in 1.0000; median and 90th percentile of the difference 0.0000, 0.0000 mas/yr
+  orbit stars: 604 stars, 533 with a proper motion in gaia_source; gaia_source against the single-star table within 1e-6 mas/yr in 0.0000; median and 90th percentile of the difference 0.0329, 0.2175 mas/yr
+  acceleration stars: 910 stars; gaia_source has a proper motion for none of them
+  per variant and group of pairs: pairs per bin 0.2-2 / 2-6 / 6-30 kAU | median scaled velocity | the same over the unflagged median
+  single-star solutions (the read so far) (0 stars take the proper motion of gaia_source)
+    unflagged           8907  2404  1229 | 0.5416 0.5577 0.5636 | 1.000 1.000 1.000
+    orbit star           394   131    68 | 0.6286 0.7274 0.7576 | 1.161 1.304 1.344
+    acceleration only    648   149    64 | 0.6659 0.7423 0.7575 | 1.230 1.331 1.344
+    ratio, all pairs: 1.0467 (1.0221-1.0686); flagged pairs: 1.1677 (1.1026-1.2202)
+  orbit stars on their solution (533 stars take the proper motion of gaia_source)
+    unflagged           8907  2404  1229 | 0.5416 0.5577 0.5636 | 1.000 1.000 1.000
+    orbit star           394   131    68 | 0.6291 0.7363 0.7322 | 1.162 1.320 1.299
+    acceleration only    648   149    64 | 0.6659 0.7423 0.7575 | 1.230 1.331 1.344
+    ratio, all pairs: 1.0438 (1.0202-1.0667); flagged pairs: 1.1548 (1.0622-1.2024)
+  acceleration stars on their solution (0 stars take the proper motion of gaia_source)
+    unflagged           8907  2404  1229 | 0.5416 0.5577 0.5636 | 1.000 1.000 1.000
+    orbit star           394   131    68 | 0.6286 0.7274 0.7576 | 1.161 1.304 1.344
+    acceleration only    648   149    64 | 0.6659 0.7423 0.7575 | 1.230 1.331 1.344
+    ratio, all pairs: 1.0467 (1.0221-1.0686); flagged pairs: 1.1677 (1.1026-1.2202)
+  all flagged stars on their solution (533 stars take the proper motion of gaia_source)
+    unflagged           8907  2404  1229 | 0.5416 0.5577 0.5636 | 1.000 1.000 1.000
+    orbit star           394   131    68 | 0.6291 0.7363 0.7322 | 1.162 1.320 1.299
+    acceleration only    648   149    64 | 0.6659 0.7423 0.7575 | 1.230 1.331 1.344
+    ratio, all pairs: 1.0438 (1.0202-1.0667); flagged pairs: 1.1548 (1.0622-1.2024)
+  all stars from gaia_source (27159 stars take the proper motion of gaia_source)
+    unflagged           8907  2404  1229 | 0.5416 0.5577 0.5636 | 1.000 1.000 1.000
+    orbit star           394   131    68 | 0.6291 0.7363 0.7322 | 1.162 1.320 1.299
+    acceleration only    648   149    64 | 0.6659 0.7423 0.7575 | 1.230 1.331 1.344
+    ratio, all pairs: 1.0442 (1.0202-1.0668); flagged pairs: 1.1548 (1.0622-1.2024)
+
+B. LADDER OF CUMULATIVE CUTS: pairs at 0.2-2 kAU, at 6-30 kAU | ratio on DR4 | ratio on EDR3
+  (DR4 ipd_frac_multi_peak read as percent; chi-square of the proper-motion difference rescaled by 3.652; ridge of the colour-magnitude diagram from 40 colour bins; median Sigma18 819.3)
+  0 all kept pairs                9949  1361 | 1.0467 (1.0221-1.0686) | 1.0601 (1.0381-1.0828)
+      medians at 0.2-2 / 6-30 kAU: total mass 1.28 / 1.39 Msun, distance 101 / 119 pc, DR4 velocity error 0.0043 / 0.0044 km/s
+  1 no companion label            8907  1229 | 1.0406 (1.0206-1.0661) | 1.0427 (1.0194-1.0727)
+      medians at 0.2-2 / 6-30 kAU: total mass 1.27 / 1.39 Msun, distance 101 / 120 pc, DR4 velocity error 0.0042 / 0.0044 km/s
+  2 3 arcsec apart, not blended   7672  1229 | 1.0431 (1.0231-1.0666) | 1.0454 (1.0237-1.0753)
+      medians at 0.2-2 / 6-30 kAU: total mass 1.24 / 1.39 Msun, distance 95 / 120 pc, DR4 velocity error 0.0041 / 0.0044 km/s
+  3 RUWE below 1.2                5129   977 | 1.0654 (1.0401-1.0909) | 1.0641 (1.0463-1.0962)
+      medians at 0.2-2 / 6-30 kAU: total mass 1.26 / 1.40 Msun, distance 104 / 124 pc, DR4 velocity error 0.0042 / 0.0045 km/s
+  4 image shape                   1628   397 | 0.9966 (0.9759-1.0343) | 1.0168 (0.9845-1.0567)
+      medians at 0.2-2 / 6-30 kAU: total mass 1.08 / 1.25 Msun, distance 98 / 124 pc, DR4 velocity error 0.0042 / 0.0046 km/s
+  5 spectroscopy                  1521   361 | 0.9996 (0.9763-1.0354) | 1.0081 (0.9811-1.0560)
+      medians at 0.2-2 / 6-30 kAU: total mass 1.08 / 1.23 Msun, distance 98 / 122 pc, DR4 velocity error 0.0043 / 0.0047 km/s
+  6 colour-magnitude              1347   323 | 1.0231 (0.9952-1.0704) | 1.0411 (1.0038-1.0896)
+      medians at 0.2-2 / 6-30 kAU: total mass 1.08 / 1.22 Msun, distance 97 / 123 pc, DR4 velocity error 0.0043 / 0.0046 km/s
+  7 stable proper motion          1303   307 | 1.0265 (0.9966-1.0710) | 1.0452 (1.0083-1.0935)
+      medians at 0.2-2 / 6-30 kAU: total mass 1.08 / 1.21 Msun, distance 98 / 122 pc, DR4 velocity error 0.0043 / 0.0046 km/s
+  8 quiet sky                      600   146 | 1.1021 (1.0284-1.2092) | 1.0835 (1.0073-1.2011)
+      medians at 0.2-2 / 6-30 kAU: total mass 1.11 / 1.18 Msun, distance 99 / 122 pc, DR4 velocity error 0.0043 / 0.0050 km/s
+  every cut alone on the unflagged pairs (DR4): removed pairs, share | median of removed over kept at 0.2-2 / 2-6 / 6-30 kAU (removed pairs per bin) | ratio of the kept
+    3 arcsec apart, not blended   1236 0.098 | 1.021 (1235) nan (1) nan (0) | 1.0431 (1.0231-1.0666)
+    RUWE below 1.2                4019 0.319 | 1.114 (3219) 1.166 (534) 1.092 (252) | 1.0629 (1.0361-1.0866)
+    image shape                   9257 0.734 | 0.997 (6872) 1.044 (1555) 1.066 (780) | 0.9988 (0.9753-1.0344)
+    spectroscopy                  1432 0.114 | 1.074 (1063) 1.055 (235) 1.051 (127) | 1.0428 (1.0231-1.0612)
+    colour-magnitude              2579 0.205 | 1.110 (1817) 1.035 (498) 1.016 (249) | 1.0586 (1.0316-1.0804)
+    stable proper motion          1543 0.122 | 1.249 (1181) 1.435 (247) 1.011 (113) | 1.0644 (1.0418-1.0868)
+    quiet sky                     6299 0.500 | 0.969 (4460) 1.004 (1198) 0.913 (610) | 1.0776 (1.0341-1.1172)
+
+C. QUANTILES, DISTANCE, MASS (DR4 velocities)
+  unflagged pairs: 8907 pairs at 0.2-2 kAU, 1229 at 6-30 kAU
+    ratio at the 25th percentile: 1.0117 (0.9744-1.0482)
+    ratio at the 50th percentile: 1.0406 (1.0206-1.0661)
+    ratio at the 75th percentile: 1.0381 (1.0273-1.0596)
+    ratio at the 90th percentile: 1.0384 (1.0216-1.0602)
+    share above 1.414: 0.2-2 kAU 0.0143, 2-6 kAU 0.0304, 6-30 kAU 0.0252
+    distance, median 105.14: lower half 4779/476 pairs 0.9983 (0.9674-1.0374); upper half 4128/753 pairs 1.0667 (1.0370-1.1028)
+    total mass, median 1.30: lower half 4679/524 pairs 1.0335 (0.9982-1.0767); upper half 4228/705 pairs 1.0557 (1.0338-1.0834)
+  pairs of rung 6: 1347 pairs at 0.2-2 kAU, 323 at 6-30 kAU
+    ratio at the 25th percentile: 0.9565 (0.9219-1.0364)
+    ratio at the 50th percentile: 1.0231 (0.9952-1.0704)
+    ratio at the 75th percentile: 1.0063 (0.9791-1.0500)
+    ratio at the 90th percentile: 1.0058 (0.9906-1.0320)
+    share above 1.414: 0.2-2 kAU 0.0030, 2-6 kAU 0.0102, 6-30 kAU 0.0062
+    distance, median 106.19: lower half 775/122 pairs 1.0312 (0.9040-1.0680); upper half 572/201 pairs 1.0233 (0.9723-1.0882)
+    total mass, median 1.15: lower half 747/131 pairs 1.0017 (0.9104-1.0612); upper half 600/192 pairs 1.0548 (1.0006-1.1146)
+
+D. PERSPECTIVE TERM WITH DR4 RADIAL VELOCITIES
+  pairs with a radial velocity for at least one star: catalogue 0.7313, DR4 0.9930; for both stars: catalogue 0.2383, DR4 0.8858
+  ratio, all pairs, DR4 proper motions: catalogue radial velocities 1.0467 (1.0221-1.0686); DR4 radial velocities 1.0438 (1.0185-1.0671)
+  unflagged pairs: 1.0406 (1.0206-1.0661); 1.0359 (1.0181-1.0620)
+  pairs of rung 6: 1.0231 (0.9952-1.0704); 1.0172 (0.9905-1.0590)
+
+E. EDR3 PROPER MOTIONS OF STARS BRIGHTER THAN G = 13 ON THE FRAME OF THE FAINT STARS (Cantat-Gaudin and Brandt 2021, Table 1)
+  pairs at 0.2-2, at 6-30 kAU | EDR3 ratio as read | with the correction
+  all kept pairs                      9949  1361 | 1.0601 (1.0381-1.0828) | 1.0659 (1.0351-1.0846)
+  unflagged pairs                     8907  1229 | 1.0427 (1.0194-1.0727) | 1.0351 (1.0152-1.0693)
+  both stars at G of 13 or fainter    2727   297 | 1.0982 (1.0498-1.1640) | 1.0982 (1.0498-1.1640)
+  both brighter than 13               3384   434 | 1.1206 (1.0812-1.1785) | 1.1188 (1.0871-1.1709)
+  one of each                         3838   630 | 0.9948 (0.9659-1.0357) | 0.9880 (0.9687-1.0280)
+  the same classes on DR4 proper motions: both stars at G of 13 or fainter: 1.0936 (1.0289-1.1368); both brighter than 13: 1.1241 (1.0675-1.1582); one of each: 0.9741 (0.9525-1.0056)
+  slope of (EDR3 minus DR4 proper motion) on the published correction, single stars with RUWE below 1.2: brighter than 13: 1.375 (1.369-1.380), 11280 stars; control at 13 to 14 with the last row of the table: 0.020 (0.014-0.027), 3401 stars
+
+STATEMENTS of the dated addition (calcs/dr4_t3_spec_D.md), computed here
+  (A1) orbit pairs at 0.2-2 kAU: median changes by +0.0007; less than 5 percent -> HIT
+  (A2) orbit pairs at 6-30 kAU: median changes by -0.0335; falls by more than 5 percent -> MISSED
+  (A3) acceleration-only pairs at 0.2-2 kAU: median changes by +0.0000; less than 5 percent -> NOT TESTABLE (gaia_source has no proper motion for acceleration stars)
+  (A4) all pairs, flagged stars on their solutions: ratio 1.0438 against 1.0467; within 0.010 -> HIT
+  (B1) rung 6 on DR4: 1.0231; below 1.0406 -> HIT; above 1.02 -> HIT
+  (B2) rung 8 on DR4: interval 0.1808 wide; wider than 0.07 -> HIT
+  (B3) removed over kept at 6-30 kAU, larger than 1: RUWE below 1.2 1.092 -> HIT; image shape 1.066 -> HIT; spectroscopy 1.051 -> HIT; colour-magnitude 1.016 -> HIT; stable proper motion 1.011 -> HIT; quiet sky 0.913 -> MISSED
+  (C1) unflagged pairs: ratio at the 75th percentile 1.0381 against 1.0117 at the 25th; larger -> HIT
+  (C2) unflagged pairs: farther half 1.0667 against nearer half 0.9983; larger -> HIT
+  (D1) share of pairs with a DR4 radial velocity for at least one star 0.9930; above 0.95 -> HIT; ratio changes by -0.0029; less than 0.010 -> HIT
+  (E1) EDR3, all pairs: 1.0659 with the correction against 1.0601; lower -> MISSED; by more than 0.004 -> MISSED
+  (E2) slope 1.375; between 0.5 and 1.5 -> HIT
+
+CHECKS
+  the DR4 loads keep the same pairs and the EDR3 load holds them all with the same separations: PASS
+  every star of the kept pairs is in the third pull, once, with the label of pull A: PASS
+  the unchanged proper-motion mappings give the loader's velocities exactly (DR4 and EDR3): PASS
+  all pairs on DR4 as in calcs/dr4_t3_rot_ratio.py: ('1.0521 (1.0300-1.0868)', '1.0467 (1.0198-1.0665)') against ('1.0521 (1.0300-1.0868)', '1.0467 (1.0198-1.0665)'): PASS
+  unflagged pairs as in data/dr4_t3_label_split.txt: ('1.0406 (1.0206-1.0661)', '1.0427 (1.0194-1.0727)') against ('1.0406 (1.0206-1.0661)', '1.0427 (1.0194-1.0727)'): PASS
+  stars at G of 13 or fainter are unchanged by the correction of E, and so are the pairs of two such stars: PASS
+  the catalogue's own radial velocities through the replacement path give the velocities within 1e-9 (largest difference 3.2e-09; 3 pairs above 1e-9, of which 3 have no catalogue radial velocity for either star, where the loader reads the null value 1e20 with weight 1e-40; largest difference among pairs with one: 0.0e+00): FAIL
+checks of this script: FAIL
