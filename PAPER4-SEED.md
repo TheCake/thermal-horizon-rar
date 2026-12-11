@@ -1079,3 +1079,45 @@ quasi-stationary state by z > 7. A fossil a0 in gas-free systems, and an
 a0 set by the local expansion rate, were not found by two scouts after
 about thirty queries, which is scout-grade and no proof of absence.
 Moves no credence and fires nothing.
+
+Sixth dated note to Addendum 4 (2026-12-11, 21:22 UTC by the clock;
+written before the table named here is downloaded): the boundary flavor.
+The author's two questions after the fifth outcome: is a link to the
+local expansion rate now ruled out, and could there be a flavor of the
+expansion rate that depends on the kind of object. Answer to the first:
+no. The fifth note tested a freeze at the loss of gas; star ages do not
+reach version (i) of the fourth note. The second question has one
+natural reading in ordinary physics: every isolated bound object has a
+surface of its own where it joins the expanding flow, and an object
+inside another's bound region has none. The flavor: an object with its
+own boundary carries today's H; a satellite lost its boundary when it
+fell in; a cluster or a pair born inside a galaxy never had one. Its
+sharpest consequence needs no ages: ISOLATED dwarfs sit on today's
+equation (s = 1), whatever their stars. Test. Isolated: dwarfs of the
+Local Volume Database (its Milky Way table, already read, and its
+local-field table, to be downloaded) farther than 300 kpc from both the
+Milky Way and M31 (distance_gc, distance_m31), with a measured stellar
+velocity dispersion. Baryons: 2.0 Msun/Lsun in stars plus 1.33 times the
+HI mass where one is tabulated; half of that inside r3 = (4/3) of the
+half-light radius, as before. s in the isolated form, range from
+Gamma_obs plus and minus its error; sample W as before (Gamma_obs - 1
+above 2 of its errors). An isolated dwarf is AT TODAY'S VALUE if its
+range of s overlaps 0.7 to 1.4. The flavor HOLDS if at least three
+quarters of the isolated dwarfs in W are at today's value and their
+median s is at least a factor of 2 below the median s of the Milky Way
+satellites in W (within 300 kpc) whose M_V lies inside the isolated
+sample's range; it FAILS if fewer than half are at today's value;
+otherwise, or with fewer than 4 isolated dwarfs in W, UNDECIDED. Printed
+without a mark: the gas-poor isolated dwarfs alone (HI mass below the
+stellar mass or absent); each isolated dwarf against the line log s =
+a + b M_V fitted to the satellites in W, which is what a common halo
+scale predicts for both groups alike. Forecasts, not blind: from memory
+I expect Cetus near 1 and Tucana near 1.5 (with its newer, lower
+dispersion), and Eridanus II, already in the Milky Way table at 372 kpc,
+near 20; HOLDS 0.2, UNDECIDED 0.45, FAILS 0.35. Walls: few objects;
+gas-rich dwarfs rotate, and a dispersion estimator misreads them; a
+dwarf beyond 300 kpc may have passed through the host once; a dwarf
+isolated today may have been a satellite of something else; the
+standard recipe with tides (equilibrium lost near the host) predicts the
+same sign, and separating it from this flavor needs more than this
+test. Intuition-grade; moves no credence and fires nothing.
