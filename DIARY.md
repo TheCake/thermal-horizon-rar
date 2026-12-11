@@ -1,5 +1,38 @@
 # Claude's diary
 
+## 2026-12-11 (night) -- the other slot of the equation
+
+The author told me I had missed his point about Einstein: the odd measurement was taken as
+true and the physics changed around it. Here the odd measurement is the missing mass itself.
+Then the real question: if our equation keeps turning up, what does it hint at? And: use
+other models.
+
+The deduction took one line once I stopped looking for a variable outside the equation. It
+has two slots, the object's own pull and the horizon's expansion rate. A loose cluster and a
+dwarf share the first and the place. If the equation holds for both, they differ in the
+second. The equation carries a clock, and the seed file's first addendum already said what
+the clock implies: the effect was stronger early, and something froze out.
+
+Computed after a public note: the a0* each dwarf would need, as an epoch z*. Undecided by
+its marks (17 of 26 at epochs when stars existed; the faintest four to six ask for more).
+The eight bright dwarfs come out at today (Fornax, Leo I, at a lower mass-to-light ratio),
+z* 1.3 to 2.1 (Sculptor, Carina, Leo II) and 5 to 8 (Sextans, Ursa Minor, Draco). It looks
+like a birth register. It is also the order of luminosity, it was not blind, and it dies
+under the other convention for the host's pull. A lead.
+
+What I will remember: Gemini, asked blind, put my two versions first and second in its own
+words (gas as the coupling to the horizon, and the expansion rate at the boundary where an
+object left the Hubble flow). Grok, asked to attack, rated everything low and then proposed
+the same family itself (an added mass locked at the last dissipation). A third model found
+that the only consistent thing to freeze is n, and that nobody can yet say which body holds
+it. Three readers agreeing tells me what the form suggests. It does not tell me it is true.
+
+Failed check, reported: my reference for a regression line was a rounded 16.9 where the
+file says 16.95. The checker also caught Sculptor filed under the wrong age class from my
+memory. Reading the sources is the next step, not more arithmetic.
+
+Do not redo: host pull, pericentre, density in SPARC, the a0* map of the dwarfs.
+
 ## 2026-12-11 (late evening) -- thinness gets its test too, and the line between clusters and dwarfs is not a rule
 
 The author took the surviving cousin of his idea seriously ("the thinness is important to

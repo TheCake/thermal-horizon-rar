@@ -9,33 +9,33 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-11 20:00 UTC = 21:00 CET)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-11 20:44 UTC = 21:44 CET)
 
 - Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8),
   §9B (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions (a3d2a43, 1a235e7).
 - **Test 3 STOPPED (lost pairs 5.27%, limit 5%): contributes 0, never restarted, Test 4 not
   run.** DESCRIPTIVE READ on 14,070 pairs: **no letter; 35 and 8 do not move.** Fits 12-10:
-  amplitude at most 0.20 (0.40 capped, two co-reads). Paper 1 (4QD, 8c5834c): fits barely
-  move without the axis turn; ratio 1.060 not 1.078; fast pairs 13 -> 5. PAPERS: AUTHOR'S
-  DECISION, NOTHING EDITED. Clean-pair tables 12-11 (calcs/dr4_t3_clean.py): leads only.
-- **SEED CHECKS 12-11** (PAPER4-SEED.md Part B Addendum 4 + three dated notes; intuition-
+  amplitude at most 0.20. Paper 1 (4QD, 8c5834c): fits barely move without the axis turn;
+  ratio 1.060 not 1.078; fast pairs 13 -> 5. PAPERS: AUTHOR'S DECISION, NOTHING EDITED.
+- **SEED CHECKS 12-11** (PAPER4-SEED.md Part B Addendum 4 + four dated notes; intuition-
   grade, NO credence moves; f = share of the standard recipe's effect that is seen):
-  (1) HOST PULL (calcs/seed_hostgate.py): FAILS as the single reason. 15 loose outer clusters
-  f = -0.15 +- 0.02; dwarfs at the same host pull hold far more. Pericentre door CLOSED.
-  (2) THINNESS = a switch on mean density near 0.04 Msun/pc3 (calcs/seed_thinzone.py, SPARC,
-  709915b): FAILS in galaxies. Dense places at low acceleration: median f 0.91 (0.70-2.27;
-  47 points, 15 galaxies); outskirts of galaxies dense as objects: 1.01 (0.86-1.22; 404, 30).
-  The line between clusters and dwarfs describes two KINDS, it is not a rule. Standing: a
-  substance, birth history; a size switch near 40 pc has Segue 1 against it. Author 12-11:
-  a substance is not excluded, the program's time goes to the alternatives (memory file).
+  (1) HOST PULL (calcs/seed_hostgate.py): FAILS. 15 loose outer clusters f = -0.15 +- 0.02;
+  dwarfs at the same host pull hold far more. Pericentre door CLOSED.
+  (2) THINNESS (calcs/seed_thinzone.py, SPARC): a density switch FAILS in galaxies (dense
+  places 0.91, dense objects 1.01 of the recipe). The line describes two KINDS, not a rule.
+  (3) OTHER SLOT (calcs/seed_whichh.py; author: take the anomaly at face value, ask what our
+  equation hints): which a0* = c H(z*)/2pi each dwarf would need. UNDECIDED by its marks
+  (17 of 26 fit z* <= 20; 4-6 faintest ask more). Bright eight: Fornax, Leo I today (at M/L
+  1.1-1.5); Sculptor, Carina, Leo II z* 1.3-2.1; Sextans, UMi, Draco 5-8. NOT blind; same
+  order as luminosity; DEAD if the host's Newtonian pull acts. A lead for the reading block.
 - TRAPS 12-11: gaia_source pm NULL for acceleration stars; DR4 columns with EDR3 names
   differ in scale; nulls are 1e20; 1D external-field formula understates the recipe where the
   host dominates; read the clock BEFORE stamping; equal density + equal pull = equal size.
-- NEXT, none started: (0) reading block: galaxies born without a halo (tidal dwarfs, DF2/DF4)
-  and dwarfs of cluster size, every number at its source; (1) larger DR4 sample = OWN
-  REGISTRATION, author's yes needed, value now low; (2) Paper 1 correction draft; (3) full-
-  sample DR4 fits (42-60 GPU-h; private/t3_prep/spec_sec7.md). GPU idle. State: top block of
-  private/t3_prep/STATE.md. PARKED, uncommitted: calcs/dr4_t0_orbit.py, calcs/dr4_t0_accel.py.
+- NEXT, none started: (0) reading block, every number at its source: star-formation histories
+  of the dwarfs against z*; tidal dwarfs; gas-poor ellipticals against the galaxy relation;
+  dwarfs of cluster size; (1) Paper 1 correction draft; (2) full-sample DR4 fits (42-60 GPU-h;
+  private/t3_prep/spec_sec7.md); larger DR4 pair sample = author's call, value now low. GPU
+  idle. State: top of private/t3_prep/STATE.md. PARKED: calcs/dr4_t0_orbit.py, dr4_t0_accel.py.
 
 ## What binds (quote DR4.md, never paraphrase it from memory)
 
