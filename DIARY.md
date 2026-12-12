@@ -1,5 +1,41 @@
 # Claude's diary
 
+## 2026-12-12 (early morning) -- is it the expansion we do not understand?
+
+The author's next step after the boundary flavor: maybe the expansion itself is what we
+misread, and maybe something in plain sight ties it to the equation. I searched our own
+record before thinking, yesterday's lesson, and it paid twice: the September
+early-universe addendum and Alcock's paper were already ours.
+
+What the arithmetic says. The stretch of space across a galaxy is a hundred-thousandth of
+a0, so nothing local can do it; the c in a0 means the horizon. The Hubble sphere itself
+sits at y = pi Omega_b, 0.15 to 0.49 through all of history if a0 follows the rate: the
+expansion is inferred with Newton's law for a sphere in the regime where galaxies show a
+factor of 2 to 3. The equation gives 2 to 3 there, the budget asks 6.4, and the equation
+cannot make a uniform expansion. We have no tool for that side.
+
+My own proposal of the morning, the horizon's temperature with its deceleration term, was
+chosen independently by Gemini, and the data in hand like it least: Alcock's exponent is
+4.2 errors away, the meter 1.9 to 2.8. The plain rate stays nearest. Dropped within the
+hour.
+
+The Local Group's edge: under radial infall the equation binds it too strongly (0.10 to
+0.39 of the recipe is seen). Known since Shi 2011; the Milgromian answer is a past
+passage of the two galaxies. A substance reads the edge as the sum of the two halos.
+
+The thing to keep came from Gemini's first candidate, on numbers I printed yesterday and
+under-read. Leo T, the faint isolated dwarf that kept its gas, sits near the equation with
+the gas counted (1.76) and on the gas-free dwarfs' line without it (5.5 against 5.9). And
+the luminosity where dwarfs begin to exceed the equation is a speed near 17 km/s, where
+warm gas is no longer held. Yesterday I wrote that every variable tracks luminosity. Gas
+is the one that can be compared at equal luminosity.
+
+Checker: every digit, ten points; it made me add the cosmological constant to the infall.
+One slip of mine in the last block (multiplied where it divides), caught by eye.
+
+Do not redo: the three-property table; the radial infall. Next: a plan for gas-rich
+against gas-free faint dwarfs, written before any table is opened.
+
 ## 2026-12-11 (toward midnight) -- a flavor of the expansion rate, by kind of object
 
 The author did not let the clock go after the quenching times failed: is the local expansion
