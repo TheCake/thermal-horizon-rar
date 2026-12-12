@@ -170,3 +170,19 @@ only.
 calcs/object_table.py -> data/object_table.csv (one row per object; the measures of
 oddness empty for the locked half) and data/object_table.txt (the balance, the family
 of looks, the count of looks).
+
+## Dated additions
+
+2026-12-12, after the first run (18:04:27 UTC; the plan was committed at 18:04:19 UTC
+and pushed before it). The list of mechanical pairs in section 3 was incomplete, and
+the first run showed it: the LEVEL of a disk against the ingredients of g_N and of
+g_obs (distance, inclination, luminosity, HI mass and radius, gas-to-star ratio, the
+radii and surface brightnesses, rotation speed, the median of log10 y, the last radius
+in disk scale lengths), above all with V held fixed, is the scatter of the baryonic
+Tully-Fisher relation: at a given speed a galaxy with more light has a larger g_N and
+therefore a lower level (first half: rank correlation -0.73 with luminosity at fixed
+V). These thirteen pairs stay in the output, are marked MECHANICAL from the second run
+on, and cannot become candidates. Every number of the first run is unchanged in the
+second; only the marks and the list of smallest p differ. The level remains usable
+against properties that enter neither side: type, quality flag, number of points, gas
+share, the two-valued properties, and every column matched in from outside.

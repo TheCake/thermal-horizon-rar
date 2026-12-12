@@ -1,0 +1,145 @@
+
+object_table.py, run 2026-12-12 18:05:32 UTC
+the object table, first round; plan: OBJECT-TABLE.md; moves no credence
+
+  CHECK pass: the disks are the sample of paper 2 (149 galaxies, 38 gas-dominated, 2700 points)
+  CHECK pass: the dwarfs carry a dispersion with its error (93 dwarfs from 3 tables)
+  CHECK pass: no measure of oddness exists for the locked half (0 locked rows with a measure)
+  CHECK pass: the disks are halved alternately in digest order (75 first, 74 locked; first three in digest order: UGC00891, UGC04325, DDO170)
+  CHECK pass: the dwarfs are halved alternately in digest order (47 first, 46 locked; first three in digest order: aquarius_1, andromeda_17, hercules_1)
+
+BALANCE OF THE HALVES (properties only)
+  disks: first half 75, locked half 74; medians (first | locked), counts of yes for two-valued
+    T                           6.000 |      7.000   (with a value: 75 | 74)
+    D                          15.700 |     18.000   (with a value: 75 | 74)
+    Inc                        62.000 |     63.000   (with a value: 75 | 74)
+    L36                         7.332 |      4.460   (with a value: 75 | 74)
+    Reff                        2.940 |      3.590   (with a value: 75 | 74)
+    SBeff                     147.510 |     62.130   (with a value: 75 | 74)
+    Rdisk                       2.300 |      2.370   (with a value: 75 | 74)
+    SBdisk                    395.210 |    414.120   (with a value: 75 | 74)
+    MHI                         1.483 |      2.075   (with a value: 75 | 74)
+    RHI                        11.470 |     15.860   (with a value: 75 | 74)
+    V                         112.300 |    106.750   (with a value: 75 | 74)
+    Q                           1.000 |      1.000   (with a value: 75 | 74)
+    gas_share                   0.000 |      0.000   (with a value: 75 | 74)
+    gas_to_star                 0.745 |      0.793   (with a value: 75 | 74)
+    n_points                   15.000 |     11.500   (with a value: 75 | 74)
+    med_logy                   -0.834 |     -1.053   (with a value: 75 | 74)
+    range_logy                  0.616 |      0.662   (with a value: 75 | 74)
+    rlast_over_rdisk            5.635 |      6.765   (with a value: 75 | 74)
+    hubble_flow_distance           38 |         44
+    gas_dominated                  20 |         18
+    bulge                          16 |         15
+  dwarfs: first half 47, locked half 46; medians (first | locked), counts of yes for two-valued
+    M_V                        -7.980 |     -9.060   (with a value: 47 | 46)
+    rhalf_pc                  214.950 |    242.830   (with a value: 47 | 46)
+    ellipticity                 0.360 |      0.360   (with a value: 45 | 45)
+    sb_rhalf                   27.420 |     27.065   (with a value: 47 | 46)
+    metallicity                -2.215 |     -1.985   (with a value: 38 | 36)
+    gas_to_star                 0.000 |      0.000   (with a value: 47 | 46)
+    d_mw                      521.660 |    236.745   (with a value: 47 | 46)
+    d_m31                     745.830 |    778.965   (with a value: 47 | 46)
+    d_near                    121.550 |    120.325   (with a value: 47 | 46)
+    mw_table                       22 |         24
+    isolated                        9 |          8
+    hi_detected                     7 |          9
+  smallest rank correlation that can pass on the locked disks (n = 74, one-sided p < 0.05/6): about 0.28
+  smallest rank correlation that can pass on the locked dwarfs (n = 46, one-sided p < 0.05/6): about 0.36
+
+HOW ODD, FIRST HALF
+  disks: level median -0.041 dex, scatter (half the 16th to 84th range) 0.109; shape for 41 of 75: median +0.010 per dex, scatter 0.202
+  dwarfs: log10 s with the stars alone for 46 of 47 (the others need no boost): median +0.87; with the gas counted: median +0.87
+
+THE FAMILY OF LOOKS (section 6; two-sided p from 10,000 reorderings)
+  disk, first half (75 objects); the control is V
+    look  measure       property                 n     rho      p     | given the control: rho      p
+       1  level         T                        75  -0.131  0.2628  | +0.167  0.1486  (look 2)
+       3  level         D                        75  +0.018  0.8798  | -0.168  0.1512  (look 4)  MECHANICAL
+       5  level         Inc                      75  +0.071  0.5435  | +0.039  0.7401  (look 6)  MECHANICAL
+       7  level         L36                      75  +0.058  0.6209  | -0.726  0.0001  (look 8)  MECHANICAL
+       9  level         Reff                     75  -0.011  0.9234  | -0.294  0.0078  (look 10)  MECHANICAL
+      11  level         SBeff                    75  +0.134  0.2509  | -0.129  0.2771  (look 12)  MECHANICAL
+      13  level         Rdisk                    75  +0.065  0.5823  | -0.239  0.0371  (look 14)  MECHANICAL
+      15  level         SBdisk                   75  +0.203  0.0754  | +0.062  0.6034  (look 16)  MECHANICAL
+      17  level         MHI                      75  +0.100  0.3834  | -0.192  0.1013  (look 18)  MECHANICAL
+      19  level         RHI                      75  +0.132  0.2536  | -0.105  0.3723  (look 20)  MECHANICAL
+      21  level         V                        75  +0.252  0.0302  |   MECHANICAL
+      22  level         Q                        75  -0.338  0.0031  | -0.276  0.0168  (look 23)
+      24  level         gas_share                75  +0.034  0.7696  | +0.257  0.0240  (look 25)
+      26  level         gas_to_star              75  +0.029  0.8098  | +0.407  0.0003  (look 27)  MECHANICAL
+      28  level         n_points                 75  +0.301  0.0095  | +0.198  0.0874  (look 29)
+      30  level         med_logy                 75  -0.001  0.9928  | -0.360  0.0015  (look 31)  MECHANICAL
+      32  level         range_logy               75  +0.252  0.0289  | +0.121  0.3033  (look 33)
+      34  level         rlast_over_rdisk         75  +0.176  0.1322  | +0.146  0.2134  (look 35)  MECHANICAL
+      36  level         hubble_flow_distance    38/37  median yes minus no +0.045  p 0.2064
+      37  level         gas_dominated           20/55  median yes minus no +0.017  p 0.8237
+      38  level         bulge                   16/59  median yes minus no +0.048  p 0.2310
+      39  shape         T                        41  +0.046  0.7738  | +0.352  0.0224  (look 40)
+      41  shape         D                        41  +0.208  0.1903  | +0.099  0.5319  (look 42)
+      43  shape         Inc                      41  -0.244  0.1176  | -0.283  0.0776  (look 44)
+      45  shape         L36                      41  +0.247  0.1225  | +0.150  0.3576  (look 46)
+      47  shape         Reff                     41  +0.382  0.0152  | +0.348  0.0256  (look 48)
+      49  shape         SBeff                    41  -0.009  0.9553  | -0.243  0.1301  (look 50)
+      51  shape         Rdisk                    41  +0.244  0.1280  | +0.136  0.3978  (look 52)
+      53  shape         SBdisk                   41  +0.145  0.3678  | +0.054  0.7343  (look 54)
+      55  shape         MHI                      41  +0.299  0.0590  | +0.219  0.1675  (look 56)
+      57  shape         RHI                      41  +0.182  0.2560  | +0.063  0.6985  (look 58)
+      59  shape         V                        41  +0.209  0.1886  | 
+      60  shape         Q                        41  +0.043  0.8006  | +0.091  0.5641  (look 61)
+      62  shape         gas_share                41  -0.045  0.7832  | +0.164  0.3096  (look 63)
+      64  shape         gas_to_star              41  -0.083  0.6050  | +0.209  0.1921  (look 65)
+      66  shape         n_points                 41  +0.104  0.5203  | +0.015  0.9268  (look 67)
+      68  shape         med_logy                 41  -0.034  0.8292  | -0.370  0.0183  (look 69)  MECHANICAL
+      70  shape         range_logy               41  -0.104  0.5156  | -0.250  0.1154  (look 71)  MECHANICAL
+      72  shape         rlast_over_rdisk         41  +0.083  0.6012  | +0.135  0.4006  (look 73)
+      74  shape         hubble_flow_distance    23/18  median yes minus no +0.002  p 0.9893
+      75  shape         gas_dominated            9/32  median yes minus no +0.092  p 0.2078
+      76  shape         bulge                   15/26  median yes minus no -0.080  p 0.2014
+
+  dwarf, first half (47 objects); the control is M_V
+    look  measure       property                 n     rho      p     | given the control: rho      p
+      77  log_s_stars   M_V                      47  +0.584  0.0001  |   MECHANICAL
+      78  log_s_stars   rhalf_pc                 47  -0.661  0.0001  | -0.392  0.0067  (look 79)  MECHANICAL
+      80  log_s_stars   ellipticity              45  +0.034  0.8291  | -0.071  0.6410  (look 81)
+      82  log_s_stars   sb_rhalf                 47  +0.332  0.0232  | -0.193  0.1931  (look 83)  MECHANICAL
+      84  log_s_stars   metallicity              38  -0.552  0.0006  | +0.127  0.4508  (look 85)
+      86  log_s_stars   gas_to_star              47  -0.432  0.0018  | -0.212  0.1514  (look 87)
+      88  log_s_stars   d_mw                     47  -0.291  0.0506  | +0.105  0.4811  (look 89)
+      90  log_s_stars   d_m31                    47  -0.086  0.5576  | -0.292  0.0442  (look 91)
+      92  log_s_stars   d_near                   47  -0.286  0.0507  | -0.203  0.1703  (look 93)
+      94  log_s_stars   mw_table                22/25  median yes minus no +0.930  p 0.0185
+      95  log_s_stars   isolated                 9/38  median yes minus no -0.929  p 0.0580
+      96  log_s_stars   hi_detected              7/40  median yes minus no -1.387  p 0.0021
+      97  log_s_all     M_V                      47  +0.596  0.0001  |   MECHANICAL
+      98  log_s_all     rhalf_pc                 47  -0.660  0.0001  | -0.371  0.0104  (look 99)  MECHANICAL
+     100  log_s_all     ellipticity              45  +0.024  0.8731  | -0.085  0.5833  (look 101)
+     102  log_s_all     sb_rhalf                 47  +0.363  0.0134  | -0.153  0.3080  (look 103)  MECHANICAL
+     104  log_s_all     metallicity              38  -0.574  0.0003  | +0.079  0.6283  (look 105)
+     106  log_s_all     gas_to_star              47  -0.519  0.0001  | -0.329  0.0222  (look 107)  MECHANICAL
+     108  log_s_all     d_mw                     47  -0.296  0.0448  | +0.110  0.4621  (look 109)
+     110  log_s_all     d_m31                    47  -0.141  0.3411  | -0.371  0.0102  (look 111)
+     112  log_s_all     d_near                   47  -0.314  0.0341  | -0.237  0.1068  (look 113)
+     114  log_s_all     mw_table                22/25  median yes minus no +0.931  p 0.0244
+     115  log_s_all     isolated                 9/38  median yes minus no -0.948  p 0.0665
+     116  log_s_all     hi_detected              7/40  median yes minus no -1.452  p 0.0029
+
+looks made: 116; by chance alone about 6 of them fall below p = 0.05 and about 1.2 below 0.01
+the fifteen smallest p (a list for reading, not a result):
+  dwarf log_s_all against metallicity: rho -0.57, p 0.0003, n 38 (look 104)
+  dwarf log_s_stars against metallicity: rho -0.55, p 0.0006, n 38 (look 84)
+  dwarf log_s_stars against gas_to_star: rho -0.43, p 0.0018, n 47 (look 86)
+  dwarf log_s_stars, hi_detected yes minus no: -1.387, p 0.0021, groups 7 and 40 (look 96)
+  dwarf log_s_all, hi_detected yes minus no: -1.452, p 0.0029, groups 7 and 40 (look 116)
+  disk level against Q: rho -0.34, p 0.0031, n 75 (look 22)
+  disk level against n_points: rho +0.30, p 0.0095, n 75 (look 28)
+  dwarf log_s_all against d_m31 given M_V: rho -0.37, p 0.0102 (look 111)
+  disk shape against Reff: rho +0.38, p 0.0152, n 41 (look 47)
+  disk level against Q given V: rho -0.28, p 0.0168 (look 23)
+  dwarf log_s_stars, mw_table yes minus no: +0.930, p 0.0185, groups 22 and 25 (look 94)
+  disk shape against T given V: rho +0.35, p 0.0224 (look 40)
+  disk level against gas_share given V: rho +0.26, p 0.0240 (look 25)
+  dwarf log_s_all, mw_table yes minus no: +0.931, p 0.0244, groups 22 and 25 (look 114)
+  disk shape against Reff given V: rho +0.35, p 0.0256 (look 48)
+
+checks: 5 of 5 passed
