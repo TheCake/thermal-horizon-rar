@@ -14,7 +14,9 @@ looks of OBJECT-TABLE.md section 6 on the first half.
 
 usage, from the repository root:
     py -I -X utf8 calcs/object_table.py <dwarf_mw.csv> <dwarf_local_field.csv> <dwarf_m31.csv> \
-        data/object_table.csv data/object_table.txt
+        data/object_table.csv data/object_table.txt [data/object_round2.csv]
+with the last argument the columns of the second round (calcs/object_match.py) are attached and a
+second block of looks is made with its own random generator, after the first, which stays as it is.
 """
 import csv
 import datetime
@@ -63,6 +65,13 @@ MECH = {('shape', 'med_logy'), ('shape', 'range_logy'), ('log_s_stars', 'M_V'), 
 # g_N and of g_obs is the scatter of the baryonic Tully-Fisher relation and is built in
 MECH |= {('level', k) for k in ('D', 'Inc', 'L36', 'Reff', 'SBeff', 'Rdisk', 'SBdisk', 'MHI', 'RHI', 'V',
                                 'gas_to_star', 'med_logy', 'rlast_over_rdisk')}
+# second round (dated addition of 2026-12-12 to OBJECT-TABLE.md): columns matched in by calcs/object_match.py
+R2_DISK = ('theta_eff', 'log_e_env', 'B_minus_36', 'B_minus_V', 'log_ssfr', 'delta_ms', 'nuv_minus_w1', 'log_w3_w1',
+           'theta1', 'theta5', 'fuv_minus_b')
+R2_DWARF = ('peri_lmc', 'peri_nolmc', 'apo_lmc')
+MECH |= {('level', 'B_minus_36'), ('level', 'theta_eff')}
+KNOWN = {('shape', 'theta_eff')}     # stage 10Y: the inner depression is organized by angular size
+SEED2 = 1213
 NO_BOOST = {'log_s_stars': 'no_boost', 'log_s_all': 'no_boost_all'}
 LOWEST = -99.0                       # a dwarf that needs no boost takes the lowest value in every statistic
 
@@ -233,7 +242,35 @@ def balance(kind, rows, nums, bins):
         out(f"    {k:22s} {int(np.nansum(col(a, k))):10d} | {int(np.nansum(col(b, k))):10d}")
 
 
-def looks(kind, rows, nums, bins, odd, rng, count, found):
+def merge(rows, path):
+    """attach the columns of the second round by kind and name; an empty cell stays without a value"""
+    with open(path, encoding='utf-8', newline='') as f:
+        extra = {(x['kind'], x['name']): x for x in csv.DictReader(f)}
+    n = 0
+    for r in rows:
+        x = extra.get((r['kind'], r['name']))
+        if x is None:
+            continue
+        n += 1
+        for k in R2_DISK + R2_DWARF:
+            if x.get(k, '') != '':
+                r[k] = float(x[k])
+    return n
+
+
+def coverage(kind, rows, nums):
+    a, b = [r for r in rows if r['half'] == 'first'], [r for r in rows if r['half'] == 'locked']
+    z = norm.ppf(1.0 - ALPHA / NTESTS)
+    out(f"  {kind}: objects with a value (first | locked), medians (first | locked), smallest rank correlation that can pass on the locked ones")
+    for k in nums:
+        xa, xb = col(a, k), col(b, k)
+        na, nb = int(np.isfinite(xa).sum()), int(np.isfinite(xb).sum())
+        ma = f"{np.nanmedian(xa):9.3f}" if na else '        -'
+        mb = f"{np.nanmedian(xb):9.3f}" if nb else '        -'
+        out(f"    {k:14s} {na:3d} | {nb:3d}   {ma} | {mb}   {'about %.2f' % (z / np.sqrt(nb - 1)) if nb > 2 else 'none'}")
+
+
+def looks(kind, rows, nums, bins, odd, rng, count, found, tell=False):
     first = [r for r in rows if r['half'] == 'first']
     ck = CONTROL[kind]
     c = col(first, ck)
@@ -244,9 +281,11 @@ def looks(kind, rows, nums, bins, odd, rng, count, found):
         for k in nums:
             res = look_num(col(first, k), y, None if k == ck else c, rng)
             if res is None:
+                if tell:
+                    out(f"       -  {m:12s}  {k:22s} fewer than 8 objects with a value, no look")
                 continue
             n, rho, p, part = res
-            mech = (m, k) in MECH
+            mech = (m, k) in MECH or (m, k) in KNOWN
             count[0] += 1
             n0 = count[0]
             if not mech:
@@ -257,7 +296,8 @@ def looks(kind, rows, nums, bins, odd, rng, count, found):
                 tail = f"{part[0]:+.3f}  {part[1]:.4f}  (look {count[0]})"
                 if not mech:
                     found.append((part[1], f"{kind} {m} against {k} given {ck}: rho {part[0]:+.2f}, p {part[1]:.4f} (look {count[0]})"))
-            out(f"    {n0:4d}  {m:12s}  {k:22s} {n:4d}  {rho:+.3f}  {p:.4f}  | {tail}{'  MECHANICAL' if mech else ''}")
+            out(f"    {n0:4d}  {m:12s}  {k:22s} {n:4d}  {rho:+.3f}  {p:.4f}  | {tail}"
+                f"{'  KNOWN' if (m, k) in KNOWN else '  MECHANICAL' if mech else ''}")
         for k in bins:
             res = look_bin(col(first, k), y, rng)
             if res is None:
@@ -326,8 +366,26 @@ def main():
     for p, s in sorted(found)[:15]:
         out(f"  {s}")
     out()
+    r2 = len(sys.argv) > 6
+    if r2:
+        nm = merge(dk + dw, sys.argv[6])
+        out("SECOND ROUND (dated addition of 2026-12-12): columns matched in from outside")
+        check('every object is found in the file of the second round', nm == len(dk) + len(dw), f"{nm} of {len(dk) + len(dw)}")
+        coverage('disks', dk, R2_DISK)
+        coverage('dwarfs', dw, R2_DWARF)
+        out()
+        out("THE FAMILY OF LOOKS, SECOND BLOCK (its own generator, seed 1213; numbering continues)")
+        rng2, n1, found2 = np.random.default_rng(SEED2), count[0], []
+        looks('disk', dk, R2_DISK, (), DISK_ODD, rng2, count, found2, tell=True)
+        looks('dwarf', dw, R2_DWARF, (), DWARF_ODD, rng2, count, found2, tell=True)
+        out(f"looks made in the second block: {count[0] - n1}; in all: {count[0]}; by chance alone about {0.05 * count[0]:.0f} of all fall below "
+            f"p = 0.05 and about {0.01 * count[0]:.1f} below 0.01")
+        out("the fifteen smallest p of the second block (a list for reading, not a result):")
+        for p, s in sorted(found2)[:15]:
+            out(f"  {s}")
+        out()
     cols = ['kind', 'name', 'method', 'half'] + sorted(set(DISK_NUM + DISK_BIN + DWARF_NUM + DWARF_BIN), key=str.lower) + list(DISK_ODD + DWARF_ODD + EXTRA)
-    cols = list(dict.fromkeys(cols))
+    cols = list(dict.fromkeys(cols)) + (list(R2_DISK + R2_DWARF) if r2 else [])
     with open(sys.argv[4], 'w', encoding='utf-8', newline='') as f:
         w = csv.writer(f, lineterminator='\n')
         w.writerow(cols)

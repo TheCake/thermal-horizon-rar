@@ -22,7 +22,7 @@ Verdict words. HOLDS, FAILS, UNDECIDED, POWER-LIMITED (the data could not decide
 power check said so), RETRACTED, CORRECTED, OPEN, NOT RUN, STOPPED, MEASURED (a number
 with no pass mark), DO NOT REDO (with the reason).
 
-Rows: 654 in 23 groups. Sources: LOG.md lines 1 to 295, the do-not-redo lists of
+Rows: 658 in 23 groups. Sources: LOG.md lines 1 to 295, the do-not-redo lists of
 DIARY.md, PREDICTIONS.md, PAPER4-SEED.md Part B, TODO.md items 27 to 32.
 
 How far to trust it. On the day it was built, 36 rows drawn at random (6 from each of
@@ -104,7 +104,7 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | Does a density switch act only at very low accelerations, or a switch on size alone? | density, separation | none yet | NOT RUN: untouched by SPARC test; size switch has Segue 1 against | 2026-12-11 | PAPER4-SEED.md:823 |
 | Is a mean-density switch near 0.04 Msun/pc3 a rule that also reaches galaxy disks? | density | SPARC dense low-acceleration points | DO NOT REDO: fails; dense places 0.91, dense objects 1.01 of recipe | 2026-12-11 | DIARY.md:164; calcs/seed_thinzone.py |
 
-## ENVIRONMENT-HOST (35)
+## ENVIRONMENT-HOST (36)
 
 | idea | property | data | verdict | date | where |
 |---|---|---|---|---|---|
@@ -143,6 +143,7 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | Can void dwarfs (Pustilnik+2020) measure the tail exponent? | isolation, rotation speed | 8 Lynx-Cancer void dwarfs | FAILS: all deep, V_max 31.5-80.3 km/s, no Newtonian arm | 2026-08-08 | 9V; DIARY.md:3934 |
 | Does environment explain the gas-dominated tension? | environment, gas | SPARC | DO NOT REDO: dead hypothesis (9G) | 2026-08-06 | 9G; DIARY.md:4323 |
 | At equal luminosity, do dwarfs near M31 need more than the rest? | host distance, luminosity | Local Group dwarfs, first half of the object table | OPEN: rank correlation -0.37, p 0.010 among 116 looks; no candidate yet | 2026-12-12 | OBJECT-TABLE.md; data/object_table.txt look 111 |
+| At equal rotation speed, do less isolated disk galaxies sit lower against the equation (tidal index)? | isolation, environment, tides, external field | SPARC x nearby-galaxy catalogue, first half, 26 galaxies | OPEN: rank correlation -0.51 (p 0.008) among 168 looks; proposed as a candidate | 2026-12-12 | OBJECT-TABLE.md; data/object_table.txt looks 132, 134, 119 |
 
 ## TIME-EXPANSION (45)
 
@@ -304,7 +305,7 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | Does the 9T kill fire on the measured SPARC tail exponent? | curve shape | SPARC | POWER-LIMITED: needed sigma_p <= 0.02, got >= 0.075; U-POWER | 2026-08-08 | 9T, 9U; DIARY.md:3900 |
 | Is the 9T tension (r = 0.398 below floor 0.454) real? | curve shape | SPARC | RETRACTED: dissolves at measured error; was a grid point | 2026-08-08 | 9T; DIARY.md:3903 |
 
-## MASS-TO-LIGHT (6)
+## MASS-TO-LIGHT (7)
 
 | idea | property | data | verdict | date | where |
 |---|---|---|---|---|---|
@@ -314,6 +315,7 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | Does dropping bulged galaxies move the H0 meter reading? | mass-to-light, a0, selection | SPARC meter 78 galaxies | CORRECTED: -5.87 shift is coverage in disguise (point-cut y<=1 gives -6.07) | 2026-09-22 | 10X A4, Round 50; LOG.md:226 |
 | How sensitive is the H0 meter to the frozen bulge mass-to-light ratio? | mass-to-light, a0 | SPARC meter | MEASURED: +12.5 per unit; profile prefers 0.55 (~2 sigma), reads 63.5 | 2026-09-22 | 10X, Round 50; LOG.md:226 |
 | Do whole-class gas-dominated fits sit at the upper bound of the disk factor? | mass-to-light, gas | SPARC gas-dominated | OPEN: pointer at 2.5 bound, not examined | 2026-12-12 | PAPER4-SEED.md:1566 |
+| At equal rotation speed, do more active disk galaxies (W3 over W1) sit lower against the equation? | star formation, mass-to-light | SPARC x z0MGS, first half, 56 galaxies | OPEN: rank correlation -0.36 (p 0.006) among 168 looks; proposed as a candidate | 2026-12-12 | OBJECT-TABLE.md; data/object_table.txt look 130 |
 
 ## DISTANCE-INCLINATION (12)
 
@@ -576,7 +578,7 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | Is the inner LIN02 profile (0.02 R500) usable? | curve shape | X-COP galaxy clusters | DO NOT REDO: numerically invalid as coded | 2026-08-11 | 10P; DIARY.md:2465 |
 | Which H0 convention do the X-COP mass columns use? | distance, expansion rate | X-COP galaxy clusters | MEASURED: Ettori convention H0 = 70; seam under 0.02 dex | 2026-08-11 | 10P; DIARY.md:2466 |
 
-## DWARFS (9)
+## DWARFS (10)
 
 | idea | property | data | verdict | date | where |
 |---|---|---|---|---|---|
@@ -589,6 +591,7 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | Where do gas-poor ellipticals and tidal dwarfs sit against the galaxy relation (frozen occupation)? | gas, memory | literature (needed) | NOT RUN: needs literature read at source | 2026-12-11 | PAPER4-SEED.md:873 |
 | Is an added mass locked at the last dissipation, followed by baryon loss, behind the dwarf excess? | gas, memory | none yet | NOT RUN: outside reader's idea only | 2026-12-11 | PAPER4-SEED.md:956 |
 | Do tidal dwarf rotation curves split a carried origin of the excess from an acquired one? | memory | tidal dwarf rotation curves | NOT RUN: named as deciding data, not done | 2026-12-11 | PAPER4-SEED.md:958 |
+| At equal luminosity, do dwarfs with closer pericentres need more? | tides, host distance, luminosity | Milky Way dwarfs with orbits (Pace et al. 2022), first half, 16 | MEASURED: no trend, -0.01 to +0.27; 16 objects cannot exclude one | 2026-12-12 | OBJECT-TABLE.md; data/object_table.txt looks 157 to 168 |
 
 ## SOLAR-SYSTEM (12)
 
@@ -709,7 +712,7 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | Is the Hubble sphere itself in the low-acceleration regime? | expansion rate, horizon | theory only | MEASURED: y = pi Omega_b, 0.155 today; boost 3.08 vs budget 6.40 | 2026-12-12 | PAPER4-SEED.md:1208; calcs/seed_expansion.py |
 | Could a compressible vacuum or a preferred frame tie the expansion to the effect? | expansion rate | none yet | NOT RUN: outside reader's ideas only (0.10, 0.02) | 2026-12-12 | PAPER4-SEED.md:1316 |
 
-## INSTRUMENT (68)
+## INSTRUMENT (69)
 
 | idea | property | data | verdict | date | where |
 |---|---|---|---|---|---|
@@ -781,6 +784,7 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | Would re-running the tail bootstrap at full tolerance reach sigma_p 0.02? | curve shape | SPARC | DO NOT REDO: full-fit curvature alone is 0.031 | 2026-08-08 | 9U; DIARY.md:3915 |
 | Does reader-grade re-analysis of the binary fits need the GPU? | data quality | EDR3 stored tables and 7J cubes | DO NOT REDO: never; use archived stage9f/9i/9j tables | 2026-08-06 | DIARY.md:4317 |
 | Does correlation resampling produce the signal? | data quality | SPARC | DO NOT REDO: dead hypothesis (8V, 0/300) | 2026-08-06 | 8V; DIARY.md:4323 |
+| Can HyperLEDA or SIMBAD be queried for names, positions and PGC numbers? | data quality | name services | DO NOT REDO: HyperLEDA closed to the outside (HTTP 403), CDS down on 2026-12-12; NED's name service works | 2026-12-12 | OBJECT-TABLE.md change of route; calcs/object_match.py |
 
 ## OTHER (14)
 

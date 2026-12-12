@@ -1,5 +1,5 @@
 
-object_table.py, run 2026-12-12 18:05:32 UTC
+object_table.py, run 2026-12-12 19:33:44 UTC
 the object table, first round; plan: OBJECT-TABLE.md; moves no credence
 
   CHECK pass: the disks are the sample of paper 2 (149 galaxies, 38 gas-dominated, 2700 points)
@@ -142,4 +142,76 @@ the fifteen smallest p (a list for reading, not a result):
   dwarf log_s_all, mw_table yes minus no: +0.931, p 0.0244, groups 22 and 25 (look 114)
   disk shape against Reff given V: rho +0.35, p 0.0256 (look 48)
 
-checks: 5 of 5 passed
+SECOND ROUND (dated addition of 2026-12-12): columns matched in from outside
+  CHECK pass: every object is found in the file of the second round (242 of 242)
+  disks: objects with a value (first | locked), medians (first | locked), smallest rank correlation that can pass on the locked ones
+    theta_eff       75 |  74      42.743 |    40.185   about 0.28
+    log_e_env       45 |  46      -2.307 |    -2.292   about 0.36
+    B_minus_36      61 |  55       2.826 |     2.848   about 0.33
+    B_minus_V        0 |   0           - |         -   none
+    log_ssfr        60 |  54     -10.165 |   -10.225   about 0.33
+    delta_ms        52 |  48      -0.125 |    -0.165   about 0.35
+    nuv_minus_w1    54 |  50       2.153 |     2.482   about 0.34
+    log_w3_w1       56 |  50       0.129 |     0.059   about 0.34
+    theta1          26 |  27       0.350 |    -0.100   about 0.47
+    theta5          26 |  27       0.500 |     0.100   about 0.47
+    fuv_minus_b     24 |  26       1.680 |     1.745   about 0.48
+  dwarfs: objects with a value (first | locked), medians (first | locked), smallest rank correlation that can pass on the locked ones
+    peri_lmc        16 |  21      46.865 |    47.540   about 0.54
+    peri_nolmc      16 |  21      41.105 |    46.550   about 0.54
+    apo_lmc         16 |  21     160.880 |   142.830   about 0.54
+
+THE FAMILY OF LOOKS, SECOND BLOCK (its own generator, seed 1213; numbering continues)
+  disk, first half (75 objects); the control is V
+    look  measure       property                 n     rho      p     | given the control: rho      p
+     117  level         theta_eff                75  -0.057  0.6264  | -0.059  0.6152  (look 118)  MECHANICAL
+     119  level         log_e_env                45  -0.345  0.0198  | -0.278  0.0651  (look 120)
+     121  level         B_minus_36               61  +0.103  0.4330  | -0.159  0.2194  (look 122)  MECHANICAL
+       -  level         B_minus_V              fewer than 8 objects with a value, no look
+     123  level         log_ssfr                 60  -0.204  0.1172  | -0.041  0.7532  (look 124)
+     125  level         delta_ms                 52  -0.035  0.8032  | -0.081  0.5662  (look 126)
+     127  level         nuv_minus_w1             54  +0.092  0.5055  | -0.278  0.0445  (look 128)
+     129  level         log_w3_w1                56  -0.250  0.0619  | -0.363  0.0060  (look 130)
+     131  level         theta1                   26  -0.363  0.0715  | -0.512  0.0083  (look 132)
+     133  level         theta5                   26  -0.328  0.1073  | -0.502  0.0108  (look 134)
+     135  level         fuv_minus_b              24  -0.126  0.5611  | -0.315  0.1323  (look 136)
+     137  shape         theta_eff                41  +0.040  0.8047  | +0.053  0.7519  (look 138)  KNOWN
+     139  shape         log_e_env                22  -0.110  0.6291  | +0.057  0.8031  (look 140)
+     141  shape         B_minus_36               34  +0.219  0.2185  | +0.042  0.8181  (look 142)
+       -  shape         B_minus_V              fewer than 8 objects with a value, no look
+     143  shape         log_ssfr                 34  +0.034  0.8476  | +0.310  0.0746  (look 144)
+     145  shape         delta_ms                 27  +0.042  0.8349  | +0.021  0.9205  (look 146)
+     147  shape         nuv_minus_w1             29  -0.051  0.7927  | -0.381  0.0425  (look 148)
+     149  shape         log_w3_w1                32  +0.287  0.1112  | +0.256  0.1521  (look 150)
+     151  shape         theta1                   13  -0.453  0.1218  | -0.395  0.1803  (look 152)
+     153  shape         theta5                   13  -0.451  0.1186  | -0.387  0.1870  (look 154)
+     155  shape         fuv_minus_b              13  +0.127  0.6777  | +0.287  0.3357  (look 156)
+
+  dwarf, first half (47 objects); the control is M_V
+    look  measure       property                 n     rho      p     | given the control: rho      p
+     157  log_s_stars   peri_lmc                 16  -0.006  0.9863  | +0.131  0.6238  (look 158)
+     159  log_s_stars   peri_nolmc               16  +0.032  0.9088  | +0.272  0.3059  (look 160)
+     161  log_s_stars   apo_lmc                  16  +0.035  0.9010  | +0.080  0.7653  (look 162)
+     163  log_s_all     peri_lmc                 16  -0.006  0.9872  | +0.131  0.6262  (look 164)
+     165  log_s_all     peri_nolmc               16  +0.032  0.9085  | +0.272  0.3068  (look 166)
+     167  log_s_all     apo_lmc                  16  +0.035  0.8934  | +0.080  0.7629  (look 168)
+
+looks made in the second block: 52; in all: 168; by chance alone about 8 of all fall below p = 0.05 and about 1.7 below 0.01
+the fifteen smallest p of the second block (a list for reading, not a result):
+  disk level against log_w3_w1 given V: rho -0.36, p 0.0060 (look 130)
+  disk level against theta1 given V: rho -0.51, p 0.0083 (look 132)
+  disk level against theta5 given V: rho -0.50, p 0.0108 (look 134)
+  disk level against log_e_env: rho -0.35, p 0.0198, n 45 (look 119)
+  disk shape against nuv_minus_w1 given V: rho -0.38, p 0.0425 (look 148)
+  disk level against nuv_minus_w1 given V: rho -0.28, p 0.0445 (look 128)
+  disk level against log_w3_w1: rho -0.25, p 0.0619, n 56 (look 129)
+  disk level against log_e_env given V: rho -0.28, p 0.0651 (look 120)
+  disk level against theta1: rho -0.36, p 0.0715, n 26 (look 131)
+  disk shape against log_ssfr given V: rho +0.31, p 0.0746 (look 144)
+  disk level against theta5: rho -0.33, p 0.1073, n 26 (look 133)
+  disk shape against log_w3_w1: rho +0.29, p 0.1112, n 32 (look 149)
+  disk level against log_ssfr: rho -0.20, p 0.1172, n 60 (look 123)
+  disk shape against theta5: rho -0.45, p 0.1186, n 13 (look 153)
+  disk shape against theta1: rho -0.45, p 0.1218, n 13 (look 151)
+
+checks: 6 of 6 passed

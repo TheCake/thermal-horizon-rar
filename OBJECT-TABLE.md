@@ -264,3 +264,44 @@ Noted from the first run, no change of rule: the orbits come from the latest ver
 of the Zenodo record (14732612, file share_v2.zip); 39 dwarfs match by position
 within the 0.5 degree of the rule (largest offset 20 arcminutes, Bootes III) with
 names agreeing, 37 of them carry an orbit.
+
+2026-12-12, outcome of the second look (table run 19:33:44 UTC, after the matching
+run of 19:31:15 UTC; every number of the first block unchanged; 6 of 6 checks).
+Coverage in the first and in the locked half: angular size 75 and 74; field of the
+surroundings 45 and 46; B_minus_36 61 and 55; log_ssfr 60 and 54; delta_ms 52 and 48;
+nuv_minus_w1 54 and 50; log_w3_w1 56 and 50; the tidal indices 26 and 27;
+fuv_minus_b 24 and 26; orbits for 16 and 21 dwarfs. NED resolved all 149 names. A
+reading of the matching script found two departures from the letter of the rules,
+both without effect on their intent: a name to which NED gives two PGC numbers is
+treated like one with none and matched by position (three names; one match, UGC04325,
+whose z0MGS number is among its NED numbers), and a guard against two names resolving
+to one object, which never fired. Ten W3 fluxes are measured at or below zero and
+give no logarithm. Every new column was recomputed independently for seven disks and
+three dwarfs and agrees with the table.
+
+The second block made 52 looks, 168 in all; by chance alone about 8 of them fall
+below p = 0.05 and between one and two below 0.01. On the first half:
+(1) The less isolated a disk, the lower its level: tidal index theta1 at fixed V
+-0.51 (p 0.008, 26 galaxies), theta5 -0.50 (p 0.011), the field of the surroundings
+-0.35 (p 0.020, 45 galaxies; -0.28, p 0.065, at fixed V). The sign is that of an
+external-field effect, which Chae et al. report in this sample, and also that of
+halos cut back by tides.
+(2) The more active a disk, the lower its level at fixed V: log_w3_w1 -0.36
+(p 0.006, 56 galaxies). The reading at hand is a mass-to-light ratio at 3.6 micron
+that is lower in active galaxies than the fixed 0.5 used here.
+(3) The shape follows none of the new columns (smallest p 0.04).
+(4) The dwarfs' need does not follow the pericentre, with or without the LMC (rank
+correlations -0.01 to +0.03, and +0.13 to +0.27 at fixed M_V; 16 dwarfs). The first
+half gives no support to closer passages as the reason for a larger need; 16 objects
+cannot exclude it.
+
+Admissibility. The field of the surroundings is NOT admitted as a candidate: stages
+6H to 6J (July) fitted the whole sample with those fields and found that they improve
+the fits, and an ordering claimed inside the sample was later withdrawn (correction
+14), so the locked half is not blind to it. The tidal indices were never read against
+the sky here (stages 10I and 10K stopped at their power checks) and are admitted.
+
+Candidates: none committed. Two are proposed to the author, who decides: disks, the
+level, theta1, falling, V held fixed (27 galaxies in the locked half; it passes only
+at about -0.47 or stronger); disks, the level, log_w3_w1, falling, V held fixed
+(50 galaxies; -0.34 or stronger).
