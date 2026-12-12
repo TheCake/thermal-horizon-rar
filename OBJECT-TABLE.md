@@ -305,3 +305,37 @@ Candidates: none committed. Two are proposed to the author, who decides: disks, 
 level, theta1, falling, V held fixed (27 galaxies in the locked half; it passes only
 at about -0.47 or stronger); disks, the level, log_w3_w1, falling, V held fixed
 (50 galaxies; -0.34 or stronger).
+
+2026-12-12, the candidates of the first locked test, committed alone and pushed
+before the second script exists. The author's decision on the two proposed: "Go for
+all."
+
+Candidate 1. Disks; the LEVEL; against theta1, the tidal index Ti1 of the Updated
+Nearby Galaxy Catalog; FALLING (the less isolated, the lower the level); V held fixed.
+Candidate 2. Disks; the LEVEL; against log_w3_w1, the logarithm of the W3 over the W1
+flux of z0MGS; FALLING (the more active, the lower the level); V held fixed.
+
+The test, section 7 to the letter. Objects: the disks of the LOCKED half that carry
+the property (27 for candidate 1, 50 for candidate 2). Statistic: that of section 6
+with the control held fixed, computed exactly as for the first half (ranks of the
+property and of the level, each replaced by its residuals from an unweighted
+least-squares line on the ranks of V; the correlation of the two sets of residuals).
+p: one-sided in the stated direction, from 10,000 random reorderings of the level
+residuals with a generator of its own (seed 1214), p = (k + 1)/10,001 with k the
+number of reorderings whose correlation is at or below the one observed. CONFIRMED if
+p < 0.05/6 = 0.00833, NOT CONFIRMED otherwise. Before the locked half is touched the
+script must reproduce, with the same function on the first half, the two correlations
+printed in data/object_table.txt (-0.512 and -0.363); if it does not, it stops.
+The script calcs/object_locked.py prints, for each candidate, the number of objects,
+the correlation, p and the verdict, to data/object_locked.txt, and nothing else: no
+level of a locked galaxy is printed or written. It is run once.
+
+What the outcomes mean. CONFIRMED is not a result: it is the reason for a test on a
+sample not yet looked at (PROBES, arXiv:2209.09912, is the one in view) and for a
+statement, written before that test, of what the candidate implies for the outer
+clusters and the wide pairs. NOT CONFIRMED leaves a lead of the first half and no
+more: with 27 galaxies candidate 1 passes only at about -0.47 or stronger, with 50
+candidate 2 at about -0.34, so a failure does not show that the trend is absent.
+Forecast, from the sizes and from how often a first-half lead of this strength is
+real: candidate 1 CONFIRMED 0.11, candidate 2 CONFIRMED 0.20. This spends two of the
+six tests; four remain. Moves no credence either way.
