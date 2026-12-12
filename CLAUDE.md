@@ -9,33 +9,33 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-12 06:21 UTC = 07:21 CET)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-12 16:43 UTC = 17:43 CET)
 
 - Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8),
   §9B (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions (a3d2a43, 1a235e7).
-- **Test 3 STOPPED (lost pairs 5.27%, limit 5%): contributes 0, never restarted, Test 4 not
-  run.** DESCRIPTIVE READ on 14,070 pairs: **no letter; 35 and 8 do not move.** Fits 12-10:
-  amplitude at most 0.20. Paper 1 (4QD, 8c5834c): fits barely move without the axis turn;
-  ratio 1.060 not 1.078; fast pairs 13 -> 5. PAPERS: AUTHOR'S DECISION, NOTHING EDITED.
-- **SEED CHECKS 12-11/12** (PAPER4-SEED.md Part B Addendum 4 + seven dated notes; intuition-
-  grade, NO credence moves; f = share of the standard recipe's effect that is seen):
-  (1) HOST PULL: FAILS (15 loose outer clusters f = -0.15 +- 0.02). (2) DENSITY SWITCH: FAILS
-  in SPARC. (3) OTHER SLOT (the a0* = c H(z*)/2pi each dwarf would need): UNDECIDED.
-  (4) AGAINST THE STARS (quenching times): FAILS, 2 of 7; tau50 read OWED (CDS down).
-  (5) BOUNDARY FLAVOR (isolated dwarfs at today's value): UNDECIDED, 6 of 11, degenerate
-  with luminosity. (6) THE EXPANSION ITSELF (12-12, seed_expansion.py, arithmetic, d790cec):
-  stretch at the place = 1.2e-5 of a0, only the horizon can carry it; Hubble sphere y =
-  pi Omega_b (0.15 to 0.49); rate / constant part / horizon temperature with (1-q)/2 lie
-  2.0 / 5.2 / 4.2 errors from Alcock 2026's exponent (P3 annotated); Local Group edge by
-  radial infall f = 0.10 to 0.39 (known: Shi 2011). LEAD: dwarfs exceed the equation below
-  ~17 km/s (warm gas not held); Leo T s = 1.76 with its gas, 5.5 stars alone.
-- PRIOR ART: Milgrom 2015 (1412.4344) a0 ~ cH, adiabatic; Milgrom 2017 (1703.06110) "all
-  but exclude ~4a0 at z~2" (P3 has 2.97). Grep OUR record before calling an idea new.
+- **Test 3 STOPPED (lost pairs 5.27% > 5%): contributes 0, never restarted, Test 4 not run.**
+  DESCRIPTIVE READ (14,070 pairs): **no letter; 35 and 8 do not move.** Paper 1 (4QD, 8c5834c):
+  fits barely move; ratio 1.060 not 1.078; fast pairs 13 -> 5. PAPERS: AUTHOR'S DECISION.
+- **SEED CHECKS 12-11/12** (PAPER4-SEED.md Part B Addendum 4 + eight dated notes; intuition-
+  grade, NO credence moves): (1) HOST PULL: FAILS. (2) DENSITY SWITCH: FAILS in SPARC.
+  (3) OTHER SLOT (a0* = c H(z*)/2pi per dwarf): UNDECIDED. (4) QUENCHING TIMES: FAILS, 2 of
+  7; tau50 read OWED. (5) BOUNDARY FLAVOR: UNDECIDED, 6 of 11. (6) THE EXPANSION ITSELF
+  (d790cec): only the horizon can carry it; the rate nearest to Alcock 2026's exponent.
+  (7) THE GAS (12-12 afternoon; note 400a005; seed_gas_pressure.py on the 8Y engine,
+  seed_gas.py): A1 at equal slow speed (V <= 66 km/s) disk-dominated SPARC galaxies (10, 48
+  points) read +1.5 (+0.46 with a0 held), gas-dominated -2.0: GAS by the mark; at 66-163 km/s
+  DD -0.43, GD -0.90 (inside the noise); DD above 163 km/s +1.5: kind AND speed enter; bears
+  on paper 2 sec. 8, nothing edited. A2 pressure on the response side: FAILS (never near 0).
+  B faint gas-holding dwarfs: UNDECIDED (5 of 8 at the equation with gas counted, 5 of 8
+  with stars alone; all ranges also reach the gas-free line): eight objects cannot tell.
+- PRIOR ART: Milgrom 2015 (1412.4344); Milgrom 2017 (1703.06110, P3 has 2.97 at z~2); Julio+
+  2025 (2510.06905: faint dwarfs above the relation, no tides); Sanders 2019 (1811.05260:
+  gas-dominated curves predicted by MOND). Grep OUR record before calling an idea new.
 - TRAPS: gaia_source pm NULL for acceleration stars; nulls 1e20; clock BEFORE stamp; && chains.
-- NEXT, none started: (0) a plan, before any table, for gas-rich against gas-free dwarfs at
-  equal luminosity; Milgrom 2017 full text; tau50; tidal dwarfs; (1) Paper 1 correction draft;
-  (2) full-sample DR4 fits (42-60 GPU-h; private/t3_prep/spec_sec7.md). GPU idle. State: top
-  of private/t3_prep/STATE.md. PARKED: calcs/dr4_t0_orbit.py, dr4_t0_accel.py.
+- NEXT, none started: (0) plans for isolated gas-free dwarfs with cleaned dispersions, and
+  for the dial by speed band with paper 2's full treatment (author's call); Milgrom 2017
+  full text; tau50; (1) Paper 1 correction draft; (2) full-sample DR4 fits (42-60 GPU-h;
+  private/t3_prep/spec_sec7.md). GPU idle. State: private/t3_prep/STATE.md. PARKED: dr4_t0_*.py.
 
 ## What binds (quote DR4.md, never paraphrase it from memory)
 

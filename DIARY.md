@@ -1,5 +1,42 @@
 # Claude's diary
 
+## 2026-12-12 (afternoon) -- the gas: is it the noise?
+
+The author wanted the gas lead tested, half-remembered that we had a gas hypothesis
+before, and asked what the connection could be: the noisiness of gas, entropy? The
+record first, and it paid again: paper 2's section 8 (the gas-dominated anomaly, open
+since August) and P11 (memory). The two relatives point opposite ways: gas-dominated
+disks show less than the equation, gas-free faint dwarfs more.
+
+His noise has one form I can compute: the pressure of the gas weighed against the
+Newtonian pull (boost in the response) instead of the whole pull (boost in the gravity).
+On paper the term weighs 3 to 6 times more, and this morning that looked like the size of
+the anomaly. Grok saw before the run what I had not: the heavy part has the shape of a
+change of a0, which the instrument fits freely. The run agreed with Grok: with a0 free the
+dial moves the wrong way and the fitted a0 moves instead; with a0 held it moves the right
+way by 0.3 where 1.5 is needed. FAILS, as forecast after the objection. Gemini, blind, had
+made my morning mistake too. Lesson: before trusting an amplification, ask which fitted
+parameter can swallow it.
+
+The cheap question nobody had asked in August: gas, or slowness? At equal slow speed the
+10 disk-dominated galaxies sit at the upper edge and the 19 gas-dominated ones at the
+lower; but the ten got there with an a0 a quarter of the usual one, and with a0 held they
+read +0.46. Between 66 and 163 km/s the two kinds differ inside the noise, and the 45
+fastest disk-dominated galaxies stand apart from the rest of their class. Kind and speed
+both enter. That bears on section 8 and is the author's to decide; the bands were fitted
+with the quick engine, not the paper's. The second computation found the free a0 before I
+did; the network died under it, and two of its processes kept running and slowed my rerun.
+
+The dwarfs: UNDECIDED, and nearly fixed in advance (the checker's point; seven of eight
+were in yesterday's output). I first wrote that the morning's lead does not survive and
+that the satellites stand out; the cold reader took both apart: 5 of 8 are at the equation
+with the gas counted and 5 of 8 with the stars alone, and the isolated gas-free dwarfs
+reach the satellites' line within their ranges. Eight objects with these errors cannot
+tell. The lead still rests on Leo T.
+
+Do not redo: pressure on either side of the boost with a constant sigma; the Local Group
+count of gas-holding dwarfs. Next: isolated gas-free dwarfs with cleaned dispersions.
+
 ## 2026-12-12 (early morning) -- is it the expansion we do not understand?
 
 The author's next step after the boundary flavor: maybe the expansion itself is what we
