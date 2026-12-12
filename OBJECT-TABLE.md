@@ -240,3 +240,27 @@ Coverage decides what can be tested. A candidate on a column that only part of t
 objects carry is tested on that part of the locked half, and the smallest correlation
 that can pass grows as 2.39/sqrt(n - 1): 0.40 for 37 objects, 0.55 for 20, 0.80 for
 10. The script prints the coverage of each new column in each half.
+
+2026-12-12, second round, change of route, written after the first matching run
+(19:15:40 UTC) and before any further matching; none of the columns matched so far
+(theta_eff for 75 and 74 objects of the two halves, the field of the surroundings for
+45 and 46, the orbits for 16 and 21 dwarfs) has yet been set against a measure of
+oddness. HyperLEDA does not answer from outside its institute (HTTP 403 at 19:12:34
+UTC), and the CDS services, SIMBAD among them, are unavailable today. So source (c) is
+replaced and (d) and (e) follow it:
+(c') The name service of the NASA/IPAC Extragalactic Database (NED) gives, for the
+designation of each SPARC galaxy made by the same rule, the position and, among the
+aliases, the PGC number. A name NED does not resolve to one object is left without a
+match.
+(d') z0MGS as before, by the PGC number, exactly; where NED gives no PGC number, the
+nearest z0MGS galaxy within 1 arcminute of the NED position. In addition, from the
+same table, its column of the absolute B magnitude corrected for extinction (taken by
+its authors from LEDA) and its distance: M_B at the SPARC distance = ABSBTC +
+5 log10(DIST_MPC/D), and B_minus_36 = M_B - M_3.6 as defined before. B_minus_V is
+dropped: no homogeneous source of it is in reach.
+(e') The nearby-galaxy catalogue as before, with the NED position in place of the
+HyperLEDA position.
+Noted from the first run, no change of rule: the orbits come from the latest version
+of the Zenodo record (14732612, file share_v2.zip); 39 dwarfs match by position
+within the 0.5 degree of the rule (largest offset 20 arcminutes, Bootes III) with
+names agreeing, 37 of them carry an orbit.
