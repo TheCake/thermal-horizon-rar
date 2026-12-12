@@ -1175,3 +1175,157 @@ has two. Eridanus II is in W and needs 21, against the flavor unless the
 note's wall about a past passage through the Milky Way sets it aside,
 which is unread; Tucana is outside W because its error is too large.
 Moves no credence and fires nothing.
+
+Seventh dated note to Addendum 4 (2026-12-12, 06:19 UTC by the clock;
+arithmetic and reading, no test, no mark): the expansion in the equation.
+The author's question after the sixth outcome: could the cause also be
+that the expansion itself is not understood, and is something in plain
+sight connected to the phenomenon or to the equation. Script
+calcs/seed_expansion.py, output data/seed_expansion.txt (run 06:18:12
+UTC, 6 of 6 checks); no table is read. The record was searched first: the
+early-universe addendum of 2026-09-22 (Part B) already holds the reading
+that perturbations in the early soup sat deep in the regime; P3 and paper
+F hold the rate against the constant part; world V of F2 holds a local
+rate; Alcock 2026 is cited in paper 2. New to the record: (2), the third
+column of (3), (4) and (5).
+
+(1) The stretch at the place is not the cause. The expansion acts on a
+bound object at most as H0^2 r: 1.5e-15 m/s^2 across a galaxy disk
+(10 kpc), which is 1.2e-5 of a0; 4e-7 of a0 across a dwarf, 4e-11 across
+a wide pair. It reaches c H0/(2 pi) only at r = c/(2 pi H0) = 708 Mpc.
+The c in a0 = c H/(2 pi) says that the equation does not contain the
+local stretch but the horizon: c H is the surface gravity of a de Sitter
+horizon, and a0 is its temperature written as an acceleration. Two
+rewritings of the same identity: r_M^2 = pi r_s R_H (the radius at which
+a mass's pull falls to a0 is sqrt(pi) times the geometric mean of its own
+gravitational radius and the Hubble radius; 2,953 m and 4,448 Mpc give
+7,543 AU for the Sun), and sqrt(c H0 r/(2 pi)) = 179 km/s at 10 kpc,
+where the Hubble speed across the disk is 0.67 km/s (the speeds of
+galaxies sit at the geometric mean of the speed of light and their own
+Hubble speed, over sqrt(2 pi)). A horizon term is the same for every
+object, so by itself it does not make clusters and pairs Newtonian.
+
+(2) The Hubble sphere is itself a low-acceleration system. The Newtonian
+pull of the baryons at r = c/H is (1/2) Omega_b c H, so y = pi Omega_b(z)
+exactly if a0 = c H/(2 pi): 0.155 today, 0.39 at z = 1, 0.45 to 0.49 from
+z = 2 to 100, 0.37 at z = 1090. (With a0 held at today's value the same
+sphere would be Newtonian early: y = 8,650 at z = 1090.) For matter,
+Friedmann's equation equals Newton's law for a uniform sphere, and at
+the Hubble radius that sphere sits at y = 0.15 to 0.49, where galaxies
+show a factor of 2 to 3. The standard budget asks there for a factor
+6.40 (matter over baryons); the equation at that y gives 3.08 today and
+2.0 to 2.2 earlier. One order, not one number. And the equation is not
+scale-free (a smaller sphere has y proportional to r and a larger boost),
+so as it stands it cannot be the law of a uniform expansion; counted with
+all the matter of the standard budget the sphere has y = pi Omega_m, 0.99
+today and 3.1 at z = 10, where the boost is 1.2. This is the September
+addendum's wall seen from the smooth side: nothing here computes a
+microwave-background peak or a helium yield. Neighbours in print, known
+here only through secondary summaries and not read: Felten 1984 and
+Sanders 1998 (a region in the low regime cannot expand uniformly and recollapses
+early).
+
+(3) Which property of the expansion the H of a0 is. Three candidates: the
+rate H(z) (P3); the constant part H0 sqrt(Omega_Lambda) (paper F's second
+branch); the temperature of the apparent horizon with its deceleration
+term, (H/2 pi)(1 - q)/2 (the Hayward-Kodama form, written from memory;
+the plain H/2 pi is the temperature of Cai, Cao and Hu, arXiv:0809.1554).
+a0(z)/a0(0) is 1.79, 1, 0.96 at z = 1 and 3.03, 1, 1.21 at z = 2; today
+1.04, 0.86, 0.80 e-10 m/s^2 at H0 = 67.4. The third goes to zero in the
+radiation era ((1 - q)/2 = 0.0009 at z = 1e6). Two handles already in the
+record separate them. Paper F's meter, 65.4 +- 5.0 under the rate, reads
+79.0 +- 6.0 under the constant part (paper F rounds the ratio and has 78)
+and 85.6 +- 6.5 under the horizon temperature: 0.4, 1.9 and 2.8 of its
+error from 67.4, and 1.5, 1.0 and 1.9 from 73. Against 67.4 the meter
+puts the rate nearest, against 73 the constant part; the error is
+statistical only (paper F's band from the form of the function runs
+65.4 to 70.4). The exponent of (1+z) over 0.33 < z < 1.44 is 1.08, 0 and
+0.15; Alcock 2026 (arXiv:2609.38796, abstract re-read today) fits
+0.78 +- 0.15 to the MUSE-DARK bins: 2.0, 5.2 and 4.2 of that error, the
+rate nearest. The variant with the deceleration term, proposed this
+morning, is the worst of the three on the meter and second worst on the
+exponent. The exponent rests on one survey and on its mass-to-light
+ratios not drifting with redshift. Standing against a steep rise:
+Milgrom 2017 on the curves near z = 2 (P3 annotation of 2026-12-11, full
+text owed). van Putten's scale with sqrt(1 - q) is a published neighbour
+(NOTES, 2026-08-14).
+
+(4) The edge of the Local Group, the nearest place where a bound
+object's pull is weighed against the expansion directly. Rough: a shell
+that left the centre at the start and turns around today; baryons of
+1.5 to 2.5e11 Msun and the outside pull from memory; a0 held fixed.
+Observed zero-velocity radius: 0.96 +- 0.03 Mpc (Karachentsev et al.
+2009, arXiv:0811.4610; 0.91 +- 0.05 in arXiv:1709.09420). Without a
+cosmological constant: Newton with the baryons 0.47 to 0.56 Mpc; the
+equation alone 2.5 to 2.8 Mpc; with an outside pull of 0.02 to 0.03 a0
+(the recipe of the first note) 1.4 to 1.9 Mpc; for 2e11 Msun it meets
+0.96 Mpc only at an outside pull of 0.15 a0. With the outward term
+Omega_Lambda H0^2 r (added after an independent recomputation): 0.42 to 0.50, 2.2 to
+2.5, 1.3 to 1.7 Mpc, and 0.11 a0. As a share of the recipe's effect,
+each side counted as the Newtonian mass that turns around at that
+radius: 0.03 to 0.08 alone, 0.10 to 0.39 with the outside pull. More
+than Newton, well short of the equation. This is known ground: Shi 2011
+(arXiv:1101.2821), with the same radial-orbit assumption, finds the mass
+MOND assigns to the Milky Way and M31 "less than the known baryonic
+masses of these two galaxies", for the pair and for the group's dwarfs;
+the published Milgromian answer is a past close passage of the two
+galaxies 7 to 11 Gyr ago (Zhao et al. 2013, arXiv:1306.6628), which
+voids radial infall and which this note does not compute. For a
+substance the same radius reads (1.9 +- 0.2)e12 Msun, "in good agreement
+with the sum of virial mass estimates for the Milky Way and M31"
+(Karachentsev et al.; 1.73e12 with this note's cosmology): the enclosed
+mass stops growing beyond the two galaxies' own halos, within the errors
+of the virial estimates. A substance gives this without a further
+assumption. Not a test: no plan preceded the numbers and the observed
+radius was known.
+
+(5) One reading from the blind outside reader below, checked on numbers already
+printed (block F; after the fact, no mark). The satellites' line of the
+sixth outcome crosses s = 1 at M_V = -11.34, a stellar mass of 2.9 to
+8.8e6 Msun for 1 to 3 Msun/Lsun, where the equation's flat speed
+(G M a0)^(1/4) is 14.7 to 19.4 km/s. Gas at 1e4 K has a sound speed of
+11.7 km/s and fills a well of circular speed 16.6 km/s. So the dwarfs
+begin to exceed the equation near the speed below which warm gas is not
+held. And the one faint isolated dwarf of the sixth outcome that kept
+its gas, Leo T, needs s = 1.76 (0.79 to 3.12) with the gas counted and
+5.5 with the stars alone, where the line gives 5.9: with its gas it sits
+near the equation, without it on the line of the gas-free dwarfs
+(Eridanus II, isolated, gas-free, one magnitude fainter: 21). One
+object. A common halo scale gives the same threshold, since it is the
+same speed. What it adds to the sixth outcome's lesson: for gas the
+comparison at equal luminosity exists, and the reading "the excess of a
+gas-free dwarf is the gas it lost" has a test, faint dwarfs that still
+hold gas must sit at s near 1 with their gas counted.
+
+Outside readers (numbers theirs, from memory, none used). Grok, given
+(1) to (4) to attack: the arithmetic stands; a horizon origin of a0 is
+not killed by the clusters and pairs, a universal extra pull is (0.55
+that any tie to the expansion runs through the horizon); (2) rated 0.10:
+Friedmann's equation is an exact constraint of general relativity, and a
+boost taken seriously leaves the helium yield intact only if radiation
+is exempt and leaves the microwave background broken; the variant of (3)
+with the deceleration term is the only one that leaves nucleosynthesis
+standard; (4) directionally fair, a past passage voids radial infall.
+Gemini, blind: chose on its own the apparent horizon's surface gravity
+H (1 + Hdot/(2 H^2)) as the H of a0 (the third column of (3), with the
+same 0.96 and 1.21), which the two handles do not favour; first
+candidate (0.22): an object that carves its own cavity out of the
+expanding flow keeps what it formed with, also after its gas is gone,
+and an object formed inside another's cavity has nothing, the sixth
+note's flavor with a memory of lost gas, and the source of (5); then a
+compressible vacuum (0.10), the constant part (0.04), a preferred frame
+(0.02), a local rate (0.01); 0.61 on a substance or unknown covariant
+physics. First data named: rotation curves at z = 1 to 2 (Grok), faint
+isolated dwarfs that still hold gas (Gemini).
+
+What the note leaves. If the expansion is in the equation, it is there
+through the horizon and not through the stretch at the place. Of three
+properties of the expansion the published exponent prefers the plain
+rate, which is P3's premise, and the program's meter does not decide
+between the rate and the constant part. The smooth universe sits in the
+low regime throughout its history if a0 follows the rate, and the
+program has no tool to compute what that does. The Local Group's edge
+shows a fraction of the recipe under radial infall. None of it explains
+why clusters and pairs show nothing. The lead worth a plan of its own:
+faint dwarfs with gas against faint dwarfs without, at equal luminosity.
+Moves no credence.

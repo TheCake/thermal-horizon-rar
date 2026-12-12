@@ -441,6 +441,21 @@ deep-regime systems to a changing a₀ (they expand and slow as a₀ falls): pri
 the a₀ leg, and the published expectation that a system follows the change and does
 not keep an earlier value. The lock (the paired p_gal(z) drift) is untouched by both.*
 
+*Annotation 2026-12-12 (abstract re-read at the arXiv page; no status change): Alcock
+2026 (arXiv:2609.38796, MNRAS 551; cited in paper 2 since October, not carried here
+until now) fits a₀(z) = A(1+z)^γ to the MUSE-DARK bins over 0.33 < z < 1.44 and finds
+γ = 0.78 ± 0.15; verbatim, "a redshift-independent scale ($\gamma=0$) is excluded at
+$5.3\sigma$ by a nested test", and Hubble tracking, "with effective exponent
+$\gamma\simeq1.10$, is consistent with the measurement within $2.1\sigma$"; amplitude
+A = (1.40 ± 0.03)e−10. The kill line of this entry (a₀(z) flat at z ≳ 1 at 3σ) is the
+opposite outcome. Arithmetic of the same day (calcs/seed_expansion.py; PAPER4-SEED.md,
+Part B Addendum 4, seventh dated note): over that window the rate has exponent 1.08, a
+scale tied to the constant part of the expansion 0, and one tied to the temperature of
+the apparent horizon with its deceleration term 0.15, so the fit lies 2.0, 5.2 and 4.2
+of its error from the three. One survey and one re-fit, resting on mass-to-light ratios
+that do not drift with redshift; Milgrom 2017 (annotation above) stands on the other
+side near z = 2. The lock (the paired p_gal(z) drift) remains unmeasured.*
+
 ### P4 — the DR4 weak-ambient pair
 Weak-ambient wide binaries sharpen toward p ≈ 0.69, and the source-vs-dressed
 convention split becomes resolvable (Δp ≈ 0.025 at e_N = 0.4). (Stage 6U.)

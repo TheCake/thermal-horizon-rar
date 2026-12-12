@@ -1,0 +1,84 @@
+seed_expansion.py, run 2026-12-12 06:18:12 UTC
+the expansion in the equation; PAPER4-SEED.md Part B Addendum 4, seventh dated note; arithmetic, no mark
+
+A. THE STRETCH AT THE PLACE: H0^2 r against a0 = 1.2e-10 m/s^2
+   (H0 = 67.4; free particles in today's flow drift apart at -q0 H0^2 r, q0 = -0.527)
+  wide pair, 7 kAU       H0^2 r = 5.00e-21 m/s^2 = 4.2e-11 of a0;  -q0 H0^2 r = 2.63e-21
+  loose cluster, 20 pc   H0^2 r = 2.94e-18 m/s^2 = 2.5e-08 of a0;  -q0 H0^2 r = 1.55e-18
+  dwarf, 300 pc          H0^2 r = 4.42e-17 m/s^2 = 3.7e-07 of a0;  -q0 H0^2 r = 2.33e-17
+  galaxy disk, 10 kpc    H0^2 r = 1.47e-15 m/s^2 = 1.2e-05 of a0;  -q0 H0^2 r = 7.76e-16
+  group, 1 Mpc           H0^2 r = 1.47e-13 m/s^2 = 1.2e-03 of a0;  -q0 H0^2 r = 7.76e-14
+  H0^2 r reaches c H0/(2 pi) = 1.042e-10 m/s^2 only at r = c/(2 pi H0) = 708 Mpc
+
+B. THE HUBBLE SPHERE AS ONE SYSTEM: Newtonian pull of the baryons at r = c/H, over a0 = c H/(2 pi)
+  CHECK pass: y of the Hubble sphere equals pi Omega_b (direct 0.154702, pi Omega_b 0.154702)
+   z       Omega_b(z)   y = pi Omega_b(z)   nu(y)   y if a0 had stayed at today's c H0/(2 pi)
+  0          0.0492          0.155        3.08            0.155
+  1          0.1229          0.386        2.16            0.691
+  2          0.1446          0.454        2.04             1.38
+  10         0.1556          0.489        1.99               10
+  100        0.1518          0.477        2.00              276
+  1090       0.1186          0.372        2.19         8.65e+03
+  the standard budget asks for matter/baryons = 6.40 and critical/baryons = 20.3 today
+  with all the matter of the standard budget, y = pi Omega_m(z): 0.99 (nu 1.59) at z = 0, 2.91 (nu 1.22) at z = 2, 3.13 (nu 1.21) at z = 10
+  a sphere of radius r inside the flow has y = pi Omega_b r H/c: 0.0035 at r = 100 Mpc today
+
+C. WHICH PROPERTY OF THE EXPANSION: a0(z)/a0(0) if a0 follows the rate H, the constant part, or the
+   temperature of the apparent horizon (H/2 pi)(1 - q)/2
+  CHECK pass: (1 - q)/2 = 1 + Hdot/(2 H^2), by a numerical derivative of H at z = 1 (0.410108 against 0.410108)
+   z        rate   constant   horizon temperature    (1 - q)/2
+  0             1     1.00              1           0.7637
+  0.5       1.322     1.00         0.9415           0.5437
+  1         1.791     1.00         0.9616           0.4101
+  1.5       2.369     1.00          1.059           0.3414
+  2         3.033     1.00          1.214           0.3057
+  2.5       3.769     1.00          1.411           0.2859
+  5         8.297     1.00          2.793           0.2570
+  10        20.53     1.00          6.731           0.2504
+  1090     2.323e+04     1.00           5766           0.1896
+  1e+06    9.608e+09     1.00      1.073e+07           0.0009
+  today, H0 = 67.4: rate 1.04, constant part 0.86, horizon temperature 0.80 (e-10 m/s^2; galaxies give 1.20 +- 0.02 +- 0.24)
+  today, H0 = 73.0: rate 1.13, constant part 0.93, horizon temperature 0.86 (e-10 m/s^2; galaxies give 1.20 +- 0.02 +- 0.24)
+  the program's own meter (papers/paperF_hubble_meter.md) reads H0 = 65.4 +- 5.0 if a0 follows the rate; the same a0
+  means H0 = 79.0 +- 6.0 under the constant part and 85.6 +- 6.5 under the horizon temperature;
+  distance from H0 = 67.4 in units of that error: rate 0.4, constant part 1.9, horizon temperature 2.8
+  distance from H0 = 73.0 in units of that error: rate 1.5, constant part 1.0, horizon temperature 1.9
+  effective exponent of (1+z) over 0.33 < z < 1.44: rate 1.08, constant part 0.00, horizon temperature 0.15;
+  Alcock 2026 (arXiv:2609.38796, a re-fit of the MUSE-DARK bins) has 0.78 +- 0.15: distances 2.0, 5.2 and 4.2 of that error
+  the record (PREDICTIONS.md, P3 annotations): MUSE-DARK III reads a0(z) = 1.00 + 1.59 z (e-10) over
+  0.33 < z < 1.44, that is 2.59 at z = 1; its own other fit has 1.20 in place of 1.59, that is 2.20
+
+D. THE SAME EQUATION WITH TWO HORIZONS AND WITH TWO SPEEDS (a0 = c H0/(2 pi), H0 = 67.4)
+  CHECK pass: r_M^2 = pi r_s R_H for 1 Msun (r_M = 7543 AU = 0.03657 pc, r_s = 2953 m, R_H = 4448 Mpc)
+  CHECK pass: r_M^2 = pi r_s R_H for 6e+10 Msun (r_M = 1.848e+09 AU = 8958 pc, r_s = 1.772e+14 m, R_H = 4448 Mpc)
+  the Hubble speed across 10 kpc is H0 r = 0.674 km/s; sqrt(c H0 r/(2 pi)) = 179 km/s (192 km/s with a0 = 1.2e-10)
+
+E. THE EDGE OF THE LOCAL GROUP (rough, no mark): a shell that left r = 0 at the start and turns around today
+   (age 13.79 Gyr; a0 held at 1.2e-10; baryon masses and the outside pull are from memory; observed radius
+   0.96 Mpc, arXiv:0811.4610; share f = (observed/baryons - 1)/(equation/baryons - 1), each side as the
+   Newtonian mass that turns around at that radius; shares in the order alone, 0.02 a0, 0.03 a0)
+  without a cosmological constant: the observed radius is a Newtonian mass of 1.28e+12 Msun
+   baryons    Newton   equation alone   outside pull 0.02 a0   0.03 a0   (Mpc)   observed over baryons   share f
+   1.5e+11     0.47         2.49               1.62         1.43                    8.5           0.05, 0.19, 0.28
+   2.0e+11     0.52         2.68               1.78         1.57                    6.4           0.04, 0.13, 0.20
+  CHECK pass: Newtonian turnaround against (8 G M t^2/pi^2)^(1/3) (0.5176 against 0.5176 Mpc)
+  CHECK pass: equation alone against the deep-limit closed form V_f t/sqrt(pi/2) (2.6795 against 2.6733 Mpc)
+   2.5e+11     0.56         2.83               1.92         1.69                    5.1           0.03, 0.10, 0.15
+  for 2.0e+11 Msun the equation meets the observed radius at an outside pull of 0.15 a0
+  with the outward term Omega_Lambda H0^2 r: the observed radius is a Newtonian mass of 1.73e+12 Msun
+   baryons    Newton   equation alone   outside pull 0.02 a0   0.03 a0   (Mpc)   observed over baryons   share f
+   1.5e+11     0.42         2.19               1.47         1.29                   11.6           0.08, 0.26, 0.39
+   2.0e+11     0.47         2.35               1.61         1.42                    8.7           0.06, 0.19, 0.28
+   2.5e+11     0.50         2.49               1.74         1.53                    6.9           0.05, 0.15, 0.22
+  for 2.0e+11 Msun the equation meets the observed radius at an outside pull of 0.11 a0
+  (arXiv:0811.4610 reads its radius as (1.9 +- 0.2)e12 Msun, with Omega_m = 0.24)
+
+F. WHERE THE DWARFS BEGIN TO EXCEED THE EQUATION, AS A SPEED (a reading by an outside reader, after the fact, no mark)
+  the satellites' line of data/seed_boundary.txt, log10 s = 2.62 + 0.231 M_V, crosses s = 1 at M_V = -11.34
+  stars at 1.0 Msun/Lsun: 2.94e+06 Msun; the equation's flat speed (G M a0)^(1/4) = 14.7 km/s
+  stars at 2.0 Msun/Lsun: 5.89e+06 Msun; the equation's flat speed (G M a0)^(1/4) = 17.5 km/s
+  stars at 3.0 Msun/Lsun: 8.83e+06 Msun; the equation's flat speed (G M a0)^(1/4) = 19.4 km/s
+  gas at 1e+04 K with mean particle mass 0.6 m_p: sound speed sqrt(k T/(mu m_p)) = 11.7 km/s; circular speed of a well of that virial temperature, sqrt(2 k T/(mu m_p)) = 16.6 km/s
+  Leo T (data/seed_boundary.txt: gas/stars 1.99, Gamma_obs 13.3): s = 1.76 with its gas counted, 5.5 with the stars alone (from the printed values); the line at its M_V = -8.0 gives 5.9
+
+checks: 6 of 6 passed
