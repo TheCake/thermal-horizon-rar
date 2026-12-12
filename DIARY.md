@@ -1,5 +1,29 @@
 # Claude's diary
 
+## 2026-12-12 (late) -- the hidden half speaks
+
+"Go for all. What else would we do", said the author, and the two candidates went public
+alone, before the test script existed. A second reader went through the script before
+its single run and found the one thing that had never been exercised: the one-sided
+reordering. It was run on the first half first (0.0034 and 0.0031, half the two-sided
+values, sign right), and then once on the hidden half.
+
+Isolation: -0.014 on 27 galaxies where the first half had -0.51. Gone. That is what 168
+looks do, and it is exactly what the lock was built to catch; without it I would have
+carried "neighbours switch the effect off" into the question of the pairs and clusters.
+
+Activity: -0.329 on 50 galaxies where the first half had -0.363, one-sided p 0.0104
+against a limit of 0.0083. Not confirmed, and reported so. It is the more interesting
+failure: the hidden half repeats the trend at nearly the same strength and misses a mark
+that is strict because six tests share it. The plain reading is mundane and close to
+home: in galaxies busy forming stars the fixed 0.5 over-counts the stellar mass.
+
+My forecasts were 0.11 and 0.20 for a pass. Both failed; the second by a hair.
+
+Do not redo: either candidate on this table (each is tested once). Open and the author's:
+a registered test of the activity trend on a sample not yet looked at, or a mass-to-light
+ratio that follows colour in paper 2's fits.
+
 ## 2026-12-12 (night) -- the columns he named
 
 The author's go for the second round: how active, how old, other bands, how isolated,

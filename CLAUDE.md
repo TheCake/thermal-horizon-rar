@@ -9,7 +9,7 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-12 19:37 UTC = 20:37 CET)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-12 19:53 UTC = 20:53 CET)
 
 - Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8),
   §9B (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions (a3d2a43, 1a235e7).
@@ -20,21 +20,21 @@ are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
   density switch, quenching times, pressure on the response side FAIL; other slot, boundary
   flavor, faint gas-holding dwarfs UNDECIDED; gas or slowness: kind AND speed enter (bears
   on paper 2 sec. 8, nothing edited).
-- **IDEA-INDEX.md**: the record by idea and property (658 rows); grep it before any new
+- **IDEA-INDEX.md**: the record by idea and property (660 rows); grep it before any new
   test; one row with every verdict (`py -X utf8 calcs/index_add.py`).
 - **THE OBJECT TABLE** (OBJECT-TABLE.md = plan + dated additions; calcs/object_table.py,
-  calcs/object_match.py; data/object_table.csv/.txt, data/object_round2.csv): 149 disks +
-  93 dwarfs, each kind halved by the SHA-256 of the name; the LOCKED half's measures are
-  NEVER computed until candidates are public (6 tests ever, p < 0.05/6; none spent).
-  ROUND 2 (12-12 evening; names via NED, HyperLEDA closed, CDS down): 168 looks on the
-  first half. LEADS: less isolated disks sit lower at equal speed (tidal index -0.51,
-  p 0.008, n 26; sign of an external-field effect AND of tidally cut halos); more active
-  disks sit lower (W3/W1 -0.36, p 0.006, n 56; read as mass-to-light); dwarfs' need does
-  not follow pericentre (n 16); shape follows nothing. e_env NOT admissible (July fits used
-  the whole sample). **TWO CANDIDATES PROPOSED TO THE AUTHOR, NONE COMMITTED: wait for his
-  choice**, then commit the candidates alone, then write the second script.
-- NEXT after his choice: the locked test; unread sample for a confirmed candidate: PROBES
-  (2209.09912). Also open: (1) Paper 1 correction draft; (2) DR4 fits (42-60 GPU-h).
+  object_match.py, object_locked.py; data/object_table.csv/.txt, object_round2.csv,
+  object_locked.txt): 149 disks + 93 dwarfs, each kind halved by the SHA-256 of the name.
+  168 looks on the first half; two candidates (author: "Go for all"), committed e93a09b
+  before the test script existed. **FIRST LOCKED TEST 12-12 19:51 UTC, both NOT CONFIRMED:**
+  (1) less isolated disks sit lower: locked -0.014 (p 0.47, n 27) against -0.51 in the
+  first half: the lead was luck; (2) more active disks sit lower (W3/W1 at equal speed):
+  locked -0.329, one-sided p 0.0104 against the limit 0.0083 (first half -0.363): a NARROW
+  MISS that repeats the trend; read as mass-to-light below the fixed 0.5 in active disks.
+  **2 of 6 locked tests spent, 4 remain. No measure of a locked object printed or stored.**
+- AUTHOR'S CALL, not started: a registered test of (2) on an unread sample (PROBES,
+  2209.09912) or as a colour-dependent mass-to-light ratio in paper 2's fits; the dial by
+  kind and speed with paper 2's full treatment; (1) Paper 1 correction draft; (2) DR4 fits.
 - TRAPS: && chains; long patches from a file. State: private/t3_prep/STATE.md. GPU idle.
 
 ## What binds (quote DR4.md, never paraphrase it from memory)
