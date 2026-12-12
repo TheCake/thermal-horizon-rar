@@ -1483,3 +1483,158 @@ the dwarf spheroidals correlate with luminosity, size and susceptibility
 to tides (McGaugh and Wolf 2010, arXiv:1003.3448).
 
 All three are intuition-grade, move no credence and fire nothing.
+
+Outcome of the eighth note (2026-12-12, 16:43 UTC by the clock; the
+note was committed at 14:45:32 UTC and pushed at 14:45:34; the M31 table
+was downloaded at 14:47:12; first runs: calcs/seed_gas_pressure.py at
+14:47:14 UTC and calcs/seed_gas.py at 14:48:08 UTC; the committed
+outputs are the runs of 16:19:47 and 14:53:08, which add blocks and
+lines marked as added, every result line of the first runs unchanged by
+comparison against their copies kept outside the repository; 7 of 7 and
+2 of 2 checks. Second computations: one written independently from the
+three tables returns every printed digit of Test B. One of Test A was
+cut off by a network failure before it reported; its scripts and the
+outputs it had written were on disk and are read here, and one of its
+scripts was run again by me: with a likelihood of its own it returns -1.3094, -1.6013 and -1.8503 for the gas-dominated
+class on the response side at zero dose, at k = 1 and at sigma = 10
+(printed -1.309, -1.601, -1.850), and by a second route, the term
+subtracted from the bulge array of the unmodified engine, +1.2032 for
+the disk-dominated class at sigma = 8 (printed +1.203); that route
+breaks where a point is held and says nothing at sigma = 10.)
+
+Test A1, gas or slowness: by the note's mark, GAS, with three
+qualifications printed beside it. Slow band (V <= 66.2 km/s): the
+disk-dominated galaxies, 10 with 48 points, median speed 52 km/s, give
+lambda = +1.500 at the upper edge of the grid (200 draws of galaxies:
+5th percentile -0.909, median +1.500); the gas-dominated ones, 19 with
+155 points, median 53 km/s, give -2.000 at the lower edge (95th
+percentile -1.801). (i) The instrument fits a0 freely for each set, and
+the slow disk-dominated set ends at a0 = 0.32e-10 m/s2, a quarter of
+the usual value (gas-dominated slow 1.46e-10). Added after the first
+run, a0 held at 1.2e-10: slow disk-dominated +0.460, a hair under the
+mark's +0.5; slow gas-dominated -2.000 at the edge. (ii) The slow
+disk-dominated set is thin: against +1.5 the value -0.5 costs 8.1 in
+-2 ln L and -2 costs 24; leaving out any one galaxy keeps the edge; of
+400 draws of the second computation 79% are at or above +0.5 and 15% at
+or below -0.5. (iii) Fast band (66.2 to 163 km/s): disk-dominated, 56
+galaxies with 919 points, median 107 km/s, -0.431 (draws -1.181, -0.481,
++0.924; a0 held -0.153); gas-dominated, 19 with 267 points, median 84
+km/s, -0.904 (draws -1.578, -0.745, +0.759; a0 held -0.976). Added: the
+45 disk-dominated galaxies faster than 163 km/s (1311 points, median 219
+km/s) give +1.500 at the upper edge (5th percentile +1.165; the same
+with a0 held). So in the same band of speed (medians 107 against 84
+km/s in the fast one) the gas-dominated galaxies read lower than the
+disk-dominated ones, by at least 2.5 to 3.5 in the slow band (both
+values sit at edges of the grid) and by 0.5 to 0.8, inside the draws,
+in the fast one; and inside the disk-dominated class the fastest
+galaxies read at least 1.7 to 1.9 above those of 66 to 163 km/s. Both
+the kind and the speed enter. New to the record.
+It bears on section 8 of paper 2, whose statement that the split
+follows the galaxy type rests on points at equal acceleration (8X), not
+on galaxies at equal speed; nothing is edited, and the bands were
+fitted with one disk factor per set and not with the paper's full
+treatment.
+
+Test A2, the pressure term on the response side: by the note's marks
+reading (b) FAILS (forecast 0.80). With a0 free, as in the note, the
+gas-dominated dial moves downward, away from zero, in both shapes:
+flat, -1.309 at zero dose, -1.445 at k = 0.5, -1.601 at k = 1, the
+lower edge of the grid from k = 1.5; exponential disk, -1.567 at
+sigma = 8 km/s, -1.850 at 10, the edge from 12. The fitted a0 of the
+class moves (1.02e-10 m/s2 at zero dose, 1.32e-10 at k = 1, 2.15e-10 at
+k = 2), as the objection taken in the note said; my expectation in the
+note that the dial would move less than in August was wrong: at k = 1
+it moves 0.29 down where August's form moved 0.14 up. The
+disk-dominated dial falls too (+0.355 at k = 2, +1.108 at sigma = 10),
+so the gap between the classes narrows in the flat shape (2.65 to 2.36
+at k = 2) and widens in the exponential one (2.96 at sigma = 10).
+Points held: 10.4% of the gas-dominated ones at k = 2,
+2.4% at sigma = 10. Added after the first run, a0 held at 1.2e-10:
+gas-dominated -1.497 at zero dose, -1.438 at k = 1, -1.192 at k = 2,
+-1.519 at sigma = 10; disk-dominated +1.262, +1.019, +0.514, +1.231.
+So the motion away belongs to the free a0; with a0 held the flat shape
+moves the gas-dominated dial the right way by 0.3 where 1.5 is needed
+and takes the disk-dominated one down by 0.75, and the exponential
+shape moves nothing. The second computation's variants at k = 1 with a0
+free: other limits for held points -1.473 and -1.756; without the 13
+held points -1.344; without the 41 points whose term exceeds half the
+Newtonian pull -1.221. In no variant does the gas-dominated dial come
+near 0. On the pull side the August curves are reproduced to 0.002 at
+every dose. The noise of the gas, in the one form computed here, does
+not account for the August anomaly; with 8Y and 9C a pressure term with
+one sigma for all galaxies has now failed at catalogue grade on both
+sides of the boost. A pointer printed by the second computation and not
+examined here: every fit of the whole gas-dominated class sits at the
+upper bound of the disk factor (2.5).
+
+Test B, the faint dwarfs that hold gas: by the note's marks UNDECIDED
+(forecast 0.70). Eight dwarfs in the test; 5 at the equation with the
+gas counted (Leo T 1.76, Antlia B 2.38, LGS 3 2.81 with a range from 0
+to 11.9, Aquarius 0.46, the Pegasus irregular 1.18), 3 not (Phoenix
+4.84 above; Leo A 0.16 and the Sagittarius irregular 0.18 below); with
+the stars alone all 8 are on the gas-free satellites' line (line added
+after the first run); decisive 3, of which the equation only 0, the line
+only 2 (Leo A, the Sagittarius irregular), both 1 (Pegasus). Medians:
+s_all 1.47, s_stars 2.54, the line at their M_V 1.89, 1 + gas/stars
+1.91. Without a mark, the gas-free dwarfs of the same range of M_V
+farther than 300 kpc from both large galaxies: Cetus 0.98, Tucana 1.38,
+Andromeda XVIII 13.5, Perseus I 0.54 (range 0 to 4.6), Andromeda XXVIII
+1.44 (0.16 to 4.0); median 1.38; four of the five reach the equation
+within their ranges with the stars alone. Points of the second
+computation, taken: the verdict was nearly fixed in advance (seven of
+the eight dwarfs were in yesterday's output, only LGS 3 is new, and the
+share at the equation could only be 4 or 5 of 8); the note's list of
+values already seen omits the Sagittarius irregular (0.18 in
+data/seed_boundary.txt); an HI upper limit counts as no gas, and all
+five gas-free dwarfs have limits only, of which three (0.10, 0.35 and
+0.15 of the stars; lines added after the first run) reach the limit of
+the test; Leo T,
+LGS 3 and Phoenix miss the factor of 2 of DECISIVE by less than 1%;
+1 + gas/stars is exact only at low acceleration; UGC 4879 (gas at 0.08
+of its stars, M_V = -12.2) falls in neither list.
+
+Reading. (1) The comparison at equal luminosity does not support this
+morning's lead, and does not refute it. Counting the gas does not raise
+the number of dwarfs at the equation: by the same rule 5 of 8 are there
+with the stars alone as well (Leo T comes in when its gas is counted,
+the Sagittarius irregular drops below). With the stars alone all 8 are
+compatible with the gas-free satellites' line, the Pegasus irregular by
+0.02. The isolated gas-free dwarfs of the same luminosities have a
+median of 1.38, but four of the five also reach the satellites' line
+within their ranges, so these data separate neither the gas-holding
+from the gas-free nor the isolated from the satellites. Eridanus II
+(21, fainter than the range) and Andromeda XVIII are far above the
+equation in isolation, and Julio et al. 2025 find their 12 dwarfs above
+the relation without strong tides, with simulated dwarfs in a substance
+behaving alike. (2) Of the three decisive dwarfs two, Leo A and the
+Sagittarius irregular, show less than the equation gives for their
+baryons, the sign of the August anomaly, and the third, Pegasus, sits
+at 1.18; a dispersion misreads a rotating dwarf in that direction, so
+this is a pointer and no more. (3) Two outside readers, their numbers
+from memory and none used. For the August anomaly one, asked to attack,
+puts 0.60 on the gas not being a cold circular tracer (measurement and
+lack of equilibrium), 0.12 on reading (b), 0.08 on (c), 0.01 on entropy;
+the other, asked blind, puts 0.30 on thick-disk projection, 0.25 on a
+pressure term with a measured radial profile, 0.18 on flows blown by
+supernovae, 0.07 on (c), 0.03 on (b), and arrived at (b) and (c) on its
+own. The first asked for the comparison at equal speed, which is A1.
+For the faint dwarfs both put a substance first (0.32, 0.48) and an
+external field second (0.24 each, tides included in the second
+reader's figure); lost gas with memory gets 0.12 from the first. The
+second names a test the data of today cannot make: if isolated
+gas-free dwarfs sit near 1 once binaries are cleaned from their
+dispersions, and only satellites follow the line, that "would count
+decisively against dark halos".
+
+What the outcome leaves. A pressure term with one sigma does not
+explain the gas-dominated anomaly on either side of the boost. In the
+same band of speed the gas-dominated galaxies read lower than the
+disk-dominated ones, clearly in the slow band on ten galaxies for
+comparison and within the noise in the fast band; and the fastest
+disk-dominated galaxies stand apart from those of 66 to 163 km/s. The
+faint dwarfs neither show nor exclude that the gas is the variable:
+eight objects with these errors cannot. Next, each with a plan of its
+own: the
+isolated gas-free dwarfs with cleaned dispersions; the dial by kind and
+speed band with paper 2's full treatment, if the author wants it for
+section 8. Moves no credence.

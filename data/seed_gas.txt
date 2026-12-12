@@ -1,0 +1,59 @@
+seed_gas.py, run 2026-12-12 14:53:08 UTC
+the numbers of the note and the faint dwarfs that hold gas; PAPER4-SEED.md Part B Addendum 4, eighth dated note; intuition-grade
+
+N  ARITHMETIC OF THE NOTE (no table)
+  horizon temperature of a0, hbar a0 / (2 pi c k): 4.87e-31 K; gas at 1e4 K is hotter by a factor 2.1e+34
+  a pressure term p = epsilon g_N: change of g_obs/g_N on the pull side (-epsilon) and on the response side
+      y   epsilon   pull side   response side   ratio   1/(2 sqrt y) + 1/2
+    0.01    0.1     -0.10        -0.56          5.6        5.5
+    0.01    0.3     -0.30        -1.79          6.0        5.5
+    0.01    0.5     -0.50        -3.18          6.4        5.5
+    0.03    0.1     -0.10        -0.35          3.5        3.4
+    0.03    0.3     -0.30        -1.10          3.7        3.4
+    0.03    0.5     -0.50        -1.95          3.9        3.4
+    0.10    0.1     -0.10        -0.22          2.2        2.1
+    0.10    0.3     -0.30        -0.68          2.3        2.1
+    0.10    0.5     -0.50        -1.19          2.4        2.1
+  CHECK pass: first-order weight d(nu g)/dg against 1/(2 sqrt y) + 1/2 (largest relative difference 0.019 at y = 0.01 to 0.1)
+  epsilon per unit k, (sigma/V_N)^2: sigma 8 V_N 15: 0.28, sigma 8 V_N 20: 0.16, sigma 8 V_N 30: 0.07, sigma 10 V_N 15: 0.44, sigma 10 V_N 20: 0.25, sigma 10 V_N 30: 0.11
+  turbulent accelerations sigma^2/L, 10 km/s at 100 pc with sigma ~ L^(1/3):
+    L =   1000 pc: sigma 21.54 km/s, 0.13 a0
+    L =    100 pc: sigma 10.00 km/s, 0.27 a0
+    L =     10 pc: sigma  4.64 km/s, 0.58 a0
+    L =      1 pc: sigma  2.15 km/s, 1.25 a0
+  the pressure term of an exponential disk, sigma = 10 km/s, R_g = 6.2 kpc: 0.0044 a0
+
+B  THE FAINT DWARFS THAT HOLD GAS
+  dwarf_mw.csv: 46 dwarfs with a dispersion
+  dwarf_local_field.csv: 13 dwarfs with a dispersion
+  dwarf_m31.csv: 34 dwarfs with a dispersion
+  CHECK pass: Leo T as in the earlier outputs (1.76 with gas, 5.5 stars alone) (1.76, 5.55)
+  dwarfs that hold gas (1.33 M_HI at least 0.1 of the stars) with a dispersion and its error: 13; fainter than M_V = -12.5: 8
+  key                 M_V   gas/stars  d_MW  d_M31 |  s_all (range)        | s_stars (range)       line  1+gas | reading
+  lmc                 -18.1    0.20      49    803 |   0.00 ( 0.00 to  0.00) |   0.00 ( 0.00 to  0.00)  0.03   1.20 | neither, DECISIVE  [brighter than the limit, not in the test]
+  smc                 -16.8    0.67      60    803 |   0.04 ( 0.02 to  0.06) |   0.35 ( 0.31 to  0.39)  0.06   1.67 | neither, DECISIVE  [brighter than the limit, not in the test]
+  ngc_6822            -15.7    0.83     563    951 |   0.37 ( 0.28 to  0.47) |   0.83 ( 0.65 to  1.03)  0.10   1.83 | neither, DECISIVE  [brighter than the limit, not in the test]
+  ic_1613             -15.1    0.43     734    511 |   0.01 ( 0.00 to  0.02) |   0.03 ( 0.02 to  0.06)  0.13   1.43 | neither, DECISIVE  [brighter than the limit, not in the test]
+  wlm                 -14.4    0.95     989    870 |   0.34 ( 0.16 to  0.57) |   0.87 ( 0.48 to  1.37)  0.20   1.95 | neither, DECISIVE  [brighter than the limit, not in the test]
+  pegasus_dirr        -12.1    0.60     888    457 |   1.18 ( 0.76 to  1.70) |   1.97 ( 1.28 to  2.80)  0.65   1.60 | equation and line, DECISIVE
+  leo_a               -12.1    1.22     803   1195 |   0.16 ( 0.10 to  0.24) |   0.50 ( 0.34 to  0.69)  0.66   2.22 | line only, DECISIVE
+  sagittarius_dirr    -11.8    1.64    1189   1461 |   0.18 ( 0.06 to  0.36) |   0.79 ( 0.37 to  1.36)  0.79   2.64 | line only, DECISIVE
+  aquarius_1          -10.5    1.75     981   1105 |   0.46 ( 0.16 to  0.93) |   1.47 ( 0.55 to  2.83)  1.59   2.75 | equation and line
+  phoenix_1            -9.9    0.10     409    859 |   4.84 ( 3.46 to  6.44) |   5.36 ( 3.84 to  7.13)  2.19   1.10 | line only
+  antlia_b             -9.8    0.29    1350   2014 |   2.38 ( 0.89 to  4.58) |   3.12 ( 1.18 to  5.98)  2.28   1.29 | equation and line
+  lgs_3                -9.6    0.26     609    292 |   2.81 ( 0.00 to 11.91) |   3.57 ( 0.00 to 15.08)  2.51   1.26 | equation and line
+  leo_t                -8.0    1.99     418    982 |   1.76 ( 0.79 to  3.12) |   5.55 ( 2.54 to  9.71)  5.98   2.99 | equation and line
+  in the test: 8; at the equation with gas counted: 5; decisive: 3, of which equation only 0, line only 2
+  on the line with the stars alone: 8 of 8 (line added after the first run)
+  medians in the test: s_all 1.47, s_stars 2.54, line at their M_V 1.89, 1 + gas/stars 1.91
+  VERDICT B: UNDECIDED; forecasts of the note: UNDECIDED 0.70, PRESENT BARYONS 0.10, GAS-BLIND 0.20
+
+  without a mark: gas-free dwarfs (below the gas limit) in the same range of M_V, farther than 300 kpc from both large galaxies
+  cetus_1             -11.2    0.00     756    677 | s_stars   0.98 ( 0.55 to  1.52), line  1.08; HI is an upper limit that allows gas/stars up to 0.00 (added after the first run)
+  tucana_1             -9.5    0.00     883   1350 | s_stars   1.38 ( 0.36 to  3.05), line  2.61; HI is an upper limit that allows gas/stars up to 0.10 (added after the first run)
+  andromeda_18         -9.2    0.00    1183    427 | s_stars  13.51 ( 8.34 to 19.91), line  3.19; HI is an upper limit that allows gas/stars up to 0.35 (added after the first run)
+  perseus_1            -8.9    0.00     711    340 | s_stars   0.54 ( 0.00 to  4.64), line  3.72; HI is an upper limit that allows gas/stars up to 0.15 (added after the first run)
+  andromeda_28         -8.5    0.00     745    368 | s_stars   1.44 ( 0.16 to  4.00), line  4.51; HI is an upper limit that allows gas/stars up to 0.07 (added after the first run)
+  5 such dwarfs, median s_stars 1.38; the gas-holding dwarfs of the test: median s_stars 2.54, median s_all 1.47
+
+checks: 2 of 2 passed

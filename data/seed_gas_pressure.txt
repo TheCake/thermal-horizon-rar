@@ -1,0 +1,70 @@
+
+seed_gas_pressure.py, run 2026-12-12 16:19:47 UTC
+gas or slowness, and the pressure term on the response side; PAPER4-SEED.md Part B Addendum 4, eighth dated note; intuition-grade
+sample 149 galaxies: 38 gas-dominated (GD), 111 disk-dominated (DD); dial lambda, c1 = lambda/2
+  CHECK pass: zero dose, gas-dominated, as in August (-1.309) (-1.309)
+
+A1  GAS OR SLOWNESS: the disk-dominated galaxies in the speed bands of the gas-dominated ones
+  bands: slow V <= 66.2 km/s, fast up to 163 km/s; 45 disk-dominated galaxies are faster and are in neither band
+  gas-dominated, slow: 19 galaxies, 155 points, median speed 53 km/s, median gas share 1.00
+    lambda = -2.000  at the lower edge; 200 draws of galaxies: 5th -2.000, median -2.000, 95th -1.801
+  gas-dominated, fast: 19 galaxies, 267 points, median speed 84 km/s, median gas share 0.75
+    lambda = -0.904; 200 draws of galaxies: 5th -1.578, median -0.745, 95th +0.759
+  disk-dominated, slow: 10 galaxies, 48 points, median speed 52 km/s, median gas share 0.00
+    lambda = +1.500  at the upper edge; 200 draws of galaxies: 5th -0.909, median +1.500, 95th +1.500
+  disk-dominated, fast: 56 galaxies, 919 points, median speed 107 km/s, median gas share 0.00
+    lambda = -0.431; 200 draws of galaxies: 5th -1.181, median -0.481, 95th +0.924
+  CHECK pass: the gas-dominated halves as in August (-2.000 at the edge, -0.904) (-2.000, -0.904)
+  VERDICT A1: GAS; forecasts of the note: SLOWNESS 0.35, GAS 0.25, UNDECIDED 0.40
+
+A2  THE PRESSURE TERM ON THE PULL SIDE (August) AND ON THE RESPONSE SIDE (new)
+  CHECK pass: R_g as in 9C (10th, 50th, 90th percentile 2.1, 6.2, 23.0 kpc) (2.1, 6.2, 23.0)
+  CHECK pass: the new likelihood with a zero term equals the old one (12 probes, largest difference 0.0e+00)
+  CHECK pass: zero dose, disk-dominated, as in August (+1.337) (+1.337)
+  flat shape, p = k sigma^2/R, sigma = 10 km/s
+         k  pull side: GD      DD   | response side: GD      DD     gap   | log a0 GD, DD (response) | held GD, DD
+       0.0  -1.309  +1.337        | -1.309  +1.337  +2.647 | -9.992, -9.934          | 0.000, 0.000
+       0.5  -1.236  +1.287        | -1.445  +0.927  +2.372 | -9.931, -9.927          | 0.007, 0.000
+       1.0  -1.169  +1.245        | -1.601  +0.961  +2.563 | -9.879, -9.908          | 0.031, 0.000
+       1.5  -1.106  +1.209        | -2.000* +0.718  +2.718 | -9.760, -9.893          | 0.066, 0.001
+       2.0  -1.040  +1.177        | -2.000* +0.355  +2.355 | -9.668, -9.865          | 0.104, 0.003
+       3.0  -0.925  +1.123        | -2.000* +0.048  +2.048 | -9.561, -9.845          | 0.152, 0.009
+    (* at an edge of the grid of lambda; log a0 at the grid point nearest to the dial)
+  CHECK pass: the August curve in the usual form is reproduced, flat shape (to 0.002 at every k, DD at k = 0 and 2)
+  exponential disk, p = sigma^2/R_g, R_g half the largest radius
+     sigma  pull side: GD      DD   | response side: GD      DD     gap   | log a0 GD, DD (response) | held GD, DD
+       0.0  -1.309  +1.337        | -1.309  +1.337  +2.647 | -9.992, -9.934          | 0.000, 0.000
+       8.0  -1.324  +1.285        | -1.567  +1.203  +2.770 | -9.903, -9.908          | 0.007, 0.000
+      10.0  -1.334  +1.258        | -1.850  +1.108  +2.958 | -9.827, -9.879          | 0.024, 0.000
+      12.0  -1.346  +1.227        | -2.000* +0.893  +2.893 | -9.733, -9.869          | 0.050, 0.001
+      15.0  -1.371  +1.174        | -2.000* +0.559  +2.559 | -9.622, -9.834          | 0.114, 0.002
+    (* at an edge of the grid of lambda; log a0 at the grid point nearest to the dial)
+  CHECK pass: the August curve in the usual form is reproduced, exponential shape (to 0.002 at every sigma, DD at 0 and 10)
+  halves and bootstrap on the response side (no mark)
+    flat, k = 2: gas-dominated slow -1.672, fast -1.404; 100 draws of the class: 5th -2.000, median -2.000, 95th -1.070
+    exponential, sigma = 10: gas-dominated slow -2.000  at the lower edge, fast -1.096; 100 draws of the class: 5th -2.000, median -2.000, 95th -1.086
+  marks: flat shape OUT OF REACH (lambda_GD -2.000 at k = 2, -2.000 at k = 3); exponential shape at sigma = 10 OUT OF REACH (-1.850)
+  VERDICT A2: reading (b) FAILS; forecasts of the note: ALIVE 0.05, UNDECIDED 0.15, FAILS 0.80
+
+ADDED AFTER THE FIRST RUN (no mark): the disk-dominated galaxies faster than the fast band
+  disk-dominated, V > 163 km/s: 45 galaxies, 1311 points, median speed 219 km/s, median gas share 0.00
+    lambda = +1.500  at the upper edge; 200 draws of galaxies: 5th +1.165, median +1.500, 95th +1.500
+
+ADDED AFTER THE FIRST RUN (no mark), on a diagnostic of the second computation: the instrument fits a0
+freely for each set; the same dials with a0 held at 1.2e-10 m/s2
+    set                           a0 free: lambda, fitted a0 (1e-10 m/s2) | a0 held: lambda
+    gas-dominated, all            -1.309    1.02                         | -1.497 
+    disk-dominated, all           +1.337    1.16                         | +1.262 
+    gas-dominated, slow           -2.000*   1.46                         | -2.000*
+    disk-dominated, slow          +1.500*   0.32                         | +0.460 
+    gas-dominated, 66 to 163      -0.904    1.05                         | -0.976 
+    disk-dominated, 66 to 163     -0.431    1.41                         | -0.153 
+    disk-dominated, above 163     +1.500*   1.11                         | +1.500*
+  the response side with a0 held at 1.2e-10 m/s2: lambda of the gas-dominated, of the disk-dominated class
+    zero dose                -1.497  +1.262 
+    flat, k = 1              -1.438  +1.019 
+    flat, k = 2              -1.192  +0.514 
+    exponential, sigma = 10  -1.519  +1.231 
+    (* at an edge of the grid of lambda)
+
+checks: 7 of 7 passed
