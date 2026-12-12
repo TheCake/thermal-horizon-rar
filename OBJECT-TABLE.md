@@ -339,3 +339,31 @@ candidate 2 at about -0.34, so a failure does not show that the trend is absent.
 Forecast, from the sizes and from how often a first-half lead of this strength is
 real: candidate 1 CONFIRMED 0.11, candidate 2 CONFIRMED 0.20. This spends two of the
 six tests; four remain. Moves no credence either way.
+
+2026-12-12, outcome of the first locked test (single run 19:51:41 UTC; the
+candidates were committed at 19:49:39 UTC and pushed at 19:49:41, before
+calcs/object_locked.py was written; a second reader read the script before the run,
+and on that reading the one-sided reordering was first run on the first half, where
+it gives 0.0034 and 0.0031, about half the two-sided values printed there; 6 of 6
+checks; both candidates draw in turn from the one generator of seed 1214).
+
+Candidate 1, the level against the tidal index at fixed V: locked half, 27 galaxies,
+rank correlation -0.014, one-sided p 0.47: NOT CONFIRMED. The first half had -0.512.
+The trend is absent in the locked half; the first-half value was, for the most part,
+the luck of 168 looks.
+
+Candidate 2, the level against the W3 over W1 flux at fixed V: locked half, 50
+galaxies, rank correlation -0.329, one-sided p 0.0104 against the limit of 0.00833:
+NOT CONFIRMED, by a narrow margin. The first half had -0.363: the locked half repeats
+the trend at nearly the same strength and misses the mark set for it.
+
+By section 7 neither is confirmed; no test on an unread sample follows from this
+file and no statement about the clusters and the pairs is due. Two of the six tests
+are spent, four remain. Outside the rules, said once: candidate 2 failed a mark that
+is strict because six tests share one error budget; taken alone, its locked-half p of
+0.010 is evidence at about the one-in-a-hundred level that more active disks sit
+lower at equal speed, which is what a mass-to-light ratio at 3.6 micron below the
+fixed 0.5 in active galaxies would give. Whether that is worth a registered test of
+its own (on PROBES, or as a colour-dependent mass-to-light ratio in the fits of paper
+2) is the author's decision. The forecasts for CONFIRMED were 0.11 and 0.20. Moves no
+credence.

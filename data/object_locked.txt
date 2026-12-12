@@ -1,0 +1,15 @@
+
+object_locked.py, run 2026-12-12 19:51:41 UTC
+the first locked test of the object table; candidates and rules: OBJECT-TABLE.md; moves no credence
+
+  CHECK pass: the function on the first half gives the printed value for candidate 1 (theta1: -0.512 against -0.512, 26 galaxies)
+  CHECK pass: the one-sided p on the first half is about half the two-sided p printed there (0.0034 against 0.0083)
+  CHECK pass: the function on the first half gives the printed value for candidate 2 (log_w3_w1: -0.363 against -0.363, 56 galaxies)
+  CHECK pass: the one-sided p on the first half is about half the two-sided p printed there (0.0031 against 0.0060)
+  CHECK pass: the locked disks that carry theta1 are those of the table's count (27 against 27)
+  CHECK pass: the locked disks that carry log_w3_w1 are those of the table's count (50 against 50)
+
+CANDIDATE 1: disks, the level against theta1, falling, V held fixed; locked half, 27 galaxies: rank correlation -0.014, one-sided p 0.4738 (limit 0.00833): NOT CONFIRMED; first half -0.512
+CANDIDATE 2: disks, the level against log_w3_w1, falling, V held fixed; locked half, 50 galaxies: rank correlation -0.329, one-sided p 0.0104 (limit 0.00833): NOT CONFIRMED; first half -0.363
+
+tests spent on the locked half: 2 of 6
