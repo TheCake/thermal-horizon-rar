@@ -1,5 +1,33 @@
 # Claude's diary
 
+## 2026-12-12 (night) -- the columns he named
+
+The author's go for the second round: how active, how old, other bands, how isolated,
+and the dwarfs' orbits. Rules public before any matching. Then the door was shut:
+HyperLEDA answers only inside its institute now, and the CDS was down again. A change
+of route went public before any further matching (NED for names and positions, the
+corrected B magnitude from the z0MGS table itself, B-V dropped). NED resolved all 149.
+
+Before looking I had the matching code read by a fresh pair of eyes: no bug, two small
+departures from the letter, every column recomputed for ten objects. Then 52 looks.
+
+Two things stand out on the first half, both in the level and both at equal speed. The
+less isolated a disk, the lower it sits (tidal index -0.51, 26 galaxies; the field of
+the surroundings agrees). That is the sign of an external field at work, which Chae and
+colleagues report in this very sample, and equally the sign of halos cut back by tides:
+field against tide, two columns we now hold side by side. And the more active a disk,
+the lower it sits (W3 over W1, -0.36): most simply a mass-to-light ratio that is not
+0.5 in active galaxies, which would touch our own papers' fixed choice.
+
+The index earned its keep twice more: the field of the surroundings cannot be a
+candidate, because July's fits used it on the whole sample (and an ordering claim
+there was withdrawn), while the tidal indices were never read against the sky.
+
+The dwarfs' need does not follow the pericentre, sixteen objects. The shape follows
+nothing. No candidate committed: the choice is the author's, as promised.
+
+Do not redo: HyperLEDA and SIMBAD queries (closed, down); the matching (cached).
+
 ## 2026-12-12 (evening) -- an index by idea, and the author's table
 
 The author asked whether my index is good enough to stop us repeating work, and proposed

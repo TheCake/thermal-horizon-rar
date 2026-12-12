@@ -9,32 +9,32 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-12 18:09 UTC = 19:09 CET)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-12 19:37 UTC = 20:37 CET)
 
 - Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8),
   §9B (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions (a3d2a43, 1a235e7).
 - **Test 3 STOPPED (lost pairs 5.27% > 5%): contributes 0, never restarted, Test 4 not run.**
   DESCRIPTIVE READ (14,070 pairs): **no letter; 35 and 8 do not move.** Paper 1 (4QD, 8c5834c):
   fits barely move; ratio 1.060 not 1.078; fast pairs 13 -> 5. PAPERS: AUTHOR'S DECISION.
-- **SEED CHECKS 12-11/12** (PAPER4-SEED.md Part B Addendum 4, eight notes; NO credence
-  moves): host pull FAILS; density switch FAILS; other slot UNDECIDED; quenching times FAIL;
-  boundary flavor UNDECIDED; the expansion: only the horizon can carry it; THE GAS (958c31b):
-  pressure on the response side FAILS; gas or slowness: kind AND speed enter (bears on paper
-  2 sec. 8, nothing edited); faint gas-holding dwarfs UNDECIDED.
-- **IDEA-INDEX.md** (12-12 evening): the record by idea and property, 654 rows; grep it
-  before any new test; one row with every verdict (`py -X utf8 calcs/index_add.py`).
-- **THE OBJECT TABLE** (author's plan; OBJECT-TABLE.md, plan 0592751 public before the
-  table; calcs/object_table.py -> data/object_table.csv and .txt): 149 disks + 93 dwarfs,
-  each kind halved by the SHA-256 of the name; the LOCKED half's measures are never computed
-  until candidates are public (6 tests ever, p < 0.05/6). FIRST LOOK, first half: 116 looks,
-  no clean new pattern; the strongest are built in (level against luminosity at fixed speed
-  -0.73; 13 pairs marked MECHANICAL) or known tangles; weak leads: lower-quality disks sit
-  lower (p 0.003); dwarfs near M31 need more at equal luminosity (p 0.010); the per-galaxy
-  slope does not show the gas-dominated anomaly (+0.09, p 0.21). NO candidate, no locked test.
-- NEXT, none started: (0) round 2 of the table, a dated addition per catalogue BEFORE its
-  download: z0MGS (1910.13470; star formation, six bands, key PGC), angular size, isolation
-  (data/karachentsev_ungc.csv), orbits (Pace+2022, Zenodo 6533295); then candidates. Unread
-  sample for later: PROBES (2209.09912). (1) Paper 1 correction draft; (2) DR4 fits.
+- **SEED CHECKS 12-11/12** (PAPER4-SEED.md Part B Addendum 4; NO credence moves): host pull,
+  density switch, quenching times, pressure on the response side FAIL; other slot, boundary
+  flavor, faint gas-holding dwarfs UNDECIDED; gas or slowness: kind AND speed enter (bears
+  on paper 2 sec. 8, nothing edited).
+- **IDEA-INDEX.md**: the record by idea and property (658 rows); grep it before any new
+  test; one row with every verdict (`py -X utf8 calcs/index_add.py`).
+- **THE OBJECT TABLE** (OBJECT-TABLE.md = plan + dated additions; calcs/object_table.py,
+  calcs/object_match.py; data/object_table.csv/.txt, data/object_round2.csv): 149 disks +
+  93 dwarfs, each kind halved by the SHA-256 of the name; the LOCKED half's measures are
+  NEVER computed until candidates are public (6 tests ever, p < 0.05/6; none spent).
+  ROUND 2 (12-12 evening; names via NED, HyperLEDA closed, CDS down): 168 looks on the
+  first half. LEADS: less isolated disks sit lower at equal speed (tidal index -0.51,
+  p 0.008, n 26; sign of an external-field effect AND of tidally cut halos); more active
+  disks sit lower (W3/W1 -0.36, p 0.006, n 56; read as mass-to-light); dwarfs' need does
+  not follow pericentre (n 16); shape follows nothing. e_env NOT admissible (July fits used
+  the whole sample). **TWO CANDIDATES PROPOSED TO THE AUTHOR, NONE COMMITTED: wait for his
+  choice**, then commit the candidates alone, then write the second script.
+- NEXT after his choice: the locked test; unread sample for a confirmed candidate: PROBES
+  (2209.09912). Also open: (1) Paper 1 correction draft; (2) DR4 fits (42-60 GPU-h).
 - TRAPS: && chains; long patches from a file. State: private/t3_prep/STATE.md. GPU idle.
 
 ## What binds (quote DR4.md, never paraphrase it from memory)
