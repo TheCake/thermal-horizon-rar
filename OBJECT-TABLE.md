@@ -1,0 +1,172 @@
+# The object table: plan, written before the table is built
+
+2026-12-12. The author's proposal of this evening: collect clean objects in as many
+described states as possible (gas-rich, isolated, fast, slow, bright, faint, bright in
+different bands, active, old), look at what the odd ones share, see which reading could
+fit, and then see whether the rest of the data fits that. This file fixes how that is
+done before any of it is done. Later changes are dated additions at its end. Nothing
+here moves a credence; a result that survives section 7 becomes the reason for a
+registered test.
+
+Terms. g_N is the Newtonian pull of the visible matter at a point of a galaxy and g_obs
+the pull that the measured speed implies. The equation is g_obs = g_N nu(y) with
+y = g_N/a0, nu(y) = 1/(1 - exp(-sqrt y)) and a0 = 1.2e-10 m/s2; "the effect" is the
+excess of g_obs over g_N. For a dwarf, s is the a0 it would need, in units of a0, for
+the equation to give its measured velocity dispersion. SPARC (Lelli, McGaugh and
+Schombert 2016) is a set of 175 nearby disk galaxies with rotation curves and mass
+models; the Local Volume Database (Pace 2024) is a compilation of the dwarf galaxies of
+the Local Group and beyond. Stage codes such as 8Y are entries of LOG.md.
+
+## 1. Why a table
+
+Since 2026-12-11 seven properties were tested one at a time (pull of the host, density,
+the epoch of quenching, isolation, the expansion, pressure of the gas, gas content), and
+nearly every one turned out to be tangled with luminosity or with rotation speed. One
+table with every object and every property shows the tangles first. It also shows where
+a corner of the data holds too few objects for any test to decide.
+
+## 2. The objects
+
+Two kinds enter the table. They are measured with different methods, and a difference
+between kinds can be a difference between methods; no statistic of section 6 mixes them.
+
+- DISKS: the 149 SPARC galaxies used in paper 2: of the 175, those with an inclination
+  of at least 30 degrees and quality flag 1 or 2 that keep at least one point with a
+  velocity error of at most 10%. Loaded by executing the lines of
+  calcs/stage8y_pressure.py up to its checks, as calcs/seed_gas_pressure.py does.
+  Method: rotation of gas (HI and H-alpha).
+- DWARFS: every row of the three tables of the Local Volume Database already on disk
+  (Milky Way, field, M31, in that order) that has a stellar velocity dispersion with an
+  error and is not an upper limit, with the expressions of calcs/seed_boundary.py. A
+  dwarf is identified by the database's own "key" column; one that appears in more than
+  one table is taken from the first. Method: velocity dispersion of stars along the
+  line of sight.
+
+Not in the table, and kept as fixed facts that any reading taken from the table must
+also meet: the 15 loose outer globular clusters of the host-pull check of 2026-12-11
+(they show none of the effect; fifteen objects cannot be halved usefully), and the wide
+pairs of stars (14,070 in Gaia DR4; at most 0.20 of the effect; already sliced by
+brightness, distance and image quality on 2026-12-11).
+
+## 3. The columns of the first round (data already on disk)
+
+For every object: name, kind, method, half (section 4).
+
+DISKS, properties: Hubble type; distance, and whether it comes from the Hubble flow or
+from another method; inclination; luminosity at 3.6 micron; effective radius and
+effective surface brightness; disk scale length and central surface brightness; HI mass;
+HI radius; rotation speed V (Vflat of the catalogue, else the largest observed speed, as
+in stage 8Y); quality flag; gas share (the fraction of points at which the gas gives
+more of the Newtonian pull than the stars); gas-dominated or not (that share at least
+one half); gas-to-star mass ratio (1.33 M_HI over 0.5 L[3.6]); whether a bulge is
+present; number of points; median of log10 y; range of log10 y; last radius in units of
+the disk scale length.
+
+DISKS, how odd (computed for the first half only, section 4), with mass-to-light ratios
+0.5 (disk) and 0.7 (bulge): at each point r = log10 g_obs - log10 [g_N nu(y)].
+LEVEL = the median of r over the galaxy's points. SHAPE = the slope of r against
+log10 y by unweighted least squares, for galaxies with at least 5 points spanning at
+least 0.5 in log10 y; no shape otherwise. The level carries the errors of distance,
+inclination and mass-to-light ratio of each galaxy; the shape is the per-galaxy
+counterpart of the coefficient of paper 2 (a negative shape is less pull at the higher
+accelerations of the galaxy than the equation gives). Expected size of the gas-dominated
+anomaly in this measure: a shape near -0.1 per dex, about the error of one galaxy.
+
+DWARFS, properties: absolute magnitude M_V; half-light radius; ellipticity; surface
+brightness within the half-light radius; metallicity; gas-to-star ratio (1.33 M_HI over
+the stellar mass at 2 Msun/Lsun; an HI upper limit counts as no gas) and whether HI is
+detected; distance from the Milky Way and from M31, and the smaller of the two; host;
+in the Milky Way table or not; isolated (farther than 300 kpc from both) or not.
+
+DWARFS, how odd (first half only): log10 s with the stars alone, and log10 s with the
+gas counted, each with the range that the error of the dispersion gives. Only the
+central value enters a statistic. A dwarf that needs no boost at all has no logarithm;
+in every statistic it takes the lowest value, tied with the others of its kind.
+
+MECHANICAL pairs. Some properties are ingredients of a measure, so a correlation
+between them is built in and says nothing: for the disks, the shape against the median
+and the range of log10 y; for the dwarfs, s against M_V, the half-light radius and the
+surface brightness, and s with the gas counted against the gas-to-star ratio. These
+looks are printed, marked, and cannot become candidates.
+
+## 4. The two halves
+
+Inside each kind the objects are ordered by the SHA-256 digest of the text
+"kind:name" (kind is "disk" or "dwarf"; name is the galaxy name of the SPARC file or
+the key of the database, in lower case) and are assigned alternately: the first to the
+FIRST half, the second to the LOCKED half, and so on. No property enters the
+assignment. The script prints the balance of the two halves in every property of
+section 3 (medians and counts only; properties, never measures of oddness).
+
+The measures of oddness of the locked half are not computed by the table script. They
+are computed by a second script that is written and run only after the candidates of
+section 7 are public. That script prints the statistic of each named candidate and
+nothing else: no value of a measure of a locked object is printed or written to disk
+until the sixth test is spent or the table is declared closed in a dated addition.
+
+## 5. What the lock protects, and what it does not
+
+The lock is a rule of procedure, not a wall: the points of every rotation curve and the
+dispersions of every dwarf are on disk, and all of these objects have been looked at
+before, the disks since July, the dwarfs since 2026-12-11. It protects against one
+thing, patterns found from now on by looking at many columns. It gives no fresh
+confirmation of what was found on the whole sample, listed here as KNOWN, and a
+candidate that repeats one of these is not admitted: gas-dominated disks prefer a
+different curve shape than disk-dominated ones (paper 2, section 8); the shape also
+depends on rotation speed (2026-12-12); a switch on mean density fails in the disks
+(2026-12-11); the need of the dwarfs rises toward faint luminosity; the need of the
+dwarfs against the pull of the host, against the epoch of quenching and against
+isolation (2026-12-11: fails, fails, undecided); the dwarfs that hold gas against
+those that do not (2026-12-12: undecided). For columns matched in from outside in later
+rounds (section 8) the lock is partly blind: nobody here has seen how the oddness runs
+with them, but star formation and colour follow gas content and luminosity, which are
+known here, and published scans of the level against galaxy properties exist (Lelli et
+al. 2017, arXiv:1610.08981; Stiskalek and Desmond 2023, arXiv:2305.19978; both report
+that the departures from the relation do not follow other galaxy properties).
+
+## 6. Looking at the first half
+
+The fixed family of looks: inside each kind, each measure of oddness against each
+numeric property, by Spearman's rank correlation; and the same with the control held
+fixed, the control being V for the disks and M_V for the dwarfs: the ranks of the
+property and of the measure are each replaced by their residuals from an unweighted
+least-squares line on the ranks of the control, and the two sets of residuals are
+correlated. Properties that are not numbers are two-valued (distance from the Hubble
+flow or not; gas-dominated or not; bulge or not; in the Milky Way table or not;
+isolated or not; HI detected or not) and are compared by the difference of the medians
+of the measure, for groups of at least 4. Every p is two-sided, from 10,000 random
+reorderings of the measure (seed 1212), p = (k + 1)/(10,001) with k the number of
+reorderings at least as extreme as the data. Every look is printed with its number, so
+the count of looks is on record. Looks outside the family are allowed and are appended
+to the same output with their numbers.
+
+## 7. Candidates and the locked half
+
+A candidate is one sentence: the kind, one measure (for the dwarfs, which of the two),
+one property, the direction, and whether the control of section 6 is held fixed;
+nothing else may be held fixed. At most three candidates per round and six over all
+rounds are committed and pushed before the second script exists. Each is tested once
+on the locked half with the statistic of section 6, one-sided in the stated direction,
+and is CONFIRMED if p < 0.05/6, whatever the number of candidates finally submitted,
+and NOT CONFIRMED otherwise, or if a group of the locked half has fewer than 4 members.
+With the sizes of the locked halves this is a blunt instrument: a true rank correlation
+of about 0.28 (disks, 74 or 75 objects) or 0.36 (dwarfs, about 45) is confirmed only
+half the time, and the shape exists for fewer disks than that; the script prints the
+exact values. A confirmed candidate is not a result. It is the reason for (a) a test
+on a sample not yet looked at, named then, and (b) a statement of what it implies for
+the clusters and the pairs, written before that test.
+
+## 8. Rounds to come
+
+Columns the author named that the data on disk do not hold: how active (star formation
+rate), how old (colours), brightness in other bands, isolation of the disks (the
+nearby-galaxy catalogue on disk since stage 9G), orbits of the dwarfs. Each outside
+catalogue gets a dated addition here, with its source and the columns taken, before it
+is downloaded or matched. New columns enter the family of section 6 for the first half
+only.
+
+## 9. Files
+
+calcs/object_table.py -> data/object_table.csv (one row per object; the measures of
+oddness empty for the locked half) and data/object_table.txt (the balance, the family
+of looks, the count of looks).
