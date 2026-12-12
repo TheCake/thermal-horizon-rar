@@ -1329,3 +1329,157 @@ shows a fraction of the recipe under radial infall. None of it explains
 why clusters and pairs show nothing. The lead worth a plan of its own:
 faint dwarfs with gas against faint dwarfs without, at equal luminosity.
 Moves no credence.
+
+Eighth dated note to Addendum 4 (2026-12-12, 14:45 UTC by the clock;
+written and committed before either script named in it is run): the gas.
+The author's questions after the seventh note: test the gas lead; was
+there not a hypothesis about gas-rich dwarfs in the record already; and
+what could the connection with gas be, "Could it be noisiness of the gas
+randomly doing stuff? Like entropy?"
+
+The record, searched first. (i) Paper 2, section 8, stages 8S to 9N
+(August): the 38 gas-dominated galaxies of the SPARC sample of 149 fit
+c1 = -0.66 where the 111 disk-dominated ones fit +0.67 (dial lambda =
+-1.309 against +1.337 in the stage outputs, c1 = lambda/2); eight
+controls; inside the class it is ordered by rotation speed (slow half at
+the lower edge of the grid, fast half -0.904); the pressure correction
+in its usual form moves the dial the right way and too little (8Y:
+-0.925 at k = 3) and its radius-dependent form moves it the wrong way
+(9C: -1.334 at sigma = 10 km/s); three attempts to replicate on other
+dwarf data stopped at their own power checks (9R). Open since. (ii) P11,
+the memory row of 2026-08-11: gas-poor dwarfs that changed environment
+carry their past. (iii) The sixth outcome of yesterday. So this
+morning's lead has two older relatives, and they point in opposite
+directions: gas-dominated disks show LESS than the equation in the low
+regime, gas-free faint dwarfs show MORE. Not found in the record: a
+comparison of gas-dominated and disk-dominated galaxies at EQUAL
+rotation speed, and the pressure term in any form but the usual one.
+
+Three ways in which gas differs from stars, as readings.
+(a) Gas can leave. If the pull followed the baryons that are present, a
+dwarf that lost its gas would settle within a few crossing times (tens
+of Myr) and sit at the equation with its stars alone. The gas-free faint
+dwarfs do not. Either the pull outlives the gas (a substance does that
+by construction; a response that relaxes on a time of order 1/H, the
+frozen reading of P11, would too) or they are not in equilibrium.
+Julio et al. 2025 (arXiv:2510.06905, abstract read today): 12 nearby
+dwarfs lie above the relation, "none of the galaxies in our sample seems
+to experience strong tides", and simulated dwarfs with a substance
+behave alike.
+(b) Gas has pressure: it is the one tracer held up partly by its own
+random motion. In a rotation curve that is a term p = k sigma^2/R. Where
+the term enters depends on where the boost acts. In the pull (modified
+gravity): V^2/R = nu(y) g_N - p. In the response of the body (modified
+inertia, the family of this program's mechanism): mu(a/a0) a = g_N - p,
+that is V^2/R = nu(g_e/a0) g_e with g_e = g_N - p, so the term competes
+with the Newtonian pull alone. To first order the same term then weighs
+1/(2 sqrt y) + 1/2 times more (5.5 at y = 0.01, 3.4 at 0.03), and its
+size is epsilon = p/g_N = k (sigma/V_N)^2 with V_N the Newtonian speed
+of the visible matter: 0.07 to 0.44 per unit k for sigma = 8 to 10 km/s
+and V_N = 15 to 30 km/s. Sign and ordering by rotation speed are those
+of (i). This is the author's noise in the one form I can compute.
+Caveats before the run: no worked-out modified-inertia law for a gas
+exists (Milgrom 2011, arXiv:1111.1611; Milgrom 2022, arXiv:2208.07073:
+such laws are non-local in time; a literature search found no treatment
+of gas pressure in them); and, the objection of one outside reader which
+I take: for a term with constant epsilon the heavy part, epsilon /
+(2 sqrt y), has the shape of a change of a0, which the instrument fits
+freely, so only epsilon/2 reaches c1, less than in the usual form; and
+an outward-growing term is weighted further outward still.
+(c) Gas is noisy on small scales: turbulent accelerations sigma^2/L,
+with 10 km/s at 100 pc and a Kolmogorov cascade, are 0.27 a0 at 100 pc
+and 1.25 a0 at 1 pc. If the total acceleration of a body set its regime,
+gas would not be in the low regime where the smooth field says it is.
+Milgrom's 2022 models "describe correctly the motion of a composite body
+in a low-acceleration field even when the internal accelerations of its
+constituents are high", which speaks against it. Arithmetic only.
+Entropy in the strict sense: the equation is already a thermal count,
+with a horizon temperature of 4.9e-31 K for a0; gas at 1e4 K and the
+inside of a star are both hotter by more than thirty orders of
+magnitude, so temperature as such cannot separate gas from stars, and
+Verlinde's entropy reading (arXiv:1611.02269, in the record) does not
+separate them either.
+
+Test A, on SPARC, with the August instrument unchanged: the lines of
+calcs/stage8y_pressure.py up to its checks are executed, not copied
+(sample, classes, likelihood, free a0, disk factor, scatter, grid of
+lambda from -2 to 1.5). Script calcs/seed_gas_pressure.py, output
+data/seed_gas_pressure.txt. Checks before any new number is read: zero
+dose returns lambda_GD = -1.309 and lambda_DD = +1.337 to 0.002; the
+August curves in the usual form are reproduced to 0.002 (flat -1.236,
+-1.169, -1.106, -1.040, -0.925, DD +1.177 at k = 2; exponential -1.324,
+-1.334, -1.346, -1.371, DD +1.258 at sigma = 10); the new likelihood
+with a zero term equals the old one to 1e-9.
+A1, gas or slowness. Rotation speed as in 8Y (Vflat of the catalogue,
+else the largest observed speed); slow band V <= 66.2 km/s (the frozen
+median of the gas-dominated class), fast band above it up to 163 km/s
+(the class's largest). The dial of the DISK-dominated galaxies in each
+band, beside the gas-dominated ones (August: slow -2.000 at the edge,
+fast -0.904). Marks, on the slow band: SLOWNESS if lambda of the slow
+disk-dominated galaxies is at or below -0.5; GAS if it is at or above
++0.5; otherwise, or with fewer than 6 such galaxies, UNDECIDED. Printed
+without a mark: the fast band, 200 bootstrap draws of galaxies for each
+set (5th, 50th, 95th percentile), numbers of galaxies and points, median
+speed and median gas share of each set. Forecast: SLOWNESS 0.35, GAS
+0.25, UNDECIDED 0.40.
+A2, the pressure term on the response side. The observation is left as
+it is and the model becomes nu(g_e/a0) g_e with g_e = g_N - p; where p
+exceeds 0.95 g_N the point is held at g_e = 0.05 g_N and counted (this
+form has no rotating solution there; counted at disk factor 1). Two
+shapes of p, both August's: flat, p = k sigma^2/R with sigma = 10 km/s,
+k = 0, 0.5, 1, 1.5, 2, 3; exponential disk, p = sigma^2/R_g with R_g
+half the largest radius of the galaxy, sigma = 0, 8, 10, 12, 15 km/s.
+Marks, August's bars carried to the new form: flat shape REACHES if
+lambda_GD >= 0 at some k <= 2, OUT OF REACH if lambda_GD < 0 at k = 3;
+exponential shape at sigma = 10 NEUTRALIZED if lambda_GD >= 0, PARTIAL
+if between -1 and 0, OUT OF REACH if <= -1. Reading (b) is ALIVE if the
+flat shape REACHES and the exponential shape is PARTIAL or better, with
+at most 10% of the gas-dominated points held at those doses; it FAILS if
+either shape is OUT OF REACH; otherwise UNDECIDED. Printed without a
+mark: the disk-dominated dial under the same form and dose (its tracer
+is gas too), the fitted a0 of each class at each dose, the slow and fast
+halves at k = 2 and at sigma = 10, 100 bootstrap draws at those two
+doses, the share of held points. Forecast, made after the objection
+above: ALIVE 0.05, UNDECIDED 0.15, FAILS 0.80; I expect the fitted a0
+of the gas-dominated class to move and the dial to move less than in
+August. Walls: one sigma for all galaxies; R_g is a fallback and not a
+measured gas profile; some SPARC curves carry their authors' own
+pressure corrections; ALIVE would be a reason for a registered stage,
+not a result.
+
+Test B, the faint dwarfs: dwarfs that hold gas (1.33 M_HI at least 0.1
+of the stellar mass at 2 Msun/Lsun), fainter than M_V = -12.5, with a
+stellar velocity dispersion and its error, in the three tables of the
+Local Volume Database (Milky Way and field tables on disk since
+yesterday; the M31 table is downloaded after this note is public), with
+the estimator of the sixth note. Script calcs/seed_gas.py, output
+data/seed_gas.txt. Two readings of such a dwarf. PRESENT BARYONS: the
+equation applied to what is there now; s_all (gas counted) near 1.
+GAS-BLIND: the need of the stars alone, s_stars, follows the gas-free
+satellites' line of yesterday, log10 s = 2.62 + 0.231 M_V, whatever the
+gas (what a substance gives, and what reading (a) gives). A dwarf is AT
+THE EQUATION if the range of s_all overlaps 0.7 to 1.4, ON THE LINE if
+the range of s_stars overlaps half to twice the line's value, DECISIVE
+if the two predictions for s_stars, 1 + gas/stars and the line, differ
+by more than a factor of 2. Marks: PRESENT BARYONS if at least three
+quarters are at the equation and, among the decisive, more are at the
+equation only than on the line only; GAS-BLIND if fewer than half are at
+the equation and, among the decisive, more are on the line only than at
+the equation only; otherwise, or with fewer than 4 dwarfs or no decisive
+one, UNDECIDED. Not blind: yesterday's output holds s_all for the
+isolated ones (Leo T 1.76, Antlia B 2.38, Aquarius 0.46, Leo A 0.16,
+Phoenix 4.84, the Pegasus irregular 1.18); new today are s_stars, the
+split, and the M31 table. Forecast: UNDECIDED 0.70, PRESENT BARYONS
+0.10, GAS-BLIND 0.20. Walls: a handful of objects; gas-rich dwarfs
+rotate and a dispersion misreads them (the reason for the limit at
+-12.5); Leo P has gas kinematics only and is not in the test. Known
+ground: gas-rich rotating galaxies follow the baryonic Tully-Fisher
+relation with the gas counted (McGaugh 2011, arXiv:1102.3913: "The data
+fall precisely where predicted a priori by the modified Newtonian
+dynamics"), and Sanders 2019 (arXiv:1811.05260) finds the rotation
+curves of 12 gas-dominated galaxies predicted without a free parameter,
+which is in tension with (i) and is not resolved here; the deviations of
+the dwarf spheroidals correlate with luminosity, size and susceptibility
+to tides (McGaugh and Wolf 2010, arXiv:1003.3448).
+
+All three are intuition-grade, move no credence and fire nothing.
