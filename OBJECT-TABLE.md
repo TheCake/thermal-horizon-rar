@@ -186,3 +186,57 @@ on, and cannot become candidates. Every number of the first run is unchanged in 
 second; only the marks and the list of smallest p differ. The level remains usable
 against properties that enter neither side: type, quality flag, number of points, gas
 share, the two-valued properties, and every column matched in from outside.
+
+2026-12-12, second round, written before any of its catalogues is downloaded or
+matched (two of them are on disk from earlier stages; their values have not been set
+against the measures of oddness here). The columns the author named: how active, how
+old, bright in other bands, how isolated; for the dwarfs, their orbits.
+
+Sources and what is taken.
+(a) On disk, SPARC itself: the angular size of the disk, theta_eff = 206.265 Reff/D in
+arcseconds.
+(b) On disk, Chae et al. 2021 (arXiv:2109.04745), table 3, data/chae2021_table3.csv:
+the logarithm of the Newtonian field of the surroundings in units of a0, its
+"maxclust" value (the one stage 9G used first). Match: the SPARC name, exactly.
+(c) HyperLEDA (the Lyon-Meudon extragalactic database, queried by designation): the
+PGC number, the position, the total B magnitude corrected for extinction, the
+corrected B-V colour. A SPARC name is turned into a designation by putting a space
+between the catalogue prefix and the number, with a fixed list for the names that are
+not of that form (the low-surface-brightness names in D and F, KK98-251, CamB,
+PGC51017), written into the matching script before it is run. Taken: B_minus_36 =
+M_B - M_3.6 with M_B from that B magnitude and the SPARC distance and M_3.6 from the
+SPARC luminosity (solar value 3.24); B_minus_V.
+(d) z0MGS (Leroy et al. 2019, arXiv:1910.13470), the table served by IRSA, matched by
+PGC number, exactly: log_ssfr = LOGSFR - LOGMASS; delta_ms = DELTAMS (the distance
+from the star-forming main sequence); nuv_minus_w1 = -2.5 log10(FLUX_NUV/FLUX_W1);
+log_w3_w1 = log10(FLUX_W3/FLUX_W1). A band flagged as not measured gives no value.
+(e) On disk, the Updated Nearby Galaxy Catalog (Karachentsev, Makarov and Kaisina
+2013), data/karachentsev_ungc.csv, matched by position: the nearest of its galaxies
+within 2 arcminutes of the HyperLEDA position, kept if its distance is between 0.6
+and 1.6 times the SPARC distance. Taken: theta1 and theta5 (the tidal indices Ti1 and
+Ti5; larger means less isolated); fuv_minus_b = FUV - Bmag where FUV is measured.
+(f) For the dwarfs, Pace, Erkal and Li 2022 (arXiv:2205.05699), the machine-readable
+tables of Zenodo record 6533295: the pericentre in the potential with the LMC
+(peri_lmc), the pericentre without it (peri_nolmc), and the apocentre with the LMC
+(apo_lmc), in kpc, the central values. Match: by position within 0.5 degree where the
+table gives coordinates, else by name in lower case with spaces and punctuation
+removed and Roman numerals read as numbers.
+A value that a catalogue does not give stays empty; nothing is filled in.
+
+How the new columns enter. They are properties; they are printed for both halves
+(coverage and medians) and enter the family of section 6 for the first half only, as
+a second block with its own random generator (seed 1213) that runs after the first
+block, so that every number of the first round stays as it is. A look needs at least
+8 objects. MECHANICAL for the level: B_minus_36 and theta_eff (both are built from
+the SPARC distance and from quantities that enter g_N). KNOWN, and therefore not
+admitted as candidates: the shape against theta_eff (stage 10Y of September found the
+inner depression of the residuals organized by angular size and read it as beam
+smearing); anything against the field of the surroundings inside the gas-dominated
+class (stage 9G); the dwarfs' need against the epoch of quenching (2026-12-11).
+Known tangles that the control does not remove and that a candidate has to face in
+its own sentence: star formation and colour follow gas content, type and luminosity.
+
+Coverage decides what can be tested. A candidate on a column that only part of the
+objects carry is tested on that part of the locked half, and the smallest correlation
+that can pass grows as 2.39/sqrt(n - 1): 0.40 for 37 objects, 0.55 for 20, 0.80 for
+10. The script prints the coverage of each new column in each half.
