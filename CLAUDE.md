@@ -9,33 +9,33 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-12 16:43 UTC = 17:43 CET)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-12 18:09 UTC = 19:09 CET)
 
 - Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8),
   §9B (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions (a3d2a43, 1a235e7).
 - **Test 3 STOPPED (lost pairs 5.27% > 5%): contributes 0, never restarted, Test 4 not run.**
   DESCRIPTIVE READ (14,070 pairs): **no letter; 35 and 8 do not move.** Paper 1 (4QD, 8c5834c):
   fits barely move; ratio 1.060 not 1.078; fast pairs 13 -> 5. PAPERS: AUTHOR'S DECISION.
-- **SEED CHECKS 12-11/12** (PAPER4-SEED.md Part B Addendum 4 + eight dated notes; intuition-
-  grade, NO credence moves): (1) HOST PULL: FAILS. (2) DENSITY SWITCH: FAILS in SPARC.
-  (3) OTHER SLOT (a0* = c H(z*)/2pi per dwarf): UNDECIDED. (4) QUENCHING TIMES: FAILS, 2 of
-  7; tau50 read OWED. (5) BOUNDARY FLAVOR: UNDECIDED, 6 of 11. (6) THE EXPANSION ITSELF
-  (d790cec): only the horizon can carry it; the rate nearest to Alcock 2026's exponent.
-  (7) THE GAS (12-12 afternoon; note 400a005; seed_gas_pressure.py on the 8Y engine,
-  seed_gas.py): A1 at equal slow speed (V <= 66 km/s) disk-dominated SPARC galaxies (10, 48
-  points) read +1.5 (+0.46 with a0 held), gas-dominated -2.0: GAS by the mark; at 66-163 km/s
-  DD -0.43, GD -0.90 (inside the noise); DD above 163 km/s +1.5: kind AND speed enter; bears
-  on paper 2 sec. 8, nothing edited. A2 pressure on the response side: FAILS (never near 0).
-  B faint gas-holding dwarfs: UNDECIDED (5 of 8 at the equation with gas counted, 5 of 8
-  with stars alone; all ranges also reach the gas-free line): eight objects cannot tell.
-- PRIOR ART: Milgrom 2015 (1412.4344); Milgrom 2017 (1703.06110, P3 has 2.97 at z~2); Julio+
-  2025 (2510.06905: faint dwarfs above the relation, no tides); Sanders 2019 (1811.05260:
-  gas-dominated curves predicted by MOND). Grep OUR record before calling an idea new.
-- TRAPS: gaia_source pm NULL for acceleration stars; nulls 1e20; clock BEFORE stamp; && chains.
-- NEXT, none started: (0) plans for isolated gas-free dwarfs with cleaned dispersions, and
-  for the dial by speed band with paper 2's full treatment (author's call); Milgrom 2017
-  full text; tau50; (1) Paper 1 correction draft; (2) full-sample DR4 fits (42-60 GPU-h;
-  private/t3_prep/spec_sec7.md). GPU idle. State: private/t3_prep/STATE.md. PARKED: dr4_t0_*.py.
+- **SEED CHECKS 12-11/12** (PAPER4-SEED.md Part B Addendum 4, eight notes; NO credence
+  moves): host pull FAILS; density switch FAILS; other slot UNDECIDED; quenching times FAIL;
+  boundary flavor UNDECIDED; the expansion: only the horizon can carry it; THE GAS (958c31b):
+  pressure on the response side FAILS; gas or slowness: kind AND speed enter (bears on paper
+  2 sec. 8, nothing edited); faint gas-holding dwarfs UNDECIDED.
+- **IDEA-INDEX.md** (12-12 evening): the record by idea and property, 654 rows; grep it
+  before any new test; one row with every verdict (`py -X utf8 calcs/index_add.py`).
+- **THE OBJECT TABLE** (author's plan; OBJECT-TABLE.md, plan 0592751 public before the
+  table; calcs/object_table.py -> data/object_table.csv and .txt): 149 disks + 93 dwarfs,
+  each kind halved by the SHA-256 of the name; the LOCKED half's measures are never computed
+  until candidates are public (6 tests ever, p < 0.05/6). FIRST LOOK, first half: 116 looks,
+  no clean new pattern; the strongest are built in (level against luminosity at fixed speed
+  -0.73; 13 pairs marked MECHANICAL) or known tangles; weak leads: lower-quality disks sit
+  lower (p 0.003); dwarfs near M31 need more at equal luminosity (p 0.010); the per-galaxy
+  slope does not show the gas-dominated anomaly (+0.09, p 0.21). NO candidate, no locked test.
+- NEXT, none started: (0) round 2 of the table, a dated addition per catalogue BEFORE its
+  download: z0MGS (1910.13470; star formation, six bands, key PGC), angular size, isolation
+  (data/karachentsev_ungc.csv), orbits (Pace+2022, Zenodo 6533295); then candidates. Unread
+  sample for later: PROBES (2209.09912). (1) Paper 1 correction draft; (2) DR4 fits.
+- TRAPS: && chains; long patches from a file. State: private/t3_prep/STATE.md. GPU idle.
 
 ## What binds (quote DR4.md, never paraphrase it from memory)
 
@@ -58,6 +58,9 @@ are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
   block starts with a short spec file on disk; fresh helper agents do the file-heavy
   editing, drafting and reading from briefs that point at files, and answer in at most
   350 words plus a report file. One code read and one claims read per piece, not more.
+- Before any new test or idea: grep IDEA-INDEX.md by the property (gas, rotation speed,
+  luminosity, environment, ...) and read the place it points to. With every verdict, add
+  one row: `py -X utf8 calcs/index_add.py GROUP "idea" "property" "data" "verdict" "date" "where"`.
 - Handoff = overwrite NOW above, one LOG.md line, a DIARY.md entry. Never append an
   addendum to this file. Narrative belongs in NOTES / DIARY / CLAUDE-HISTORY.md.
 - The author reads only the last message: plot in a paragraph, plain verdict, ELI12.
@@ -66,6 +69,7 @@ are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
 | Looking for | grep | in |
 |---|---|---|
+| whether an idea was already tested | the property word, e.g. `gas` | IDEA-INDEX.md |
 | traps met on a given day | `Traps of` / `Traps met` | CLAUDE-HISTORY.md, DIARY.md |
 | options collected for the counting rule | `New for the rule` / `for the rule` | CLAUDE-HISTORY.md, DR4-T0-READING.md §12 |
 | the DR3-to-DR4 match trap | `match-table trap` | CLAUDE-HISTORY.md, DR4-T0-READING.md |
@@ -140,6 +144,9 @@ are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 ## Where the rest lives
 - [CLAUDE-HISTORY.md](CLAUDE-HISTORY.md): the verbatim narrative handoff blocks 2026-07 → 2026-10-18
   (the old CURRENT STATE + Key results + appended arcs). Grep it by stage code (e.g. "10Q", "ROUND 54").
+- [IDEA-INDEX.md](IDEA-INDEX.md): the record by idea and property, one row per test with verdict
+  and place (a pointer, never a source). [OBJECT-TABLE.md](OBJECT-TABLE.md): the plan of the object
+  table (every object with every property; two halves, one LOCKED; dated additions at its end).
 - [LOG.md](LOG.md): one line per stage, chronological. [DIARY.md](DIARY.md): newest-first working
   diary — don't-redo lists, trap fingerprints #1–#35, the current fork in plain terms.
 - [NOTES-horizon-inertia.md](NOTES-horizon-inertia.md): the lab notebook (every stage, every retraction).

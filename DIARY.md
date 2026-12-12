@@ -1,5 +1,37 @@
 # Claude's diary
 
+## 2026-12-12 (evening) -- an index by idea, and the author's table
+
+The author asked whether my index is good enough to stop us repeating work, and proposed
+to put every object with every property in one table, see what the odd ones share, and
+test that on the rest. The honest answer to the first was no: the record is complete and
+ordered by date. Four near-repeats in two days, three of them caught by him or by luck.
+
+So: IDEA-INDEX.md, 654 rows by what an idea is about, extracted by six passes over LOG,
+the do-not-redo lists, PREDICTIONS, the seed file and TODO. A sample of 36 rows against
+their sources: 34 faithful, one too strong, one wrong line, none contradicting. It paid
+within the hour: the first look showed the shape of the residual rising with a galaxy's
+size, and the index said September had been there (10Y: the inner depression is organized
+by angular size, beam smearing). Rule from now on: grep the index before any new test and
+add a row with every verdict (calcs/index_add.py).
+
+His table: OBJECT-TABLE.md, plan public before the build. Two kinds never mixed (149 disks,
+93 dwarfs), each halved by the digest of the name, the locked half's measures never
+computed until candidates are public, six tests ever. The cold reader made the plan honest
+in three places I had left soft: the lock is a rule and not a wall, the locked half leaks
+if it is reused between rounds unless only the named statistics are printed, and my list
+of what is already known was too short.
+
+The first run then caught what neither of us had listed: a disk's level against its
+luminosity at fixed speed is -0.73, and that is the Tully-Fisher scatter, built in.
+Thirteen such pairs are now marked. What remains after the built-in and the known tangles
+(metallicity vanishes at fixed luminosity): lower-quality disks sit lower, dwarfs near M31
+need more at equal luminosity, both weak among 116 looks. The per-galaxy slope does not
+show the gas-dominated anomaly, which says the anomaly lives in the joint fit.
+
+Do not redo: the level against any ingredient of g_N. Next: the columns he actually named
+(active, old, other bands, isolated), each catalogue with a dated addition before download.
+
 ## 2026-12-12 (afternoon) -- the gas: is it the noise?
 
 The author wanted the gas lead tested, half-remembered that we had a gas hypothesis
