@@ -232,6 +232,52 @@ def look_bin(b, y, rng):
     return k, int((~g).sum()), obs, float((np.sum(np.abs(sims) >= abs(obs) - 1e-12) + 1) / (NPERM + 1))
 
 
+def partial_multi(x, y, controls, rng):
+    """rank correlation of x and y with several controls held fixed: the ranks of each are replaced by their
+    residuals from an unweighted least-squares fit on the ranks of the controls; two-sided p as elsewhere"""
+    ok = np.isfinite(x) & np.isfinite(y)
+    for c in controls:
+        ok = ok & np.isfinite(c)
+    if ok.sum() < 8:
+        return None
+    a = np.column_stack([np.ones(int(ok.sum()))] + [rankdata(c[ok]) for c in controls])
+    rx, ry = rankdata(x[ok]), rankdata(y[ok])
+    ex = rx - a @ np.linalg.lstsq(a, rx, rcond=None)[0]
+    ey = ry - a @ np.linalg.lstsq(a, ry, rcond=None)[0]
+    rho, p = perm_corr(ex, ey, rng)
+    return int(ok.sum()), rho, p
+
+
+def outside_family(dk, count):
+    """looks outside the family (OBJECT-TABLE.md section 6, last sentence), 2026-12-13: is the trend of the level
+    with activity at equal speed anything more than the built-in trend of the level with luminosity?"""
+    out("LOOKS OUTSIDE THE FAMILY, 2026-12-13 (own generator, seed 1215; numbering continues)")
+    out("  the level of a disk falls with its luminosity at equal speed by construction (look 8). If a property rises")
+    out("  with luminosity at equal speed, the level falls with that property too, and the product of the two")
+    out("  correlations says by how much.")
+    rng = np.random.default_rng(1215)
+    first = [r for r in dk if r['half'] == 'first']
+    lv, v, lum = col(first, 'level'), col(first, 'V'), col(first, 'L36')
+    va, la = col(dk, 'V'), col(dk, 'L36')
+    for prop in ('log_w3_w1', 'nuv_minus_w1', 'log_ssfr', 'delta_ms'):
+        x = col(first, prop)
+        ok = np.isfinite(x)
+        base = partial_multi(x, lv, [v], rng)
+        tl = partial_multi(np.where(ok, lum, np.nan), lv, [v], rng)
+        pl = partial_multi(x, lum, [v], rng)
+        both = partial_multi(x, lv, [v, lum], rng)
+        allp = partial_multi(col(dk, prop), la, [va], rng)
+        count[0] += 1
+        out(f"  {prop}: first half, {base[0]} disks")
+        out(f"       the level against it at equal speed (repeat of the family): {base[1]:+.3f}")
+        out(f"       the level against luminosity at equal speed, same disks:     {tl[1]:+.3f}")
+        out(f"       it against luminosity at equal speed (properties only):      {pl[1]:+.3f} (p {pl[2]:.4f}); "
+            f"all {allp[0]} disks of both halves: {allp[1]:+.3f} (p {allp[2]:.4f})")
+        out(f"       expected for the level from luminosity alone (the product):  {tl[1] * pl[1]:+.3f}")
+        out(f"  {count[0]:4d} the level against it at equal speed AND equal luminosity:      {both[1]:+.3f} (p {both[2]:.4f})")
+    out()
+
+
 def balance(kind, rows, nums, bins):
     a, b = [r for r in rows if r['half'] == 'first'], [r for r in rows if r['half'] == 'locked']
     out(f"  {kind}: first half {len(a)}, locked half {len(b)}; medians (first | locked), counts of yes for two-valued")
@@ -384,6 +430,7 @@ def main():
         for p, s in sorted(found2)[:15]:
             out(f"  {s}")
         out()
+        outside_family(dk, count)
     cols = ['kind', 'name', 'method', 'half'] + sorted(set(DISK_NUM + DISK_BIN + DWARF_NUM + DWARF_BIN), key=str.lower) + list(DISK_ODD + DWARF_ODD + EXTRA)
     cols = list(dict.fromkeys(cols)) + (list(R2_DISK + R2_DWARF) if r2 else [])
     with open(sys.argv[4], 'w', encoding='utf-8', newline='') as f:

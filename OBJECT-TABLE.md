@@ -367,3 +367,58 @@ fixed 0.5 in active galaxies would give. Whether that is worth a registered test
 its own (on PROBES, or as a colour-dependent mass-to-light ratio in the fits of paper
 2) is the author's decision. The forecasts for CONFIRMED were 0.11 and 0.20. Moves no
 credence.
+
+2026-12-13, looks outside the family, and the mass-to-light check, written before
+its column is downloaded and before any of its fits is run.
+
+Looks 169 to 172 (first half; run of this morning, blocks 1 and 2 unchanged). The
+level of a disk at equal speed is, in effect, how far the disk lies from the baryonic
+Tully-Fisher relation, and it falls with luminosity at equal speed by construction.
+Is candidate 2's trend more than that? W3 over W1 rises with luminosity at equal
+speed only weakly (+0.23 on the 56 disks of the first half, +0.22 on all 106 that
+carry it), which by itself would give the level a trend of -0.16; the level against
+W3 over W1 at equal speed AND equal luminosity is still -0.29 (p 0.03). So the trend
+is not the built-in one alone. The same look for the NUV-W1 colour leaves nothing
+(-0.07), for the specific star formation rate -0.22 (p 0.09), for the distance from
+the main sequence -0.10.
+
+Why a check and not a new sample. The reading of candidate 2, a mass-to-light ratio
+that is lower in active disks, is not new: the z0MGS table carries for each galaxy a
+W1 mass-to-light ratio (column MTOL, "Method used to determine MTOL, see Leroy et al.
+(2019)" in its column description), and the fits of this program have always taken
+0.5 for every disk. Taken now: MTOL and METHOD_MTOL from the z0MGS table at IRSA, for
+the disks whose PGC number is recorded in data/object_round2.csv.
+
+Part 1, first half only, a look outside the family. The level recomputed with each
+disk's stellar disk term multiplied by MTOL/0.5, against log_w3_w1 at equal speed,
+beside the -0.363 it has with the fixed 0.5. Stated in advance: if the published
+ratio is the reason for the trend, the correlation moves at least half of the way to
+zero (to -0.18 or weaker).
+
+Part 2, a refit of the whole sample with the August instrument unchanged (the lines
+of calcs/stage8y_pressure.py executed up to its checks: free a0, one free disk
+factor, scatter, the dial). On the disks that carry MTOL: the fit with the disk term
+as it is, against the fit with each galaxy's disk term multiplied by its MTOL over
+the median MTOL of these disks. Same points, same number of free parameters. Printed
+for all these disks, and for the gas-dominated and the disk-dominated among them: the
+dial, a0, the disk factor, the scatter, and -2 ln L at the lowest point of the dial's
+profile. Control: the same refit with the MTOL values dealt at random among the
+galaxies, 20 times (seed 1216). Marks: the published ratio HELPS if -2 ln L of all
+these disks falls by at least 10 and by more than in at least 19 of the 20 random
+dealings; it HURTS if -2 ln L rises by at least 10; otherwise NO DIFFERENCE.
+Forecast: HELPS 0.45, NO DIFFERENCE 0.40, HURTS 0.15. Check before any new number: the
+profile written for this script returns the August dials of the two classes.
+
+The lock. Part 2 is not a locked test and spends none of the four that remain. It is
+a fit of the whole sample, as every fit of the program before the table was; the
+rotation curves of the locked disks enter it; it prints fit parameters and
+likelihoods and never a measure of a single galaxy. Because it shows in the aggregate
+how the residuals of locked disks run with a quantity tied to star formation, no
+candidate on star formation, colour, activity or mass-to-light ratio is admitted on
+the locked half from now on.
+
+What the outcomes mean. HELPS: a fixed 0.5 is the wrong choice for fits that compare
+disks of different activity, and the shifts of a0 and of the dial printed here say
+how far the program's numbers could move; what is done about the papers is the
+author's decision. Otherwise the published ratio does not improve these fits and
+candidate 2 stays a near miss without an explanation. Moves no credence.

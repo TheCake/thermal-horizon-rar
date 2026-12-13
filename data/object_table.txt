@@ -1,5 +1,5 @@
 
-object_table.py, run 2026-12-12 19:33:44 UTC
+object_table.py, run 2026-12-13 09:31:46 UTC
 the object table, first round; plan: OBJECT-TABLE.md; moves no credence
 
   CHECK pass: the disks are the sample of paper 2 (149 galaxies, 38 gas-dominated, 2700 points)
@@ -213,5 +213,34 @@ the fifteen smallest p of the second block (a list for reading, not a result):
   disk level against log_ssfr: rho -0.20, p 0.1172, n 60 (look 123)
   disk shape against theta5: rho -0.45, p 0.1186, n 13 (look 153)
   disk shape against theta1: rho -0.45, p 0.1218, n 13 (look 151)
+
+LOOKS OUTSIDE THE FAMILY, 2026-12-13 (own generator, seed 1215; numbering continues)
+  the level of a disk falls with its luminosity at equal speed by construction (look 8). If a property rises
+  with luminosity at equal speed, the level falls with that property too, and the product of the two
+  correlations says by how much.
+  log_w3_w1: first half, 56 disks
+       the level against it at equal speed (repeat of the family): -0.363
+       the level against luminosity at equal speed, same disks:     -0.700
+       it against luminosity at equal speed (properties only):      +0.231 (p 0.0886); all 106 disks of both halves: +0.223 (p 0.0226)
+       expected for the level from luminosity alone (the product):  -0.162
+   169 the level against it at equal speed AND equal luminosity:      -0.290 (p 0.0299)
+  nuv_minus_w1: first half, 54 disks
+       the level against it at equal speed (repeat of the family): -0.278
+       the level against luminosity at equal speed, same disks:     -0.684
+       it against luminosity at equal speed (properties only):      +0.333 (p 0.0177); all 104 disks of both halves: +0.233 (p 0.0158)
+       expected for the level from luminosity alone (the product):  -0.227
+   170 the level against it at equal speed AND equal luminosity:      -0.074 (p 0.6015)
+  log_ssfr: first half, 60 disks
+       the level against it at equal speed (repeat of the family): -0.041
+       the level against luminosity at equal speed, same disks:     -0.691
+       it against luminosity at equal speed (properties only):      -0.169 (p 0.1961); all 114 disks of both halves: -0.095 (p 0.3130)
+       expected for the level from luminosity alone (the product):  +0.117
+   171 the level against it at equal speed AND equal luminosity:      -0.223 (p 0.0907)
+  delta_ms: first half, 52 disks
+       the level against it at equal speed (repeat of the family): -0.081
+       the level against luminosity at equal speed, same disks:     -0.676
+       it against luminosity at equal speed (properties only):      +0.009 (p 0.9472); all 100 disks of both halves: +0.054 (p 0.5895)
+       expected for the level from luminosity alone (the product):  -0.006
+   172 the level against it at equal speed AND equal luminosity:      -0.101 (p 0.4815)
 
 checks: 6 of 6 passed
