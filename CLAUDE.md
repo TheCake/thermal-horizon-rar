@@ -9,7 +9,7 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-13 10:38 UTC = 11:38 CET)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-13 17:55 UTC = 18:55 CET)
 
 - Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8),
   §9B (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions (a3d2a43, 1a235e7).
@@ -18,24 +18,24 @@ are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
   fits barely move; ratio 1.060 not 1.078; fast pairs 13 -> 5. PAPERS: AUTHOR'S DECISION.
 - SEED CHECKS 12-11/13 (PAPER4-SEED.md Part B Addendum 4; NO credence moves): host pull, density
   switch, quenching times, response-side pressure FAIL; three UNDECIDED (see IDEA-INDEX.md).
-- **THE RUN FOR PAPER 2 SEC. 8 (12-13; ninth note; calcs/seed_bands.py, data/seed_bands*.txt):**
-  the gas-dominated c1 = -0.66 is a fit at the ceiling of the disk factor (2.5): at the
-  catalogue's factor the class reads -0.05 (-2 ln L worse by 126), with the ceiling lifted
-  -0.84 at 3.5; it asks for a disk 2 to 5 times the catalogue's (99% of draws above 1.5).
-  At equal speed the kinds are NOT shown to differ (yesterday's "kind and speed" withdrawn:
-  a0 sat at its bounds); speed is not established either (no step passes 5% in both
-  treatments of the factor; at the catalogue's factor c1 -0.85/-0.45 below 66 km/s,
-  +0.32/+0.48 at 66-163, +0.80 above). NOTE FOR THE AUTHOR (not committed):
-  private/t3_prep/paper2_sec8_note_1213.md. NOT RUN: mass-to-light free per galaxy on this
-  class; speed against acceleration in one table. Nothing in the paper edited.
-- **IDEA-INDEX.md** (667 rows): grep before any new test; one row per verdict (calcs/index_add.py).
+- **PAPER 2 SEC. 8 (12-13; ninth and tenth notes; calcs/seed_bands.py, seed_bands2.py):** the
+  gas-dominated c1 = -0.66 is a fit at the ceiling of the disk factor (2.5): -0.05 at the
+  catalogue's factor, -0.84 at 3.5 with the ceiling lifted. With a factor for each galaxy
+  (0.3 dex) a reversal is no longer established (-0.27, draws -0.78 to +0.26); the demand
+  for heavy disks is uneven (13-17 of 38 above twice; 10-15 of the 19 of 66-163 km/s). NOT
+  THE DISTANCES (every galaxy free to shift by 1 dex: factor still 3.5); the demand is
+  established in the 22 with flow distances (4.0) and undetermined in the 16 measured ones
+  (1.7, draws 0.6-9.7): not significant, tangled with speed. Kinds not shown to differ at
+  equal speed; speed or acceleration UNDECIDED. NOTE FOR THE AUTHOR (not committed):
+  private/t3_prep/paper2_sec8_note_1213.md. Nothing in the paper edited.
+- **IDEA-INDEX.md** (671 rows): grep before any new test; one row per verdict (calcs/index_add.py).
 - **THE OBJECT TABLE** (OBJECT-TABLE.md; calcs/object_*.py): 149 disks + 93 dwarfs halved by
   SHA-256 of the name; 172 looks; FIRST LOCKED TEST (12-12) both NOT CONFIRMED. **2 of 6 locked
   tests spent; never rerun object_locked.py except with `check`.** Mass-to-light check 12-13:
   NONE HELPS; no candidates on activity, colour or mass-to-light on the locked half.
-- AUTHOR'S CALL, not started: paper 2 sec. 8 (with title and abstract); the two runs above;
-  Paper 1 correction draft; DR4 full-sample fits (42-60 GPU-h, code not ready: ETA first).
-  State: private/t3_prep/STATE.md.
+- AUTHOR'S CALL, not started: the wording of paper 2 sec. 8 (title, abstract); the 19 faster
+  gas-dominated galaxies one by one + reading on unseen mass; Paper 1 correction draft; DR4
+  full-sample fits (42-60 GPU-h, code not ready: ETA first). State: private/t3_prep/STATE.md.
 
 ## What binds (quote DR4.md, never paraphrase it from memory)
 

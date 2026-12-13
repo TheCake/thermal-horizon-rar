@@ -1,5 +1,46 @@
 # Claude's diary
 
+## 2026-12-13 (evening) -- his question about guessed distances, and the two missing runs
+
+He read the midday report and asked the right question from memory: did we not find that
+some galaxies have guessed data, "like their expansion rate", and could that be it? And had
+we not gone as far as an uneven expansion? The record has it: September, 10S to 10Z, the
+flow distances against the measured ones, and the direction on the sky.
+
+The arithmetic says a wrong distance moves a galaxy as a whole and cannot make its inner
+part heavier than its outer part. The run agrees: with every galaxy free to shift, the
+gas-dominated class still asks for a disk 3.5 times the catalogue's. So not the distances,
+by the mark. And yet his split shows a lean I did not expect: the demand is all in the 22
+galaxies with flow distances (4.0, every draw above 1.5) and undetermined in the 16
+measured ones (1.7, draws from 0.6 to 9.7). It does not pass its mark and it is tangled
+with speed (the flow ones are the faster ones). I gave "differs by kind" 0.10 and would
+now not dismiss it.
+
+The two missing runs. With a disk factor for each galaxy a reversal is no longer
+established in the class (both fits stay negative, both ranges of draws hold zero), and the
+demand for heavy disks is uneven: 10 to 15 of the 19 faster ones, depending on the fit.
+Speed or acceleration: undecided; where the two disk-dominated bands share accelerations
+they are not told apart, and the middle one reads at our function.
+
+The reader of the claims again: "no reversal" for two negative fits whose draws hold zero;
+"15 of 19 among the 17" for counts from two separate fits; "the bands agree" for a
+difference whose range still holds this morning's; "carried by" for a side that is
+undetermined. Four over-readings caught before the commit.
+
+So section 8 comes down to two unexplained things: why the faster gas-rich galaxies want
+heavy stars, and why the slowest gas-rich dwarfs read negative whatever is done.
+
+My slips. A backtick inside a double-quoted shell string ran mode A before the second
+reader was back; stopped after two minutes with nothing written or seen. Never again a
+backtick or a dollar sign in a quoted one-liner: write a script file. My ETA said 25 to 35
+minutes and it took 37; the run with a factor for each galaxy was the long one (18 minutes).
+
+Do not redo: the free vertical shift; the per-galaxy factor on the class at 0.1 and 0.3 dex;
+the common window of the two disk-dominated bands.
+
+Open: the 19 faster gas-dominated galaxies one by one; reading on mass that follows the
+starlight in gas-rich galaxies. The wording of section 8 is the author's.
+
 ## 2026-12-13 (midday) -- the note on section 8 that became a finding
 
 "Ok you're go for that": a note on what paper 2's section 8 should now say. I had sold it
