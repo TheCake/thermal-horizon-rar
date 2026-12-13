@@ -43,6 +43,7 @@ OT = module('object_table')
 UPS = 0.5                           # the fixed value of the program's fits
 NDEAL, SEED_DEAL, SEED_LOOK = 20, 1216, 1217
 MARK = 10.0
+KS, SEED_K = (-0.5, -0.25, 0.0, 0.25, 0.5, 0.75, 1.0), 1218      # the extension
 AUG = (-1.309, 1.337)               # the August dials of the two classes
 
 LINES, CHECKS = [], []
@@ -178,6 +179,39 @@ def main():
         v = 'NO DIFFERENCE'
     out(f"  VERDICT: the published mass-to-light ratio {v}; forecasts of the plan: HELPS 0.45, NO DIFFERENCE 0.40, HURTS 0.15")
     out("  (* a dial at an edge of its grid)")
+    out()
+
+    out("PART 3 (extension of 2026-12-13): a weaker dependence, each disk term times (ratio/median)^k")
+    ratio = np.ones_like(base)
+    for r in have:
+        ratio[E['GIDX'][r['_g']]] = r['mtol'] / med
+    m2 = {}
+    for k in KS:
+        E['g_dsk'] = base * ratio ** k
+        m2[k], th, _ = profile(E, ALL, lg0)
+        lh = E['lam_hat_fast'](E['make_instance'](ALL), lg0)[0]
+        out(f"    k = {k:+.2f}: -2 ln L {m2[k]:10.2f}  change against k = 0: {m2[k] - res[('all disks with the ratio', 0)][0]:+8.2f}  "
+            f"dial {lh:+.3f}  a0 {10 ** th[0] / 1e-10:5.2f}e-10  disk factor {th[1]:5.2f}")
+    check('k = 0 and k = 1 return the two fits of part 2',
+          abs(m2[0.0] - res[('all disks with the ratio', 0)][0]) < 0.01 and abs(m2[1.0] - res[('all disks with the ratio', 1)][0]) < 0.01,
+          f"{m2[0.0]:.2f} and {m2[1.0]:.2f}")
+    kb = min((k for k in KS if k != 0.0), key=lambda k: m2[k])
+    d_best = m2[kb] - m2[0.0]
+    rng3, deals3 = np.random.default_rng(SEED_K), []
+    for _ in range(NDEAL):
+        perm = rng3.permutation(len(have))
+        sc = np.ones_like(base)
+        for r, j in zip(have, perm):
+            sc[E['GIDX'][r['_g']]] = (vals[j] / med) ** kb
+        E['g_dsk'] = base * sc
+        deals3.append(profile(E, ALL, lg0)[0] - m2[0.0])
+    E['g_dsk'] = base
+    deals3 = np.array(deals3)
+    beat3 = int(np.sum(deals3 > d_best))
+    out(f"  best k other than 0: {kb:+.2f}, change of -2 ln L {d_best:+.2f}; random dealings at that k: {deals3.min():+.2f} to {deals3.max():+.2f}, "
+        f"median {np.median(deals3):+.2f}; the real assignment does better than {beat3} of {NDEAL}")
+    v3 = 'A WEAKER DEPENDENCE HELPS' if (d_best <= -MARK and beat3 >= NDEAL - 1) else 'NONE HELPS'
+    out(f"  VERDICT of the extension: {v3}; forecast HELPS 0.25")
     out()
     nfail = sum(not c for c in CHECKS)
     out(f"checks: {len(CHECKS) - nfail} of {len(CHECKS)} passed")

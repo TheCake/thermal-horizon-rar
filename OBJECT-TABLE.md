@@ -456,3 +456,19 @@ multiplied by (MTOL/median)^k for k = -0.5, -0.25, 0.25, 0.5, 0.75, beside k = 0
 lowers -2 ln L by at least 10 below its value at k = 0 and by more than in at least
 19 of 20 random dealings at that k (seed 1218); otherwise NONE HELPS. Forecast:
 HELPS 0.25. Fit parameters and likelihoods only, as in part 2.
+
+2026-12-13, outcome of the extension (run 09:37:05 UTC, 33 seconds; its plan was
+committed at 09:36:41 UTC and pushed; parts 1 and 2 unchanged; 2 of 2 checks). Change
+of -2 ln L against 0.5 for all, for the exponents k = -0.5, -0.25, +0.25, +0.5,
++0.75, +1: +79.6, +31.4, -14.0, -11.5, +9.0, +47.3. The profile has its lowest point
+near k = 0.3, a third of the published strength and in its direction; the opposite
+direction is clearly worse. The best exponent, +0.25, gains 14.0, but dealing the
+ratios at random at that exponent changes -2 ln L by -30.8 to +66.0 (median +21.3)
+and the real assignment does better than only 15 of the 20 dealings. By the mark:
+NONE HELPS (forecast for HELPS 0.25). Across all exponents a0 stays between 1.10e-10
+and 1.15e-10 m/s2 and the dial between +1.02 and +1.27.
+Reading. These rotation curves reject the published dependence at its full strength
+and its opposite, and cannot tell a dependence a third as strong from none. The fixed
+0.5 of the program's fits is not shown to be wrong, and a0 does not depend on the
+choice at the level of a few percent. Candidate 2 remains what the locked test made
+it: not confirmed. Nothing further is planned on it here. Moves no credence.

@@ -1,5 +1,5 @@
 
-object_mtol.py, run 2026-12-13 09:35:29 UTC
+object_mtol.py, run 2026-12-13 09:37:06 UTC
 the mass-to-light check; plan: OBJECT-TABLE.md, dated addition of 2026-12-13; moves no credence
 disks with a published W1 mass-to-light ratio (by PGC number): 114 of 149; first half 60, locked half 54; range 0.20 to 0.50, median 0.354
   CHECK pass: the August dials of the two whole classes, and this script's profile has its lowest point beside them (-1.309 and +1.337; lowest grid points -1.25 and +1.25)
@@ -24,4 +24,16 @@ PART 2, THE WHOLE SAMPLE (fit parameters and likelihoods only)
   VERDICT: the published mass-to-light ratio HURTS; forecasts of the plan: HELPS 0.45, NO DIFFERENCE 0.40, HURTS 0.15
   (* a dial at an edge of its grid)
 
-checks: 1 of 1 passed
+PART 3 (extension of 2026-12-13): a weaker dependence, each disk term times (ratio/median)^k
+    k = -0.50: -2 ln L   -9585.61  change against k = 0:   +79.61  dial +1.270  a0  1.15e-10  disk factor  1.08
+    k = -0.25: -2 ln L   -9633.85  change against k = 0:   +31.38  dial +1.222  a0  1.13e-10  disk factor  1.08
+    k = +0.00: -2 ln L   -9665.22  change against k = 0:    +0.00  dial +1.173  a0  1.11e-10  disk factor  1.07
+    k = +0.25: -2 ln L   -9679.20  change against k = 0:   -13.98  dial +1.125  a0  1.10e-10  disk factor  1.07
+    k = +0.50: -2 ln L   -9676.74  change against k = 0:   -11.51  dial +1.089  a0  1.13e-10  disk factor  1.11
+    k = +0.75: -2 ln L   -9656.26  change against k = 0:    +8.96  dial +1.055  a0  1.12e-10  disk factor  1.09
+    k = +1.00: -2 ln L   -9617.88  change against k = 0:   +47.34  dial +1.022  a0  1.11e-10  disk factor  1.08
+  CHECK pass: k = 0 and k = 1 return the two fits of part 2 (-9665.22 and -9617.88)
+  best k other than 0: +0.25, change of -2 ln L -13.98; random dealings at that k: -30.82 to +65.97, median +21.33; the real assignment does better than 15 of 20
+  VERDICT of the extension: NONE HELPS; forecast HELPS 0.25
+
+checks: 2 of 2 passed

@@ -22,7 +22,7 @@ Verdict words. HOLDS, FAILS, UNDECIDED, POWER-LIMITED (the data could not decide
 power check said so), RETRACTED, CORRECTED, OPEN, NOT RUN, STOPPED, MEASURED (a number
 with no pass mark), DO NOT REDO (with the reason).
 
-Rows: 660 in 23 groups. Sources: LOG.md lines 1 to 295, the do-not-redo lists of
+Rows: 662 in 23 groups. Sources: LOG.md lines 1 to 295, the do-not-redo lists of
 DIARY.md, PREDICTIONS.md, PAPER4-SEED.md Part B, TODO.md items 27 to 32.
 
 How far to trust it. On the day it was built, 36 rows drawn at random (6 from each of
@@ -306,7 +306,7 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | Does the 9T kill fire on the measured SPARC tail exponent? | curve shape | SPARC | POWER-LIMITED: needed sigma_p <= 0.02, got >= 0.075; U-POWER | 2026-08-08 | 9T, 9U; DIARY.md:3900 |
 | Is the 9T tension (r = 0.398 below floor 0.454) real? | curve shape | SPARC | RETRACTED: dissolves at measured error; was a grid point | 2026-08-08 | 9T; DIARY.md:3903 |
 
-## MASS-TO-LIGHT (8)
+## MASS-TO-LIGHT (10)
 
 | idea | property | data | verdict | date | where |
 |---|---|---|---|---|---|
@@ -318,6 +318,8 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | Do whole-class gas-dominated fits sit at the upper bound of the disk factor? | mass-to-light, gas | SPARC gas-dominated | OPEN: pointer at 2.5 bound, not examined | 2026-12-12 | PAPER4-SEED.md:1566 |
 | At equal rotation speed, do more active disk galaxies (W3 over W1) sit lower against the equation? | star formation, mass-to-light | SPARC x z0MGS, first half, 56 galaxies | OPEN: rank correlation -0.36 (p 0.006) among 168 looks; superseded by the locked test | 2026-12-12 | OBJECT-TABLE.md; data/object_table.txt look 130 |
 | At equal rotation speed, do more active disk galaxies (W3 over W1) sit lower against the equation, on held-out galaxies? | star formation, mass-to-light | SPARC x z0MGS, locked half, 50 galaxies | FAILS: not confirmed by a narrow margin; -0.329, one-sided p 0.0104 against 0.0083 (first half -0.363) | 2026-12-12 | OBJECT-TABLE.md outcome of the first locked test; data/object_locked.txt |
+| Does the published activity-dependent mass-to-light ratio (z0MGS) fit the rotation curves better than 0.5 for all? | mass-to-light, star formation, a0 | SPARC 114 disks with a z0MGS ratio | FAILS: -2 ln L worse by 47 at full strength; a third of it gains 14, not beyond random dealing; a0 unchanged within 4% | 2026-12-13 | OBJECT-TABLE.md; calcs/object_mtol.py; data/object_mtol.txt |
+| Is the trend of a disk's level with activity at equal speed just the built-in trend with luminosity? | star formation, luminosity, mass-to-light | SPARC x z0MGS, first half | MEASURED: no; -0.29 (p 0.03) at equal speed and luminosity; the published ratio takes it to -0.14 | 2026-12-13 | OBJECT-TABLE.md; data/object_table.txt look 169; data/object_mtol.txt look 173 |
 
 ## DISTANCE-INCLINATION (12)
 
