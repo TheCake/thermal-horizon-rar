@@ -422,3 +422,37 @@ disks of different activity, and the shifts of a0 and of the dial printed here s
 how far the program's numbers could move; what is done about the papers is the
 author's decision. Otherwise the published ratio does not improve these fits and
 candidate 2 stays a near miss without an explanation. Moves no credence.
+
+2026-12-13, outcome of the mass-to-light check (run 09:35:29 UTC, 17 seconds; the
+plan was committed at 09:34:03 UTC and pushed, the column downloaded at 09:34:12),
+and one extension, written before the extension is run. 114 of the 149 disks carry
+the published ratio (60 in the first half, 54 in the locked half); it runs from 0.20
+to 0.50 with a median of 0.354.
+Part 1 (first half, 55 disks): the level against log_w3_w1 at equal speed is -0.360
+with 0.5 for all and -0.137 (p 0.31) with the published ratio (look 173): the trend
+moves more than half of the way to zero, as stated in advance for the case that the
+ratio is its reason. Look 174, added to the plan's one: the level with 0.5 against
+the published ratio itself at equal speed, +0.07 (p 0.61, 60 disks).
+Part 2 (all 114 disks, fit parameters only): with 0.5 for all the instrument gives a
+dial of +1.173, a0 = 1.11e-10 m/s2, a disk factor of 1.07, a scatter of 0.054 and
+-2 ln L = -9665.22; with each disk term multiplied by its published ratio over the
+median, +1.022, 1.11e-10, 1.08, 0.054 and -9617.88. The published ratio makes the
+fit WORSE by 47.3; by the marks it HURTS (forecast 0.15). The ratios dealt at random
+among the galaxies make it worse by 33 to 391 (median 213), and the real assignment
+does better than 18 of the 20 dealings. The classes: gas-dominated (22) dial -1.136
+with 0.5 and -0.843 with the published ratio, disk-dominated (92) +1.500 at the edge
+and +1.281; -2 ln L is worse in both (by 16 and by 20).
+Reading. The published ratio removes the one trend it was brought in for and costs
+more elsewhere: these rotation curves prefer one mass-to-light ratio for all disks to
+the published one that follows activity over a range of 0.2 to 0.5. That the
+scatter of such relations is smallest for a nearly constant ratio at 3.6 micron is
+the position of the SPARC authors (from memory; not re-read today). Candidate 2
+stays a near miss without a confirmed reason.
+
+Extension, before it is run: is a weaker dependence better than none? The disk term
+multiplied by (MTOL/median)^k for k = -0.5, -0.25, 0.25, 0.5, 0.75, beside k = 0
+(0.5 for all) and k = 1 (the published ratio), all 114 disks, the same instrument,
+-2 ln L at the lowest point of the profile. Mark: A WEAKER DEPENDENCE HELPS if some k
+lowers -2 ln L by at least 10 below its value at k = 0 and by more than in at least
+19 of 20 random dealings at that k (seed 1218); otherwise NONE HELPS. Forecast:
+HELPS 0.25. Fit parameters and likelihoods only, as in part 2.

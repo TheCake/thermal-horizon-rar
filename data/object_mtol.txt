@@ -1,0 +1,27 @@
+
+object_mtol.py, run 2026-12-13 09:35:29 UTC
+the mass-to-light check; plan: OBJECT-TABLE.md, dated addition of 2026-12-13; moves no credence
+disks with a published W1 mass-to-light ratio (by PGC number): 114 of 149; first half 60, locked half 54; range 0.20 to 0.50, median 0.354
+  CHECK pass: the August dials of the two whole classes, and this script's profile has its lowest point beside them (-1.309 and +1.337; lowest grid points -1.25 and +1.25)
+
+PART 1, FIRST HALF ONLY: does the published ratio take away the trend of candidate 2?
+  the level with 0.5 for all, against log_w3_w1 at equal speed, 55 disks:        -0.360 (p 0.0053)
+  look 173: the level with the published ratio, same disks:                       -0.137 (p 0.3115)
+  look 174 (added to the plan's one): the level with 0.5, against the ratio itself: +0.068 (p 0.6079), 60 disks
+  stated in advance: the trend moves at least half of the way to zero if the published ratio is its reason: it does
+
+PART 2, THE WHOLE SAMPLE (fit parameters and likelihoods only)
+  the disk term as it is (0.5 for all)
+    all disks with the ratio (114)     dial +1.173   a0  1.11e-10  disk factor  1.07  scatter 0.054  -2 ln L   -9665.22
+    gas-dominated among them (22)      dial -1.136   a0  0.92e-10  disk factor  2.50  scatter 0.051  -2 ln L   -1128.85
+    disk-dominated among them (92)     dial +1.500*  a0  1.17e-10  disk factor  0.98  scatter 0.052  -2 ln L   -8660.52
+  each disk term multiplied by its published ratio over the median
+    all disks with the ratio (114)     dial +1.022   a0  1.11e-10  disk factor  1.08  scatter 0.054  -2 ln L   -9617.88
+    gas-dominated among them (22)      dial -0.843   a0  0.87e-10  disk factor  2.50  scatter 0.051  -2 ln L   -1112.56
+    disk-dominated among them (92)     dial +1.281   a0  1.14e-10  disk factor  0.98  scatter 0.052  -2 ln L   -8640.78
+  change of -2 ln L for all disks with the ratio: +47.34 (negative: the published ratio fits better)
+  the ratios dealt at random among the galaxies, 20 times: change of -2 ln L from +32.82 to +390.51, median +212.97; the real assignment does better than 18 of 20
+  VERDICT: the published mass-to-light ratio HURTS; forecasts of the plan: HELPS 0.45, NO DIFFERENCE 0.40, HURTS 0.15
+  (* a dial at an edge of its grid)
+
+checks: 1 of 1 passed
