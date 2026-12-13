@@ -22,7 +22,7 @@ Verdict words. HOLDS, FAILS, UNDECIDED, POWER-LIMITED (the data could not decide
 power check said so), RETRACTED, CORRECTED, OPEN, NOT RUN, STOPPED, MEASURED (a number
 with no pass mark), DO NOT REDO (with the reason).
 
-Rows: 662 in 23 groups. Sources: LOG.md lines 1 to 295, the do-not-redo lists of
+Rows: 667 in 23 groups. Sources: LOG.md lines 1 to 295, the do-not-redo lists of
 DIARY.md, PREDICTIONS.md, PAPER4-SEED.md Part B, TODO.md items 27 to 32.
 
 How far to trust it. On the day it was built, 36 rows drawn at random (6 from each of
@@ -32,7 +32,7 @@ line, none contradicted its source. Those two and one incomplete verdict were
 corrected. Expect about one row in twenty to be off in such ways, and read the source.
 
 
-## GAS (26)
+## GAS (27)
 
 | idea | property | data | verdict | date | where |
 |---|---|---|---|---|---|
@@ -62,6 +62,7 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | Do Local Group faint dwarfs that hold gas sit at the equation when their gas is counted? | gas, luminosity | Local Volume Database gas-holding faint dwarfs (8) | DO NOT REDO: undecided, 5 of 8 with gas and 5 of 8 without | 2026-12-12 | DIARY.md:37; seed_gas.py |
 | Does the gas-rich flow subsample give a quotable a0? | gas, a0, mass-to-light | SPARC flow_gasrich | DO NOT REDO: never quote; a0-M/L ridge, no Newtonian arm | 2026-09-21 | 10V; DIARY.md:1677 |
 | Does the slope of each galaxy's residual against acceleration show the gas-dominated anomaly? | gas, curve shape | SPARC disks, first half of the object table | MEASURED: no; +0.09 per dex (p 0.21, 9 against 32 galaxies), scatter 0.20 | 2026-12-12 | data/object_table.txt look 75 |
+| Does the gas-dominated dial of paper 2 section 8 keep its sign when the stellar disk factor is held or its ceiling lifted? | gas, mass-to-light, curve shape | SPARC 38 gas-dominated galaxies | FAILS: +0.32 at 0.5, -0.10 at the catalogue's 1, -1.31 at the ceiling 2.5 where section 8's fit sits, -1.69 at 3.5 with the ceiling lifted; the class asks for a disk 2 to 5 times the catalogue's (above 1.5 in 99% of draws) | 2026-12-13 | PAPER4-SEED.md ninth note; calcs/seed_bands.py; data/seed_bands.txt |
 
 ## PRESSURE-NOISE (10)
 
@@ -78,12 +79,14 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | Does gas pressure, weighed on either side of the boost with a constant dispersion, explain the gas-dominated anomaly? | pressure, gas, a0 | SPARC gas- and disk-dominated galaxies | DO NOT REDO: fails; free a0 swallows it, held a0 moves 0.3 of 1.5 | 2026-12-12 | DIARY.md:37; seed_gas_pressure.py |
 | Does pressure support explain the gas-dominated tension, in amplitude and shape? | pressure, gas | SPARC | DO NOT REDO: dead; sign-inverted (8Y/9C) | 2026-08-06 | 8Y, 9C; DIARY.md:4322 |
 
-## SPEED-MASS (2)
+## SPEED-MASS (4)
 
 | idea | property | data | verdict | date | where |
 |---|---|---|---|---|---|
 | At intermediate and high speeds, do gas-dominated and disk-dominated galaxies differ? | gas, rotation speed | SPARC galaxies | MEASURED: 66-163 km/s inside noise; above 163 km/s +1.5 | 2026-12-12 | seed test A1; LOG.md:295 |
 | Do the fastest disk-dominated galaxies read differently from slower ones? | rotation speed | SPARC 45 DD above 163 km/s | MEASURED: +1.5 at grid edge vs -0.43 at 66-163 km/s | 2026-12-12 | PAPER4-SEED.md:1523; calcs/seed_gas_pressure.py |
+| At equal rotation speed, do gas-dominated and disk-dominated galaxies differ once a0 is held and the grid of the dial is opened? | rotation speed, gas, curve shape | SPARC, bands below 66 and 66 to 163 km/s | MEASURED: not shown to differ (shares 0.110 and 0.155 by the mark; 0.210 and 0.432 at the catalogue's disk factor); the verdict GAS of test A1 does not stand | 2026-12-13 | PAPER4-SEED.md ninth note; calcs/seed_bands.py; data/seed_bands.txt |
+| Does the dial differ between bands of rotation speed inside one kind of galaxy? | rotation speed, mass-to-light | SPARC, three bands of speed | UNDECIDED: fast against middle disk-dominated enters with the disk factor free (0.013) and gives 0.068 at the catalogue's factor; middle against slow gas-dominated 0.195 and 0.018; fast disk-dominated above our function in four variants | 2026-12-13 | PAPER4-SEED.md ninth note; data/seed_bands.txt; data/seed_bands_added.txt |
 
 ## BRIGHTNESS (2)
 
@@ -306,7 +309,7 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | Does the 9T kill fire on the measured SPARC tail exponent? | curve shape | SPARC | POWER-LIMITED: needed sigma_p <= 0.02, got >= 0.075; U-POWER | 2026-08-08 | 9T, 9U; DIARY.md:3900 |
 | Is the 9T tension (r = 0.398 below floor 0.454) real? | curve shape | SPARC | RETRACTED: dissolves at measured error; was a grid point | 2026-08-08 | 9T; DIARY.md:3903 |
 
-## MASS-TO-LIGHT (10)
+## MASS-TO-LIGHT (12)
 
 | idea | property | data | verdict | date | where |
 |---|---|---|---|---|---|
@@ -320,6 +323,8 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | At equal rotation speed, do more active disk galaxies (W3 over W1) sit lower against the equation, on held-out galaxies? | star formation, mass-to-light | SPARC x z0MGS, locked half, 50 galaxies | FAILS: not confirmed by a narrow margin; -0.329, one-sided p 0.0104 against 0.0083 (first half -0.363) | 2026-12-12 | OBJECT-TABLE.md outcome of the first locked test; data/object_locked.txt |
 | Does the published activity-dependent mass-to-light ratio (z0MGS) fit the rotation curves better than 0.5 for all? | mass-to-light, star formation, a0 | SPARC 114 disks with a z0MGS ratio | FAILS: -2 ln L worse by 47 at full strength; a third of it gains 14, not beyond random dealing; a0 unchanged within 4% | 2026-12-13 | OBJECT-TABLE.md; calcs/object_mtol.py; data/object_mtol.txt |
 | Is the trend of a disk's level with activity at equal speed just the built-in trend with luminosity? | star formation, luminosity, mass-to-light | SPARC x z0MGS, first half | MEASURED: no; -0.29 (p 0.03) at equal speed and luminosity; the published ratio takes it to -0.14 | 2026-12-13 | OBJECT-TABLE.md; data/object_table.txt look 169; data/object_mtol.txt look 173 |
+| Is the gas-dominated dial immune to the stellar mass-to-light ratio (the August check withdrawn in October, redone in the interior)? | mass-to-light, gas | SPARC 38 gas-dominated galaxies | FAILS: the dial at the factor 0.5 against 2.0 differs by 1.34 where the band was 0.2 | 2026-12-13 | PAPER4-SEED.md ninth note; data/seed_bands_added.txt |
+| Does the gas-dominated reversal exist with a mass-to-light ratio free for each galaxy under a wide prior? | mass-to-light, gas | none yet | NOT RUN: named in August (8S-c) as the control still to be run; needed before paper 2 section 8 is reworded; the 0.1 dex prior of stage 4Z is too narrow for a factor of 3.5 | 2026-12-13 | PAPER4-SEED.md ninth note, second outcome |
 
 ## DISTANCE-INCLINATION (12)
 

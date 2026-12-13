@@ -1,0 +1,57 @@
+
+seed_bands.py, the additions, run 2026-12-13 10:16:34 UTC
+ADDED AFTER THE FIRST RUN (no marks), as written in the first outcome of the ninth note before this run
+grid, walk, draws and seeds as in the first run (400 draws; the same galaxies drawn); * # as there
+
+ADDITION 1  EVERY SET WITH THE DISK FACTOR HELD AT 1 (the catalogue's mass-to-light ratio)
+  gas-dominated, all
+    a0 free: lambda -0.095  interval -0.38 to +0.21; a0 1.11e-10, scatter 0.070; smallest nu 1.38; -2 ln L above the fit with the factor free (-1.309 at 2.50): 115.7
+             -2 ln L above the minimum: at lambda = 0    0.0, at lambda = 1   11.4; draws: 5th -2.275, median -0.215, 95th +1.831, 0% at an end
+    a0 held: lambda -0.251  interval -0.44 to -0.07; a0 1.20e-10, scatter 0.070; smallest nu 1.33; -2 ln L above the fit with the factor free (-1.497 at 2.50): 108.4
+             -2 ln L above the minimum: at lambda = 0    1.4, at lambda = 1   28.1; draws: 5th -1.254, median -0.211, 95th +1.051, 0% at an end
+  disk-dominated, all
+    a0 free: lambda +1.408  interval +1.35 to +1.52; a0 1.11e-10, scatter 0.055; smallest nu 1.00; -2 ln L above the fit with the factor free (+1.337 at 1.04): 1.2
+             -2 ln L above the minimum: at lambda = 0  350.9, at lambda = 1   20.6; draws: 5th +0.861, median +1.453, 95th +2.595, 0% at an end
+    a0 held: lambda +1.330  interval +1.24 to +1.30; a0 1.20e-10, scatter 0.055; smallest nu 1.00; -2 ln L above the fit with the factor free (+1.262 at 1.03): 2.0
+             -2 ln L above the minimum: at lambda = 0  492.1, at lambda = 1   24.8; draws: 5th +1.015, median +1.327, 95th +1.661, 0% at an end
+  gas-dominated, slow
+    a0 free: lambda -5.151  interval -5.80 to -4.48; a0 2.29e-10, scatter 0.059; smallest nu 1.45; -2 ln L above the fit with the factor free (-5.356 at 0.86): 0.2
+             -2 ln L above the minimum: at lambda = 0   43.8, at lambda = 1   57.5; draws: 5th -6.000, median -5.272, 95th -2.113, 31% at an end
+    a0 held: lambda -1.701  interval -2.01 to -1.40; a0 1.20e-10, scatter 0.067; smallest nu 2.06; -2 ln L above the fit with the factor free (-2.641 at 2.48): 1.9
+             -2 ln L above the minimum: at lambda = 0   23.2, at lambda = 1   51.5; draws: 5th -2.668, median -1.755, 95th -0.591, 0% at an end
+  gas-dominated, middle
+    a0 free: lambda +0.694  interval +0.34 to +1.06; a0 1.15e-10, scatter 0.068; smallest nu 1.65; -2 ln L above the fit with the factor free (-0.904 at 2.50): 138.1
+             -2 ln L above the minimum: at lambda = 0    3.6, at lambda = 1    0.6; draws: 5th -1.535, median +0.708, 95th +4.237, 2% at an end
+    a0 held: lambda +0.639  interval +0.33 to +0.97; a0 1.20e-10, scatter 0.068; smallest nu 1.68; -2 ln L above the fit with the factor free (-0.976 at 2.50): 135.3
+             -2 ln L above the minimum: at lambda = 0    4.4, at lambda = 1    1.1; draws: 5th -0.918, median +0.667, 95th +4.536, 2% at an end
+  disk-dominated, slow
+    a0 free: lambda +2.232  interval +1.53 to +2.77; a0 0.25e-10, scatter 0.054; smallest nu 1.53; -2 ln L above the fit with the factor free (+3.445 at 0.70): 1.8
+             -2 ln L above the minimum: at lambda = 0    9.3, at lambda = 1    2.7; draws: 5th -0.186, median +1.770, 95th +4.098, 0% at an end
+    a0 held: lambda -0.891  interval -1.38 to -0.34; a0 1.20e-10, scatter 0.111; smallest nu 1.24; -2 ln L above the fit with the factor free (+0.460 at 0.52): 3.8
+             -2 ln L above the minimum: at lambda = 0    2.4, at lambda = 1    8.5; draws: 5th -2.389, median -0.620, 95th +2.057, 0% at an end
+  disk-dominated, middle
+    a0 free: lambda +0.631  interval +0.47 to +0.79; a0 1.40e-10, scatter 0.061; smallest nu 1.00; -2 ln L above the fit with the factor free (-0.431 at 1.56): 45.8
+             -2 ln L above the minimum: at lambda = 0   24.3, at lambda = 1    6.1; draws: 5th -0.387, median +0.683, 95th +1.809, 2% at an end
+    a0 held: lambda +0.952  interval +0.91 to +1.04; a0 1.20e-10, scatter 0.062; smallest nu 1.00; -2 ln L above the fit with the factor free (-0.153 at 1.51): 41.4
+             -2 ln L above the minimum: at lambda = 0   81.4, at lambda = 1    0.0; draws: 5th +0.370, median +0.975, 95th +1.588, 0% at an end
+  disk-dominated, fast
+    a0 free: lambda +2.055  interval +1.92 to +2.21; a0 0.94e-10, scatter 0.049; smallest nu 1.00; -2 ln L above the fit with the factor free (+2.388 at 0.90): 4.7
+             -2 ln L above the minimum: at lambda = 0  395.8, at lambda = 1   69.2; draws: 5th +1.280, median +2.152, 95th +4.439, 0% at an end
+    a0 held: lambda +1.604  interval +1.49 to +1.64; a0 1.20e-10, scatter 0.049; smallest nu 1.00; -2 ln L above the fit with the factor free (+1.800 at 0.93): 4.7
+             -2 ln L above the minimum: at lambda = 0  481.2, at lambda = 1   60.8; draws: 5th +1.256, median +1.607, 95th +1.906, 0% at an end
+  the four differences of Part 2 at the factor 1 (no mark; the first run's rule would read the share with a0 held)
+    K-slow   a0 held: -0.891  minus -1.701  = +0.810; draws: 5th -1.147, median +1.071, 95th +3.937; at or below zero 0.210; gain of two dials over one 1.9
+    K-slow   a0 free: +2.232  minus -5.151  = +7.383; draws: 5th +3.504, median +6.789, 95th +9.516; at or below zero 0.000; gain of two dials over one 50.1
+    K-middle a0 held: +0.952  minus +0.639  = +0.313; draws: 5th -3.534, median +0.274, 95th +2.136; at or below zero 0.432; gain of two dials over one 1.1
+    K-middle a0 free: +0.631  minus +0.694  = -0.063; draws: 5th -3.672, median -0.058, 95th +3.438; at or below zero 0.517; gain of two dials over one 0.0
+    S-disk   a0 held: +1.604  minus +0.952  = +0.652; draws: 5th -0.049, median +0.609, 95th +1.325; at or below zero 0.068; gain of two dials over one 20.7
+    S-disk   a0 free: +2.055  minus +0.631  = +1.424; draws: 5th -0.055, median +1.631, 95th +3.890; at or below zero 0.058; gain of two dials over one 45.1
+    S-gas    a0 held: +0.639  minus -1.701  = +2.340; draws: 5th +0.486, median +2.418, 95th +6.236; at or below zero 0.018; gain of two dials over one 26.4
+    S-gas    a0 free: +0.694  minus -5.151  = +5.845; draws: 5th +1.923, median +5.816, 95th +9.059; at or below zero 0.025; gain of two dials over one 47.1
+
+ADDITION 2  THE GAS-DOMINATED CLASS WITH THE DISK FACTOR FREE UP TO 10: the draws
+    a0 free: fitted factor 5th 2.09, median 3.35, 95th 5.31; share above 1.5: 0.990, above 2.5: 0.865, at 10: 0.007; dial 5th -2.392, median -1.659, 95th -0.656, 0% at an end
+    a0 held: fitted factor 5th 2.00, median 3.25, 95th 4.85; share above 1.5: 0.993, above 2.5: 0.818, at 10: 0.000; dial 5th -2.463, median -1.753, 95th -0.879, 0% at an end
+  the August check that was withdrawn, in its own terms (a0 free; the dial at the factor 0.5 against 2.0, to agree within 0.2): +0.316 against -1.023, difference 1.340
+
+507 s on 14 processes

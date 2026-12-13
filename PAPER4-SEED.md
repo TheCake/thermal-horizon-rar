@@ -1855,3 +1855,115 @@ and 95th percentile: 0.75, and include +1: 0.30; the 5th percentile of
 the fitted factor of the class is above 1.5: 0.60. Output
 data/seed_bands_added.txt, about ten minutes on the processor. Moves no
 credence.
+
+Outcome of the ninth note, second part: the additions (2026-12-13,
+10:38 UTC by the clock; the first part, with the additions written
+in it, was committed at 10:15:33 UTC and pushed; the additions were run
+at 10:16:34 UTC, 507 s on 14 processes; output
+data/seed_bands_added.txt; the script gained a second mode and its first
+is unchanged). No marks.
+
+Addition 1, every set with the disk factor held at 1, the catalogue's
+mass-to-light ratio, read with a0 held (the value with a0 free beside,
+where it can be read). Slow: gas-dominated -1.701 (interval -2.01 to
+-1.40; draws at the 5th, 50th and 95th percentile -2.668, -1.755,
+-0.591; lambda = 0 costs 23.2), disk-dominated -0.891 (-1.38 to -0.34;
+draws -2.389, -0.620, +2.057). Middle: gas-dominated +0.639 (+0.33 to
++0.97; draws -0.918, +0.667, +4.536; a0 free +0.694), disk-dominated
++0.952 (+0.91 to +1.04; draws +0.370, +0.975, +1.588; lambda = 1 costs
+0.0 and lambda = 0 costs 81.4; a0 free +0.631). Fast: disk-dominated
++1.604 (+1.49 to +1.64; draws +1.256, +1.607, +1.906; lambda = 1 costs
+60.8; a0 free +2.055). The classes: gas-dominated -0.251 (-0.44 to
+-0.07; draws -1.254, -0.211, +1.051; a0 free -0.095, interval -0.38 to
++0.21, draws -2.275, -0.215, +1.831), disk-dominated +1.330 (draws
++1.015, +1.327, +1.661). What holding the factor costs in -2 ln L
+against the fit with the factor free up to 2.5, the engine's range: the
+gas-dominated class 108.4 (a0 free 115.7), its middle half 135.3, its
+slow half 1.9; the disk-dominated middle set 41.4, the slow one 3.8, the
+fast one 4.7, the class 2.0. (Against the fit with the ceiling at 10,
+from the first run: the class 114.8 and 126.4, its middle half 158.6 and
+160.5.) The four differences at the factor 1 with a0 held: K-slow
++0.810 (share at or below zero 0.210), K-middle +0.313 (0.432), S-disk
++0.652 (0.068), S-gas +2.340 (0.018); with a0 free the shares are 0.000
+(the two slow sets, which cannot be read), 0.517, 0.058 and 0.025.
+
+Addition 2, the gas-dominated class with the factor free up to 10, 400
+draws: the fitted factor is 2.09, 3.35 and 5.31 at the 5th, 50th and
+95th percentile with a0 free (2.00, 3.25, 4.85 with a0 held); it is
+above 1.5 in 99% of the draws and above 2.5 in 87% (82%); the dial is
+-2.392, -1.659, -0.656 (-2.463, -1.753, -0.879). The August check in its
+own terms: +0.316 at the factor 0.5 against -1.023 at 2.0, a difference
+of 1.340 where the band was 0.2.
+
+Forecasts of the first part: S-disk at the factor 1 within 5%: no, 0.068
+(I gave 0.35); the draws of the gas-dominated class at the factor 1
+include zero: yes (0.75); they include +1: yes in both modes, 95th
+percentiles +1.05 and +1.83 (I gave 0.30); the 5th percentile of the
+fitted factor above 1.5: yes (0.60).
+
+Corrections to the ninth note and to the first part, from a second
+reader of the claims. (i) The engine's -1.309 halves to -0.65; the -0.66
+of section 8 is the -1.315 of stage 8S-c (data/stage8sc_gddist.txt), and
+the two agree to 0.006 in the dial. (ii) "Part 3 shows the dial moving
+with that factor in every set": Part 3 covers four sets and no band of
+the disk-dominated class; Addition 1 now shows it for those bands too
+(middle -0.153 at a fitted 1.51 against +0.952 at 1). (iii) The meaning
+(d) of the note, an optimum where the smallest boost is below 1, applies
+to the gas-dominated middle half as well (0.88) and, by a hair, to the
+disk-dominated middle set with the factor free (0.96 with a0 free, 0.99
+held), which is one leg of the difference that entered; at the factor 1
+that set's smallest boost is 1.00.
+
+What the two parts say together.
+(1) The value of section 8 for the gas-dominated class is a fit resting
+against the ceiling of the disk factor. The class asks for a stellar
+disk two to five times the catalogue's (a mass-to-light ratio of 1.0 to
+2.7 at 3.6 micron, well above the catalogue's 0.5; where such ratios are
+usually placed was not checked at a source here), for more than 1.5
+times in 99% of the draws. Given that disk it reads a negative dial with
+a boost below 1 at some points. Held at the catalogue's value it reads
+-0.10 to -0.25, no reversal, and fits worse by 115 to 126 in -2 ln L
+than with the ceiling lifted, a number that overstates because the
+points of one galaxy are not independent. Which of the two the galaxies are telling is not decided by
+this instrument: mass distributed like the stars that the mass models
+miss, or a shape of the curves that the family cannot take and that the
+factor imitates.
+(2) The premise of the section, that the stellar mass-to-light ratio
+nearly drops out in these galaxies, does not hold here: the dial of the
+class moves by 1.6 over factors of 0.5 to 2.5.
+(3) At equal speed the two kinds are not shown to differ. The share of
+draws at or below zero is 0.110 and 0.155 with the factor free, which is
+the marked reading, and 0.210 and 0.432 with the factor held at 1, where
+no mark was set. The disk-dominated set reads above the gas-dominated
+one in all four, and the slow disk-dominated set has 48 points, so this
+is an absence of evidence and no more. Speed is not established either.
+The one difference that passed the mark, the fast against the middle
+disk-dominated set, shrinks from +1.95 to +0.65 once both sets take the
+catalogue's factor (share 0.013 to 0.068): two thirds of it was a
+difference of fitted disk factors, as the first part feared. The middle
+against the slow gas-dominated half goes the other way (0.195 with the
+factor free, 0.018 at the factor 1). No step in speed passes 5% in both
+treatments of the factor. With the factor at 1 and a0 held the values
+rise with speed in both kinds (-1.70 and -0.89 below 66 km/s, +0.64 and
++0.95 between 66 and 163, +1.60 above); with the factor free the
+disk-dominated values do not line up (+0.46, -0.15, +1.80). The
+statement of section 8 that the split follows the galaxy type rests on
+points at equal acceleration (8X); at equal speed it is not supported,
+and a split by speed is not established in its place.
+(4) Three things hold in every variant run here. The slow gas-dominated
+half reads negative at every factor from 0.5 to 4 with a0 held (-1.0 to
+-3.1: the sign holds, the value triples). The galaxies of the middle
+band are fitted better
+with heavier disks (1.5 times the catalogue's in the disk-dominated set,
+3.9 times in the gas-dominated one). The fast disk-dominated galaxies
+read above our function in all four variants (5th percentiles of the
+draws +1.26 to +1.28, against 1).
+(5) Not done, and needed before any of this is carried into a paper: the
+same reading with a mass-to-light ratio free for each galaxy under a
+prior (the hierarchical treatment of paper 2's section 3; in August,
+stage 8S-c named it as the control still to be run on this class, and
+the record shows no such run); the dial by band of acceleration inside
+one band of speed (regime against speed, the question of 8X asked the
+other way); and a test on other data of whether gas-dominated galaxies
+carry mass that follows the stellar light. Nothing in paper 2 is edited;
+the note for the author is a separate text. Moves no credence.

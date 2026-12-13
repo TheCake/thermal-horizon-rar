@@ -10,6 +10,7 @@ here with two changes that are idle on the August grid: it is evaluated on the p
 set only, and the upper bound of the disk factor is an argument.
 
 usage (from the repository root): py -X utf8 calcs/seed_bands.py data/seed_bands.txt [draws] [processes]
+the additions of the first outcome:  py -X utf8 calcs/seed_bands.py data/seed_bands_added.txt added [draws] [processes]
 """
 import contextlib
 import datetime
@@ -232,6 +233,14 @@ def work(task):
     gals = S[name]
     rng = np.random.default_rng([SEED, NAMES.index(name), chunk])
     res = []
+    if kind == 'boot2':                 # the added blocks: the same draws, the disk factor held or its bound opened
+        fheld, fmax = task[5], task[6]
+        for _ in range(n):
+            draw = rng.integers(0, len(gals), size=len(gals))
+            prof, ths = profile_out(E, instance(E, [gals[j] for j in draw]), GRID, la0, fheld, fmax)
+            lam, flag, i = read(prof, GRID)
+            res.append((lam, flag, fheld if fheld is not None else float(ths[i][1]) if flag != 'N' else float('nan')))
+        return task, res
     for _ in range(n):
         draw = rng.integers(0, len(gals), size=len(gals))
         prof, _ = profile_out(E, instance(E, [gals[j] for j in draw]), GRID, la0)
@@ -411,6 +420,79 @@ def main():
     return finish(0)
 
 
+def added():
+    """the additions written in the first outcome of the ninth note, before they were run; no marks"""
+    stamp = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M:%S UTC')
+    ndraw = int(sys.argv[3]) if len(sys.argv) > 3 else NDRAW
+    nproc = int(sys.argv[4]) if len(sys.argv) > 4 else max(1, min(14, (os.cpu_count() or 2) - 2))
+    t0 = time.time()
+    nch = int(math.ceil(ndraw/CHUNK))
+    gd = 'gas-dominated, all'
+    out()
+    out(f"seed_bands.py, the additions, run {stamp}")
+    out("ADDED AFTER THE FIRST RUN (no marks), as written in the first outcome of the ninth note before this run")
+    out(f"grid, walk, draws and seeds as in the first run ({ndraw} draws; the same galaxies drawn); * # as there")
+    out()
+    tasks = [('direct', n_, h_, f_, 2.5) for n_ in NAMES for h_ in (False, True) for f_ in (1.0, None)]
+    tasks += [('direct', gd, False, f_, 2.5) for f_ in (0.5, 2.0)]
+    btasks = [('boot2', n_, h_, c_, min(CHUNK, ndraw - c_*CHUNK), 1.0, 2.5) for n_ in NAMES for h_ in (False, True) for c_ in range(nch)]
+    btasks += [('boot2', gd, h_, c_, min(CHUNK, ndraw - c_*CHUNK), None, FOPEN) for h_ in (False, True) for c_ in range(nch)]
+    with multiprocessing.get_context('spawn').Pool(nproc) as pool:
+        D = dict(pool.imap_unordered(work, tasks))
+        B, done = {}, 0
+        for task, res in pool.imap_unordered(work, btasks):
+            B[task] = res
+            done += 1
+            if done % 16 == 0 or done == len(btasks):
+                print(f"  [draws: {done} of {len(btasks)} chunks, {time.time() - t0:.0f} s]", flush=True)
+
+    def draws(name, held, fheld, fmax):
+        rows = [x for c_ in range(nch) for x in B[('boot2', name, held, c_, min(CHUNK, ndraw - c_*CHUNK), fheld, fmax)]]
+        return np.array([x[0] for x in rows]), np.array([x[1] != '' for x in rows]), np.array([x[2] for x in rows])
+
+    i0, i1 = int(np.argmin(np.abs(GRID))), int(np.argmin(np.abs(GRID - 1.0)))
+    out("ADDITION 1  EVERY SET WITH THE DISK FACTOR HELD AT 1 (the catalogue's mass-to-light ratio)")
+    for name in NAMES:
+        out(f"  {name}")
+        for held in (False, True):
+            r, rf = D[('direct', name, held, 1.0, 2.5)], D[('direct', name, held, None, 2.5)]
+            lo, hi = interval(r['prof'], GRID, r['i'])
+            p = r['prof']
+            x, e, _ = draws(name, held, 1.0, 2.5)
+            q = np.nanpercentile(x, [5, 50, 95])
+            out(f"    {mode(held)}: lambda {r['lam']:+.3f}{star(r['flag'])} interval {lo} to {hi}; a0 {10**r['th'][0]/1e-10:4.2f}e-10, "
+                f"scatter {r['th'][2]:.3f}; smallest nu {r['numin']:.2f}; -2 ln L above the fit with the factor free "
+                f"({rf['lam']:+.3f} at {rf['th'][1]:.2f}): {p[r['i']] - rf['prof'][rf['i']]:.1f}")
+            out(f"             -2 ln L above the minimum: at lambda = 0 {p[i0] - p[r['i']]:6.1f}, at lambda = 1 {p[i1] - p[r['i']]:6.1f}; "
+                f"draws: 5th {q[0]:+.3f}, median {q[1]:+.3f}, 95th {q[2]:+.3f}, {100*np.mean(e):.0f}% at an end")
+    out("  the four differences of Part 2 at the factor 1 (no mark; the first run's rule would read the share with a0 held)")
+    for tag, na, nb in COMPARE:
+        for held in (True, False):
+            ra, rb = D[('direct', na, held, 1.0, 2.5)], D[('direct', nb, held, 1.0, 2.5)]
+            d = draws(na, held, 1.0, 2.5)[0] - draws(nb, held, 1.0, 2.5)[0]
+            d = d[np.isfinite(d)]
+            q = np.percentile(d, [5, 50, 95])
+            both = ra['prof'] + rb['prof']
+            gain = float(np.min(both[np.isfinite(both)]) - ra['prof'][ra['i']] - rb['prof'][rb['i']])
+            out(f"    {tag:8s} {mode(held)}: {ra['lam']:+.3f}{star(ra['flag'])} minus {rb['lam']:+.3f}{star(rb['flag'])} = {ra['lam'] - rb['lam']:+.3f}; "
+                f"draws: 5th {q[0]:+.3f}, median {q[1]:+.3f}, 95th {q[2]:+.3f}; at or below zero {float(np.mean(d <= 0)):.3f}; "
+                f"gain of two dials over one {gain:.1f}")
+    out()
+    out("ADDITION 2  THE GAS-DOMINATED CLASS WITH THE DISK FACTOR FREE UP TO 10: the draws")
+    for held in (False, True):
+        x, e, f = draws(gd, held, None, FOPEN)
+        qf, qx = np.nanpercentile(f, [5, 50, 95]), np.nanpercentile(x, [5, 50, 95])
+        out(f"    {mode(held)}: fitted factor 5th {qf[0]:.2f}, median {qf[1]:.2f}, 95th {qf[2]:.2f}; share above 1.5: {np.mean(f > 1.5):.3f}, "
+            f"above 2.5: {np.mean(f > 2.5):.3f}, at 10: {np.mean(f >= 9.99):.3f}; dial 5th {qx[0]:+.3f}, median {qx[1]:+.3f}, 95th {qx[2]:+.3f}, "
+            f"{100*np.mean(e):.0f}% at an end")
+    a, b = D[('direct', gd, False, 0.5, 2.5)], D[('direct', gd, False, 2.0, 2.5)]
+    out(f"  the August check that was withdrawn, in its own terms (a0 free; the dial at the factor 0.5 against 2.0, to agree within 0.2): "
+        f"{a['lam']:+.3f} against {b['lam']:+.3f}, difference {abs(a['lam'] - b['lam']):.3f}")
+    out()
+    out(f"{time.time() - t0:.0f} s on {nproc} processes")
+    return finish(0)
+
+
 def finish(code):
     if len(sys.argv) > 1:
         with open(sys.argv[1], 'w', encoding='utf-8', newline='\n') as f:
@@ -419,4 +501,4 @@ def finish(code):
 
 
 if __name__ == '__main__':
-    sys.exit(main())
+    sys.exit(added() if len(sys.argv) > 2 and sys.argv[2] == 'added' else main())
