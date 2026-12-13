@@ -1760,3 +1760,98 @@ gas, speed and mass-to-light are already closed to the locked half of
 the object table (OBJECT-TABLE.md). Compute: the processor only, about
 ten minutes in parallel. Script calcs/seed_bands.py, output
 data/seed_bands.txt, seed 1219. Moves no credence.
+
+Outcome of the ninth note, first part (2026-12-13, 10:15 UTC by the
+clock; the note was committed at 09:55:58 UTC and pushed; the script was
+read by a second reader before its only run, which started at 10:02:49
+UTC and took 552 s on 14 processes, where the note said about ten
+minutes; output data/seed_bands.txt; 11 of 11 checks, the copied
+likelihood equal to the engine's to the last digit at 400 random
+parameter values). After the reading and before the run the script was
+changed in places that touch no mark: the further starts are tried with
+a0 held as well; an undefined likelihood is counted in the identity
+check and not passed over; a set without any fit is printed as such; the
+two ways an interval can stay open are told apart; and a held disk
+factor at which the Newtonian pull of a point is not positive would be
+fitted without that point, as the engine's loader does (it did not
+occur).
+
+Part 3 first, because it changes how the rest is read. By the marks: the
+sign DOES NOT SURVIVE, the dial DEPENDS on the disk factor, and the class
+value is PINNED BY THE BOUND (I had given these 0.30, 0.45 and 0.40).
+The gas-dominated class with a0 free, disk factor held at 0.5: +0.316;
+at 1, the catalogue's value: -0.095; at 1.5: -0.638; at 2: -1.023; at
+2.5: -1.309; at 4: -1.856; free up to 10: -1.689 at a factor of 3.54.
+The value of section 8 (-1.309, c1 = -0.66) is the fit at the upper
+bound of the factor, 2.5, which is a mass-to-light ratio of 1.25 at 3.6
+micron; the August stage behind the section (8S-c) carries the same
+bound. In -2 ln L the catalogue's factor stands 126.4 above the fit with
+the factor free (2.5: 10.7; 4: 3.7). In the terms of the August check
+that was withdrawn (the dial at 0.5 against the dial at 2.0, to agree
+within 0.2) the difference is 1.34. With a0 held the picture is the
+same: +0.634, -0.251, -0.836, -1.222, -1.497, -1.994; free, -1.798 at
+3.19. At the optimum of the class the smallest boost is 0.82 (0.70 with
+the bound open): the fitted curve asks for less than Newtonian gravity
+at some points. The two halves differ. The slow half with a0 held reads
+negative at every factor (-0.999 at 0.5, -1.701 at 1, -2.761 at 2.5) and
+its likelihood hardly cares above 1 (2.1 at 1, 0.1 at 2.5). The middle
+half reads +0.694 at the catalogue's factor and -0.904 at 2.5 (a0 free)
+and is the one that asks for the heavy disk (160.5 at 1, 22.4 at 2.5,
+best at 3.85). The disk-dominated class holds its factor at 1.04 (1.5
+costs 145.6) and its dial moves with the factor as well (+1.408 at 1,
++0.315 at 1.5).
+
+Part 1, the edges. With a0 held every set has an interior optimum:
+gas-dominated slow -2.641 (interval -2.93 to -1.85; draws at the 5th,
+50th and 95th percentile -3.332, -2.399, +0.277; smallest boost 1.26);
+gas-dominated middle -0.976 (disk factor at its bound; draws -1.768,
+-0.997, +0.761); disk-dominated slow +0.460 (interval -0.50 to +1.61;
+draws -1.555, +0.104, +4.308; lambda = 0 and lambda = 1 both stand 0.2
+above the minimum, so its 48 points decide nothing); disk-dominated
+middle -0.153 (interval -0.30 to +0.02; draws -0.643, -0.121, +0.780;
+lambda = 1 costs 34.5; disk factor 1.51); disk-dominated fast +1.800
+(interval 1.70 to 1.87; draws +1.259, +1.788, +2.459; lambda = 1 costs
+40.3; disk factor 0.93). With a0 free the two slow sets cannot be read:
+the gas-dominated one goes to -5.356 with a0 at 2.31e-10 m/s2 and 31% of
+its draws at the end of the grid, the disk-dominated one to +3.445 with
+a0 at its lower bound of 0.25e-10 and 17% at the end. The fast
+disk-dominated set has an interior optimum with a0 free too (+2.388, a0
+0.85e-10). Of yesterday's three edge values two were true edges (the
+fast disk-dominated set, where +1.5 stood for +1.8 to +2.4, and the slow
+gas-dominated set, where -2.0 stood for -2.6 with a0 held) and one was
+made by the free a0 (the slow disk-dominated set).
+The two classes are unchanged on the opened grid (-1.309 and +1.337;
+draws -2.127 to -0.365 and +0.492 to +3.212).
+
+Part 2, kind and speed, by the mark with a0 held. K-slow does not enter:
++3.101, draws -0.797, +2.243, +6.204, share at or below zero 0.110.
+K-middle does not enter: +0.824, share 0.155. S-disk ENTERS: +1.953,
+draws +0.986, +1.841, +2.820, share 0.013. S-gas does not enter: +1.664,
+share 0.195. (Forecasts 0.55, 0.15, 0.85, 0.60.) With a0 free the shares
+are 0.003, 0.290, 0.028 and 0.025, the first and the last resting on the
+two slow sets that cannot be read. The gain in -2 ln L of two dials over
+one, a0 held: 7.4, 15.2, 64.8, 5.5. So the verdict GAS of test A1 does
+not stand once a0 is held: the kinds differ in the same direction in
+both bands and in neither by the mark, and the one difference that
+enters is between two bands of speed inside the disk-dominated class.
+
+By the note's own table of meanings this is (b) and (c), and (d) for the
+gas-dominated class, whose optimum sits where the boost falls below 1.
+One caution before any of it is carried to the section. The fitted disk
+factor differs from set to set (0.93 in the fast disk-dominated set,
+1.51 in the middle one, 2.5 or more in the gas-dominated class), and
+Part 3 shows the dial moving with that factor in every set. The
+difference that ENTERS could be a difference of disk factors in another
+dress. Additions, written here before they are run, without marks:
+(1) every set with the disk factor held at 1, a0 free and held: the
+optimum, its interval, -2 ln L at lambda = 0 and 1, what holding the
+factor costs against the free fit, and 400 draws with the seeds of the
+first run; the four differences of Part 2 at that factor. (2) The
+gas-dominated class with the factor free up to 10: 400 draws of the
+fitted factor and of the dial. Forecasts: at the factor 1 the share of
+S-disk at or below zero is at most 0.05 with a0 held: 0.35; the draws of
+the gas-dominated class at the factor 1 include zero between their 5th
+and 95th percentile: 0.75, and include +1: 0.30; the 5th percentile of
+the fitted factor of the class is above 1.5: 0.60. Output
+data/seed_bands_added.txt, about ten minutes on the processor. Moves no
+credence.
