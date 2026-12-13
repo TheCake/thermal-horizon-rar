@@ -2235,3 +2235,123 @@ with a dial near zero). The reading cannot settle that trade; it can
 say whether heavy disks are physically available.
 
 Nothing in paper 2 is edited. Moves no credence.
+
+Outcome of the eleventh note, first part (2026-12-13, 20:04 UTC by the
+clock; the plan was committed at 19:28:07 UTC and pushed; the reports of
+the reading came in after it).
+
+(1) One by one. The outcome is among today's dated additions to
+OBJECT-TABLE.md (calcs/object_own.py, data/object_own.txt). In short:
+nothing stands out among 83 looks. In the first half 9 of the 10
+gas-dominated disks of the middle band ask for more than twice the
+catalogue's disk at the standard function with a0 held (8 of 10 at our
+function), each by 26 to 151 in -2 ln L, the three whose distances do
+not come from the flow model as the six whose distances do. In the slow
+band seven of ten are indifferent, two ask for a lighter disk (DDO154,
+NGC3109) and one for a much heavier one. This is a statement about the
+first half: the counts of the tenth outcome, which were over both
+halves, leave few such disks for the locked half, and that difference
+is not explained (the addition says why nothing of the locked half is
+computed to resolve it). Three additions are declared there and not yet
+run.
+
+(2) What is published. Twenty papers were checked and nineteen are
+cited. Every identifier was checked against the arXiv listing (title
+and authors), and every statement used below was found in the full text
+of the paper, searched by script; nothing is taken from memory or from
+a summary. From tables and notes on single galaxies only galaxies of
+the first half are used here. The searches showed more than that, and
+this is recorded because of the lock: the output of one search held the
+2010 paper's notes on a few other galaxies, one of them a disk of the
+locked half, and a few rows of a 1996 table; a helper that located the
+columns of the 2018 table saw two unlabelled slices of it. Nothing of
+this was tabulated or set against a property.
+
+Ordinary mass that follows the starlight. The catalogue leaves the
+molecular gas out and says so: "If molecules are distributed in a
+similar way as the stars, their contribution is implicitly included in
+the assumed value" of the mass-to-light ratio (Lelli et al. 2016,
+arXiv:1606.09251); its factor 1.33 is helium alone. Molecular gas seen
+in CO is about a tenth of the stellar mass in the surveyed galaxies:
+"on average 10%" below 5e10 Msun (Saintonge et al. 2017,
+arXiv:1710.02157) and 0.09 to 0.13 in a survey of stellar masses of
+10^8.5 to 10^10 Msun (Bothwell et al. 2014, arXiv:1409.4764). Relative
+to the atomic gas it is 9% to 27%, rising with stellar mass and varying
+"by two orders of magnitude" from galaxy to galaxy (Catinella et al.
+2018, arXiv:1802.02373). In a sample of spirals it falls off with a
+scale length of about 0.2 r25, where r25 is about 4.7 scale lengths of
+the 3.6 micron light (Schruba et al. 2011, arXiv:1105.4605), that is,
+about as the starlight does. The mass-to-light ratio at 3.6 micron:
+0.47, with 0.4 to 0.5 from gas-rich galaxies (McGaugh and Schombert
+2014, arXiv:1407.1839); 0.6 for a Chabrier initial mass function (Meidt
+et al. 2014, arXiv:1402.5210). The arithmetic, as a factor on the
+catalogue's disk: (0.47 to 0.6)/0.5 = 0.94 to 1.2 from the stars; with
+molecular gas at 0.09 to 0.13 of the stellar mass, 1.0 to 1.3; with
+molecular gas at 9% to 27% of the atomic gas in a galaxy whose
+gas-to-star ratio is G, the term is 0.09 to 0.27 times G/1.33, which at
+the median G of the ten first-half disks of the middle band (2.2) gives
+1.1 to 1.6. By the mark: OPEN (forecast 0.35): the published amounts
+stay below 1.5 when the molecular gas is scaled by the stars and cross
+it when it is scaled by the atomic gas, and none of the surveys covers
+galaxies like most of these (seven of the nine heavy disks of the first
+half have stellar masses of 1.6e8 to 8.3e8 Msun at the catalogue's
+ratio). Two published claims could raise the amount further, and
+neither is established for galaxies of this kind. One is molecular gas
+that CO does not trace, "70% to 100 %" of the molecular mass in
+metal-poor dwarf galaxies (Madden et al. 2020, arXiv:2009.00649). The
+other is atomic gas hidden by opacity, a factor of 1.34 +- 0.05 from
+three nearby galaxies (Braun 2012, arXiv:1202.1840), which a later
+study of two of them does not support (Koch et al. 2021,
+arXiv:2104.02678) and which would follow the gas, not the stars. The
+factors the nine disks ask for (2.6 to 6.6, one at the end of the grid)
+are well above every one of these figures; addition (2) of
+OBJECT-TABLE.md puts them in units of the gas mass.
+
+Fits with a free ratio: KNOWN ELSEWHERE (forecast 0.60), and more
+directly than expected. The fit of the radial acceleration relation to
+each SPARC galaxy (Li et al. 2018, arXiv:1803.00022) uses our function
+with the acceleration scale at 1.20e-10 m/s2 for all galaxies, lets
+distance and inclination move within their errors and holds the disk
+ratio near 0.5 by a prior of 0.1 dex. Its table of fitted ratios shows
+the demand galaxy by galaxy. For eight of the nine heavy disks of the
+first half it gives 0.86 to 2.49 against the prior's 0.5 (UGC00128
+2.49, UGC00731 2.39, UGC05716 1.41, UGC12732 1.07, UGC06446 1.04,
+UGC06667 1.00, NGC0289 0.92, UGC08490 0.86); for the heavy disk of the
+slow band, UGC05764, 3.83; for the two light ones, DDO154 and NGC3109,
+0.19 and 0.21; for NGC1003 0.37. NGC2915 is the exception: 0.32, with
+the inclination and the distance moved by factors of 1.26 and 1.15. The
+paper does not discuss these values. It reports that the fitted ratios
+"are tightly distributed around" the adopted ones (median 0.50) and
+that in gas-dominated galaxies the ratio "has little power to affect
+the overall fit". MOND fits of single dwarfs, with the mass-to-light
+ratio as the free parameter, show the pattern in the shape of the
+curve: for UGC 6446 and three other galaxies the fitted curve "falls
+below" the observed one in the inner parts and lies above it in the
+outer parts; for UGC 8490 it falls below the flat part; for the compact
+UGC 5721 it "fails to describe the observed rotation curve" (Swaters,
+Sanders and McGaugh 2010, arXiv:1005.5456). NGC 2915 needs a blue
+mass-to-light ratio of 6.9, "an uncomfortably large value", in a paper
+that remarks that a fitted stellar mass includes "any other component
+which is distributed like the stars, such as, possibly, the molecular
+gas" (Sanders 1996, arXiv:astro-ph/9606089). Maximum-disk fits of
+late-type dwarfs allow ratios "up to about 15 in the R-band", and the
+authors list "a nonstellar component of mass with a distribution
+similar to that of the stars" among the readings (Swaters et al. 2011,
+arXiv:1101.3120). A MOND fit of SPARC with the atomic gas mass scaled
+by a free factor finds slightly better fits with a factor above 1 for
+about 47% of the galaxies, mean 2.4 +- 1.3 (Ghari et al. 2019,
+arXiv:1907.01564). One preprint treats the gas-dominated SPARC galaxies
+as a class and infers mass-to-light ratios that "significantly increase
+toward smaller radii" (Petersen 2019, arXiv:1906.09798). Seven
+gas-dominated dwarfs of 30 to 60 km/s are predicted with stellar masses
+from population synthesis (Sanders 2019, arXiv:1811.05260). On the
+dark-matter side the same range of speed carries the "unexpected
+diversity" of rotation curves: of four galaxies of 80 to 100 km/s shown
+side by side, all but UGC 5721 have less mass inside 8 kpc than the
+simulations give (Oman et al. 2015, arXiv:1504.01437); most galaxies
+with large cores fall "below" the acceleration relation in their inner
+parts, and no galaxy faster than 150 km/s shows such a deficit
+(Santos-Santos et al. 2020, arXiv:1911.09116).
+
+The reading of (1) and (2) together waits for the three additions.
+Nothing in paper 2 is edited. Moves no credence.

@@ -543,3 +543,105 @@ that can only see strong dependences (the smallest rank correlation that reaches
 p = 0.05 is printed). Script: calcs/object_own.py -> data/object_own.txt and
 data/object_own.csv (first half only). Compute: the processor, about one minute.
 Moves no credence; nothing in paper 2 is edited.
+
+2026-12-13, outcome of the third measure (run 19:35:32 UTC, 4 seconds against the one
+minute announced; its plan was committed at 19:28:07 UTC and pushed; 19 of 19 checks;
+calcs/object_own.py, data/object_own.txt, data/object_own.csv). Departures from the
+plan, all made before the run: the copy of the likelihood was checked against
+calcs/seed_bands2.py on the first half of each kind and not on the whole kind, so that
+the new code extracts no value of a locked disk even in memory (it agrees to the last
+digit, and the whole kind equals the sum of its halves to 2e-12); the marks MECHANICAL
+and KNOWN were carried into part (II), so the surface brightness, the distance, the
+angular size and the inclination cannot stand out there; the flow distance was looked
+at three times in (II) (the rank correlation plain and at fixed V, and the difference
+of the medians, which is the one set against the forecast); V is marked KNOWN. First
+half: 75 disks, 20 gas-dominated (10 slow, at or below 66.2 km/s, and 10 in the middle
+band) and 55 disk-dominated.
+
+The measure. The scatter fitted on the whole kind at the standard function is 0.030
+dex (gas-dominated) and 0.042 (disk-dominated). OWN0 and OWN1 rank alike (+0.92). Own
+factor of the first half, median and number above twice the catalogue's disk, at the
+standard function (at our function in brackets): gas-dominated slow 0.69 (0.59), 2
+(1) of 10; gas-dominated middle 3.42 (3.00), 9 (8) of 10; disk-dominated slow 0.68
+(0.60), 0 of 3; disk-dominated middle 1.11 (0.88), 3 (1) of 31; disk-dominated fast
+1.57 (1.11), 6 (4) of 21.
+
+By the marks: NOTHING STANDS OUT (forecast 0.70) among 83 looks (numbers 173 to 255; 43
+neither MECHANICAL nor KNOWN; the line was p < 0.00116). Six leads (p < 0.01), every
+one of them MECHANICAL or KNOWN: the median acceleration at fixed V (-0.39, p 0.0011),
+gas-dominated or not (+0.28 dex, p 0.0017), the gas share at fixed V (+0.35, p
+0.0022), the distance inside the gas-dominated disks (+0.62, p 0.0047; at fixed V
++0.41, p 0.074), the last radius in scale lengths (+0.32, p 0.0055), the gas-to-star
+ratio at fixed V (+0.31, p 0.0073). The smallest p among the other looks: the range of
+acceleration (+0.29, p 0.012), the two tidal indices at fixed V (-0.47 and -0.45, p
+0.015 and 0.022, 26 disks; the level against the first of them was candidate 1 and
+was not confirmed on the locked half), the quality flag (-0.25, p 0.028). The three
+forecasts on the readings all read NO. Unseen gas: GAS_OUT +0.14 (p 0.70), W3 over W1
++0.10 (p 0.79, 10 disks), surface brightness -0.08 (p 0.74). Flow distances:
+difference of the medians +0.62 dex (p 0.062; 11 against 9); rank correlation at fixed
+V +0.26 (p 0.28). Resolution: angular size -0.43 (p 0.058), points inside two scale
+lengths +0.42 (p 0.071). GAS_OUT is zero for 19 of the 20 gas-dominated disks of the
+first half. The sample keeps a point only where the Newtonian pull of gas, disk and
+bulge together is positive (calcs/stage8y_pressure.py), and how many points with an
+outward pull of the gas that rule removed in these galaxies was not counted; this look
+therefore says little about a central depression of the gas, and the reading of unseen
+gas is not tested by it.
+
+One by one (part III of the output). In the middle band of the first half 9 of the 10
+gas-dominated disks ask for more than twice the catalogue's disk, each with a gain of
+26 to 151 in -2 ln L: UGC05716 3.0, UGC00731 (at the end of the grid), UGC08490 2.8,
+UGC06446 4.0, NGC2915 5.5, UGC06667 6.1, UGC12732 3.0, UGC00128 6.6, NGC0289 2.6. The
+tenth, NGC1003, does not (0.8). The three whose distances do not come from the flow
+model (UGC08490, NGC2915, and UGC06667 at the distance of the Ursa Major cluster) ask
+as the six with flow distances do. In the slow band seven of ten are indifferent
+(gain below 4), two ask for a lighter disk (DDO154 0.28, NGC3109 0.26; gains 17 and
+13) and one for a much heavier one (UGC05764, at the end of the grid, gain 40).
+Against the angular size the lean is the opposite of what blurring would give: the
+galaxy that is smaller on the sky asks for the heavier disk.
+
+Reading. No column of the table names what the heavy-disk galaxies share, on a half
+sample in which, inside the gas-dominated disks, a rank correlation below about 0.45
+does not even reach p = 0.05. What the one-by-one table shows instead is that inside
+the middle band of this half there is little to share: nine of ten ask, and the kind
+of distance makes no visible difference there. The lean toward flow distances in the
+tenth outcome of PAPER4-SEED.md is then, in this half, the speed band over again: 7 of
+the 11 flow-distance disks are in the middle band and 3 of the 9 others. A stellar
+factor is not a fair unit between the kinds: where the gas outweighs the stars, a
+given amount of extra mass needs a larger factor on the stars (the MECHANICAL lead on
+the gas-to-star ratio says so), and the own factor mixes the level of a galaxy with
+the shape of its curve, because the vertical offset is free only within the quoted
+errors.
+
+Not explained, and a matter of the lock. The tenth outcome printed, for the 19
+gas-dominated disks of the middle band of both halves together, 10 above twice the
+catalogue's disk with the set's factor at 1 (15 with it free). That fit is not this
+one (its dial is the set's own, +0.18, and its scatter is fitted on the 19), but if
+the nine found here are among its ten, the count of both halves and the count of this
+half leave very few for the nine disks of the locked half, a split that an even
+dealing would rarely give (the chance is printed with addition 3). A count over both halves and a
+count over the first half give a count over the locked half by subtraction; this was
+not foreseen when the tenth note printed its counts. Nothing of the locked half is
+computed to resolve it. "Nine of ten" is therefore a statement about the first half
+and is not carried over to the class.
+
+Three additions, declared here before they are run (calcs/object_own.py, mode "added",
+first half only; data/object_own_added.txt). (1) Shape or level: OWN recomputed with
+every galaxy's vertical offset free under a width of 1 dex, as in run A of the tenth
+note, the scatter of each kind refitted. Mark, on the 10 gas-dominated disks of the
+middle band at the standard function: A DEMAND OF SHAPE if at least 7 are above twice
+the catalogue's disk; OF LEVEL if at most 3; MIXED otherwise. Forecast: shape 0.55,
+mixed 0.30, level 0.15. (2) In units of all the baryons: B = (G + own factor)/(G + 1),
+with G the catalogue's gas-to-star mass ratio, is the factor by which the galaxy's
+baryonic mass would grow, and U = (own factor - 1)/G is the extra mass in units of the
+catalogue's gas mass, to be set beside published ratios of molecular to atomic gas.
+The two kinds are compared inside the middle band by the difference of the medians of
+log B (10,000 reorderings, seed 1215; looks 256 to 259, marked KNOWN: this is the
+anomaly of paper 2's section 8 over again and cannot be a candidate). The band is not
+one speed (median V 83.7 km/s for the gas-dominated disks of the first half, 110.6 for
+the disk-dominated). Mark: KIND INSIDE THE BAND if p < 0.05 with the gas-dominated
+higher under both vertical widths at the standard function; otherwise NOT SHOWN.
+Forecast 0.65. (3) The first-half disks of the gas-dominated middle band in the
+setting of the tenth note's fit of that band (the dial and the scatter from the 19 of
+both halves in aggregate, a0 held, the set's factor at 1): the number above twice the
+catalogue's disk. No mark; forecast: 8 to 10 of 10 with 0.8. Moves no credence; no
+candidate is committed; four of six locked tests remain.

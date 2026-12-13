@@ -1,0 +1,144 @@
+
+object_own.py, run 2026-12-13 19:35:32 UTC
+a galaxy's own stellar disk factor, first half of the object table only; plan: OBJECT-TABLE.md, dated
+addition of 2026-12-13; moves no credence
+
+  CHECK pass: the halves are those of the object table (149 disks, 149 with the half of data/object_table.csv)
+  CHECK pass: the kinds are those of paper 2 and every disk has its row of the second round (38 gas-dominated, 111 disk-dominated; second-round rows matched for 149)
+  CHECK pass: the grid of delta holds zero and has the step used here (31 values from -0.90 to +0.90)
+
+THE SCATTER OF EACH KIND (both halves in aggregate) AND THE COPY OF THE LIKELIHOOD
+  CHECK pass: gas-dominated: every galaxy of the first half has points (20 of 20)
+  gas-dominated, dial 0: scatter 0.0298 dex (coarse scan 0.03); -2 ln L of the kind -1879.056
+  CHECK pass: gas-dominated, dial 0: the scatter is inside its bounds and at the scan's minimum (0.0298 against 0.03)
+  CHECK pass: gas-dominated, dial 0: the copy equals seed_bands2 on the first half (total differs by 0.0e+00; lowest grid value at the same place for 20 of 20)
+  CHECK pass: gas-dominated, dial 0: the whole kind is the sum of its halves (difference 1.1e-13)
+  gas-dominated, dial 1: scatter 0.0314 dex (coarse scan 0.03); -2 ln L of the kind -1848.611
+  CHECK pass: gas-dominated, dial 1: the scatter is inside its bounds and at the scan's minimum (0.0314 against 0.03)
+  CHECK pass: gas-dominated, dial 1: the copy equals seed_bands2 on the first half (total differs by 0.0e+00; lowest grid value at the same place for 20 of 20)
+  CHECK pass: gas-dominated, dial 1: the whole kind is the sum of its halves (difference 1.1e-13)
+  CHECK pass: disk-dominated: every galaxy of the first half has points (55 of 55)
+  disk-dominated, dial 0: scatter 0.0425 dex (coarse scan 0.04); -2 ln L of the kind -10285.554
+  CHECK pass: disk-dominated, dial 0: the scatter is inside its bounds and at the scan's minimum (0.0425 against 0.04)
+  CHECK pass: disk-dominated, dial 0: the copy equals seed_bands2 on the first half (total differs by 0.0e+00; lowest grid value at the same place for 55 of 55)
+  CHECK pass: disk-dominated, dial 0: the whole kind is the sum of its halves (difference 1.8e-12)
+  disk-dominated, dial 1: scatter 0.0411 dex (coarse scan 0.04); -2 ln L of the kind -10356.220
+  CHECK pass: disk-dominated, dial 1: the scatter is inside its bounds and at the scan's minimum (0.0411 against 0.04)
+  CHECK pass: disk-dominated, dial 1: the copy equals seed_bands2 on the first half (total differs by 0.0e+00; lowest grid value at the same place for 55 of 55)
+  CHECK pass: disk-dominated, dial 1: the whole kind is the sum of its halves (difference 0.0e+00)
+  CHECK pass: no OWN exists for a disk of the locked half (0 locked rows with a value)
+  CHECK pass: every disk of the first half has both versions (75 disks)
+
+BALANCE OF THE HALVES IN THE TWO NEW PROPERTIES (properties only)
+  disks: first half 75, locked half 74; medians (first | locked), counts of yes for two-valued
+    gas_out                     0.000 |      0.000   (with a value: 75 | 74)
+    pts_2rd                     5.000 |      3.000   (with a value: 75 | 74)
+
+OWN0 AND OWN1, FIRST HALF
+  rank correlation of OWN0 and OWN1 over the 75 disks: +0.924
+  gas-dominated, slow (V <= 66.2)     10 disks; own factor, median:  0.69 (dial 0),  0.59 (dial 1); above 2:  2 and  1; below 1/2:  2 and  3; at an end of the grid: 1 and 0
+  gas-dominated, middle               10 disks; own factor, median:  3.42 (dial 0),  3.00 (dial 1); above 2:  9 and  8; below 1/2:  0 and  0; at an end of the grid: 1 and 1
+  disk-dominated, slow                 3 disks; own factor, median:  0.68 (dial 0),  0.60 (dial 1); above 2:  0 and  0; below 1/2:  1 and  1; at an end of the grid: 0 and 0
+  disk-dominated, middle              31 disks; own factor, median:  1.11 (dial 0),  0.88 (dial 1); above 2:  3 and  1; below 1/2:  3 and  3; at an end of the grid: 1 and 2
+  disk-dominated, fast (V > 163.0)    21 disks; own factor, median:  1.57 (dial 0),  1.11 (dial 1); above 2:  6 and  4; below 1/2:  0 and  2; at an end of the grid: 0 and 0
+
+(I) THE FAMILY: OWN0 against every property, the 75 disks of the first half; the control is V
+    look  property                  n     rho      p     | given V:  rho      p
+     173  T                        75  -0.132  0.2584  | +0.161  0.1629  (look 174)
+     175  D                        75  +0.263  0.0228  | +0.148  0.2036  (look 176)  MECHANICAL
+     177  Inc                      75  -0.062  0.6043  | -0.100  0.3978  (look 178)  MECHANICAL
+     179  L36                      75  +0.173  0.1362  | -0.266  0.0208  (look 180)  MECHANICAL
+     181  Reff                     75  +0.229  0.0470  | +0.071  0.5505  (look 182)  MECHANICAL
+     183  SBeff                    75  +0.124  0.2858  | -0.143  0.2180  (look 184)  MECHANICAL
+     185  Rdisk                    75  +0.247  0.0360  | +0.080  0.4970  (look 186)  MECHANICAL
+     187  SBdisk                   75  +0.172  0.1380  | +0.024  0.8357  (look 188)  MECHANICAL
+     189  MHI                      75  +0.282  0.0125  | +0.140  0.2357  (look 190)  MECHANICAL
+     191  RHI                      75  +0.270  0.0210  | +0.126  0.2759  (look 192)  MECHANICAL
+     193  V                        75  +0.249  0.0326  |   KNOWN
+     194  Q                        75  -0.252  0.0277  | -0.182  0.1145  (look 195)
+     196  gas_share                75  +0.102  0.3864  | +0.346  0.0022  (look 197)  KNOWN
+     198  gas_to_star              75  -0.024  0.8372  | +0.311  0.0073  (look 199)  MECHANICAL
+     200  n_points                 75  +0.215  0.0684  | +0.092  0.4341  (look 201)
+     202  med_logy                 75  -0.020  0.8637  | -0.391  0.0011  (look 203)  MECHANICAL
+     204  range_logy               75  +0.288  0.0124  | +0.172  0.1409  (look 205)
+     206  rlast_over_rdisk         75  +0.319  0.0055  | +0.295  0.0109  (look 207)  MECHANICAL
+     208  theta_eff                75  -0.146  0.2070  | -0.151  0.2022  (look 209)  MECHANICAL
+     210  log_e_env                45  -0.228  0.1377  | -0.169  0.2638  (look 211)
+     212  B_minus_36               61  +0.329  0.0113  | +0.114  0.3781  (look 213)  MECHANICAL
+       -  B_minus_V              fewer than 8 objects with a value, or one value only: no look
+     214  log_ssfr                 60  -0.246  0.0588  | +0.001  0.9952  (look 215)
+     216  delta_ms                 52  +0.075  0.5948  | +0.012  0.9298  (look 217)
+     218  nuv_minus_w1             54  +0.235  0.0860  | -0.168  0.2290  (look 219)
+     220  log_w3_w1                56  +0.044  0.7518  | -0.088  0.5200  (look 221)
+     222  theta1                   26  -0.383  0.0493  | -0.474  0.0151  (look 223)
+     224  theta5                   26  -0.341  0.0890  | -0.451  0.0222  (look 225)
+     226  fuv_minus_b              24  +0.081  0.7086  | -0.017  0.9414  (look 227)
+     228  gas_out                  75  +0.112  0.3418  | +0.046  0.6913  (look 229)
+     230  pts_2rd                  75  +0.051  0.6592  | -0.133  0.2544  (look 231)
+     232  hubble_flow_distance    38/37  median yes minus no +0.100  p 0.1978
+     233  gas_dominated           20/55  median yes minus no +0.278  p 0.0017  KNOWN
+     234  bulge                   16/59  median yes minus no +0.087  p 0.4074
+
+(II) OUTSIDE THE FAMILY: OWN0 inside the 20 gas-dominated disks of the first half, ten properties
+    look  property                  n     rho      p     | given V:  rho      p
+     235  gas_out                  20  +0.139  0.6983  | -0.009  0.9648  (look 236)  expected + (unseen gas)
+     237  log_w3_w1                10  +0.103  0.7892  | -0.002  0.9960  (look 238)  expected + (unseen gas)
+     239  SBdisk                   20  -0.080  0.7373  | -0.342  0.1428  (look 240)  MECHANICAL  expected + (unseen gas)
+     241  hubble_flow_distance     20  +0.410  0.0822  | +0.258  0.2777  (look 242)  expected + (distance)
+     243  hubble_flow_distance    11/9   median yes minus no +0.620  p 0.0616  expected + (distance)
+     244  D                        20  +0.617  0.0047  | +0.407  0.0743  (look 245)  MECHANICAL
+     246  theta_eff                20  -0.432  0.0580  | -0.434  0.0539  (look 247)  MECHANICAL  expected + (resolution)
+     248  pts_2rd                  20  +0.421  0.0714  | +0.326  0.1599  (look 249)  expected + (resolution)
+     250  Inc                      20  -0.254  0.2810  | -0.141  0.5460  (look 251)  MECHANICAL
+     252  Q                        20  -0.331  0.1533  | -0.043  0.8629  (look 253)
+     254  T                        20  -0.143  0.5488  | +0.362  0.1176  (look 255)
+
+(III) THE GAS-DOMINATED DISKS OF THE FIRST HALF ONE BY ONE, by speed (20; own factor = 10^OWN, the gain in -2 ln L beside it;
+      * = at an end of the grid; distance F = from the redshift, M = measured)
+    name          V  band    dist   D    inc  Q   T   pts  in2Rd  gas_out  gas/star   own0 (gain)     own1 (gain)
+    UGC04483     24.3  slow    M    3.34    58  2   10     6      0     0.00      6.55   0.67 (   0.7)   0.57 (   1.6)
+    KK98-251     33.7  slow    F    6.80    59  2   10     8      6     0.00      3.60   0.75 (   0.2)   0.72 (   0.3)
+    NGC4068      36.0  slow    M    4.37    44  2   10     2      0     0.00      1.74   0.54 (   1.5)   0.48 (   2.4)
+    DDO154       47.0  slow    M    4.04    64  2   10    11      0     0.00     13.80   0.28 (  17.0)   0.26 (  20.8)
+    DDO168       53.4  slow    M    4.25    63  2   10     9      3     0.00      5.75   0.71 (   0.4)   0.57 (   1.3)
+    UGC01281     55.2  slow    M    5.27    90  1    8     6      1     0.00      2.22   1.40 (   0.9)   1.01 (   0.0)
+    UGC05764     55.8  slow    F    7.47    60  2   10    10      6     0.00      5.10   7.94*(  39.8)   7.14 (  39.6)
+    DDO170       60.0  slow    F   15.40    66  2   10     7      1     0.00      3.60   2.26 (   3.6)   1.99 (   2.7)
+    UGC00891     63.8  slow    F   10.20    60  2    9     4      0     0.00      3.04   0.65 (   0.5)   0.61 (   0.8)
+    NGC3109      66.2  slow    M    1.33    70  1    9    21      8     0.00      6.54   0.26 (  12.9)   0.25 (  14.5)
+    UGC05716     73.1  middle  F   21.30    54  2    9    11      1     0.00      4.95   2.96 (  38.1)   2.54 (  30.7)
+    UGC00731     73.3  middle  F   12.50    57  1   10    12      5     0.00     14.88   7.94*( 114.9)   7.94*( 119.9)
+    UGC08490     78.6  middle  M    4.65    50  1    9    30      3     0.00      1.88   2.84 (  36.5)   2.03 (  18.6)
+    UGC06446     82.2  middle  F   12.00    51  1    7    14      3     0.00      3.71   3.95 (  26.4)   3.39 (  24.3)
+    NGC2915      83.5  middle  M    4.06    56  2   11    21      0     0.00      2.11   5.49 (  38.4)   4.32 (  31.4)
+    UGC06667     83.8  middle  M   18.00    89  1    6     8      8     0.00      1.54   6.06 (  34.3)   5.21 (  32.3)
+    UGC12732     98.0  middle  F   13.20    39  1    9    16      4     0.12      5.84   2.97 (  30.8)   2.66 (  28.3)
+    NGC1003     109.8  middle  F   11.40    67  1    6    35      2     0.00      2.29   0.83 (   1.5)   0.63 (  12.5)
+    UGC00128    129.3  middle  F   64.50    57  1    8    21      4     0.00      1.64   6.58 ( 151.4)   4.65 ( 122.9)
+    NGC0289     163.0  middle  F   20.80    46  2    4    22      2     0.00      1.01   2.57 (  39.8)   1.94 (  19.3)
+
+MARKS
+  looks of this addition: 83 (numbers 173 to 255); neither MECHANICAL nor KNOWN: 43; a look STANDS OUT below p = 0.05/43 = 0.00116; A LEAD below 0.01
+  smallest rank correlation that reaches p = 0.05: about 0.23 with 75 disks, about 0.45 with 20
+  STANDS OUT: 0
+  LEADS (p < 0.01, with their marks): 6
+    (I) med_logy given V: -0.391, p 0.0011, n 75 (look 203) MECHANICAL
+    (I) gas_dominated (yes minus no): +0.278, p 0.0017, n 75 (look 233) KNOWN
+    (I) gas_share given V: +0.346, p 0.0022, n 75 (look 197) KNOWN
+    (II) D: +0.617, p 0.0047, n 20 (look 244) MECHANICAL
+    (I) rlast_over_rdisk: +0.319, p 0.0055, n 75 (look 206) MECHANICAL
+    (I) gas_to_star given V: +0.311, p 0.0073, n 75 (look 199) MECHANICAL
+  the ten smallest p among the looks that are neither MECHANICAL nor KNOWN:
+    (I) range_logy: +0.288, p 0.0124, n 75 (look 204)
+    (I) theta1 given V: -0.474, p 0.0151, n 26 (look 223)
+    (I) theta5 given V: -0.451, p 0.0222, n 26 (look 225)
+    (I) Q: -0.252, p 0.0277, n 75 (look 194)
+    (I) theta1: -0.383, p 0.0493, n 26 (look 222)
+    (I) log_ssfr: -0.246, p 0.0588, n 60 (look 214)
+    (II) hubble_flow_distance (yes minus no): +0.620, p 0.0616, n 20 (look 243)
+    (I) n_points: +0.215, p 0.0684, n 75 (look 200)
+    (II) pts_2rd: +0.421, p 0.0714, n 20 (look 248)
+    (II) hubble_flow_distance: +0.410, p 0.0822, n 20 (look 241)
+  against the forecasts: nothing stands out: YES (0.70); a look for unseen gas a lead in the expected direction: NO (0.25); flow distances higher at p < 0.05 in (II): NO (0.20); a look on resolution a lead: NO (0.20)
+
+checks: 19 of 19 pass
