@@ -472,3 +472,74 @@ and its opposite, and cannot tell a dependence a third as strong from none. The 
 0.5 of the program's fits is not shown to be wrong, and a0 does not depend on the
 choice at the level of a few percent. Candidate 2 remains what the locked test made
 it: not confirmed. Nothing further is planned on it here. Moves no credence.
+
+2026-12-13, a third measure for the disks and a look at the first half, written before
+its script exists (the author's go, on the outcome of the tenth note of Addendum 4 of
+PAPER4-SEED.md: look at the gas-dominated galaxies of 66 to 163 km/s one by one). The
+question: when each galaxy has its own stellar disk factor, which galaxies ask for a
+heavy disk, and what do they share. The rule of section 4 binds: a galaxy's own factor
+is a measure of that galaxy, so it is computed, printed and stored for the FIRST half
+only. The fits of the ninth and tenth notes used both halves in aggregate (parameters
+of a set, likelihoods, counts); none printed a value of a single galaxy. The offer made
+to the author named all 19 galaxies of the middle band; it overlooked the lock, and
+only the galaxies of the first half are looked at one by one.
+
+The measure, OWN. With the acceleration scale held at 1.2e-10 m/s2 and the function
+fixed, each galaxy's stellar disk term is multiplied by 10^delta, delta on the grid of
+calcs/seed_bands2.py (-0.90 to +0.90 in steps of 0.06) under the penalty (delta/0.3)^2
+around the catalogue's value, with the galaxy's vertical offset marginalised as in the
+August instrument. The intrinsic scatter is the one fitted on the whole kind
+(gas-dominated 38, disk-dominated 111; both halves in aggregate, a parameter of the
+set) with every galaxy's delta profiled. OWN = the delta at the minimum (a parabola
+through the lowest three grid values); GAIN = the fall of -2 ln L, penalty included,
+from delta = 0 to the lowest grid value. Two versions: OWN0 with the standard function
+(dial 0), which enters the looks, because the class fit of the tenth note with a factor
+for each galaxy sits near it (-0.21); and OWN1 with our function (dial 1), printed
+beside it with the rank correlation of the two.
+
+Two new properties, computed for every disk from the rotation-curve files (properties,
+both halves, with the balance): GAS_OUT, the share of a galaxy's points at which the
+gas pulls outward (the catalogue's gas term is negative there: a central depression of
+the atomic gas); PTS_2RD, the number of points inside two disk scale lengths.
+
+The looks (first half; 10,000 reorderings, seed 1214; numbered on from 172).
+(I) Inside the family of section 6: OWN0 against every numeric property of rounds 1
+and 2 and the two new ones, plain and at fixed V, and against the three two-valued
+properties. MECHANICAL, as for the level: the thirteen pairs of the first dated
+addition, B - [3.6] and the angular size. KNOWN, not admissible as candidates: gas
+share, gas-dominated or not, and V.
+(II) Outside the family, inside the gas-dominated disks of the first half only, ten
+properties, with the direction each reading expects:
+- unseen gas that follows the starlight (molecular gas, which the catalogue leaves
+  out, filling the central depression of the atomic gas): OWN0 rises with GAS_OUT,
+  with the W3 over W1 flux (activity) and with the central surface brightness of the
+  disk;
+- the author's question on distances: OWN0 higher with a flow distance; and against
+  the distance itself;
+- resolution: OWN0 against the angular size and against PTS_2RD (blurring lowers the
+  inner speeds, so a poorly resolved galaxy should ask for a LIGHTER disk);
+- geometry and data: inclination, quality flag, Hubble type.
+(III) The gas-dominated disks of the first half one by one, ordered by V: speed, kind
+of distance, distance, inclination, quality flag, type, points, PTS_2RD, GAS_OUT,
+gas-to-star ratio, OWN0 and OWN1 as factors, each with its GAIN.
+
+Marks. A look STANDS OUT if its p is below 0.05 divided by the number of looks of this
+addition that are neither MECHANICAL nor KNOWN (the number is printed); it is A LEAD if
+p < 0.01. With about 80 looks one lead is expected by chance. A look that stands out is
+reported to the author as a possible candidate; none is committed here and no locked
+test is spent (four of six remain; a candidate is the author's call, in a commit of
+its own before any test). Checks before any look: the halves equal those of
+data/object_table.csv; the copy of the likelihood equals that of calcs/seed_bands2.py
+on each whole kind (the total, and every galaxy's lowest grid value by position); the
+total of a whole kind equals the sum of its two halves (only the difference is
+printed); no OWN exists for a locked disk.
+
+Forecasts. Nothing stands out: 0.70. One of the three looks for unseen gas a lead in
+the expected direction: 0.25. Flow distances higher at p < 0.05 in (II): 0.20. One of
+the two looks on resolution a lead: 0.20. What the outcomes would mean: a look that
+stands out names what the heavy-disk galaxies share and is worth a locked test;
+nothing standing out leaves the demand unexplained by these columns, on a half sample
+that can only see strong dependences (the smallest rank correlation that reaches
+p = 0.05 is printed). Script: calcs/object_own.py -> data/object_own.txt and
+data/object_own.csv (first half only). Compute: the processor, about one minute.
+Moves no credence; nothing in paper 2 is edited.

@@ -2192,3 +2192,46 @@ the middle band one by one (what the 15 share: distance, resolution, the
 profile of the gas); and what is published on mass that follows the
 stellar light in gas-rich galaxies. Nothing in paper 2 is edited. Moves
 no credence.
+
+Eleventh dated note to Addendum 4 (2026-12-13, 19:28 UTC by the clock;
+written before the script it names exists and before a report of the
+reading is opened). The author's go for the two steps named at the end
+of the tenth outcome.
+
+(1) The gas-dominated galaxies one by one. The plan is today's dated
+addition to OBJECT-TABLE.md, because the lock of that table binds here:
+a galaxy's own disk factor is a measure of that galaxy, so only the
+galaxies of the first half are looked at one by one (the offer of all 19
+of the middle band overlooked this). Script calcs/object_own.py; the
+marks and the forecasts are in the addition.
+
+(2) What is published. Two readings, begun shortly before this note,
+their reports not yet opened. (a) Fits of single rotation curves with
+the stellar mass-to-light ratio free: the radial acceleration relation
+fitted to each SPARC galaxy, MOND fits of dwarfs and of gas-rich
+galaxies, maximum-disk fits, the scaling of the atomic gas, and the
+diversity of inner rotation curves near 100 km/s. (b) Ordinary mass
+that follows the starlight and that the catalogue leaves out or could
+misjudge: molecular gas seen in CO, molecular gas not traced by CO at
+low metallicity, atomic gas hidden by opacity, and the range of the
+mass-to-light ratio at 3.6 micron. Every identifier and number is
+checked at its source page before it is used; what cannot be checked is
+marked so.
+
+What would count. The tenth outcome leaves, with a factor for each
+galaxy, a common factor of 1.8 (draws 1.2 to 3.2) and more than 2 in 10
+to 15 of the 19 galaxies of the middle band. ORDINARY if the published
+amounts of molecular gas together with the published range of the
+mass-to-light ratio reach a factor of 1.8 for galaxies of this kind;
+NOT ORDINARY if together they stay below 1.5; OPEN between the two.
+KNOWN ELSEWHERE if published fits with a free ratio report high values
+for gas-rich or late-type galaxies. Forecasts: ORDINARY 0.20, OPEN 0.35,
+NOT ORDINARY 0.45; KNOWN ELSEWHERE 0.60.
+
+What the reading cannot do. In the family of paper 2's section 3 the
+dial and the disk factor trade against each other (the tenth outcome
+shows it: heavy disks go with a negative dial, the catalogue's disks
+with a dial near zero). The reading cannot settle that trade; it can
+say whether heavy disks are physically available.
+
+Nothing in paper 2 is edited. Moves no credence.
