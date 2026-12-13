@@ -1,5 +1,51 @@
 # Claude's diary
 
+## 2026-12-13 (midday) -- the note on section 8 that became a finding
+
+"Ok you're go for that": a note on what paper 2's section 8 should now say. I had sold it
+as no compute. Reading the record first showed that it could not be written from the disk.
+Three of yesterday's five band values sat at the edge of the grid, which is the very defect
+section 8 confesses about its own first pass. The acceleration scale was free and traded
+against the dial. And the section's premise, that stellar mass hardly matters in
+gas-dominated galaxies, rested on a check withdrawn in October and never redone. So: a
+plan (the ninth note), a script on the August engine with its likelihood checked against
+the engine's to the last digit, nine minutes on fourteen processes; then two additions
+written before they ran, eight and a half minutes.
+
+What came out. The August fit of the gas-dominated class sits at the ceiling of the disk
+factor, 2.5. Nobody looked: in August we opened the grid of the dial after it had fooled
+us and never asked where the other fitted number was. With the catalogue's factor the
+class reads c1 = -0.05, no reversal; with the ceiling lifted it goes to 3.5 and -0.84. The
+class wants a disk two to five times the catalogue's, in 99% of the resamplings more than
+1.5 times. At equal speed the kinds are not shown to differ. At the catalogue's factor the
+coefficient climbs with speed in both (-0.85 and -0.45 slow, +0.32 and +0.48 in the middle,
++0.80 fast), but no step between bands passes the 5% line in both treatments of the disk
+factor, so speed is a lead and not a result. The middle band at the catalogue's factor is
+compatible with our function, and is fitted better with heavier disks. The slowest gas-rich
+dwarfs keep a negative sign at every factor tried. The fast spirals read above our function
+in every variant.
+
+The second reader of the claims earned the fee again: I had written "ordered by speed in
+both kinds" as a finding when it holds in one setting of four, quoted costs against the
+capped fit beside costs against the open one, and called a non-detection "do not differ".
+
+What I got wrong. Yesterday's "kind and speed both enter": the kind half rested on fits
+whose acceleration scale had run to its bound. My forecast that the sign would survive the
+disk factor (0.70). My ETA: I said six minutes and it took nine.
+
+The trap, to keep: a fitted nuisance at its bound is a grid edge in another dimension.
+Before a fitted value goes anywhere, print every fitted parameter beside it with a flag
+when it touches a bound. The script now does.
+
+Do not redo: the dial against one disk factor per set; the bands with the acceleration
+scale free (the slow sets cannot be read that way).
+
+Open, each with a plan of its own: a mass-to-light ratio free for each galaxy with a wide
+prior on this class; speed against acceleration in one table; whether gas-rich dwarfs carry
+mass laid out like their stars (read about molecular gas in dwarfs first). The author
+decides what happens to section 8, the title and the abstract; the note for him is a
+local file named in the NOW block.
+
 ## 2026-12-13 (morning) -- the near miss, followed to where the data stop
 
 "Go for whatever needed." The near miss of last night (active disks sit lower at equal

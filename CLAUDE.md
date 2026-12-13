@@ -9,33 +9,33 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-13 09:39 UTC = 10:39 CET)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-13 10:38 UTC = 11:38 CET)
 
 - Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8),
   §9B (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions (a3d2a43, 1a235e7).
 - **Test 3 STOPPED (lost pairs 5.27% > 5%): contributes 0, never restarted, Test 4 not run.**
   DESCRIPTIVE READ (14,070 pairs): **no letter; 35 and 8 do not move.** Paper 1 (4QD, 8c5834c):
   fits barely move; ratio 1.060 not 1.078; fast pairs 13 -> 5. PAPERS: AUTHOR'S DECISION.
-- **SEED CHECKS 12-11/12** (PAPER4-SEED.md Part B Addendum 4; NO credence moves): host pull,
-  density switch, quenching times, pressure on the response side FAIL; other slot, boundary
-  flavor, faint gas-holding dwarfs UNDECIDED; gas or slowness: kind AND speed enter (bears
-  on paper 2 sec. 8, nothing edited).
-- **IDEA-INDEX.md**: the record by idea and property (662 rows); grep it before any new
-  test; one row with every verdict (`py -X utf8 calcs/index_add.py`).
-- **THE OBJECT TABLE** (OBJECT-TABLE.md = plan + dated additions; calcs/object_table.py,
-  object_match.py, object_locked.py, object_mtol.py): 149 disks + 93 dwarfs, halved by the
-  SHA-256 of the name; 172 looks on the first half. FIRST LOCKED TEST (12-12), both NOT
-  CONFIRMED: isolation -0.014 (first half -0.51: luck); activity (W3/W1 at equal speed)
-  -0.329, p 0.0104 against 0.0083 (first half -0.363): narrow miss. **2 of 6 locked tests
-  spent; never rerun object_locked.py except with `check`.** MASS-TO-LIGHT CHECK (12-13;
-  z0MGS ratio 0.2-0.5 per galaxy against 0.5 for all; August instrument, 114 disks): the
-  published ratio removes the activity trend on the first half (-0.36 -> -0.14) but HURTS
-  the whole fit (-2 ln L +47); a third of its strength gains 14, not beyond random
-  dealing: NONE HELPS; a0 stays 1.10-1.15e-10. The fixed 0.5 is not shown wrong. No more
-  candidates on activity, colour or mass-to-light are admissible on the locked half.
-- SO FAR: inside a kind the odd objects share no confirmed property; the open differences
-  are BETWEEN kinds. AUTHOR'S CALL, not started: Paper 1 correction draft; a note on paper 2
-  sec. 8; DR4 full-sample fits (42-60 GPU-h, code not ready). State: private/t3_prep/STATE.md.
+- SEED CHECKS 12-11/13 (PAPER4-SEED.md Part B Addendum 4; NO credence moves): host pull, density
+  switch, quenching times, response-side pressure FAIL; three UNDECIDED (see IDEA-INDEX.md).
+- **THE RUN FOR PAPER 2 SEC. 8 (12-13; ninth note; calcs/seed_bands.py, data/seed_bands*.txt):**
+  the gas-dominated c1 = -0.66 is a fit at the ceiling of the disk factor (2.5): at the
+  catalogue's factor the class reads -0.05 (-2 ln L worse by 126), with the ceiling lifted
+  -0.84 at 3.5; it asks for a disk 2 to 5 times the catalogue's (99% of draws above 1.5).
+  At equal speed the kinds are NOT shown to differ (yesterday's "kind and speed" withdrawn:
+  a0 sat at its bounds); speed is not established either (no step passes 5% in both
+  treatments of the factor; at the catalogue's factor c1 -0.85/-0.45 below 66 km/s,
+  +0.32/+0.48 at 66-163, +0.80 above). NOTE FOR THE AUTHOR (not committed):
+  private/t3_prep/paper2_sec8_note_1213.md. NOT RUN: mass-to-light free per galaxy on this
+  class; speed against acceleration in one table. Nothing in the paper edited.
+- **IDEA-INDEX.md** (667 rows): grep before any new test; one row per verdict (calcs/index_add.py).
+- **THE OBJECT TABLE** (OBJECT-TABLE.md; calcs/object_*.py): 149 disks + 93 dwarfs halved by
+  SHA-256 of the name; 172 looks; FIRST LOCKED TEST (12-12) both NOT CONFIRMED. **2 of 6 locked
+  tests spent; never rerun object_locked.py except with `check`.** Mass-to-light check 12-13:
+  NONE HELPS; no candidates on activity, colour or mass-to-light on the locked half.
+- AUTHOR'S CALL, not started: paper 2 sec. 8 (with title and abstract); the two runs above;
+  Paper 1 correction draft; DR4 full-sample fits (42-60 GPU-h, code not ready: ETA first).
+  State: private/t3_prep/STATE.md.
 
 ## What binds (quote DR4.md, never paraphrase it from memory)
 
