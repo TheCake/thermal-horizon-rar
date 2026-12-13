@@ -9,7 +9,7 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-13 17:55 UTC = 18:55 CET)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-13 20:21 UTC = 21:21 CET)
 
 - Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8),
   §9B (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions (a3d2a43, 1a235e7).
@@ -18,24 +18,24 @@ are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
   fits barely move; ratio 1.060 not 1.078; fast pairs 13 -> 5. PAPERS: AUTHOR'S DECISION.
 - SEED CHECKS 12-11/13 (PAPER4-SEED.md Part B Addendum 4; NO credence moves): host pull, density
   switch, quenching times, response-side pressure FAIL; three UNDECIDED (see IDEA-INDEX.md).
-- **PAPER 2 SEC. 8 (12-13; ninth and tenth notes; calcs/seed_bands.py, seed_bands2.py):** the
-  gas-dominated c1 = -0.66 is a fit at the ceiling of the disk factor (2.5): -0.05 at the
-  catalogue's factor, -0.84 at 3.5 with the ceiling lifted. With a factor for each galaxy
-  (0.3 dex) a reversal is no longer established (-0.27, draws -0.78 to +0.26); the demand
-  for heavy disks is uneven (13-17 of 38 above twice; 10-15 of the 19 of 66-163 km/s). NOT
-  THE DISTANCES (every galaxy free to shift by 1 dex: factor still 3.5); the demand is
-  established in the 22 with flow distances (4.0) and undetermined in the 16 measured ones
-  (1.7, draws 0.6-9.7): not significant, tangled with speed. Kinds not shown to differ at
-  equal speed; speed or acceleration UNDECIDED. NOTE FOR THE AUTHOR (not committed):
-  private/t3_prep/paper2_sec8_note_1213.md. Nothing in the paper edited.
-- **IDEA-INDEX.md** (671 rows): grep before any new test; one row per verdict (calcs/index_add.py).
+- **PAPER 2 SEC. 8 (12-13; notes nine to eleven; calcs/seed_bands*.py, object_own.py):** the
+  gas-dominated c1 = -0.66 is a fit at the ceiling of the disk factor (-0.05 at the catalogue's);
+  with a factor per galaxy no reversal is established; NOT THE DISTANCES. ONE BY ONE (first
+  half only, the lock binds): 9 of the 10 gas-dominated disks of 66-163 km/s ask for more than
+  twice the catalogue's disk, a DEMAND OF SHAPE, whatever the kind of distance; no column
+  stands out (83 looks); 1.63 of the baryons against 1.06 for disk-dominated disks of the band.
+  Both-halves fits leave 1 of 9 for the locked half (median 5 points against 18.5): the class
+  count stays 10 of 19. PUBLISHED: Li et al. 2018 (1803.00022) carries the demand for 8 of the
+  9, undiscussed; survey molecular gas does not reach the 0.34-3.4 gas masses asked. NOTE FOR
+  THE AUTHOR (not committed): private/t3_prep/paper2_sec8_note_1213.md. Paper not edited.
+- **IDEA-INDEX.md** (676 rows): grep before any new test; one row per verdict (calcs/index_add.py).
 - **THE OBJECT TABLE** (OBJECT-TABLE.md; calcs/object_*.py): 149 disks + 93 dwarfs halved by
-  SHA-256 of the name; 172 looks; FIRST LOCKED TEST (12-12) both NOT CONFIRMED. **2 of 6 locked
-  tests spent; never rerun object_locked.py except with `check`.** Mass-to-light check 12-13:
-  NONE HELPS; no candidates on activity, colour or mass-to-light on the locked half.
-- AUTHOR'S CALL, not started: the wording of paper 2 sec. 8 (title, abstract); the 19 faster
-  gas-dominated galaxies one by one + reading on unseen mass; Paper 1 correction draft; DR4
-  full-sample fits (42-60 GPU-h, code not ready: ETA first). State: private/t3_prep/STATE.md.
+  SHA-256 of the name; 259 looks; third disk measure OWN (first half only). **2 of 6 locked
+  tests spent; never rerun object_locked.py except with `check`.** TRAP: a count over both
+  halves and one over the first half give the locked half by subtraction.
+- AUTHOR'S CALL, not started: wording of paper 2 sec. 8 (title, abstract; draft in the note);
+  Paper 1 correction draft; DR4 full-sample fits (42-60 GPU-h, code not ready: ETA first).
+  State: private/t3_prep/STATE.md.
 
 ## What binds (quote DR4.md, never paraphrase it from memory)
 

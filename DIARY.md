@@ -1,5 +1,44 @@
 # Claude's diary
 
+## 2026-12-13 (night) -- the faster gas-rich galaxies one by one, and what is published
+
+"Do it": the one-by-one look and the reading. The first thing I had to tell him is that
+my offer was wrong in its count. Half of the nineteen sit in the locked half of his
+object table, and a galaxy's own disk factor is a measure of that galaxy. So the look is
+on the open half: twenty gas-dominated disks, ten of them in the middle band.
+
+Nine of those ten ask for more than twice the catalogue's stars, each strongly, and they
+still do when every galaxy may slide freely: it is the shape of the curve. The kind of
+distance makes no difference inside the band, so his distance lean of the evening was the
+speed band. No column of the table says what the nine share; 83 looks, none passes.
+
+The second reader found what I had missed in the reading: the 2018 fits of every SPARC
+galaxy, made with our own function and a tight prior on the stars, already carry the
+demand for eight of the nine, in a table nobody discussed. I had written that those fits
+"could not have shown it". They show it. I checked the rows in the TeX source, first-half
+names only. So it is in the data, not in my code, and it is known in pieces.
+
+The lock earned its keep twice. The counts I printed over both halves in the evening,
+with a count for the first half, give the locked half by subtraction: one of nine. I did
+not see that coming. And the split looked like a one-in-a-thousand deal until the
+balance of plain properties showed why: the locked nine have a median of five points, the
+open ten eighteen. They cannot ask. So "nine of ten" is the well-measured galaxies, and
+the class count stays ten of nineteen.
+
+Ordinary unseen mass: the nine need 0.3 to 3.4 times their gas mass placed like the
+starlight. Surveys have molecular gas at a tenth to a quarter of the atomic gas. Three of
+nine are within reach of that; six are not, though no survey covers such galaxies.
+
+Slips. I announced a minute and the run took four seconds. I printed search output that
+held a 2010 note on a locked galaxy and rows of a 1996 table; recorded in the outcome.
+My first draft of the reading had four claims the reader cut back.
+
+Do not redo: the own factor of first-half disks (both functions, both vertical widths);
+the 83 looks; the balance of the band's halves. Never print a per-set count of a
+per-galaxy measure over both halves again.
+
+Open, his call: the wording of section 8; whether CO or bar data exist for the nine.
+
 ## 2026-12-13 (evening) -- his question about guessed distances, and the two missing runs
 
 He read the midday report and asked the right question from memory: did we not find that
