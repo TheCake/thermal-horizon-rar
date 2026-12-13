@@ -1,0 +1,92 @@
+
+object_own.py, the additions, run 2026-12-13 20:05:00 UTC
+first half of the object table only; declared in the first outcome of the dated addition of 2026-12-13 to
+OBJECT-TABLE.md; moves no credence
+
+  CHECK pass: the halves are those of the object table (149 of 149)
+  gas-dominated, dial 0, vertical width as quoted: scatter 0.0298 dex
+  CHECK pass: gas-dominated, dial 0, quoted: scatter inside its bounds, copy equal on the first half (0.0298 against 0.03; total differs by 0.0e+00)
+  gas-dominated, dial 1, vertical width as quoted: scatter 0.0314 dex
+  CHECK pass: gas-dominated, dial 1, quoted: scatter inside its bounds, copy equal on the first half (0.0314 against 0.03; total differs by 0.0e+00)
+  disk-dominated, dial 0, vertical width as quoted: scatter 0.0425 dex
+  CHECK pass: disk-dominated, dial 0, quoted: scatter inside its bounds, copy equal on the first half (0.0425 against 0.04; total differs by 0.0e+00)
+  disk-dominated, dial 1, vertical width as quoted: scatter 0.0411 dex
+  CHECK pass: disk-dominated, dial 1, quoted: scatter inside its bounds, copy equal on the first half (0.0411 against 0.04; total differs by 0.0e+00)
+  gas-dominated, dial 0, vertical width 1 dex: scatter 0.0290 dex
+  CHECK pass: gas-dominated, dial 0, 1 dex: scatter inside its bounds, copy equal on the first half (0.0290 against 0.03; total differs by 0.0e+00)
+  gas-dominated, dial 1, vertical width 1 dex: scatter 0.0307 dex
+  CHECK pass: gas-dominated, dial 1, 1 dex: scatter inside its bounds, copy equal on the first half (0.0307 against 0.03; total differs by 0.0e+00)
+  disk-dominated, dial 0, vertical width 1 dex: scatter 0.0398 dex
+  CHECK pass: disk-dominated, dial 0, 1 dex: scatter inside its bounds, copy equal on the first half (0.0398 against 0.04; total differs by 0.0e+00)
+  disk-dominated, dial 1, vertical width 1 dex: scatter 0.0381 dex
+  CHECK pass: disk-dominated, dial 1, 1 dex: scatter inside its bounds, copy equal on the first half (0.0381 against 0.04; total differs by 0.0e+00)
+  CHECK pass: with the quoted widths the values of the first run come back (75 disks, largest difference 5.0e-05 dex)
+  CHECK pass: no value exists for a disk of the locked half (0 locked rows with a value)
+
+FIRST HALF, vertical width as quoted (the first run): own factor (median; number above 2; below 1/2) and the factor on all the baryons, B (median)
+  gas-dominated, slow      dial 0:  10 disks; own  0.69; above 2:  2; below 1/2:  2; B  0.95; B above 1.5:  1
+  gas-dominated, slow      dial 1:  10 disks; own  0.59; above 2:  1; below 1/2:  3; B  0.94; B above 1.5:  1
+  gas-dominated, middle    dial 0:  10 disks; own  3.42; above 2:  9; below 1/2:  0; B  1.63; B above 1.5:  6
+  gas-dominated, middle    dial 1:  10 disks; own  3.00; above 2:  8; below 1/2:  0; B  1.45; B above 1.5:  4
+  disk-dominated, slow     dial 0:   3 disks; own  0.68; above 2:  0; below 1/2:  1; B  0.86; B above 1.5:  0
+  disk-dominated, slow     dial 1:   3 disks; own  0.60; above 2:  0; below 1/2:  1; B  0.83; B above 1.5:  0
+  disk-dominated, middle   dial 0:  31 disks; own  1.11; above 2:  3; below 1/2:  3; B  1.06; B above 1.5:  4
+  disk-dominated, middle   dial 1:  31 disks; own  0.88; above 2:  1; below 1/2:  3; B  0.94; B above 1.5:  0
+  disk-dominated, fast     dial 0:  21 disks; own  1.57; above 2:  6; below 1/2:  0; B  1.48; B above 1.5:  9
+  disk-dominated, fast     dial 1:  21 disks; own  1.11; above 2:  4; below 1/2:  2; B  1.10; B above 1.5:  5
+
+FIRST HALF, vertical width 1 dex (shape alone): own factor (median; number above 2; below 1/2) and the factor on all the baryons, B (median)
+  gas-dominated, slow      dial 0:  10 disks; own  0.95; above 2:  2; below 1/2:  2; B  0.99; B above 1.5:  1
+  gas-dominated, slow      dial 1:  10 disks; own  0.93; above 2:  2; below 1/2:  2; B  0.98; B above 1.5:  1
+  gas-dominated, middle    dial 0:  10 disks; own  3.13; above 2:  9; below 1/2:  0; B  1.66; B above 1.5:  6
+  gas-dominated, middle    dial 1:  10 disks; own  2.78; above 2:  9; below 1/2:  0; B  1.48; B above 1.5:  5
+  disk-dominated, slow     dial 0:   3 disks; own  1.01; above 2:  1; below 1/2:  0; B  1.01; B above 1.5:  1
+  disk-dominated, slow     dial 1:   3 disks; own  1.00; above 2:  1; below 1/2:  0; B  1.00; B above 1.5:  0
+  disk-dominated, middle   dial 0:  31 disks; own  1.11; above 2:  6; below 1/2:  4; B  1.06; B above 1.5:  8
+  disk-dominated, middle   dial 1:  31 disks; own  1.04; above 2:  3; below 1/2:  4; B  1.03; B above 1.5:  4
+  disk-dominated, fast     dial 0:  21 disks; own  1.76; above 2:  9; below 1/2:  1; B  1.61; B above 1.5: 12
+  disk-dominated, fast     dial 1:  21 disks; own  1.55; above 2:  8; below 1/2:  2; B  1.46; B above 1.5:  9
+
+THE GAS-DOMINATED DISKS OF THE FIRST HALF ONE BY ONE, dial 0: own factor, B and U with the quoted widths, then with 1 dex
+    (U = (own factor - 1)/G, the extra mass in units of the catalogue's gas mass; * = at an end of the grid or beside a refused value)
+    name          V  band     gas/star   own (gain)      B      U    | own (gain)      B      U
+    UGC04483     24.3  slow        6.55    0.67 (   0.7)   0.96  -0.05  |  1.36 (   0.3)   1.05  +0.05
+    KK98-251     33.7  slow        3.60    0.75 (   0.2)   0.95  -0.07  |  0.91 (   0.0)   0.98  -0.02
+    NGC4068      36.0  slow        1.74    0.54 (   1.5)   0.83  -0.26  |  0.93 (   0.0)   0.98  -0.04
+    DDO154       47.0  slow       13.80    0.28 (  17.0)   0.95  -0.05  |  0.29 (  15.8)   0.95  -0.05
+    DDO168       53.4  slow        5.75    0.71 (   0.4)   0.96  -0.05  |  0.98 (   0.0)   1.00  -0.00
+    UGC01281     55.2  slow        2.22    1.40 (   0.9)   1.13  +0.18  |  1.15 (   0.0)   1.05  +0.07
+    UGC05764     55.8  slow        5.10    7.94*(  39.8)   2.14  +1.36  |  7.94*(  39.5)   2.14  +1.36
+    DDO170       60.0  slow        3.60    2.26 (   3.6)   1.27  +0.35  |  2.72 (   5.1)   1.37  +0.48
+    UGC00891     63.8  slow        3.04    0.65 (   0.5)   0.91  -0.11  |  0.66 (   0.5)   0.91  -0.11
+    NGC3109      66.2  slow        6.54    0.26 (  12.9)   0.90  -0.11  |  0.18 (  22.1)   0.89  -0.12
+    UGC05716     73.1  middle      4.95    2.96 (  38.1)   1.33  +0.40  |  3.01 (  40.4)   1.34  +0.41
+    UGC00731     73.3  middle     14.88    7.94*( 114.9)   1.44  +0.47  |  7.94*( 117.6)   1.44  +0.47
+    UGC08490     78.6  middle      1.88    2.84 (  36.5)   1.64  +0.98  |  2.86 (  31.7)   1.64  +0.99
+    UGC06446     82.2  middle      3.71    3.95 (  26.4)   1.62  +0.79  |  4.15 (  26.0)   1.67  +0.85
+    NGC2915      83.5  middle      2.11    5.49 (  38.4)   2.45  +2.13  |  3.21 (   9.2)   1.71  +1.05
+    UGC06667     83.8  middle      1.54    6.06 (  34.3)   2.99  +3.29  |  4.57 (  17.4)   2.40  +2.32
+    UGC12732     98.0  middle      5.84    2.97 (  30.8)   1.29  +0.34  |  3.05 (  31.9)   1.30  +0.35
+    NGC1003     109.8  middle      2.29    0.83 (   1.5)   0.95  -0.07  |  0.84 (   1.5)   0.95  -0.07
+    UGC00128    129.3  middle      1.64    6.58 ( 151.4)   3.11  +3.40  |  7.94*( 164.7)   3.63  +4.22
+    NGC0289     163.0  middle      1.01    2.57 (  39.8)   1.78  +1.55  |  2.72 (  43.4)   1.85  +1.69
+  gas-dominated middle band, quoted widths: U from -0.07 to +3.40, median +0.89; above 0.27 (the largest median molecular-to-atomic ratio quoted from the surveys): 9 of 10
+  gas-dominated middle band, 1 dex: U from -0.07 to +4.22, median +0.92; above 0.27 (the largest median molecular-to-atomic ratio quoted from the surveys): 9 of 10
+
+  CHECK pass: the fit of the tenth note comes back (the 19 of the middle band, a0 held, the set's factor at 1) (dial +0.178 against +0.178)
+(3) THE TENTH NOTE'S FIT OF THE MIDDLE BAND (dial on the grid +0.25, scatter 0.0221 dex from the 19 of both halves), first-half disks only:
+    above twice the catalogue's disk: 9 of 10 by the grid value (as the tenth note counted), 9 by the parabola; the tenth outcome printed 10 of 19 for both halves together
+    chance that an even dealing of 10 such disks among 19 puts at least 9 into the 10 of the first half: 0.0010
+
+THE TWO KINDS INSIDE THE MIDDLE BAND OF SPEED (66.2 to 163.0 km/s), first half: log10 B, gas-dominated minus disk-dominated
+    median V: 83.7 km/s (gas-dominated, 10) and 110.6 (disk-dominated, 31); the band is not one speed
+     256  dial 0, vertical width as quoted:  10/31  difference of the medians +0.187 dex, p 0.0003  KNOWN (the anomaly of paper 2's section 8; not a candidate)
+     257  dial 1, vertical width as quoted:  10/31  difference of the medians +0.190 dex, p 0.0001  KNOWN (the anomaly of paper 2's section 8; not a candidate)
+     258  dial 0, vertical width 1 dex   :  10/31  difference of the medians +0.194 dex, p 0.0162  KNOWN (the anomaly of paper 2's section 8; not a candidate)
+     259  dial 1, vertical width 1 dex   :  10/31  difference of the medians +0.158 dex, p 0.0163  KNOWN (the anomaly of paper 2's section 8; not a candidate)
+
+MARKS
+  (1) gas-dominated middle band of the first half, vertical width 1 dex, dial 0: 9 of 10 above twice the catalogue's disk: A DEMAND OF SHAPE (at least 7: shape; at most 3: level; forecast for shape 0.55)
+  (2) the two kinds inside the middle band, dial 0, both widths: KIND INSIDE THE BAND (p < 0.05 with the gas-dominated higher in both; forecast 0.65)
+
+checks: 12 of 12 pass

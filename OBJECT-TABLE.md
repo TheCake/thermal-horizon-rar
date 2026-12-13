@@ -645,3 +645,64 @@ setting of the tenth note's fit of that band (the dial and the scatter from the 
 both halves in aggregate, a0 held, the set's factor at 1): the number above twice the
 catalogue's disk. No mark; forecast: 8 to 10 of 10 with 0.8. Moves no credence; no
 candidate is committed; four of six locked tests remain.
+
+2026-12-13, outcome of the three additions (run 20:05:00 UTC, 5 seconds; they were
+declared in the outcome above, committed at 20:04:57 UTC and pushed; 12 of 12 checks;
+calcs/object_own.py in mode "added", data/object_own_added.txt; first half only).
+
+(1) Shape or level. With every galaxy's vertical offset free under a width of 1 dex,
+9 of the 10 gas-dominated disks of the middle band are still above twice the
+catalogue's disk at the standard function (median own factor 3.13 against 3.42 with
+the quoted errors) and 9 of 10 at our function (2.78). By the mark: A DEMAND OF SHAPE
+(forecast 0.55). Seven of the nine stay where they were or rise a little (UGC00128
+reaches the end of the grid); NGC2915 falls from 5.5 to 3.2 (its gain from 38 to 9)
+and UGC06667 from 6.1 to 4.6 (34 to 17); NGC1003 stays at 0.8. In
+the slow band the two light disks and the heavy one stay as they were (DDO154 0.29,
+NGC3109 0.18, UGC05764 at the end of the grid).
+
+(2) In units of all the baryons. Median B, the factor on the baryonic mass, with the
+quoted errors, at the standard function (at our function in brackets): gas-dominated
+middle 1.63 (1.45); disk-dominated middle 1.06 (0.94); disk-dominated fast 1.48
+(1.10); gas-dominated slow 0.95 (0.94). Inside the middle band the gas-dominated
+disks ask for more: difference of the medians of log B +0.19 dex at the standard
+function (p 0.0003; look 256) and at our function (p 0.0001; 257); with the vertical
+offset free, +0.19 (p 0.016; 258) and +0.16 (p 0.016; 259). By the mark: KIND INSIDE
+THE BAND (forecast 0.65). The looks are KNOWN: this is the anomaly of paper 2's
+section 8 in another measure, in the first half, and it cannot be a candidate; the
+band is not one speed (median V 83.7 against 110.6 km/s). U, the extra mass in units
+of the catalogue's gas mass, runs for the nine heavy disks from 0.34 to 3.4 (UGC12732
+0.34, UGC05716 0.40, UGC00731 0.47 at the end of the grid, UGC06446 0.79, UGC08490
+0.98, NGC0289 1.55, NGC2915 2.1, UGC06667 3.3, UGC00128 3.4), median of the ten 0.89;
+nine of ten are above 0.27, the largest median ratio of molecular to atomic gas
+quoted from the surveys in PAPER4-SEED.md.
+
+(3) The tenth note's fit. In the setting of that fit (the 19 of both halves fix the
+dial, +0.18, read on its grid value +0.25 as the tenth note did, and the scatter,
+0.022 dex; the check that the fit comes back passes), 9
+of the 10 first-half disks are above twice the catalogue's disk. With the 10 of 19
+that the tenth outcome printed, one is left for the nine disks of the locked half. An
+even dealing of ten such disks among the 19 puts nine or more into the first half
+with a chance of 0.0010.
+
+The two halves inside this band, properties only (calcs/object_own_balance.py,
+data/object_own_balance.txt; written and first run at 20:05:51 UTC, after (3) was
+seen; medians and counts, as section 4 allows; no measure of any disk is read; the
+first version also printed the smallest and largest value of each property, which
+section 4 does not provide for, and the version committed prints medians and counts
+only). First half against locked half: points per galaxy, median 18.5 against 5;
+range of log acceleration 0.63 against 0.27 dex; last radius 9.8 against 5.5 disk
+scale lengths; quality flag 1 for 7 of 10 against 4 of 9; median V 83.7 against 83.6
+km/s; flow distances 7 against 8; gas-to-star ratio 2.2 against 3.3.
+
+Reading. The dealing by digest gave the first half the better-measured galaxies of
+this band. A disk with five points over a quarter of a dex may have too little to set
+against the penalty, so "one of nine" in the locked half may say that few of them can
+ask and not that they would not. That is not shown: UGC06667 asks strongly with 8
+points, and the penalty for twice the catalogue's disk is only 1.0 in -2 ln L. It
+could be tested without touching the locked half, by thinning the curves of the first
+half to the locked half's numbers of points; that is not done here. What stands: of
+the ten gas-dominated disks of the band that the first half holds, nine ask for a
+heavy disk, as a demand of the shape of the curve; for the class the count remains
+the tenth outcome's 10 of 19. What the heavy-disk galaxies share is, as far as this
+table can see, the speed band; that they also share enough data is a reading. No
+candidate is committed; four of six locked tests remain. Moves no credence.

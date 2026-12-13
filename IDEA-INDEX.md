@@ -22,7 +22,7 @@ Verdict words. HOLDS, FAILS, UNDECIDED, POWER-LIMITED (the data could not decide
 power check said so), RETRACTED, CORRECTED, OPEN, NOT RUN, STOPPED, MEASURED (a number
 with no pass mark), DO NOT REDO (with the reason).
 
-Rows: 671 in 23 groups. Sources: LOG.md lines 1 to 295, the do-not-redo lists of
+Rows: 676 in 23 groups. Sources: LOG.md lines 1 to 295, the do-not-redo lists of
 DIARY.md, PREDICTIONS.md, PAPER4-SEED.md Part B, TODO.md items 27 to 32.
 
 How far to trust it. On the day it was built, 36 rows drawn at random (6 from each of
@@ -32,7 +32,7 @@ line, none contradicted its source. Those two and one incomplete verdict were
 corrected. Expect about one row in twenty to be off in such ways, and read the source.
 
 
-## GAS (27)
+## GAS (29)
 
 | idea | property | data | verdict | date | where |
 |---|---|---|---|---|---|
@@ -63,6 +63,8 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | Does the gas-rich flow subsample give a quotable a0? | gas, a0, mass-to-light | SPARC flow_gasrich | DO NOT REDO: never quote; a0-M/L ridge, no Newtonian arm | 2026-09-21 | 10V; DIARY.md:1677 |
 | Does the slope of each galaxy's residual against acceleration show the gas-dominated anomaly? | gas, curve shape | SPARC disks, first half of the object table | MEASURED: no; +0.09 per dex (p 0.21, 9 against 32 galaxies), scatter 0.20 | 2026-12-12 | data/object_table.txt look 75 |
 | Does the gas-dominated dial of paper 2 section 8 keep its sign when the stellar disk factor is held or its ceiling lifted? | gas, mass-to-light, curve shape | SPARC 38 gas-dominated galaxies | FAILS: +0.32 at 0.5, -0.10 at the catalogue's 1, -1.31 at the ceiling 2.5 where section 8's fit sits, -1.69 at 3.5 with the ceiling lifted; the class asks for a disk 2 to 5 times the catalogue's (above 1.5 in 99% of draws) | 2026-12-13 | PAPER4-SEED.md ninth note; calcs/seed_bands.py; data/seed_bands.txt |
+| Can ordinary unseen mass that follows the starlight (molecular gas, a higher mass-to-light ratio) supply the heavy disks? | gas, molecular gas, mass-to-light | published surveys, 19 papers checked at source | OPEN by the mark for a factor on the disk (1.0 to 1.6 published, against lines at 1.5 and 1.8); galaxy by galaxy the nine heavy disks of the first half need 0.34 to 3.4 times their catalogued gas mass (median of the ten 0.89) against survey medians of 0.09 to 0.27 for molecular over atomic gas; no CO survey covers such galaxies | 2026-12-13 | PAPER4-SEED.md eleventh note; data/object_own_added.txt |
+| Do the two kinds differ inside the middle band in the mass they ask for, in units of all the baryons? | gas, rotation speed, mass-to-light | SPARC, first half of the object table (10 gas-dominated and 31 disk-dominated disks of 66-163 km/s) | MEASURED (first half; the known anomaly in another measure, not a candidate): factor on the baryons 1.63 against 1.06 at the standard function (p 0.0003; shape alone p 0.016), 1.45 against 0.94 at our function; the band is not one speed (median 83.7 against 110.6 km/s) | 2026-12-13 | OBJECT-TABLE.md dated additions; data/object_own_added.txt looks 256-259 |
 
 ## PRESSURE-NOISE (10)
 
@@ -310,7 +312,7 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | Does the 9T kill fire on the measured SPARC tail exponent? | curve shape | SPARC | POWER-LIMITED: needed sigma_p <= 0.02, got >= 0.075; U-POWER | 2026-08-08 | 9T, 9U; DIARY.md:3900 |
 | Is the 9T tension (r = 0.398 below floor 0.454) real? | curve shape | SPARC | RETRACTED: dissolves at measured error; was a grid point | 2026-08-08 | 9T; DIARY.md:3903 |
 
-## MASS-TO-LIGHT (13)
+## MASS-TO-LIGHT (15)
 
 | idea | property | data | verdict | date | where |
 |---|---|---|---|---|---|
@@ -327,8 +329,10 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | Is the gas-dominated dial immune to the stellar mass-to-light ratio (the August check withdrawn in October, redone in the interior)? | mass-to-light, gas | SPARC 38 gas-dominated galaxies | FAILS: the dial at the factor 0.5 against 2.0 differs by 1.34 where the band was 0.2 | 2026-12-13 | PAPER4-SEED.md ninth note; data/seed_bands_added.txt |
 | Does the gas-dominated reversal exist with a mass-to-light ratio free for each galaxy under a wide prior? | mass-to-light, gas | none yet | NOT RUN: named in August (8S-c) as the control still to be run; needed before paper 2 section 8 is reworded; the 0.1 dex prior of stage 4Z is too narrow for a factor of 3.5 | 2026-12-13 | PAPER4-SEED.md ninth note, second outcome |
 | Does the gas-dominated reversal exist with a disk factor free for each galaxy under a 0.3 dex penalty? | mass-to-light, gas | SPARC 38 gas-dominated galaxies | MEASURED: no longer established (dial -0.55, draws -1.56 to +0.53; -0.21 at the catalogue's value, draws -1.27 to +1.08); the demand for heavy disks is uneven (13 to 17 of 38 above twice; 10 to 15 of the 19 of 66-163 km/s) | 2026-12-13 | PAPER4-SEED.md tenth note; data/seed_hier.txt |
+| Which gas-dominated galaxies ask for a heavy stellar disk when each has its own factor, and what do they share? | mass-to-light, gas, rotation speed, data quality | SPARC, first half of the object table (20 gas-dominated disks of 75) | MEASURED: nothing stands out among 83 looks; 9 of the 10 of 66-163 km/s ask for more than twice the catalogue (26 to 151 in -2 ln L each), and still 9 of 10 with every galaxy free to shift by 1 dex (a demand of shape); in the slow band 7 of 10 indifferent, DDO154 and NGC3109 lighter; the fits over both halves leave 1 of 9 for the locked half, whose disks of the band hold a median of 5 points against 18.5 | 2026-12-13 | OBJECT-TABLE.md dated additions; data/object_own.txt, data/object_own_added.txt, data/object_own_balance.txt |
+| Is the demand for heavy disks in gas-dominated galaxies already in the published record? | mass-to-light, gas, curve shape | published fits of single galaxies | HOLDS: known elsewhere; the table of Li et al. 2018 (arXiv:1803.00022; our function, prior 0.5 with 0.1 dex) gives 0.86 to 2.49 for eight of the nine heavy first-half disks and 0.19, 0.21 for DDO154, NGC3109, undiscussed; Swaters et al. 2010 (curve too low inside, too high outside), Sanders 1996 (NGC 2915) | 2026-12-13 | PAPER4-SEED.md eleventh note, first part |
 
-## DISTANCE-INCLINATION (14)
+## DISTANCE-INCLINATION (15)
 
 | idea | property | data | verdict | date | where |
 |---|---|---|---|---|---|
@@ -346,6 +350,7 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | Does a galaxy's residual level against luminosity or size at fixed speed mean anything? | luminosity, rotation speed | SPARC disks | DO NOT REDO: built in (Tully-Fisher scatter), -0.73 at fixed speed | 2026-12-12 | OBJECT-TABLE.md dated addition; data/object_table.txt look 8 |
 | Can a wrong distance of each galaxy, or an uneven expansion acting through the flow distances, stand behind the heavy disks the gas-dominated class asks for? | distance, expansion rate, mass-to-light, gas | SPARC 38 gas-dominated galaxies | FAILS: with every galaxy free to shift under a width of 1 dex the fitted disk factor stays 3.5, above 1.5 in 99.5% of draws | 2026-12-13 | PAPER4-SEED.md tenth note; calcs/seed_bands2.py; data/seed_dist.txt |
 | Does the disk factor the gas-dominated class asks for differ between flow and measured distances? | distance, mass-to-light, gas, rotation speed | SPARC gas-dominated: 22 flow, 16 measured | UNDECIDED: 3.98 (every draw above 1.5) against 1.65 (draws 0.57 to 9.72); share 0.357, not by the mark; tangled with speed (middle half 15 flow of 19, slow half 7) | 2026-12-13 | PAPER4-SEED.md tenth note; data/seed_dist.txt |
+| Does the kind of distance matter inside the gas-dominated middle band (the lean toward flow distances of the tenth note)? | distance, expansion rate, rotation speed | SPARC, first half of the object table (10 gas-dominated disks of 66-163 km/s) | MEASURED: no; the three disks whose distances do not come from the flow model ask as the six with flow distances; the lean is the speed band (7 of 11 flow-distance disks in the middle band, 3 of 9 others) | 2026-12-13 | OBJECT-TABLE.md dated additions; data/object_own.txt part III |
 
 ## DATA-QUALITY (42)
 

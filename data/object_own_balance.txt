@@ -1,0 +1,22 @@
+object_own_balance.py, run 2026-12-13 20:20:58 UTC
+the two halves inside the gas-dominated middle band (V above 66.2 km/s): properties only, medians and counts
+  CHECK pass: the band holds the 19 disks of the tenth note (19; first 10, locked 9)
+    property              first |   locked     (medians)
+    V                     83.650 |    83.600     with a value: 10 | 9
+    n_points              18.500 |     5.000     with a value: 10 | 9
+    Q                      1.000 |     2.000     with a value: 10 | 9
+    gas_to_star            2.201 |     3.260     with a value: 10 | 9
+    gas_share              0.610 |     0.800     with a value: 10 | 9
+    Inc                   55.000 |    45.000     with a value: 10 | 9
+    D                     12.850 |    18.100     with a value: 10 | 9
+    L36                    1.207 |     1.552     with a value: 10 | 9
+    MHI                    1.593 |     1.378     with a value: 10 | 9
+    SBdisk               105.500 |    65.590     with a value: 10 | 9
+    T                      8.500 |     9.000     with a value: 10 | 9
+    rlast_over_rdisk       9.793 |     5.502     with a value: 10 | 9
+    med_logy              -1.488 |    -1.389     with a value: 10 | 9
+    range_logy             0.626 |     0.272     with a value: 10 | 9
+    theta_eff             33.102 |    31.225     with a value: 10 | 9
+    hubble_flow_distance         7 |         8     (count of yes)
+    bulge                      0 |         0     (count of yes)
+    quality flag 1             7 |         4     (count)

@@ -2355,3 +2355,88 @@ parts, and no galaxy faster than 150 km/s shows such a deficit
 
 The reading of (1) and (2) together waits for the three additions.
 Nothing in paper 2 is edited. Moves no credence.
+
+Outcome of the eleventh note, second part (2026-12-13, 20:20 UTC by
+the clock; the three additions were declared in OBJECT-TABLE.md,
+committed at 20:04:57 UTC and pushed before they were run).
+
+The additions, in short (data/object_own_added.txt; first half only).
+The demand is one of shape: with every galaxy free to shift by 1 dex, 9
+of the 10 gas-dominated disks of the middle band still ask for more
+than twice the catalogue's disk, at the standard function and at ours.
+In units of all the baryons the ten ask for a factor of 1.63 at the
+median (1.45 at our function), the disk-dominated disks of the same
+band for 1.06 (0.94): a difference inside the band (p 0.0003; 0.016 for
+shape alone), in the first half, in a band that is not one speed (83.7
+against 110.6 km/s). The extra mass of the nine is 0.34 to 3.4 times
+their catalogued gas mass. In the fit of the tenth note 9 of the 10
+first-half disks are above twice, which leaves one for the nine of the
+locked half; the locked nine have a median of 5 points against 18.5
+(properties only), which may be why few of them ask. For the class the
+count remains 10 of 19.
+
+Ordinary mass, galaxy by galaxy. The catalogue's gas mass is 1.33 times
+the atomic hydrogen. Molecular gas at the largest survey median, 0.27
+of the atomic hydrogen, together with a mass-to-light ratio of 0.6,
+supplies 0.27/1.33 + 0.2/G of the gas mass: 0.22 to 0.24 for the three
+disks that ask least (0.28 to 0.31 if the molecular gas is counted with
+its own helium). They ask for 0.34, 0.40 and 0.47, the last a lower
+bound. So none of the nine is met at the survey medians; two would need
+a molecular share of 0.30 and 0.36 of the atomic hydrogen with its
+helium counted (0.41 and 0.48 without), and the other six ask for 0.8
+to 3.4 times their gas mass in a form that
+follows the stars. The surveys do not cover such galaxies and the ratio
+varies by two orders of magnitude, so no single galaxy is excluded; six
+of nine at several times the survey medians is not what the surveys
+describe.
+
+Reading of the eleventh note as a whole (after the fact; no mark was
+set for it).
+(a) The heavy disks are in the data and not in this program's code.
+The published fits of each SPARC galaxy with our function and a prior
+of 0.1 dex on the disk ratio (Li et al. 2018) give, for eight of the
+nine, 1.7 to 5.0 times the prior's value, and low values for the two
+light disks; the paper does not remark on it.
+(b) What the fits ask for is a rotation curve that rises faster inside,
+relative to its outer part, than the catalogued baryons give, at each
+setting of the dial computed here (0, +0.25 and 1): more mass placed
+like the starlight. The MOND fits of 2010 describe the same thing for
+single dwarfs as a curve too low inside and too high outside. In the
+family of paper 2's section 3 a heavy disk and a negative dial come
+together (tenth outcome, this band: -0.42 at a common factor of 2.8,
++0.18 with the common factor at 1); section 8 read a reversal because
+its fit had taken the heaviest disk it was allowed.
+(c) In the first half the disk-dominated disks of the band show no such
+demand (1.06). Section 8 of paper 2 then reads less as a statement
+about one interpolating function than about the shape of the rotation
+curves of the better-measured gas-dominated galaxies of 66 to 163 km/s,
+in the first half: at our function 8 of the 10 still ask (9 of 10 for
+shape alone).
+(d) The slow band is another matter: seven of ten are indifferent, and
+of the three that speak clearly two ask for lighter disks (DDO154,
+NGC3109) and one, UGC05764, for a much heavier one, as the published
+fits also have all three.
+(e) Not known: what the extra mass is, if it is mass. For single
+galaxies the papers cited point to the distance (UGC 8490), the
+inclination (UGC 12060, not in this sample) or a bar and beam smearing
+(DDO 168). A wrong distance, as a shift of the whole galaxy, is ruled
+out here as the common cause (tenth outcome, and the free shift of
+addition 1); a wrong inclination enters the same shift; bars and other
+non-circular motions were not examined.
+
+The other side of the score. The same range of speed carries the
+diversity of rotation curves of the dark-matter literature. A halo with
+free parameters would be expected to fit a fast and a slow rise at the
+same speed alike, at the price of having predicted neither; no halo fit
+of these nine was made or read here. An acceleration law with the
+catalogued baryons misses them. The simulations cited give too much
+inner mass for the slowly rising galaxies and are consistent with the
+fast-rising UGC 5721, a disk-dominated galaxy of the first half that is
+not among the nine.
+
+For the author's note on section 8 (not public): the correction
+drafted there should now say that the heavy disks are a demand of the
+shape of the curve in the better-measured galaxies of the middle band,
+that the 2018 fits of the SPARC galaxies carry it, and that a wrong
+distance is not its cause. Nothing in paper 2 is edited. Moves no
+credence.
