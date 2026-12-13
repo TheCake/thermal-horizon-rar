@@ -1,0 +1,53 @@
+
+seed_bands2.py, mode A, run 2026-12-13 17:07:11 UTC
+the distances: can a wrong distance of each galaxy stand behind the heavy disks; PAPER4-SEED.md Part B Addendum 4, tenth dated note
+dial lambda, c1 = lambda/2; grid, walk and reading of seed_bands.py; 400 draws of galaxies, seed 1220; a0 held means 1.2e-10 m/s2
+  * an optimum at an end of the grid; # at the end of the family for that set
+
+checks before anything is read
+  CHECK pass: gas-dominated, all, a0 free, on the August grid as in the eighth note (-1.309) (-1.309)
+  CHECK pass: disk-dominated, all, a0 free, on the August grid as in the eighth note (+1.337) (+1.337)
+  CHECK pass: gas-dominated, middle, a0 free, on the August grid as in the eighth note (-0.904) (-0.904)
+  CHECK pass: disk-dominated, middle, a0 free, on the August grid as in the eighth note (-0.431) (-0.431)
+  CHECK pass: gas-dominated, all, a0 held, on the August grid as in the eighth note (-1.497) (-1.497)
+  CHECK pass: disk-dominated, all, a0 held, on the August grid as in the eighth note (+1.262) (+1.262)
+  CHECK pass: gas-dominated, middle, a0 held, on the August grid as in the eighth note (-0.976) (-0.976)
+  CHECK pass: disk-dominated, middle, a0 held, on the August grid as in the eighth note (-0.153) (-0.153)
+  CHECK pass: disk-dominated, slow, a0 held, on the August grid as in the eighth note (+0.460) (+0.460)
+
+the catalogue's distance method, galaxies of each class
+  gas-dominated: flow (from the redshift) 22, tip of the red giant branch 15, Cepheids 0, Ursa Major cluster 1, supernovae 0
+  disk-dominated: flow (from the redshift) 60, tip of the red giant branch 21, Cepheids 3, Ursa Major cluster 25, supernovae 2
+
+A1  THE GAS-DOMINATED CLASS WITH THE VERTICAL WIDTH OF EVERY GALAXY WIDENED
+  median width in the catalogue: 0.132 dex
+    a0 held, width as in the catalogue: factor free up to 10: 3.19 (lambda -1.798 , a0 1.20e-10); draws of the factor: 5th 2.085, median 3.302, 95th 5.068; above 1.5: 0.998, above 2.5: 0.828
+             factor held at 1: lambda -0.251 ; draws: 5th -1.342, median -0.240, 95th +1.172
+    a0 held, width times 3: factor free up to 10: 3.30 (lambda -1.581 , a0 1.20e-10); draws of the factor: 5th 2.007, median 3.364, 95th 5.115; above 1.5: 0.995, above 2.5: 0.828
+             factor held at 1: lambda +0.119 ; draws: 5th -1.799, median +0.093, 95th +1.957
+    a0 held, width set to 1 dex: factor free up to 10: 3.46 (lambda -1.513 , a0 1.20e-10); draws of the factor: 5th 1.959, median 3.427, 95th 5.337; above 1.5: 0.995, above 2.5: 0.818
+             factor held at 1: lambda +0.366 ; draws: 5th -2.039, median +0.333, 95th +2.960
+    a0 free, width as in the catalogue: factor free up to 10: 3.54 (lambda -1.689 , a0 1.02e-10); draws of the factor: 5th 2.126, median 3.386, 95th 4.968; above 1.5: 1.000, above 2.5: 0.870
+             factor held at 1: lambda -0.095 ; draws: 5th -2.614, median -0.107, 95th +1.802
+    a0 free, width times 3: factor free up to 10: 3.21 (lambda -1.542 , a0 1.01e-10); draws of the factor: 5th 2.063, median 3.270, 95th 5.268; above 1.5: 1.000, above 2.5: 0.838
+             factor held at 1: lambda +0.217 ; draws: 5th -2.334, median +0.185, 95th +2.352
+    a0 free, width set to 1 dex: factor free up to 10: 3.35 (lambda -1.511 , a0 1.10e-10); draws of the factor: 5th 1.828, median 3.318, 95th 7.564; above 1.5: 0.998, above 2.5: 0.787
+             factor held at 1: lambda -0.609 ; draws: 5th -1.963, median -0.632, 95th +2.210
+  MARK (a0 held, width set to 1 dex; the share of draws with the factor above 1.5): 0.995 -> NOT THE DISTANCES
+  forecasts of the note: NOT THE DISTANCES 0.75, UNDECIDED 0.15, COULD BE 0.10
+
+A2  THE GAS-DOMINATED CLASS BY KIND OF DISTANCE
+  flow distance 22 galaxies, measured distance 16 galaxies
+    a0 held, gas-dominated, flow distance (236 points): factor free up to 10: 3.98 (lambda -1.499 ); draws of the factor: 5th 3.072, median 4.049, 95th 7.832; above 1.5: 1.000
+             factor held at 1: lambda +0.318 ; draws: 5th -1.399, median +0.261, 95th +2.456
+    a0 held, gas-dominated, measured distance (186 points): factor free up to 10: 1.65 (lambda -1.371 ); draws of the factor: 5th 0.568, median 2.119, 95th 9.719; above 1.5: 0.642
+             factor held at 1: lambda -0.545 ; draws: 5th -2.081, median -0.454, 95th +1.206
+    a0 held: factor of the flow side minus the measured side over paired draws: 5th -5.181, median +1.849, 95th +4.532; at or below zero 0.357 -> does not differ by the mark
+    a0 free, gas-dominated, flow distance (236 points): factor free up to 10: 3.92 (lambda -1.478 ); draws of the factor: 5th 2.856, median 3.942, 95th 7.889; above 1.5: 1.000
+             factor held at 1: lambda +0.558 ; draws: 5th -1.532, median +0.533, 95th +4.790
+    a0 free, gas-dominated, measured distance (186 points): factor free up to 10: 1.74 (lambda -1.395 ); draws of the factor: 5th 0.300, median 1.374, 95th 5.991; above 1.5: 0.470
+             factor held at 1: lambda -1.001 ; draws: 5th -6.000, median -0.967, 95th +1.526
+    a0 free: factor of the flow side minus the measured side over paired draws: 5th -2.135, median +2.428, 95th +5.720; at or below zero 0.182
+  forecast of the note: DIFFERS BY KIND 0.10
+
+checks: 9 of 9 passed; 540 s on 14 processes

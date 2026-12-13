@@ -1,0 +1,43 @@
+
+seed_bands2.py, mode C, run 2026-12-13 17:34:30 UTC
+speed or acceleration inside the disk-dominated class; PAPER4-SEED.md Part B Addendum 4, tenth dated note
+dial lambda, c1 = lambda/2; grid, walk and reading of seed_bands.py; 400 draws of galaxies, seed 1220; a0 held means 1.2e-10 m/s2
+  * an optimum at an end of the grid; # at the end of the family for that set
+
+checks before anything is read
+  CHECK pass: gas-dominated, all, a0 free, on the August grid as in the eighth note (-1.309) (-1.309)
+  CHECK pass: disk-dominated, all, a0 free, on the August grid as in the eighth note (+1.337) (+1.337)
+  CHECK pass: gas-dominated, middle, a0 free, on the August grid as in the eighth note (-0.904) (-0.904)
+  CHECK pass: disk-dominated, middle, a0 free, on the August grid as in the eighth note (-0.431) (-0.431)
+  CHECK pass: gas-dominated, all, a0 held, on the August grid as in the eighth note (-1.497) (-1.497)
+  CHECK pass: disk-dominated, all, a0 held, on the August grid as in the eighth note (+1.262) (+1.262)
+  CHECK pass: gas-dominated, middle, a0 held, on the August grid as in the eighth note (-0.976) (-0.976)
+  CHECK pass: disk-dominated, middle, a0 held, on the August grid as in the eighth note (-0.153) (-0.153)
+  CHECK pass: disk-dominated, slow, a0 held, on the August grid as in the eighth note (+0.460) (+0.460)
+
+log10(g_N/a0) of the points at the factor 1: middle band 10th, 50th, 90th percentile -1.40, -0.89, -0.15; fast band -1.02, -0.12, +0.77
+common window: -1.02 to -0.15
+
+  CHECK pass: the whole bands at the factor 1 with a0 held, as in the ninth outcome (+0.952, +1.604) (+0.952, +1.604)
+C  THE TWO BANDS OF THE DISK-DOMINATED CLASS, a0 held
+  disk-dominated, middle
+    whole       919 points in 56 galaxies: factor 1: lambda +0.952 ; draws 5th +0.391, median +0.970, 95th +1.593 | factor free: lambda -0.153  at 1.51; draws 5th -0.643, median -0.170, 95th +1.238
+    window      444 points in 43 galaxies: factor 1: lambda +1.087 ; draws 5th +0.585, median +1.046, 95th +1.600 | factor free: lambda +1.257  at 0.96; draws 5th -1.287, median +0.636, 95th +4.917
+    lower half  459 points in 48 galaxies: factor 1: lambda +1.399 ; draws 5th +0.490, median +1.382, 95th +2.319 | factor free: lambda -0.288  at 1.73; draws 5th -0.945, median -0.311, 95th +0.864
+    upper half  460 points in 39 galaxies: factor 1: lambda +1.038 ; draws 5th +0.555, median +1.014, 95th +1.529 | factor free: lambda +0.341  at 1.29; draws 5th -0.349, median +0.369, 95th +4.218
+  disk-dominated, fast
+    whole      1311 points in 45 galaxies: factor 1: lambda +1.604 ; draws 5th +1.274, median +1.578, 95th +1.903 | factor free: lambda +1.800  at 0.93; draws 5th +1.183, median +1.761, 95th +2.393
+    window      498 points in 43 galaxies: factor 1: lambda +1.304 ; draws 5th +0.905, median +1.282, 95th +1.722 | factor free: lambda +2.122  at 0.77; draws 5th -1.012, median +1.995, 95th +3.307
+    lower half  655 points in 43 galaxies: factor 1: lambda +1.405 ; draws 5th +0.962, median +1.388, 95th +1.848 | factor free: lambda +1.868  at 0.86; draws 5th +0.144, median +1.853, 95th +3.126
+    upper half  656 points in 41 galaxies: factor 1: lambda +1.494 ; draws 5th +1.070, median +1.471, 95th +1.834 | factor free: lambda +1.772  at 0.89; draws 5th +1.132, median +1.703, 95th +2.446
+
+  window, fast minus middle, factor 1: 5th -0.481, median +0.206, 95th +0.947; at or below zero 0.292
+  disk-dominated, middle, upper half minus lower half, factor 1: 5th -1.327, median -0.318, 95th +0.594; at or below zero 0.695, at or above zero 0.305
+  disk-dominated, fast, upper half minus lower half, factor 1: 5th -0.512, median +0.057, 95th +0.627; at or below zero 0.438, at or above zero 0.562
+  window, fast minus middle, factor free: 5th -4.132, median +0.870, 95th +3.952; at or below zero 0.372
+  disk-dominated, middle, upper half minus lower half, factor free: 5th -0.709, median +0.869, 95th +4.267; at or below zero 0.150, at or above zero 0.850
+  disk-dominated, fast, upper half minus lower half, factor free: 5th -1.639, median -0.135, 95th +1.779; at or below zero 0.557, at or above zero 0.443
+  MARKS (factor 1, a0 held): SPEED AT EQUAL ACCELERATION no (window share 0.292); REGIME no -> UNDECIDED
+  forecasts of the note: UNDECIDED 0.55, REGIME 0.25, SPEED 0.20
+
+checks: 10 of 10 passed; 595 s on 14 processes

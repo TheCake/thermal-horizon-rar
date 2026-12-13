@@ -2081,3 +2081,114 @@ use the whole sample in aggregate, and distance and inclination are
 already among the built-in pairs of the object table (OBJECT-TABLE.md).
 Compute: the processor only, about 25 minutes for the three modes
 together. Moves no credence.
+
+Outcome of the tenth note (2026-12-13, 17:55 UTC by the clock; the
+note was committed at 16:59:42 UTC and pushed; the script was read by a
+second reader before the runs reported here: no error of index or of
+lookup, seven changes of robustness, among them the closing width of the
+identity check of mode B, 1e-9 for the 1e-6 of the note, because at 1e-6
+the parabola still moves the value; runs started at 17:07, 17:16 and
+17:34 UTC, 540 s, 1098 s and 595 s on 14 processes, 37 minutes where
+the note said about 25; outputs data/seed_dist.txt, data/seed_hier.txt
+and data/seed_regime.txt; 9, 10 and 10 checks passed. Disclosed: before
+the reading was back, a slip of shell quoting on my side started mode A;
+it was stopped after about two minutes, before it had written or printed
+anything, and the run reported is the later one. Sets with fewer than
+100 points were to be left unfitted; the script fits them and marks them
+as not read, and none occurred.)
+
+A, the distances. Of the 38 gas-dominated galaxies 22 have a flow
+distance, 15 one from the tip of the red giant branch and 1 that of the
+Ursa Major cluster; of the 111 disk-dominated ones 60, 21 and 25, with 3
+Cepheid and 2 supernova distances. (1) By the mark, NOT THE DISTANCES
+(forecast 0.75). With the vertical width of every galaxy set to 1 dex
+and a0 held, the fitted disk factor of the class is 3.46 (draws at the
+5th, 50th and 95th percentile 1.96, 3.43, 5.34) and above 1.5 in 99.5%
+of the draws; with the catalogue's widths 3.19 and 99.8%, with three
+times those 3.30 and 99.5%; with a0 free 3.54, 3.21 and 3.35, above 1.5
+in 100%, 100% and 99.8%. A galaxy moved as a whole, under a width of 1
+dex, does not take the demand away. With the factor held at 1 and a0 held the dial
+of the class goes from -0.251 to +0.119 and +0.366 as the width opens
+(draws at 1 dex -2.04 to +2.96). (2) By kind of distance, a0 held: the
+22 galaxies with flow distances ask for a factor of 3.98 (draws 3.07,
+4.05, 7.83; above 1.5 in all), the 16 with measured distances for 1.65
+(draws 0.57, 2.12, 9.72; above 1.5 in 64%; with a0 free 1.74 and 47%).
+The difference does not pass the mark: over paired draws it is at or
+below zero in 0.357 of them (a0 free 0.182); I had given DIFFERS BY KIND
+0.10. The dial at the factor 1 is +0.318 on the flow side and -0.545 on
+the measured side, the draws overlapping widely. Added after the runs,
+counts only and no fit: the kinds of distance are not spread evenly over
+the bands of speed. The slow half of the class has 7 flow and 12
+measured distances, the middle half 15 and 4. So the lean of (2) cannot
+be told here from the difference between the two halves found in the
+ninth outcome.
+
+B, a disk factor for each galaxy. By the marks (the class, a0 free,
+sigma 0.3): the class does not ask for heavy disks by the mark, the 5th
+percentile of the set's factor being 1.16 (median 1.87; above 1.5 in 77%
+of the draws; I had given STILL ASKS 0.70); and with the set's factor
+held at 1, NO REVERSAL (dial -0.214; draws -1.274, -0.246, +1.082;
+forecast 0.60). With the set's factor free the dial is -0.547 at a
+factor of 1.83 (draws -1.556, -0.609, +0.528). The galaxies' own factors
+in that fit: median 1.71, quartiles 1.05 to 3.18, 17 of 38 above 2 and 8
+below 1 (with the set's factor held at 1: 13 above 2 and 16 below 1). With sigma 0.1, the width of the hierarchical treatment of
+paper 2: -1.086 at a set's factor of 2.58 with the factor free, +0.293
+with it held at 1. The halves and the disk-dominated middle set, a0
+held, sigma 0.3, direct fits without draws: the slow half reads -1.367
+at a set's factor of 0.91 (own factors: median 0.91, 3 of 19 above 2)
+and -1.398 with the set's factor at 1; the middle half reads -0.422 at
+2.83 (own factors: median 3.25, quartiles 2.31 to 4.70, 15 of 19 above
+2) and +0.178 with the set's factor at 1 (10 of 19 above 2); the
+disk-dominated middle set reads -0.668 at 1.58 (own median 1.81, 25 of
+56 above 2) and -0.460 at 1 (own median 1.51). In the fits at sigma 0.3
+one or two galaxies sit at the end of the grid of delta.
+
+C, speed or acceleration. By the marks, UNDECIDED (forecast 0.55). The
+window common to the two bands is log10(g_N/a0) from -1.02 to -0.15.
+Inside it, at the factor 1 with a0 held: the middle band +1.087 (444
+points in 43 galaxies; draws +0.585, +1.046, +1.600), the fast band
++1.304 (498 points in 43 galaxies; draws +0.905, +1.282, +1.722); fast
+minus middle over paired draws -0.481, +0.206, +0.947, at or below zero
+in 0.292. On the whole bands the same difference was +0.652 with a share
+of 0.068. Upper half minus lower half of a band: middle -0.318 (median
+of the draws; at or below zero 0.695), fast +0.057 (0.438). With the
+factor free the three shares are 0.372, 0.150 and 0.557. So in the
+window the two bands are not told apart: the direct difference there is
++0.217, and the range of the draws still holds the +0.652 of the whole
+bands. No step with acceleration is seen inside a band either. Neither
+reading is decided.
+
+What it says.
+(1) To the author's question. A wrong distance, or an uneven expansion
+acting through the flow distances, moves a galaxy as a whole and does
+not produce the demand for heavy disks: closed by the mark, for a shift
+under a width of 1 dex and one factor for the class. What his question
+did turn up: the demand is established on the side of the flow
+distances (every draw above 1.5) and undetermined on the side of the 16
+measured ones (draws of the factor 0.57 to 9.72; above 1.5 in 47% to 64%
+of them). The difference does not pass its mark and cannot be told here
+from the difference between the middle and the slow half. Either the distance matters in a way that is not a shift
+(a farther galaxy is resolved less finely), or the faster gas-dominated
+galaxies differ in themselves. The uneven expansion as the cause of the
+boosts is September's question (10Z) and is not touched by these runs.
+(2) For section 8, read after the fact, because the note gave no
+meaning to this pair of verdicts. With a factor for each galaxy at 0.3
+dex a reversal is no longer established in the class: the dial stays
+negative in both fits (-0.547 and -0.214) and the draws include zero.
+At 0.1 dex it is -1.086 with the set's factor free, a single fit. The
+demand for heavy disks is uneven. In the fit of the class 17 of 38
+galaxies take more than twice the catalogue's disk with the set's factor
+free and 13 with it held at 1; in the separate fit of the middle half 15
+and 10 of 19; in that of the slow half 3 and 3 of 19. The slow half
+reads negative with a factor for each galaxy (-1.37 and -1.40, single
+fits); in the ninth outcome its draws lay below zero with the factor
+held at 1 (95th percentile -0.591) and not with the factor free
+(+0.277).
+(3) The lead on speed is neither confirmed nor removed. In the common
+window the two disk-dominated bands are not told apart, and the middle
+one reads +1.09 there, at our function.
+(4) Next, each with a plan of its own: the 19 gas-dominated galaxies of
+the middle band one by one (what the 15 share: distance, resolution, the
+profile of the gas); and what is published on mass that follows the
+stellar light in gas-rich galaxies. Nothing in paper 2 is edited. Moves
+no credence.

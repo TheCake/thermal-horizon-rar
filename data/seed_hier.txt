@@ -1,0 +1,56 @@
+
+seed_bands2.py, mode B, run 2026-12-13 17:16:12 UTC
+a mass-to-light ratio for each galaxy; PAPER4-SEED.md Part B Addendum 4, tenth dated note
+dial lambda, c1 = lambda/2; grid, walk and reading of seed_bands.py; 400 draws of galaxies, seed 1220; a0 held means 1.2e-10 m/s2
+  * an optimum at an end of the grid; # at the end of the family for that set
+
+checks before anything is read
+  CHECK pass: gas-dominated, all, a0 free, on the August grid as in the eighth note (-1.309) (-1.309)
+  CHECK pass: disk-dominated, all, a0 free, on the August grid as in the eighth note (+1.337) (+1.337)
+  CHECK pass: gas-dominated, middle, a0 free, on the August grid as in the eighth note (-0.904) (-0.904)
+  CHECK pass: disk-dominated, middle, a0 free, on the August grid as in the eighth note (-0.431) (-0.431)
+  CHECK pass: gas-dominated, all, a0 held, on the August grid as in the eighth note (-1.497) (-1.497)
+  CHECK pass: disk-dominated, all, a0 held, on the August grid as in the eighth note (+1.262) (+1.262)
+  CHECK pass: gas-dominated, middle, a0 held, on the August grid as in the eighth note (-0.976) (-0.976)
+  CHECK pass: disk-dominated, middle, a0 held, on the August grid as in the eighth note (-0.153) (-0.153)
+  CHECK pass: disk-dominated, slow, a0 held, on the August grid as in the eighth note (+0.460) (+0.460)
+  CHECK pass: the likelihood with a factor for each galaxy, that freedom closed (sigma 1e-9), against the likelihood of seed_bands.py at 200 random values (largest difference 2.5e-12; undefined or refused by the old one and not compared: 0)
+
+delta of each galaxy on a grid of 31 values, -0.90 ... +0.90 dex, with a parabola through the lowest three
+
+B  EVERY GALAXY WITH A DISK FACTOR OF ITS OWN (the set's factor times 10^delta, penalty (delta/sigma)^2)
+  gas-dominated, all, a0 free (38 galaxies)
+    sigma 0.1: set's factor free up to 10: lambda -1.086 , set's factor 2.58, a0 1.01e-10; galaxies' own factors: median 2.58, quartiles 2.25 to 2.96, above 2: 30 of 38, below 1: 0, at an end of the delta grid: 0
+    sigma 0.1: set's factor held at 1   : lambda +0.293 , set's factor 1.00, a0 1.04e-10; galaxies' own factors: median 1.00, quartiles 0.90 to 1.46, above 2: 3 of 38, below 1: 10, at an end of the delta grid: 0
+    sigma 0.3: set's factor free up to 10: lambda -0.547 , set's factor 1.83, a0 1.10e-10; galaxies' own factors: median 1.71, quartiles 1.05 to 3.18, above 2: 17 of 38, below 1: 8, at an end of the delta grid: 1
+    sigma 0.3: set's factor held at 1   : lambda -0.214 , set's factor 1.00, a0 1.12e-10; galaxies' own factors: median 1.00, quartiles 0.76 to 2.63, above 2: 13 of 38, below 1: 16, at an end of the delta grid: 2
+  gas-dominated, all, a0 held (38 galaxies)
+    sigma 0.1: set's factor free up to 10: lambda -1.231 , set's factor 2.53, a0 1.20e-10; galaxies' own factors: median 2.53, quartiles 2.20 to 2.90, above 2: 30 of 38, below 1: 0, at an end of the delta grid: 0
+    sigma 0.1: set's factor held at 1   : lambda -0.073 , set's factor 1.00, a0 1.20e-10; galaxies' own factors: median 1.00, quartiles 0.90 to 1.46, above 2: 2 of 38, below 1: 10, at an end of the delta grid: 0
+    sigma 0.3: set's factor free up to 10: lambda -0.665 , set's factor 1.85, a0 1.20e-10; galaxies' own factors: median 1.73, quartiles 1.06 to 3.21, above 2: 17 of 38, below 1: 8, at an end of the delta grid: 1
+    sigma 0.3: set's factor held at 1   : lambda -0.354 , set's factor 1.00, a0 1.20e-10; galaxies' own factors: median 1.00, quartiles 0.69 to 2.63, above 2: 13 of 38, below 1: 16, at an end of the delta grid: 2
+  gas-dominated, slow, a0 held (19 galaxies)
+    sigma 0.1: set's factor free up to 10: lambda -2.128 , set's factor 1.64, a0 1.20e-10; galaxies' own factors: median 1.64, quartiles 1.64 to 1.64, above 2: 2 of 19, below 1: 0, at an end of the delta grid: 0
+    sigma 0.1: set's factor held at 1   : lambda -1.629 , set's factor 1.00, a0 1.20e-10; galaxies' own factors: median 1.00, quartiles 1.00 to 1.00, above 2: 0 of 19, below 1: 3, at an end of the delta grid: 0
+    sigma 0.3: set's factor free up to 10: lambda -1.367 , set's factor 0.91, a0 1.20e-10; galaxies' own factors: median 0.91, quartiles 0.70 to 0.98, above 2: 3 of 19, below 1: 14, at an end of the delta grid: 0
+    sigma 0.3: set's factor held at 1   : lambda -1.398 , set's factor 1.00, a0 1.20e-10; galaxies' own factors: median 1.00, quartiles 0.77 to 1.15, above 2: 3 of 19, below 1: 8, at an end of the delta grid: 0
+  gas-dominated, middle, a0 held (19 galaxies)
+    sigma 0.1: set's factor free up to 10: lambda -0.749 , set's factor 3.37, a0 1.20e-10; galaxies' own factors: median 3.37, quartiles 3.15 to 4.15, above 2: 16 of 19, below 1: 0, at an end of the delta grid: 0
+    sigma 0.1: set's factor held at 1   : lambda +1.123 , set's factor 1.00, a0 1.20e-10; galaxies' own factors: median 1.32, quartiles 1.00 to 1.74, above 2: 2 of 19, below 1: 3, at an end of the delta grid: 0
+    sigma 0.3: set's factor free up to 10: lambda -0.422 , set's factor 2.83, a0 1.20e-10; galaxies' own factors: median 3.25, quartiles 2.31 to 4.70, above 2: 15 of 19, below 1: 2, at an end of the delta grid: 1
+    sigma 0.3: set's factor held at 1   : lambda +0.178 , set's factor 1.00, a0 1.20e-10; galaxies' own factors: median 2.29, quartiles 1.00 to 3.50, above 2: 10 of 19, below 1: 3, at an end of the delta grid: 1
+  disk-dominated, middle, a0 held (56 galaxies)
+    sigma 0.1: set's factor free up to 10: lambda -0.589 , set's factor 1.60, a0 1.20e-10; galaxies' own factors: median 1.60, quartiles 1.40 to 1.84, above 2: 12 of 56, below 1: 4, at an end of the delta grid: 0
+    sigma 0.1: set's factor held at 1   : lambda +0.305 , set's factor 1.00, a0 1.20e-10; galaxies' own factors: median 1.15, quartiles 1.00 to 1.32, above 2: 2 of 56, below 1: 13, at an end of the delta grid: 0
+    sigma 0.3: set's factor free up to 10: lambda -0.668 , set's factor 1.58, a0 1.20e-10; galaxies' own factors: median 1.81, quartiles 1.33 to 2.74, above 2: 25 of 56, below 1: 8, at an end of the delta grid: 1
+    sigma 0.3: set's factor held at 1   : lambda -0.460 , set's factor 1.00, a0 1.20e-10; galaxies' own factors: median 1.51, quartiles 1.11 to 2.29, above 2: 15 of 56, below 1: 11, at an end of the delta grid: 1
+
+  the draws, gas-dominated class, sigma 0.3
+    a0 free: set's factor free: factor 5th 1.162, median 1.865, 95th 3.153; above 1.5: 0.770; lambda 5th -1.556, median -0.609, 95th +0.528
+             set's factor held at 1: lambda 5th -1.274, median -0.246, 95th +1.082; at or above zero 0.338
+    a0 held: set's factor free: factor 5th 1.161, median 1.843, 95th 2.917; above 1.5: 0.775; lambda 5th -1.467, median -0.705, 95th +0.231
+             set's factor held at 1: lambda 5th -1.076, median -0.374, 95th +0.628; at or above zero 0.245
+  MARKS (a0 free, sigma 0.3): 5th percentile of the set's factor 1.16 -> does not ask by the mark; with the set's factor held at 1 the dial's 5th and 95th percentile -1.274, +1.082 -> NO REVERSAL
+  forecasts of the note: STILL ASKS 0.70; NO REVERSAL 0.60, REVERSAL 0.35, POSITIVE 0.05
+
+checks: 10 of 10 passed; 1098 s on 14 processes
