@@ -1638,3 +1638,125 @@ own: the
 isolated gas-free dwarfs with cleaned dispersions; the dial by kind and
 speed band with paper 2's full treatment, if the author wants it for
 section 8. Moves no credence.
+
+Ninth dated note to Addendum 4 (2026-12-13, 09:55 UTC by the clock;
+written and committed before the script named in it exists): the dial by
+kind and by band of speed, for section 8 of paper 2. The author asked
+for a note on what that section should now say ("Ok you're go for
+that"). The eighth outcome ended on this run as the thing to do first if
+he wanted it. The record, searched before writing (IDEA-INDEX.md, groups
+GAS, PRESSURE-NOISE and MASS-TO-LIGHT), shows why such a note cannot be
+written from what is on disk.
+
+(i) Three of the five values of test A1 sit at an edge of the grid of
+the dial (-2 to +1.5): the slow gas-dominated galaxies at -2.000, the
+slow disk-dominated ones and the disk-dominated ones above 163 km/s at
++1.500. Section 8 itself records that its first pass placed an optimum
+at an edge of its grid and that the verdict drawn there was superseded.
+Values at an edge cannot go into that section.
+(ii) The engine fits the acceleration scale freely in each set, and in
+one band of speed it trades against the dial: the slow disk-dominated
+set ends at a0 = 0.32e-10 m/s2 and +1.500 with a0 free, at +0.460 with
+a0 held.
+(iii) Section 8 opens on the premise that in gas-dominated galaxies "the
+stellar mass-to-light nuisance nearly vanishes". The check that stood
+behind it (the mass-to-light immunity of stage 8S) was found in October
+to be an artifact of the grid edge (LOG.md, the entry of 2026-10-09..13)
+and was not repeated in the interior; the second computation of
+yesterday printed that every fit of the whole gas-dominated class sits
+at the upper bound of the disk factor (2.5), a pointer not examined; and
+this morning's refit with published mass-to-light ratios moved the dial
+of 22 gas-dominated galaxies from -1.136 to -0.843 (OBJECT-TABLE.md).
+
+The instrument is the August engine as in the eighth note
+(calcs/stage8y_pressure.py up to its checks: per-galaxy vertical offsets
+marginalised with widths from the errors of distance and inclination,
+one disk factor and one scatter per fitted set). It returns the two
+class values of section 8 (-1.309 and +1.337; c1 = lambda/2, so -0.66
+and +0.67). Its likelihood is copied with two changes, both idle on the
+August grid. The copy is evaluated on the points of the fitted set only:
+the engine rejects a parameter value if the boost nu falls to 0.05 at
+any point of the whole sample, and for lambda >= -2 that never happens,
+which the script checks. And the upper bound of the disk factor becomes
+an argument (2.5 as in the engine unless said). Checks of identity come
+first, to 0.002, on the August grid in the engine's order: with a0 free
+the gas-dominated class -1.309, the disk-dominated class +1.337, the
+gas-dominated galaxies of 66 to 163 km/s -0.904, the disk-dominated ones
+of that band -0.431; with a0 held at 1.2e-10 m/s2, -1.497, +1.262,
+-0.976, -0.153, and the slow disk-dominated set +0.460. If one of them
+fails, nothing below is read.
+
+The sets are those frozen in August and yesterday. Slow: V <= 66.2 km/s
+(19 gas-dominated, 10 disk-dominated). Middle: 66.2 to 163 km/s (19 and
+56; the eighth note called this band "fast"). Fast: above 163 km/s (45
+disk-dominated, no gas-dominated galaxy).
+
+Part 1, the edges. The grid of the dial is opened to -6 ... +6 in steps
+of 0.25 and walked outward from 0. For each of the five sets and for the
+two classes, with a0 free and with a0 held: the optimum and whether it
+is interior; the interval of Delta(-2 ln L) = 1; the fitted a0, disk
+factor and scatter, flagged where one sits at its bound; -2 ln L at
+lambda = 0 and at lambda = 1 (our function) above the minimum; the
+smallest boost nu over the points of the set at the optimum; and 400
+draws of galaxies with replacement. A smallest boost below 1 means that
+the fitted curve asks for less than Newtonian gravity at some point: the
+family is then a device for the shape of a curve and no longer a boost.
+A grid value at which no parameter choice keeps nu above 0.05 on every
+point of the set is outside the family for that set and is printed so.
+
+Part 2, kind and speed. Read with a0 HELD (reason (ii)); the values with
+a0 free are printed beside. Four differences, each over the 400 draws
+taken in pairs (draw i of one set against draw i of the other; the sets
+share no galaxy): K-slow, the slow disk-dominated set minus the slow
+gas-dominated one; K-middle, the same in the middle band; S-disk, the
+fast disk-dominated set minus the middle one; S-gas, the middle
+gas-dominated set minus the slow one. The mark, fixed now: a difference
+ENTERS if at most 5% of the draws put it at or below zero. Printed
+beside and not marked: what -2 ln L gains when the dial may differ
+between the sets of a comparison, against one dial for them (the
+profiles summed on the common grid). That gain overstates, because the
+points of one galaxy are not independent.
+
+Part 3, the disk factor. For the gas-dominated class, its two halves and
+the disk-dominated class, with a0 free and held: the dial with the disk
+factor held at 0.5, 1, 1.5, 2, 2.5 and 4 (the value 1 is the catalogue's
+mass-to-light ratio of 0.5 at 3.6 micron), and with the factor free up
+to 10. Marks, fixed now, on the gas-dominated class with a0 free, the
+setting of section 8: the SIGN SURVIVES if the dial is below zero at
+every held value. IMMUNE if the range of the dial over 0.5 to 2.5 is at
+most 0.25 (one step of the grid), DEPENDS if it is more than 0.5, MILD
+between. PINNED BY THE BOUND if opening the bound to 10 moves the dial
+by more than 0.25.
+
+What each outcome would mean for section 8, written now. (a) K-slow and
+S-disk both enter: the section should say that kind and speed both
+enter, print the values by band, and replace "a disk-dominated
+compromise" by a compromise over kind and speed; its title can stand.
+(b) A speed difference enters and K-slow does not: what the section
+calls a gas-dominated anomaly is, on this evidence, a dependence on
+rotation speed; the title, the abstract and the row "regime versus
+composition" are then the author's to reword. (c) The sign does not
+survive the disk factor, or the dial DEPENDS on it: the opening premise
+goes, and the anomaly has to be stated together with the stellar mass
+scale. (d) An optimum stays at the end of the opened range, or sits
+where the smallest boost is below 1: that set has no value to print,
+only a bound, and the section should say that the family does not
+describe it. Whatever the outcome, two rows are owed to the section's
+table of controls from the last two days: the pressure term on the
+response side (the eighth outcome: fails) and the published
+mass-to-light ratios (OBJECT-TABLE.md, 2026-12-13: the reversal stands
+on 22 galaxies).
+
+Forecasts. The slow gas-dominated set has an interior optimum above -6
+with the boost at least 1 everywhere: 0.35. The fast disk-dominated set
+has an interior optimum below +6: 0.70. K-slow enters: 0.55. K-middle
+enters: 0.15. S-disk enters: 0.85. S-gas enters: 0.60. SIGN SURVIVES:
+0.70. IMMUNE 0.20, MILD 0.35, DEPENDS 0.45. PINNED BY THE BOUND: 0.40.
+
+Not done here: nothing in paper 2 is edited, which is the author's
+decision, and the note for him follows the outcome; no new data are
+read; the fits use the whole sample in aggregate, as test A1 did, and
+gas, speed and mass-to-light are already closed to the locked half of
+the object table (OBJECT-TABLE.md). Compute: the processor only, about
+ten minutes in parallel. Script calcs/seed_bands.py, output
+data/seed_bands.txt, seed 1219. Moves no credence.
