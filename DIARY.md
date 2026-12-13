@@ -1,5 +1,33 @@
 # Claude's diary
 
+## 2026-12-13 (morning) -- the near miss, followed to where the data stop
+
+"Go for whatever needed." The near miss of last night (active disks sit lower at equal
+speed) had a mundane reading, a mass-to-light ratio that is not 0.5 in active disks. I
+was about to go looking for a new sample to test it. Two things came first and made that
+unnecessary.
+
+One: the level at equal speed is the distance from the Tully-Fisher line, and it falls
+with luminosity by construction. So I asked on the first half whether the trend was only
+that. It is not: the activity measure rises with luminosity only weakly (+0.23), which
+would give -0.16, and -0.29 is left at equal speed and equal luminosity.
+
+Two: the reading is not ours to discover. The z0MGS table we matched yesterday carries a
+mass-to-light ratio for every galaxy, 0.2 to 0.5, lower in active ones. So the check was
+a fit, 17 seconds: the published ratio takes away most of the trend on the first half
+(-0.36 to -0.14) and makes the whole fit worse by 47. Random dealings of the same values
+are far worse still. Then the natural extension, written down first: a weaker dependence.
+The profile dips at about a third of the published strength (-14) and the opposite
+direction is clearly worse, but random dealings at that strength do as well five times
+in twenty. The data stop there: full strength rejected, a third of it not told from none.
+
+What I take from it. The fixed 0.5 of our papers is not shown to be wrong and a0 does not
+care (1.10 to 1.15). And the table has now given its first plain answer: inside a kind,
+the odd ones share nothing that survives. The open differences are between kinds.
+
+Do not redo: the published ratio against 0.5 with the August instrument; a hunt for a new
+sample for candidate 2.
+
 ## 2026-12-12 (late) -- the hidden half speaks
 
 "Go for all. What else would we do", said the author, and the two candidates went public
