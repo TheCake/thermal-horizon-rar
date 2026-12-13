@@ -1967,3 +1967,117 @@ one band of speed (regime against speed, the question of 8X asked the
 other way); and a test on other data of whether gas-dominated galaxies
 carry mass that follows the stellar light. Nothing in paper 2 is edited;
 the note for the author is a separate text. Moves no credence.
+
+Tenth dated note to Addendum 4 (2026-12-13, 16:59 UTC by the clock;
+written and committed before the script named in it exists): three runs
+after the ninth outcome. The author, on reading it: "AFAIK we actually
+encountered some galaxies to have bad, or guessed data like their
+expansion rate, could that be it? If I remember correctly we even went
+as far as to consider uneven expansion rate back then, as in the
+expansion could be changing and that change itself could be the culprit
+of the boosts. Can you take a look. Other than that, yeah, we can do
+missing runs".
+
+The record, searched first (IDEA-INDEX.md, by the words distance, flow,
+anchored and dipole). His memory is September's work,
+stages 10S to 10Z. The catalogue's distances are of two kinds: measured
+ones (tip of the red giant branch, Cepheids, supernovae, the Ursa Major
+cluster) and ones computed from the redshift with an assumed expansion
+rate and a flow model. In September the two kinds were kept apart as two
+legs of one instrument. Found then: the legs agree without informing
+(10S); a question close to today's, whether gas-rich galaxies with
+measured distances prefer another function, stayed below its bar (10V,
+0.92 to 0.93 against 0.95); a dip of the inner residuals shows on the
+measured leg (2.9 sigma) and not on the flow leg (0.2), and follows
+neither the composition of the acceleration nor the disk scale length
+(10Y). The uneven expansion was asked as a direction on the sky (10Z:
+a hot cell that is not a detection, one galaxy carrying 65% of it) and
+as a local void (no power). Not found in the record: the disk factor
+that a set asks for, by kind of distance.
+
+What a wrong distance does, as arithmetic. With the true distance k
+times the catalogue's, every radius grows by k, every mass from a flux
+by k squared, so the Newtonian pull at a point is unchanged and the
+observed acceleration falls by k: the galaxy moves up or down as a whole
+in the plane of the relation. The engine already lets each galaxy do
+that, within a width taken from the catalogue's errors of distance and
+inclination. An uneven expansion acts through the same door, on the
+flow distances only. A heavier stellar disk is another kind of change:
+it raises the inner points of a galaxy against its outer ones. So the
+expectation is that distances are not it; the run asks the data.
+
+Script calcs/seed_bands2.py on the functions of calcs/seed_bands.py
+(same engine, same opened grid walked from 0, 400 draws of galaxies,
+seed 1220), three modes and three outputs. Checks first in each mode:
+the identities of the ninth note on the August grid, and for mode B the
+new likelihood against the old one with the per-galaxy freedom closed
+(to 1e-6 at 200 random parameter values).
+
+A, the distances (data/seed_dist.txt). (1) The gas-dominated class with
+the vertical width of every galaxy multiplied by 3, and then set to 1
+dex, which is as good as free: the fitted disk factor (free up to 10)
+with its draws, and the dial at the factor 1. Read with a0 HELD, because
+once every galaxy may move freely the scale a0 does the same job as the
+shifts in the low regime; a0 free is printed beside. Mark: NOT THE
+DISTANCES if with the width at 1 dex at least 95% of the draws still
+put the factor above 1.5 (the ninth outcome: 99%); COULD BE THE
+DISTANCES if fewer than 80% do; UNDECIDED between. (2) The class split
+by kind of distance, flow against measured, if each side has at least 8
+galaxies: the fitted factor and the dial at the factor 1 on each side,
+and the share of paired draws in which the difference of the factors is
+at or below zero; DIFFERS BY KIND if that share is at most 5% or at
+least 95%. The counts by method are printed for both classes.
+
+B, a mass-to-light ratio for each galaxy (data/seed_hier.txt). Each
+galaxy's disk factor is the set's factor times 10^delta, with delta
+profiled for each galaxy under a Gaussian penalty of width sigma in dex:
+0.1 as in the hierarchical treatment of paper 2's section 3, and 0.3,
+which lets a galaxy double its disk at a cost of 1. Sets: the
+gas-dominated class with a0 free (the setting of section 8) and held;
+its two halves and the disk-dominated middle set with a0 held. For each,
+with the set's factor free up to 10 and held at 1: the dial, the set's
+factor, the median of the galaxies' own factors and the number above 2.
+Draws for the class at sigma = 0.3. Marks, on the class with a0 free and
+sigma = 0.3: STILL ASKS FOR HEAVY DISKS if the 5th percentile of the
+set's factor (free) is above 1.5. With the set's factor held at 1:
+REVERSAL if the 95th percentile of the dial is below zero, NO REVERSAL
+if zero lies between the 5th and the 95th, POSITIVE if the 5th is above
+zero.
+
+C, speed or acceleration (data/seed_regime.txt), inside the
+disk-dominated class, where the one difference that entered lives. With
+the factor at 1 and a0 held (the factor free beside). (1) The window of
+acceleration common to the two bands, from the 10th percentile of
+log(g_N/a0) of the fast set's points to the 90th of the middle set's:
+each band fitted on its points inside the window only, and the
+difference fast minus middle over paired draws. (2) Each band's points
+split at the band's own median acceleration: the dial of the upper half
+minus the lower half over the same draws of galaxies. Marks: SPEED AT
+EQUAL ACCELERATION if at most 5% of the draws put the window difference
+at or below zero; REGIME if in both bands the upper-minus-lower
+difference has at most 5% of its draws on one side of zero, the same
+side in both; otherwise UNDECIDED. A set with fewer than 100 points is
+not fitted.
+
+What the outcomes would mean for section 8. A: NOT THE DISTANCES leaves
+the ninth outcome as it is; COULD BE or DIFFERS BY KIND sends the
+question to the measured-distance galaxies alone. B: if the class still
+asks for heavy disks and there is no reversal at the catalogue's value,
+the correction drafted for the author stands in substance; a REVERSAL
+with every galaxy free around the catalogue's value would bring back
+part of the old statement, now without the ceiling. C: SPEED would make
+the bands a property of galaxies, REGIME a property of the function's
+shape in this family (the dial then says where on the curve the points
+sit), and that would be a statement about section 3 more than about
+section 8.
+
+Forecasts. A: NOT THE DISTANCES 0.75, UNDECIDED 0.15, COULD BE 0.10;
+DIFFERS BY KIND 0.10. B: STILL ASKS 0.70; NO REVERSAL 0.60, REVERSAL
+0.35, POSITIVE 0.05. C: UNDECIDED 0.55, REGIME 0.25, SPEED 0.20.
+
+Not done here: nothing in paper 2 is edited; no new data are read (the
+distance method is a column of the catalogue already on disk); the fits
+use the whole sample in aggregate, and distance and inclination are
+already among the built-in pairs of the object table (OBJECT-TABLE.md).
+Compute: the processor only, about 25 minutes for the three modes
+together. Moves no credence.
