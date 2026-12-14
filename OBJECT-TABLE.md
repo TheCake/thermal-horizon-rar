@@ -1146,3 +1146,48 @@ rerun them; it reran the other two as they then stood and found their outputs
 identical. Both were changed afterwards on its findings (the lines of K by source,
 which had counted a name under a paper that holds only a row of numbers for it; the
 flag and the added lines of T), and those changes were not read a second time.
+
+2026-12-14, a count by radius and one more reading on the first half, written before
+either is made (clock 11:59 UTC; committed alone and pushed first). The author's go:
+"Yeah go on all", to the next steps of the midday report (where along each curve the
+law falls short, with a comparison group matched in speed; the published thickness and
+vertical motions of the nine).
+
+R. Where along the curve does the law fall short? The count T above set total mass
+against one speed, against faster disks, and came out thin. This one looks at the
+curve itself. For each first-half disk of the band, at the catalogue's weights, with
+the standard function, a0 = 1.2e-10 and no offset: the residual of every point, log10
+of the observed over the predicted acceleration. The points of each curve are split at
+the median radius of its points into an inner and an outer half; I and O are the
+medians of the residuals of the two halves. The comparison group is matched in speed:
+for each of the nine, the three band disks that do not ask nearest to it in log V (a
+disk may serve for more than one of the nine). The line is read on I' and O': the
+median over the nine of I, and of O, minus the median of the same over their matched
+disks. I' of +0.05 dex or more with O' within 0.04 dex of zero: the law falls short in
+the inner half and the outer half is in order (a shape). I' and O' both +0.05 dex or
+more: short along the whole curve (mass, distance or inclination). Anything else:
+undecided. Both readings can be reached: neither number is bounded by the other or by
+the matched group.
+
+Printed beside from the first run, without a line: I and O by name at the catalogue's
+weights and with the galaxy's own disk factor (does the heavy disk mend the inner
+half, and what does it do to the outer one); the share of resamplings in which each
+reading holds (the nine drawn again with replacement, each with its matched disks;
+20,000 draws, seed 1217); the same medians with our function; the same with the split
+at 2.2 disk scale lengths for the galaxies that keep at least two points on each side;
+the medians of I and O of the matched group itself. A check at the identity point
+comes before anything is read: the script's predicted accelerations must reproduce the
+fit of calcs/object_own.py for the same galaxy and setting. Forecast: the inner half
+only 0.50, the whole curve 0.15, undecided 0.35. Script calcs/object_radius.py, output
+data/object_radius.txt. This is one more look at the first half; no measure of a
+locked disk is computed.
+
+V. A reading with no line: what is published on the thickness of the disks and on the
+vertical motions (scale height of stars or gas, flaring of the gas layer, vertical
+velocity dispersion) of the nine, by name. It is the one kind of measure that weighs a
+disk without its light. Identifiers are confirmed at the listing and quotations found
+in the text before use.
+
+What is not done. Nothing of the locked half is computed or read; no locked test is
+spent and no candidate is committed, four of six remain. No paper is edited on the
+strength of these two. Moves no credence. Compute: seconds.
