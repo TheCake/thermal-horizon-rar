@@ -706,3 +706,76 @@ heavy disk, as a demand of the shape of the curve; for the class the count remai
 the tenth outcome's 10 of 19. What the heavy-disk galaxies share is, as far as this
 table can see, the speed band; that they also share enough data is a reading. No
 candidate is committed; four of six locked tests remain. Moves no credence.
+
+2026-12-14, thinning the curves of the first half, written before the script it names
+exists (clock 06:05 UTC; committed alone and pushed before anything is run). The
+author's go: "Do it all if possible", to the three options of the report of the night
+(the thinning check, a search for published molecular-gas and bar data on the ten
+disks by name, the wording of paper 2's section 8).
+
+The question. In the setting of the tenth note's fit, 9 of the 10 gas-dominated disks
+of the band 66 to 163 km/s in the first half take more than twice the catalogue's
+disk, and the counts already printed leave 1 of 9 for the locked half. The balance of
+the halves showed that the locked nine have fewer points (median 5 against 18.5) over
+a shorter reach (last radius 5.5 against 9.8 disk scale lengths; range of log
+acceleration 0.27 against 0.63 dex). Would the ten of the first half still ask if
+they had no more data than that?
+
+What is computed. Only the ten first-half disks named in the outcome above, from the
+points of their own curves, and from the locked half only two medians of properties
+that are already printed (5 points; last radius 5.502 scale lengths, read again from
+data/object_table.csv as the median of the nine). No measure of a locked disk is
+computed. The three settings are those on record, each computed again as it was and
+checked to come back before anything is thinned: (a) the tenth note's fit of the band
+(the 19 in aggregate give the dial, read on its grid value +0.25, and the scatter,
+0.0221 dex); (b) the standard function with the scatter of the kind (0.0298); (c) our
+function (0.0314). In all three a0 is held at 1.2e-10, the set's factor is 1, and a
+galaxy's own disk factor is found on the grid of 31 values with the penalty
+(delta/0.3)^2, by the functions of calcs/object_own.py, which the new script imports.
+A thinned curve "asks" when the lowest grid value of its own factor is above 2, the
+count the tenth note used.
+
+The thinnings (script calcs/object_thin.py, output data/object_thin.txt; seed 1215;
+2,000 draws for each galaxy and each n where the draw is random):
+  T   the points inside 5.502 disk scale lengths (the innermost n if fewer than n lie
+      inside), then n of them at random without replacement;
+  R   n of all the points of the curve at random without replacement;
+  E   n points spread evenly by rank along the whole curve (one curve, no draw);
+  T2  as T with the error of every point doubled (a sensitivity: the errors of the
+      locked half are not in the table and nothing is matched here).
+A curve with no more than n points is kept whole. n runs over 3, 4, 5, 6, 8, 10 and
+12, so that the dependence on depth is printed with the answer. For each thinning and
+each n: the share of draws that ask, galaxy by galaxy, and f, the mean of the ten
+shares; the medians over the draws of the range of log acceleration and of the last
+radius in scale lengths, to show how near the thinned curves come to the locked
+half's medians; and the chance that nine disks which each ask with probability f
+show at most one, (1-f)^9 + 9 f (1-f)^8.
+
+Check at the identity point. With every point kept the script must return the own
+factors of data/object_own.csv for the ten (to 6e-5 dex, settings (b) and (c)) and 9
+of 10 above twice in setting (a). A failed check stops the run.
+
+The line, fixed now, read in setting (a) at n = 5, on T and on R together:
+  DATA DEPTH IS ENOUGH if f is at most 0.35 in both (the chance of at most one in
+  nine is then at least 0.12);
+  DATA DEPTH IS NOT ENOUGH if f is at least 0.60 in both (the chance is then at most
+  0.004);
+  UNDECIDED otherwise.
+Settings (b) and (c), E, T2 and the other n are printed and decide nothing.
+
+Forecast: NOT ENOUGH 0.55, UNDECIDED 0.35, ENOUGH 0.10. The reason: the gains of the
+nine were 26 to 151 in -2 ln L over a median of 18.5 points, so five points should
+still outweigh a penalty of 1.0 to 1.4 for most of them; four of the nine sit between
+2.5 and 3.0 at the standard function and may fall below 2 once the penalty weighs
+more.
+
+What each outcome would mean. ENOUGH: "one of nine" in the locked half says nothing
+about those disks, and the statement for the class is the first half's (nine of ten
+among those with enough data). NOT ENOUGH: the number and the reach of the points do
+not explain the difference between the halves; what remains is chance (0.0010 for the
+dealing) or a difference that this thinning does not imitate (the locked nine hold
+more gas for their stars, 3.3 against 2.2, a fainter disk, and fewer curves of the
+best quality flag, 4 of 9 against 7 of 10), and the statement for the class stays 10
+of 19. Neither outcome is a candidate for the locked half (the demand is the KNOWN
+anomaly of section 8 in another measure), no locked test is spent (four of six
+remain), and no credence moves. Compute: seconds on the processor.
