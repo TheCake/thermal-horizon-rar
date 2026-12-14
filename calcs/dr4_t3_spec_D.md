@@ -1321,3 +1321,305 @@ force, so that no letter is within reach at every fraction of the ladder.
 
 Not read and not changed by this block: any DR4 proper motion, parallax or velocity; the
 registration; DR4.md. Planning only. No letter fires and no credence moves.
+
+## Addition, 2026-12-14 15:04 UTC: the reach forecast with 2, 4 and 8 times the pairs is in
+
+Run on 2026-12-14 from 13:00:20 to 14:51:35 UTC, six runs one after the other, after the
+addition defining them was public at 13:00:12 UTC (commit 6f7e774). calcs/dr4_t3_read.py in mode `mocks`
+with `T3_MOCKMULT` = 2, 4 and 8 on the two mock sets of 2026-12-08, as planned: 100 mocks per
+truth and generating family, mock seed 20261207, strata clauses only. Outputs
+data/dr4_t3_read_gates_mocks_x2.txt, _x4.txt, _x8.txt (first set) and
+data/dr4_t3_read_gates_abs_mocks_x2.txt, _x4.txt, _x8.txt (second set); size 1 is the stored
+pair of 2026-12-08, data/dr4_t3_read_gates_mocks.txt and data/dr4_t3_read_gates_abs_mocks.txt.
+No DR4 proper motion, parallax or velocity was read and no archive was asked: the mocks draw
+their velocities from the model tables and take from the real pairs only the number of pairs
+per quality quartile and separation bin, times k (L5 of each new output: 28140, 56280 and
+112560 pairs in place of 14070). This is planning for a possible new sample. It is not a
+gate of the registration and not a test. The result: with more pairs DETECTION is no longer
+excluded by the gate (k = 2, 4 and 8), LIMIT passes the gate at k = 2 only and is below the
+mark again at 4 and 8, and NULL is returned by no mock at any size. No letter is within
+reach across the ladder at any size: DETECTION reaches 50 of 100 only where the true
+companion fraction is 0.35, and LIMIT only where it is 0.10, and there only at k = 2.
+
+### By the gate
+
+The gate lines stand under "Section 11 gates": L101 (DETECTION), L102 (NULL) and L103
+(LIMIT) in the two outputs of size 1, and L102, L103, L104 in the six new ones. Each cell
+gives the two words the line prints after its arrows (reach, then false letter) and its
+"reach max" ranges for mocks generated from the simple family and from the occupation family
+(BE in the outputs), in that order. "false max" is 0-0 for both families on all 24 lines.
+"Within reach" is the plan's definition (L1252-1254): the first set does not print FAIL for
+reach, and both sets print PASS for the false letter.
+
+| letter | k | first set | second set | within reach |
+|---|---|---|---|---|
+| DETECTION | 1 | FAIL, PASS (0-79; 0-12) | FAIL, PASS (0-76; 0-15) | no |
+| DETECTION | 2 | OPEN, PASS (0-100; 0-82) | OPEN, PASS (0-100; 0-81) | yes: not excluded |
+| DETECTION | 4 | OPEN, PASS (0-100; 0-99) | OPEN, PASS (0-100; 0-94) | yes: not excluded |
+| DETECTION | 8 | OPEN, PASS (0-100; 0-100) | OPEN, PASS (0-100; 0-100) | yes: not excluded |
+| NULL | 1 | FAIL, PASS (0-0; 0-0) | FAIL, PASS (0-0; 0-0) | no |
+| NULL | 2 | FAIL, PASS (0-0; 0-0) | FAIL, PASS (0-0; 0-0) | no |
+| NULL | 4 | FAIL, PASS (0-0; 0-0) | FAIL, PASS (0-0; 0-0) | no |
+| NULL | 8 | FAIL, PASS (0-0; 0-0) | FAIL, PASS (0-0; 0-0) | no |
+| LIMIT | 1 | FAIL, PASS (44-44; 48-48) | FAIL, PASS (46-46; 35-35) | no |
+| LIMIT | 2 | PASS, PASS (56-56; 56-56) | PASS, PASS (54-54; 58-58) | yes |
+| LIMIT | 4 | FAIL, PASS (45-45; 46-46) | FAIL, PASS (38-38; 33-33) | no |
+| LIMIT | 8 | FAIL, PASS (29-29; 24-24) | FAIL, PASS (16-16; 11-11) | no |
+
+The three lines of the first set at k = 2 in full (data/dr4_t3_read_gates_mocks_x2.txt
+L102-104), the others have the same form:
+
+    DETECTION: reach at alpha [1.0] -> OPEN; false letter at alpha [0.0] -> PASS  (simple: reach max 0-100, false max 0-0; BE: reach max 0-82, false max 0-0)
+    NULL: reach at alpha [0.0] -> FAIL; false letter at alpha [0.1, 0.2, 0.5] -> PASS  (simple: reach max 0-0, false max 0-0; BE: reach max 0-0, false max 0-0)
+    LIMIT: reach at alpha [0.0, 0.1, 0.2] -> PASS; false letter at alpha [0.5, 1.0] -> PASS  (simple: reach max 56-56, false max 0-0; BE: reach max 56-56, false max 0-0)
+
+For DETECTION and NULL the counts are upper bounds (strata clauses only), so the reader can
+print OPEN and never PASS for their reach. "Within reach" for DETECTION therefore means not
+excluded by these mocks, and nothing more; for NULL the outputs could have said OPEN at best
+and say FAIL. The reader's closing lines read the same way: "DETECTION: undecided (reach not
+decidable from upper bounds)" at k = 2, 4 and 8 (L106 of each new output, both sets), "NULL:
+vetoed (reach)" at every size (L107; L106 at size 1), "LIMIT: allowed" at k = 2 (L108, both
+sets) and "LIMIT: vetoed (reach)" at k = 4 and 8 (L108).
+
+The reach of the second set is printed beside the first, as the plan said; under the
+registration it binds only when the fitted inflation is large (PREREG-DR4-T3T4.md L440-444).
+Its words are the same as the first set's for every letter and size.
+
+LIMIT has three reach truths (alpha 0, 0.1 and 0.2). At alpha 0.1 and 0.2 it is returned by
+at most 9 of 100 at size 1, at most 2 at k = 2 and by none at k = 4 and 8 (first set), so
+its reach rests on the truth alpha 0 with a companion fraction of 0.10 alone.
+
+### Across the ladder
+
+Read from the two tables of each first-set output, "generated with law simple" and
+"generated with law BE" (rows at L45-60 and L66-81 in the output of size 1, at L46-61 and
+L67-82 in the new ones). DETECTION: column "DETECTION LOWER/UPPER (s)", the number before
+the slash, rows alpha 1.0. NULL: column "NULL", rows alpha 0.0. LIMIT: column "LIMIT", rows
+alpha 0.0 (one number is printed: lower and upper end coincide, as in the gate lines).
+Entries are simple / BE, of 100 mocks.
+
+| letter, truth | k | true fraction 0.10 | 0.20 | 0.35 | across the ladder |
+|---|---|---|---|---|---|
+| DETECTION, alpha 1.0 | 1 | 0 / 0 | 1 / 0 | 79 / 12 | no |
+| DETECTION, alpha 1.0 | 2 | 0 / 0 | 14 / 0 | 100 / 82 | no |
+| DETECTION, alpha 1.0 | 4 | 0 / 0 | 13 / 0 | 100 / 99 | no |
+| DETECTION, alpha 1.0 | 8 | 0 / 0 | 5 / 0 | 100 / 100 | no |
+| NULL, alpha 0 | 1 | 0 / 0 | 0 / 0 | 0 / 0 | no |
+| NULL, alpha 0 | 2 | 0 / 0 | 0 / 0 | 0 / 0 | no |
+| NULL, alpha 0 | 4 | 0 / 0 | 0 / 0 | 0 / 0 | no |
+| NULL, alpha 0 | 8 | 0 / 0 | 0 / 0 | 0 / 0 | no |
+| LIMIT, alpha 0 | 1 | 44 / 48 | 1 / 2 | 0 / 0 | no |
+| LIMIT, alpha 0 | 2 | 56 / 56 | 0 / 2 | 0 / 0 | no |
+| LIMIT, alpha 0 | 4 | 45 / 46 | 0 / 0 | 0 / 0 | no |
+| LIMIT, alpha 0 | 8 | 29 / 24 | 0 / 0 | 0 / 0 | no |
+
+By the second line no letter is within reach across the ladder at k = 1, 2, 4 or 8. With
+eight times the pairs DETECTION is returned by all 100 mocks of both families where the
+true fraction is 0.35, by at most 5 where it is 0.20 and by none where it is 0.10.
+
+Why, from the block "Why" of the same outputs (first set; L86-91 and L93-98 at size 1,
+L87-92 and L94-99 in the new ones). Per true companion fraction, generating family and
+pinned node: the mocks of 100 that pass the node's conjunction and, in brackets, the clause
+failing most often among the failures with its count, as printed. A letter needs all three
+pinned nodes.
+
+DETECTION LOWER at truth alpha 1.0 (a: a_S>=0.5; D: D0>=25):
+
+| true fraction | family | pinned node | k = 1 | k = 2 | k = 4 | k = 8 |
+|---|---|---|---|---|---|---|
+| 0.10 | simple | 0.10 | 97 (D 3) | 100 | 100 | 100 |
+| 0.10 | simple | 0.20 | 31 (D 69) | 74 (a 26) | 96 (a 3) | 100 |
+| 0.10 | simple | 0.35 | 0 (D 100) | 0 (a 100) | 0 (a 100) | 0 (a 100) |
+| 0.10 | BE | 0.10 | 60 (D 38) | 91 (a 9) | 100 | 99 (a 1) |
+| 0.10 | BE | 0.20 | 1 (D 98) | 3 (a 97) | 0 (a 100) | 0 (a 100) |
+| 0.10 | BE | 0.35 | 0 (a 100) | 0 (a 100) | 0 (a 100) | 0 (a 100) |
+| 0.20 | simple | 0.10 | 100 | 100 | 100 | 100 |
+| 0.20 | simple | 0.20 | 93 (D 7) | 100 | 100 | 100 |
+| 0.20 | simple | 0.35 | 1 (D 99) | 14 (a 83) | 13 (a 87) | 5 (a 95) |
+| 0.20 | BE | 0.10 | 91 (D 9) | 100 | 100 | 100 |
+| 0.20 | BE | 0.20 | 26 (D 73) | 88 (a 8) | 98 (a 2) | 100 |
+| 0.20 | BE | 0.35 | 0 (a 100) | 0 (a 100) | 0 (a 100) | 0 (a 100) |
+| 0.35 | simple | 0.10 | 100 | 100 | 100 | 100 |
+| 0.35 | simple | 0.20 | 100 | 100 | 100 | 100 |
+| 0.35 | simple | 0.35 | 79 (D 21) | 100 | 100 | 100 |
+| 0.35 | BE | 0.10 | 100 | 100 | 100 | 100 |
+| 0.35 | BE | 0.20 | 90 (D 10) | 100 | 100 | 100 |
+| 0.35 | BE | 0.35 | 12 (D 88) | 82 (a 17) | 99 (a 1) | 100 |
+
+At k = 2, 4 and 8 DETECTION fails across the ladder at the pinned node 0.35, on the clause
+a_S>=0.5: with a true fraction of 0.10 the node passes in 0 of 100 at every size, both
+families (the clause fails in 100); with a true fraction of 0.20 it passes in 14, 13 and 5
+(simple; the clause fails in 83, 87 and 95) and in 0 (BE; 100). With mocks of the
+occupation family and a true fraction of 0.10 the node 0.20 fails as well (3, 0 and 0 pass;
+a_S>=0.5 fails in 97, 100 and 100).
+
+LIMIT clauses (X05>=10, D0<10) at truth alpha 0 (X: X05>=10; D: D0<10):
+
+| true fraction | family | pinned node | k = 1 | k = 2 | k = 4 | k = 8 |
+|---|---|---|---|---|---|---|
+| 0.10 | simple | 0.10 | 46 (X 50) | 64 (D 31) | 58 (D 42) | 40 (D 60) |
+| 0.10 | simple | 0.20 | 88 (X 8) | 84 (D 16) | 71 (D 29) | 57 (D 43) |
+| 0.10 | simple | 0.35 | 100 | 98 (D 2) | 99 (D 1) | 98 (D 2) |
+| 0.10 | BE | 0.10 | 48 (X 49) | 62 (D 34) | 58 (D 42) | 37 (D 63) |
+| 0.10 | BE | 0.20 | 91 (X 6) | 83 (D 16) | 69 (D 31) | 52 (D 48) |
+| 0.10 | BE | 0.35 | 99 (D 1) | 96 (D 4) | 99 (D 1) | 98 (D 2) |
+| 0.20 | simple | 0.10 | 1 (X 96) | 0 (D 98) | 0 (D 100) | 0 (D 100) |
+| 0.20 | simple | 0.20 | 48 (X 49) | 55 (D 44) | 41 (D 59) | 26 (D 74) |
+| 0.20 | simple | 0.35 | 97 (X 2) | 94 (D 6) | 91 (D 9) | 82 (D 18) |
+| 0.20 | BE | 0.10 | 2 (X 98) | 2 (D 96) | 0 (D 100) | 0 (D 100) |
+| 0.20 | BE | 0.20 | 44 (X 52) | 55 (D 43) | 47 (D 53) | 26 (D 74) |
+| 0.20 | BE | 0.35 | 98 (X 1) | 96 (D 4) | 89 (D 11) | 84 (D 16) |
+| 0.35 | simple | 0.10 | 0 (X 100) | 0 (X 100) | 0 (X 100) | 0 (X 100) |
+| 0.35 | simple | 0.20 | 1 (X 98) | 0 (X 99) | 0 (D 100) | 0 (D 100) |
+| 0.35 | simple | 0.35 | 84 (D 9) | 85 (D 15) | 68 (D 32) | 64 (D 36) |
+| 0.35 | BE | 0.10 | 0 (X 100) | 0 (X 100) | 0 (X 100) | 0 (X 100) |
+| 0.35 | BE | 0.20 | 0 (X 100) | 2 (X 97) | 0 (D 100) | 0 (D 100) |
+| 0.35 | BE | 0.35 | 82 (X 15) | 81 (D 19) | 76 (D 24) | 73 (D 27) |
+
+At k = 2, 4 and 8 LIMIT fails across the ladder at the pinned node 0.10. With a true
+fraction of 0.35 the node passes in 0 of 100 at every size, both families, on the clause
+X05>=10 (100). With a true fraction of 0.20 it passes in 0, 0 and 0 (simple) and 2, 0 and 0
+(BE), and the clause failing most often is D0<10 (98, 100 and 100; 96, 100 and 100). With a
+true fraction of 0.35 the node 0.20 fails as well (at most 2 pass). At k = 4 and 8 the count
+is below 50 at the true fraction 0.10 too: there the nodes 0.10 and 0.20 pass in 58 and 58,
+71 and 69 of 100 at k = 4 and in 40 and 37, 57 and 52 at k = 8, and the clause failing most
+often is D0<10.
+
+NULL: the block "Why" has no part for NULL, so the outputs name no node and no clause. The
+column NULL is 0 at every truth of every table in all eight outputs.
+
+### The eight statements
+
+Each on the first set, "within reach" as fixed in the plan. A statement is counted as a hit
+when what happened is the side it gave more than 0.5.
+
+- (M1) LIMIT within reach at k = 2 / 4 / 8, stated 0.70 / 0.50 / 0.30. Came out: yes at
+  k = 2 (PASS, 56 and 56 of 100; false letter PASS in both sets), no at k = 4 (FAIL, 45 and
+  46), no at k = 8 (FAIL, 29 and 24). k = 2: happened, hit. k = 4: did not happen; stated at
+  even odds, so neither hit nor miss. k = 8: did not happen, hit.
+- (M2) DETECTION within reach (not excluded) at k = 2 / 4 / 8, stated 0.55 / 0.75 / 0.80.
+  Came out: OPEN at all three sizes, false letter PASS in both sets. Happened three times:
+  three hits.
+- (M3) NULL within reach (not excluded) at one of the three sizes, stated 0.25. Came out:
+  FAIL at all three, 0 of 100 at every truth. Did not happen: hit.
+- (M4) Some letter within reach across the ladder at k = 4, stated 0.07. Came out: none
+  (DETECTION 0 of 100 at a true fraction of 0.10, LIMIT 0 at 0.20 and 0.35, NULL 0
+  everywhere). Did not happen: hit.
+- (M5) At truth alpha 1.0, true fraction 0.10, mocks of the occupation family, the node
+  0.35 still fails "a_S>=0.5" in at least 90 of 100 at k = 8, stated 0.85. Came out: the
+  node passes in 0 and the clause fails in 100 (data/dr4_t3_read_gates_mocks_x8.txt L88).
+  Happened: hit.
+- (M6) At truth alpha 0, true fraction 0.35, the node 0.10 still fails the LIMIT clauses in
+  at least 90 of 100 at k = 8, both families, stated 0.80. Came out: the node passes in 0 of
+  100 in both families, X05>=10 failing in 100 (same output, L98 and L99). Happened: hit.
+- (M7) A false-letter gate fails at some size in one of the two sets, stated 0.15. Came
+  out: all 18 gate lines of the six new outputs print PASS for the false letter, with "false
+  max 0-0" for both families. Did not happen: hit.
+- (M8) Wall-clock of the six runs one after the other 1.6 to 1.9 hours, stated 0.80. Came
+  out: 13:00:20 to 14:51:35 UTC, 6675 s, 1.85 hours (a GPU job of another task shared the
+  machine from 14:11 UTC). Happened: hit.
+
+Of the twelve scored events eleven fell on the side given the larger probability and one was
+stated at even odds. The plan's sentence in advance was: "more pairs are expected to bring
+LIMIT and DETECTION within reach of the gate where the companion fraction happens to favour
+them, and to leave the ladder rule in force, so that no letter is within reach at every
+fraction of the ladder" (L1318-1320). Its first part holds for DETECTION at the three sizes
+and for LIMIT at k = 2 and not for LIMIT at k = 4 and 8; its last part holds at every size.
+
+### What it means for a new sample
+
+In the cases the plan listed (L1279-1299), with nothing added to them.
+
+DETECTION at k = 2, 4 and 8, and LIMIT at k = 2: the second case. "Within reach by the gate
+at k = 2 or 4, but not across the ladder: a new sample could return the letter only if the
+true companion fraction sits at the end of the ladder that favours it (at the present size
+0.35 for DETECTION and 0.10 for LIMIT). The registration of a new test would have to say so,
+and "no letter" would remain its likely outcome." (L1284-1287). The favoured ends are the
+same at every size run: 0.35 for DETECTION and 0.10 for LIMIT.
+
+NULL: the first case, its first sentence. "A letter not within reach at 2, 4 and 8: under
+the signed rule (every letter at the nodes 0.10, 0.20 and 0.35) no sample of this kind can
+return it, however many pairs." (L1279-1280). The sentence that follows it in the plan
+begins "If that holds for all three letters"; it holds for NULL alone, so that sentence does
+not apply.
+
+DETECTION and LIMIT together at k = 4 and 8, where DETECTION is not excluded and LIMIT is
+not within reach: the fourth case, in its reverse form. "LIMIT within reach and DETECTION
+not, or the reverse: the new test could move the anomaly-real number in one direction only.
+Its registration and the amendment of 9A would have to state that." (L1293-1295). At k = 2
+both are within reach by the gate and this case does not apply.
+
+The third case (within reach across the ladder at a size the catalogue can supply) applies
+to no letter at any size. The fifth (a false-letter gate that passes at the present size
+and fails at a larger one) did not occur.
+
+Caveats, as fixed in the plan before the runs (L1222-1239):
+
+1. The multiplied mocks are an upper bound on reach. The added pairs are copies of the
+   present ones, with the same errors, separations and quality quartiles, and a real larger
+   sample is less well measured: a forecast precision statistic of 0.019 km/s at the median
+   for the pairs that could be added, against 0.006 km/s for the present pairs on their DR4
+   errors (L1224-1229). "A reach that fails at size k in these mocks fails for a real sample
+   of that size. A reach that passes says only that the size does not forbid the letter."
+   (L1238-1239).
+2. Strata clauses only: the DETECTION and NULL counts are upper bounds of the full
+   conjunction (L1230-1231).
+3. The supply: 27,026 candidate pairs inside 200 pc (1.9 times the present sample), 61,996
+   out to 400 pc (4.4 times) and 75,135 out to 600 pc (5.3 times), and a new test would hold
+   new pairs only. k = 2 is about what 200 pc can supply, k = 4 needs the pairs out to about
+   400 pc, and k = 8 is more than the catalogue holds under these cuts; it was run for the
+   trend (L1232-1236).
+
+### What the plan did not anticipate, as observed
+
+1. LIMIT does not gain steadily with the number of pairs. At alpha 0 with a true fraction of
+   0.10 it is returned by 44 and 48 of 100 at size 1, by 56 and 56 at k = 2, by 45 and 46 at
+   k = 4 and by 29 and 24 at k = 8 (first set; second set 46 and 35, 54 and 58, 38 and 33,
+   16 and 11). It passes the mark of 50 at one size only, by 6 mocks of 100 in both families
+   (by 4 and 8 in the second set), and at k = 8 it stands below its count at the present
+   size. The plan's M1 allowed for a fall (0.70 / 0.50 / 0.30); it did not say the count
+   would end below the present one.
+2. In mocks without a signal, read at their own companion fraction, the LIMIT clauses pass
+   less often as k grows beyond 2, and the clause that fails is D0<10. True fraction 0.10,
+   node 0.10: 46 and 48 pass at size 1 (X05>=10 fails in 50 and 49), then 64 and 62, 58 and
+   58, 40 and 37 (D0<10 fails in 31 and 34, 42 and 42, 60 and 63). True fraction 0.20, node
+   0.20: 48 and 44, 55 and 55, 41 and 47, 26 and 26. True fraction 0.35, node 0.35: 84 and
+   82, 85 and 81, 68 and 76, 64 and 73. The median D0 printed for the same truths at k = 8
+   is +0.00 in all six rows (that median is of one configuration; the conjunction runs over
+   every convention, fitting law and option). The plan's M1 named one possible source (the
+   difference between the two realizations of the tables). The outputs do not separate
+   sources, and none is asserted here.
+3. The clause that fails changes between the present size and the larger ones. At size 1
+   the failures at the unfavoured nodes are mostly D0>=25 for DETECTION and X05>=10 for
+   LIMIT. From k = 2 on every DETECTION failure listed is a_S>=0.5, and the LIMIT failures
+   are D0<10 except at the node 0.10 with a true fraction of 0.35 (X05>=10, 100 at every
+   size) and at the node 0.20 with that fraction at k = 2. With a true fraction of 0.20 the
+   node 0.10 fails LIMIT on D0<10 from k = 2 on (98, 100 and 100; 96, 100 and 100), where
+   the registration gave "X05 below 10" as the reason for that node (PREREG-DR4-T3T4.md
+   L481-484, quoted in the plan).
+4. DETECTION is returned at half the amplitude. At truth alpha 0.5 with a true fraction of
+   0.35, mocks of the simple family return DETECTION in 3, 49, 81 and 87 of 100 at k = 1, 2,
+   4 and 8 (first set; second set 2, 30, 71 and 87); mocks of the occupation family in 0 at
+   every size (first set) and in 0, 1, 2 and 1 (second set). With a true fraction of 0.20
+   one mock of 100 returns it, in the second set at k = 8 (simple family). Alpha 0.5 is a
+   gated truth of neither DETECTION gate (reach is read at alpha 1.0, the false letter at
+   alpha 0), and the plan does not mention this row.
+5. DETECTION at alpha 0 with a companion fraction of 0.50, the row reported without a gate
+   (PREREG-DR4-T3T4.md L446-447): 0 of 100 in the four tables of size 1, and 1 of 100 in
+   four of the twelve tables of the new outputs (first set k = 4, BE; first set k = 8,
+   simple; second set k = 2, simple; second set k = 4, BE). At the gated truths no mock
+   returns a false letter in any of the eight outputs.
+6. Counts that do not rise with k, and families that differ. DETECTION at alpha 1.0 with a
+   true fraction of 0.20, simple family: 1, 14, 13 and 5 of 100 in the first set and 0, 14,
+   13 and 28 in the second; occupation family 0 at every size in both sets.
+7. SMALL-AMPLITUDE (no gate) is returned by no mock at any truth in any of the eight
+   outputs.
+8. Run time. The plan said about 17 minutes each and that the time does not grow with the
+   multiplier. The two runs at k = 2 took 1037 and 1050 s, the four at k = 4 and 8 took
+   1222, 1092, 1136 and 1138 s (mock time printed by the reader: 1022 and 1036 s, then 1208,
+   1078, 1122 and 1125 s; 1032 and 1027 s in the stored runs of size 1). A GPU job of
+   another task shared the machine from 14:11 UTC; the slowest run, the first set at k = 4,
+   had ended at 13:55:29.
+
+Not read and not changed by this block: any DR4 proper motion, parallax or velocity; the
+registration; DR4.md. Planning only. No test was run, no letter fires and no credence moves.

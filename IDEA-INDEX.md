@@ -22,7 +22,7 @@ Verdict words. HOLDS, FAILS, UNDECIDED, POWER-LIMITED (the data could not decide
 power check said so), RETRACTED, CORRECTED, OPEN, NOT RUN, STOPPED, MEASURED (a number
 with no pass mark), DO NOT REDO (with the reason).
 
-Rows: 689 in 23 groups. Sources: LOG.md lines 1 to 295, the do-not-redo lists of
+Rows: 690 in 23 groups. Sources: LOG.md lines 1 to 295, the do-not-redo lists of
 DIARY.md, PREDICTIONS.md, PAPER4-SEED.md Part B, TODO.md items 27 to 32.
 
 How far to trust it. On the day it was built, 36 rows drawn at random (6 from each of
@@ -433,7 +433,7 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | What quality cut and protocol should the DR4 plan treat as baseline? | astrometric quality, selection | literature (Guerriero, Boufourou) | DO NOT REDO: read Guerriero (RUWE_lim 1.15); Boufourou protocol is baseline | 2026-09-01 | DIARY.md:2060 |
 | How many further wide pairs could a larger sample hold once the precision cut is taken on DR4-size errors? | sample size, precision, distance, separation | El-Badry EDR3 catalogue on disk; ratio of DR4 to EDR3 proper-motion errors measured on the 28,140 stars of the pairs already read (pull A, error columns only) | MEASURED: a forecast; inside 200 pc 60,431 pairs fail only the precision cut and 27,026 of them would pass on DR4-size errors (2,054 at 6-20 kAU, 365 at 20-50), 1.9 times the present sample, measured in DR4 about as well as the present pairs were in EDR3 (median 0.019 km/s); 48,109 more between 200 and 600 pc; DR4 errors are 0.30 of the EDR3 ones in the median; planning only, no DR4 velocity read | 2026-12-14 | calcs/dr4_road_counts.py; data/dr4_road_counts.txt |
 
-## BINARY-COMPANIONS (94)
+## BINARY-COMPANIONS (95)
 
 | idea | property | data | verdict | date | where |
 |---|---|---|---|---|---|
@@ -531,6 +531,7 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | Is the 9E double-ratio immune to noise, as boost evidence? | data quality, separation | EDR3 wide binaries | CORRECTED: not noise-immune; sigma grows with s (round-13 E2) | 2026-08-06 | 9E; DIARY.md:4325 |
 | Do Saad & Ting v2 and C3PO change Paper 1's companion treatment? | companions | literature | DO NOT REDO: primary reads logged in data/lit0814_p1_gates.py | 2026-10-18 | DIARY.md:4373; data/lit0814_p1_gates.py |
 | Which companion-fraction-pinned table is operative for Paper 1? | companions | EDR3 wide binaries | DO NOT REDO: data/paper1_figs.txt gate G-F4 (bin-fix-fcomptrade) | 2026-10-18 | DIARY.md:4374; data/paper1_figs.txt |
+| Can a pair sample 2, 4 or 8 times the present one return a letter of the DR4 registration under the rule that it must hold at every companion fraction of the ladder? | sample size, companion fraction, power | mocks only: the two mock sets of 2026-12-08 with a count multiplier (no DR4 velocity read); calcs/dr4_t3_read.py, T3_MOCKMULT | MEASURED: a forecast; across the ladder no letter at any size (DETECTION reaches 50 of 100 only where the true companion fraction is 0.35, LIMIT only where it is 0.10 and only at twice the pairs); by the gate DETECTION is no longer excluded at 2, 4, 8 times, LIMIT passes at 2 times only (56 of 100) and falls again (45, 29), NULL at no size; no false letter at a gated truth; an upper bound on reach | 2026-12-14 | calcs/dr4_t3_spec_D.md dated additions of 2026-12-14 (plan 6f7e774, outcome); data/dr4_t3_read_gates_mocks_x*.txt, data/dr4_t3_read_gates_abs_mocks_x*.txt |
 
 ## BINARY-GEOMETRY (12)
 
