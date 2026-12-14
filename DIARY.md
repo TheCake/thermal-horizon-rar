@@ -1,5 +1,46 @@
 # Claude's diary
 
+## 2026-12-14 (midday) -- "let's continue": five looks at the nine, and a rule about the papers
+
+He asked whether the papers should be edited only when something is found. Yes, and it is
+now the rule: checks go to the notes, small fixes wait on a held list. The morning's edit of
+paper 2 was a correction of a wrong claim and stands; nothing was edited today.
+
+Then the nine again. Five looks, each with a line set and pushed first.
+The halo: in the published halo fits (Li et al. 2020) none of the nine takes a heavy disk;
+the disks sit at the centre of their prior, which made the count close to given. What
+carries a little weight is the comparison inside each paper: the nine are fitted better
+than the other band disks by halos and worse by the acceleration relation. A point for the
+halo, on these nine, with three of them fitted poorly by every halo too.
+The kinematic remarks, graded blind: no sign that they single the askers out. But my line
+could not have read otherwise (the others were at 12 of 14, so even 6 of 6 gave +0.14), and
+the second paper's "remarks" were marks in a table read by column position. Too thin.
+Star-forming gas: short of the extra mass 7.7 to 84 times; my line asked for ten in five
+of six and found four. Undecided by the line, plain in substance.
+Mass against the fourth power of the speed: at the catalogue's weights the nine sit where
+the others sit, with heavy disks 0.22 dex above. "A shape and not mass" by the line; the
+checker showed the margin is thin (0.61 of resamplings) because my reference disks are
+faster than the nine. A lead.
+And the old paper: Swaters et al. 2011 had the inner curves of such dwarfs following the
+starlight at weights they called unlikely, and named cold gas laid out like the stars.
+
+The checker earned its keep again. My first draft said the halo "fits these nine well" and
+that the nine "hold the mass their speed asks for". Both were stronger than the outputs.
+
+Traps of the day: a line on a difference of shares must be checked for the room it has
+before it is set; a reference set must be matched on the table's control variable (speed)
+before a line is set on it, as the object table's own rule says; a reader told to quote
+verbatim will write locked names into a file (give it a script that masks other names);
+calcs/index_add.py wants the verdict to start with one of its words; data/*.csv is ignored
+by git (add -f); I drafted a script minutes before its plan was committed (said so).
+
+Don't redo: the halo read (calcs/object_halo_read.py), the blind kinematic read with these
+two sources, the star-formation count, the mass-against-speed count.
+Open: the cause. Honest candidates left: the curves themselves (not tested by remarks),
+a halo, or the law failing in the inner parts of these galaxies. A test that could tell
+hidden disk mass from the rest: vertical measures (thickness, dispersion) where published.
+1e5c7db. 35 and 8 do not move.
+
 ## 2026-12-14 (morning) -- "Do it all if possible": the thinning, the nine by name, and paper 2's correction 26
 
 He said do all three, so I did them in the order that lets each feed the next.

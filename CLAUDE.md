@@ -9,33 +9,33 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-14 07:31 UTC = 08:31 CET)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-14 11:18 UTC = 12:18 CET)
 
 - Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8),
   §9B (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions (a3d2a43, 1a235e7).
 - **Test 3 STOPPED (lost pairs 5.27% > 5%): contributes 0, never restarted, Test 4 not run.**
   DESCRIPTIVE READ (14,070 pairs): **no letter; 35 and 8 do not move.** Paper 1 (4QD, 8c5834c):
   fits barely move; ratio 1.060 not 1.078; fast pairs 13 -> 5. PAPER 1: AUTHOR'S DECISION.
-- SEED CHECKS 12-11/13 (PAPER4-SEED.md Part B Addendum 4; NO credence moves): host pull, density
-  switch, quenching times, response-side pressure FAIL; three UNDECIDED (see IDEA-INDEX.md).
-- **PAPER 2 = DRAFT 0.15 (12-14, 6782c8e; author: "Do it all if possible"): CORRECTION 26, SEC. 8.**
-  The gas-dominated c1 = -0.66 was a fit at the ceiling (2.5) of the disk factor. Lifted: -0.84 at
-  3.5 (-1.20..-0.33); held at 1: -0.05 (-1.14..+0.92); a factor per galaxy: -0.54 (0.1 dex) / -0.27
-  (0.3 dex). The reversal is WITHDRAWN as established (it needs disks 2.5-3.5x). OPEN: about half
-  of the faster gas-dominated disks ask for heavy disks (shape; first half 9 of 10, class 10 of
-  19; Li+2018 has 8 of the 9); the slower read negative at every disk mass. Title unchanged.
-  With it: README, PAPER.md E8, ledger gal-c26-*, needles, calcs/paper2_sec8_rederive.py (independent).
-  Paper 1 keeps "twenty-five". lit0818 G6 fails since 12-12 (70-word sentence, PREDICTIONS.md L444).
-- 12-14 CHECKS (PAPER4-SEED.md twelfth note): thinning UNDECIDED by its line (five points: 0.58 /
-  0.77 still ask); CO: 5 of 9 looked at, centre only, UGC 12732 limit 10-26x below the mass asked
-  in the beam, CO-dark gas open; observers doubt the curves of 2 of 9; no control. CAUSE UNKNOWN.
-- **IDEA-INDEX.md** (681 rows): grep before any new test; one row per verdict (calcs/index_add.py).
+- **AUTHOR'S RULE 12-14: papers are edited when something is found, not after every check.** Held
+  edits: HELD LIST in private/t3_prep/STATE.md. Paper 2 = draft 0.15 (6782c8e, correction 26: the
+  gas-dominated reversal withdrawn as established; it needs disks 2.5-3.5x). Paper 1 keeps
+  "twenty-five". lit0818 G6 fails since 12-12 (70-word sentence, PREDICTIONS.md L444).
+- THE NINE (first half: 9 of 10 gas-dominated disks of 66-163 km/s take > 2x the catalogue's
+  disk; class 10 of 19). 12-14, by pre-set lines (OBJECT-TABLE.md additions; PAPER4-SEED.md notes
+  12 and 13; 1e5c7db): thinning UNDECIDED; CO at one centre 10-26x short; published halo fits
+  (Li+2020) do NOT take heavy disks (0 of 9) and fit the nine better than other band disks: a
+  point for the halo, no proof; kinematic remarks: no sign of singling out, too thin (the line
+  had no room); star-forming gas short 7.7-84x (undecided); mass against V^4: "a shape and not
+  mass" on a thin margin (0.61 of resamplings: a lead). CAUSE UNKNOWN. NO credence moves. No
+  candidate on published kinematic remarks for the locked half (locked names were seen).
+- SEED CHECKS 12-11/13 (PAPER4-SEED.md Part B Addendum 4): host pull, density switch, quenching
+  times, response-side pressure FAIL; three UNDECIDED (see IDEA-INDEX.md).
+- **IDEA-INDEX.md** (686 rows): grep before any new test; one row per verdict (calcs/index_add.py).
 - **THE OBJECT TABLE** (OBJECT-TABLE.md; calcs/object_*.py): 149 disks + 93 dwarfs halved by
-  SHA-256 of the name; 259 looks; **2 of 6 locked tests spent; never rerun object_locked.py except
-  with `check`.** TRAP: counts over both halves leak the locked half (1 of 9 is now in paper 2).
-- AUTHOR'S CALL, not started: Paper 1 correction draft; DR4 full-sample fits (42-60 GPU-h, code
-  not ready: ETA first); Zenodo versions. Found, not fixed: fig. 5b mixes lambda and c1; the 38
-  stay inside the fits of sec. 3-5. State: private/t3_prep/STATE.md.
+  SHA-256 of the name; **2 of 6 locked tests spent; never rerun object_locked.py except
+  with `check`.** TRAP: counts over both halves leak the locked half (1 of 9 is in paper 2).
+- AUTHOR'S CALL, not started: Paper 1 correction (a wrong public number); DR4 full-sample fits
+  (42-60 GPU-h, code not ready: ETA first); Zenodo versions. State: private/t3_prep/STATE.md.
 
 ## What binds (quote DR4.md, never paraphrase it from memory)
 
@@ -101,7 +101,8 @@ are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
   log — ONE short line per stage ("did -> found"), added in the same commit as the
   stage's verdict. Keep NOTES entries lean; no verbosity. PAPER.md stays FROZEN
   between author-called rewrites — stages are absorbed into the paper only when the
-  author calls a rewrite, never per stage.
+  author calls a rewrite, never per stage. Since 2026-12-14 (author) the same holds for papers/*.md: a paper is edited when
+  something is found, not after every check; checks go to the notes, held edits to a list.
 - Every new pipeline MODE gets a regression against the old mode at its identity
   point (the GB0w precedent — it caught a silent amplitude-law fallthrough on first
   firing; review-adopted corollary: gates only catch what someone thought to write).
