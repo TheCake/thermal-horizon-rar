@@ -9,33 +9,33 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-13 20:21 UTC = 21:21 CET)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-14 07:31 UTC = 08:31 CET)
 
 - Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8),
   §9B (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions (a3d2a43, 1a235e7).
 - **Test 3 STOPPED (lost pairs 5.27% > 5%): contributes 0, never restarted, Test 4 not run.**
   DESCRIPTIVE READ (14,070 pairs): **no letter; 35 and 8 do not move.** Paper 1 (4QD, 8c5834c):
-  fits barely move; ratio 1.060 not 1.078; fast pairs 13 -> 5. PAPERS: AUTHOR'S DECISION.
+  fits barely move; ratio 1.060 not 1.078; fast pairs 13 -> 5. PAPER 1: AUTHOR'S DECISION.
 - SEED CHECKS 12-11/13 (PAPER4-SEED.md Part B Addendum 4; NO credence moves): host pull, density
   switch, quenching times, response-side pressure FAIL; three UNDECIDED (see IDEA-INDEX.md).
-- **PAPER 2 SEC. 8 (12-13; notes nine to eleven; calcs/seed_bands*.py, object_own.py):** the
-  gas-dominated c1 = -0.66 is a fit at the ceiling of the disk factor (-0.05 at the catalogue's);
-  with a factor per galaxy no reversal is established; NOT THE DISTANCES. ONE BY ONE (first
-  half only, the lock binds): 9 of the 10 gas-dominated disks of 66-163 km/s ask for more than
-  twice the catalogue's disk, a DEMAND OF SHAPE, whatever the kind of distance; no column
-  stands out (83 looks); 1.63 of the baryons against 1.06 for disk-dominated disks of the band.
-  Both-halves fits leave 1 of 9 for the locked half (median 5 points against 18.5): the class
-  count stays 10 of 19. PUBLISHED: Li et al. 2018 (1803.00022) carries the demand for 8 of the
-  9, undiscussed; survey molecular gas does not reach the 0.34-3.4 gas masses asked. NOTE FOR
-  THE AUTHOR (not committed): private/t3_prep/paper2_sec8_note_1213.md. Paper not edited.
-- **IDEA-INDEX.md** (676 rows): grep before any new test; one row per verdict (calcs/index_add.py).
+- **PAPER 2 = DRAFT 0.15 (12-14, 6782c8e; author: "Do it all if possible"): CORRECTION 26, SEC. 8.**
+  The gas-dominated c1 = -0.66 was a fit at the ceiling (2.5) of the disk factor. Lifted: -0.84 at
+  3.5 (-1.20..-0.33); held at 1: -0.05 (-1.14..+0.92); a factor per galaxy: -0.54 (0.1 dex) / -0.27
+  (0.3 dex). The reversal is WITHDRAWN as established (it needs disks 2.5-3.5x). OPEN: about half
+  of the faster gas-dominated disks ask for heavy disks (shape; first half 9 of 10, class 10 of
+  19; Li+2018 has 8 of the 9); the slower read negative at every disk mass. Title unchanged.
+  With it: README, PAPER.md E8, ledger gal-c26-*, needles, calcs/paper2_sec8_rederive.py (independent).
+  Paper 1 keeps "twenty-five". lit0818 G6 fails since 12-12 (70-word sentence, PREDICTIONS.md L444).
+- 12-14 CHECKS (PAPER4-SEED.md twelfth note): thinning UNDECIDED by its line (five points: 0.58 /
+  0.77 still ask); CO: 5 of 9 looked at, centre only, UGC 12732 limit 10-26x below the mass asked
+  in the beam, CO-dark gas open; observers doubt the curves of 2 of 9; no control. CAUSE UNKNOWN.
+- **IDEA-INDEX.md** (681 rows): grep before any new test; one row per verdict (calcs/index_add.py).
 - **THE OBJECT TABLE** (OBJECT-TABLE.md; calcs/object_*.py): 149 disks + 93 dwarfs halved by
-  SHA-256 of the name; 259 looks; third disk measure OWN (first half only). **2 of 6 locked
-  tests spent; never rerun object_locked.py except with `check`.** TRAP: a count over both
-  halves and one over the first half give the locked half by subtraction.
-- AUTHOR'S CALL, not started: wording of paper 2 sec. 8 (title, abstract; draft in the note);
-  Paper 1 correction draft; DR4 full-sample fits (42-60 GPU-h, code not ready: ETA first).
-  State: private/t3_prep/STATE.md.
+  SHA-256 of the name; 259 looks; **2 of 6 locked tests spent; never rerun object_locked.py except
+  with `check`.** TRAP: counts over both halves leak the locked half (1 of 9 is now in paper 2).
+- AUTHOR'S CALL, not started: Paper 1 correction draft; DR4 full-sample fits (42-60 GPU-h, code
+  not ready: ETA first); Zenodo versions. Found, not fixed: fig. 5b mixes lambda and c1; the 38
+  stay inside the fits of sec. 3-5. State: private/t3_prep/STATE.md.
 
 ## What binds (quote DR4.md, never paraphrase it from memory)
 

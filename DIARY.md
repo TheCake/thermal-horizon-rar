@@ -1,5 +1,47 @@
 # Claude's diary
 
+## 2026-12-14 (morning) -- "Do it all if possible": the thinning, the nine by name, and paper 2's correction 26
+
+He said do all three, so I did them in the order that lets each feed the next.
+
+The thinning first, because it was the one I had called a check on my own reading. I had
+written that the held-back nine may simply lack the data to ask. Cut to five points, the
+open half's ten still ask in 0.58 to 0.77 of the thinned curves. By the line I set
+beforehand that is UNDECIDED (I wanted 0.60 in both), and I report it as that. In plain
+terms fewer points explain a part of the gap between the halves, and not obviously all.
+
+Then the nine by name. CO was looked for in five of them, always at the centre: three
+limits, two small masses. For UGC 12732 the comparison can be made like for like, and the
+limit is 10 to 26 times below what the fit asks for inside that beam. Two of the nine have
+curves their own observers doubt (a warp, non-circular inner motions). No control was read,
+so that is a list of suspects and no more.
+
+Then the paper. The first draft of the corrected section said "a reversal is not
+established", and the cold reader took it apart in one line: with the bound lifted the
+bootstrap of the coefficient is -1.20 to -0.33, which excludes zero. So the reversal is
+established if one grants disks 3.5 times the catalogue's; what I can honestly withdraw is
+the reversal as a property of the galaxies. The section now says exactly that: a clearly
+negative coefficient comes only together with disks 2.5 to 3.5 times the population value,
+at the population value it is -0.05, and whether such disks are real these fits cannot say.
+Lesson, again: "not established" needs its "under what" beside it.
+
+The same reader found that the figure caption had said, in earlier drafts too, that the
+bootstrap ran without the distance channel. It runs with it, and its ranges are clipped by its grid.
+Corrected and said so. An independent recomputation, written by a helper who was not
+allowed to read my scripts, returned every number inside tolerance. The full-sample fit is
+not at a bound (1.14).
+
+Traps of the day: the first sed with nested quotes did nothing and said nothing (use the
+Edit tool); `ls` of the scratchpad costs thousands of tokens; a helper's draft is a draft
+until someone who has not seen it has attacked it; README and the erratum inherit the
+paper's wording and must be re-read after every rewrite of the paper's claim.
+
+Don't redo: the thinning (calcs/object_thin.py); the CO and kinematics searches by name
+(PAPER4-SEED.md, twelfth note); the recomputation (calcs/paper2_sec8_rederive.py).
+Open: a control read of the kinematic remarks; halo fits of the nine; the 38 inside
+sections 3 to 5; figure 5b's mixed units; the 70-word sentence in PREDICTIONS.md.
+Paper 2 is draft 0.15 (6782c8e). 35 and 8 do not move.
+
 ## 2026-12-13 (night) -- the faster gas-rich galaxies one by one, and what is published
 
 "Do it": the one-by-one look and the reading. The first thing I had to tell him is that
