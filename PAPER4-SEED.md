@@ -2440,3 +2440,151 @@ shape of the curve in the better-measured galaxies of the middle band,
 that the 2018 fits of the SPARC galaxies carry it, and that a wrong
 distance is not its cause. Nothing in paper 2 is edited. Moves no
 credence.
+
+Twelfth dated note to Addendum 4 (2026-12-14, 06:33 UTC by the clock;
+the author's go: "Do it all if possible", to the three options of the
+report of the night: the thinning check, a search for published
+molecular-gas and bar data on the ten disks by name, the wording of
+paper 2's section 8). A reading with no line set beforehand, so it
+carries no mark: what is published, by name, on the molecular gas and on
+the kinematics of the ten gas-dominated disks of 66 to 163 km/s in the
+first half of the object table (the nine that ask for a heavy disk, and
+NGC1003, which does not). Two helpers searched by the ten names only.
+Every arXiv identifier below was confirmed against the arXiv listing
+(title and authors), and every statement marked "checked" was found by
+us in the text of the downloaded paper; what only a helper read is
+marked so. The thinning check is in OBJECT-TABLE.md (dated addition of
+2026-12-14 and its outcome: by its line UNDECIDED; with five points to a
+curve 0.58 to 0.77 of the thinned curves still ask).
+
+Molecular gas. CO has been looked for in five of the nine: found in
+small amounts in two, not found in three. For four nothing was found.
+- UGC 12732: not detected. M(H2) < 2.6e6 Msun with a constant conversion
+  factor, < 6.7e6 with a luminosity-dependent one, in a 21 arcsec beam at
+  the centre, beside M(HI) = 2.5e9 Msun (Boeker, Lisenfeld and
+  Schinnerer 2003, arXiv:astro-ph/0305508, A&A 406, 87, Table 2;
+  checked).
+- UGC 6667: detected at the centre in both CO lines (Matthews, Gao, Uson
+  and Combes 2005, arXiv:astro-ph/0501359; checked). The detected
+  galaxies of that paper hold "(3.3-9.8)x10^6" solar masses "in the
+  nuclear regions (inner 1.1-1.8 kpc)" with a Galactic conversion factor
+  (checked); the helper reads 3.3e6 Msun and M(H2)/M(HI) = 0.005 for
+  this galaxy from its table (helper only).
+- NGC 2915: CO(2-1) detected with ALMA at parsec resolution in three
+  pointings (Hunt et al. 2026, arXiv:2610.27064, A&A 715, A380; checked:
+  the pointings, the distance of 4.29 Mpc, the conversion factor 4.35
+  with a line ratio of 0.65). The helper's arithmetic from the tabulated
+  luminosities gives 6e4 to 4e5 Msun (not in the paper; helper only).
+  Before that: "no published CO detections exist for NGC 2915" (Elson,
+  de Blok and Kraan-Korteweg 2011, arXiv:1110.1148; checked).
+- UGC 8490 and UGC 6446: upper limits in a 55 arcsec beam at the centre
+  (Leroy, Bolatto, Simon and Blitz 2005, arXiv:astro-ph/0502302, ApJ 625,
+  763; the paper, its conversion factor and the two names in its table
+  checked; the rows were read by the helper, by position, because the
+  table does not extract cleanly). For UGC 8490 a second limit, M(mol) <
+  6e6 Msun (Truong et al. 2017, ApJ 843, 37; helper only). Leroy et al.
+  2005 also have UGC 12732 as not detected (helper only).
+- UGC 5716, UGC 731, UGC 128, NGC 289: nothing found. NGC1003: CO seen in
+  the nucleus, no mass given (Sofue et al. 1997,
+  arXiv:astro-ph/9709115; helper only).
+Against the demand. The nine ask for 0.34 to 3.4 times their catalogued
+gas mass, laid out like the starlight. All the CO data are pointings at
+the centre; no CO mass of a whole disk exists for any of the nine, and
+the 2005 paper says of its own pointings that they are "likely to have
+underestimated the total CO fluxes" (found in the text by the second
+reader). So the comparison has to be made inside the beam. One case is
+computed, the one whose numbers were checked in the source (script
+calcs/paper2_sec8_co.py, output data/paper2_sec8_co.txt): UGC 12732,
+which asks for the least. By the catalogue's own numbers it asks for
+1.6e9 Msun of extra disk (1.4e9 at our function); an exponential disk
+of the catalogue's scale length places 4.6 per cent of that inside the
+21 arcsec beam; that is 10 to 26 times the two published limits moved
+to the catalogue's distance (8 to 22 times at our function). So at the
+centre of this galaxy molecular gas that CO traces falls short tenfold
+or more, and for the other four the central amounts found or excluded
+(1e5 to a few 1e7 Msun; for UGC 6667 a 2001 paper has 3.5e7 in a 55
+arcsec beam, helper only) are small beside demands of 1e9 Msun and
+more over the disk, a comparison of unlike areas. Gas that CO does not
+trace (the low-metallicity case of the first outcome of the eleventh
+note) is not excluded by any of this.
+
+Kinematics. What the studies behind the curves, or later ones, say:
+- UGC 8490: "UGC 8490 is strongly warped" (position angle from 160 to
+  225 degrees, inclination from 50 to 30 and back to about 50); "the
+  outer half of the rotation curve may be more uncertain than indicated
+  by the error bars" (Swaters, Sancisi, van Albada and van der Hulst
+  2009, arXiv:0901.4222, A&A 493, 871; checked); "because of the large
+  warp in this galaxy, the shape and amplitude of the rotation curve are
+  uncertain" (Swaters, Sanders and McGaugh 2010, arXiv:1005.5456;
+  checked).
+- UGC 731: "lopsided kinematics"; its "approaching side has a more
+  steeply rising rotation curve than the receding side" (Swaters et al.
+  2009; checked).
+- UGC 6446: "an asymmetric rotation curve in the inner regions; on the
+  receding side it rises more steeply than on the approaching side"; "the
+  MOND fit is much improved if the distance to this galaxy is only 8 or 9
+  Mpc instead of the adopted 15.5 Mpc"; it "may be a foreground object"
+  (Sanders and Verheijen 1998, arXiv:astro-ph/9802240, ApJ 503, 97;
+  checked). A later study assumes circular motion and finds "the degree
+  of kinematic lopsidedness" small (Repetto et al. 2017,
+  arXiv:1703.08096, MNRAS 468, 180; checked). The catalogue used here has
+  it at 12 Mpc.
+- NGC 2915: a "bar-like central H I feature", "strong evidence for an m =
+  2 perturbation to the potential" (Elson, de Blok and Kraan-Korteweg
+  2010, arXiv:1009.1753; checked); inner-disc kinematics "dominated by
+  non-circular velocity components" (the same authors 2011,
+  arXiv:1103.4427; checked); "uncertainties in the shape of the inner
+  portion of the observed rotation curve" (the same authors 2010,
+  arXiv:1002.0403; checked).
+- UGC 12732: inclination 39 degrees, the lower bound of the 2009 paper's
+  high-quality sample: "the particular value of 39 was chosen so that UGC
+  12732 is included in the sample", the cut being applied because "at low
+  inclinations the rotation curve amplitude and shape are uncertain"
+  (Swaters et al. 2009; checked). The same paper finds its H-alpha and
+  atomic-gas curves in agreement, and states no doubt about this curve.
+- UGC 6667: seen edge-on ("highly flattened edge-on system", Tully et al.
+  1996, arXiv:astro-ph/9608124; checked); the study of its atomic gas
+  quotes errors that "reflect fiducial velocity ranges" and not Gaussian
+  errors (Verheijen and Sancisi 2001, arXiv:astro-ph/0101404; checked;
+  nothing found on this galaxy alone beyond its thin gas layer).
+- NGC 289: classed as barred on an atlas page (helper only); a dip in the
+  curve of its atomic-gas study is known to us from a search snippet
+  only, verified by nobody here.
+- UGC 128 and UGC 5716: nothing found. For UGC 128 the 1996 fit says the
+  MOND curve "agrees with the observed curve in detail" (Sanders 1996,
+  arXiv:astro-ph/9606089; checked).
+- NGC1003, which does not ask: its curve was "communicated privately" to
+  the 1996 compilation (checked); an atlas page suspects a weak bar
+  (helper only).
+
+Reading. For two of the nine the observers themselves state doubt about
+the curve (UGC 8490, NGC 2915). For two more a difference between the
+two sides of the galaxy is reported (UGC 731; UGC 6446, where a 2017
+study finds it small). For two the view is extreme, nearly face-on for
+its sample or edge-on, with no doubt published (UGC 12732; UGC 6667,
+where the 2001 paper says of nearly edge-on systems that the
+uncertainty of the inclination "does not significantly influence the
+amplitude", as the second reader found). For three nothing was found or
+verified. That is not shown to be the cause of the demand. No control
+was read: how often the same remarks attach to gas-dominated disks that
+do not ask, or to disk-dominated ones, is not known here, and such
+remarks are common for late-type dwarfs. Beam smearing, left
+uncorrected, lowers an inner curve and would work against a demand for
+more inner mass; a correction that overshoots would work for it, and
+for the first inner point of UGC 8490 the 2009 paper names "an
+incorrect correction for beam smearing" as a possible reason why the
+atomic-gas curve lies above the H-alpha one (checked). For UGC 6446 the
+remedy of the 1998 paper is a smaller distance; in addition 1 of the
+eleventh note's first outcome, with every galaxy free to shift by a
+factor of ten, this galaxy still asks (4.15 against 3.95). What the
+reading does say: for four of these nine a formula fed the catalogued
+matter is being held to a curve that its own observers qualify, and at
+the centre of the one galaxy where the comparison could be made like for
+like the mass that would repair it is not seen in CO. The cause stays
+unknown.
+
+Disclosed: the search output again showed rows and remarks of galaxies
+other than the ten (a table of CO limits; remarks on single galaxies in
+the 2009 and 2010 papers of the late-type dwarfs; photometric notes of
+the Ursa Major papers). None is used, and none is a measure of this
+program. Moves no credence; edits nothing in the papers by itself.

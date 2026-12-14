@@ -1,0 +1,6 @@
+UGC12732, c1 = 0: own disk factor 2.97; extra disk mass 1.64e+09 solar masses (0.34 of the catalogued gas mass)
+    beam radius 0.672 kpc at 13.2 Mpc = 0.339 scale lengths; an exponential disk holds 0.046 of its mass inside: 7.57e+07 solar masses
+    CO limits at that distance: 2.95e+06 and 7.59e+06 solar masses; the extra mass inside the beam is 10 to 26 times the limit; the whole extra mass 217 to 558 times
+UGC12732, c1 = 1/2: own disk factor 2.66; extra disk mass 1.39e+09 solar masses (0.28 of the catalogued gas mass)
+    beam radius 0.672 kpc at 13.2 Mpc = 0.339 scale lengths; an exponential disk holds 0.046 of its mass inside: 6.38e+07 solar masses
+    CO limits at that distance: 2.95e+06 and 7.59e+06 solar masses; the extra mass inside the beam is 8 to 22 times the limit; the whole extra mass 182 to 470 times

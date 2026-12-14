@@ -22,7 +22,7 @@ Verdict words. HOLDS, FAILS, UNDECIDED, POWER-LIMITED (the data could not decide
 power check said so), RETRACTED, CORRECTED, OPEN, NOT RUN, STOPPED, MEASURED (a number
 with no pass mark), DO NOT REDO (with the reason).
 
-Rows: 677 in 23 groups. Sources: LOG.md lines 1 to 295, the do-not-redo lists of
+Rows: 679 in 23 groups. Sources: LOG.md lines 1 to 295, the do-not-redo lists of
 DIARY.md, PREDICTIONS.md, PAPER4-SEED.md Part B, TODO.md items 27 to 32.
 
 How far to trust it. On the day it was built, 36 rows drawn at random (6 from each of
@@ -32,7 +32,7 @@ line, none contradicted its source. Those two and one incomplete verdict were
 corrected. Expect about one row in twenty to be off in such ways, and read the source.
 
 
-## GAS (29)
+## GAS (30)
 
 | idea | property | data | verdict | date | where |
 |---|---|---|---|---|---|
@@ -65,6 +65,7 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | Does the gas-dominated dial of paper 2 section 8 keep its sign when the stellar disk factor is held or its ceiling lifted? | gas, mass-to-light, curve shape | SPARC 38 gas-dominated galaxies | FAILS: +0.32 at 0.5, -0.10 at the catalogue's 1, -1.31 at the ceiling 2.5 where section 8's fit sits, -1.69 at 3.5 with the ceiling lifted; the class asks for a disk 2 to 5 times the catalogue's (above 1.5 in 99% of draws) | 2026-12-13 | PAPER4-SEED.md ninth note; calcs/seed_bands.py; data/seed_bands.txt |
 | Can ordinary unseen mass that follows the starlight (molecular gas, a higher mass-to-light ratio) supply the heavy disks? | gas, molecular gas, mass-to-light | published surveys, 19 papers checked at source | OPEN by the mark for a factor on the disk (1.0 to 1.6 published, against lines at 1.5 and 1.8); galaxy by galaxy the nine heavy disks of the first half need 0.34 to 3.4 times their catalogued gas mass (median of the ten 0.89) against survey medians of 0.09 to 0.27 for molecular over atomic gas; no CO survey covers such galaxies | 2026-12-13 | PAPER4-SEED.md eleventh note; data/object_own_added.txt |
 | Do the two kinds differ inside the middle band in the mass they ask for, in units of all the baryons? | gas, rotation speed, mass-to-light | SPARC, first half of the object table (10 gas-dominated and 31 disk-dominated disks of 66-163 km/s) | MEASURED (first half; the known anomaly in another measure, not a candidate): factor on the baryons 1.63 against 1.06 at the standard function (p 0.0003; shape alone p 0.016), 1.45 against 0.94 at our function; the band is not one speed (median 83.7 against 110.6 km/s) | 2026-12-13 | OBJECT-TABLE.md dated additions; data/object_own_added.txt looks 256-259 |
+| Does molecular gas seen in CO supply the extra inner mass that nine gas-dominated disks of 66 to 163 km/s ask for (search by name, first half)? | gas, molecular gas, mass-to-light | published CO pointings of 5 of the 9 (Boeker 2003, Leroy 2005, Matthews 2005, Hunt 2026), all at the centre | FAILS: where the comparison could be made like for like (UGC 12732, central beam) the limit is 10 to 26 times below the mass asked for; three non-detections and two small central masses in all; no CO mass of a whole disk exists for any of the nine; gas that CO does not trace is not excluded | 2026-12-14 | PAPER4-SEED.md Part B Addendum 4, twelfth dated note; calcs/paper2_sec8_co.py; data/paper2_sec8_co.txt |
 
 ## PRESSURE-NOISE (10)
 
@@ -241,7 +242,7 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | How precise is leg A of the H0 meter alone? | a0, distance | SPARC 67 galaxies (41 anchored + 26 UMa) | MEASURED: sigma(H0_A) 12.2; agreement test is leg-A-limited | 2026-09-20 | 10S; DIARY.md:1841 |
 | Has anyone run the anchored/flow split on SPARC for H0 before? | a0, distance | SPARC, Schombert McGaugh Lelli 2020 | DO NOT REDO: SML20 bTFR ladder H0 75.1, no lock; must-cite | 2026-09-20 | 10S; DIARY.md:1845 |
 
-## CURVE-SHAPE (66)
+## CURVE-SHAPE (67)
 
 | idea | property | data | verdict | date | where |
 |---|---|---|---|---|---|
@@ -311,6 +312,7 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | Where does the SPARC tail exponent p sit, and how sharp is it? | curve shape | SPARC hierarchical, 40 bootstrap reps | MEASURED: 0.6471 +- 0.0746; sigma_p clipped lower bound; no sharp location | 2026-08-08 | 9U; DIARY.md:3891 |
 | Does the 9T kill fire on the measured SPARC tail exponent? | curve shape | SPARC | POWER-LIMITED: needed sigma_p <= 0.02, got >= 0.075; U-POWER | 2026-08-08 | 9T, 9U; DIARY.md:3900 |
 | Is the 9T tension (r = 0.398 below floor 0.454) real? | curve shape | SPARC | RETRACTED: dissolves at measured error; was a grid point | 2026-08-08 | 9T; DIARY.md:3903 |
+| Do the nine gas-dominated disks that ask for a heavy stellar disk have published bars, warps or non-circular motions (search by name, first half)? | curve shape, data quality, inclination | the atomic-gas studies behind the SPARC curves and later ones, 16 papers checked at the source | MEASURED: the observers state doubt about the curve for 2 of 9 (a strong warp, UGC 8490; non-circular inner motions, NGC 2915), report a two-sided difference for 2 more, nothing for 3; no control was read and the cause of the demand is not shown | 2026-12-14 | PAPER4-SEED.md Part B Addendum 4, twelfth dated note; calcs/paper2_sec8_co.py; data/paper2_sec8_co.txt |
 
 ## MASS-TO-LIGHT (15)
 
