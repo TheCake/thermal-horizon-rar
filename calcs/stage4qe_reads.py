@@ -69,7 +69,45 @@ Order (the switch-off point comes first):
 The script exits non-zero if an identity check fails; a row whose printed
 number is not reproduced gets no corrected value.
 
+Switch S4QE_STRATA (environment; unset or b2id = everything above, and the
+output is data/stage4qe_reads.txt as before). The committed strata tables,
+and the tables b2id that equal them in every bit, were made on 2026-10-10
+with the noise term of the model's selection ceiling at 1.4142 sigma; the
+term has been 2.0 sigma since 2026-10-11 and the full-sample fits use 2.0.
+calcs/stage4qe_strata_c20.sh runs the same strata configuration with the
+term at 2.0 (tag c20). With S4QE_STRATA=c20:
+  - everything above still runs on the tables b2id (checks I01 to I26: the
+    numbers of the paper are reproduced at 1.4142 with the correction off);
+  - two more legs rebuild the strata tables from the cell log-probabilities
+    of tag c20 (the legs of calcs/stage4qd_edr3_refit.py with the strata
+    entry of its config pointing at the files of the tag; nothing else in
+    the config changes), and checks C01 to C06 are added: the tables of the
+    tag carry the same grids, the rebuild with the switch unset equals the
+    tables of the GPU run within 1e-9 in lnL, the readers give one text on
+    the stored and on the rebuilt tables, the text of the GPU run itself
+    is reproduced, the legs hold the same pairs and the same cube;
+  - no read of tag c20 is compared with a text of October (those hold at
+    1.4142 only): the difference is measured and printed, per reader text,
+    per row and per cell (section CEILING);
+  - every row that rests on the strata tables gets five columns: as
+    printed | 1.4142, correction off | 2.0, correction off | 1.4142,
+    corrected | 2.0, corrected. The first three and the fourth follow the
+    paper's route (the reader's printed digits rounded half up); the last
+    is rounded once from the unrounded value, which is printed beside it.
+    Unrounded values come from a second pass of the same reader sources in
+    which only the number formats are widened to twelve decimals (checked
+    against the readers' own digits, C06);
+  - rows that were on record from stage 4QD and rest on the same tables
+    (P02, P03, P45, P60) are added; the sections ROWS and DETAIL give the
+    stratified numbers of tag c20; the section STATEMENTS lists what could
+    touch the wording (labels, leading nodes, thresholds of the paper);
+  - the output is data/stage4qe_reads_c20.txt (data/stage4qe_reads.txt is
+    not touched).
+For tests only: S4QE_STRATA_DIR (the directory that holds the files of the
+tag, default data) and S4QE_OUT (the output file).
+
 run from the repo root:  py -X utf8 calcs/stage4qe_reads.py
+                         S4QE_STRATA=c20 py -X utf8 calcs/stage4qe_reads.py
 reads  what calcs/stage4qd_edr3_refit.py reads for --cube a2c and for
        --cube a2id; the committed outputs data/stage12a_kernel_read.txt,
        data/stage11b_r1read.txt, data/stage11e_paperreads.txt,
@@ -79,7 +117,11 @@ reads  what calcs/stage4qd_edr3_refit.py reads for --cube a2c and for
        the older-rule cubes data/stage7j_cube_full_photow3_* and
        data/stage7j_cube_full_photow_* (uncorrected, for the identity
        passes and as the older side of the registered comparison)
-writes data/stage4qe_reads.txt (nothing else; no stored output is touched)
+writes data/stage4qe_reads.txt (nothing else; no stored output is touched);
+       with S4QE_STRATA=c20 data/stage4qe_reads_c20.txt instead, and it
+       reads in addition data/stage9i_tables_t3c20_*, data/stage9i_lpp_t3c20_*,
+       data/stage9j_tables_t3c20_*, data/stage9j_lpp_t3c20_* and the texts
+       data/stage9i_finealpha_t3c20.txt, data/stage9j_stdext_t3c20.txt
 """
 import contextlib
 import datetime
@@ -88,6 +130,7 @@ import hashlib
 import io
 import os
 import re
+import subprocess
 import sys
 import tempfile
 import textwrap
@@ -98,6 +141,21 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUTP = 'data/stage4qe_reads.txt'
+# ---- switch S4QE_STRATA: a second set of strata tables (see the docstring)
+STRATA = os.environ.get('S4QE_STRATA', '') or 'b2id'
+assert re.fullmatch(r'[a-z0-9]+', STRATA), STRATA
+ALT = STRATA != 'b2id'
+SDIR = (os.environ.get('S4QE_STRATA_DIR', '') or 'data').replace(
+    '\\', '/').rstrip('/')
+if ALT:
+    OUTP = f'data/stage4qe_reads_{STRATA}.txt'
+elif SDIR != 'data':
+    sys.exit("S4QE_STRATA_DIR is read only together with S4QE_STRATA")
+if os.environ.get('S4QE_OUT'):
+    OUTP = os.environ['S4QE_OUT'].replace('\\', '/')
+OLDL = '1.4142'                  # the ceiling term of the tables b2id
+NEWL = '2.0' if STRATA == 'c20' else f'tag {STRATA}'
+MODE = ['paper']                 # how hup() rounds; see there
 TOL = 1e-9                       # identity of a rebuilt table, in lnL
 RUNS = [('simple', 31), ('simple', 101), ('BE', 31), ('BE', 101)]
 FAMS = ('simple', 'BE')
@@ -181,8 +239,14 @@ def first_diff(got, want):
 def hup(x, nd_src, nd, sign=False):
     """x as the stored output prints it (nd_src digits), then rounded half
     up to nd digits: the rounding by which the paper's numbers follow from
-    the stored outputs"""
-    d = decimal.Decimal(f"{x:.{nd_src}f}")
+    the stored outputs.
+    MODE (set only with S4QE_STRATA, for the last column of a stratified
+    row): 'once' = the unrounded x rounded half up once; 'raw' = x with
+    three digits more than the stored output prints"""
+    if MODE[0] == 'raw':
+        return f"{x:+.{nd_src + 3}f}" if sign else f"{x:.{nd_src + 3}f}"
+    d = decimal.Decimal(repr(float(x)) if MODE[0] == 'once'
+                        else f"{x:.{nd_src}f}")
     q = d.quantize(decimal.Decimal(1).scaleb(-nd),
                    rounding=decimal.ROUND_HALF_UP)
     if q == 0:
@@ -210,11 +274,13 @@ def absr(v, nd_src, nlo, nhi=None, want=-1, sep='-'):
 
 
 # ------------------------------------------------------------ detail blocks
-def detail(key, title, off, on, nd, sign=False):
+def detail(key, title, off, on, nd, sign=False, store=None):
     """one quantity over the four cells: before -> after (shift), the
     difference between the two realizations of each family before ->
     after, and the cells whose shift is larger than that difference of
-    their family before"""
+    their family before. store = (dict, list of keys) to keep the block
+    apart from the section DETAIL (used with S4QE_STRATA)"""
+    DET, DKEYS = store or (globals()['DET'], globals()['DKEYS'])
     f = (lambda v: f"{v:+.{nd}f}") if sign else (lambda v: f"{v:.{nd}f}")
     sp0 = {l: abs(off[(l, 31)] - off[(l, 101)]) for l in FAMS}
     sp1 = {l: abs(on[(l, 31)] - on[(l, 101)]) for l in FAMS}
@@ -222,7 +288,7 @@ def detail(key, title, off, on, nd, sign=False):
     ex = [c for c in RUNS if abs(sh[c]) > sp0[c[0]] + 1e-12]
     worst = max(RUNS, key=lambda c: abs(sh[c]))
     DET[key] = dict(
-        title=title, ex=ex, sh=sh, sp0=sp0, nd=nd, worst=worst,
+        title=title, ex=ex, sh=sh, sp0=sp0, nd=nd, worst=worst, sign=sign,
         line=(f"{key} {title}: " + "; ".join(
             f"{cn(c)} {f(off[c])} -> {f(on[c])} ({sh[c]:+.{nd}f})"
             for c in RUNS)
@@ -356,11 +422,29 @@ class Tables:
         return self._file(m.group(1), m.group(2), m.group(3))
 
 
-def run11e(S12, tabs=None):
+# the number formats of a reader source ({v:.3f}, {v:+7.2f}, ...), but not
+# those of the companion nodes it uses as labels ({fv:.2f}, {FCV[j]:.2f},
+# {best:.2f})
+WIDE_RX = re.compile(r"(?<!\{fv)(?<!FCV\[j\])(?<!\{best):(\+?)\d*\.\d+f\}")
+
+
+def widen(s):
+    """a reader source with its number formats widened to twelve decimals
+    and nothing else changed: the pass from which the unrounded values are
+    parsed (S4QE_STRATA only; its text is never printed, and every value
+    parsed from it is set against the reader's own digits, check C06)"""
+    s, n = WIDE_RX.subn(lambda m: f":{m.group(1)}.12f}}", s)
+    assert n > 0
+    return s
+
+
+def run11e(S12, tabs=None, wide=False):
     s = S12['src_of']('stage11e_paperreads.py')
     s = S12['sub'](s, "io.open('data/stage11e_paperreads.txt', 'w', "
                    "encoding='utf-8')", 'io.StringIO()')
     s = S12['sub'](s, 'OUT.close()', 'OUT_TEXT = OUT.getvalue()')
+    if wide:
+        s = widen(s)
     ns = {}
     if tabs is not None:
         s = S12['sub'](s, T9I, 'TAB9I(seed, law)', 3)
@@ -373,11 +457,13 @@ def run11e(S12, tabs=None):
     return ns['OUT_TEXT'].split('\n')
 
 
-def run11f(S12, tabs=None):
+def run11f(S12, tabs=None, wide=False):
     s = S12['src_of']('stage11f_stratacomp.py')
     s = S12['sub'](s, "OUT = io.open('data/stage11f_stratacomp.txt', 'w', "
                    "encoding='utf-8')", 'OUT = io.StringIO()')
     s = S12['sub'](s, 'OUT.close()', 'OUT_TEXT = OUT.getvalue()')
+    if wide:
+        s = widen(s)
     ns = {}
     if tabs is not None:
         s = S12['sub'](s, T9I, 'TAB9I(seed, law)')
@@ -390,13 +476,15 @@ def run11f(S12, tabs=None):
     return ns['OUT_TEXT'].split('\n')
 
 
-def run11h(S12, tabs=None):
+def run11h(S12, tabs=None, wide=False):
     s = S12['src_of']('stage11h_fcompladder.py')
     s = S12['sub'](s, "sys.stdout = io.TextIOWrapper(sys.stdout.buffer, "
                    "encoding='utf-8', errors='replace')", 'pass')
     s = S12['sub'](s, "OUT = io.open('data/stage11h_fcompladder.txt', 'w', "
                    "encoding='utf-8')", 'OUT = io.StringIO()')
     s = S12['sub'](s, 'OUT.close()', 'OUT_TEXT = OUT.getvalue()')
+    if wide:
+        s = widen(s)
     ns = {}
     if tabs is not None:
         s = S12['sub'](s, T9I_P, 'TAB9I(seed, law)')
@@ -409,7 +497,7 @@ def run11h(S12, tabs=None):
     return ns['OUT_TEXT'].split('\n')
 
 
-def run11b(S12, tabs=None):
+def run11b(S12, tabs=None, wide=False):
     """the reads of calcs/stage11b_r1read.py (its combiners, its tables()
     and its block of reads, cut from the source in this order) without its
     guard and its archive loads, which call git: the archive pack is set
@@ -438,6 +526,8 @@ def run11b(S12, tabs=None):
         ns = dict(TABLOAD=tabs.path)
     reads = S12['cut'](s, '# ---- the reads ----',
                        "P(''); P('done. Credences untouched")
+    if wide:
+        reads = widen(reads)
     code = "\n".join([head, comb, tabf, new, 'ARC = NEW', reads,
                       'OUT_TEXT = OUT.getvalue()'])
     ns = S12['run'](code, ns, 'stage11b_r1read.py')
@@ -570,15 +660,71 @@ def parse11f(L):
     return dict(F1=F1, F2=F2, F3=F3)
 
 
-def strata_state(S12, tabs):
+def strata_state(S12, tabs, wide=False):
     """the four strata readers on one state of the tables -> their texts
-    and the numbers parsed from them"""
-    t = dict(b=run11b(S12, tabs), e=run11e(S12, tabs), f=run11f(S12, tabs),
-             h=run11h(S12, tabs))
+    and the numbers parsed from them (wide: from the pass with widened
+    number formats, see widen())"""
+    t = dict(b=run11b(S12, tabs, wide), e=run11e(S12, tabs, wide),
+             f=run11f(S12, tabs, wide), h=run11h(S12, tabs, wide))
     X = dict(text=t, H=parse11h(t['h']), B=parse11b(t['b']))
     X.update(parse11e(t['e']))
     X.update(parse11f(t['f']))
     return X
+
+
+# ------------------------------------- a second strata tag (S4QE_STRATA)
+def strata_cfg(cfg):
+    """the config of calcs/stage4qd_edr3_refit.py with its strata entry
+    pointing at the tables and cell log-probabilities of tag STRATA (in
+    SDIR) in place of b2id; nothing else changes. With the switch unset
+    the config is returned as it is"""
+    if ALT:
+        sc = cfg['options']['base']['strata']
+        for key in ('tables', 'lpp'):
+            assert all(p.startswith('data/stage9') and p.count('_t3b2id_')
+                       == 1 for p in sc[key]), sc[key]
+            sc[key] = [SDIR + p[len('data'):].replace('_t3b2id_',
+                                                      f'_t3{STRATA}_')
+                       for p in sc[key]]
+    return cfg
+
+
+def leg_child(state, store, cube):
+    """child process (this file with --leg): one leg of
+    calcs/stage4qd_edr3_refit.py, unchanged, on the config of
+    strata_cfg()"""
+    assert ALT
+    sys.path.insert(0, HERE)
+    import stage4qd_edr3_refit as Q
+    real = Q.config
+    Q.config = lambda R, cube_: strata_cfg(real(R, cube_))
+    Q.leg(state, store, cube)
+
+
+def run_leg(Q, state, tmp, cube):
+    """run_leg of calcs/stage4qd_edr3_refit.py; with S4QE_STRATA the same
+    leg through leg_child() -> dict of its arrays"""
+    if not ALT:
+        return Q.run_leg(state, tmp, cube)
+    store = os.path.join(tmp, f'leg_{STRATA}_{state}.npz')
+    env = dict(os.environ)
+    env.pop('T3_ROT', None)
+    r = subprocess.run([sys.executable, '-X', 'utf8',
+                        os.path.abspath(__file__), '--leg', state,
+                        store, cube], env=env, cwd=ROOT)
+    if r.returncode != 0:
+        sys.exit(f"stage 4QE reads: the leg '{state}' of tag {STRATA} did "
+                 f"not finish")
+    with np.load(store) as z:
+        return {k: z[k] for k in z.files}
+
+
+def own_lines(path, prefixes):
+    """the lines of a fit's own text that carry its gates and labels"""
+    if not os.path.exists(path):
+        return None
+    return [l.strip() for l in rtext(path).split('\n')
+            if l.strip().startswith(prefixes)]
 
 
 def post9j(R, ALL, gS, LNPI):
@@ -712,6 +858,26 @@ def main():
     out("Cells: simple 31, simple 101, BE 31, BE 101 (the paper's simple "
         "and occupation families; two population")
     out("realizations each).")
+    if ALT:
+        out(f"SWITCH S4QE_STRATA={STRATA}. The committed strata tables, and "
+            f"the tables b2id that equal them in every bit, were made")
+        out(f"with the noise term of the model's selection ceiling at "
+            f"{OLDL} sigma; the term has been 2.0 sigma since 2026-10-11")
+        out(f"and the full-sample fits use 2.0. The tables of tag {STRATA} "
+            f"({SDIR}/stage9i_tables_t3{STRATA}_*, "
+            f"{SDIR}/stage9j_tables_t3{STRATA}_*,")
+        out("with their cell log-probabilities) are the same strata "
+            "configuration"
+            + (" with the term at 2.0 (calcs/stage4qe_strata_c20.sh)."
+               if STRATA == 'c20' else " under another tag."))
+        out(f"Stratified rows are given at both: {OLDL} from the tables "
+            f"b2id (checks I01 to I26, the numbers of the paper), {NEWL} "
+            f"from the")
+        out(f"tables of tag {STRATA} (checks C01 to C06). The sections ROWS "
+            f"and DETAIL give the stratified numbers of tag {STRATA}; "
+            f"full-sample")
+        out("rows do not depend on the strata tables and are as in "
+            "data/stage4qe_reads.txt.")
 
     # --------------------------------------- the stored tables
     cfg = Q.config(R, 'a2c')
@@ -770,6 +936,55 @@ def main():
             f"strata tables {float(B['dmax']):.3e}, cube a2c "
             f"{float(B['dfull']):.3e}, cube a2id {float(Bi['dfull']):.3e} "
             f"(mark {TOL:g})")
+
+        if ALT:
+            # ---------------- the tables of the second tag, switch off
+            sc_x = strata_cfg(Q.config(R, 'a2c'))['options']['base']['strata']
+            stored_x, dceil, side, missing = {}, [], True, []
+            for law, seed in RUNS:
+                for spec in sc_x['tables'] + sc_x['lpp']:
+                    p = R._npkey(spec, seed, law)[0]
+                    if not os.path.exists(p):
+                        missing.append(p)
+            if missing:
+                out(f"stopped: {len(missing)} file(s) of tag {STRATA} do "
+                    f"not exist, the first: {missing[0]}")
+                save()
+                sys.exit(1)
+            for law, seed in RUNS:
+                Ax, gx, Lx = R.load_strata(sc_x, seed, law)
+                Ap, gp, Lp = stored_s[(law, seed)]
+                side &= (Ax.shape == Ap.shape and np.array_equal(gx, gp)
+                         and np.array_equal(Lx, Lp))
+                for sx, sp in zip(sc_x['tables'], sc['tables']):
+                    zx = np.load(R._npkey(sx, seed, law)[0],
+                                 allow_pickle=True)
+                    zp = np.load(R._npkey(sp, seed, law)[0],
+                                 allow_pickle=True)
+                    side &= all(
+                        k in zx.files and np.array_equal(zx[k], zp[k])
+                        for k in zp.files if k not in ('STD', 'STDX', 'SYN',
+                                                       'synD2'))
+                stored_x[(law, seed)] = Ax
+                dceil.append(float(np.max(np.abs(Ax - Ap))))
+            check(f"C01 the strata tables of tag {STRATA} carry what the "
+                  f"tables b2id carry beside the lnL tables (amplitude "
+                  f"nodes, companion prior, noise and width nodes, "
+                  f"eccentricity cell, pair histograms per quartile)", side,
+                  f"equal in every value: {side}; lnL tables of tag "
+                  f"{STRATA} against the tables b2id, largest |difference| "
+                  f"per run " + ", ".join(f"{v:.2f}" for v in dceil)
+                  + f" (measured: the size of the change of the ceiling "
+                  f"term from {OLDL} to {NEWL}; not a mark)")
+            dirs['alt'] = os.path.join(tmp, 'alt')
+            os.mkdir(dirs['alt'])
+            out(f'leg with the switch unset, strata tables of tag {STRATA}')
+            Bx = run_leg(Q, 'off', dirs['alt'], 'a2c')
+            check(f"C02 the strata tables rebuilt from the cell "
+                  f"log-probabilities of tag {STRATA} with the switch unset "
+                  f"against the tables of that run, largest |difference| "
+                  f"in lnL", float(Bx['dmax']) <= TOL,
+                  f"{float(Bx['dmax']):.3e} (mark {TOL:g})")
 
         # ------------------------------ full sample, switch off
         tape.buf = []
@@ -845,6 +1060,68 @@ def main():
               f"{n9} of 20 printed strings reproduced")
         k += 1
 
+        CEIL = []                # measured lines, printed after the checks
+        if ALT:
+            # ------------- strata of the second tag, switch off
+            tabs_b = Tables({c: B[f'ALL_{c[0]}_{c[1]}'] for c in RUNS})
+            tabs_xb = Tables({c: Bx[f'ALL_{c[0]}_{c[1]}'] for c in RUNS})
+            XSx = strata_state(S12, Tables(stored_x))
+            XBx = strata_state(S12, tabs_xb)
+            body = lambda X, r: (X['text'][r] if r in 'bh'    # noqa: E731
+                                 else X['text'][r][1:])   # not the date line
+            nt = {r: (sum(a == b for a, b in zip(body(XSx, r),
+                                                 body(XBx, r))),
+                      len(body(XSx, r)), len(body(XBx, r)))
+                  for r in 'befh'}
+            check(f"C03 the four strata readers on the stored tables of tag "
+                  f"{STRATA} handed in and on the tables of the tag rebuilt "
+                  f"with the switch unset: one text",
+                  all(a == b == c for a, b, c in nt.values()),
+                  "; ".join(f"{names[r].split(' (')[0]} {nt[r][0]} of "
+                            f"{nt[r][1]} lines identical" for r in 'befh'))
+            f9jx = f'{SDIR}/stage9j_stdext_t3{STRATA}.txt'
+            t9jx = rtext(f9jx) if os.path.exists(f9jx) else ''
+            pbx, n9x = {}, 0
+            for c in RUNS:
+                kk = f'{c[0]}_{c[1]}'
+                pbx[c] = post9j(R, Bx['ALL_' + kk], Bx['gS_' + kk],
+                                Bx['LNPI_' + kk])
+                n9x += (f"[{cn(c)}] " + pbx[c]['line']) in t9jx
+                n9x += sum(
+                    f"Q{q + 1}-alone full: a_marg = {XBx['B']['D'][c][q]:.3f}"
+                    in t9jx for q in range(4))
+            check(f"C04 the lines of {f9jx} (the text the run of tag "
+                  f"{STRATA} wrote itself) that Figures 2a and 3a are drawn "
+                  f"from, from the tables of the tag rebuilt with the "
+                  f"switch unset", n9x == 20,
+                  f"{n9x} of 20 printed strings reproduced"
+                  + ('' if t9jx else '; the file does not exist'))
+            # the unrounded values of the two switch-off states
+            XBu = strata_state(S12, tabs_b, wide=True)
+            XBxu = strata_state(S12, tabs_xb, wide=True)
+            # measured, in the place of a comparison with the texts of
+            # October: those hold at the earlier ceiling term only
+            for r in 'befh':
+                got = body(XBx, r)
+                CEIL.append(
+                    f"  {names[r]} on the tables of tag {STRATA} rebuilt "
+                    f"with the switch unset, against {ref_of[r]}: "
+                    f"{sum(a == b for a, b in zip(got, want[r]))} of "
+                    f"{len(want[r])} lines identical")
+            n9o = sum((f"[{cn(c)}] " + pbx[c]['line']) in t9j for c in RUNS) \
+                + sum(f"Q{q + 1}-alone full: a_marg = "
+                      f"{XBx['B']['D'][c][q]:.3f}" in t9j
+                      for c in RUNS for q in range(4))
+            CEIL.append(f"  the 20 strings of {F9J} behind Figures 2a and "
+                        f"3a, from the tables of tag {STRATA} rebuilt with "
+                        f"the switch unset: {n9o} of 20 found")
+            own9 = (('data/stage9i_finealpha.txt',
+                     f'{SDIR}/stage9i_finealpha_t3{STRATA}.txt',
+                     ('GATES', 'I-bars:', '==> 9I VERDICT')),
+                    (F9J, f9jx, ('GATES', 'J-bars:', '==> 9J VERDICT')))
+            OWN9 = [(a, b, own_lines(a, pre), own_lines(b, pre))
+                    for a, b, pre in own9]
+
         # ------------------------------- model-side cells, switch off
         t7 = rtext(F7KA).split('\n')
         sec7 = {s_: t7[t7.index(f'== seed {s_} =='):] for s_ in (31, 101)}
@@ -889,6 +1166,9 @@ def main():
         out('legs with the switch set (T3_ROT=1)')
         A = Q.run_leg('on', dirs['a2c'], 'a2c')
         Ai_ = Q.run_leg('on', dirs['a2id'], 'a2id')
+        if ALT:
+            out(f'leg with the switch set, strata tables of tag {STRATA}')
+            Ax = run_leg(Q, 'on', dirs['alt'], 'a2c')
     g3 = all(int(x['n']) == Q.NPAIRS and np.array_equal(B['rows'], x['rows'])
              and np.array_equal(B['strat'], x['strat'])
              and np.array_equal(B['sepbin'], x['sepbin'])
@@ -908,6 +1188,29 @@ def main():
         out("\nstopped: the legs do not hold the same pairs")
         save()
         sys.exit(1)
+    if ALT:
+        gx = all(int(x['n']) == Q.NPAIRS and np.array_equal(y['rows'],
+                                                            x['rows'])
+                 and np.array_equal(y['strat'], x['strat'])
+                 and np.array_equal(y['cell'], x['cell'])
+                 and all(np.array_equal(y[f'CUBE_{l}_{s}'], x[f'CUBE_{l}_{s}'])
+                         and np.array_equal(y[f'gS_{l}_{s}'], x[f'gS_{l}_{s}'])
+                         and np.array_equal(y[f'LNPI_{l}_{s}'],
+                                            x[f'LNPI_{l}_{s}'])
+                         for l, s in RUNS)
+                 for x, y in ((Bx, B), (Ax, A)))
+        ok_x = check(
+            f"C05 the legs of tag {STRATA} against the legs b2id, switch "
+            f"unset and set: the same pairs in the same quartile and "
+            f"(separation, velocity, angle) cell, the same cube a2c in "
+            f"every bit, the same amplitude nodes and companion prior", gx,
+            f"equal: {gx}; strata tables of tag {STRATA} rebuilt corrected "
+            f"against stored, largest |difference| in lnL "
+            f"{float(Ax['dmax']):.2f} (b2id: {float(A['dmax']):.2f})")
+        if not ok_x:
+            out(f"\nstopped: the legs of tag {STRATA} are not the legs b2id")
+            save()
+            sys.exit(1)
 
     # ------------------------------------------------ corrected reads
     on_c = {c: A[f'CUBE_{c[0]}_{c[1]}'] for c in RUNS}
@@ -915,6 +1218,14 @@ def main():
     XA = strata_state(S12, Tables({c: A[f'ALL_{c[0]}_{c[1]}'] for c in RUNS}))
     pa = {c: post9j(R, A[f'ALL_{c[0]}_{c[1]}'], A[f'gS_{c[0]}_{c[1]}'],
                     A[f'LNPI_{c[0]}_{c[1]}']) for c in RUNS}
+    if ALT:
+        tabs_xa = Tables({c: Ax[f'ALL_{c[0]}_{c[1]}'] for c in RUNS})
+        XAx = strata_state(S12, tabs_xa)
+        XAxu = strata_state(S12, tabs_xa, wide=True)
+        XAu = strata_state(S12, Tables(
+            {c: A[f'ALL_{c[0]}_{c[1]}'] for c in RUNS}), wide=True)
+        pax = {c: post9j(R, Ax[f'ALL_{c[0]}_{c[1]}'], Ax[f'gS_{c[0]}_{c[1]}'],
+                         Ax[f'LNPI_{c[0]}_{c[1]}']) for c in RUNS}
     cells_b = cells7ka(S12, Q.shelf_loaders(R, off_c)['KC6'])
     cells_a = cells7ka(S12, Q.shelf_loaders(R, on_c)['KC6'])
     ew_on = etawr9i(S12, R, lnpi, kcube=lambda seed, law: Ai_[
@@ -967,8 +1278,20 @@ def main():
         return {c: float(m['A_cell'][c][j]) - float(m['B_cell'][c][j])
                 for c in RUNS}
 
+    # the strata state of the sections ROWS and DETAIL: the tables b2id,
+    # or with S4QE_STRATA the tables of the tag
+    XBs, XAs, pbs, pas = (XBx, XAx, pbx, pax) if ALT else (XB, XA, pb, pa)
+    # with S4QE_STRATA, the four states of a strata quantity: (as the
+    # readers print it, unrounded) for 1.4142 off, tag off, 1.4142
+    # corrected, tag corrected; evaluated when the quantity is read
+    FOUR = ((XB, XBu), (XBx, XBxu), (XA, XAu), (XAx, XAxu)) if ALT else ()
+    SVAL = []
+
     def xs(fn):
-        return ({c: fn(XB, c) for c in RUNS}, {c: fn(XA, c) for c in RUNS})
+        if ALT:
+            SVAL.append(([{c: fn(Xt, c) for c in RUNS} for Xt, _ in FOUR],
+                         [{c: fn(Xw, c) for c in RUNS} for _, Xw in FOUR]))
+        return ({c: fn(XBs, c) for c in RUNS}, {c: fn(XAs, c) for c in RUNS})
 
     detail('F01', 'extended noise grid (reader B), amplitude',
            *mcell('B_cell', 0), 3)
@@ -1054,8 +1377,48 @@ def main():
         detail(f"S{46 + j}", f"clean strata, marginal amplitude, {lab}",
                *xs(lambda X, c: X['F2'][c]['DROP'][j]), 3)
     detail('S49', 'clean strata, posterior share of zero amplitude '
-           '(Figure 3a)', {c: float(pb[c]['w'][0]) for c in RUNS},
-           {c: float(pa[c]['w'][0]) for c in RUNS}, 3)
+           '(Figure 3a)', {c: float(pbs[c]['w'][0]) for c in RUNS},
+           {c: float(pas[c]['w'][0]) for c in RUNS}, 3)
+    KDET, KKEYS, UNR = {}, [], {}
+    if ALT:
+        # quantities behind the rows that were on record from stage 4QD
+        detail('S50', 'clean strata Q1-Q3 jointly, lnZ(0.5) - lnZ(0), '
+               'shared companion rate',
+               *xs(lambda X, c: X['B']['A'][c][4]), 2, True)
+        detail('S51', 'clean strata, marginal amplitude (the read of '
+               'calcs/stage11b_r1read.py)',
+               *xs(lambda X, c: X['B']['C'][c]['DROP']), 3)
+        for q in range(4):
+            detail(f"S{52 + q}", f"{QN[q]} alone, lnZ(0.5) - lnZ(0)",
+                   *xs(lambda X, c: X['B']['A'][c][q]), 2, True)
+        # per quantity: the ceiling term with the correction off, and the
+        # unrounded values of the four states
+        skeys = [k_ for k_ in DKEYS if k_[0] == 'S' and k_ != 'S49']
+        assert len(skeys) == len(SVAL), (len(skeys), len(SVAL))
+        dev, ndev = 0.0, 0
+        for key, (vt, vw) in zip(skeys, SVAL):
+            d = DET[key]
+            detail('K' + key[1:], d['title'], vt[0], vt[1], d['nd'],
+                   d['sign'], store=(KDET, KKEYS))
+            UNR[key] = {c: [vw[j][c] for j in range(4)] for c in RUNS}
+            for c in RUNS:
+                for j in range(4):
+                    ndev += 1
+                    dev = max(dev, abs(vw[j][c] - vt[j][c])
+                              * 10.0 ** d['nd'])
+        detail('K49', DET['S49']['title'],
+               {c: float(pb[c]['w'][0]) for c in RUNS},
+               {c: float(pbx[c]['w'][0]) for c in RUNS}, 3,
+               store=(KDET, KKEYS))
+        UNR['S49'] = {c: [float(p_[c]['w'][0]) for p_ in (pb, pbx, pa, pax)]
+                      for c in RUNS}
+        check("C06 the unrounded values (the readers run a second time "
+              "with their number formats widened to twelve decimals) "
+              "against the digits the readers print, four states, in units "
+              "of the last printed digit (a single value can differ by 0.5, "
+              "a difference of two printed values by 1)",
+              dev <= 1.0 + 1e-6, f"{ndev} values, largest deviation "
+              f"{dev:.3f}")
 
     # --------------------------------------------------------- the rows
     def lst(X, fn):
@@ -1244,11 +1607,51 @@ def main():
 
     def row(pid, line, printed, fn, pair, keys, note='', fn_cor=None):
         rep, cor = fn(pair[0]), (fn_cor or fn)(pair[1])
-        ROWS.append(dict(id=pid, line=line, printed=printed, rep=rep,
-                         cor=cor, keys=keys, note=note, ok=(rep == printed)))
+        r = dict(id=pid, line=line, printed=printed, rep=rep,
+                 cor=cor, keys=keys, note=note, ok=(rep == printed))
+        if ALT and pair is not MX:
+            # a row that rests on the strata tables: the columns of the
+            # tag. Correction off and the route of the paper as above;
+            # the corrected value rounded once from the unrounded one,
+            # and the unrounded one beside it
+            off, on, onu = ((XBx, XAx, XAxu) if pair is SX else
+                            ((mb, XBx), (ma, XAx), (ma, XAxu)))
+            r['off_x'], r['two_x'] = fn(off), fn(on)
+            try:
+                MODE[0] = 'once'
+                r['cor_x'] = fn(onu)
+                MODE[0] = 'raw'
+                r['raw_x'] = fn(onu)
+            finally:
+                MODE[0] = 'paper'
+        ROWS.append(r)
+
+    def f_p02(X):
+        return prange(lst(X, lambda X, c: X['B']['C'][c]['DROP']), 3, 2)
+
+    def f_p03(X):
+        return absr(lst(X, lambda X, c: X['B']['A'][c][4]), 2, 0)
+
+    def weakest(X):
+        return max((X['B']['A'][c][q], c, q) for c in RUNS for q in range(3))
+
+    def f_p45(X):
+        v, c, q = weakest(X)
+        return (f"{hup(-v, 2, 1)} ({cn(c)}, {QN[q]})" if v < 0 else
+                f"NOT NEGATIVE: {v:+.2f} ({cn(c)}, {QN[q]})")
 
     SX, MX = (XB, XA), (mb, ma)
     lad10 = ['S02', 'S08']
+    if ALT:
+        row('P02', 'L11', '0.00-0.04', f_p02, SX, ['S51'],
+            'abstract: the marginal amplitude of the clean strata; on '
+            'record from stage 4QD at 1.4142; inherited by P41 (L147), P54 '
+            '(L164), P60 (L175), P66 (L188), P90 (L284)')
+        row('P03', 'L11', '13-34', f_p03, SX, ['S50'],
+            'abstract: the exclusion of amplitude 0.5 on the clean strata; '
+            'on record from stage 4QD at 1.4142; inherited by P10 (L21), '
+            'P43 (L147), P54 (L164), P60 (L175), P66 (L188), P85 (L264), '
+            'P90 (L284)')
     row('P04', 'L11', '2.6-20', lambda X: f_lad(X, '0.10', 1, 0), SX, ['S02'],
         'abstract; as P44')
     row('P09', 'L11', '3 of 4; 16 of 16 per-quartile means between 2 and 3 '
@@ -1303,6 +1706,12 @@ def main():
     row('P44', 'L147', '2.6-20 at 0.10; 21-44 at 0.20; 35-67 at 0.35; no '
         'companions: amplitude 0.84-1.10', f_p44, SX,
         ['S02', 'S03', 'S04', 'S07'])
+    if ALT:
+        row('P45', 'L147', '1.1 (BE 31, Q1)', f_p45, SX,
+            ['S52', 'S53', 'S54'],
+            'the weakest clean stratum: the smallest exclusion of '
+            'amplitude 0.5 among Q1 to Q3 over the four cells, with its '
+            'cell and quartile; on record from stage 4QD at 1.4142')
     row('P46', 'L147', '16 of 16 per-quartile means between 2 and 3 '
         '(2.45-2.98)', f_fpm23, SX, ['S27', 'S28', 'S29', 'S30'], 'as P22')
     row('P47', 'L153-156', 'Q1 0.05-0.21; Q2 0.02-0.12; Q3 0.11-0.21; Q4 '
@@ -1327,6 +1736,10 @@ def main():
         'Table 4, row 1; as P38')
     row('P57', 'L172', '0.00-0.64; +0.0 to +6.7', f_ext57, MX,
         ['F01', 'F02'], 'Table 4, row 3; as P37')
+    if ALT:
+        row('P60', 'L175', '0.00-0.04; 13-34',
+            lambda X: f"{f_p02(X)}; {f_p03(X)}", SX, ['S51', 'S50'],
+            'Table 4, row 6; as P02 and P03')
     row('P61', 'L176', '0.00-0.04; 16-34', f_env61, SX, ['S31', 'S32'],
         'Table 4, row 7; as P51')
     row('P62', 'L177', '0.03-0.17; 2.6-20',
@@ -1379,12 +1792,57 @@ def main():
           + ('' if nrep == len(ROWS) else '; not reproduced: ' + ', '.join(
               r['id'] for r in ROWS if not r['ok'])))
     k += 1
-    out("\nROWS (ID | line in the paper | as printed, in plain characters "
-        "| reproduced with the switch off | corrected | the")
-    out("shift set against the difference between the two realizations; "
-        "the keys in brackets point to the per-cell lines")
-    out("of the section DETAIL)")
+    if ALT:
+        out(f"\nTHE CEILING TERM WITH THE CORRECTION OFF: {OLDL} (tables "
+            f"b2id) AGAINST {NEWL} (tables of tag {STRATA}). Measured, not "
+            f"checked: the")
+        out("texts of October hold at the earlier term only, so no read of "
+            "the tag is compared with them as an identity. Row by")
+        out("row: the third and fourth columns of the stratified rows "
+            "below; cell by cell: the section CEILING.")
+        for s_ in CEIL:
+            out(s_)
+        for a_, b_, la, lb in OWN9:
+            out(f"  the fit's own lines of gates and labels, {a_} -> {b_}: "
+                + (" / ".join(la) if la else "none found") + " -> "
+                + ("the file does not exist" if lb is None
+                   else " / ".join(lb) if lb else "none found"))
+        out(f"\nROWS (ID | line in the paper | as printed, in plain "
+            f"characters | then, for a row that rests on the strata tables,")
+        out(f"five columns: {OLDL} with the correction off [reproduced or "
+            f"not] | {NEWL} with the correction off | {OLDL} corrected |")
+        out(f"{NEWL} corrected, THE VALUE FOR THE PAPER | the same with "
+            f"unrounded values; for a full-sample row: switch off |")
+        out("corrected, as in data/stage4qe_reads.txt | the shift of the "
+            "correction set against the difference between the two")
+        out(f"realizations, for a stratified row on the tables of tag "
+            f"{STRATA}; the keys in brackets point to the per-cell lines of "
+            f"the")
+        out(f"sections DETAIL, CEILING and UNROUNDED. Rounding: every "
+            f"column but '{NEWL} corrected' follows the route of the paper")
+        out("(the reader's printed digits rounded half up), so that it can "
+            f"be set against the print; '{NEWL} corrected' is the")
+        out("unrounded value rounded half up once; the section ROUNDING "
+            "lists where the two routes differ.)")
+    else:
+        out("\nROWS (ID | line in the paper | as printed, in plain "
+            "characters | reproduced with the switch off | corrected | the")
+        out("shift set against the difference between the two realizations; "
+            "the keys in brackets point to the per-cell lines")
+        out("of the section DETAIL)")
     for r in ROWS:
+        if 'off_x' in r:
+            wh = 'WITHHELD (the printed number is not reproduced)'
+            out(f"{r['id']} | {r['line']} | printed: {r['printed']} | "
+                f"{OLDL}, correction off: {r['rep']} "
+                f"[{'reproduced' if r['ok'] else 'NOT REPRODUCED'}] | "
+                f"{NEWL}, correction off: {r['off_x']} | {OLDL}, corrected: "
+                f"{r['cor'] if r['ok'] else wh} | {NEWL}, corrected: "
+                f"{r['cor_x'] if r['ok'] else wh} | unrounded ({NEWL}, "
+                f"corrected): {r['raw_x'] if r['ok'] else wh} | "
+                f"{spread_of(r['keys'])}"
+                + (f" | {r['note']}" if r['note'] else ''))
+            continue
         out(f"{r['id']} | {r['line']} | printed: {r['printed']} | switch "
             f"off: {r['rep']} "
             f"[{'reproduced' if r['ok'] else 'NOT REPRODUCED'}] | corrected:"
@@ -1392,11 +1850,107 @@ def main():
             f" | {spread_of(r['keys'])}"
             + (f" | {r['note']}" if r['note'] else ''))
 
+    if ALT:
+        out(f"\nROUNDING. Stratified rows whose value for the paper "
+            f"({NEWL}, corrected; the unrounded value rounded once) differs "
+            f"from")
+        out("what the route of the paper would give (the reader's printed "
+            "digits rounded half up):")
+        fl = [r for r in ROWS if 'off_x' in r and r['ok']
+              and r['cor_x'] != r['two_x']]
+        for r in fl:
+            out(f"  {r['id']}: rounded once: {r['cor_x']} | by the route of "
+                f"the paper: {r['two_x']}")
+        if not fl:
+            out("  none")
+
+        # ---- statements whose wording could be touched
+        def per_cell(fn):
+            return ", ".join(fn(c) for c in RUNS)
+
+        def lab11b(X):
+            hit = [l for l in X['text']['b'] if l.startswith('  B1 MAP CELL:')]
+            return hit[0].strip().split(' -- ')[0] if len(hit) == 1 \
+                else 'LINE NOT FOUND'
+
+        def by_q(X, key, nd):
+            return "; ".join(
+                f"{QN[q]} " + "/".join(f"{X[key][c][q][1 if key == 'E2' else 0]:.{nd}f}"
+                                       for c in RUNS) for q in range(4))
+
+        STM = [
+            ("clean strata, amplitude node with the largest posterior, per "
+             "cell (Figure 3a, P65)",
+             lambda X, p: per_cell(lambda c: re.search(
+                 r"peak a = ([\d.]+)", p[c]['line']).group(1))),
+            ("clean strata, cells in which amplitude 0.5 is disfavoured "
+             "(lnZ(0.5) - lnZ(0) negative; P03)",
+             lambda X, p: f"{sum(X['B']['A'][c][4] < 0 for c in RUNS)} of 4"),
+            ("clean strata one by one, the reader's own label "
+             "(calcs/stage11b_r1read.py, block R1-A; its bar is -5 in every "
+             "stratum and cell)", lambda X, p: lab11b(X)),
+            ("the weakest clean stratum, its cell and quartile (P45)",
+             lambda X, p: f"{cn(weakest(X)[1])}, {QN[weakest(X)[2]]}"),
+            ("all strata, shared and independent rates, 'negative in every "
+             "family, realization and convention' (P42)",
+             lambda X, p: f_p42(X).split('; ')[-1]),
+            ("ladder over the companion nodes, cells with a negative "
+             "lnZ(0.5) - lnZ(0) at 0.10 / 0.20 / 0.35 and with a positive "
+             "one without companions (P44, P62 to P64)",
+             lambda X, p: " / ".join(
+                 str(sum(X['H'][c][nd_][0] < 0 for c in RUNS))
+                 for nd_ in ('0.10', '0.20', '0.35')) + " of 4, and "
+             + f"{sum(X['H'][c]['0.00'][0] > 0 for c in RUNS)} of 4"),
+            ("per-quartile means of the noise factor between 2 and 3, 'two "
+             "to three times formal' (P09, P46, P83, P85, P87)",
+             lambda X, p: f_fpm23(X).split(' per-quartile')[0]),
+            ("width node with the largest posterior, per quartile over the "
+             "four cells (P17, P48)", lambda X, p: by_q(X, 'E2', 1)),
+            ("companion node with the largest profile likelihood, per "
+             "quartile over the four cells (P52, P54, P88)",
+             lambda X, p: by_q(X, 'F1', 2)),
+            ("all-strata amplitude 'stays below 0.16' under the three "
+             "conventions (P53)",
+             lambda X, p: f_p53(X).split('below 0.16: ')[1]),
+            ("clean strata under the envelope, cells in which amplitude 0.5 "
+             "is disfavoured (P51, P61)",
+             lambda X, p: f"{sum(X['E4'][c]['env'][2] < 0 for c in RUNS)} "
+                          f"of 4"),
+        ]
+        out(f"\nSTATEMENTS whose wording could be touched (labels, leading "
+            f"nodes, the thresholds the paper states), in the four states.")
+        out(f"'The print' is the state of draft 0.21 ({OLDL}, correction "
+            f"off); 'the value for the paper' is {NEWL}, corrected.")
+        st4 = ((XB, pb), (XBx, pbx), (XA, pa), (XAx, pax))
+        nst = 0
+        for lab, fn in STM:
+            v = [fn(X, p) for X, p in st4]
+            if len(set(v)) == 1:
+                flag = "the same in all four"
+            else:
+                nst += v[3] != v[0]
+                flag = (f"{NEWL} against {OLDL}: "
+                        f"{'DIFFERS' if v[1] != v[0] else 'same'} with the "
+                        f"correction off, "
+                        f"{'DIFFERS' if v[3] != v[2] else 'same'} corrected; "
+                        f"the print against the value for the paper: "
+                        f"{'DIFFERS' if v[3] != v[0] else 'same'}")
+            out(f"  {lab}: {OLDL} off: {v[0]} | {NEWL} off: {v[1]} | {OLDL} "
+                f"corrected: {v[2]} | {NEWL} corrected: {v[3]} | {flag}")
+        out(f"  {nst} of {len(STM)} statements differ between the print and "
+            f"the value for the paper. The labels of the fits' own texts "
+            f"(calcs/stage9i_finealpha.py, calcs/stage9j_stdext.py) exist "
+            f"with the correction off only and are given above, under THE "
+            f"CEILING TERM.")
+
     HOLD.append([])
     out("\nDETAIL (per cell: switch off -> corrected (shift); the "
         "difference between the realizations 31 and 101 of each")
     out("family, switch off -> corrected; the cells whose shift is larger "
         "than that difference with the switch off)")
+    if ALT:
+        out(f"(keys S: on the strata tables of tag {STRATA}, ceiling term "
+            f"{NEWL}; keys F: full sample, as in data/stage4qe_reads.txt)")
     for key in DKEYS:
         out(DET[key]['line'])
     out("anchor scan (reader A), largest change of the two-realization "
@@ -1424,8 +1978,13 @@ def main():
     out("clean-strata posterior over the amplitude nodes 0 to 1.2 (Figure "
         "3a), corrected:")
     for c in RUNS:
-        out(f"  [{cn(c)}] " + "/".join(f"{x:.3f}" for x in pa[c]['w'])
-            + f" | {pb[c]['line']} -> {pa[c]['line']}")
+        out(f"  [{cn(c)}] " + "/".join(f"{x:.3f}" for x in pas[c]['w'])
+            + f" | {pbs[c]['line']} -> {pas[c]['line']}")
+    if ALT:
+        out(f"the same at {OLDL} (tables b2id), corrected:")
+        for c in RUNS:
+            out(f"  [{cn(c)}] " + "/".join(f"{x:.3f}" for x in pa[c]['w'])
+                + f" | {pb[c]['line']} -> {pa[c]['line']}")
 
     out("\nCELL VALUES THAT MOVE BY MORE THAN THE DIFFERENCE BETWEEN THE "
         "TWO REALIZATIONS OF THEIR FAMILY")
@@ -1438,6 +1997,30 @@ def main():
                 f"{d['sh'][c]:+.{d['nd']}f} against "
                 f"{d['sp0'][c[0]]:.{d['nd']}f}")
     out(f"  {nfl} of {4*len(DKEYS)} cell values in {len(DKEYS)} quantities")
+    if ALT:
+        out(f"\nCEILING (strata quantities per cell with the correction "
+            f"off: {OLDL} -> {NEWL} (shift); the difference between the")
+        out(f"realizations 31 and 101 of each family, {OLDL} -> {NEWL}; the "
+            f"cells whose shift is larger than that difference at {OLDL}.")
+        out("Key Knn is the quantity of key Snn of the section DETAIL.)")
+        for key in KKEYS:
+            out(KDET[key]['line'])
+        nk = sum(len(KDET[k_]['ex']) for k_ in KKEYS)
+        out(f"  {nk} of {4*len(KKEYS)} cell values in {len(KKEYS)} "
+            f"quantities move by more than the difference between the two "
+            f"realizations of their family")
+        out(f"\nUNROUNDED (strata quantities per cell: {OLDL} with the "
+            f"correction off | {NEWL} with the correction off | {OLDL} "
+            f"corrected |")
+        out(f"{NEWL} corrected; three digits more than the reader prints. "
+            f"Key Unn is the quantity of key Snn.)")
+        for key in [k_ for k_ in DKEYS if k_[0] == 'S']:
+            d = DET[key]
+            n3 = d['nd'] + 3
+            out(f"U{key[1:]} {d['title']}: " + "; ".join(
+                f"{cn(c)} " + " | ".join(
+                    (f"{v:+.{n3}f}" if d['sign'] else f"{v:.{n3}f}")
+                    for v in UNR[key][c]) for c in RUNS))
     held = HOLD.pop()
 
     # ------------------------------------------------- model-side rows
@@ -1523,11 +2106,48 @@ def main():
     out("  6 the model's selection step is unchanged (the stored cell "
         "log-probabilities are those of the fits on record); the strata "
         "tables keep the eccentricity cell they were built at.")
+    if ALT:
+        out(f"  7 no read of tag {STRATA} is compared with a text of "
+            f"October as an identity: those texts hold at the ceiling term "
+            f"{OLDL} only. The line 'G11H-1 regression' of "
+            f"calcs/stage11h_fcompladder.py therefore reads FAIL on the "
+            f"tables of the tag with the correction off as well, and the "
+            f"lines of the readers that quote a stored string do not "
+            f"apply.")
+        out(f"  8 the cell log-probabilities of tag {STRATA} are those of a "
+            f"fit run with the switch T3_ROT unset; the corrected strata "
+            f"tables are those cell log-probabilities times the corrected "
+            f"pairs, as for the tables b2id (item 6).")
     for s_ in held:
         out(s_)
 
     # -------------------------------------------------- the texts
-    out("\nTHE READERS' OWN TEXT ON THE CORRECTED TABLES")
+    if ALT:
+        XA = XAx                 # the strata texts printed below
+        out(f"\nTHE STRATA READERS' OWN TEXT ON THE TABLES OF TAG {STRATA} "
+            f"WITH THE CORRECTION OFF (ceiling term {NEWL}; exists in no "
+            f"stored file)")
+        out("--- calcs/stage11b_r1read.py (new values only)")
+        for l in XBx['text']['b']:
+            out("  " + l)
+        out("--- calcs/stage11e_paperreads.py, blocks E2, E4, E3")
+        i2 = next(i for i, l in enumerate(XBx['text']['e'])
+                  if l.startswith('E2'))
+        for l in XBx['text']['e'][i2:]:
+            out("  " + l)
+        out("--- calcs/stage11f_stratacomp.py")
+        for l in XBx['text']['f'][1:]:
+            out("  " + l)
+        out("--- calcs/stage11h_fcompladder.py, part (b)")
+        ib = next(i for i, l in enumerate(XBx['text']['h'])
+                  if l.startswith('(b) STRATIFIED TABLES'))
+        ie = next(i for i, l in enumerate(XBx['text']['h'])
+                  if l.startswith('READING:'))
+        for l in XBx['text']['h'][ib:ie]:
+            out("  " + l)
+    out("\nTHE READERS' OWN TEXT ON THE CORRECTED TABLES"
+        + (f" (strata readers: tables of tag {STRATA}, ceiling term {NEWL})"
+           if ALT else ''))
     out("--- calcs/stage11b_r1read.py (new values only)")
     for l in XA['text']['b']:
         out("  " + l)
@@ -1563,4 +2183,7 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    if len(sys.argv) == 5 and sys.argv[1] == '--leg':
+        leg_child(*sys.argv[2:])
+    else:
+        main()

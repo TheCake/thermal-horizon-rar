@@ -1,11 +1,11 @@
 STAGE 4QE, the reads: the numbers of Paper 1 read from stored cell log-probabilities, on velocities with the axis
-turn removed. Run 2026-12-14 20:16:18 UTC. EDR3 catalogue only, no DR4 table, no new fit.
+turn removed. Run 2026-12-14 21:14:10 UTC. EDR3 catalogue only, no DR4 table, no new fit.
 Tables = histogram of the pairs x stored cell log-probabilities, rebuilt by the legs of
 calcs/stage4qd_edr3_refit.py (rebuild_tables of calcs/dr4_t3_read.py, pairs from calcs/dr4_t3_loader.py), with
 the switch T3_ROT unset ("switch off") and set to 1 ("corrected"): strata tables b2id, full-sample cube a2c
 (leakage rule; the cube behind Paper 1), and for one check the cube a2id (the cube the strata tables took their
 eccentricity cell from).
-Readers, executed from their source (sha256 of the file): stage12a_kernel_read.py da8fc5c5271a5e09, stage7jz_read.py 26b0246a8b26b835, stage7jz5_eread.py 0c7db08b38db569c, paper1_figures.py 3169624dbff3d514, stage11e_paperreads.py 38fd0472584a82b0, stage11b_r1read.py ea15be6ace110731, stage11f_stratacomp.py 90b1a8fc5938f853, stage11h_fcompladder.py e405c3897ceedfed, stage7ka_median.py b36068ea5f7ce235, stage9i_finealpha.py 8e55b92630d5f600
+Readers, executed from their source (sha256 of the file): stage12a_kernel_read.py da8fc5c5271a5e09, stage7jz_read.py 26b0246a8b26b835, stage7jz5_eread.py 0c7db08b38db569c, paper1_figures.py 6485ed3069966c2b, stage11e_paperreads.py 38fd0472584a82b0, stage11b_r1read.py ea15be6ace110731, stage11f_stratacomp.py 90b1a8fc5938f853, stage11h_fcompladder.py e405c3897ceedfed, stage7ka_median.py b36068ea5f7ce235, stage9i_finealpha.py 8e55b92630d5f600
 Tables and pairs through: stage4qd_edr3_refit.py daebdf7e475c6676, dr4_t3_read.py f62d6cecd2c4cfc9, dr4_t3_loader.py 246be4908f178934
 Cells: simple 31, simple 101, BE 31, BE 101 (the paper's simple and occupation families; two population
 realizations each).
@@ -498,5 +498,5 @@ THE READERS' OWN TEXT ON THE CORRECTED TABLES
   
   ==> 12A VERDICT: OUTSIDE  [B1 FAIL; B2 pass; B3 FAIL; B4 FAIL; B5 pass]
 
-runtime 57 s
+runtime 59 s
 identity checks: 26 of 26 PASS

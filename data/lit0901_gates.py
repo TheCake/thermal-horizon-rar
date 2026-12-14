@@ -77,7 +77,13 @@ gate("G5", "Rostami, Rezazadeh & Rostampour" in P3 and "arXiv:2511.05632" in P3
 # unstarred).
 # G6 baseline advanced again 2026-12-14 (P2 0.15: correction #26, section 8;
 # the 0.14 line persists unstarred; P1/P3 heads unchanged).
-gate("G6", "*Draft 0.21 (2026-12-03)" in P1 and "Draft 0.20 (2026-12-02)" in P1
+# G6 baseline advanced again 2026-12-14 (P1 0.22 / P2 0.16: correction #27,
+# the pair velocities recomputed with the turn of the east/north axes
+# between the two stars removed; Paper 2 follows in the numbers it quotes
+# from Paper 1, its head reading "Draft 0.16 (2026-12-14, same day)"; the
+# 0.21 and 0.15 lines persist unstarred; P3 head unchanged).
+gate("G6", "*Draft 0.22 (2026-12-14)" in P1 and "*Draft 0.21 (" not in P1
+     and "Draft 0.21 (2026-12-03)" in P1 and "Draft 0.20 (2026-12-02)" in P1
      and "Draft 0.19 (2026-10-30)" in P1
      and "Draft 0.18 (2026-10-18)" in P1
      and "Draft 0.17 (2026-09-29" in P1 and "Draft 0.16 (2026-09-29" in P1
@@ -86,7 +92,8 @@ gate("G6", "*Draft 0.21 (2026-12-03)" in P1 and "Draft 0.20 (2026-12-02)" in P1
      and "Draft 0.13 (2026-09-18)" in P1
      and "Draft 0.12 (2026-09-04)" in P1
      and "Draft 0.9 (2026-09-01)" in P1
-     and "*Draft 0.15 (2026-12-14)" in P2 and "Draft 0.14 (2026-12-03)" in P2
+     and "*Draft 0.16 (2026-12-14" in P2 and "*Draft 0.15 (" not in P2
+     and "Draft 0.15 (2026-12-14)" in P2 and "Draft 0.14 (2026-12-03)" in P2
      and "Draft 0.13 (2026-12-02)" in P2
      and "Draft 0.12 (2026-10-30)" in P2
      and "Draft 0.11 (2026-09-18)" in P2

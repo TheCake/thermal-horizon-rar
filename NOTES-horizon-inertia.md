@@ -18438,3 +18438,29 @@ Scripts and outputs: calcs/stage4qb_rotation.py, calcs/stage4qc_geometry.py, cal
 calcs/stage4qe_modelfree.py, calcs/stage4qe_reads.py, calcs/stage4qe_second.py, calcs/stage4qe_extra.py,
 calcs/stage4qe_queue.sh, calcs/stage4qe_gpu_reads.py, calcs/stage4qe_7ka_ceiling.py,
 calcs/stage4qe_figures.py, each with its output under data/. Paper 1 draft 0.22 carries the correction.
+
+**Addition, the same night: the stratified fits and the ceiling term.** Found while checking a sentence of
+the new draft ("the present model, with which the fits of the paper were made"): the stratified tables behind
+the limit (stages 9I and 9J, committed in 1c74ab3 on 2026-10-10) had been made with the noise term of the
+selection ceiling at 1.4142. Amendment A8 of PREREG-FIX2223.md changed the term to 2.0 the next evening
+(662e4af) and ruled "NO re-verdict"; the full-sample cubes were rebuilt with 2.0, the stratified tables never
+were. The identity runs of 2026-12-07 had reproduced them only with 1.4142 put back (calcs/dr4_t3_cs1414.py),
+and that was not carried into the plan for the paper. RETRACTED: my statement of this evening that every fit
+of the paper used 2.0, which was the reason I gave for taking the present model for the median; the decision
+stands, the reason was wrong for the stratified fits. Refit with 2.0 (calcs/stage4qe_strata_c20.sh, 2 h 29 min
+on the GPU) and read on corrected velocities (data/stage4qe_reads_c20.txt, 32 checks pass). Print of draft
+0.21 -> term 2.0 on the velocities as they were -> term 2.0 on corrected velocities: clean-strata amplitude
+0.00-0.04 -> 0.00-0.05 -> 0.00-0.01; exclusion of amplitude 0.5 over the measured companion prior 13-34 ->
+11-33 -> 12-31 units; at the converted rate 2.6-20 -> 2.9-20 -> 4.5-18; under the error envelope 16-34 ->
+15-32 -> 14-29; all-strata amplitude, largest value 0.154 -> 0.150 -> 0.182. The limit stands; against the
+print the pooled exclusion is smaller in all four cells, by 0.5 to 3.7 units. One number changes with the
+refit alone: the power test of the fine scan (0.3 injected into a synthetic clean-strata sky) passes in three
+cells of four where it had passed in four; the fourth (occupation family, realization 101) recovers 0.13
+against a bar of 0.15, and the rule fixed with the test withholds the reading only from two failing cells on. The term
+alone moves the reads by about one unit (the pinned companion nodes by less than 0.9), in line with October's
+estimate of at most 1.5; single table cells differ by up to 6.2. I told the author mid-run, from the first
+cell's 6.2, that October's estimate had failed: that was premature and is corrected in the report. A search of the history (calcs/stage4qe_ceiling_sweep.py) lists what else
+of the corrected model was last written before the change: the census expectations of stage 7K-b (replaced on
+2026-10-30) and the injection fits of 2026-10-11 19:39 (mock and model alike at 1.4142; not repeated).
+Lesson: an identity check that passes only with an old constant put back is a finding about the stored
+output, and belongs in the plan of whatever quotes that output.

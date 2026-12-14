@@ -1,0 +1,78 @@
+PAPER 1 FIGURES - provenance-gated build (0.18)
+4QE switches: T3_ROT = 1; figures to data/stage4qe_figs_c20; GPU used
+catalog: N = 14071 pairs (expect 14071)
+cut ladder (sequential):
+  catalog rows: 1817594
+  chance-alignment R < 0.01: 1148051
+  both parallaxes > 5 mas: 111391
+  parallax S/N > 20 (both): 100432
+  parallax consistency < 3 sigma: 95019
+  separation 200 AU - 50 kAU: 78789
+  main sequence (both, 2.6 < M_G < 14.2): 74502
+  velocity precision < 0.03 km/s: 14071
+G-F1 anchor regression: B(all) = 1.0784 vs 9E printed 1.0779 -> PASS; 68% CI [1.051, 1.102]
+G-F2 census regression: loader band/over = 9/2; CSV = 9/2; record = 9/2 -> PASS
+4QE check: the shared loader (calcs/dr4_t3_loader.py) with T3_ROT unset against the inline block of the figure script: mask, separations, masses, velocities, angles, errors: 14071 pairs; arrays that differ in any value: none -> PASS
+4QE check: the shared loader with T3_ROT=1: the same pairs, separations, masses and errors: 14071 pairs; velocity or angle changed in 14071; largest change of the scaled velocity 1.412 -> PASS
+4QE every line above this one ran on the uncorrected velocities (the switch-off point of this run); from here on the pair velocities are the corrected ones
+4QE check: G-F1 on corrected velocities: the anchor ratio and its 68% interval (the figure script's own draw, seed 11, 2000 resamples) against row P84 of data/stage4qe_modelfree.txt: switch off 1.0784 [1.051, 1.102], corrected 1.0600 [1.038, 1.082]; the record: ('1.0784', '1.0600', '[1.051, 1.102]', '[1.038, 1.082]') -> PASS
+4QE check: G-F2 on corrected velocities: band and overshoot pairs at s >= 6 kAU, then at all separations, from the loader, from the recounted list data/ceiling_pairs_rot.csv and from rows P79 and P76 of data/stage4qe_modelfree.txt: switch off (9, 2, 39, 23), corrected (8, 2, 37, 23); list 8/2; the record: ((9, 2, 39, 23), (8, 2, 37, 23)) -> PASS
+G-F6 stage11g parse (matched census; letter M-LEAN): landed matched = [(4.33, 3.51), (4.16, 3.35)], all-bin = [(30.62, 20.15), (29.31, 19.34)] -> PASS
+parsed 7K-a: forward newton R = [1.01, 1.02]; boosted (alpha>0) R = [1.088, 1.059] (of 4 profiled rows); cell eta=1.05 wr=0.2 fcomp=0.2 fpm=3.0 kw=1.0 sq=0.1
+parsed 7L: data step = (0.985, 0.909, 1.06); newton steps = [1.01, 1.01]; boosted (alpha>0) steps = [1.082, 1.041]
+4QE check: the observed step on the Cookson selection: switch-off value of row P84 of data/stage4qe_modelfree.txt against the value parsed from data/stage7l_step.txt: record (0.985, 0.909, 1.06), stage 7L (0.985, 0.909, 1.06); corrected (0.996, 0.904, 1.055) -> PASS
+parsed 9J dose rows x Q: [[0.149, 0.118, 0.114, 0.679], [0.213, 0.101, 0.164, 0.892], [0.052, 0.022, 0.174, 0.785], [0.096, 0.062, 0.212, 0.864]]
+parsed 9J M-DROP targets: [0.036, 0.027, 0.0, 0.001]
+parsed 9L meter (withdrawn calibrator, audit record): {31: {1: 2.21, 2: 2.17, 3: 2.26, 4: 2.12}, 101: {1: 2.13, 2: 2.27, 3: 2.25, 4: 2.3}}
+4QE Figure 2b: the meter is read from data/stage9l_fpmmeter_rot4qe.txt
+4QE parsed 9L meter on corrected velocities: {31: {1: 2.13, 2: 2.23, 3: 2.3, 4: 2.1}, 101: {1: 2.11, 2: 2.19, 3: 2.29, 4: 2.28}}
+  recomputed M-DROP a_marg [simple 31] = 0.036 (9J printed 0.036)
+  recomputed M-DROP a_marg [BE 31] = 0.027 (9J printed 0.027)
+  recomputed M-DROP a_marg [simple 101] = 0.000 (9J printed 0.000)
+  recomputed M-DROP a_marg [BE 101] = 0.001 (9J printed 0.001)
+G-F3 9J M-DROP lineage (4 values, <=0.002) -> PASS
+4QE check: the legs of calcs/stage4qd_edr3_refit.py on the strata files of tag c20 (stored cell log-probabilities times the pairs of the shared loader) hold the pairs of this script, each in the same quality quartile and separation bin in both legs: 14071 pairs; in another (velocity, angle) cell after the correction: 640, by separation bin [99, 180, 259, 102]; data/stage4qe_reads_c20.txt has (640, [99, 180, 259, 102]) -> PASS
+4QE check: Figures 2a and 3a: the strata tables of tag c20 rebuilt with the switch unset against the stored tables of the tag, largest |difference| in lnL; amplitude nodes and companion prior as in the tables the figure script reads: 1.091e-11 (mark 1e-09); nodes and prior equal: True; measured, not checked: the tables of the tag against the tables the figure script reads (data/stage9i_tables_*, data/stage9j_tables_*, ceiling term 1.4142) differ by up to 6.24; with the switch set the tables of the tag move by up to 16.75 -> PASS
+4QE check: Figure 2a, the route (per-quartile read of calcs/stage11b_r1read.py on the tables of tag c20 rebuilt with the switch unset) against the 16 amplitudes the figure script's own lines parse from data/stage9j_stdext_t3c20.txt, the text the run of the tag wrote: values that differ: 0 of 16; measured, not checked: 13 of 16 differ from the amplitudes of the committed figure (data/stage9j_stdext.txt, ceiling term 1.4142) -> PASS
+4QE check: Figure 3a, the route (the figure script's combiner on the tables of tag c20 rebuilt with the switch unset) against its posterior on the stored tables of the tag, largest |difference| of a posterior weight: 5.377e-12 (mark 1e-09) -> PASS
+4QE check: G-F3 with the switch unset on the tables of tag c20: marginal amplitude of the clean strata against the value the run of the tag printed (4 values, <= 0.002): the run printed [0.049, 0.026, 0.0, 0.001] -> PASS
+4QE check: Figure 3a on the corrected tables: the figure script's combiner against the combiner of calcs/stage11b_r1read.py (post9j of calcs/stage4qe_reads.py), weights and amplitude nodes: largest |difference| 2.220e-16 (mark 1e-09) -> PASS
+4QE check: G-F3 on the corrected tables: marginal amplitude of the clean strata against the value the stage 11b reader prints (4 values, <= 0.002): the reader prints simple 31 0.006; BE 31 0.002; simple 101 0.000; BE 101 0.008 -> PASS
+4QE check: Figures 2a and 3a against the detail lines S15 to S18 and S49 of data/stage4qe_reads_c20.txt (per-quartile amplitudes and the posterior share of zero amplitude on the tables of tag c20, before and after): 40 of 40 numbers equal to the printed digits -> PASS
+4QE Figures 2a and 3a are drawn from the strata tables of tag c20: the stratified fits with the noise term of the model's selection ceiling at 2.0 sigma, as the full-sample fits have it. The committed figure was drawn from tables made at 1.4142. In the sections of Figures 2 and 3, 'switch off -> corrected' therefore holds two steps for these panels; the next two notes give them apart.
+4QE Figure 2a, amplitude per quartile Q1 to Q4, committed figure (1.4142, switch off) -> 2.0, switch off -> 2.0, corrected: [simple 31] [0.149, 0.118, 0.114, 0.679] -> [0.149, 0.116, 0.12, 0.675] -> [0.099, 0.168, 0.064, 0.709]; [BE 31] [0.213, 0.101, 0.164, 0.892] -> [0.198, 0.103, 0.162, 0.883] -> [0.25, 0.164, 0.09, 0.62]; [simple 101] [0.052, 0.022, 0.174, 0.785] -> [0.052, 0.024, 0.174, 0.738] -> [0.08, 0.018, 0.147, 0.701]; [BE 101] [0.096, 0.062, 0.212, 0.864] -> [0.097, 0.076, 0.204, 0.867] -> [0.148, 0.042, 0.148, 0.815]
+4QE Figure 3a, posterior share of zero amplitude on the clean strata, committed figure (1.4142, switch off) -> 2.0, switch off -> 2.0, corrected: [simple 31] 0.662 -> 0.569 -> 0.971; [BE 31] 0.733 -> 0.739 -> 0.989; [simple 101] 0.998 -> 0.999 -> 0.999; [BE 101] 0.993 -> 0.995 -> 0.921
+operative fcomp-pinned table (CS = 2.0 cubes): [simple 31] 0.10:0.82/+30.2 0.20:0.00/+0.0 0.35:0.00/+0.0 D2(0.35)=+36.6; [BE 31] 0.10:0.85/+30.4 0.20:0.27/+0.4 0.35:0.00/+0.0 D2(0.35)=+37.1; [simple 101] 0.10:0.91/+31.9 0.20:0.44/+3.1 0.35:0.00/+0.0 D2(0.35)=+30.9; [BE 101] 0.10:0.70/+27.1 0.20:0.51/+7.7 0.35:0.00/+0.0 D2(0.35)=+35.6
+G-F4 fcomp-pinned vs round-54 comparator within the A8-sanctioned rebuild band (12 cells + D2, a<=0.05, dN<=1.5) -> PASS
+4QE check: Figure 3b, the route (reader C of calcs/stage12a_kernel_read.py, which runs the figure script's own pinned-fraction lines) on the stored cubes against the table computed in this run: 12 pinned cells and 4 differences equal in every value -> PASS
+4QE check: queue run, simple 31: its switch-off cube and velocity-only twin against the stored older-rule cube and twin: equal in every bit -> PASS
+4QE check: queue run, simple 101: its switch-off cube and velocity-only twin against the stored older-rule cube and twin: equal in every bit -> PASS
+4QE check: queue run, BE 31: its switch-off cube and velocity-only twin against the stored older-rule cube and twin: equal in every bit -> PASS
+4QE check: queue run, BE 101: its switch-off cube and velocity-only twin against the stored older-rule cube and twin: equal in every bit -> PASS
+4QE check: Figure 3b, the same reader on the switch-off cubes of the queue's run against the table of this run: equal in every value -> PASS
+4QE Figure 3b on corrected velocities (amplitude / lnL gain at pinned 0.10, 0.20, 0.35): [simple 31] 0.74/+22.3 0.00/+0.0 0.00/+0.0; [BE 31] 0.85/+26.8 0.00/+0.0 0.00/+0.0; [simple 101] 0.81/+25.6 0.30/+0.6 0.00/+0.0; [BE 101] 0.76/+21.2 0.76/+1.8 0.00/+0.0; before: [simple 31] 0.82/+30.2 0.00/+0.0 0.00/+0.0; [BE 31] 0.85/+30.4 0.27/+0.4 0.00/+0.0; [simple 101] 0.91/+31.9 0.44/+3.1 0.00/+0.0; [BE 101] 0.70/+27.1 0.51/+7.7 0.00/+0.0
+4QE Figure 3b, the label 'alpha = 0 exactly' at 0.35: largest pinned amplitude there 0.000 -> the label holds
+parsed 7J-g: corrected = data/stage7jg_read.txt (16 rows); pre-correction = git archive @ 31ebe38b6 (16 rows)
+G-F5 phantom structure: archived vt-minus-2D (sq0 mean) = +0.285 (phantom, bar >= +0.15); corrected = -0.042 (agreement, bar |.| <= 0.10) -> PASS
+4QE check: Figure 4, the route (calcs/stage7jg_read.py from its source on the fpm <= 2.4 part of the stored older-rule cubes and their velocity-only twins) against data/stage7jg_read.txt: 52 lines, all equal -> PASS
+4QE check: Figure 4, the same reader on the switch-off cubes of the queue's run against data/stage7jg_read.txt: all lines equal -> PASS
+4QE Figure 4 on corrected velocities, the rows drawn: [simple 31 2D sq0] a_marg=0.47 dN=+10.5; [simple 31 vt sq0] a_marg=0.56 dN=+17.0; [simple 101 2D sq0] a_marg=0.77 dN=+9.9; [simple 101 vt sq0] a_marg=0.63 dN=+20.2; [BE 31 2D sq0] a_marg=0.64 dN=+8.9; [BE 31 vt sq0] a_marg=0.64 dN=+16.0; [BE 101 2D sq0] a_marg=0.83 dN=+15.9; [BE 101 vt sq0] a_marg=0.70 dN=+18.4
+4QE Figure 4 on corrected velocities: velocity-only minus joint (sq0 mean) = -0.045; the bar of G-F5 for agreement (|.| <= 0.10) holds (reported, not a gate)
+4QE check: the cells of the model side by the scripts' own lines on the stored older-rule cubes against the stored texts (7K-a: Newton-best and best cell per family; 7L: the same cells; 11G: Newton-best cell; 11G: cells of its boosted rows): 6 of 6, 6 of 6, 2 of 2 and 20 of 20 cell lines found -> PASS
+4QE check: the same lines on the switch-off cubes of the queue's run return the cells of the stored cubes: 6 and 20 cells -> PASS
+4QE cells of 7K-a and 7L on the corrected older-rule cubes: 3 of 6 move: realization 31 prof-BE: prof-BE      alpha=0.5 eta=1.05 wr=0.2 fcomp=0.2 fpm=3.0 kw=1.0 sq=0.1 -> prof-BE      alpha=0.0 eta=1.05 wr=0.2 fcomp=0.2 fpm=3.0 kw=1.0 sq=0.1; realization 101 prof-simple: prof-simple  alpha=0.5 eta=1.05 wr=0.2 fcomp=0.2 fpm=2.1 kw=1.0 sq=0.1 -> prof-simple  alpha=0.5 eta=1.05 wr=0.2 fcomp=0.2 fpm=2.4 kw=1.0 sq=0.1; realization 101 prof-BE: prof-BE      alpha=0.5 eta=1.05 wr=0.2 fcomp=0.2 fpm=3.0 kw=1.0 sq=0.1 -> prof-BE      alpha=1.0 eta=1.05 wr=0.2 fcomp=0.2 fpm=2.1 kw=1.4 sq=0.1
+4QE cells of the boosted rows of 11G that Figure 5 prints (amplitude 0.5 at companion fractions 0.10 and 0.35): 3 of 8 move: realization 31 BE     pinned a=0.5 fc=0.35   (a=0.5, fc=0.35, fpm=1.8, kw=0.7, sq=0.0) -> BE     pinned a=0.5 fc=0.35   (a=0.5, fc=0.35, fpm=2.1, kw=0.7, sq=0.0) (cell index (1, 0, 1, 3, 0, 0, 2, 0, 0) -> (1, 0, 1, 3, 0, 0, 3, 0, 0)); realization 101 simple pinned a=0.5 fc=0.35   (a=0.5, fc=0.35, fpm=1.2, kw=0.7, sq=0.1) -> simple pinned a=0.5 fc=0.35   (a=0.5, fc=0.35, fpm=1.2, kw=0.7, sq=0.0) (cell index (1, 0, 1, 3, 0, 0, 0, 0, 1) -> (1, 0, 1, 3, 0, 0, 0, 0, 0)); realization 101 BE     pinned a=0.5 fc=0.35   (a=0.5, fc=0.35, fpm=2.1, kw=0.7, sq=0.0) -> BE     pinned a=0.5 fc=0.35   (a=0.5, fc=0.35, fpm=1.2, kw=0.7, sq=0.1) (cell index (1, 0, 1, 3, 0, 0, 3, 0, 0) -> (1, 0, 1, 3, 0, 0, 0, 0, 1))
+fig2 written (panel b re-annotated as the Section 4.1 audit record)
+fig3 written (panel b = the fcomp-pinned trade)
+4QE check: Figure 5, inset: the Poisson tail of the observed band count at the stored expectations: with nine observed the route gives 0.027-0.033 (the label of draft 0.21: 0.027-0.033); with 8 observed 0.061-0.073 (row P75 of data/stage4qe_modelfree.txt: 0.061-0.073); overshoot pairs 2 -> 2, so the stored tail for two or fewer is kept -> PASS
+4QE check: Figure 5, inset: the unrounded expectations of the 4QE lines of the stage 11G text, printed with two decimals, against the two-decimal values of the same text that the figure script parses (fitted Newton cell at s >= 6 kAU and at all separations, both realizations): 4.3275 / 3.5072 and 30.6186 / 20.1502 against 4.33 / 3.51 and 30.62 / 20.15; 4.1600 / 3.3457 and 29.3088 / 19.3359 against 4.16 / 3.35 and 29.31 / 19.34 -> PASS
+4QE Figure 5, inset, rounding. The fitted Newton cell is printed rounded once from the unrounded expectations: (4.2-4.3, 3.3-3.5) (from two decimals, as in draft 0.21, it would read (4.2-4.3, 3.4-3.5); DIFFERENT). The other numbers of the inset are left as they were and set against their unrounded values: tail of the band count 0.061-0.073 (from the unrounded expectations 0.061-0.073); tail of the overshoot count 0.320-0.350 (from the unrounded expectations 0.320-0.350); all separations (29-31, 19-20) (rounded once (29-31, 19-20)). The companion ladder and the rows at amplitude 0.5 exist with two decimals only; of their values 4.05, 5.55, 6.65 end in 5, so the first decimal printed for them is not settled by this text
+fig4_census written (Figure 5 of the text; inset = matched-convention expectations from stage11g: fitted Newton cell, the companion ladder, boosted alpha = 0.5, and the retired all-separation line)
+fig5_medians written (Figure 6 of the text; boosted rows pool the alpha > 0 profiled cells only)
+fig6_phantom written (Figure 4 of the text; the before/after window design, archived leg @ 31ebe38b6)
+fig1: building model overlays (GPU, corrected integrator)...
+4QE check: Figure 1, data histograms of this run against the per-pair cells of the corrected leg: pairs per separation bin [9950, 2684, 1223, 214] -> PASS
+  newton overlay done
+  boost overlay done
+fig1 written (overlays at the 7K-a printed cell, realization 31, simple family, corrected window + integrator; ffly = 0.05 disclosed)
+4QE fig1: with T3_ROT=1 the cell of the overlays is the Newton-best cell of the older-rule cube on corrected velocities: eta=1.05 wr=0.2 fcomp=0.2 fpm=3.0 kw=1.0 sq=0.1

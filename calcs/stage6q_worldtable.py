@@ -165,6 +165,15 @@ CHECKS = [
      'data/stage11b_r1read.txt'),
     ('bin-11b-strata', '[simple 101] new shared   -26.58',
      'data/stage11b_r1read.txt'),
+    # 2026-12-14 (correction #27), on data/paper1_figs.txt: these two tokens
+    # are this audit's only reads of the figures' provenance text. They
+    # belong to the older-rule pinned table on the velocities of before the
+    # correction (row bin-fix-fcomptrade, now CO-QUOTED). The provenance of
+    # the corrected figure run (data/stage4qe_figs/paper1_figs.txt) keeps
+    # that table on its own line, unchanged, and prints the corrected one on
+    # a line that begins "4QE Figure 3b"; both tokens were found in it on
+    # 2026-12-14, so nothing here changes when data/paper1_figs.txt is
+    # replaced by the corrected provenance.
     ('bin-fix-fcomptrade', 'operative fcomp-pinned table (CS = 2.0 cubes)',
      'data/paper1_figs.txt'),
     ('bin-fix-fcomptrade', '0.10:0.82/+30.2', 'data/paper1_figs.txt'),

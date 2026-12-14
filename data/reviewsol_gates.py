@@ -89,9 +89,16 @@ gate("G-SOL-6", "requires a choice of horizon, and we use the instantaneous Hubb
 # twenty-six at both sites; Paper 1 is not edited (its draft 0.21 is dated
 # 2026-12-03) and keeps twenty-five, so the gate demands twenty-five in
 # Paper 1 and twenty-six in Paper 2.
-gate("G-SOL-7", "twenty-five are on record" in P1
-     and "The program logged twenty-six corrections" in P2
-     and "Twenty-six corrections logged during the program" in P2
+# advanced 2026-12-14 (correction #27: P1 0.22, the pair velocities
+# recomputed; P2 0.16 follows in the numbers it quotes): both papers carry
+# twenty-seven at all three sites (the earlier counts survive only in the
+# dated entries of Paper 2's draft line).
+gate("G-SOL-7", "twenty-seven are on record" in P1
+     and "The program logged twenty-seven corrections" in P2
+     and "Twenty-seven corrections logged during the program" in P2
+     and "twenty-five are on record" not in P1
+     and "The program logged twenty-six corrections" not in P2
+     and "Twenty-six corrections logged during the program" not in P2
      and "nineteen" not in P1.lower() and "nineteen" not in P2.lower())
 
 # G-SOL-8

@@ -560,7 +560,10 @@ else:
     S4F.waiting_note(ax[1], 'points not drawn:\nwaiting for the older-rule\n'
                      'fits on corrected velocities')
 ax[1].set_xticks(np.arange(3))
+# (with T3_ROT=1 the last node carries the name the text gives it: 0.35
+# is the face-value photometric rate; the measured fraction is 0.29-0.32)
 ax[1].set_xticklabels(['0.10\n(one step below)', '0.20\n(fitted)',
+                       '0.35\n(face-value)' if T3ROT else
                        '0.35\n(measured)'], fontsize=7)
 ax[1].set_xlabel('companion fraction (pinned)')
 ax[1].set_ylabel(r'marginalized $\alpha$ (full sample)')
@@ -605,12 +608,18 @@ def rng3(vals):
 pex = rng3([pe for _, _, pe, _ in nb_m]); pcl = rng3([pc for _, _, _, pc in nb_m])
 b05 = {fv: boost[('simple', 0.5, fv)] + boost[('BE', 0.5, fv)] for fv in (0.1, 0.35)}
 OBS_T, PGE_T, PLE_T = '(9, 2)', 'P(>=9)', 'P(<=2)'
+NEWT_T = pair1(nb_m2)
 if T3ROT:      # the observed counts and the tail that belongs to them
     OBS_T, PGE_T, PLE_T, pex = C4.census_labels(OFF, n_band, n_over, nb_m,
                                                 rng3, pex)
+    # the expectations of the fitted Newton cell rounded once from the
+    # unrounded values in the 4QE lines of the stage 11G text (the two
+    # decimals parsed above would be rounded a second time)
+    NEWT_T = C4.newton_cell(t11g, nb_m, nb_all, lad, b05, NEWT_T, pex, pcl,
+                            rng2(nb_all), n_band, n_over)
 txt = ("expected (band, overshoot) at s >= 6 kAU,\n"
        f"the census's own range; observed {OBS_T}:\n"
-       f"  fitted Newton cell: {pair1(nb_m2)}\n"
+       f"  fitted Newton cell: {NEWT_T}\n"
        f"    {PGE_T} = {pex};  {PLE_T} = {pcl}\n"
        f"  Newton at companion fraction 0.10: {pair1([(a, b) for a, b, _ in lad[0.1]])}\n"
        f"  Newton at 0.35: {pair1([(a, b) for a, b, _ in lad[0.35]])}\n"

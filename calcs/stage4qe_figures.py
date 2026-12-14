@@ -54,6 +54,28 @@ Two things live in this file.
 Without --gpu no GPU is used: the model curves of Figure 1 are left out in
 all three runs and only its data histograms are compared.
 
+Switches of the environment (all unset: this file is as it was, and writes
+data/stage4qe_figs):
+  S4QE_STRATA=c20  the corrected Figures 2a and 3a are drawn from the cell
+      log-probabilities of the strata tables of tag c20 (the stratified
+      fits with the noise term of the model's selection ceiling at 2.0
+      sigma, calcs/stage4qe_strata_c20.sh; the committed tables were made
+      at 1.4142), through the legs of calcs/stage4qe_reads.py under the
+      same switch. The switch-off checks of these two panels are then made
+      against the tables of the tag and against the text the run of the
+      tag wrote itself (data/stage9j_stdext_t3c20.txt); the difference
+      from the committed tables is measured and printed, not checked. The
+      reads are taken from data/stage4qe_reads_c20.txt and everything is
+      written to data/stage4qe_figs_c20 (data/stage4qe_figs is not
+      touched; its reference record is copied if the new folder has none).
+      The reference and switch-off runs do not read the switch.
+  S4QE_REFGIT=1    the committed images of the pixel check are read from
+      the last commit (one read-only "git show HEAD:papers/figs/<file>"
+      per figure) instead of from the working tree, for a run made while
+      papers/figs holds other images.
+  S4QE_FIGS, S4QE_OUT, S4QE_STRATA_DIR   for tests: the output folder, the
+      reads file, the folder that holds the files of the tag.
+
 run from the repo root:
   py -X utf8 calcs/stage4qe_figures.py            (no GPU)
   py -X utf8 calcs/stage4qe_figures.py --gpu      (after the refit queue)
@@ -84,6 +106,17 @@ COMMITTED = 'papers/figs'
 F_PROV = 'data/paper1_figs.txt'
 F_MF = 'data/stage4qe_modelfree.txt'       # the model-free record (E1)
 F_RD = 'data/stage4qe_reads.txt'           # the reads (E2)
+F_RD0 = F_RD                               # the reads of the tables b2id
+# ---- switch S4QE_STRATA (see the docstring; unset: nothing changes) -------
+STRATA = os.environ.get('S4QE_STRATA', '') or 'b2id'
+ALT = STRATA != 'b2id'
+if ALT:
+    OUTDIR = f'data/stage4qe_figs_{STRATA}'
+    F_RD = (os.environ.get('S4QE_OUT')
+            or f'data/stage4qe_reads_{STRATA}.txt').replace('\\', '/')
+if os.environ.get('S4QE_FIGS'):
+    OUTDIR = os.environ['S4QE_FIGS'].replace('\\', '/').rstrip('/')
+REFGIT = os.environ.get('S4QE_REFGIT', '') == '1'
 F_7JG = 'data/stage7jg_read.txt'
 CUBE_ST = 'data/stage7j_{k}_full_photow3_{seed}_{law}.npy'
 CUBE_Q = 'data/stage7j_{k}_full_photow3_t3{tag}_{seed}_{law}.npy'
@@ -137,7 +170,12 @@ REMARKS = {
         "0.10 ('+27 to +32 lnL over Newton' in draft 0.21) and the fixed "
         "label 'alpha = 0 exactly' at 0.35. The first is computed from the "
         "cubes; for the second the corrected run prints whether it still "
-        "holds (notes below).",),
+        "holds (notes below).",
+        "Panel (b), the tick label of the last node: the corrected run "
+        "writes '0.35 (face-value)' where the committed figure has '0.35 "
+        "(measured)'. The text calls 0.35 the face-value photometric rate; "
+        "the measured fraction is 0.29-0.32. With the switch unset the "
+        "label is the committed one."),
     'fig6_phantom': (
         "The left pair (fits under the selection window of before "
         "correction 22, read from the repository's history by the figure "
@@ -154,6 +192,12 @@ REMARKS = {
         "corrected count is computed from the stored expectations as "
         "printed (two decimals), by a route that returns the label of "
         "draft 0.21 when it is given nine.",
+        "The expectations of the fitted Newton cell: the corrected run "
+        "rounds them once from the unrounded values in the 4QE lines of "
+        "the stage 11G text it reads; draft 0.21 printed them from the "
+        "two decimals of that text, which rounds a second time. The other "
+        "numbers of the inset are left as they were; the notes below set "
+        "each against its unrounded value where the text has one.",
         "The inset box covers the upper part of the bars between 1.48 and "
         "1.72 in the committed figure and in the corrected one (the design "
         "is not changed here)."),
@@ -164,6 +208,16 @@ REMARKS = {
         "after queue steps A31 and A101).",
         "No number is printed inside this figure."),
 }
+if ALT:
+    _R = ("of the corrected figure is drawn from the strata tables of tag "
+          f"{STRATA} (the stratified fits with the noise term of the "
+          "model's selection ceiling at its present value; the committed "
+          "figure was drawn from tables made at 1.4142). What changes "
+          "'switch off -> corrected' in this panel is therefore the sum of "
+          "that step and of the correction of the velocities; the notes "
+          "below give the two apart.")
+    REMARKS['fig2_dosecurve'] += ("Panel (a) " + _R,)
+    REMARKS['fig3_priorfamily'] += ("Panel (a) " + _R,)
 # every variable the fitters, the loader or the integrator read from the
 # environment (the list of calcs/stage4qe_queue.sh); none reaches a run
 FITVARS = """FPME WSHAPE FUNCS QLAW ARMTAG ESEC WSRV WSAT LKER LKERF T3MODE
@@ -208,6 +262,11 @@ class Corrected:
         self.R, self.Q, self.E = R, Q, E
         self.S12, _ = E.take12(R, E.Tape())
         self.mf = rtext(F_MF)
+        if not os.path.exists(F_RD):
+            raise SystemExit(
+                f"stage 4QE figures: {F_RD} does not exist; run "
+                + (f"S4QE_STRATA={STRATA} " if ALT else "")
+                + "py -X utf8 calcs/stage4qe_reads.py first")
         self.rd = rtext(F_RD)
         self.src = io.open(os.path.join(HERE, 'paper1_figures.py'),
                            encoding='utf-8').read()
@@ -386,10 +445,14 @@ class Corrected:
         values from the stored files (the switch-off point)"""
         from scipy.special import logsumexp
         E, R, Q, S = self.E, self.R, self.Q, self.S12
+        assert E.ALT == ALT and E.STRATA == STRATA
         with tempfile.TemporaryDirectory(prefix='stage4qe_figs_') as tmp:
-            B = Q.run_leg('off', tmp, 'a2c')
-            A = Q.run_leg('on', tmp, 'a2c')
+            # (E.run_leg is Q.run_leg unless S4QE_STRATA names another tag)
+            B = E.run_leg(Q, 'off', tmp, 'a2c')
+            A = E.run_leg(Q, 'on', tmp, 'a2c')
         os.chdir(ROOT)
+        if ALT:
+            return self.strata_alt(dose, posts, marg13, order4, B, A)
         same = (all(int(x['n']) == len(self.rows)
                     and np.array_equal(x['rows'], self.rows) for x in (A, B))
                 and np.array_equal(A['strat'], B['strat'])
@@ -503,6 +566,254 @@ class Corrected:
                       f"[{l} {s_}] {w_off[(l, s_)][0]:.3f} -> "
                       f"{posts_on[(l, s_)][1][0]:.3f}" for l, s_ in order4))
         return d_on, posts_on, g3c and rec_ok
+
+    def strata_alt(self, dose, posts, marg13, order4, B, A):
+        """strata() under S4QE_STRATA: the same steps on the strata tables
+        of the tag (B, A = its legs). dose, posts = the figure script's
+        values from the committed tables, made at the earlier ceiling term:
+        they are not the switch-off point of the tag (that is the tables of
+        the tag and the text its run wrote) and are set beside the result"""
+        from scipy.special import logsumexp
+        E, R, Q, S = self.E, self.R, self.Q, self.S12
+        new = '2.0' if STRATA == 'c20' else f'tag {STRATA}'
+        same = (all(int(x['n']) == len(self.rows)
+                    and np.array_equal(x['rows'], self.rows) for x in (A, B))
+                and np.array_equal(A['strat'], B['strat'])
+                and np.array_equal(A['sepbin'], B['sepbin']))
+        moved = B['cell'] != A['cell']
+        per = [int(moved[B['sepbin'] == b].sum())
+               for b in range(int(B['sepbin'].max()) + 1)]
+        m = re.search(r"pairs in another \(velocity, angle\) cell after the "
+                      r"correction: (\d+); by separation bin ([\d, ]+);",
+                      self.rd)
+        rec = (int(m.group(1)),
+               [int(x) for x in m.group(2).split(',')]) if m else None
+        self.check("the legs of calcs/stage4qd_edr3_refit.py on the strata "
+                   f"files of tag {STRATA} (stored cell log-probabilities "
+                   "times the pairs of the shared loader) hold the pairs of "
+                   "this script, each in the same quality quartile and "
+                   "separation bin in both legs",
+                   same and rec == (int(moved.sum()), per),
+                   f"{len(self.rows)} pairs; in another (velocity, angle) "
+                   f"cell after the correction: {int(moved.sum())}, by "
+                   f"separation bin {per}; {F_RD} has {rec}")
+        self.cell_on = A['cell']
+        sc = E.strata_cfg(Q.config(R, 'a2c'))['options']['base']['strata']
+        dmax, dceil, grid, w_st = 0.0, 0.0, True, {}
+        for law, seed in RUNS:
+            k = f'{law}_{seed}'
+            ALL0, g0, L0 = R.load_strata(R.STRATA_EDR3, seed, law)
+            ALLx, gx, Lx = R.load_strata(sc, seed, law)
+            dmax = max(dmax, float(np.max(np.abs(B['ALL_' + k] - ALLx))))
+            dceil = max(dceil, float(np.max(np.abs(ALLx - ALL0))))
+            grid = (grid and np.array_equal(Lx, L0) and np.array_equal(gx, g0)
+                    and np.array_equal(B['LNPI_' + k], L0)
+                    and np.array_equal(A['LNPI_' + k], L0)
+                    and np.array_equal(B['gS_' + k], g0)
+                    and np.array_equal(A['gS_' + k], g0))
+            zd = marg13(ALLx, Lx, [0, 1, 2])
+            w_st[(law, seed)] = np.exp(zd - logsumexp(zd))
+        self.check(f"Figures 2a and 3a: the strata tables of tag {STRATA} "
+                   "rebuilt with the switch unset against the stored tables "
+                   "of the tag, largest |difference| in lnL; amplitude nodes "
+                   "and companion prior as in the tables the figure script "
+                   "reads", dmax <= TOL and grid,
+                   f"{dmax:.3e} (mark {TOL:g}); nodes and prior equal: "
+                   f"{grid}; measured, not checked: the tables of the tag "
+                   f"against the tables the figure script reads "
+                   f"(data/stage9i_tables_*, data/stage9j_tables_*, ceiling "
+                   f"term 1.4142) differ by up to {dceil:.2f}; with the "
+                   f"switch set the tables of the tag move by up to "
+                   f"{float(A['dmax']):.2f}")
+        # the text the run of the tag wrote, parsed by the figure script's
+        # own lines
+        f9 = f'{E.SDIR}/stage9j_stdext_t3{STRATA}.txt'
+        if not os.path.exists(f9):
+            self.check(f"Figures 2a and 3a: the text of the run of tag "
+                       f"{STRATA}", False, f"{f9} does not exist")
+            raise SystemExit(f"stage 4QE figures: STOP, {f9} does not exist")
+        ns = dict(openr=rtext, re=re, np=np)
+        exec(self.own("t9j = openr('data/stage9j_stdext.txt')",
+                      'assert len(mdrop_t) == 4',
+                      swap=("'data/stage9j_stdext.txt'", repr(f9))), ns)
+        dose_x, mdrop_x = ns['dose'], ns['mdrop_t']
+
+        def dose_of(x):
+            X = E.parse11b(E.run11b(S, E.Tables(
+                {c: x[f'ALL_{c[0]}_{c[1]}'] for c in RUNS})))
+            os.chdir(ROOT)
+            return np.array([X['D'][c] for c in order4]), X
+        d_off, _ = dose_of(B)
+        d_on, XA = dose_of(A)
+        dose = np.asarray(dose)
+        self.check("Figure 2a, the route (per-quartile read of "
+                   "calcs/stage11b_r1read.py on the tables of tag "
+                   f"{STRATA} rebuilt with the switch unset) against the 16 "
+                   f"amplitudes the figure script's own lines parse from "
+                   f"{f9}, the text the run of the tag wrote",
+                   d_off.shape == dose_x.shape
+                   and np.array_equal(d_off, dose_x),
+                   f"values that differ: {int(np.sum(d_off != dose_x))} of "
+                   f"16; measured, not checked: {int(np.sum(d_off != dose))} "
+                   f"of 16 differ from the amplitudes of the committed "
+                   f"figure (data/stage9j_stdext.txt, ceiling term 1.4142)")
+        posts_on, w_off, dw, dx, g3c, g3x = {}, {}, 0.0, 0.0, True, True
+        for i4, (law, seed) in enumerate(order4):
+            k = f'{law}_{seed}'
+            A13 = posts[(law, seed)][0]
+            w = {}
+            for st, x in (('off', B), ('on', A)):
+                zd = marg13(x['ALL_' + k], x['LNPI_' + k], [0, 1, 2])
+                w[st] = np.exp(zd - logsumexp(zd))
+            dw = max(dw, float(np.max(np.abs(w['off'] - w_st[(law, seed)]))))
+            g3x = g3x and abs(float(np.sum(w['off']*A13))
+                              - mdrop_x[i4]) <= 0.002
+            p9 = E.post9j(R, A['ALL_' + k], A['gS_' + k], A['LNPI_' + k])
+            dx = max(dx, float(np.max(np.abs(p9['w'] - w['on']))),
+                     float(np.max(np.abs(np.asarray(A['gS_' + k]) - A13))))
+            am = float(np.sum(w['on']*A13))
+            g3c = g3c and abs(am - XA['C'][(law, seed)]['DROP']) <= 0.002
+            posts_on[(law, seed)] = (A13, w['on'])
+            w_off[(law, seed)] = w['off']
+        self.check("Figure 3a, the route (the figure script's combiner on "
+                   f"the tables of tag {STRATA} rebuilt with the switch "
+                   "unset) against its posterior on the stored tables of the "
+                   "tag, largest |difference| of a posterior weight",
+                   dw <= TOL, f"{dw:.3e} (mark {TOL:g})")
+        g3x = self.check("G-F3 with the switch unset on the tables of tag "
+                         f"{STRATA}: marginal amplitude of the clean strata "
+                         "against the value the run of the tag printed (4 "
+                         "values, <= 0.002)", g3x,
+                         f"the run printed {mdrop_x}")
+        self.check("Figure 3a on the corrected tables: the figure script's "
+                   "combiner against the combiner of "
+                   "calcs/stage11b_r1read.py (post9j of "
+                   "calcs/stage4qe_reads.py), weights and amplitude nodes",
+                   dx <= TOL, f"largest |difference| {dx:.3e} (mark {TOL:g})")
+        g3c = self.check("G-F3 on the corrected tables: marginal amplitude "
+                         "of the clean strata against the value the stage "
+                         "11b reader prints (4 values, <= 0.002)", g3c,
+                         "the reader prints " + "; ".join(
+                             f"{l} {s} {XA['C'][(l, s)]['DROP']:.3f}"
+                             for l, s in order4))
+        nrec, nsame = 0, 0
+        for q in range(4):
+            r = self._detail(f'S{15 + q}')
+            for i, c in enumerate(order4):
+                nrec += 2
+                nsame += (c in r and r[c][0] == float(d_off[i][q]))
+                nsame += (c in r and r[c][1] == float(d_on[i][q]))
+        r = self._detail('S49')
+        for c in order4:
+            nrec += 2
+            nsame += (c in r and f"{r[c][0]:.3f}" == f"{w_off[c][0]:.3f}")
+            nsame += (c in r and f"{r[c][1]:.3f}"
+                      == f"{posts_on[c][1][0]:.3f}")
+        rec_ok = self.check(
+            "Figures 2a and 3a against the detail lines S15 to S18 and S49 "
+            f"of {F_RD} (per-quartile amplitudes and the posterior share of "
+            f"zero amplitude on the tables of tag {STRATA}, before and "
+            f"after)", nsame == nrec,
+            f"{nsame} of {nrec} numbers equal to the printed digits")
+        self.note(f"Figures 2a and 3a are drawn from the strata tables of "
+                  f"tag {STRATA}: the stratified fits with the noise term of "
+                  f"the model's selection ceiling at {new} sigma, as the "
+                  f"full-sample fits have it. The committed figure was drawn "
+                  f"from tables made at 1.4142. In the sections of Figures 2 "
+                  f"and 3, 'switch off -> corrected' therefore holds two "
+                  f"steps for these panels; the next two notes give them "
+                  f"apart.")
+        self.note("Figure 2a, amplitude per quartile Q1 to Q4, committed "
+                  f"figure (1.4142, switch off) -> {new}, switch off -> "
+                  f"{new}, corrected: " + "; ".join(
+                      f"[{l} {s_}] {dose[i].tolist()} -> "
+                      f"{d_off[i].tolist()} -> {d_on[i].tolist()}"
+                      for i, (l, s_) in enumerate(order4)))
+        self.note("Figure 3a, posterior share of zero amplitude on the clean "
+                  f"strata, committed figure (1.4142, switch off) -> {new}, "
+                  f"switch off -> {new}, corrected: " + "; ".join(
+                      f"[{l} {s_}] {posts[(l, s_)][1][0]:.3f} -> "
+                      f"{w_off[(l, s_)][0]:.3f} -> "
+                      f"{posts_on[(l, s_)][1][0]:.3f}" for l, s_ in order4))
+        return d_on, posts_on, g3c and g3x and rec_ok
+
+    def newton_cell(self, t11g, nb_m, nb_all, lad, b05, label, pex, pcl,
+                    lab_all, n_band, n_over):
+        """the expectations of the fitted Newton cell in the inset of
+        Figure 5, rounded once (half up) from the unrounded values that the
+        4QE lines of the stage 11G text carry; label = the string made from
+        the two-decimal values of the same text (the route of draft 0.21,
+        which rounds a second time). Every other number of the inset is set
+        against its unrounded value where the text has one and is left as
+        it is. -> the string for the inset"""
+        import decimal
+        from scipy.stats import poisson
+
+        def once(x, nd):
+            return str(decimal.Decimal(repr(float(x))).quantize(
+                decimal.Decimal(1).scaleb(-nd),
+                rounding=decimal.ROUND_HALF_UP))
+
+        def rng(v, nd):
+            a, b = once(min(v), nd), once(max(v), nd)
+            return a if a == b else f"{a}-{b}"
+        u = [tuple(float(x) for x in g) for g in re.findall(
+            r"^  4QE seed \d+: landed matched expectation ([\d.]+) / "
+            r"([\d.]+); counts on corrected velocities \(\d+, \d+\): "
+            r"P\(>= \d+\) [\dEe.+-]+, P\(<= \d+\) [\dEe.+-]+; all "
+            r"separations ([\d.]+) / ([\d.]+) against", t11g, re.M)]
+        if len(u) != len(nb_m):
+            self.note("Figure 5, inset: the stage 11G text read here has no "
+                      "4QE lines with unrounded expectations; the fitted "
+                      f"Newton cell is printed from its two decimals: {label}")
+            return label
+        same = (all(f"{a:.2f}" == f"{x[0]:.2f}" and f"{b:.2f}" == f"{x[1]:.2f}"
+                    for (a, b, _, _), x in zip(nb_m, u))
+                and all(f"{a:.2f}" == f"{x[2]:.2f}"
+                        and f"{b:.2f}" == f"{x[3]:.2f}"
+                        for (a, b), x in zip(nb_all, u)))
+        good = self.check(
+            "Figure 5, inset: the unrounded expectations of the 4QE lines "
+            "of the stage 11G text, printed with two decimals, against the "
+            "two-decimal values of the same text that the figure script "
+            "parses (fitted Newton cell at s >= 6 kAU and at all "
+            "separations, both realizations)", same,
+            "; ".join(f"{x[0]:.4f} / {x[1]:.4f} and {x[2]:.4f} / {x[3]:.4f} "
+                      f"against {a:.2f} / {b:.2f} and {c:.2f} / {d:.2f}"
+                      for x, (a, b, _, _), (c, d) in zip(u, nb_m, nb_all)))
+        if not good:
+            raise SystemExit("stage 4QE figures: STOP, the unrounded "
+                             "expectations are not those of the parsed lines")
+        new = f"({rng([x[0] for x in u], 1)}, {rng([x[1] for x in u], 1)})"
+        tails = (rng([float(poisson.sf(n_band - 1, x[0])) for x in u], 3),
+                 rng([float(poisson.cdf(n_over, x[1])) for x in u], 3))
+        alls = (f"({rng([x[2] for x in u], 0)}, "
+                f"{rng([x[3] for x in u], 0)})")
+        # two-decimal values of the other lines whose second decimal is 5:
+        # their first decimal cannot be settled from this text
+        open_ = sorted({f"{v:.2f}" for vals in (lad[0.1], lad[0.35],
+                                                 b05[0.1], b05[0.35])
+                        for row_ in vals for v in row_[:2]
+                        if f"{v:.2f}".endswith('5')})
+        self.note(
+            "Figure 5, inset, rounding. The fitted Newton cell is printed "
+            f"rounded once from the unrounded expectations: {new} (from two "
+            f"decimals, as in draft 0.21, it would read {label}"
+            + ("; the same" if new == label else "; DIFFERENT") + "). The "
+            f"other numbers of the inset are left as they were and set "
+            f"against their unrounded values: tail of the band count {pex} "
+            f"(from the unrounded expectations {tails[0]}"
+            + ("" if tails[0] == pex else ", DIFFERENT") + "); tail of the "
+            f"overshoot count {pcl} (from the unrounded expectations "
+            f"{tails[1]}" + ("" if tails[1] == pcl else ", DIFFERENT")
+            + f"); all separations {lab_all} (rounded once {alls}"
+            + ("" if alls == lab_all else ", DIFFERENT") + "). The companion "
+            "ladder and the rows at amplitude 0.5 exist with two decimals "
+            "only; of their values "
+            + (", ".join(open_) + " end in 5, so the first decimal printed "
+               "for them is not settled by this text" if open_ else
+               "none ends in 5, so their first decimal is settled"))
+        return new
 
     def _detail(self, key):
         """a detail line of the reads -> {(law, seed): (before, after)}"""
@@ -1219,6 +1530,16 @@ def main():
     stamp = time.strftime('%Y-%m-%d %H:%M:%S UTC', time.gmtime())
     out(f"STAGE 4QE, step E4: the figures of Paper 1 on corrected pair "
         f"velocities. Run {stamp}; GPU {'used' if gpu else 'not used'}.")
+    if OUTDIR != 'data/stage4qe_figs':
+        # another output folder (S4QE_STRATA or S4QE_FIGS): the reference
+        # record of data/stage4qe_figs is copied if this folder has none
+        if not a.ref and not os.path.isdir(refdir) \
+                and os.path.isdir('data/stage4qe_figs/reference'):
+            shutil.copytree('data/stage4qe_figs/reference', refdir)
+            out(f"reference record copied from data/stage4qe_figs/reference "
+                f"to {refdir}")
+        out(f"output folder {OUTDIR}; strata tables of the corrected "
+            f"Figures 2a and 3a: tag {STRATA}; reads: {F_RD}")
     checks = []
 
     def check(name, good, numbers):
@@ -1227,9 +1548,9 @@ def main():
         return bool(good)
 
     # ---- 0. the reference: the figure script before this stage ------------
-    m = re.search(r"paper1_figures\.py ([0-9a-f]{16})", rtext(F_RD))
-    in_reads = (f"{F_RD} names {m.group(1)} for calcs/paper1_figures.py"
-                if m else f"{F_RD} names no hash")
+    m = re.search(r"paper1_figures\.py ([0-9a-f]{16})", rtext(F_RD0))
+    in_reads = (f"{F_RD0} names {m.group(1)} for calcs/paper1_figures.py"
+                if m else f"{F_RD0} names no hash")
     refrec = f'{refdir}/artists.json'
     REF = json.load(io.open(refrec, encoding='utf-8')) \
         if os.path.exists(refrec) else None
@@ -1327,11 +1648,25 @@ def main():
         px = {}
         for stem, fig, _ in FIGS:
             p, q = os.path.join(d, stem + '.png'), f'{COMMITTED}/{stem}.png'
-            if os.path.exists(p) and os.path.exists(q):
-                good, txt = same_pixels(p, q)
+            qf, src_q = q, ''
+            if REFGIT and os.path.exists(p):
+                # the image of the last commit, by a read-only git call
+                g = subprocess.run(['git', 'show', f'HEAD:{q}'], cwd=ROOT,
+                                   capture_output=True)
+                if g.returncode == 0:
+                    qf, src_q = os.path.join(d, f'head_{stem}.png'), ' of HEAD'
+                    with open(qf, 'wb') as f:
+                        f.write(g.stdout)
+                else:
+                    qf = ''
+                    check(f"{fig} ({stem}.png), switch off: the image of "
+                          f"the last commit", False, f"git show HEAD:{q} "
+                          f"returned {g.returncode}")
+            if os.path.exists(p) and os.path.exists(qf):
+                good, txt = same_pixels(p, qf)
                 px[stem] = (good, txt)
                 check(f"{fig} ({stem}.png), switch off: the image against "
-                      f"the committed {q}", good, txt)
+                      f"the committed {q}{src_q}", good, txt)
             else:
                 px[stem] = (None, "no complete switch-off image in this run")
         if not all(g for _, g, _ in checks):
@@ -1378,7 +1713,7 @@ def main():
         "suffix is complete.",
         "'Switch off' = calcs/paper1_figures.py with T3_ROT unset; "
         "'reference' = the figure script as it was before this stage "
-        f"(sha256 {REF_SHA[:16]}, the hash that {F_RD} of 2026-12-14 "
+        f"(sha256 {REF_SHA[:16]}, the hash that {F_RD0} of 2026-12-14 "
         "13:51 UTC names for it), run "
         "unchanged with its outputs sent to a scratch directory. Compared "
         "is everything a figure plots (lines, bars, spans, texts, error "
@@ -1488,7 +1823,9 @@ def main():
     ):
         w(wrap(s, '  '))
     w("")
-    w(f"To finish after the queue: py -X utf8 calcs/stage4qe_figures.py "
+    w(f"To finish after the queue: "
+      + (f"S4QE_STRATA={STRATA} " if ALT else "")
+      + f"py -X utf8 calcs/stage4qe_figures.py "
       f"--gpu   (run time of this run: {time.time() - t0:.0f} s)")
     io.open(f'{OUTDIR}/README.txt', 'w', encoding='utf-8',
             newline='\n').write("\n".join(L) + "\n")

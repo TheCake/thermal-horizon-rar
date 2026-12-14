@@ -119,6 +119,27 @@ prior.** 7J standing additions: the per-arm injection standard (amendment 6,
 pre-registered at 0045eea) with its committed downgrade rule; the 7J-y
 discriminant pre-registered at 3f7212e and fired against our own Part A.
 
+**4QE annotation (2026-12-14; rows above not edited, per Rule 2):** correction #27. The
+pair velocities behind the rows "Wide-binary velocity boost" and "Perpendicular-velocity
+ceiling census" were formed as the plain difference of the two stars' catalogue
+proper-motion components, without removing the turn of the local east and north axes
+between the two positions of a pair (found 2026-12-09, stage 4QB). With the turn removed,
+on the same 14,071 pairs and with each old number first reproduced with the correction
+switched off (stage 4QE): the boost is 1.068 (68% interval 1.042–1.094) without the
+radial-velocity term and 1.060 (1.038–1.082) with it, where the row gives 1.086 and
+1.078. The census holds 8 pairs in the band [√2, 1.67) under either velocity convention,
+where the row gives 11 (9 with the radial-velocity term removed); 3 pairs leave, all of
+them at 20–50 kAU, and 2 enter. The leakage null of the row goes from P = 3.8e−9 to
+9.0e−6. Against the model expectation over the census's own range (correction #24:
+4.2–4.3 band pairs) the probability of the observed count or more is 0.061–0.073, where
+it was 0.027–0.033. With the published rotation of the EDR3 bright-star frame applied as
+well (it is not applied in the papers) the boost reads 1.0658 and the census 7 pairs:
+the census does not survive small changes of the velocities. Both rows remain
+measurements; this annotation changes their numbers and nothing else. No credence moves.
+Full record: NOTES, entry of 2026-12-14 (stages 4QB to 4QE); Paper 1 draft 0.22,
+Appendix A (correction 27); ledger rows bin-c27-raw / bin-c27-anchor / bin-c27-census /
+bin-c27-frame.
+
 ---
 
 ## B. Live — in-sample, executable now

@@ -12,7 +12,7 @@ at DOI [10.5281/zenodo.22050990](https://doi.org/10.5281/zenodo.22050990), and
 meter built from the a0 = cH0/2pi inversion), archived at DOI
 [10.5281/zenodo.22923373](https://doi.org/10.5281/zenodo.22923373).
 The archived copies of the first two are drafts of September 2026 and predate
-corrections 22 to 26; the files in this repository are the current drafts.
+corrections 22 to 27; the files in this repository are the current drafts.
 [PAPER.md](PAPER.md) is the frozen internal record the first two grew from, kept
 with a running errata block. This is an active research program, not a settled
 result, and none of it has yet been peer-reviewed.)*
@@ -65,15 +65,15 @@ Two datasets, chosen because they can check each other:
 Highlights (each number has a script, an output file, and a row in the audited
 [LEDGER.csv](LEDGER.csv); the papers state each with its full error budget):
 
-- **The raw signal is real; the verdict is an upper limit.** Wide binaries show
-  a median velocity excess of about 8% over Newton (1.078, 68% interval 1.052–1.103).
+- **A raw excess remains; the verdict is an upper limit.** Wide binaries show
+  a median velocity excess of about 6% over Newton (1.060, 68% interval 1.038–1.082).
   The forward model, with the measured hidden-companion population and the error
-  model included, absorbs only a small part of that excess; the rest is a residual
+  model included, absorbs a sixth to a third of that excess; the rest is a residual
   the model does not account for, carried at small statistical weight. Paper 1's
   headline is an **upper limit**: on the cleanest astrometric strata, a boost at or
   above half the value galaxies would imply is excluded and zero is preferred. In the
   full sample the fitted amplitude trades against the hidden-companion fraction: zero
-  at the face-value photometric companion rate, 0.7–0.9 of the galactic value one
+  at the face-value photometric companion rate, 0.8–0.9 of the galactic value one
   grid step below the fitted fraction. The remaining question is a companion census,
   which Gaia DR4 will measure directly. The paper's job is that accounting, in the open.
 - **Direction matters.** Added as a second observable, the velocity–separation
@@ -169,7 +169,7 @@ This program's identity is its discipline:
   retracted; superseded numbers are pointed forward, never deleted). Six audit
   gates verify it mechanically, including grepping quoted values against the actual
   stage outputs.
-- **Twenty-six corrections and counting.** The program's lab notebook logs every
+- **Twenty-seven corrections and counting.** The program's lab notebook logs every
   retraction and correction, and Paper 1's Appendix A lists those that changed the
   paper's conclusions. They include the embarrassing ones (a claimed priority that a
   careful read revoked; three hallucinated citations caught by primary-source rules; a
@@ -182,14 +182,25 @@ This program's identity is its discipline:
   the newer rule on the same EDR3 data, with tolerances committed before the run (about
   seven hours after the Gaia DR4 release; no DR4 table had been queried), the
   full-sample amplitude rose from 0.52 and 0.59 to 0.64 and 0.68, outside those
-  tolerances; the fit stays classified as ambiguous. The latest is correction 26: Paper
+  tolerances; the fit stayed classified as ambiguous. Correction 26: Paper
   2 had reported that gas-dominated galaxies fit a coefficient of the opposite sign,
   through eight controls. That fit lay at the upper bound of a nuisance parameter, the
   mass-to-light ratio of the stellar disk. A clearly negative value is obtained only
   with stellar disks 2.5 to 3.5 times heavier than the population value; at the
   population value the coefficient is consistent with zero. Paper 2 (Section 8) withdraws the
-  reversal as an established result and states what stays open. Wrong things die fast
-  and publicly here.
+  reversal as an established result and states what stays open. The latest is
+  correction 27: Paper 1 had formed each pair's relative velocity by differencing the
+  two stars' catalogued proper-motion components directly, without removing the turn of
+  the east and north axes between the two positions on the sky. With that term removed
+  and the paper's numbers recomputed on the same 14,071 pairs, the median ratio falls from
+  1.078 to 1.060, the census of fast perpendicular pairs from nine to eight with a
+  third of its members changed, and the full-sample amplitudes move from 0.64 and 0.68
+  to 0.57 and 0.77 (0.42 and 0.62 under the older rule of correction 25, where the fit
+  no longer receives a classification); the upper limit on the cleanest strata stands
+  (12–31 units where it was 13–34). The stratified fits behind that limit were refitted
+  in the same correction: they had been made a day before the noise term of the model's
+  selection window took its present value and had not been run again.
+  Wrong things die fast and publicly here.
 - **Signed falsifiers.** [PREDICTIONS.md](PREDICTIONS.md) lists the predictions with
   numeric kill conditions, including the parameter-free ones (example: the tail
   exponent can never exceed ¾; one clean void galaxy beyond that kills the

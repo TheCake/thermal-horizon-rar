@@ -1,0 +1,839 @@
+STAGE 4QE, the reads: the numbers of Paper 1 read from stored cell log-probabilities, on velocities with the axis
+turn removed. Run 2026-12-14 23:16:52 UTC. EDR3 catalogue only, no DR4 table, no new fit.
+Tables = histogram of the pairs x stored cell log-probabilities, rebuilt by the legs of
+calcs/stage4qd_edr3_refit.py (rebuild_tables of calcs/dr4_t3_read.py, pairs from calcs/dr4_t3_loader.py), with
+the switch T3_ROT unset ("switch off") and set to 1 ("corrected"): strata tables b2id, full-sample cube a2c
+(leakage rule; the cube behind Paper 1), and for one check the cube a2id (the cube the strata tables took their
+eccentricity cell from).
+Readers, executed from their source (sha256 of the file): stage12a_kernel_read.py da8fc5c5271a5e09, stage7jz_read.py 26b0246a8b26b835, stage7jz5_eread.py 0c7db08b38db569c, paper1_figures.py 6485ed3069966c2b, stage11e_paperreads.py 38fd0472584a82b0, stage11b_r1read.py ea15be6ace110731, stage11f_stratacomp.py 90b1a8fc5938f853, stage11h_fcompladder.py e405c3897ceedfed, stage7ka_median.py b36068ea5f7ce235, stage9i_finealpha.py 8e55b92630d5f600
+Tables and pairs through: stage4qd_edr3_refit.py daebdf7e475c6676, dr4_t3_read.py f62d6cecd2c4cfc9, dr4_t3_loader.py 246be4908f178934
+Cells: simple 31, simple 101, BE 31, BE 101 (the paper's simple and occupation families; two population
+realizations each).
+SWITCH S4QE_STRATA=c20. The committed strata tables, and the tables b2id that equal them in every bit, were made
+with the noise term of the model's selection ceiling at 1.4142 sigma; the term has been 2.0 sigma since 2026-10-11
+and the full-sample fits use 2.0. The tables of tag c20 (data/stage9i_tables_t3c20_*, data/stage9j_tables_t3c20_*,
+with their cell log-probabilities) are the same strata configuration with the term at 2.0 (calcs/stage4qe_strata_c20.sh).
+Stratified rows are given at both: 1.4142 from the tables b2id (checks I01 to I26, the numbers of the paper), 2.0 from the
+tables of tag c20 (checks C01 to C06). The sections ROWS and DETAIL give the stratified numbers of tag c20; full-sample
+rows do not depend on the strata tables and are as in data/stage4qe_reads.txt.
+
+IDENTITY CHECKS (the switch-off point; one line each)
+I01 the stored strata tables b2id are the tables behind data/stage11b_r1read.txt, data/stage11e_paperreads.txt, data/stage11f_stratacomp.txt, data/stage11h_fcompladder.txt: max |difference| per run 0.00e+00, 0.00e+00, 0.00e+00, 0.00e+00; same amplitude nodes and companion prior: True -> PASS
+I02 the stored cube a2c is the cube behind data/stage12a_kernel_read.txt (tag lker90): max |difference| per run 0.00e+00, 0.00e+00, 0.00e+00, 0.00e+00 -> PASS
+I03 the stored cube a2id is the cube the strata tables took their eccentricity cell from (tag lker): max |difference| per run 0.00e+00, 0.00e+00, 0.00e+00, 0.00e+00 -> PASS
+legs with the switch unset (run_leg of calcs/stage4qd_edr3_refit.py)
+I04 rebuild with the switch unset against the stored tables, largest |difference| in lnL: strata tables 1.091e-11, cube a2c 5.093e-11, cube a2id 4.366e-11 (mark 1e-09) -> PASS
+C01 the strata tables of tag c20 carry what the tables b2id carry beside the lnL tables (amplitude nodes, companion prior, noise and width nodes, eccentricity cell, pair histograms per quartile): equal in every value: True; lnL tables of tag c20 against the tables b2id, largest |difference| per run 6.24, 5.82, 5.62, 5.34 (measured: the size of the change of the ceiling term from 1.4142 to 2.0; not a mark) -> PASS
+leg with the switch unset, strata tables of tag c20
+C02 the strata tables rebuilt from the cell log-probabilities of tag c20 with the switch unset against the tables of that run, largest |difference| in lnL: 1.091e-11 (mark 1e-09) -> PASS
+I05 the four full-sample readers on the older-rule cubes (photow3), text against their committed outputs: R1 reader A: text IDENTICAL to the committed output (34 lines); R1 reader B: text IDENTICAL to the committed output (9 lines); R1 reader C: text IDENTICAL to the committed output (1 lines); R1 reader D: text IDENTICAL to the committed output (4 lines) -> PASS
+I06 the registered comparison of stage 12A (its measurement(), readers A to D, costs, shifts, bars) on the cubes it reads from disk (lker90), against data/stage12a_kernel_read.txt: 125 lines identical to lines 42 to 166 of the file -> PASS
+I07 the registered comparison of stage 12A (its measurement(), readers A to D, costs, shifts, bars) on the stored cube a2c handed in, against data/stage12a_kernel_read.txt: 125 lines identical to lines 42 to 166 of the file -> PASS
+I08 the registered comparison of stage 12A (its measurement(), readers A to D, costs, shifts, bars) on the cube a2c rebuilt with the switch unset, against data/stage12a_kernel_read.txt: 125 lines identical to lines 42 to 166 of the file -> PASS
+I09 calcs/stage11b_r1read.py (reads R1-A to R1-F, without the archive columns) on the files it reads from disk, against data/stage11b_r1read.txt: 40 lines identical -> PASS
+I10 calcs/stage11e_paperreads.py (whole text but the date line) on the files it reads from disk, against data/stage11e_paperreads.txt: 31 lines identical -> PASS
+I11 calcs/stage11f_stratacomp.py (whole text but the date line) on the files it reads from disk, against data/stage11f_stratacomp.txt: 41 lines identical -> PASS
+I12 calcs/stage11h_fcompladder.py (whole text) on the files it reads from disk, against data/stage11h_fcompladder.txt: 60 lines identical -> PASS
+I13 calcs/stage11b_r1read.py (reads R1-A to R1-F, without the archive columns) on the stored tables b2id handed in, against data/stage11b_r1read.txt: 40 lines identical -> PASS
+I14 calcs/stage11e_paperreads.py (whole text but the date line) on the stored tables b2id handed in, against data/stage11e_paperreads.txt: 31 lines identical -> PASS
+I15 calcs/stage11f_stratacomp.py (whole text but the date line) on the stored tables b2id handed in, against data/stage11f_stratacomp.txt: 41 lines identical -> PASS
+I16 calcs/stage11h_fcompladder.py (whole text) on the stored tables b2id handed in, against data/stage11h_fcompladder.txt: 60 lines identical -> PASS
+I17 calcs/stage11b_r1read.py (reads R1-A to R1-F, without the archive columns) on the tables rebuilt with the switch unset, against data/stage11b_r1read.txt: 40 lines identical -> PASS
+I18 calcs/stage11e_paperreads.py (whole text but the date line) on the tables rebuilt with the switch unset, against data/stage11e_paperreads.txt: 31 lines identical -> PASS
+I19 calcs/stage11f_stratacomp.py (whole text but the date line) on the tables rebuilt with the switch unset, against data/stage11f_stratacomp.txt: 41 lines identical -> PASS
+I20 calcs/stage11h_fcompladder.py (whole text) on the tables rebuilt with the switch unset, against data/stage11h_fcompladder.txt: 60 lines identical -> PASS
+I21 the lines of data/stage9j_stdext.txt that Figures 2a and 3a are drawn from (clean-strata posterior; per-quartile amplitude), from the tables rebuilt with the switch unset: 20 of 20 printed strings reproduced -> PASS
+C03 the four strata readers on the stored tables of tag c20 handed in and on the tables of the tag rebuilt with the switch unset: one text: calcs/stage11b_r1read.py 40 of 40 lines identical; calcs/stage11e_paperreads.py 31 of 31 lines identical; calcs/stage11f_stratacomp.py 41 of 41 lines identical; calcs/stage11h_fcompladder.py 60 of 60 lines identical -> PASS
+C04 the lines of data/stage9j_stdext_t3c20.txt (the text the run of tag c20 wrote itself) that Figures 2a and 3a are drawn from, from the tables of the tag rebuilt with the switch unset: 20 of 20 printed strings reproduced -> PASS
+I22 the cells at which the model side is evaluated (data/stage7ka_median.txt: Newton-best and best cell per family; data/stage11g_censusmatched.txt: Newton-best), by the scripts' own lines on the older-rule cubes: 6 of 6 cell lines and 2 of 2 reproduced -> PASS
+I23 the eccentricity cell of the strata tables (eta, near-parabolic weight), by the lines of calcs/stage9i_finealpha.py on the cube tagged lker and on the cube a2id rebuilt with the switch unset, against the values stored with the tables: simple 31 (1.05, 0.30); simple 101 (1.05, 0.30); BE 31 (1.05, 0.30); BE 101 (1.05, 0.30) -> PASS
+legs with the switch set (T3_ROT=1)
+leg with the switch set, strata tables of tag c20
+I24 the legs hold the same 14071 pairs (catalogue rows), each in the same quality quartile and separation bin: pairs in another (velocity, angle) cell after the correction: 640; by separation bin 99, 180, 259, 102; rebuilt corrected against stored, largest |difference| in lnL: strata 16.81, cube a2c 45.64, cube a2id 47.66 -> PASS
+C05 the legs of tag c20 against the legs b2id, switch unset and set: the same pairs in the same quartile and (separation, velocity, angle) cell, the same cube a2c in every bit, the same amplitude nodes and companion prior: equal: True; strata tables of tag c20 rebuilt corrected against stored, largest |difference| in lnL 16.75 (b2id: 16.81) -> PASS
+I25 the numbers stage 4QD printed before -> after (data/stage4qd_edr3_refit_a2c.txt: five-node read per cell and seed mean, pinned fractions, per-quartile and joint drops, marginal amplitudes) come out of this run's tables and readers: 18 of 18 lines reproduced -> PASS
+C06 the unrounded values (the readers run a second time with their number formats widened to twelve decimals) against the digits the readers print, four states, in units of the last printed digit (a single value can differ by 0.5, a difference of two printed values by 1): 864 values, largest deviation 0.836 -> PASS
+I26 rows whose printed number is reproduced with the switch off, in the paper's rounding (the stored output's digits rounded half up): 41 of 41 -> PASS
+
+THE CEILING TERM WITH THE CORRECTION OFF: 1.4142 (tables b2id) AGAINST 2.0 (tables of tag c20). Measured, not checked: the
+texts of October hold at the earlier term only, so no read of the tag is compared with them as an identity. Row by
+row: the third and fourth columns of the stratified rows below; cell by cell: the section CEILING.
+  calcs/stage11b_r1read.py (reads R1-A to R1-F, without the archive columns) on the tables of tag c20 rebuilt with the switch unset, against data/stage11b_r1read.txt: 20 of 40 lines identical
+  calcs/stage11e_paperreads.py (whole text but the date line) on the tables of tag c20 rebuilt with the switch unset, against data/stage11e_paperreads.txt: 15 of 31 lines identical
+  calcs/stage11f_stratacomp.py (whole text but the date line) on the tables of tag c20 rebuilt with the switch unset, against data/stage11f_stratacomp.txt: 13 of 41 lines identical
+  calcs/stage11h_fcompladder.py (whole text) on the tables of tag c20 rebuilt with the switch unset, against data/stage11h_fcompladder.txt: 35 of 60 lines identical
+  the 20 strings of data/stage9j_stdext.txt behind Figures 2a and 3a, from the tables of tag c20 rebuilt with the switch unset: 3 of 20 found
+  the fit's own lines of gates and labels, data/stage9i_finealpha.txt -> data/stage9i_finealpha_t3c20.txt: GATES FAILED (G9I-0 FAIL, G9I-1 PASS, G9I-2 PASS, G9I-3 FAIL) - STOP; DO NOT QUOTE; verdict WITHHELD -> GATES: G9I-0 4/4, G9I-1, G9I-2 4/4, G9I-3 4/4 - ALL PASS / I-bars: POWER-FAIL rows 1/4; SMALL-ALPHA rows 0/4; NEWTON-FLAT rows 3/4 / ==> 9I VERDICT (locked grammar): I-NEWTON-FLAT - the clean-quartile kinematics exclude even small boosts at fitted grade (power demonstrated); the fitted channel is fully quality-carried.
+  the fit's own lines of gates and labels, data/stage9j_stdext.txt -> data/stage9j_stdext_t3c20.txt: GATES: G9J-0 4/4, G9J-1, G9J-2 4/4 - ALL PASS / J-bars: INTERIOR-rows 4/4; STILL-EDGE-rows 0/4 / ==> 9J VERDICT (locked grammar): J-INTERIOR - the extended axis localizes the full-strata posterior; the 9I co-read edge was a grid artifact and the M-STD numbers are now quotable. -> GATES: G9J-0 4/4, G9J-1, G9J-2 4/4 - ALL PASS / J-bars: INTERIOR-rows 4/4; STILL-EDGE-rows 0/4 / ==> 9J VERDICT (locked grammar): J-INTERIOR - the extended axis localizes the full-strata posterior; the 9I co-read edge was a grid artifact and the M-STD numbers are now quotable.
+
+ROWS (ID | line in the paper | as printed, in plain characters | then, for a row that rests on the strata tables,
+five columns: 1.4142 with the correction off [reproduced or not] | 2.0 with the correction off | 1.4142 corrected |
+2.0 corrected, THE VALUE FOR THE PAPER | the same with unrounded values; for a full-sample row: switch off |
+corrected, as in data/stage4qe_reads.txt | the shift of the correction set against the difference between the two
+realizations, for a stratified row on the tables of tag c20; the keys in brackets point to the per-cell lines of the
+sections DETAIL, CEILING and UNROUNDED. Rounding: every column but '2.0 corrected' follows the route of the paper
+(the reader's printed digits rounded half up), so that it can be set against the print; '2.0 corrected' is the
+unrounded value rounded half up once; the section ROUNDING lists where the two routes differ.)
+P02 | L11 | printed: 0.00-0.04 | 1.4142, correction off: 0.00-0.04 [reproduced] | 2.0, correction off: 0.00-0.05 | 1.4142, corrected: 0.00-0.01 | 2.0, corrected: 0.00-0.01 | unrounded (2.0, corrected): 0.000070-0.007899 | largest shift relative to the difference between the two realizations of its family: -0.024 against 0.025 (S51, BE 31); 0 of 4 cell values move by more than that difference [S51] | abstract: the marginal amplitude of the clean strata; on record from stage 4QD at 1.4142; inherited by P41 (L147), P54 (L164), P60 (L175), P66 (L188), P90 (L284)
+P03 | L11 | printed: 13-34 | 1.4142, correction off: 13-34 [reproduced] | 2.0, correction off: 11-33 | 1.4142, corrected: 13-32 | 2.0, corrected: 12-31 | unrounded (2.0, corrected): 12.14050-30.73794 | largest shift relative to the difference between the two realizations of its family: +2.41 against 12.24 (S50, simple 101); 0 of 4 cell values move by more than that difference [S50] | abstract: the exclusion of amplitude 0.5 on the clean strata; on record from stage 4QD at 1.4142; inherited by P10 (L21), P43 (L147), P54 (L164), P60 (L175), P66 (L188), P85 (L264), P90 (L284)
+P04 | L11 | printed: 2.6-20 | 1.4142, correction off: 2.6-20 [reproduced] | 2.0, correction off: 2.9-20 | 1.4142, corrected: 4.4-18 | 2.0, corrected: 4.5-18 | unrounded (2.0, corrected): 4.47305-18.39908 | largest shift relative to the difference between the two realizations of its family: +1.27 against 7.17 (S02, simple 101); 0 of 4 cell values move by more than that difference [S02] | abstract; as P44
+P09 | L11 | printed: 3 of 4; 16 of 16 per-quartile means between 2 and 3 (2.45-2.98) | 1.4142, correction off: 3 of 4; 16 of 16 per-quartile means between 2 and 3 (2.45-2.98) [reproduced] | 2.0, correction off: 3 of 4; 16 of 16 per-quartile means between 2 and 3 (2.47-2.99) | 1.4142, corrected: 3 of 4; 16 of 16 per-quartile means between 2 and 3 (2.28-2.99) | 2.0, corrected: 3 of 4; 16 of 16 per-quartile means between 2 and 3 (2.33-2.99) | unrounded (2.0, corrected): 3 of 4; 16 of 16 per-quartile means between 2 and 3 (2.32829-2.99208) | largest shift relative to the difference between the two realizations of its family: -0.2276 against 0.0088 (F03, BE 101); 8 of 20 cell values move by more than that difference [F03, S27, S28, S29, S30] | abstract: the edge demand and "two to three times formal"; as P16 and P22
+P16 | L65 | printed: 3 of 4 | switch off: 3 of 4 [reproduced] | corrected: 3 of 4 | largest shift relative to the difference between the two realizations of its family: -0.2276 against 0.0088 (F03, BE 101); 2 of 4 cell values move by more than that difference [F03] | Table 2: cells with more than half of the posterior on the top noise node
+P17 | L66 | printed: Q1 to Q3 0.00-0.10; Q4 0.10 | 1.4142, correction off: Q1 to Q3 0.00-0.10; Q4 0.10 [reproduced] | 2.0, correction off: Q1 to Q3 0.00-0.10; Q4 0.10 | 1.4142, corrected: Q1 to Q3 0.00-0.10; Q4 0.10 | 2.0, corrected: Q1 to Q3 0.00-0.10; Q4 0.10 | unrounded (2.0, corrected): Q1 to Q3 0.0000-0.1000; Q4 0.1000 | largest shift relative to the difference between the two realizations of its family: +0.0 against 0.0 (S23, simple 31); 0 of 16 cell values move by more than that difference [S23, S24, S25, S26] | Table 2: the width node with the largest posterior per quartile; the pooled part is on record in stage 4QD
+P22 | L93 | printed: 2.45-2.98; cleanest quartile 2.96-2.98 | 1.4142, correction off: 2.45-2.98; cleanest quartile 2.96-2.98 [reproduced] | 2.0, correction off: 2.47-2.99; cleanest quartile 2.96-2.99 | 1.4142, corrected: 2.28-2.99; cleanest quartile 2.97-2.99 | 2.0, corrected: 2.33-2.99; cleanest quartile 2.97-2.99 | unrounded (2.0, corrected): 2.32829-2.99208; cleanest quartile 2.97450-2.99208 | largest shift relative to the difference between the two realizations of its family: +0.07 against 0.02 (S30, BE 101); 6 of 16 cell values move by more than that difference [S27, S28, S29, S30]
+P23 | L93 | printed: 98.6-99.7% in 3 of 4; 3% in the fourth | switch off: 98.6-99.7% in 3 of 4; 3% in the fourth [reproduced] | corrected: 76.9-87.2% in 3 of 4; 4% in the fourth | largest shift relative to the difference between the two realizations of its family: -0.2276 against 0.0088 (F03, BE 101); 2 of 4 cell values move by more than that difference [F03] | the leakage-rule sentence; the older-rule sentence (98.6-99.8%, 5%) needs the GPU
+P24 | L99 | printed: 4-7 units and 0.2-0.3 of the amplitude (two-realization means); 98.6-99.7% in 3 of 4 | switch off: 4-7 units and 0.2-0.3 of the amplitude (two-realization means); 98.6-99.7% in 3 of 4 [reproduced] | corrected: 7-8 units and 0.2-0.3 of the amplitude (two-realization means); 76.9-87.2% in 3 of 4 | largest shift relative to the difference between the two realizations of its family: -0.2276 against 0.0088 (F03, BE 101); 5 of 12 cell values move by more than that difference [F04, F05, F03] | the leakage-rule values; the older-rule values (5-7 units, 98.6-99.8%) need the GPU
+P26 | L101-105 | printed: Q1 0.05-0.21; Q2 0.02-0.12; Q3 0.11-0.21; Q4 0.68-0.89 | 1.4142, correction off: Q1 0.05-0.21; Q2 0.02-0.12; Q3 0.11-0.21; Q4 0.68-0.89 [reproduced] | 2.0, correction off: Q1 0.05-0.20; Q2 0.02-0.12; Q3 0.12-0.20; Q4 0.68-0.88 | 1.4142, corrected: Q1 0.08-0.27; Q2 0.02-0.17; Q3 0.06-0.15; Q4 0.64-0.82 | 2.0, corrected: Q1 0.08-0.25; Q2 0.02-0.17; Q3 0.06-0.15; Q4 0.62-0.82 | unrounded (2.0, corrected): Q1 0.080451-0.249818; Q2 0.017683-0.168147; Q3 0.063774-0.148046; Q4 0.620462-0.815186 | largest shift relative to the difference between the two realizations of its family: -0.263 against 0.016 (S18, BE 31); 7 of 16 cell values move by more than that difference [S15, S16, S17, S18] | Figure 2a (the figure is not redrawn here); panel b needs the GPU
+P31 | L137 | printed: 0.55 and 0.57 on 0.7 (simple 31, BE 31); node with the largest posterior per cell: 0.7, 1, 0.7, 1 | switch off: 0.55 and 0.57 on 0.7 (simple 31, BE 31); node with the largest posterior per cell: 0.7, 1, 0.7, 1 [reproduced] | corrected: 0.20 and 0.06 on 0.7 (simple 31, BE 31); node with the largest posterior per cell: 1, 1, 1, 1 | largest shift relative to the difference between the two realizations of its family: -0.510 against 0.399 (F12, BE 31); 1 of 4 cell values move by more than that difference [F12] | the wobble scale factor; grid 0.7, 1, 1.4
+P32 | L139 | printed: 0.003 | switch off: 0.003 [reproduced] | corrected: 0.002 | no per-cell fit number | largest change of the two-realization mean amplitude over the scan of the prior anchor; the older-rule 0.013 needs the GPU
+P34 | L139 | printed: 17-24 at 0.10; 28-35 at 0.35 | switch off: 17-24 at 0.10; 28-35 at 0.35 [reproduced] | corrected: 18-23 at 0.10; 29-37 at 0.35 | largest shift relative to the difference between the two realizations of its family: +3.36 against 1.66 (F08, simple 31); 2 of 8 cell values move by more than that difference [F08, F09] | six-node noise grid; the older-rule 16-24 and 31-37 need the GPU
+P36 | L139 | printed: ambiguous (amplitude condition met, likelihood condition not met) | switch off: ambiguous (amplitude condition met, likelihood condition not met) [reproduced] | corrected: ambiguous (amplitude condition met, likelihood condition not met) | largest shift relative to the difference between the two realizations of its family: +1.95 against 0.83 (F14, BE 31); 3 of 8 cell values move by more than that difference [F13, F14] | reader A's own classification, on the two-realization means
+P37 | L139 | printed: 0.00-0.64 at +0.0 to +6.7; exactly zero: simple 31 | switch off: 0.00-0.64 at +0.0 to +6.7; exactly zero: simple 31 [reproduced] | corrected: 0.00-0.63 at +0.0 to +5.3; exactly zero: simple 31 | largest shift relative to the difference between the two realizations of its family: -3.94 against 3.42 (F02, BE 101); 2 of 8 cell values move by more than that difference [F01, F02] | reader B itself; the older-rule 0.00-0.51 at +0.0 to +7.7 needs the GPU
+P38 | L139 | printed: 0.65-0.78 at +17 to +26; simple 101: 0.66 at +25.7; cells meeting both conditions (amplitude at least 0.5, lnL at least +25): simple 101; two-realization means +21.3 and +20.7 | switch off: 0.65-0.78 at +17 to +26; simple 101: 0.66 at +25.7; cells meeting both conditions (amplitude at least 0.5, lnL at least +25): simple 101; two-realization means +21.3 and +20.7 [reproduced] | corrected: 0.62-0.79 at +15 to +29; simple 101: 0.70 at +28.5; cells meeting both conditions (amplitude at least 0.5, lnL at least +25): simple 101; two-realization means +22.0 and +20.9 | largest shift relative to the difference between the two realizations of its family: +0.044 against 0.008 (F06, simple 101); 4 of 8 cell values move by more than that difference [F06, F07] | the older-rule 0.54-0.80 at +12 to +21 needs the GPU
+P40 | L147 | printed: Q1 0.05-0.21; Q2 0.02-0.12; Q3 0.11-0.21; Q4 0.68-0.89 | 1.4142, correction off: Q1 0.05-0.21; Q2 0.02-0.12; Q3 0.11-0.21; Q4 0.68-0.89 [reproduced] | 2.0, correction off: Q1 0.05-0.20; Q2 0.02-0.12; Q3 0.12-0.20; Q4 0.68-0.88 | 1.4142, corrected: Q1 0.08-0.27; Q2 0.02-0.17; Q3 0.06-0.15; Q4 0.64-0.82 | 2.0, corrected: Q1 0.08-0.25; Q2 0.02-0.17; Q3 0.06-0.15; Q4 0.62-0.82 | unrounded (2.0, corrected): Q1 0.080451-0.249818; Q2 0.017683-0.168147; Q3 0.063774-0.148046; Q4 0.620462-0.815186 | largest shift relative to the difference between the two realizations of its family: -0.263 against 0.016 (S18, BE 31); 7 of 16 cell values move by more than that difference [S15, S16, S17, S18]
+P42 | L147 | printed: 4 to 27; negative in 8 of 8 | 1.4142, correction off: 4 to 27; negative in 8 of 8 [reproduced] | 2.0, correction off: 3 to 27; negative in 8 of 8 | 1.4142, corrected: 8 to 28; negative in 8 of 8 | 2.0, corrected: 8 to 29; negative in 8 of 8 | unrounded (2.0, corrected): 7.90503 to 28.65110; negative in 8 of 8 | largest shift relative to the difference between the two realizations of its family: -5.46 against 10.74 (S13, BE 31); 0 of 8 cell values move by more than that difference [S13, S14]
+P44 | L147 | printed: 2.6-20 at 0.10; 21-44 at 0.20; 35-67 at 0.35; no companions: amplitude 0.84-1.10 | 1.4142, correction off: 2.6-20 at 0.10; 21-44 at 0.20; 35-67 at 0.35; no companions: amplitude 0.84-1.10 [reproduced] | 2.0, correction off: 2.9-20 at 0.10; 21-44 at 0.20; 36-67 at 0.35; no companions: amplitude 0.85-1.10 | 1.4142, corrected: 4.4-18 at 0.10; 23-43 at 0.20; 34-66 at 0.35; no companions: amplitude 0.88-1.06 | 2.0, corrected: 4.5-18 at 0.10; 23-43 at 0.20; 35-66 at 0.35; no companions: amplitude 0.88-1.06 | unrounded (2.0, corrected): 4.47305-18.39908 at 0.10; 23.42657-43.16739 at 0.20; 34.80881-66.00761 at 0.35; no companions: amplitude 0.87639-1.05699 | largest shift relative to the difference between the two realizations of its family: -0.02 against 0.01 (S07, simple 101); 1 of 16 cell values move by more than that difference [S02, S03, S04, S07]
+P45 | L147 | printed: 1.1 (BE 31, Q1) | 1.4142, correction off: 1.1 (BE 31, Q1) [reproduced] | 2.0, correction off: 1.1 (BE 31, Q1) | 1.4142, corrected: 2.2 (BE 31, Q1) | 2.0, corrected: 2.3 (BE 31, Q1) | unrounded (2.0, corrected): 2.26720 (BE 31, Q1) | largest shift relative to the difference between the two realizations of its family: -2.11 against 0.97 (S54, BE 101); 2 of 12 cell values move by more than that difference [S52, S53, S54] | the weakest clean stratum: the smallest exclusion of amplitude 0.5 among Q1 to Q3 over the four cells, with its cell and quartile; on record from stage 4QD at 1.4142
+P46 | L147 | printed: 16 of 16 per-quartile means between 2 and 3 (2.45-2.98) | 1.4142, correction off: 16 of 16 per-quartile means between 2 and 3 (2.45-2.98) [reproduced] | 2.0, correction off: 16 of 16 per-quartile means between 2 and 3 (2.47-2.99) | 1.4142, corrected: 16 of 16 per-quartile means between 2 and 3 (2.28-2.99) | 2.0, corrected: 16 of 16 per-quartile means between 2 and 3 (2.33-2.99) | unrounded (2.0, corrected): 16 of 16 per-quartile means between 2 and 3 (2.32829-2.99208) | largest shift relative to the difference between the two realizations of its family: +0.07 against 0.02 (S30, BE 101); 6 of 16 cell values move by more than that difference [S27, S28, S29, S30] | as P22
+P47 | L153-156 | printed: Q1 0.05-0.21; Q2 0.02-0.12; Q3 0.11-0.21; Q4 0.68-0.89 | 1.4142, correction off: Q1 0.05-0.21; Q2 0.02-0.12; Q3 0.11-0.21; Q4 0.68-0.89 [reproduced] | 2.0, correction off: Q1 0.05-0.20; Q2 0.02-0.12; Q3 0.12-0.20; Q4 0.68-0.88 | 1.4142, corrected: Q1 0.08-0.27; Q2 0.02-0.17; Q3 0.06-0.15; Q4 0.64-0.82 | 2.0, corrected: Q1 0.08-0.25; Q2 0.02-0.17; Q3 0.06-0.15; Q4 0.62-0.82 | unrounded (2.0, corrected): Q1 0.080451-0.249818; Q2 0.017683-0.168147; Q3 0.063774-0.148046; Q4 0.620462-0.815186 | largest shift relative to the difference between the two realizations of its family: -0.263 against 0.016 (S18, BE 31); 7 of 16 cell values move by more than that difference [S15, S16, S17, S18] | Table 3, column 2; as P40
+P48 | L153-156 | printed: Q1 0.00; Q2 0.00-0.10; Q3 0.00; Q4 0.10 | 1.4142, correction off: Q1 0.00; Q2 0.00-0.10; Q3 0.00; Q4 0.10 [reproduced] | 2.0, correction off: Q1 0.00; Q2 0.00-0.10; Q3 0.00; Q4 0.10 | 1.4142, corrected: Q1 0.00; Q2 0.00-0.10; Q3 0.00; Q4 0.10 | 2.0, corrected: Q1 0.00; Q2 0.00-0.10; Q3 0.00; Q4 0.10 | unrounded (2.0, corrected): Q1 0.0000; Q2 0.0000-0.1000; Q3 0.0000; Q4 0.1000 | largest shift relative to the difference between the two realizations of its family: +0.06 against 0.02 (S22, simple 101); 4 of 32 cell values move by more than that difference [S23, S24, S25, S26, S19, S20, S21, S22] | Table 3, column 3
+P51 | L160 | printed: amplitudes move by at most 0.04; exclusion 16-34 | 1.4142, correction off: amplitudes move by at most 0.04; exclusion 16-34 [reproduced] | 2.0, correction off: amplitudes move by at most 0.05; exclusion 15-32 | 1.4142, corrected: amplitudes move by at most 0.02; exclusion 15-31 | 2.0, corrected: amplitudes move by at most 0.03; exclusion 14-29 | unrounded (2.0, corrected): amplitudes move by at most 0.028285; exclusion 13.5696-28.8439 | largest shift relative to the difference between the two realizations of its family: +0.027 against 0.008 (S31, BE 101); 1 of 12 cell values move by more than that difference [S31, S32, S33]
+P52 | L162 | printed: Q1 to Q3 best rate 0.10-0.20; no companions costs them 24 to 36; Q4 best rate 0.70, 0.50 within 5.5-9.4; gain 93-109 | 1.4142, correction off: Q1 to Q3 best rate 0.10-0.20; no companions costs them 24 to 36; Q4 best rate 0.70, 0.50 within 5.5-9.4; gain 93-109 [reproduced] | 2.0, correction off: Q1 to Q3 best rate 0.10-0.20; no companions costs them 24 to 36; Q4 best rate 0.70, 0.50 within 5.4-9.1; gain 93-109 | 1.4142, corrected: Q1 to Q3 best rate 0.10-0.20; no companions costs them 24 to 37; Q4 best rate 0.70, 0.50 within 3.1-7.2; gain 93-111 | 2.0, corrected: Q1 to Q3 best rate 0.10-0.20; no companions costs them 24 to 37; Q4 best rate 0.70, 0.50 within 3.1-6.7; gain 93-111 | unrounded (2.0, corrected): Q1 to Q3 best rate 0.10000-0.20000; no companions costs them 23.6995 to 36.6639; Q4 best rate 0.70000, 0.50 within 3.0811-6.7192; gain 92.7710-110.7994 | largest shift relative to the difference between the two realizations of its family: +3.7 against 0.7 (S39, BE 31); 7 of 36 cell values move by more than that difference [S34, S35, S36, S37, S38, S39, S40, S41, S42]
+P53 | L162 | printed: shared 0.07-0.12; independent 0.09-0.15; flat 0.00-0.12; below 0.16: yes (largest 0.154) | 1.4142, correction off: shared 0.07-0.12; independent 0.09-0.15; flat 0.00-0.12; below 0.16: yes (largest 0.154) [reproduced] | 2.0, correction off: shared 0.06-0.12; independent 0.07-0.15; flat 0.00-0.12; below 0.16: yes (largest 0.150) | 1.4142, corrected: shared 0.04-0.14; independent 0.03-0.18; flat 0.00-0.17; below 0.16: NO (largest 0.175) | 2.0, corrected: shared 0.03-0.13; independent 0.02-0.18; flat 0.00-0.17; below 0.16: NO (largest 0.182) | unrounded (2.0, corrected): shared 0.029685-0.132843; independent 0.019835-0.182138; flat 0.000423-0.165821; below 0.16: NO (largest 0.182) | largest shift relative to the difference between the two realizations of its family: -0.022 against 0.011 (S44, BE 101); 3 of 12 cell values move by more than that difference [S43, S44, S45] | the shared-rate value is on record in stage 4QD
+P54 | L164 | printed: 0.10-0.20 | 1.4142, correction off: 0.10-0.20 [reproduced] | 2.0, correction off: 0.10-0.20 | 1.4142, corrected: 0.10-0.20 | 2.0, corrected: 0.10-0.20 | unrounded (2.0, corrected): 0.10000-0.20000 | largest shift relative to the difference between the two realizations of its family: +0.00 against 0.00 (S34, simple 31); 0 of 12 cell values move by more than that difference [S34, S35, S36] | the third number of the row; as P52
+P55 | L170 | printed: 0.65-0.78; +17 to +26 | switch off: 0.65-0.78; +17 to +26 [reproduced] | corrected: 0.62-0.79; +15 to +29 | largest shift relative to the difference between the two realizations of its family: +0.044 against 0.008 (F06, simple 101); 4 of 8 cell values move by more than that difference [F06, F07] | Table 4, row 1; as P38
+P57 | L172 | printed: 0.00-0.64; +0.0 to +6.7 | switch off: 0.00-0.64; +0.0 to +6.7 [reproduced] | corrected: 0.00-0.63; +0.0 to +5.3 | largest shift relative to the difference between the two realizations of its family: -3.94 against 3.42 (F02, BE 101); 2 of 8 cell values move by more than that difference [F01, F02] | Table 4, row 3; as P37
+P60 | L175 | printed: 0.00-0.04; 13-34 | 1.4142, correction off: 0.00-0.04; 13-34 [reproduced] | 2.0, correction off: 0.00-0.05; 11-33 | 1.4142, corrected: 0.00-0.01; 13-32 | 2.0, corrected: 0.00-0.01; 12-31 | unrounded (2.0, corrected): 0.000070-0.007899; 12.14050-30.73794 | largest shift relative to the difference between the two realizations of its family: -0.024 against 0.025 (S51, BE 31); 0 of 8 cell values move by more than that difference [S51, S50] | Table 4, row 6; as P02 and P03
+P61 | L176 | printed: 0.00-0.04; 16-34 | 1.4142, correction off: 0.00-0.04; 16-34 [reproduced] | 2.0, correction off: 0.00-0.05; 15-32 | 1.4142, corrected: 0.00-0.03; 15-31 | 2.0, corrected: 0.00-0.04; 14-29 | unrounded (2.0, corrected): 0.000630-0.036184; 13.5696-28.8439 | largest shift relative to the difference between the two realizations of its family: +0.027 against 0.008 (S31, BE 101); 1 of 8 cell values move by more than that difference [S31, S32] | Table 4, row 7; as P51
+P62 | L177 | printed: 0.03-0.17; 2.6-20 | 1.4142, correction off: 0.03-0.17; 2.6-20 [reproduced] | 2.0, correction off: 0.03-0.14; 2.9-20 | 1.4142, corrected: 0.05-0.32; 4.4-18 | 2.0, corrected: 0.04-0.28; 4.5-18 | unrounded (2.0, corrected): 0.03999-0.27885; 4.47305-18.39908 | largest shift relative to the difference between the two realizations of its family: +0.14 against 0.02 (S08, BE 31); 2 of 8 cell values move by more than that difference [S02, S08] | Table 4, row 8; as P44
+P63 | L178 | printed: 0.00; 35-67 | 1.4142, correction off: 0.00; 35-67 [reproduced] | 2.0, correction off: 0.00; 36-67 | 1.4142, corrected: 0.00; 34-66 | 2.0, corrected: 0.00; 35-66 | unrounded (2.0, corrected): 0.00000-0.00015; 34.80881-66.00761 | largest shift relative to the difference between the two realizations of its family: -2.29 against 7.65 (S04, BE 101); 0 of 8 cell values move by more than that difference [S04, S10] | Table 4, row 9; as P44
+P64 | L179 | printed: 0.84-1.10; 4.6-12.9 | 1.4142, correction off: 0.84-1.10; 4.6-12.9 [reproduced] | 2.0, correction off: 0.85-1.10; 4.7-12.8 | 1.4142, corrected: 0.88-1.06; 4.0-14.3 | 2.0, corrected: 0.88-1.06; 4.0-14.2 | unrounded (2.0, corrected): 0.87639-1.05699; 4.00242-14.18320 | largest shift relative to the difference between the two realizations of its family: -0.02 against 0.01 (S07, simple 101); 1 of 8 cell values move by more than that difference [S01, S07] | Table 4, row 10; as P44
+P65 | L182-186 | printed: 0.00-0.64 | switch off: 0.00-0.64 [reproduced] | corrected: 0.00-0.63 | largest shift relative to the difference between the two realizations of its family: +0.101 against 0.089 (F01, BE 101); 1 of 8 cell values move by more than that difference [F01, S49] | Figure 3: the caption number of the extended grid (as P37); panel a is the clean-strata posterior, given in the detail S49 and below; the figure is not redrawn here; panel b is drawn under the older rule and needs the GPU
+P83 | L248, 250 | printed: 16 of 16 per-quartile means between 2 and 3 (2.45-2.98); 98.6-99.7% in 3 of 4 | 1.4142, correction off: 16 of 16 per-quartile means between 2 and 3 (2.45-2.98); 98.6-99.7% in 3 of 4 [reproduced] | 2.0, correction off: 16 of 16 per-quartile means between 2 and 3 (2.47-2.99); 98.6-99.7% in 3 of 4 | 1.4142, corrected: 16 of 16 per-quartile means between 2 and 3 (2.28-2.99); 76.9-87.2% in 3 of 4 | 2.0, corrected: 16 of 16 per-quartile means between 2 and 3 (2.33-2.99); 76.9-87.2% in 3 of 4 | unrounded (2.0, corrected): 16 of 16 per-quartile means between 2 and 3 (2.32829-2.99208); 76.91832-87.18189% in 3 of 4 | largest shift relative to the difference between the two realizations of its family: -0.2276 against 0.0088 (F03, BE 101); 8 of 20 cell values move by more than that difference [S27, S28, S29, S30, F03] | as P22 and P23; the older-rule 98.6-99.8% needs the GPU
+P85 | L264 | printed: 16 of 16 per-quartile means between 2 and 3 (2.45-2.98) | 1.4142, correction off: 16 of 16 per-quartile means between 2 and 3 (2.45-2.98) [reproduced] | 2.0, correction off: 16 of 16 per-quartile means between 2 and 3 (2.47-2.99) | 1.4142, corrected: 16 of 16 per-quartile means between 2 and 3 (2.28-2.99) | 2.0, corrected: 16 of 16 per-quartile means between 2 and 3 (2.33-2.99) | unrounded (2.0, corrected): 16 of 16 per-quartile means between 2 and 3 (2.32829-2.99208) | largest shift relative to the difference between the two realizations of its family: +0.07 against 0.02 (S30, BE 101); 6 of 16 cell values move by more than that difference [S27, S28, S29, S30] | "two to three times formal"; as P22; the other numbers of the sentence are on record or not of this stage
+P87 | L280 | printed: 16 of 16 per-quartile means between 2 and 3 (2.45-2.98); 3 of 4 | 1.4142, correction off: 16 of 16 per-quartile means between 2 and 3 (2.45-2.98); 3 of 4 [reproduced] | 2.0, correction off: 16 of 16 per-quartile means between 2 and 3 (2.47-2.99); 3 of 4 | 1.4142, corrected: 16 of 16 per-quartile means between 2 and 3 (2.28-2.99); 3 of 4 | 2.0, corrected: 16 of 16 per-quartile means between 2 and 3 (2.33-2.99); 3 of 4 | unrounded (2.0, corrected): 16 of 16 per-quartile means between 2 and 3 (2.32829-2.99208); 3 of 4 | largest shift relative to the difference between the two realizations of its family: -0.2276 against 0.0088 (F03, BE 101); 8 of 20 cell values move by more than that difference [S27, S28, S29, S30, F03] | conclusion 1; as P16 and P22
+P88 | L281 | printed: 0.1-0.2 | 1.4142, correction off: 0.1-0.2 [reproduced] | 2.0, correction off: 0.1-0.2 | 1.4142, corrected: 0.1-0.2 | 2.0, corrected: 0.1-0.2 | unrounded (2.0, corrected): 0.10000-0.20000 | largest shift relative to the difference between the two realizations of its family: +0.00 against 0.00 (S34, simple 31); 0 of 12 cell values move by more than that difference [S34, S35, S36] | conclusion 2; as P52
+P90 | L284 | printed: 0.0-0.6 | switch off: 0.0-0.6 [reproduced] | corrected: 0.0-0.6 | largest shift relative to the difference between the two realizations of its family: +0.101 against 0.089 (F01, BE 101); 1 of 4 cell values move by more than that difference [F01] | conclusion 5: the extended-grid range; as P37; its other leakage-rule numbers are on record in stage 4QD
+P95 | L310 | printed: 0.65-0.78; 0.66 at +25.7; +21.3 and +20.7; 17-24 and 28-35; 0.003; 98.6-99.7%; 0.00-0.64; pin costs over their older-rule values 0.77 to 1.07 | switch off: 0.65-0.78; 0.66 at +25.7; +21.3 and +20.7; 17-24 and 28-35; 0.003; 98.6-99.7%; 0.00-0.64; pin costs over their older-rule values 0.77 to 1.07 [reproduced] | corrected: 0.62-0.79; 0.70 at +28.5; +22.0 and +20.9; 18-23 and 29-37; 0.002; 76.9-87.2%; 0.00-0.63; pin costs over their older-rule values NOT AVAILABLE (the older side is uncorrected; the mixture reads 0.80 to 1.27) | largest shift relative to the difference between the two realizations of its family: -0.2276 against 0.0088 (F03, BE 101); 9 of 24 cell values move by more than that difference [F06, F07, F08, F09, F03, F01] | Appendix A, correction 25, the leakage side; the last item divides by older-rule costs, which exist on uncorrected velocities only; every older-rule number of the entry needs the GPU
+
+ROUNDING. Stratified rows whose value for the paper (2.0, corrected; the unrounded value rounded once) differs from
+what the route of the paper would give (the reader's printed digits rounded half up):
+  none
+
+STATEMENTS whose wording could be touched (labels, leading nodes, the thresholds the paper states), in the four states.
+'The print' is the state of draft 0.21 (1.4142, correction off); 'the value for the paper' is 2.0, corrected.
+  clean strata, amplitude node with the largest posterior, per cell (Figure 3a, P65): 1.4142 off: 0.0, 0.0, 0.0, 0.0 | 2.0 off: 0.0, 0.0, 0.0, 0.0 | 1.4142 corrected: 0.0, 0.0, 0.0, 0.0 | 2.0 corrected: 0.0, 0.0, 0.0, 0.0 | the same in all four
+  clean strata, cells in which amplitude 0.5 is disfavoured (lnZ(0.5) - lnZ(0) negative; P03): 1.4142 off: 4 of 4 | 2.0 off: 4 of 4 | 1.4142 corrected: 4 of 4 | 2.0 corrected: 4 of 4 | the same in all four
+  clean strata one by one, the reader's own label (calcs/stage11b_r1read.py, block R1-A; its bar is -5 in every stratum and cell): 1.4142 off: B1 MAP CELL: NOT EXCLUDED at bar (max -1.07) | 2.0 off: B1 MAP CELL: NOT EXCLUDED at bar (max -1.10) | 1.4142 corrected: B1 MAP CELL: DISFAVOURED (all <= -2, not all <= -5) | 2.0 corrected: B1 MAP CELL: DISFAVOURED (all <= -2, not all <= -5) | 2.0 against 1.4142: DIFFERS with the correction off, same corrected; the print against the value for the paper: DIFFERS
+  the weakest clean stratum, its cell and quartile (P45): 1.4142 off: BE 31, Q1 | 2.0 off: BE 31, Q1 | 1.4142 corrected: BE 31, Q1 | 2.0 corrected: BE 31, Q1 | the same in all four
+  all strata, shared and independent rates, 'negative in every family, realization and convention' (P42): 1.4142 off: negative in 8 of 8 | 2.0 off: negative in 8 of 8 | 1.4142 corrected: negative in 8 of 8 | 2.0 corrected: negative in 8 of 8 | the same in all four
+  ladder over the companion nodes, cells with a negative lnZ(0.5) - lnZ(0) at 0.10 / 0.20 / 0.35 and with a positive one without companions (P44, P62 to P64): 1.4142 off: 4 / 4 / 4 of 4, and 4 of 4 | 2.0 off: 4 / 4 / 4 of 4, and 4 of 4 | 1.4142 corrected: 4 / 4 / 4 of 4, and 4 of 4 | 2.0 corrected: 4 / 4 / 4 of 4, and 4 of 4 | the same in all four
+  per-quartile means of the noise factor between 2 and 3, 'two to three times formal' (P09, P46, P83, P85, P87): 1.4142 off: 16 of 16 | 2.0 off: 16 of 16 | 1.4142 corrected: 16 of 16 | 2.0 corrected: 16 of 16 | the same in all four
+  width node with the largest posterior, per quartile over the four cells (P17, P48): 1.4142 off: Q1 0.0/0.0/0.0/0.0; Q2 0.1/0.0/0.1/0.0; Q3 0.0/0.0/0.0/0.0; Q4 0.1/0.1/0.1/0.1 | 2.0 off: Q1 0.0/0.0/0.0/0.0; Q2 0.1/0.0/0.1/0.0; Q3 0.0/0.0/0.0/0.0; Q4 0.1/0.1/0.1/0.1 | 1.4142 corrected: Q1 0.0/0.0/0.0/0.0; Q2 0.1/0.0/0.1/0.0; Q3 0.0/0.0/0.0/0.0; Q4 0.1/0.1/0.1/0.1 | 2.0 corrected: Q1 0.0/0.0/0.0/0.0; Q2 0.1/0.0/0.1/0.0; Q3 0.0/0.0/0.0/0.0; Q4 0.1/0.1/0.1/0.1 | the same in all four
+  companion node with the largest profile likelihood, per quartile over the four cells (P52, P54, P88): 1.4142 off: Q1 0.10/0.10/0.10/0.10; Q2 0.10/0.20/0.10/0.20; Q3 0.20/0.20/0.20/0.20; Q4 0.70/0.70/0.70/0.70 | 2.0 off: Q1 0.10/0.10/0.10/0.10; Q2 0.10/0.20/0.10/0.20; Q3 0.20/0.20/0.20/0.20; Q4 0.70/0.70/0.70/0.70 | 1.4142 corrected: Q1 0.10/0.10/0.10/0.10; Q2 0.10/0.20/0.10/0.20; Q3 0.20/0.20/0.20/0.20; Q4 0.70/0.70/0.70/0.70 | 2.0 corrected: Q1 0.10/0.10/0.10/0.10; Q2 0.10/0.20/0.10/0.20; Q3 0.20/0.20/0.20/0.20; Q4 0.70/0.70/0.70/0.70 | the same in all four
+  all-strata amplitude 'stays below 0.16' under the three conventions (P53): 1.4142 off: yes (largest 0.154) | 2.0 off: yes (largest 0.150) | 1.4142 corrected: NO (largest 0.175) | 2.0 corrected: NO (largest 0.182) | 2.0 against 1.4142: DIFFERS with the correction off, DIFFERS corrected; the print against the value for the paper: DIFFERS
+  clean strata under the envelope, cells in which amplitude 0.5 is disfavoured (P51, P61): 1.4142 off: 4 of 4 | 2.0 off: 4 of 4 | 1.4142 corrected: 4 of 4 | 2.0 corrected: 4 of 4 | the same in all four
+  2 of 11 statements differ between the print and the value for the paper. The labels of the fits' own texts (calcs/stage9i_finealpha.py, calcs/stage9j_stdext.py) exist with the correction off only and are given above, under THE CEILING TERM.
+
+MODEL-SIDE ROWS (expectations evaluated at a fitted cell; the evaluation needs the GPU and is not run here)
+the cell is the best cell of the older-rule full-sample cube (photow3), which has no stored cell log-probabilities:
+whether it moves under the correction cannot be read without a new fit. The same lines on the leakage-rule cube a2c:
+  seed 31 | older rule, as printed: newton       alpha=0.0 eta=1.05 wr=0.2 fcomp=0.2 fpm=3.0 kw=1.0 sq=0.1 | leakage rule, switch off: alpha=0.0 eta=1.05 wr=0.2 fcomp=0.2 fpm=3.0 kw=0.7 sq=0.1 | corrected: alpha=0.0 eta=1.05 wr=0.2 fcomp=0.2 fpm=3.0 kw=0.7 sq=0.1 | same cell
+  seed 31 | older rule, as printed: prof-simple  alpha=0.0 eta=1.05 wr=0.2 fcomp=0.2 fpm=3.0 kw=1.0 sq=0.1 | leakage rule, switch off: alpha=0.0 eta=1.05 wr=0.2 fcomp=0.2 fpm=3.0 kw=0.7 sq=0.1 | corrected: alpha=0.0 eta=1.05 wr=0.2 fcomp=0.2 fpm=3.0 kw=0.7 sq=0.1 | same cell
+  seed 31 | older rule, as printed: prof-BE      alpha=0.5 eta=1.05 wr=0.2 fcomp=0.2 fpm=3.0 kw=1.0 sq=0.1 | leakage rule, switch off: alpha=0.5 eta=1.05 wr=0.2 fcomp=0.2 fpm=3.0 kw=0.7 sq=0.1 | corrected: alpha=0.5 eta=1.05 wr=0.2 fcomp=0.2 fpm=3.0 kw=1.0 sq=0.1 | THE CELL MOVES
+  seed 101 | older rule, as printed: newton       alpha=0.0 eta=1.05 wr=0.2 fcomp=0.2 fpm=3.0 kw=1.0 sq=0.1 | leakage rule, switch off: alpha=0.0 eta=1.05 wr=0.2 fcomp=0.2 fpm=3.0 kw=0.7 sq=0.1 | corrected: alpha=0.0 eta=1.05 wr=0.2 fcomp=0.2 fpm=3.0 kw=0.7 sq=0.1 | same cell
+  seed 101 | older rule, as printed: prof-simple  alpha=0.5 eta=1.05 wr=0.2 fcomp=0.2 fpm=2.1 kw=1.0 sq=0.1 | leakage rule, switch off: alpha=0.5 eta=1.05 wr=0.2 fcomp=0.2 fpm=2.1 kw=1.0 sq=0.1 | corrected: alpha=0.5 eta=1.05 wr=0.2 fcomp=0.2 fpm=2.4 kw=1.0 sq=0.1 | THE CELL MOVES
+  seed 101 | older rule, as printed: prof-BE      alpha=0.5 eta=1.05 wr=0.2 fcomp=0.2 fpm=3.0 kw=1.0 sq=0.1 | leakage rule, switch off: alpha=0.5 eta=1.05 wr=0.2 fcomp=0.2 fpm=3.0 kw=1.0 sq=0.1 | corrected: alpha=0.5 eta=1.05 wr=0.2 fcomp=0.2 fpm=3.0 kw=1.0 sq=0.1 | same cell
+P70 | L192 | printed: model ratio 1.006/1.009 and 1.015/1.019 at the Newton-best cell, 1.077-1.084 at the best boosted cells; excess +0.042-0.046 (+0.059-0.069) | cell on the leakage-rule cube: Newton-best does not move under the correction, 2 of 6 cells move in all | not re-evaluated: the evaluation is a model run on the GPU (calcs/stage7ka_median.py, 5.5 min on record), and the data ratio it is compared with changed (stage 4QB) -> left to the GPU part of this stage
+P75 | L218 | printed: 4.2-4.3 band and 3.4-3.5 overshoot pairs expected, about 0.7 at 20-50 kAU | cell (Newton-best of the simple family, the same expression): does not move on the leakage-rule cube | not re-evaluated: a model run on the GPU (calcs/stage11g_censusmatched.py, 27.8 min on record); the observed counts and the probabilities belong to the model-free recount -> left to the GPU part of this stage (the cell is read again once the older-rule cube exists on corrected velocities; if it has not moved the expectations stand as printed)
+inheriting sites: P07, P12 (as P70); P08, P13, P78, P94 (the expectation of P75); P91 (as P70 and P75)
+the eccentricity cell of the strata tables (eta, near-parabolic weight; best cell of the cube a2id with the prior), switch off -> corrected: simple 31 (1.05, 0.30) at amplitude 0.5 -> (1.05, 0.30) at amplitude 0.5; simple 101 (1.05, 0.30) at amplitude 0.5 -> (1.05, 0.30) at amplitude 0.5; BE 31 (1.05, 0.30) at amplitude 0.5 -> (1.05, 0.30) at amplitude 0.5; BE 101 (1.05, 0.30) at amplitude 0.5 -> (1.05, 0.30) at amplitude 0.5 -> the cell the strata tables are built at does not move
+
+NOT DONE HERE, AND WHY
+  1 every older-rule value (photow3 and photow cubes; in parentheses in the paper): no stored cell log-probabilities, a new fit on the GPU. Sites: P23, P24, P32, P34, P37, P38, P55, P57, P83, P95, and with them every difference between the two rules (P30).
+  2 the last item of P95 (pin costs over their older-rule values) and the lines 'shifts, newer minus older', the bars B1 to B4 and statement T7 in the appended text of stage 12A: on corrected velocities they set a corrected leakage side against an uncorrected older side. They are printed for the record and are not results.
+  3 P70 and P75 (model side): the evaluation needs the GPU; the cell is defined on the older-rule cube (see above).
+  4 Figures 2a and 3a (P26, P65): the numbers are in the rows and in the detail lines S15 to S18 and S49; the figures are not redrawn (calcs/paper1_figures.py parses data/stage9j_stdext.txt for panel 2a and reads the stored tables for panel 3a).
+  5 the line 'G11H-1 regression' in the appended text of calcs/stage11h_fcompladder.py reads FAIL on corrected tables by construction: it looks for the uncorrected strings of data/stage11b_r1read.txt. Part (a) of that text reads the stored older-rule cubes and is unchanged.
+  6 the model's selection step is unchanged (the stored cell log-probabilities are those of the fits on record); the strata tables keep the eccentricity cell they were built at.
+  7 no read of tag c20 is compared with a text of October as an identity: those texts hold at the ceiling term 1.4142 only. The line 'G11H-1 regression' of calcs/stage11h_fcompladder.py therefore reads FAIL on the tables of the tag with the correction off as well, and the lines of the readers that quote a stored string do not apply.
+  8 the cell log-probabilities of tag c20 are those of a fit run with the switch T3_ROT unset; the corrected strata tables are those cell log-probabilities times the corrected pairs, as for the tables b2id (item 6).
+
+DETAIL (per cell: switch off -> corrected (shift); the difference between the realizations 31 and 101 of each
+family, switch off -> corrected; the cells whose shift is larger than that difference with the switch off)
+(keys S: on the strata tables of tag c20, ceiling term 2.0; keys F: full sample, as in data/stage4qe_reads.txt)
+F01 extended noise grid (reader B), amplitude: simple 31 0.000 -> 0.000 (+0.000); simple 101 0.642 -> 0.506 (-0.136); BE 31 0.559 -> 0.626 (+0.067); BE 101 0.470 -> 0.571 (+0.101) | realizations 31 against 101: simple 0.642 -> 0.506, BE 0.089 -> 0.055 | shift larger than that difference: BE 101
+F02 extended noise grid, lnL over Newton: simple 31 +0.00 -> +0.00 (+0.00); simple 101 +6.33 -> +5.29 (-1.03); BE 31 +3.31 -> +2.76 (-0.55); BE 101 +6.73 -> +2.79 (-3.94) | realizations 31 against 101: simple 6.33 -> 5.29, BE 3.42 -> 0.03 | shift larger than that difference: BE 101
+F03 extended noise grid, posterior share of the top noise node 3.0: simple 31 0.9858 -> 0.8370 (-0.1488); simple 101 0.0323 -> 0.0444 (+0.0121); BE 31 0.9880 -> 0.8718 (-0.1162); BE 101 0.9968 -> 0.7692 (-0.2276) | realizations 31 against 101: simple 0.9535 -> 0.7926, BE 0.0088 -> 0.1026 | shift larger than that difference: BE 31, BE 101
+F04 what the extension gives up, amplitude (five-node read minus extended read): simple 31 +0.593 -> +0.517 (-0.076); simple 101 +0.048 -> +0.112 (+0.064); BE 31 +0.170 -> +0.147 (-0.023); BE 101 +0.163 -> +0.190 (+0.027) | realizations 31 against 101: simple 0.545 -> 0.405, BE 0.007 -> 0.043 | shift larger than that difference: BE 31, BE 101
+F05 what the extension gives up, lnL: simple 31 +5.42 -> +7.62 (+2.20); simple 101 +8.16 -> +8.70 (+0.54); BE 31 +4.95 -> +7.45 (+2.50); BE 101 +2.36 -> +7.18 (+4.82) | realizations 31 against 101: simple 2.74 -> 1.08, BE 2.59 -> 0.27 | shift larger than that difference: BE 101
+F06 physical envelope (reader D, noise factor at most 1.8), amplitude: simple 31 0.648 -> 0.617 (-0.031); simple 101 0.657 -> 0.700 (+0.044); BE 31 0.665 -> 0.703 (+0.038); BE 101 0.784 -> 0.788 (+0.004) | realizations 31 against 101: simple 0.008 -> 0.083, BE 0.119 -> 0.086 | shift larger than that difference: simple 31, simple 101
+F07 physical envelope, lnL over Newton: simple 31 +16.97 -> +15.45 (-1.53); simple 101 +25.70 -> +28.52 (+2.82); BE 31 +21.95 -> +17.80 (-4.15); BE 101 +19.54 -> +24.08 (+4.54) | realizations 31 against 101: simple 8.73 -> 13.07, BE 2.41 -> 6.28 | shift larger than that difference: BE 31, BE 101
+F08 kinematics cost of pinning the companion fraction at 0.10, six-node noise grid: simple 31 18.69 -> 22.06 (+3.36); simple 101 17.03 -> 20.25 (+3.22); BE 31 20.23 -> 18.10 (-2.13); BE 101 23.66 -> 23.37 (-0.29) | realizations 31 against 101: simple 1.66 -> 1.81, BE 3.43 -> 5.27 | shift larger than that difference: simple 31, simple 101
+F09 kinematics cost of pinning the companion fraction at 0.35, six-node noise grid: simple 31 31.50 -> 34.67 (+3.18); simple 101 28.28 -> 30.56 (+2.29); BE 31 34.54 -> 37.43 (+2.88); BE 101 28.82 -> 28.63 (-0.18) | realizations 31 against 101: simple 3.22 -> 4.11, BE 5.73 -> 8.79 | shift larger than that difference: none
+F10 kinematics cost of pinning the companion fraction at 0.10, five-node noise grid: simple 31 13.92 -> 20.04 (+6.11); simple 101 17.03 -> 20.25 (+3.22); BE 31 22.40 -> 20.26 (-2.13); BE 101 22.79 -> 21.55 (-1.24) | realizations 31 against 101: simple 3.11 -> 0.22, BE 0.39 -> 1.28 | shift larger than that difference: simple 31, simple 101, BE 31, BE 101
+F11 kinematics cost of pinning the companion fraction at 0.35, five-node noise grid: simple 31 30.76 -> 39.66 (+8.89); simple 101 28.28 -> 30.83 (+2.55); BE 31 34.22 -> 42.77 (+8.55); BE 101 22.72 -> 27.08 (+4.36) | realizations 31 against 101: simple 2.49 -> 8.82, BE 11.50 -> 15.69 | shift larger than that difference: simple 31, simple 101
+F12 five-node read (reader A), posterior of the wobble scale factor on its lowest node 0.7: simple 31 0.554 -> 0.198 (-0.356); simple 101 0.002 -> 0.001 (-0.001); BE 31 0.567 -> 0.057 (-0.510); BE 101 0.169 -> 0.005 (-0.164) | realizations 31 against 101: simple 0.553 -> 0.198, BE 0.399 -> 0.052 | shift larger than that difference: BE 31
+F13 five-node read, amplitude (on record in stage 4QD): simple 31 0.593 -> 0.517 (-0.076); simple 101 0.690 -> 0.618 (-0.072); BE 31 0.729 -> 0.773 (+0.044); BE 101 0.633 -> 0.760 (+0.127) | realizations 31 against 101: simple 0.097 -> 0.101, BE 0.096 -> 0.013 | shift larger than that difference: BE 101
+F14 five-node read, lnL over Newton (on record in stage 4QD): simple 31 +5.42 -> +7.62 (+2.20); simple 101 +14.48 -> +13.99 (-0.49); BE 31 +8.26 -> +10.21 (+1.95); BE 101 +9.09 -> +9.97 (+0.88) | realizations 31 against 101: simple 9.06 -> 6.37, BE 0.83 -> 0.24 | shift larger than that difference: BE 31, BE 101
+S01 clean strata Q1-Q3 at the companion node 0.00, lnZ(0.5) - lnZ(0): simple 31 +5.37 -> +6.69 (+1.32); simple 101 +10.48 -> +8.24 (-2.24); BE 31 +4.71 -> +4.00 (-0.71); BE 101 +12.82 -> +14.18 (+1.36) | realizations 31 against 101: simple 5.11 -> 1.55, BE 8.11 -> 10.18 | shift larger than that difference: none
+S02 clean strata Q1-Q3 at the companion node 0.10, lnZ(0.5) - lnZ(0): simple 31 -12.50 -> -13.00 (-0.50); simple 101 -19.67 -> -18.40 (+1.27); BE 31 -2.94 -> -4.47 (-1.53); BE 101 -13.21 -> -13.65 (-0.44) | realizations 31 against 101: simple 7.17 -> 5.40, BE 10.27 -> 9.18 | shift larger than that difference: none
+S03 clean strata Q1-Q3 at the companion node 0.20, lnZ(0.5) - lnZ(0): simple 31 -32.86 -> -36.23 (-3.37); simple 101 -43.65 -> -43.17 (+0.48); BE 31 -20.85 -> -23.43 (-2.58); BE 101 -27.24 -> -28.47 (-1.23) | realizations 31 against 101: simple 10.79 -> 6.94, BE 6.39 -> 5.04 | shift larger than that difference: none
+S04 clean strata Q1-Q3 at the companion node 0.35, lnZ(0.5) - lnZ(0): simple 31 -53.81 -> -54.11 (-0.30); simple 101 -66.85 -> -66.01 (+0.84); BE 31 -36.06 -> -34.81 (+1.25); BE 101 -43.71 -> -46.00 (-2.29) | realizations 31 against 101: simple 13.04 -> 11.90, BE 7.65 -> 11.19 | shift larger than that difference: none
+S05 clean strata Q1-Q3 at the companion node 0.50, lnZ(0.5) - lnZ(0): simple 31 -72.46 -> -73.66 (-1.20); simple 101 -76.94 -> -76.61 (+0.33); BE 31 -46.31 -> -45.11 (+1.20); BE 101 -51.17 -> -54.06 (-2.89) | realizations 31 against 101: simple 4.48 -> 2.95, BE 4.86 -> 8.95 | shift larger than that difference: none
+S06 clean strata Q1-Q3 at the companion node 0.70, lnZ(0.5) - lnZ(0): simple 31 -88.17 -> -91.04 (-2.87); simple 101 -86.96 -> -86.05 (+0.91); BE 31 -60.06 -> -65.13 (-5.07); BE 101 -59.37 -> -59.68 (-0.31) | realizations 31 against 101: simple 1.21 -> 4.99, BE 0.69 -> 5.45 | shift larger than that difference: simple 31, BE 31
+S07 clean strata Q1-Q3 at the companion node 0.00, marginal amplitude: simple 31 0.89 -> 0.89 (+0.00); simple 101 0.90 -> 0.88 (-0.02); BE 31 0.85 -> 0.99 (+0.14); BE 101 1.10 -> 1.06 (-0.04) | realizations 31 against 101: simple 0.01 -> 0.01, BE 0.25 -> 0.07 | shift larger than that difference: simple 101
+S08 clean strata Q1-Q3 at the companion node 0.10, marginal amplitude: simple 31 0.12 -> 0.19 (+0.07); simple 101 0.03 -> 0.04 (+0.01); BE 31 0.14 -> 0.28 (+0.14); BE 101 0.12 -> 0.20 (+0.08) | realizations 31 against 101: simple 0.09 -> 0.15, BE 0.02 -> 0.08 | shift larger than that difference: BE 31, BE 101
+S09 clean strata Q1-Q3 at the companion node 0.20, marginal amplitude: simple 31 0.03 -> 0.00 (-0.03); simple 101 0.00 -> 0.00 (+0.00); BE 31 0.03 -> 0.00 (-0.03); BE 101 0.00 -> 0.01 (+0.01) | realizations 31 against 101: simple 0.03 -> 0.00, BE 0.03 -> 0.01 | shift larger than that difference: none
+S10 clean strata Q1-Q3 at the companion node 0.35, marginal amplitude: simple 31 0.00 -> 0.00 (+0.00); simple 101 0.00 -> 0.00 (+0.00); BE 31 0.00 -> 0.00 (+0.00); BE 101 0.00 -> 0.00 (+0.00) | realizations 31 against 101: simple 0.00 -> 0.00, BE 0.00 -> 0.00 | shift larger than that difference: none
+S11 clean strata Q1-Q3 at the companion node 0.50, marginal amplitude: simple 31 0.00 -> 0.00 (+0.00); simple 101 0.00 -> 0.00 (+0.00); BE 31 0.00 -> 0.00 (+0.00); BE 101 0.00 -> 0.00 (+0.00) | realizations 31 against 101: simple 0.00 -> 0.00, BE 0.00 -> 0.00 | shift larger than that difference: none
+S12 clean strata Q1-Q3 at the companion node 0.70, marginal amplitude: simple 31 0.00 -> 0.00 (+0.00); simple 101 0.00 -> 0.00 (+0.00); BE 31 0.00 -> 0.00 (+0.00); BE 101 0.00 -> 0.00 (+0.00) | realizations 31 against 101: simple 0.00 -> 0.00, BE 0.00 -> 0.00 | shift larger than that difference: none
+S13 all strata, lnZ(0.5) - lnZ(0), shared companion rate: simple 31 -16.32 -> -21.65 (-5.33); simple 101 -26.82 -> -28.65 (-1.83); BE 31 -4.66 -> -10.12 (-5.46); BE 101 -15.40 -> -18.48 (-3.08) | realizations 31 against 101: simple 10.50 -> 7.00, BE 10.74 -> 8.36 | shift larger than that difference: none
+S14 all strata, lnZ(0.5) - lnZ(0), independent rates: simple 31 -18.59 -> -19.47 (-0.88); simple 101 -24.77 -> -26.56 (-1.79); BE 31 -3.07 -> -7.91 (-4.84); BE 101 -13.55 -> -16.20 (-2.65) | realizations 31 against 101: simple 6.18 -> 7.09, BE 10.48 -> 8.29 | shift larger than that difference: none
+S15 Q1 alone, marginal amplitude (Table 3, Figure 2a): simple 31 0.149 -> 0.099 (-0.050); simple 101 0.052 -> 0.080 (+0.028); BE 31 0.198 -> 0.250 (+0.052); BE 101 0.097 -> 0.148 (+0.051) | realizations 31 against 101: simple 0.097 -> 0.019, BE 0.101 -> 0.102 | shift larger than that difference: none
+S16 Q2 alone, marginal amplitude (Table 3, Figure 2a): simple 31 0.116 -> 0.168 (+0.052); simple 101 0.024 -> 0.018 (-0.006); BE 31 0.103 -> 0.164 (+0.061); BE 101 0.076 -> 0.042 (-0.034) | realizations 31 against 101: simple 0.092 -> 0.150, BE 0.027 -> 0.122 | shift larger than that difference: BE 31, BE 101
+S17 Q3 alone, marginal amplitude (Table 3, Figure 2a): simple 31 0.120 -> 0.064 (-0.056); simple 101 0.174 -> 0.147 (-0.027); BE 31 0.162 -> 0.090 (-0.072); BE 101 0.204 -> 0.148 (-0.056) | realizations 31 against 101: simple 0.054 -> 0.083, BE 0.042 -> 0.058 | shift larger than that difference: simple 31, BE 31, BE 101
+S18 Q4 alone, marginal amplitude (Table 3, Figure 2a): simple 31 0.675 -> 0.709 (+0.034); simple 101 0.738 -> 0.701 (-0.037); BE 31 0.883 -> 0.620 (-0.263); BE 101 0.867 -> 0.815 (-0.052) | realizations 31 against 101: simple 0.063 -> 0.008, BE 0.016 -> 0.195 | shift larger than that difference: BE 31, BE 101
+S19 Q1, posterior share of zero per-system width: simple 31 1.00 -> 0.99 (-0.01); simple 101 0.99 -> 1.00 (+0.01); BE 31 0.99 -> 0.99 (+0.00); BE 101 0.99 -> 1.00 (+0.01) | realizations 31 against 101: simple 0.01 -> 0.01, BE 0.00 -> 0.01 | shift larger than that difference: BE 101
+S20 Q2, posterior share of zero per-system width: simple 31 0.42 -> 0.46 (+0.04); simple 101 0.82 -> 0.87 (+0.05); BE 31 0.35 -> 0.14 (-0.21); BE 101 0.84 -> 0.86 (+0.02) | realizations 31 against 101: simple 0.40 -> 0.41, BE 0.49 -> 0.72 | shift larger than that difference: none
+S21 Q3, posterior share of zero per-system width: simple 31 0.90 -> 0.90 (+0.00); simple 101 0.95 -> 0.96 (+0.01); BE 31 0.92 -> 0.91 (-0.01); BE 101 0.94 -> 0.97 (+0.03) | realizations 31 against 101: simple 0.05 -> 0.06, BE 0.02 -> 0.06 | shift larger than that difference: BE 101
+S22 Q4, posterior share of zero per-system width: simple 31 0.02 -> 0.03 (+0.01); simple 101 0.04 -> 0.10 (+0.06); BE 31 0.00 -> 0.01 (+0.01); BE 101 0.05 -> 0.12 (+0.07) | realizations 31 against 101: simple 0.02 -> 0.07, BE 0.05 -> 0.11 | shift larger than that difference: simple 101, BE 101
+S23 Q1, width node with the largest posterior: simple 31 0.0 -> 0.0 (+0.0); simple 101 0.0 -> 0.0 (+0.0); BE 31 0.0 -> 0.0 (+0.0); BE 101 0.0 -> 0.0 (+0.0) | realizations 31 against 101: simple 0.0 -> 0.0, BE 0.0 -> 0.0 | shift larger than that difference: none
+S24 Q2, width node with the largest posterior: simple 31 0.1 -> 0.1 (+0.0); simple 101 0.0 -> 0.0 (+0.0); BE 31 0.1 -> 0.1 (+0.0); BE 101 0.0 -> 0.0 (+0.0) | realizations 31 against 101: simple 0.1 -> 0.1, BE 0.1 -> 0.1 | shift larger than that difference: none
+S25 Q3, width node with the largest posterior: simple 31 0.0 -> 0.0 (+0.0); simple 101 0.0 -> 0.0 (+0.0); BE 31 0.0 -> 0.0 (+0.0); BE 101 0.0 -> 0.0 (+0.0) | realizations 31 against 101: simple 0.0 -> 0.0, BE 0.0 -> 0.0 | shift larger than that difference: none
+S26 Q4, width node with the largest posterior: simple 31 0.1 -> 0.1 (+0.0); simple 101 0.1 -> 0.1 (+0.0); BE 31 0.1 -> 0.1 (+0.0); BE 101 0.1 -> 0.1 (+0.0) | realizations 31 against 101: simple 0.0 -> 0.0, BE 0.0 -> 0.0 | shift larger than that difference: none
+S27 Q1, mean of the noise posterior E[f_pm]: simple 31 2.99 -> 2.98 (-0.01); simple 101 2.96 -> 2.99 (+0.03); BE 31 2.97 -> 2.99 (+0.02); BE 101 2.97 -> 2.97 (+0.00) | realizations 31 against 101: simple 0.03 -> 0.01, BE 0.00 -> 0.02 | shift larger than that difference: BE 31
+S28 Q2, mean of the noise posterior E[f_pm]: simple 31 2.82 -> 2.62 (-0.20); simple 101 2.47 -> 2.34 (-0.13); BE 31 2.48 -> 2.80 (+0.32); BE 101 2.61 -> 2.33 (-0.28) | realizations 31 against 101: simple 0.35 -> 0.28, BE 0.13 -> 0.47 | shift larger than that difference: BE 31, BE 101
+S29 Q3, mean of the noise posterior E[f_pm]: simple 31 2.81 -> 2.87 (+0.06); simple 101 2.86 -> 2.74 (-0.12); BE 31 2.86 -> 2.88 (+0.02); BE 101 2.82 -> 2.81 (-0.01) | realizations 31 against 101: simple 0.05 -> 0.13, BE 0.04 -> 0.07 | shift larger than that difference: simple 31, simple 101
+S30 Q4, mean of the noise posterior E[f_pm]: simple 31 2.81 -> 2.89 (+0.08); simple 101 2.71 -> 2.79 (+0.08); BE 31 2.79 -> 2.81 (+0.02); BE 101 2.77 -> 2.84 (+0.07) | realizations 31 against 101: simple 0.10 -> 0.10, BE 0.02 -> 0.03 | shift larger than that difference: BE 101
+S31 clean strata under the envelope, marginal amplitude: simple 31 0.003 -> 0.002 (-0.001); simple 101 0.045 -> 0.013 (-0.032); BE 31 0.001 -> 0.001 (+0.000); BE 101 0.009 -> 0.036 (+0.027) | realizations 31 against 101: simple 0.042 -> 0.011, BE 0.008 -> 0.035 | shift larger than that difference: BE 101
+S32 clean strata under the envelope, lnZ(0.5) - lnZ(0): simple 31 -19.1 -> -19.3 (-0.2); simple 101 -31.7 -> -28.8 (+2.9); BE 31 -15.4 -> -13.6 (+1.8); BE 101 -21.3 -> -22.3 (-1.0) | realizations 31 against 101: simple 12.6 -> 9.5, BE 5.9 -> 8.7 | shift larger than that difference: none
+S33 clean strata, envelope minus full noise axis, marginal amplitude: simple 31 -0.046 -> -0.004 (+0.042); simple 101 +0.045 -> +0.013 (-0.032); BE 31 -0.025 -> -0.001 (+0.024); BE 101 +0.008 -> +0.028 (+0.020) | realizations 31 against 101: simple 0.091 -> 0.017, BE 0.033 -> 0.029 | shift larger than that difference: none
+S34 Q1, companion node with the largest profile likelihood: simple 31 0.10 -> 0.10 (+0.00); simple 101 0.10 -> 0.10 (+0.00); BE 31 0.10 -> 0.10 (+0.00); BE 101 0.10 -> 0.10 (+0.00) | realizations 31 against 101: simple 0.00 -> 0.00, BE 0.00 -> 0.00 | shift larger than that difference: none
+S35 Q2, companion node with the largest profile likelihood: simple 31 0.10 -> 0.10 (+0.00); simple 101 0.20 -> 0.20 (+0.00); BE 31 0.10 -> 0.10 (+0.00); BE 101 0.20 -> 0.20 (+0.00) | realizations 31 against 101: simple 0.10 -> 0.10, BE 0.10 -> 0.10 | shift larger than that difference: none
+S36 Q3, companion node with the largest profile likelihood: simple 31 0.20 -> 0.20 (+0.00); simple 101 0.20 -> 0.20 (+0.00); BE 31 0.20 -> 0.20 (+0.00); BE 101 0.20 -> 0.20 (+0.00) | realizations 31 against 101: simple 0.00 -> 0.00, BE 0.00 -> 0.00 | shift larger than that difference: none
+S37 Q4, companion node with the largest profile likelihood: simple 31 0.70 -> 0.70 (+0.00); simple 101 0.70 -> 0.70 (+0.00); BE 31 0.70 -> 0.70 (+0.00); BE 101 0.70 -> 0.70 (+0.00) | realizations 31 against 101: simple 0.00 -> 0.00, BE 0.00 -> 0.00 | shift larger than that difference: none
+S38 Q1, cost of a model without companions (lnL below the stratum's best): simple 31 25.3 -> 23.7 (-1.6); simple 101 28.6 -> 27.0 (-1.6); BE 31 29.7 -> 29.7 (+0.0); BE 101 28.9 -> 26.7 (-2.2) | realizations 31 against 101: simple 3.3 -> 3.3, BE 0.8 -> 3.0 | shift larger than that difference: BE 101
+S39 Q2, cost of a model without companions (lnL below the stratum's best): simple 31 24.5 -> 25.1 (+0.6); simple 101 24.9 -> 25.4 (+0.5); BE 31 24.1 -> 27.8 (+3.7); BE 101 24.8 -> 26.7 (+1.9) | realizations 31 against 101: simple 0.4 -> 0.3, BE 0.7 -> 1.1 | shift larger than that difference: simple 31, simple 101, BE 31, BE 101
+S40 Q3, cost of a model without companions (lnL below the stratum's best): simple 31 32.9 -> 34.3 (+1.4); simple 101 35.4 -> 34.8 (-0.6); BE 31 35.6 -> 35.5 (-0.1); BE 101 36.0 -> 36.7 (+0.7) | realizations 31 against 101: simple 2.5 -> 0.5, BE 0.4 -> 1.2 | shift larger than that difference: BE 101
+S41 Q4, lnL of the node 0.50 below the node 0.70: simple 31 5.5 -> 3.1 (-2.4); simple 101 9.1 -> 6.0 (-3.1); BE 31 7.0 -> 6.7 (-0.3); BE 101 5.4 -> 3.1 (-2.3) | realizations 31 against 101: simple 3.6 -> 2.9, BE 1.6 -> 3.6 | shift larger than that difference: BE 101
+S42 gain of one companion rate per stratum over a shared rate (profiled): simple 31 +101.5 -> +98.3 (-3.2); simple 101 +93.0 -> +92.8 (-0.2); BE 31 +109.1 -> +110.8 (+1.7); BE 101 +100.2 -> +98.4 (-1.8) | realizations 31 against 101: simple 8.5 -> 5.5, BE 8.9 -> 12.4 | shift larger than that difference: none
+S43 all strata, marginal amplitude, shared rate: simple 31 0.117 -> 0.133 (+0.016); simple 101 0.076 -> 0.030 (-0.046); BE 31 0.106 -> 0.082 (-0.024); BE 101 0.058 -> 0.087 (+0.029) | realizations 31 against 101: simple 0.041 -> 0.103, BE 0.048 -> 0.005 | shift larger than that difference: simple 101
+S44 all strata, marginal amplitude, independent rates, measured prior: simple 31 0.150 -> 0.182 (+0.032); simple 101 0.070 -> 0.020 (-0.050); BE 31 0.113 -> 0.128 (+0.015); BE 101 0.124 -> 0.102 (-0.022) | realizations 31 against 101: simple 0.080 -> 0.162, BE 0.011 -> 0.026 | shift larger than that difference: BE 31, BE 101
+S45 all strata, marginal amplitude, independent rates, flat prior: simple 31 0.120 -> 0.166 (+0.046); simple 101 0.000 -> 0.000 (+0.000); BE 31 0.099 -> 0.112 (+0.013); BE 101 0.007 -> 0.028 (+0.021) | realizations 31 against 101: simple 0.120 -> 0.166, BE 0.092 -> 0.084 | shift larger than that difference: none
+S46 clean strata, marginal amplitude, shared rate: simple 31 0.049 -> 0.006 (-0.043); simple 101 0.000 -> 0.000 (+0.000); BE 31 0.026 -> 0.002 (-0.024); BE 101 0.001 -> 0.008 (+0.007) | realizations 31 against 101: simple 0.049 -> 0.006, BE 0.025 -> 0.006 | shift larger than that difference: none
+S47 clean strata, marginal amplitude, independent rates, measured prior: simple 31 0.129 -> 0.098 (-0.031); simple 101 0.004 -> 0.002 (-0.002); BE 31 0.088 -> 0.054 (-0.034); BE 101 0.020 -> 0.030 (+0.010) | realizations 31 against 101: simple 0.125 -> 0.096, BE 0.068 -> 0.024 | shift larger than that difference: none
+S48 clean strata, marginal amplitude, independent rates, flat prior: simple 31 0.130 -> 0.110 (-0.020); simple 101 0.005 -> 0.002 (-0.003); BE 31 0.091 -> 0.064 (-0.027); BE 101 0.026 -> 0.033 (+0.007) | realizations 31 against 101: simple 0.125 -> 0.108, BE 0.065 -> 0.031 | shift larger than that difference: none
+S49 clean strata, posterior share of zero amplitude (Figure 3a): simple 31 0.569 -> 0.971 (+0.402); simple 101 0.999 -> 0.999 (+0.001); BE 31 0.739 -> 0.989 (+0.250); BE 101 0.995 -> 0.921 (-0.073) | realizations 31 against 101: simple 0.429 -> 0.028, BE 0.256 -> 0.068 | shift larger than that difference: none
+S50 clean strata Q1-Q3 jointly, lnZ(0.5) - lnZ(0), shared companion rate: simple 31 -20.91 -> -20.67 (+0.24); simple 101 -33.15 -> -30.74 (+2.41); BE 31 -11.35 -> -12.14 (-0.79); BE 101 -26.24 -> -25.90 (+0.34) | realizations 31 against 101: simple 12.24 -> 10.07, BE 14.89 -> 13.76 | shift larger than that difference: none
+S51 clean strata, marginal amplitude (the read of calcs/stage11b_r1read.py): simple 31 0.049 -> 0.006 (-0.043); simple 101 0.000 -> 0.000 (+0.000); BE 31 0.026 -> 0.002 (-0.024); BE 101 0.001 -> 0.008 (+0.007) | realizations 31 against 101: simple 0.049 -> 0.006, BE 0.025 -> 0.006 | shift larger than that difference: none
+S52 Q1 alone, lnZ(0.5) - lnZ(0): simple 31 -4.63 -> -4.06 (+0.57); simple 101 -5.63 -> -6.60 (-0.97); BE 31 -1.10 -> -2.27 (-1.17); BE 101 -6.01 -> -5.52 (+0.49) | realizations 31 against 101: simple 1.00 -> 2.54, BE 4.91 -> 3.25 | shift larger than that difference: none
+S53 Q2 alone, lnZ(0.5) - lnZ(0): simple 31 -10.74 -> -9.93 (+0.81); simple 101 -15.38 -> -14.47 (+0.91); BE 31 -3.65 -> -4.56 (-0.91); BE 101 -10.12 -> -9.75 (+0.37) | realizations 31 against 101: simple 4.64 -> 4.54, BE 6.47 -> 5.19 | shift larger than that difference: none
+S54 Q3 alone, lnZ(0.5) - lnZ(0): simple 31 -5.19 -> -6.96 (-1.77); simple 101 -6.86 -> -7.08 (-0.22); BE 31 -2.48 -> -3.07 (-0.59); BE 101 -1.51 -> -3.62 (-2.11) | realizations 31 against 101: simple 1.67 -> 0.12, BE 0.97 -> 0.55 | shift larger than that difference: simple 31, BE 101
+S55 Q4 alone, lnZ(0.5) - lnZ(0): simple 31 +4.47 -> +3.45 (-1.02); simple 101 +4.62 -> +2.94 (-1.68); BE 31 +5.40 -> +4.04 (-1.36); BE 101 +5.68 -> +2.74 (-2.94) | realizations 31 against 101: simple 0.15 -> 0.51, BE 0.28 -> 1.30 | shift larger than that difference: simple 31, simple 101, BE 31, BE 101
+anchor scan (reader A), largest change of the two-realization mean amplitude: simple 0.003 -> 0.000, BE 0.000 -> 0.002; the script's own label FLAT-PRESERVED -> INTERMEDIATE (its label FLAT-PRESERVED asks, beside a small change, for a mean lnL over Newton of at most +10 at every anchor; the largest means are simple +9.95 -> +10.80, BE +8.67 -> +10.09)
+five-node read (reader A), width channel: simple mean P(width > 0) 0.907 -> 0.857, BE mean P(width > 0) 0.988 -> 0.968; label CHANNEL-USED -> CHANNEL-USED; class AMBIGUOUS-CARRIED -> AMBIGUOUS-CARRIED
+wobble scale factor (reader A), posterior over 0.7 / 1 / 1.4: simple 31 0.554/0.444/0.001 -> 0.198/0.787/0.015; simple 101 0.002/0.998/0.000 -> 0.001/0.999/0.000; BE 31 0.567/0.433/0.000 -> 0.057/0.942/0.001; BE 101 0.169/0.801/0.030 -> 0.005/0.893/0.102
+envelope, cells with amplitude at least 0.5 and lnL at least +25: switch off simple 101; corrected simple 101
+clean-strata posterior over the amplitude nodes 0 to 1.2 (Figure 3a), corrected:
+  [simple 31] 0.971/0.001/0.027/0.000/0.000/0.000/0.000/0.000/0.000/0.000/0.000/0.000/0.000 | M-DROP full: a_marg = 0.049, P(a=0) = 0.569, P(a<=0.1) = 0.943, peak a = 0.0 -> M-DROP full: a_marg = 0.006, P(a=0) = 0.971, P(a<=0.1) = 0.973, peak a = 0.0
+  [simple 101] 0.999/0.001/0.000/0.000/0.000/0.000/0.000/0.000/0.000/0.000/0.000/0.000/0.000 | M-DROP full: a_marg = 0.000, P(a=0) = 0.999, P(a<=0.1) = 1.000, peak a = 0.0 -> M-DROP full: a_marg = 0.000, P(a=0) = 0.999, P(a<=0.1) = 1.000, peak a = 0.0
+  [BE 31] 0.989/0.005/0.001/0.000/0.004/0.000/0.000/0.000/0.000/0.000/0.000/0.000/0.000 | M-DROP full: a_marg = 0.026, P(a=0) = 0.739, P(a<=0.1) = 0.998, peak a = 0.0 -> M-DROP full: a_marg = 0.002, P(a=0) = 0.989, P(a<=0.1) = 0.995, peak a = 0.0
+  [BE 101] 0.921/0.078/0.000/0.000/0.000/0.000/0.000/0.000/0.000/0.000/0.000/0.000/0.000 | M-DROP full: a_marg = 0.001, P(a=0) = 0.995, P(a<=0.1) = 1.000, peak a = 0.0 -> M-DROP full: a_marg = 0.008, P(a=0) = 0.921, P(a<=0.1) = 1.000, peak a = 0.0
+the same at 1.4142 (tables b2id), corrected:
+  [simple 31] 0.989/0.001/0.009/0.000/0.000/0.000/0.000/0.000/0.000/0.000/0.000/0.000/0.000 | M-DROP full: a_marg = 0.036, P(a=0) = 0.662, P(a<=0.1) = 0.973, peak a = 0.0 -> M-DROP full: a_marg = 0.002, P(a=0) = 0.989, P(a<=0.1) = 0.991, peak a = 0.0
+  [simple 101] 0.999/0.001/0.000/0.000/0.000/0.000/0.000/0.000/0.000/0.000/0.000/0.000/0.000 | M-DROP full: a_marg = 0.000, P(a=0) = 0.998, P(a<=0.1) = 1.000, peak a = 0.0 -> M-DROP full: a_marg = 0.000, P(a=0) = 0.999, P(a<=0.1) = 1.000, peak a = 0.0
+  [BE 31] 0.993/0.005/0.000/0.000/0.002/0.000/0.000/0.000/0.000/0.000/0.000/0.000/0.000 | M-DROP full: a_marg = 0.027, P(a=0) = 0.733, P(a<=0.1) = 0.999, peak a = 0.0 -> M-DROP full: a_marg = 0.001, P(a=0) = 0.993, P(a<=0.1) = 0.998, peak a = 0.0
+  [BE 101] 0.894/0.105/0.000/0.000/0.000/0.000/0.000/0.000/0.000/0.000/0.000/0.000/0.000 | M-DROP full: a_marg = 0.001, P(a=0) = 0.993, P(a<=0.1) = 1.000, peak a = 0.0 -> M-DROP full: a_marg = 0.011, P(a=0) = 0.894, P(a<=0.1) = 1.000, peak a = 0.0
+
+CELL VALUES THAT MOVE BY MORE THAN THE DIFFERENCE BETWEEN THE TWO REALIZATIONS OF THEIR FAMILY
+  F01 extended noise grid (reader B), amplitude: BE 101 shift +0.101 against 0.089
+  F02 extended noise grid, lnL over Newton: BE 101 shift -3.94 against 3.42
+  F03 extended noise grid, posterior share of the top noise node 3.0: BE 31 shift -0.1162 against 0.0088
+  F03 extended noise grid, posterior share of the top noise node 3.0: BE 101 shift -0.2276 against 0.0088
+  F04 what the extension gives up, amplitude (five-node read minus extended read): BE 31 shift -0.023 against 0.007
+  F04 what the extension gives up, amplitude (five-node read minus extended read): BE 101 shift +0.027 against 0.007
+  F05 what the extension gives up, lnL: BE 101 shift +4.82 against 2.59
+  F06 physical envelope (reader D, noise factor at most 1.8), amplitude: simple 31 shift -0.031 against 0.008
+  F06 physical envelope (reader D, noise factor at most 1.8), amplitude: simple 101 shift +0.044 against 0.008
+  F07 physical envelope, lnL over Newton: BE 31 shift -4.15 against 2.41
+  F07 physical envelope, lnL over Newton: BE 101 shift +4.54 against 2.41
+  F08 kinematics cost of pinning the companion fraction at 0.10, six-node noise grid: simple 31 shift +3.36 against 1.66
+  F08 kinematics cost of pinning the companion fraction at 0.10, six-node noise grid: simple 101 shift +3.22 against 1.66
+  F10 kinematics cost of pinning the companion fraction at 0.10, five-node noise grid: simple 31 shift +6.11 against 3.11
+  F10 kinematics cost of pinning the companion fraction at 0.10, five-node noise grid: simple 101 shift +3.22 against 3.11
+  F10 kinematics cost of pinning the companion fraction at 0.10, five-node noise grid: BE 31 shift -2.13 against 0.39
+  F10 kinematics cost of pinning the companion fraction at 0.10, five-node noise grid: BE 101 shift -1.24 against 0.39
+  F11 kinematics cost of pinning the companion fraction at 0.35, five-node noise grid: simple 31 shift +8.89 against 2.49
+  F11 kinematics cost of pinning the companion fraction at 0.35, five-node noise grid: simple 101 shift +2.55 against 2.49
+  F12 five-node read (reader A), posterior of the wobble scale factor on its lowest node 0.7: BE 31 shift -0.510 against 0.399
+  F13 five-node read, amplitude (on record in stage 4QD): BE 101 shift +0.127 against 0.096
+  F14 five-node read, lnL over Newton (on record in stage 4QD): BE 31 shift +1.95 against 0.83
+  F14 five-node read, lnL over Newton (on record in stage 4QD): BE 101 shift +0.88 against 0.83
+  S06 clean strata Q1-Q3 at the companion node 0.70, lnZ(0.5) - lnZ(0): simple 31 shift -2.87 against 1.21
+  S06 clean strata Q1-Q3 at the companion node 0.70, lnZ(0.5) - lnZ(0): BE 31 shift -5.07 against 0.69
+  S07 clean strata Q1-Q3 at the companion node 0.00, marginal amplitude: simple 101 shift -0.02 against 0.01
+  S08 clean strata Q1-Q3 at the companion node 0.10, marginal amplitude: BE 31 shift +0.14 against 0.02
+  S08 clean strata Q1-Q3 at the companion node 0.10, marginal amplitude: BE 101 shift +0.08 against 0.02
+  S16 Q2 alone, marginal amplitude (Table 3, Figure 2a): BE 31 shift +0.061 against 0.027
+  S16 Q2 alone, marginal amplitude (Table 3, Figure 2a): BE 101 shift -0.034 against 0.027
+  S17 Q3 alone, marginal amplitude (Table 3, Figure 2a): simple 31 shift -0.056 against 0.054
+  S17 Q3 alone, marginal amplitude (Table 3, Figure 2a): BE 31 shift -0.072 against 0.042
+  S17 Q3 alone, marginal amplitude (Table 3, Figure 2a): BE 101 shift -0.056 against 0.042
+  S18 Q4 alone, marginal amplitude (Table 3, Figure 2a): BE 31 shift -0.263 against 0.016
+  S18 Q4 alone, marginal amplitude (Table 3, Figure 2a): BE 101 shift -0.052 against 0.016
+  S19 Q1, posterior share of zero per-system width: BE 101 shift +0.01 against 0.00
+  S21 Q3, posterior share of zero per-system width: BE 101 shift +0.03 against 0.02
+  S22 Q4, posterior share of zero per-system width: simple 101 shift +0.06 against 0.02
+  S22 Q4, posterior share of zero per-system width: BE 101 shift +0.07 against 0.05
+  S27 Q1, mean of the noise posterior E[f_pm]: BE 31 shift +0.02 against 0.00
+  S28 Q2, mean of the noise posterior E[f_pm]: BE 31 shift +0.32 against 0.13
+  S28 Q2, mean of the noise posterior E[f_pm]: BE 101 shift -0.28 against 0.13
+  S29 Q3, mean of the noise posterior E[f_pm]: simple 31 shift +0.06 against 0.05
+  S29 Q3, mean of the noise posterior E[f_pm]: simple 101 shift -0.12 against 0.05
+  S30 Q4, mean of the noise posterior E[f_pm]: BE 101 shift +0.07 against 0.02
+  S31 clean strata under the envelope, marginal amplitude: BE 101 shift +0.027 against 0.008
+  S38 Q1, cost of a model without companions (lnL below the stratum's best): BE 101 shift -2.2 against 0.8
+  S39 Q2, cost of a model without companions (lnL below the stratum's best): simple 31 shift +0.6 against 0.4
+  S39 Q2, cost of a model without companions (lnL below the stratum's best): simple 101 shift +0.5 against 0.4
+  S39 Q2, cost of a model without companions (lnL below the stratum's best): BE 31 shift +3.7 against 0.7
+  S39 Q2, cost of a model without companions (lnL below the stratum's best): BE 101 shift +1.9 against 0.7
+  S40 Q3, cost of a model without companions (lnL below the stratum's best): BE 101 shift +0.7 against 0.4
+  S41 Q4, lnL of the node 0.50 below the node 0.70: BE 101 shift -2.3 against 1.6
+  S43 all strata, marginal amplitude, shared rate: simple 101 shift -0.046 against 0.041
+  S44 all strata, marginal amplitude, independent rates, measured prior: BE 31 shift +0.015 against 0.011
+  S44 all strata, marginal amplitude, independent rates, measured prior: BE 101 shift -0.022 against 0.011
+  S54 Q3 alone, lnZ(0.5) - lnZ(0): simple 31 shift -1.77 against 1.67
+  S54 Q3 alone, lnZ(0.5) - lnZ(0): BE 101 shift -2.11 against 0.97
+  S55 Q4 alone, lnZ(0.5) - lnZ(0): simple 31 shift -1.02 against 0.15
+  S55 Q4 alone, lnZ(0.5) - lnZ(0): simple 101 shift -1.68 against 0.15
+  S55 Q4 alone, lnZ(0.5) - lnZ(0): BE 31 shift -1.36 against 0.28
+  S55 Q4 alone, lnZ(0.5) - lnZ(0): BE 101 shift -2.94 against 0.28
+  62 of 276 cell values in 69 quantities
+
+CEILING (strata quantities per cell with the correction off: 1.4142 -> 2.0 (shift); the difference between the
+realizations 31 and 101 of each family, 1.4142 -> 2.0; the cells whose shift is larger than that difference at 1.4142.
+Key Knn is the quantity of key Snn of the section DETAIL.)
+K01 clean strata Q1-Q3 at the companion node 0.00, lnZ(0.5) - lnZ(0): simple 31 +5.38 -> +5.37 (-0.01); simple 101 +10.50 -> +10.48 (-0.02); BE 31 +4.64 -> +4.71 (+0.07); BE 101 +12.91 -> +12.82 (-0.09) | realizations 31 against 101: simple 5.12 -> 5.11, BE 8.27 -> 8.11 | shift larger than that difference: none
+K02 clean strata Q1-Q3 at the companion node 0.10, lnZ(0.5) - lnZ(0): simple 31 -12.02 -> -12.50 (-0.48); simple 101 -19.71 -> -19.67 (+0.04); BE 31 -2.55 -> -2.94 (-0.39); BE 101 -13.33 -> -13.21 (+0.12) | realizations 31 against 101: simple 7.69 -> 7.17, BE 10.78 -> 10.27 | shift larger than that difference: none
+K03 clean strata Q1-Q3 at the companion node 0.20, lnZ(0.5) - lnZ(0): simple 31 -32.48 -> -32.86 (-0.38); simple 101 -43.69 -> -43.65 (+0.04); BE 31 -20.69 -> -20.85 (-0.16); BE 101 -26.78 -> -27.24 (-0.46) | realizations 31 against 101: simple 11.21 -> 10.79, BE 6.09 -> 6.39 | shift larger than that difference: none
+K04 clean strata Q1-Q3 at the companion node 0.35, lnZ(0.5) - lnZ(0): simple 31 -53.16 -> -53.81 (-0.65); simple 101 -67.39 -> -66.85 (+0.54); BE 31 -35.45 -> -36.06 (-0.61); BE 101 -43.19 -> -43.71 (-0.52) | realizations 31 against 101: simple 14.23 -> 13.04, BE 7.74 -> 7.65 | shift larger than that difference: none
+K05 clean strata Q1-Q3 at the companion node 0.50, lnZ(0.5) - lnZ(0): simple 31 -71.62 -> -72.46 (-0.84); simple 101 -77.21 -> -76.94 (+0.27); BE 31 -46.09 -> -46.31 (-0.22); BE 101 -51.55 -> -51.17 (+0.38) | realizations 31 against 101: simple 5.59 -> 4.48, BE 5.46 -> 4.86 | shift larger than that difference: none
+K06 clean strata Q1-Q3 at the companion node 0.70, lnZ(0.5) - lnZ(0): simple 31 -88.84 -> -88.17 (+0.67); simple 101 -86.28 -> -86.96 (-0.68); BE 31 -59.74 -> -60.06 (-0.32); BE 101 -58.74 -> -59.37 (-0.63) | realizations 31 against 101: simple 2.56 -> 1.21, BE 1.00 -> 0.69 | shift larger than that difference: none
+K07 clean strata Q1-Q3 at the companion node 0.00, marginal amplitude: simple 31 0.89 -> 0.89 (+0.00); simple 101 0.90 -> 0.90 (+0.00); BE 31 0.84 -> 0.85 (+0.01); BE 101 1.10 -> 1.10 (+0.00) | realizations 31 against 101: simple 0.01 -> 0.01, BE 0.26 -> 0.25 | shift larger than that difference: none
+K08 clean strata Q1-Q3 at the companion node 0.10, marginal amplitude: simple 31 0.12 -> 0.12 (+0.00); simple 101 0.03 -> 0.03 (+0.00); BE 31 0.17 -> 0.14 (-0.03); BE 101 0.11 -> 0.12 (+0.01) | realizations 31 against 101: simple 0.09 -> 0.09, BE 0.06 -> 0.02 | shift larger than that difference: none
+K09 clean strata Q1-Q3 at the companion node 0.20, marginal amplitude: simple 31 0.03 -> 0.03 (+0.00); simple 101 0.00 -> 0.00 (+0.00); BE 31 0.03 -> 0.03 (+0.00); BE 101 0.00 -> 0.00 (+0.00) | realizations 31 against 101: simple 0.03 -> 0.03, BE 0.03 -> 0.03 | shift larger than that difference: none
+K10 clean strata Q1-Q3 at the companion node 0.35, marginal amplitude: simple 31 0.00 -> 0.00 (+0.00); simple 101 0.00 -> 0.00 (+0.00); BE 31 0.00 -> 0.00 (+0.00); BE 101 0.00 -> 0.00 (+0.00) | realizations 31 against 101: simple 0.00 -> 0.00, BE 0.00 -> 0.00 | shift larger than that difference: none
+K11 clean strata Q1-Q3 at the companion node 0.50, marginal amplitude: simple 31 0.00 -> 0.00 (+0.00); simple 101 0.00 -> 0.00 (+0.00); BE 31 0.00 -> 0.00 (+0.00); BE 101 0.00 -> 0.00 (+0.00) | realizations 31 against 101: simple 0.00 -> 0.00, BE 0.00 -> 0.00 | shift larger than that difference: none
+K12 clean strata Q1-Q3 at the companion node 0.70, marginal amplitude: simple 31 0.00 -> 0.00 (+0.00); simple 101 0.00 -> 0.00 (+0.00); BE 31 0.00 -> 0.00 (+0.00); BE 101 0.00 -> 0.00 (+0.00) | realizations 31 against 101: simple 0.00 -> 0.00, BE 0.00 -> 0.00 | shift larger than that difference: none
+K13 all strata, lnZ(0.5) - lnZ(0), shared companion rate: simple 31 -15.83 -> -16.32 (-0.49); simple 101 -26.58 -> -26.82 (-0.24); BE 31 -4.48 -> -4.66 (-0.18); BE 101 -14.81 -> -15.40 (-0.59) | realizations 31 against 101: simple 10.75 -> 10.50, BE 10.33 -> 10.74 | shift larger than that difference: none
+K14 all strata, lnZ(0.5) - lnZ(0), independent rates: simple 31 -18.38 -> -18.59 (-0.21); simple 101 -24.86 -> -24.77 (+0.09); BE 31 -3.55 -> -3.07 (+0.48); BE 101 -13.52 -> -13.55 (-0.03) | realizations 31 against 101: simple 6.48 -> 6.18, BE 9.97 -> 10.48 | shift larger than that difference: none
+K15 Q1 alone, marginal amplitude (Table 3, Figure 2a): simple 31 0.149 -> 0.149 (+0.000); simple 101 0.052 -> 0.052 (+0.000); BE 31 0.213 -> 0.198 (-0.015); BE 101 0.096 -> 0.097 (+0.001) | realizations 31 against 101: simple 0.097 -> 0.097, BE 0.117 -> 0.101 | shift larger than that difference: none
+K16 Q2 alone, marginal amplitude (Table 3, Figure 2a): simple 31 0.118 -> 0.116 (-0.002); simple 101 0.022 -> 0.024 (+0.002); BE 31 0.101 -> 0.103 (+0.002); BE 101 0.062 -> 0.076 (+0.014) | realizations 31 against 101: simple 0.096 -> 0.092, BE 0.039 -> 0.027 | shift larger than that difference: none
+K17 Q3 alone, marginal amplitude (Table 3, Figure 2a): simple 31 0.114 -> 0.120 (+0.006); simple 101 0.174 -> 0.174 (+0.000); BE 31 0.164 -> 0.162 (-0.002); BE 101 0.212 -> 0.204 (-0.008) | realizations 31 against 101: simple 0.060 -> 0.054, BE 0.048 -> 0.042 | shift larger than that difference: none
+K18 Q4 alone, marginal amplitude (Table 3, Figure 2a): simple 31 0.679 -> 0.675 (-0.004); simple 101 0.785 -> 0.738 (-0.047); BE 31 0.892 -> 0.883 (-0.009); BE 101 0.864 -> 0.867 (+0.003) | realizations 31 against 101: simple 0.106 -> 0.063, BE 0.028 -> 0.016 | shift larger than that difference: none
+K19 Q1, posterior share of zero per-system width: simple 31 1.00 -> 1.00 (+0.00); simple 101 0.99 -> 0.99 (+0.00); BE 31 0.99 -> 0.99 (+0.00); BE 101 0.98 -> 0.99 (+0.01) | realizations 31 against 101: simple 0.01 -> 0.01, BE 0.01 -> 0.00 | shift larger than that difference: none
+K20 Q2, posterior share of zero per-system width: simple 31 0.45 -> 0.42 (-0.03); simple 101 0.88 -> 0.82 (-0.06); BE 31 0.38 -> 0.35 (-0.03); BE 101 0.88 -> 0.84 (-0.04) | realizations 31 against 101: simple 0.43 -> 0.40, BE 0.50 -> 0.49 | shift larger than that difference: none
+K21 Q3, posterior share of zero per-system width: simple 31 0.90 -> 0.90 (+0.00); simple 101 0.94 -> 0.95 (+0.01); BE 31 0.92 -> 0.92 (+0.00); BE 101 0.93 -> 0.94 (+0.01) | realizations 31 against 101: simple 0.04 -> 0.05, BE 0.01 -> 0.02 | shift larger than that difference: none
+K22 Q4, posterior share of zero per-system width: simple 31 0.01 -> 0.02 (+0.01); simple 101 0.04 -> 0.04 (+0.00); BE 31 0.00 -> 0.00 (+0.00); BE 101 0.04 -> 0.05 (+0.01) | realizations 31 against 101: simple 0.03 -> 0.02, BE 0.04 -> 0.05 | shift larger than that difference: none
+K23 Q1, width node with the largest posterior: simple 31 0.0 -> 0.0 (+0.0); simple 101 0.0 -> 0.0 (+0.0); BE 31 0.0 -> 0.0 (+0.0); BE 101 0.0 -> 0.0 (+0.0) | realizations 31 against 101: simple 0.0 -> 0.0, BE 0.0 -> 0.0 | shift larger than that difference: none
+K24 Q2, width node with the largest posterior: simple 31 0.1 -> 0.1 (+0.0); simple 101 0.0 -> 0.0 (+0.0); BE 31 0.1 -> 0.1 (+0.0); BE 101 0.0 -> 0.0 (+0.0) | realizations 31 against 101: simple 0.1 -> 0.1, BE 0.1 -> 0.1 | shift larger than that difference: none
+K25 Q3, width node with the largest posterior: simple 31 0.0 -> 0.0 (+0.0); simple 101 0.0 -> 0.0 (+0.0); BE 31 0.0 -> 0.0 (+0.0); BE 101 0.0 -> 0.0 (+0.0) | realizations 31 against 101: simple 0.0 -> 0.0, BE 0.0 -> 0.0 | shift larger than that difference: none
+K26 Q4, width node with the largest posterior: simple 31 0.1 -> 0.1 (+0.0); simple 101 0.1 -> 0.1 (+0.0); BE 31 0.1 -> 0.1 (+0.0); BE 101 0.1 -> 0.1 (+0.0) | realizations 31 against 101: simple 0.0 -> 0.0, BE 0.0 -> 0.0 | shift larger than that difference: none
+K27 Q1, mean of the noise posterior E[f_pm]: simple 31 2.98 -> 2.99 (+0.01); simple 101 2.96 -> 2.96 (+0.00); BE 31 2.97 -> 2.97 (+0.00); BE 101 2.97 -> 2.97 (+0.00) | realizations 31 against 101: simple 0.02 -> 0.03, BE 0.00 -> 0.00 | shift larger than that difference: none
+K28 Q2, mean of the noise posterior E[f_pm]: simple 31 2.78 -> 2.82 (+0.04); simple 101 2.45 -> 2.47 (+0.02); BE 31 2.46 -> 2.48 (+0.02); BE 101 2.57 -> 2.61 (+0.04) | realizations 31 against 101: simple 0.33 -> 0.35, BE 0.11 -> 0.13 | shift larger than that difference: none
+K29 Q3, mean of the noise posterior E[f_pm]: simple 31 2.80 -> 2.81 (+0.01); simple 101 2.86 -> 2.86 (+0.00); BE 31 2.85 -> 2.86 (+0.01); BE 101 2.82 -> 2.82 (+0.00) | realizations 31 against 101: simple 0.06 -> 0.05, BE 0.03 -> 0.04 | shift larger than that difference: none
+K30 Q4, mean of the noise posterior E[f_pm]: simple 31 2.84 -> 2.81 (-0.03); simple 101 2.73 -> 2.71 (-0.02); BE 31 2.85 -> 2.79 (-0.06); BE 101 2.78 -> 2.77 (-0.01) | realizations 31 against 101: simple 0.11 -> 0.10, BE 0.07 -> 0.02 | shift larger than that difference: none
+K31 clean strata under the envelope, marginal amplitude: simple 31 0.003 -> 0.003 (+0.000); simple 101 0.041 -> 0.045 (+0.004); BE 31 0.001 -> 0.001 (+0.000); BE 101 0.007 -> 0.009 (+0.002) | realizations 31 against 101: simple 0.038 -> 0.042, BE 0.006 -> 0.008 | shift larger than that difference: none
+K32 clean strata under the envelope, lnZ(0.5) - lnZ(0): simple 31 -20.3 -> -19.1 (+1.2); simple 101 -33.5 -> -31.7 (+1.8); BE 31 -16.3 -> -15.4 (+0.9); BE 101 -21.2 -> -21.3 (-0.1) | realizations 31 against 101: simple 13.2 -> 12.6, BE 4.9 -> 5.9 | shift larger than that difference: none
+K33 clean strata, envelope minus full noise axis, marginal amplitude: simple 31 -0.033 -> -0.046 (-0.013); simple 101 +0.041 -> +0.045 (+0.004); BE 31 -0.026 -> -0.025 (+0.001); BE 101 +0.006 -> +0.008 (+0.002) | realizations 31 against 101: simple 0.074 -> 0.091, BE 0.032 -> 0.033 | shift larger than that difference: none
+K34 Q1, companion node with the largest profile likelihood: simple 31 0.10 -> 0.10 (+0.00); simple 101 0.10 -> 0.10 (+0.00); BE 31 0.10 -> 0.10 (+0.00); BE 101 0.10 -> 0.10 (+0.00) | realizations 31 against 101: simple 0.00 -> 0.00, BE 0.00 -> 0.00 | shift larger than that difference: none
+K35 Q2, companion node with the largest profile likelihood: simple 31 0.10 -> 0.10 (+0.00); simple 101 0.20 -> 0.20 (+0.00); BE 31 0.10 -> 0.10 (+0.00); BE 101 0.20 -> 0.20 (+0.00) | realizations 31 against 101: simple 0.10 -> 0.10, BE 0.10 -> 0.10 | shift larger than that difference: none
+K36 Q3, companion node with the largest profile likelihood: simple 31 0.20 -> 0.20 (+0.00); simple 101 0.20 -> 0.20 (+0.00); BE 31 0.20 -> 0.20 (+0.00); BE 101 0.20 -> 0.20 (+0.00) | realizations 31 against 101: simple 0.00 -> 0.00, BE 0.00 -> 0.00 | shift larger than that difference: none
+K37 Q4, companion node with the largest profile likelihood: simple 31 0.70 -> 0.70 (+0.00); simple 101 0.70 -> 0.70 (+0.00); BE 31 0.70 -> 0.70 (+0.00); BE 101 0.70 -> 0.70 (+0.00) | realizations 31 against 101: simple 0.00 -> 0.00, BE 0.00 -> 0.00 | shift larger than that difference: none
+K38 Q1, cost of a model without companions (lnL below the stratum's best): simple 31 25.4 -> 25.3 (-0.1); simple 101 28.7 -> 28.6 (-0.1); BE 31 29.7 -> 29.7 (+0.0); BE 101 28.9 -> 28.9 (+0.0) | realizations 31 against 101: simple 3.3 -> 3.3, BE 0.8 -> 0.8 | shift larger than that difference: none
+K39 Q2, cost of a model without companions (lnL below the stratum's best): simple 31 24.3 -> 24.5 (+0.2); simple 101 25.3 -> 24.9 (-0.4); BE 31 24.1 -> 24.1 (+0.0); BE 101 25.2 -> 24.8 (-0.4) | realizations 31 against 101: simple 1.0 -> 0.4, BE 1.1 -> 0.7 | shift larger than that difference: none
+K40 Q3, cost of a model without companions (lnL below the stratum's best): simple 31 33.0 -> 32.9 (-0.1); simple 101 35.5 -> 35.4 (-0.1); BE 31 35.7 -> 35.6 (-0.1); BE 101 35.9 -> 36.0 (+0.1) | realizations 31 against 101: simple 2.5 -> 2.5, BE 0.2 -> 0.4 | shift larger than that difference: none
+K41 Q4, lnL of the node 0.50 below the node 0.70: simple 31 5.5 -> 5.5 (+0.0); simple 101 9.4 -> 9.1 (-0.3); BE 31 7.7 -> 7.0 (-0.7); BE 101 5.6 -> 5.4 (-0.2) | realizations 31 against 101: simple 3.9 -> 3.6, BE 2.1 -> 1.6 | shift larger than that difference: none
+K42 gain of one companion rate per stratum over a shared rate (profiled): simple 31 +100.8 -> +101.5 (+0.7); simple 101 +93.2 -> +93.0 (-0.2); BE 31 +109.0 -> +109.1 (+0.1); BE 101 +100.5 -> +100.2 (-0.3) | realizations 31 against 101: simple 7.6 -> 8.5, BE 8.5 -> 8.9 | shift larger than that difference: none
+K43 all strata, marginal amplitude, shared rate: simple 31 0.116 -> 0.117 (+0.001); simple 101 0.087 -> 0.076 (-0.011); BE 31 0.106 -> 0.106 (+0.000); BE 101 0.069 -> 0.058 (-0.011) | realizations 31 against 101: simple 0.029 -> 0.041, BE 0.037 -> 0.048 | shift larger than that difference: none
+K44 all strata, marginal amplitude, independent rates, measured prior: simple 31 0.154 -> 0.150 (-0.004); simple 101 0.093 -> 0.070 (-0.023); BE 31 0.116 -> 0.113 (-0.003); BE 101 0.122 -> 0.124 (+0.002) | realizations 31 against 101: simple 0.061 -> 0.080, BE 0.006 -> 0.011 | shift larger than that difference: none
+K45 all strata, marginal amplitude, independent rates, flat prior: simple 31 0.122 -> 0.120 (-0.002); simple 101 0.000 -> 0.000 (+0.000); BE 31 0.099 -> 0.099 (+0.000); BE 101 0.005 -> 0.007 (+0.002) | realizations 31 against 101: simple 0.122 -> 0.120, BE 0.094 -> 0.092 | shift larger than that difference: none
+K46 clean strata, marginal amplitude, shared rate: simple 31 0.036 -> 0.049 (+0.013); simple 101 0.000 -> 0.000 (+0.000); BE 31 0.027 -> 0.026 (-0.001); BE 101 0.001 -> 0.001 (+0.000) | realizations 31 against 101: simple 0.036 -> 0.049, BE 0.026 -> 0.025 | shift larger than that difference: none
+K47 clean strata, marginal amplitude, independent rates, measured prior: simple 31 0.125 -> 0.129 (+0.004); simple 101 0.003 -> 0.004 (+0.001); BE 31 0.089 -> 0.088 (-0.001); BE 101 0.016 -> 0.020 (+0.004) | realizations 31 against 101: simple 0.122 -> 0.125, BE 0.073 -> 0.068 | shift larger than that difference: none
+K48 clean strata, marginal amplitude, independent rates, flat prior: simple 31 0.127 -> 0.130 (+0.003); simple 101 0.004 -> 0.005 (+0.001); BE 31 0.092 -> 0.091 (-0.001); BE 101 0.020 -> 0.026 (+0.006) | realizations 31 against 101: simple 0.123 -> 0.125, BE 0.072 -> 0.065 | shift larger than that difference: none
+K50 clean strata Q1-Q3 jointly, lnZ(0.5) - lnZ(0), shared companion rate: simple 31 -22.12 -> -20.91 (+1.21); simple 101 -34.48 -> -33.15 (+1.33); BE 31 -12.65 -> -11.35 (+1.30); BE 101 -26.54 -> -26.24 (+0.30) | realizations 31 against 101: simple 12.36 -> 12.24, BE 13.89 -> 14.89 | shift larger than that difference: none
+K51 clean strata, marginal amplitude (the read of calcs/stage11b_r1read.py): simple 31 0.036 -> 0.049 (+0.013); simple 101 0.000 -> 0.000 (+0.000); BE 31 0.027 -> 0.026 (-0.001); BE 101 0.001 -> 0.001 (+0.000) | realizations 31 against 101: simple 0.036 -> 0.049, BE 0.026 -> 0.025 | shift larger than that difference: none
+K52 Q1 alone, lnZ(0.5) - lnZ(0): simple 31 -4.39 -> -4.63 (-0.24); simple 101 -5.49 -> -5.63 (-0.14); BE 31 -1.07 -> -1.10 (-0.03); BE 101 -6.02 -> -6.01 (+0.01) | realizations 31 against 101: simple 1.10 -> 1.00, BE 4.95 -> 4.91 | shift larger than that difference: none
+K53 Q2 alone, lnZ(0.5) - lnZ(0): simple 31 -10.89 -> -10.74 (+0.15); simple 101 -15.79 -> -15.38 (+0.41); BE 31 -3.87 -> -3.65 (+0.22); BE 101 -10.44 -> -10.12 (+0.32) | realizations 31 against 101: simple 4.90 -> 4.64, BE 6.57 -> 6.47 | shift larger than that difference: none
+K54 Q3 alone, lnZ(0.5) - lnZ(0): simple 31 -5.19 -> -5.19 (+0.00); simple 101 -6.94 -> -6.86 (+0.08); BE 31 -2.52 -> -2.48 (+0.04); BE 101 -1.51 -> -1.51 (+0.00) | realizations 31 against 101: simple 1.75 -> 1.67, BE 1.01 -> 0.97 | shift larger than that difference: none
+K55 Q4 alone, lnZ(0.5) - lnZ(0): simple 31 +4.72 -> +4.47 (-0.25); simple 101 +4.32 -> +4.62 (+0.30); BE 31 +5.49 -> +5.40 (-0.09); BE 101 +5.45 -> +5.68 (+0.23) | realizations 31 against 101: simple 0.40 -> 0.15, BE 0.04 -> 0.28 | shift larger than that difference: BE 31, BE 101
+K49 clean strata, posterior share of zero amplitude (Figure 3a): simple 31 0.662 -> 0.569 (-0.093); simple 101 0.998 -> 0.999 (+0.000); BE 31 0.733 -> 0.739 (+0.006); BE 101 0.993 -> 0.995 (+0.001) | realizations 31 against 101: simple 0.337 -> 0.429, BE 0.261 -> 0.256 | shift larger than that difference: none
+  2 of 220 cell values in 55 quantities move by more than the difference between the two realizations of their family
+
+UNROUNDED (strata quantities per cell: 1.4142 with the correction off | 2.0 with the correction off | 1.4142 corrected |
+2.0 corrected; three digits more than the reader prints. Key Unn is the quantity of key Snn.)
+U01 clean strata Q1-Q3 at the companion node 0.00, lnZ(0.5) - lnZ(0): simple 31 +5.37947 | +5.37257 | +6.73460 | +6.69398; simple 101 +10.49657 | +10.48374 | +8.21657 | +8.24114; BE 31 +4.64406 | +4.71479 | +3.97766 | +4.00242; BE 101 +12.90633 | +12.82017 | +14.26015 | +14.18320
+U02 clean strata Q1-Q3 at the companion node 0.10, lnZ(0.5) - lnZ(0): simple 31 -12.02028 | -12.50090 | -12.61818 | -12.99784; simple 101 -19.70850 | -19.66541 | -18.14090 | -18.39908; BE 31 -2.55098 | -2.93689 | -4.43033 | -4.47305; BE 101 -13.33448 | -13.21496 | -13.41610 | -13.64522
+U03 clean strata Q1-Q3 at the companion node 0.20, lnZ(0.5) - lnZ(0): simple 31 -32.47645 | -32.86486 | -35.70359 | -36.23082; simple 101 -43.69006 | -43.65300 | -43.12858 | -43.16739; BE 31 -20.68907 | -20.85118 | -23.09808 | -23.42657; BE 101 -26.77943 | -27.23837 | -28.25496 | -28.47057
+U04 clean strata Q1-Q3 at the companion node 0.35, lnZ(0.5) - lnZ(0): simple 31 -53.15948 | -53.80619 | -53.60910 | -54.10572; simple 101 -67.39243 | -66.85243 | -65.97684 | -66.00761; BE 31 -35.44939 | -36.05865 | -34.14861 | -34.80881; BE 101 -43.19033 | -43.71275 | -45.53098 | -46.00467
+U05 clean strata Q1-Q3 at the companion node 0.50, lnZ(0.5) - lnZ(0): simple 31 -71.61726 | -72.45818 | -73.30504 | -73.65862; simple 101 -77.20579 | -76.93560 | -76.65632 | -76.60613; BE 31 -46.08556 | -46.31366 | -44.83288 | -45.11158; BE 101 -51.54552 | -51.16568 | -54.24615 | -54.05570
+U06 clean strata Q1-Q3 at the companion node 0.70, lnZ(0.5) - lnZ(0): simple 31 -88.84319 | -88.16918 | -91.57925 | -91.03842; simple 101 -86.27715 | -86.95964 | -84.99444 | -86.05246; BE 31 -59.73851 | -60.06242 | -64.44826 | -65.12543; BE 101 -58.73771 | -59.37276 | -58.65505 | -59.68437
+U07 clean strata Q1-Q3 at the companion node 0.00, marginal amplitude: simple 31 0.88961 | 0.89156 | 0.89224 | 0.89399; simple 101 0.89587 | 0.89603 | 0.87986 | 0.87639; BE 31 0.84423 | 0.84811 | 0.98782 | 0.98829; BE 101 1.09741 | 1.09717 | 1.05615 | 1.05699
+U08 clean strata Q1-Q3 at the companion node 0.10, marginal amplitude: simple 31 0.12028 | 0.11924 | 0.19460 | 0.19426; simple 101 0.02689 | 0.02932 | 0.05120 | 0.03999; BE 31 0.16916 | 0.14325 | 0.32069 | 0.27885; BE 101 0.11183 | 0.12263 | 0.19230 | 0.19997
+U09 clean strata Q1-Q3 at the companion node 0.20, marginal amplitude: simple 31 0.03147 | 0.02961 | 0.00039 | 0.00039; simple 101 0.00017 | 0.00015 | 0.00009 | 0.00007; BE 31 0.02669 | 0.02569 | 0.00045 | 0.00038; BE 101 0.00069 | 0.00058 | 0.01059 | 0.00789
+U10 clean strata Q1-Q3 at the companion node 0.35, marginal amplitude: simple 31 0.00024 | 0.00019 | 0.00011 | 0.00010; simple 101 0.00000 | 0.00000 | 0.00000 | 0.00000; BE 31 0.00068 | 0.00039 | 0.00023 | 0.00015; BE 101 0.00000 | 0.00000 | 0.00002 | 0.00001
+U11 clean strata Q1-Q3 at the companion node 0.50, marginal amplitude: simple 31 0.00005 | 0.00003 | 0.00002 | 0.00001; simple 101 0.00000 | 0.00000 | 0.00000 | 0.00000; BE 31 0.00027 | 0.00013 | 0.00014 | 0.00007; BE 101 0.00000 | 0.00000 | 0.00000 | 0.00000
+U12 clean strata Q1-Q3 at the companion node 0.70, marginal amplitude: simple 31 0.00000 | 0.00000 | 0.00000 | 0.00000; simple 101 0.00000 | 0.00000 | 0.00000 | 0.00000; BE 31 0.00000 | 0.00000 | 0.00000 | 0.00000; BE 101 0.00000 | 0.00000 | 0.00000 | 0.00000
+U13 all strata, lnZ(0.5) - lnZ(0), shared companion rate: simple 31 -15.83064 | -16.32195 | -21.00886 | -21.65408; simple 101 -26.57768 | -26.81959 | -28.35750 | -28.65110; BE 31 -4.47578 | -4.65724 | -9.80465 | -10.11837; BE 101 -14.81312 | -15.40164 | -18.20494 | -18.48096
+U14 all strata, lnZ(0.5) - lnZ(0), independent rates: simple 31 -18.37786 | -18.59335 | -19.02603 | -19.47056; simple 101 -24.86446 | -24.76736 | -26.48620 | -26.55759; BE 31 -3.54967 | -3.07436 | -8.23364 | -7.90503; BE 101 -13.51546 | -13.54651 | -16.00207 | -16.19810
+U15 Q1 alone, marginal amplitude (Table 3, Figure 2a): simple 31 0.148894 | 0.148616 | 0.101594 | 0.098882; simple 101 0.052355 | 0.051819 | 0.079965 | 0.080451; BE 31 0.213439 | 0.198371 | 0.272996 | 0.249818; BE 101 0.095543 | 0.097369 | 0.138402 | 0.147858
+U16 Q2 alone, marginal amplitude (Table 3, Figure 2a): simple 31 0.117971 | 0.115753 | 0.167941 | 0.168147; simple 101 0.021613 | 0.024182 | 0.017636 | 0.017683; BE 31 0.101427 | 0.103383 | 0.156993 | 0.163627; BE 101 0.061914 | 0.076294 | 0.044787 | 0.042108
+U17 Q3 alone, marginal amplitude (Table 3, Figure 2a): simple 31 0.113675 | 0.119511 | 0.061081 | 0.063774; simple 101 0.174375 | 0.174155 | 0.147717 | 0.146889; BE 31 0.163769 | 0.162283 | 0.096563 | 0.090155; BE 101 0.212319 | 0.204066 | 0.152698 | 0.148046
+U18 Q4 alone, marginal amplitude (Table 3, Figure 2a): simple 31 0.678997 | 0.675205 | 0.729028 | 0.708676; simple 101 0.784838 | 0.737915 | 0.755514 | 0.700602; BE 31 0.891967 | 0.882534 | 0.636982 | 0.620462; BE 101 0.864072 | 0.867079 | 0.817750 | 0.815186
+U19 Q1, posterior share of zero per-system width: simple 31 0.99540 | 0.99608 | 0.99110 | 0.99238; simple 101 0.99187 | 0.99231 | 0.99635 | 0.99655; BE 31 0.99278 | 0.99327 | 0.99482 | 0.99474; BE 101 0.98375 | 0.98530 | 0.99787 | 0.99800
+U20 Q2, posterior share of zero per-system width: simple 31 0.44579 | 0.41867 | 0.45895 | 0.46404; simple 101 0.87523 | 0.82301 | 0.89044 | 0.86574; BE 31 0.37857 | 0.34995 | 0.16526 | 0.13831; BE 101 0.87580 | 0.84330 | 0.89287 | 0.86439
+U21 Q3, posterior share of zero per-system width: simple 31 0.89994 | 0.90209 | 0.90275 | 0.90499; simple 101 0.94292 | 0.94729 | 0.95992 | 0.96411; BE 31 0.91753 | 0.91565 | 0.91333 | 0.91258; BE 101 0.92851 | 0.94305 | 0.95954 | 0.96802
+U22 Q4, posterior share of zero per-system width: simple 31 0.01265 | 0.02132 | 0.02001 | 0.03357; simple 101 0.03803 | 0.04165 | 0.08437 | 0.09704; BE 31 0.00369 | 0.00492 | 0.01150 | 0.01468; BE 101 0.04099 | 0.05207 | 0.09457 | 0.11642
+U23 Q1, width node with the largest posterior: simple 31 0.0000 | 0.0000 | 0.0000 | 0.0000; simple 101 0.0000 | 0.0000 | 0.0000 | 0.0000; BE 31 0.0000 | 0.0000 | 0.0000 | 0.0000; BE 101 0.0000 | 0.0000 | 0.0000 | 0.0000
+U24 Q2, width node with the largest posterior: simple 31 0.1000 | 0.1000 | 0.1000 | 0.1000; simple 101 0.0000 | 0.0000 | 0.0000 | 0.0000; BE 31 0.1000 | 0.1000 | 0.1000 | 0.1000; BE 101 0.0000 | 0.0000 | 0.0000 | 0.0000
+U25 Q3, width node with the largest posterior: simple 31 0.0000 | 0.0000 | 0.0000 | 0.0000; simple 101 0.0000 | 0.0000 | 0.0000 | 0.0000; BE 31 0.0000 | 0.0000 | 0.0000 | 0.0000; BE 101 0.0000 | 0.0000 | 0.0000 | 0.0000
+U26 Q4, width node with the largest posterior: simple 31 0.1000 | 0.1000 | 0.1000 | 0.1000; simple 101 0.1000 | 0.1000 | 0.1000 | 0.1000; BE 31 0.1000 | 0.1000 | 0.1000 | 0.1000; BE 101 0.1000 | 0.1000 | 0.1000 | 0.1000
+U27 Q1, mean of the noise posterior E[f_pm]: simple 31 2.98399 | 2.98509 | 2.98256 | 2.98368; simple 101 2.96049 | 2.95692 | 2.99297 | 2.99208; BE 31 2.96984 | 2.96959 | 2.98864 | 2.98829; BE 101 2.96686 | 2.96879 | 2.97342 | 2.97450
+U28 Q2, mean of the noise posterior E[f_pm]: simple 31 2.78063 | 2.82385 | 2.59290 | 2.61607; simple 101 2.44795 | 2.46924 | 2.29837 | 2.34473; BE 31 2.46436 | 2.47889 | 2.76986 | 2.79770; BE 101 2.56614 | 2.61210 | 2.28457 | 2.32829
+U29 Q3, mean of the noise posterior E[f_pm]: simple 31 2.80355 | 2.80773 | 2.85731 | 2.86647; simple 101 2.85993 | 2.85734 | 2.73832 | 2.73521; BE 31 2.85464 | 2.85915 | 2.86742 | 2.87855; BE 101 2.82070 | 2.81804 | 2.82189 | 2.81356
+U30 Q4, mean of the noise posterior E[f_pm]: simple 31 2.83558 | 2.81246 | 2.90697 | 2.89408; simple 101 2.72677 | 2.71340 | 2.81664 | 2.78549; BE 31 2.84893 | 2.79394 | 2.83707 | 2.80871; BE 101 2.78472 | 2.76782 | 2.84762 | 2.84093
+U31 clean strata under the envelope, marginal amplitude: simple 31 0.003029 | 0.003190 | 0.001924 | 0.001966; simple 101 0.041483 | 0.044862 | 0.015440 | 0.012991; BE 31 0.001161 | 0.000817 | 0.000648 | 0.000630; BE 101 0.007176 | 0.008980 | 0.033883 | 0.036184
+U32 clean strata under the envelope, lnZ(0.5) - lnZ(0): simple 31 -20.2705 | -19.1326 | -20.3203 | -19.3308; simple 101 -33.5029 | -31.7252 | -30.6144 | -28.8439; BE 31 -16.3103 | -15.3539 | -14.7721 | -13.5696; BE 101 -21.1984 | -21.2642 | -22.0667 | -22.2961
+U33 clean strata, envelope minus full noise axis, marginal amplitude: simple 31 -0.033442 | -0.045604 | -0.000092 | -0.003627; simple 101 +0.041311 | +0.044707 | +0.015350 | +0.012921; BE 31 -0.025728 | -0.025649 | -0.000678 | -0.001836; BE 101 +0.006482 | +0.008398 | +0.023290 | +0.028285
+U34 Q1, companion node with the largest profile likelihood: simple 31 0.10000 | 0.10000 | 0.10000 | 0.10000; simple 101 0.10000 | 0.10000 | 0.10000 | 0.10000; BE 31 0.10000 | 0.10000 | 0.10000 | 0.10000; BE 101 0.10000 | 0.10000 | 0.10000 | 0.10000
+U35 Q2, companion node with the largest profile likelihood: simple 31 0.10000 | 0.10000 | 0.10000 | 0.10000; simple 101 0.20000 | 0.20000 | 0.20000 | 0.20000; BE 31 0.10000 | 0.10000 | 0.10000 | 0.10000; BE 101 0.20000 | 0.20000 | 0.20000 | 0.20000
+U36 Q3, companion node with the largest profile likelihood: simple 31 0.20000 | 0.20000 | 0.20000 | 0.20000; simple 101 0.20000 | 0.20000 | 0.20000 | 0.20000; BE 31 0.20000 | 0.20000 | 0.20000 | 0.20000; BE 101 0.20000 | 0.20000 | 0.20000 | 0.20000
+U37 Q4, companion node with the largest profile likelihood: simple 31 0.70000 | 0.70000 | 0.70000 | 0.70000; simple 101 0.70000 | 0.70000 | 0.70000 | 0.70000; BE 31 0.70000 | 0.70000 | 0.70000 | 0.70000; BE 101 0.70000 | 0.70000 | 0.70000 | 0.70000
+U38 Q1, cost of a model without companions (lnL below the stratum's best): simple 31 25.4124 | 25.3310 | 23.8118 | 23.6995; simple 101 28.7390 | 28.6294 | 27.1818 | 26.9513; BE 31 29.6767 | 29.6867 | 30.0685 | 29.7214; BE 101 28.9256 | 28.8735 | 26.9009 | 26.7340
+U39 Q2, cost of a model without companions (lnL below the stratum's best): simple 31 24.2609 | 24.4814 | 25.2234 | 25.0581; simple 101 25.2881 | 24.8661 | 25.8475 | 25.3805; BE 31 24.1215 | 24.0911 | 27.7252 | 27.7535; BE 101 25.1913 | 24.7845 | 27.0968 | 26.6536
+U40 Q3, cost of a model without companions (lnL below the stratum's best): simple 31 32.9687 | 32.8889 | 34.3761 | 34.3019; simple 101 35.4773 | 35.3675 | 34.9484 | 34.7769; BE 31 35.7169 | 35.5524 | 35.6510 | 35.5500; BE 101 35.8817 | 35.9864 | 36.6300 | 36.6639
+U41 Q4, lnL of the node 0.50 below the node 0.70: simple 31 5.4839 | 5.4547 | 3.0504 | 3.0811; simple 101 9.4215 | 9.0932 | 6.1083 | 6.0272; BE 31 7.7322 | 7.0090 | 7.2494 | 6.7192; BE 101 5.5642 | 5.4071 | 3.3048 | 3.1416
+U42 gain of one companion rate per stratum over a shared rate (profiled): simple 31 +100.7901 | +101.4947 | +98.1027 | +98.3479; simple 101 +93.1978 | +93.0420 | +93.2884 | +92.7710; BE 31 +109.0039 | +109.0900 | +110.8093 | +110.7994; BE 101 +100.5246 | +100.2250 | +98.6216 | +98.3978
+U43 all strata, marginal amplitude, shared rate: simple 31 0.115602 | 0.117213 | 0.135815 | 0.132843; simple 101 0.087418 | 0.075521 | 0.041247 | 0.029685; BE 31 0.105857 | 0.105952 | 0.099128 | 0.082369; BE 101 0.069068 | 0.058323 | 0.090881 | 0.087243
+U44 all strata, marginal amplitude, independent rates, measured prior: simple 31 0.153913 | 0.150337 | 0.175151 | 0.182138; simple 101 0.092658 | 0.070267 | 0.028561 | 0.019835; BE 31 0.116471 | 0.113362 | 0.122107 | 0.128457; BE 101 0.122404 | 0.124426 | 0.102503 | 0.102482
+U45 all strata, marginal amplitude, independent rates, flat prior: simple 31 0.121557 | 0.119563 | 0.164853 | 0.165821; simple 101 0.000318 | 0.000343 | 0.000413 | 0.000423; BE 31 0.099038 | 0.099157 | 0.108307 | 0.111652; BE 101 0.005246 | 0.006620 | 0.028015 | 0.027944
+U46 clean strata, marginal amplitude, shared rate: simple 31 0.036471 | 0.048794 | 0.002016 | 0.005593; simple 101 0.000172 | 0.000155 | 0.000089 | 0.000070; BE 31 0.026889 | 0.026466 | 0.001326 | 0.002466; BE 101 0.000694 | 0.000582 | 0.010594 | 0.007899
+U47 clean strata, marginal amplitude, independent rates, measured prior: simple 31 0.125343 | 0.129328 | 0.086602 | 0.098093; simple 101 0.003218 | 0.003809 | 0.002060 | 0.001999; BE 31 0.088518 | 0.088174 | 0.063766 | 0.054489; BE 101 0.016170 | 0.020216 | 0.032167 | 0.030124
+U48 clean strata, marginal amplitude, independent rates, flat prior: simple 31 0.126765 | 0.130181 | 0.100749 | 0.110233; simple 101 0.003913 | 0.004753 | 0.002457 | 0.002428; BE 31 0.091539 | 0.090545 | 0.076589 | 0.064117; BE 101 0.020491 | 0.026026 | 0.034232 | 0.032568
+U49 clean strata, posterior share of zero amplitude (Figure 3a): simple 31 0.661901 | 0.569381 | 0.989319 | 0.971381; simple 101 0.998464 | 0.998613 | 0.999172 | 0.999347; BE 31 0.732763 | 0.738986 | 0.993056 | 0.989302; BE 101 0.993487 | 0.994528 | 0.894411 | 0.921313
+U50 clean strata Q1-Q3 jointly, lnZ(0.5) - lnZ(0), shared companion rate: simple 31 -22.11626 | -20.91188 | -21.67249 | -20.66530; simple 101 -34.48200 | -33.15411 | -31.93036 | -30.73794; BE 31 -12.64667 | -11.34781 | -13.48458 | -12.14050; BE 101 -26.54449 | -26.24257 | -26.90536 | -25.90417
+U51 clean strata, marginal amplitude (the read of calcs/stage11b_r1read.py): simple 31 0.036471 | 0.048794 | 0.002016 | 0.005593; simple 101 0.000172 | 0.000155 | 0.000089 | 0.000070; BE 31 0.026889 | 0.026466 | 0.001326 | 0.002466; BE 101 0.000694 | 0.000582 | 0.010594 | 0.007899
+U52 Q1 alone, lnZ(0.5) - lnZ(0): simple 31 -4.38967 | -4.63017 | -3.78906 | -4.06255; simple 101 -5.49169 | -5.63352 | -6.53256 | -6.60499; BE 31 -1.06705 | -1.10417 | -2.21970 | -2.26720; BE 101 -6.01857 | -6.01187 | -5.54682 | -5.52135
+U53 Q2 alone, lnZ(0.5) - lnZ(0): simple 31 -10.89280 | -10.73788 | -10.04552 | -9.93174; simple 101 -15.78795 | -15.37961 | -14.81765 | -14.47381; BE 31 -3.86988 | -3.64692 | -4.95489 | -4.55694; BE 101 -10.43589 | -10.12480 | -9.87181 | -9.75273
+U54 Q3 alone, lnZ(0.5) - lnZ(0): simple 31 -5.19199 | -5.18985 | -6.89247 | -6.96004; simple 101 -6.93636 | -6.85907 | -7.12162 | -7.08336; BE 31 -2.52193 | -2.47895 | -2.98940 | -3.06993; BE 101 -1.51342 | -1.50587 | -3.65403 | -3.62049
+U55 Q4 alone, lnZ(0.5) - lnZ(0): simple 31 +4.71808 | +4.46963 | +3.60891 | +3.44510; simple 101 +4.31764 | +4.62145 | +2.39943 | +2.94430; BE 31 +5.48967 | +5.39547 | +4.01388 | +4.03770; BE 101 +5.44543 | +5.67718 | +2.37811 | +2.74130
+
+THE STRATA READERS' OWN TEXT ON THE TABLES OF TAG c20 WITH THE CORRECTION OFF (ceiling term 2.0; exists in no stored file)
+--- calcs/stage11b_r1read.py (new values only)
+  R1-A  per-quartile lnZ(0.5)-lnZ(0), Q-alone (B1; bar: <= -5 per clean stratum Q1-Q3, both laws+seeds, for "excluded")
+    [simple 31] new  Q1:  -4.63 Q2: -10.74 Q3:  -5.19 Q4:  +4.47  M-DROP joint   -20.91
+    [simple 101] new  Q1:  -5.63 Q2: -15.38 Q3:  -6.86 Q4:  +4.62  M-DROP joint   -33.15
+    [BE 31] new  Q1:  -1.10 Q2:  -3.65 Q3:  -2.48 Q4:  +5.40  M-DROP joint   -11.35
+    [BE 101] new  Q1:  -6.01 Q2: -10.12 Q3:  -1.51 Q4:  +5.68  M-DROP joint   -26.24
+    B1 MAP CELL: NOT EXCLUDED at bar (max -1.10) -- per-stratum table above is the record
+  
+  R1-B  all-strata M-STD lnZ(0.5)-lnZ(0) (the archived "+9.4-class" object), shared / indep-LNPI
+    [simple 31] new shared   -16.32  new indep   -18.59
+    [simple 101] new shared   -26.82  new indep   -24.77
+    [BE 31] new shared    -4.66  new indep    -3.07
+    [BE 101] new shared   -15.40  new indep   -13.55
+  
+  R1-C  alpha_marg (13-pt), M-DROP / M-STD, new vs
+    [simple 31] M-DROP: new 0.049
+    [simple 31] M-STD: new 0.117
+    [simple 101] M-DROP: new 0.000
+    [simple 101] M-STD: new 0.076
+    [BE 31] M-DROP: new 0.026
+    [BE 31] M-STD: new 0.106
+    [BE 101] M-DROP: new 0.001
+    [BE 101] M-STD: new 0.058
+  
+  R1-D  Q-alone alpha_marg ladder (Table-3 feed), new vs
+    [simple 31] new  Q1:0.149 Q2:0.116 Q3:0.120 Q4:0.675
+    [simple 101] new  Q1:0.052 Q2:0.024 Q3:0.174 Q4:0.738
+    [BE 31] new  Q1:0.198 Q2:0.103 Q3:0.162 Q4:0.883
+    [BE 101] new  Q1:0.097 Q2:0.076 Q3:0.204 Q4:0.867
+  
+  R1-E  EARLY INDICATOR (non-binding; B5 binds at the 7J rebuild): P(fpm = 3.0), STD all-strata
+    [simple 31] new P(fpm=3.0) = 1.000
+    [simple 101] new P(fpm=3.0) = 1.000
+    [BE 31] new P(fpm=3.0) = 1.000
+    [BE 101] new P(fpm=3.0) = 1.000
+  
+  R1-F  stage-chosen (eta, w_rad) MAP (B4 indicator)
+    [simple 31] new (eta, wr) = (1.05, 0.30)
+    [simple 101] new (eta, wr) = (1.05, 0.30)
+    [BE 31] new (eta, wr) = (1.05, 0.30)
+    [BE 101] new (eta, wr) = (1.05, 0.30)
+--- calcs/stage11e_paperreads.py, blocks E2, E4, E3
+  E2  per-stratum width posteriors P(sq) (rebuilt 9I STD, per-stratum read at the 13-pt grid):
+    [simple 31] Q1: 1.00/0.00/0.00/0.00 (mode 0.0)  Q2: 0.42/0.58/0.00/0.00 (mode 0.1)  Q3: 0.90/0.10/0.00/0.00 (mode 0.0)  Q4: 0.02/0.98/0.00/0.00 (mode 0.1)
+    [simple 101] Q1: 0.99/0.01/0.00/0.00 (mode 0.0)  Q2: 0.82/0.18/0.00/0.00 (mode 0.0)  Q3: 0.95/0.05/0.00/0.00 (mode 0.0)  Q4: 0.04/0.96/0.00/0.00 (mode 0.1)
+    [BE 31] Q1: 0.99/0.01/0.00/0.00 (mode 0.0)  Q2: 0.35/0.65/0.00/0.00 (mode 0.1)  Q3: 0.92/0.08/0.00/0.00 (mode 0.0)  Q4: 0.00/1.00/0.00/0.00 (mode 0.1)
+    [BE 101] Q1: 0.99/0.01/0.00/0.00 (mode 0.0)  Q2: 0.84/0.16/0.00/0.00 (mode 0.0)  Q3: 0.94/0.06/0.00/0.00 (mode 0.0)  Q4: 0.05/0.95/0.00/0.00 (mode 0.1)
+  
+  (sq node values 0.0/0.1/0.2/0.3; posterior shares in that order)
+  
+  E4  clean-strata M-DROP under the physical envelope (fpm <= 1.8):
+    [simple 31] envelope fpm<=1.8: a_marg=0.003 dN=+0.0 lnZ(0.5)-lnZ(0)=-19.1
+    [simple 31] full axis (check): a_marg=0.049 dN=+0.0 lnZ(0.5)-lnZ(0)=-20.9
+    [simple 101] envelope fpm<=1.8: a_marg=0.045 dN=+0.0 lnZ(0.5)-lnZ(0)=-31.7
+    [simple 101] full axis (check): a_marg=0.000 dN=+0.0 lnZ(0.5)-lnZ(0)=-33.2
+    [BE 31] envelope fpm<=1.8: a_marg=0.001 dN=+0.0 lnZ(0.5)-lnZ(0)=-15.4
+    [BE 31] full axis (check): a_marg=0.026 dN=+0.0 lnZ(0.5)-lnZ(0)=-11.3
+    [BE 101] envelope fpm<=1.8: a_marg=0.009 dN=+0.0 lnZ(0.5)-lnZ(0)=-21.3
+    [BE 101] full axis (check): a_marg=0.001 dN=+0.0 lnZ(0.5)-lnZ(0)=-26.2
+  
+  E3  per-stratum E[f_pm] (rebuilt tables; fit-internal label unchanged):
+    [simple 31] E[f_pm] by quartile: Q1:2.99 Q2:2.82 Q3:2.81 Q4:2.81
+    [simple 101] E[f_pm] by quartile: Q1:2.96 Q2:2.47 Q3:2.86 Q4:2.71
+    [BE 31] E[f_pm] by quartile: Q1:2.97 Q2:2.48 Q3:2.86 Q4:2.79
+    [BE 101] E[f_pm] by quartile: Q1:2.97 Q2:2.61 Q3:2.82 Q4:2.77
+  
+--- calcs/stage11f_stratacomp.py
+  
+  == [simple 31] ==
+  F1 per-stratum fcomp profile (lnL relative to the stratum best):
+    Q1: best fcomp = 0.10; 0.00:-25.3 0.10:+0.0 0.20:-7.9 0.35:-54.3 0.50:-125.7 0.70:-248.0
+    Q2: best fcomp = 0.10; 0.00:-24.5 0.10:+0.0 0.20:-3.4 0.35:-43.8 0.50:-110.9 0.70:-228.8
+    Q3: best fcomp = 0.20; 0.00:-32.9 0.10:-10.9 0.20:+0.0 0.35:-18.4 0.50:-68.1 0.70:-165.6
+    Q4: best fcomp = 0.70; 0.00:-207.4 0.10:-133.0 0.20:-90.2 0.35:-33.3 0.50:-5.5 0.70:+0.0
+  F3 independent per-stratum rates vs one shared rate (profiled): gain = +101.5
+  F2 M-DROP: alpha shared 0.049 -> indep-LNPI 0.129 -> indep-UNIFORM 0.130
+  F2 M-STD: alpha shared 0.117 -> indep-LNPI 0.150 -> indep-UNIFORM 0.120
+  
+  == [simple 101] ==
+  F1 per-stratum fcomp profile (lnL relative to the stratum best):
+    Q1: best fcomp = 0.10; 0.00:-28.6 0.10:+0.0 0.20:-3.9 0.35:-48.7 0.50:-120.6 0.70:-243.4
+    Q2: best fcomp = 0.20; 0.00:-24.9 0.10:-0.9 0.20:+0.0 0.35:-38.8 0.50:-106.1 0.70:-224.6
+    Q3: best fcomp = 0.20; 0.00:-35.4 0.10:-12.7 0.20:+0.0 0.35:-17.4 0.50:-66.1 0.70:-160.4
+    Q4: best fcomp = 0.70; 0.00:-207.9 0.10:-134.6 0.20:-89.1 0.35:-34.7 0.50:-9.1 0.70:+0.0
+  F3 independent per-stratum rates vs one shared rate (profiled): gain = +93.0
+  F2 M-DROP: alpha shared 0.000 -> indep-LNPI 0.004 -> indep-UNIFORM 0.005
+  F2 M-STD: alpha shared 0.076 -> indep-LNPI 0.070 -> indep-UNIFORM 0.000
+  
+  == [BE 31] ==
+  F1 per-stratum fcomp profile (lnL relative to the stratum best):
+    Q1: best fcomp = 0.10; 0.00:-29.7 0.10:+0.0 0.20:-6.7 0.35:-53.2 0.50:-124.6 0.70:-246.8
+    Q2: best fcomp = 0.10; 0.00:-24.1 0.10:+0.0 0.20:-2.3 0.35:-41.9 0.50:-108.9 0.70:-226.9
+    Q3: best fcomp = 0.20; 0.00:-35.6 0.10:-11.8 0.20:+0.0 0.35:-19.4 0.50:-69.1 0.70:-166.6
+    Q4: best fcomp = 0.70; 0.00:-228.0 0.10:-145.8 0.20:-100.0 0.35:-38.4 0.50:-7.0 0.70:+0.0
+  F3 independent per-stratum rates vs one shared rate (profiled): gain = +109.1
+  F2 M-DROP: alpha shared 0.026 -> indep-LNPI 0.088 -> indep-UNIFORM 0.091
+  F2 M-STD: alpha shared 0.106 -> indep-LNPI 0.113 -> indep-UNIFORM 0.099
+  
+  == [BE 101] ==
+  F1 per-stratum fcomp profile (lnL relative to the stratum best):
+    Q1: best fcomp = 0.10; 0.00:-28.9 0.10:+0.0 0.20:-3.9 0.35:-48.7 0.50:-120.6 0.70:-243.4
+    Q2: best fcomp = 0.20; 0.00:-24.8 0.10:-0.0 0.20:+0.0 0.35:-38.8 0.50:-106.1 0.70:-224.6
+    Q3: best fcomp = 0.20; 0.00:-36.0 0.10:-13.5 0.20:+0.0 0.35:-17.5 0.50:-66.2 0.70:-160.5
+    Q4: best fcomp = 0.70; 0.00:-224.8 0.10:-144.2 0.20:-96.3 0.35:-36.8 0.50:-5.4 0.70:+0.0
+  F3 independent per-stratum rates vs one shared rate (profiled): gain = +100.2
+  F2 M-DROP: alpha shared 0.001 -> indep-LNPI 0.020 -> indep-UNIFORM 0.026
+  F2 M-STD: alpha shared 0.058 -> indep-LNPI 0.124 -> indep-UNIFORM 0.007
+  
+--- calcs/stage11h_fcompladder.py, part (b)
+  (b) STRATIFIED TABLES (Q1-Q3 jointly, shared nuisances, the stage11b M-DROP combiner):
+      d05 = lnZ(alpha=0.5) - lnZ(alpha=0); 'marg' = LNPI-marginal (the paper's 13-34 object); then per companion node
+    [simple  31] marg: d05  -20.91  alpha_marg 0.049   (committed stage11b strings present: False)
+        per node: 0.00: d05  +5.37 a 0.89 | 0.10: d05 -12.50 a 0.12 | 0.20: d05 -32.86 a 0.03 | 0.35: d05 -53.81 a 0.00 | 0.50: d05 -72.46 a 0.00 | 0.70: d05 -88.17 a 0.00
+        Q1 profiled lnL(0.5)-lnL(0) per node: 0.00:  +0.9  0.10:  -4.6  0.20: -12.5  0.35: -20.3  0.50: -27.9  0.70: -33.8
+        Q2 profiled lnL(0.5)-lnL(0) per node: 0.00:  -2.6  0.10: -10.3  0.20: -15.3  0.35: -21.6  0.50: -27.5  0.70: -32.1
+        Q3 profiled lnL(0.5)-lnL(0) per node: 0.00:  +6.7  0.10:  +2.2  0.20:  -5.1  0.35: -11.9  0.50: -17.9  0.70: -22.3
+        Q4 profiled lnL(0.5)-lnL(0) per node: 0.00: +36.5  0.10: +25.5  0.20: +19.5  0.35: +12.7  0.50:  +5.0  0.70:  -7.1
+    [simple 101] marg: d05  -33.15  alpha_marg 0.000   (committed stage11b strings present: False)
+        per node: 0.00: d05 +10.48 a 0.90 | 0.10: d05 -19.67 a 0.03 | 0.20: d05 -43.65 a 0.00 | 0.35: d05 -66.85 a 0.00 | 0.50: d05 -76.94 a 0.00 | 0.70: d05 -86.96 a 0.00
+        Q1 profiled lnL(0.5)-lnL(0) per node: 0.00:  +6.1  0.10:  -5.6  0.20: -16.5  0.35: -24.7  0.50: -28.4  0.70: -31.3
+        Q2 profiled lnL(0.5)-lnL(0) per node: 0.00:  -7.6  0.10: -13.7  0.20: -20.4  0.35: -26.1  0.50: -30.7  0.70: -33.4
+        Q3 profiled lnL(0.5)-lnL(0) per node: 0.00: +11.3  0.10:  -0.5  0.20:  -6.7  0.35: -16.0  0.50: -18.1  0.70: -22.2
+        Q4 profiled lnL(0.5)-lnL(0) per node: 0.00: +36.1  0.10: +20.9  0.20: +16.0  0.35: +11.2  0.50:  +4.7  0.70:  -4.3
+    [BE      31] marg: d05  -11.35  alpha_marg 0.026   (committed stage11b strings present: False)
+        per node: 0.00: d05  +4.71 a 0.85 | 0.10: d05  -2.94 a 0.14 | 0.20: d05 -20.85 a 0.03 | 0.35: d05 -36.06 a 0.00 | 0.50: d05 -46.31 a 0.00 | 0.70: d05 -60.06 a 0.00
+        Q1 profiled lnL(0.5)-lnL(0) per node: 0.00:  +0.3  0.10:  -1.1  0.20:  -7.9  0.35: -12.0  0.50: -17.9  0.70: -23.2
+        Q2 profiled lnL(0.5)-lnL(0) per node: 0.00:  +0.5  0.10:  -3.4  0.20: -10.5  0.35: -16.1  0.50: -17.3  0.70: -21.7
+        Q3 profiled lnL(0.5)-lnL(0) per node: 0.00:  +3.6  0.10:  +1.4  0.20:  -2.4  0.35:  -7.8  0.50: -11.0  0.70: -15.2
+        Q4 profiled lnL(0.5)-lnL(0) per node: 0.00: +27.1  0.10: +19.0  0.20: +15.9  0.35: +10.2  0.50:  +5.8  0.70:  -1.7
+    [BE     101] marg: d05  -26.24  alpha_marg 0.001   (committed stage11b strings present: False)
+        per node: 0.00: d05 +12.82 a 1.10 | 0.10: d05 -13.21 a 0.12 | 0.20: d05 -27.24 a 0.00 | 0.35: d05 -43.71 a 0.00 | 0.50: d05 -51.17 a 0.00 | 0.70: d05 -59.37 a 0.00
+        Q1 profiled lnL(0.5)-lnL(0) per node: 0.00:  +6.5  0.10:  -5.9  0.20: -12.1  0.35: -17.3  0.50: -20.3  0.70: -20.6
+        Q2 profiled lnL(0.5)-lnL(0) per node: 0.00:  -1.6  0.10:  -8.4  0.20: -13.8  0.35: -19.2  0.50: -17.3  0.70: -20.3
+        Q3 profiled lnL(0.5)-lnL(0) per node: 0.00:  +7.5  0.10:  +1.1  0.20:  -1.4  0.35:  -6.6  0.50: -11.0  0.70: -18.4
+        Q4 profiled lnL(0.5)-lnL(0) per node: 0.00: +23.9  0.10: +17.8  0.20: +12.5  0.35:  +8.8  0.50:  +5.7  0.70:  -3.7
+  
+  G11H-1 regression vs committed stage11b M-DROP marginals: FAIL
+  
+
+THE READERS' OWN TEXT ON THE CORRECTED TABLES (strata readers: tables of tag c20, ceiling term 2.0)
+--- calcs/stage11b_r1read.py (new values only)
+  R1-A  per-quartile lnZ(0.5)-lnZ(0), Q-alone (B1; bar: <= -5 per clean stratum Q1-Q3, both laws+seeds, for "excluded")
+    [simple 31] new  Q1:  -4.06 Q2:  -9.93 Q3:  -6.96 Q4:  +3.45  M-DROP joint   -20.67
+    [simple 101] new  Q1:  -6.60 Q2: -14.47 Q3:  -7.08 Q4:  +2.94  M-DROP joint   -30.74
+    [BE 31] new  Q1:  -2.27 Q2:  -4.56 Q3:  -3.07 Q4:  +4.04  M-DROP joint   -12.14
+    [BE 101] new  Q1:  -5.52 Q2:  -9.75 Q3:  -3.62 Q4:  +2.74  M-DROP joint   -25.90
+    B1 MAP CELL: DISFAVOURED (all <= -2, not all <= -5)
+  
+  R1-B  all-strata M-STD lnZ(0.5)-lnZ(0) (the archived "+9.4-class" object), shared / indep-LNPI
+    [simple 31] new shared   -21.65  new indep   -19.47
+    [simple 101] new shared   -28.65  new indep   -26.56
+    [BE 31] new shared   -10.12  new indep    -7.91
+    [BE 101] new shared   -18.48  new indep   -16.20
+  
+  R1-C  alpha_marg (13-pt), M-DROP / M-STD, new vs
+    [simple 31] M-DROP: new 0.006
+    [simple 31] M-STD: new 0.133
+    [simple 101] M-DROP: new 0.000
+    [simple 101] M-STD: new 0.030
+    [BE 31] M-DROP: new 0.002
+    [BE 31] M-STD: new 0.082
+    [BE 101] M-DROP: new 0.008
+    [BE 101] M-STD: new 0.087
+  
+  R1-D  Q-alone alpha_marg ladder (Table-3 feed), new vs
+    [simple 31] new  Q1:0.099 Q2:0.168 Q3:0.064 Q4:0.709
+    [simple 101] new  Q1:0.080 Q2:0.018 Q3:0.147 Q4:0.701
+    [BE 31] new  Q1:0.250 Q2:0.164 Q3:0.090 Q4:0.620
+    [BE 101] new  Q1:0.148 Q2:0.042 Q3:0.148 Q4:0.815
+  
+  R1-E  EARLY INDICATOR (non-binding; B5 binds at the 7J rebuild): P(fpm = 3.0), STD all-strata
+    [simple 31] new P(fpm=3.0) = 1.000
+    [simple 101] new P(fpm=3.0) = 1.000
+    [BE 31] new P(fpm=3.0) = 1.000
+    [BE 101] new P(fpm=3.0) = 1.000
+  
+  R1-F  stage-chosen (eta, w_rad) MAP (B4 indicator)
+    [simple 31] new (eta, wr) = (1.05, 0.30)
+    [simple 101] new (eta, wr) = (1.05, 0.30)
+    [BE 31] new (eta, wr) = (1.05, 0.30)
+    [BE 101] new (eta, wr) = (1.05, 0.30)
+--- calcs/stage11e_paperreads.py, blocks E2, E4, E3 (block E1 of this text reads the stored older-rule cubes and is left out; the leakage-rule block E1 is reader D below)
+  E2  per-stratum width posteriors P(sq) (rebuilt 9I STD, per-stratum read at the 13-pt grid):
+    [simple 31] Q1: 0.99/0.01/0.00/0.00 (mode 0.0)  Q2: 0.46/0.54/0.00/0.00 (mode 0.1)  Q3: 0.90/0.10/0.00/0.00 (mode 0.0)  Q4: 0.03/0.97/0.00/0.00 (mode 0.1)
+    [simple 101] Q1: 1.00/0.00/0.00/0.00 (mode 0.0)  Q2: 0.87/0.13/0.00/0.00 (mode 0.0)  Q3: 0.96/0.04/0.00/0.00 (mode 0.0)  Q4: 0.10/0.90/0.00/0.00 (mode 0.1)
+    [BE 31] Q1: 0.99/0.01/0.00/0.00 (mode 0.0)  Q2: 0.14/0.86/0.00/0.00 (mode 0.1)  Q3: 0.91/0.09/0.00/0.00 (mode 0.0)  Q4: 0.01/0.99/0.00/0.00 (mode 0.1)
+    [BE 101] Q1: 1.00/0.00/0.00/0.00 (mode 0.0)  Q2: 0.86/0.14/0.00/0.00 (mode 0.0)  Q3: 0.97/0.03/0.00/0.00 (mode 0.0)  Q4: 0.12/0.88/0.00/0.00 (mode 0.1)
+  
+  (sq node values 0.0/0.1/0.2/0.3; posterior shares in that order)
+  
+  E4  clean-strata M-DROP under the physical envelope (fpm <= 1.8):
+    [simple 31] envelope fpm<=1.8: a_marg=0.002 dN=+0.0 lnZ(0.5)-lnZ(0)=-19.3
+    [simple 31] full axis (check): a_marg=0.006 dN=+0.0 lnZ(0.5)-lnZ(0)=-20.7
+    [simple 101] envelope fpm<=1.8: a_marg=0.013 dN=+0.0 lnZ(0.5)-lnZ(0)=-28.8
+    [simple 101] full axis (check): a_marg=0.000 dN=+0.0 lnZ(0.5)-lnZ(0)=-30.7
+    [BE 31] envelope fpm<=1.8: a_marg=0.001 dN=+0.0 lnZ(0.5)-lnZ(0)=-13.6
+    [BE 31] full axis (check): a_marg=0.002 dN=+0.0 lnZ(0.5)-lnZ(0)=-12.1
+    [BE 101] envelope fpm<=1.8: a_marg=0.036 dN=+0.0 lnZ(0.5)-lnZ(0)=-22.3
+    [BE 101] full axis (check): a_marg=0.008 dN=+0.0 lnZ(0.5)-lnZ(0)=-25.9
+  
+  E3  per-stratum E[f_pm] (rebuilt tables; fit-internal label unchanged):
+    [simple 31] E[f_pm] by quartile: Q1:2.98 Q2:2.62 Q3:2.87 Q4:2.89
+    [simple 101] E[f_pm] by quartile: Q1:2.99 Q2:2.34 Q3:2.74 Q4:2.79
+    [BE 31] E[f_pm] by quartile: Q1:2.99 Q2:2.80 Q3:2.88 Q4:2.81
+    [BE 101] E[f_pm] by quartile: Q1:2.97 Q2:2.33 Q3:2.81 Q4:2.84
+  
+--- calcs/stage11f_stratacomp.py
+  
+  == [simple 31] ==
+  F1 per-stratum fcomp profile (lnL relative to the stratum best):
+    Q1: best fcomp = 0.10; 0.00:-23.7 0.10:+0.0 0.20:-6.9 0.35:-53.9 0.50:-126.2 0.70:-249.2
+    Q2: best fcomp = 0.10; 0.00:-25.1 0.10:+0.0 0.20:-2.2 0.35:-44.1 0.50:-112.0 0.70:-228.8
+    Q3: best fcomp = 0.20; 0.00:-34.3 0.10:-11.0 0.20:+0.0 0.35:-22.0 0.50:-72.0 0.70:-168.2
+    Q4: best fcomp = 0.70; 0.00:-207.1 0.10:-133.2 0.20:-89.3 0.35:-31.8 0.50:-3.1 0.70:+0.0
+  F3 independent per-stratum rates vs one shared rate (profiled): gain = +98.3
+  F2 M-DROP: alpha shared 0.006 -> indep-LNPI 0.098 -> indep-UNIFORM 0.110
+  F2 M-STD: alpha shared 0.133 -> indep-LNPI 0.182 -> indep-UNIFORM 0.166
+  
+  == [simple 101] ==
+  F1 per-stratum fcomp profile (lnL relative to the stratum best):
+    Q1: best fcomp = 0.10; 0.00:-27.0 0.10:+0.0 0.20:-4.9 0.35:-51.2 0.50:-123.2 0.70:-244.9
+    Q2: best fcomp = 0.20; 0.00:-25.4 0.10:-1.3 0.20:+0.0 0.35:-39.7 0.50:-107.4 0.70:-226.7
+    Q3: best fcomp = 0.20; 0.00:-34.8 0.10:-11.7 0.20:+0.0 0.35:-17.8 0.50:-68.5 0.70:-166.5
+    Q4: best fcomp = 0.70; 0.00:-206.2 0.10:-131.9 0.20:-87.9 0.35:-31.5 0.50:-6.0 0.70:+0.0
+  F3 independent per-stratum rates vs one shared rate (profiled): gain = +92.8
+  F2 M-DROP: alpha shared 0.000 -> indep-LNPI 0.002 -> indep-UNIFORM 0.002
+  F2 M-STD: alpha shared 0.030 -> indep-LNPI 0.020 -> indep-UNIFORM 0.000
+  
+  == [BE 31] ==
+  F1 per-stratum fcomp profile (lnL relative to the stratum best):
+    Q1: best fcomp = 0.10; 0.00:-29.7 0.10:+0.0 0.20:-7.5 0.35:-54.5 0.50:-126.8 0.70:-249.8
+    Q2: best fcomp = 0.10; 0.00:-27.8 0.10:+0.0 0.20:-3.6 0.35:-45.5 0.50:-113.4 0.70:-230.2
+    Q3: best fcomp = 0.20; 0.00:-35.5 0.10:-11.8 0.20:+0.0 0.35:-22.0 0.50:-72.0 0.70:-168.2
+    Q4: best fcomp = 0.70; 0.00:-227.9 0.10:-146.2 0.20:-99.7 0.35:-37.9 0.50:-6.7 0.70:+0.0
+  F3 independent per-stratum rates vs one shared rate (profiled): gain = +110.8
+  F2 M-DROP: alpha shared 0.002 -> indep-LNPI 0.054 -> indep-UNIFORM 0.064
+  F2 M-STD: alpha shared 0.082 -> indep-LNPI 0.128 -> indep-UNIFORM 0.112
+  
+  == [BE 101] ==
+  F1 per-stratum fcomp profile (lnL relative to the stratum best):
+    Q1: best fcomp = 0.10; 0.00:-26.7 0.10:+0.0 0.20:-4.9 0.35:-51.2 0.50:-123.2 0.70:-244.9
+    Q2: best fcomp = 0.20; 0.00:-26.7 0.10:-1.3 0.20:+0.0 0.35:-39.7 0.50:-107.4 0.70:-226.7
+    Q3: best fcomp = 0.20; 0.00:-36.7 0.10:-12.7 0.20:+0.0 0.35:-18.4 0.50:-69.0 0.70:-167.1
+    Q4: best fcomp = 0.70; 0.00:-225.2 0.10:-142.7 0.20:-93.5 0.35:-34.6 0.50:-3.1 0.70:+0.0
+  F3 independent per-stratum rates vs one shared rate (profiled): gain = +98.4
+  F2 M-DROP: alpha shared 0.008 -> indep-LNPI 0.030 -> indep-UNIFORM 0.033
+  F2 M-STD: alpha shared 0.087 -> indep-LNPI 0.102 -> indep-UNIFORM 0.028
+  
+--- calcs/stage11h_fcompladder.py, part (b)
+  (b) STRATIFIED TABLES (Q1-Q3 jointly, shared nuisances, the stage11b M-DROP combiner):
+      d05 = lnZ(alpha=0.5) - lnZ(alpha=0); 'marg' = LNPI-marginal (the paper's 13-34 object); then per companion node
+    [simple  31] marg: d05  -20.67  alpha_marg 0.006   (committed stage11b strings present: False)
+        per node: 0.00: d05  +6.69 a 0.89 | 0.10: d05 -13.00 a 0.19 | 0.20: d05 -36.23 a 0.00 | 0.35: d05 -54.11 a 0.00 | 0.50: d05 -73.66 a 0.00 | 0.70: d05 -91.04 a 0.00
+        Q1 profiled lnL(0.5)-lnL(0) per node: 0.00:  +1.1  0.10:  -4.0  0.20: -13.2  0.35: -21.4  0.50: -29.7  0.70: -32.7
+        Q2 profiled lnL(0.5)-lnL(0) per node: 0.00:  -1.9  0.10:  -9.7  0.20: -16.2  0.35: -20.7  0.50: -27.4  0.70: -33.0
+        Q3 profiled lnL(0.5)-lnL(0) per node: 0.00:  +7.2  0.10:  +0.5  0.20:  -7.1  0.35: -12.0  0.50: -18.8  0.70: -25.3
+        Q4 profiled lnL(0.5)-lnL(0) per node: 0.00: +33.9  0.10: +23.9  0.20: +18.1  0.35: +10.4  0.50:  +3.7  0.70:  -5.5
+    [simple 101] marg: d05  -30.74  alpha_marg 0.000   (committed stage11b strings present: False)
+        per node: 0.00: d05  +8.24 a 0.88 | 0.10: d05 -18.40 a 0.04 | 0.20: d05 -43.17 a 0.00 | 0.35: d05 -66.01 a 0.00 | 0.50: d05 -76.61 a 0.00 | 0.70: d05 -86.05 a 0.00
+        Q1 profiled lnL(0.5)-lnL(0) per node: 0.00:  +5.8  0.10:  -6.6  0.20: -16.2  0.35: -23.3  0.50: -27.1  0.70: -32.0
+        Q2 profiled lnL(0.5)-lnL(0) per node: 0.00:  -8.7  0.10: -12.9  0.20: -20.0  0.35: -27.0  0.50: -31.2  0.70: -32.2
+        Q3 profiled lnL(0.5)-lnL(0) per node: 0.00: +10.5  0.10:  +0.7  0.20:  -7.2  0.35: -15.8  0.50: -19.1  0.70: -21.9
+        Q4 profiled lnL(0.5)-lnL(0) per node: 0.00: +35.2  0.10: +19.5  0.20: +14.1  0.35: +10.2  0.50:  +3.1  0.70:  -4.7
+    [BE      31] marg: d05  -12.14  alpha_marg 0.002   (committed stage11b strings present: False)
+        per node: 0.00: d05  +4.00 a 0.99 | 0.10: d05  -4.47 a 0.28 | 0.20: d05 -23.43 a 0.00 | 0.35: d05 -34.81 a 0.00 | 0.50: d05 -45.11 a 0.00 | 0.70: d05 -65.13 a 0.00
+        Q1 profiled lnL(0.5)-lnL(0) per node: 0.00:  +0.4  0.10:  -2.2  0.20:  -9.4  0.35: -13.6  0.50: -18.4  0.70: -22.7
+        Q2 profiled lnL(0.5)-lnL(0) per node: 0.00:  -0.8  0.10:  -4.2  0.20: -11.0  0.35: -14.3  0.50: -17.5  0.70: -24.0
+        Q3 profiled lnL(0.5)-lnL(0) per node: 0.00:  +4.2  0.10:  +1.7  0.20:  -3.1  0.35:  -6.9  0.50: -10.8  0.70: -18.4
+        Q4 profiled lnL(0.5)-lnL(0) per node: 0.00: +25.3  0.10: +17.2  0.20: +13.3  0.35:  +8.8  0.50:  +4.3  0.70:  -2.3
+    [BE     101] marg: d05  -25.90  alpha_marg 0.008   (committed stage11b strings present: False)
+        per node: 0.00: d05 +14.18 a 1.06 | 0.10: d05 -13.65 a 0.20 | 0.20: d05 -28.47 a 0.01 | 0.35: d05 -46.00 a 0.00 | 0.50: d05 -54.06 a 0.00 | 0.70: d05 -59.68 a 0.00
+        Q1 profiled lnL(0.5)-lnL(0) per node: 0.00:  +7.5  0.10:  -5.5  0.20: -10.3  0.35: -15.3  0.50: -19.8  0.70: -23.0
+        Q2 profiled lnL(0.5)-lnL(0) per node: 0.00:  -0.4  0.10:  -8.1  0.20: -14.7  0.35: -20.1  0.50: -19.6  0.70: -21.2
+        Q3 profiled lnL(0.5)-lnL(0) per node: 0.00:  +6.7  0.10:  -0.2  0.20:  -3.7  0.35:  -9.3  0.50: -13.6  0.70: -15.5
+        Q4 profiled lnL(0.5)-lnL(0) per node: 0.00: +21.7  0.10: +15.5  0.20: +10.9  0.35:  +7.2  0.50:  +2.9  0.70:  -4.5
+  
+  G11H-1 regression vs committed stage11b M-DROP marginals: FAIL
+  
+--- calcs/stage12a_kernel_read.py, measurement(): leakage side CORRECTED, older side UNCORRECTED (the [newer] lines and the readers' text are results; the shifts, the bars and T7 are not)
+  
+  the build log (data/stage7j_full_lker90.txt):
+    STAGE 7J-B full seeds [31, 101]: wr=[0.1, 0.2, 0.3, 0.4, 0.5], fcomp=[0.0, 0.1, 0.2, 0.35, 0.5, 0.7], fpm=[1.2, 1.5, 1.8, 2.1, 2.4, 3.0]; ln pi(fcomp) = [-1584.82, -768.17, -268.1, -7.78, -1.06, -42.57]
+    G12A-1 full seed 31 simple: max|lker90(fcomp=0)-photow3| = 0.00e+00 / vt 0.00e+00 -> PASS; max|lker90-photow3| at fcomp>0 = 1.27e+02 -> PASS
+    G12A-1 full seed 31 BE: max|lker90(fcomp=0)-photow3| = 0.00e+00 / vt 0.00e+00 -> PASS; max|lker90-photow3| at fcomp>0 = 1.22e+02 -> PASS
+    G12A-1 full seed 101 simple: max|lker90(fcomp=0)-photow3| = 0.00e+00 / vt 0.00e+00 -> PASS; max|lker90-photow3| at fcomp>0 = 1.26e+02 -> PASS
+    G12A-1 full seed 101 BE: max|lker90(fcomp=0)-photow3| = 0.00e+00 / vt 0.00e+00 -> PASS; max|lker90-photow3| at fcomp>0 = 1.26e+02 -> PASS
+    G8Lb-2 kernel magnitude (slot-1 draws): L q25/50/75/90 = [0.895, 1.0, 1.0, 1.0] vs S_legacy [0.478, 1.0, 1.0, 1.0]; mean L/S at P 3-18 yr = 1.66
+    G8Lb-2: printed 2 times; identical to the August line
+    build times: seed 31 111.5 min, seed 101 112.0 min
+  
+  newer rule, L(u) = 3(sin u - u cos u)/u^3, u = pi*2.83 yr/P (the _lker90 cubes):
+  [newer] A five-node read @ LANDED-CONV: simple 31 0.517/+7.62; simple 101 0.618/+13.99; BE 31 0.773/+10.21; BE 101 0.760/+9.97
+  [newer] A means over the two realizations: simple a = 0.567, dN = +10.80, P(sq>0) = 0.86; BE a = 0.767, dN = +10.09, P(sq>0) = 0.97; deferral rule silent; class AMBIGUOUS-CARRIED
+  [newer] A scale factor on the companions' wobble (grid 0.7 / 1 / 1.4), node with the largest posterior: simple 31 1 (P 0.787); simple 101 1 (P 0.999); BE 31 1 (P 0.942); BE 101 1 (P 0.893)
+  [newer] B extended noise grid: simple 31 0.000/+0.00 P(fpm=3.0) 0.837; simple 101 0.506/+5.29 P(fpm=3.0) 0.044; BE 31 0.626/+2.76 P(fpm=3.0) 0.872; BE 101 0.571/+2.79 P(fpm=3.0) 0.769
+  [newer] A minus B, means over the two realizations: simple a +0.314, dN +8.16; BE a +0.168, dN +7.32
+  [newer] C pinned at 0.10: simple 31 0.784/+25.57; simple 101 0.820/+28.69; BE 31 0.858/+32.08; BE 101 0.771/+23.77
+  [newer] C pinned at 0.20: simple 31 0.000/+0.00; simple 101 0.506/+5.29; BE 31 0.626/+2.76; BE 101 0.571/+2.79
+  [newer] C pinned at 0.35: simple 31 0.000/+0.00; simple 101 0.000/+0.00; BE 31 0.000/+0.00; BE 101 0.000/+0.00
+  [newer] D physical envelope (fpm <= 1.8): simple 31 0.617/+15.45; simple 101 0.700/+28.52; BE 31 0.703/+17.80; BE 101 0.788/+24.08
+  [newer] kinematics cost of pinning the companion fraction at 0 / 0.10 / 0.20 / 0.35 / 0.50 / 0.70, six-node noise grid: simple 31 88.43 / 22.06 / 0.00 / 34.67 / 214.77 / 564.22; simple 101 95.15 / 20.25 / 0.00 / 30.56 / 200.87 / 544.80; BE 31 92.21 / 18.10 / 0.00 / 37.43 / 217.53 / 566.97; BE 101 105.50 / 23.37 / 0.00 / 28.63 / 198.94 / 542.87
+  [newer] kinematics cost of pinning the companion fraction at 0 / 0.10 / 0.20 / 0.35 / 0.50 / 0.70, five-node noise grid (fpm <= 2.4): simple 31 86.40 / 20.04 / 0.00 / 39.66 / 212.84 / 562.19; simple 101 95.15 / 20.25 / 0.00 / 30.83 / 200.87 / 544.80; BE 31 90.55 / 20.26 / 0.00 / 42.77 / 215.95 / 565.31; BE 101 107.03 / 21.55 / 0.00 / 27.08 / 197.12 / 541.05
+  
+  the four scripts' own text under the newer rule, in full:
+  --- reader A (calcs/stage7jz_read.py)
+    landed anchor loaded: ln pi(fcomp) = [-4886.95, -761.36, -100.28, -2.33, -101.19, -1000000000.0]
+    conversion-widened anchor (OPERATIVE, amendment 11): ln pi(fcomp) = [-4886.95, -0.96, -0.43, -0.29, -4.97, -153.72]
+    [simple 31] D2 multiplicity cost: photo 38.8 -> photow 39.7 (ratio 1.02); PROF sq-gain +0.9
+    [simple 31] LANDED: a_marg=0.00 dN=+0.0 P(sq)=[1.0, 0.0, 0.0, 0.0] P(fpm)=[0.0, 0.01, 0.12, 0.19, 0.68] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    [simple 31] LANDED-CONV: a_marg=0.52 dN=+7.6 P(sq)=[0.28, 0.72, 0.0, 0.0] P(fpm)=[0.05, 0.0, 0.04, 0.09, 0.82] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 1.0, 0.0, 0.0, 0.0]
+    [simple 31] LIT16: a_marg=0.52 dN=+7.6 P(sq)=[0.28, 0.72, 0.0, 0.0] P(fpm)=[0.05, 0.0, 0.04, 0.09, 0.82] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 1.0, 0.0, 0.0, 0.0]
+    [simple 31] MEAS(retracted): a_marg=0.00 dN=+0.0 P(sq)=[1.0, 0.0, 0.0, 0.0] P(fpm)=[0.0, 0.01, 0.12, 0.19, 0.68] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    [simple 101] D2 multiplicity cost: photo 24.6 -> photow 30.8 (ratio 1.25); PROF sq-gain +6.2
+    [simple 101] LANDED: a_marg=0.00 dN=+0.0 P(sq)=[1.0, 0.0, 0.0, 0.0] P(fpm)=[0.0, 0.0, 0.0, 0.8, 0.2] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    [simple 101] LANDED-CONV: a_marg=0.62 dN=+14.0 P(sq)=[0.0, 1.0, 0.0, 0.0] P(fpm)=[0.03, 0.04, 0.06, 0.35, 0.53] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 1.0, 0.0, 0.0, 0.0]
+    [simple 101] LIT16: a_marg=0.62 dN=+14.0 P(sq)=[0.0, 1.0, 0.0, 0.0] P(fpm)=[0.03, 0.04, 0.06, 0.35, 0.53] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 1.0, 0.0, 0.0, 0.0]
+    [simple 101] MEAS(retracted): a_marg=0.00 dN=+0.0 P(sq)=[1.0, 0.0, 0.0, 0.0] P(fpm)=[0.0, 0.0, 0.0, 0.8, 0.2] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    [BE 31] D2 multiplicity cost: photo 40.2 -> photow 42.8 (ratio 1.06); PROF sq-gain +2.6
+    [BE 31] LANDED: a_marg=0.00 dN=+0.0 P(sq)=[1.0, 0.0, 0.0, 0.0] P(fpm)=[0.0, 0.01, 0.12, 0.19, 0.68] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    [BE 31] LANDED-CONV: a_marg=0.77 dN=+10.2 P(sq)=[0.05, 0.95, 0.0, 0.0] P(fpm)=[0.0, 0.0, 0.07, 0.15, 0.78] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 1.0, 0.0, 0.0, 0.0]
+    [BE 31] LIT16: a_marg=0.77 dN=+10.2 P(sq)=[0.05, 0.95, 0.0, 0.0] P(fpm)=[0.0, 0.0, 0.07, 0.15, 0.78] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 1.0, 0.0, 0.0, 0.0]
+    [BE 31] MEAS(retracted): a_marg=0.00 dN=+0.0 P(sq)=[1.0, 0.0, 0.0, 0.0] P(fpm)=[0.0, 0.01, 0.12, 0.19, 0.68] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    [BE 101] D2 multiplicity cost: photo 21.9 -> photow 27.1 (ratio 1.23); PROF sq-gain +5.1
+    [BE 101] LANDED: a_marg=0.00 dN=+0.0 P(sq)=[1.0, 0.0, 0.0, 0.0] P(fpm)=[0.0, 0.0, 0.0, 0.8, 0.2] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    [BE 101] LANDED-CONV: a_marg=0.76 dN=+10.0 P(sq)=[0.01, 0.99, 0.0, 0.0] P(fpm)=[0.0, 0.0, 0.06, 0.87, 0.07] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 1.0, 0.0, 0.0, 0.0]
+    [BE 101] LIT16: a_marg=0.76 dN=+10.0 P(sq)=[0.01, 0.99, 0.0, 0.0] P(fpm)=[0.0, 0.0, 0.06, 0.87, 0.07] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 1.0, 0.0, 0.0, 0.0]
+    [BE 101] MEAS(retracted): a_marg=0.00 dN=+0.0 P(sq)=[1.0, 0.0, 0.0, 0.0] P(fpm)=[0.0, 0.0, 0.0, 0.8, 0.2] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    
+    simple seed-mean @ LANDED-CONV: a_marg=0.57 dN=+10.8 | D1 P(sq>0)=0.86 edge P(sq=0.3)=0.00 | D3 P(fpm=2.4)=0.67 | D2 ratio=1.14
+    BE seed-mean @ LANDED-CONV: a_marg=0.77 dN=+10.1 | D1 P(sq>0)=0.97 edge P(sq=0.3)=0.00 | D3 P(fpm=2.4)=0.43 | D2 ratio=1.15
+    
+    ==> 7J-z part 2 VERDICT @ LANDED-CONV: AMBIGUOUS-CARRIED  [D1 CHANNEL-USED; D2 NOT-CLOSED; D3 fpm-edge STILL RIDING]
+    
+    ANCHOR CURVE under the width channel (7J-e3 reference: a_marg 0.18-0.31, dN +2..+4 over 0.06-0.30):
+      sg=0.05 simple: 0.06:0.57/+11 0.08:0.57/+11 0.10:0.57/+11 0.12:0.57/+11 0.14:0.57/+11 0.16:0.57/+11 0.18:0.57/+11 0.20:0.57/+11 0.22:0.57/+11 0.24:0.57/+11 0.26:0.57/+11 0.28:0.57/+11 0.30:0.57/+11 0.32:0.57/+11 0.34:0.57/+11
+      sg=0.05 BE: 0.06:0.77/+10 0.08:0.77/+10 0.10:0.77/+10 0.12:0.77/+10 0.14:0.77/+10 0.16:0.77/+10 0.18:0.77/+10 0.20:0.77/+10 0.22:0.77/+10 0.24:0.77/+10 0.26:0.77/+10 0.28:0.77/+10 0.30:0.77/+10 0.32:0.77/+10 0.34:0.77/+10
+      sg=0.03 simple: 0.06:0.57/+11 0.08:0.57/+11 0.10:0.57/+11 0.12:0.57/+11 0.14:0.57/+11 0.16:0.57/+11 0.18:0.57/+11 0.20:0.57/+11 0.22:0.57/+11 0.24:0.57/+11 0.26:0.57/+11 0.28:0.57/+11 0.30:0.57/+11 0.32:0.57/+11 0.34:0.57/+11
+      sg=0.03 BE: 0.06:0.77/+10 0.08:0.77/+10 0.10:0.77/+10 0.12:0.77/+10 0.14:0.77/+10 0.16:0.77/+10 0.18:0.77/+10 0.20:0.77/+10 0.22:0.77/+10 0.24:0.77/+10 0.26:0.77/+10 0.28:0.77/+10 0.30:0.77/+10 0.32:0.77/+10 0.34:0.77/+10
+    ==> ANCHOR-CURVE READING: INTERMEDIATE (sigma=0.03 spans [0.0, 0.0], max dN [10.8, 10.1])
+  --- reader B (calcs/stage7jz5_eread.py)
+    operative anchor (LANDED-CONV): [-4886.95, -0.96, -0.43, -0.29, -4.97, -153.72]
+    [simple 31] GE0(lineage-BREAK) 0.52/+7.6 vs shipped 0.74/+24.4 PASS | EXT: a_marg=0.00 dN=+0.0 P(fpm)=[0.01, 0.0, 0.01, 0.02, 0.13, 0.84] | Dwob=+64.6
+    [simple 101] GE0(lineage-BREAK) 0.62/+14.0 vs shipped 0.74/+23.2 PASS | EXT: a_marg=0.51 dN=+5.3 P(fpm)=[0.03, 0.04, 0.05, 0.33, 0.5, 0.04] | Dwob=+57.5
+    [BE 31] GE0(lineage-BREAK) 0.77/+10.2 vs shipped 0.75/+24.1 PASS | EXT: a_marg=0.63 dN=+2.8 P(fpm)=[0.0, 0.0, 0.01, 0.02, 0.1, 0.87] | Dwob=+63.3
+    [BE 101] GE0(lineage-BREAK) 0.76/+10.0 vs shipped 0.65/+22.4 PASS | EXT: a_marg=0.57 dN=+2.8 P(fpm)=[0.0, 0.0, 0.01, 0.2, 0.02, 0.77] | Dwob=+65.2
+    
+    GATES: GE0 lineage-BREAK ALL PASS (corrected world differs from the pre-fix shipped read, as required)
+    simple: P(fpm=3.0)=0.44, mode AT EDGE -> D3-EXT STILL-RIDING; a_marg=0.25 (shift -0.487) dN=+2.6; Dwob=+61.1
+    BE: P(fpm=3.0)=0.82, mode AT EDGE -> D3-EXT STILL-RIDING; a_marg=0.60 (shift -0.102) dN=+2.8; Dwob=+64.3
+  --- reader C (calcs/paper1_figures.py, the pinned-fraction block)
+    operative fcomp-pinned table (CS = 2.0 cubes): [simple 31] 0.10:0.78/+25.6 0.20:0.00/+0.0 0.35:0.00/+0.0 D2(0.35)=+34.7; [BE 31] 0.10:0.86/+32.1 0.20:0.63/+2.8 0.35:0.00/+0.0 D2(0.35)=+37.4; [simple 101] 0.10:0.82/+28.7 0.20:0.51/+5.3 0.35:0.00/+0.0 D2(0.35)=+30.6; [BE 101] 0.10:0.77/+23.8 0.20:0.57/+2.8 0.35:0.00/+0.0 D2(0.35)=+28.6
+  --- reader D (calcs/stage11e_paperreads.py, block E1)
+      [simple 31] PHYS: a_marg=0.62 dN=+15.4 P(fpm|<=1.8)=[0.53, 0.03, 0.44]
+      [simple 101] PHYS: a_marg=0.70 dN=+28.5 P(fpm|<=1.8)=[0.24, 0.31, 0.45]
+      [BE 31] PHYS: a_marg=0.70 dN=+17.8 P(fpm|<=1.8)=[0.0, 0.04, 0.96]
+      [BE 101] PHYS: a_marg=0.79 dN=+24.1 P(fpm|<=1.8)=[0.02, 0.04, 0.95]
+  --- script B's own October check GE0 on the new cubes (not a check of this stage; where the new cubes come from is established by G12A-1): 4 PASS, 0 FAIL of 4
+  
+  shifts, newer minus older (unrounded values; amplitude, lnL):
+    A mean over the two realizations, simple: d_alpha = +0.047, d_dN = +2.76
+    A mean over the two realizations, BE: d_alpha = +0.173, d_dN = +1.32
+    simple 31: A +0.078/+4.02  B +0.000/+0.00  C0.10 -0.032/-4.67  C0.20 +0.000/+0.00  C0.35 +0.000/+0.00  D +0.078/+3.05
+    simple 31: pin cost, six-node grid: at 0.10 -0.08, at 0.35 -1.92; five-node grid: at 0.10 +4.18, at 0.35 +6.27
+    simple 101: A +0.016/+1.50  B +0.064/+2.20  C0.10 -0.085/-3.17  C0.20 +0.064/+2.20  C0.35 +0.000/+0.00  D +0.065/+7.34
+    simple 101: pin cost, six-node grid: at 0.10 +4.35, at 0.35 -0.35; five-node grid: at 0.10 +4.35, at 0.35 -0.08
+    BE 31: A +0.282/+3.82  B +0.356/+2.34  C0.10 +0.010/+1.66  C0.20 +0.356/+2.34  C0.35 +0.000/+0.00  D +0.109/+0.15
+    BE 31: pin cost, six-node grid: at 0.10 -4.65, at 0.35 +0.30; five-node grid: at 0.10 -4.51, at 0.35 +6.29
+    BE 101: A +0.063/-1.19  B +0.063/-4.92  C0.10 +0.067/-3.36  C0.20 +0.063/-4.92  C0.35 +0.000/+0.00  D -0.011/+3.17
+    BE 101: pin cost, six-node grid: at 0.10 -1.11, at 0.35 -7.00; five-node grid: at 0.10 -1.33, at 0.35 -2.49
+    reads whose amplitude moved by more than 0.11 in a cell: A BE 31, B BE 31, C0.20 BE 31
+    B, P(fpm=3.0): simple 31 0.9977 -> 0.8370; simple 101 0.0453 -> 0.0444; BE 31 0.9856 -> 0.8718; BE 101 0.9967 -> 0.7692
+    A, scan over the centre of the companion prior: simple span 0.013 -> 0.000, largest mean lnL +8.05 -> +10.80; BE span 0.000 -> 0.002, largest mean lnL +8.77 -> +10.09; script reading FLAT-PRESERVED -> INTERMEDIATE
+  
+  the bars (PREREG-P1-TRANSFER.md, Section 5):
+    B1 |d_alpha| <= 0.11 on read A's means over the two realizations: simple 0.047, BE 0.173 -> FAIL
+    B2 classification unchanged (AMBIGUOUS-CARRIED: yes), deferral rule silent (yes), mean lnL over Newton <= +12.5 in both families (yes) -> PASS
+    B3 extended noise grid: amplitude range 0.000-0.507 -> 0.000-0.626 (ends move +0.000, +0.119); lnL range +0.00..+7.70 -> +0.00..+5.29 -> FAIL
+    B3 pinned at 0.10: amplitude range 0.704-0.905 -> 0.771-0.858 (ends move +0.067, -0.047); lnL range +27.13..+31.86 -> +23.77..+32.08 -> PASS
+    B3 pinned at 0.20: amplitude range 0.000-0.507 -> 0.000-0.626 (ends move +0.000, +0.119); lnL range +0.00..+7.70 -> +0.00..+5.29 -> FAIL
+    B3 physical envelope: amplitude range 0.539-0.799 -> 0.617-0.788 (ends move +0.078, -0.011); lnL range +12.40..+21.17 -> +15.45..+28.52 -> PASS
+    B3 pinned at 0.35: largest amplitude over the four cells 0.000 (older 0.000) <= 0.11 -> PASS
+    B4 five-node read: cells at amplitude >= 0.5 with lnL >= +25, older 0/4 -> newer 0/4 -> PASS
+    B4 extended noise grid: cells at amplitude >= 0.5 with lnL >= +25, older 0/4 -> newer 0/4 -> PASS
+    B4 pinned at 0.10: cells at amplitude >= 0.5 with lnL >= +25, older 4/4 -> newer 3/4; changed: BE 101 -> FAIL
+    B4 pinned at 0.20: cells at amplitude >= 0.5 with lnL >= +25, older 0/4 -> newer 0/4 -> PASS
+    B4 physical envelope: cells at amplitude >= 0.5 with lnL >= +25, older 0/4 -> newer 1/4; changed: simple 101 -> FAIL
+    B5 the worded statements, under the newer rule:
+  [newer] T1 TRUE  read A: the companion-fraction node with the largest posterior is 0.20 in all four cells
+          read from: simple 31 0.20 (P 1.000); simple 101 0.20 (P 1.000); BE 31 0.20 (P 1.000); BE 101 0.20 (P 1.000)
+  [newer] T2 TRUE  read A: the scan over the centre of the companion prior moves the mean amplitude by at most 0.11 in each family, and the script does not read KNEE-REAPPEARS
+          read from: simple span 0.000, largest mean lnL +10.80; BE span 0.002, largest mean lnL +10.09; script reading INTERMEDIATE
+  [newer] T3 TRUE  read A: the script labels the width channel CHANNEL-USED with no edge flag, and the width node with the largest posterior is 0.1 in all four cells
+          read from: script label CHANNEL-USED; simple mean P(width > 0) 0.857; BE mean P(width > 0) 0.968; simple 31 0.1 (P 0.717); simple 101 0.1 (P 0.998); BE 31 0.1 (P 0.945); BE 101 0.1 (P 0.992)
+  [newer] T4 TRUE  read B: the top node of the noise grid (3.0) holds more than half of the posterior in exactly three of the four cells
+          read from: simple 31 0.8370; simple 101 0.0444; BE 31 0.8718; BE 101 0.7692; above 0.5: 3; at 0.985 or more (prints as 99%): 0
+  [newer] T5 TRUE  read A: the near-parabolic weight with the largest posterior is 0.20 in all four cells
+          read from: simple 31 0.20 (P 1.000); simple 101 0.20 (P 1.000); BE 31 0.20 (P 1.000); BE 101 0.20 (P 1.000)
+  [newer] T6 TRUE  read B: exactly one cell has an amplitude of exactly zero, and it is a cell of the simple family
+          read from: cells at exactly zero: simple 31
+  [newer] T7 TRUE  the kinematics cost of each pin (0.10 and 0.35), in each cell and on either noise grid, lies between half and twice its older-rule value
+          read from: ratio to the older-rule value, cells in the order simple 31, simple 101, BE 31, BE 101: six-node grid at 0.10 1.00/1.27/0.80/0.95; six-node grid at 0.35 0.95/0.99/1.01/0.80; five-node grid at 0.10 1.26/1.27/0.82/0.94; five-node grid at 0.35 1.19/1.00/1.17/0.92
+    B5: 7 of 7 TRUE -> PASS
+  
+  ==> 12A VERDICT: OUTSIDE  [B1 FAIL; B2 pass; B3 FAIL; B4 FAIL; B5 pass]
+
+runtime 91 s
+identity checks: 32 of 32 PASS
