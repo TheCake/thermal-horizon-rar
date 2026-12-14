@@ -919,3 +919,35 @@ What is not done. Nothing of the locked half is computed or read; no locked test
 spent and no candidate is committed, four of six remain. No paper is edited: the
 author, today, asks that the papers be edited when something is found and not after
 every check. Moves no credence. Compute: seconds.
+
+2026-12-14, one more count for the block above, written before its script is run (clock
+10:52 UTC; committed alone and pushed first; the script was drafted in the same minutes
+and has not been run; the four readings H, K, S and M have come back and their outcome
+is not yet written: it follows this addition).
+
+T. Would the heavy disks agree with the mass that the speed asks for? In every law of
+this family the outer speed fixes the total mass (far out, V^4 = G M a0), so mass added
+to a disk shows in the outer curve as well as in the inner one. For each first-half
+disk of the band: m = log10 of (0.5 L[3.6] + 1.33 MHI) / V^4, with V the speed column
+of the table; the reference is the median of m over the 29 that do not ask; d_cat = m
+minus the reference; d_heavy = the same with the galaxy's own disk factor (own0, the
+committed value) in place of 1. Read on the medians over the nine. If the median d_cat
+is -0.10 dex or lower and the median d_heavy is nearer to zero than it: the nine are
+light for their speed and heavy disks mend it, hidden mass is a consistent reading. If
+the median d_cat is within 0.10 dex of zero and the median d_heavy is +0.15 dex or
+more: the nine hold the mass their speed asks for at the catalogue's weights and heavy
+disks would make them too heavy; the curves ask for a shape and not for mass, and
+under such a law hidden mass in the disk would have to come with a nearer distance.
+Otherwise undecided. Printed beside, without a line: d_cat and d_heavy by name; how
+many of the nine have |d_heavy| below |d_cat|; the spread of m among the 29 (half the
+range from the 16th to the 84th percentile); the factor on the distance that would
+undo each d_heavy (10 to the power -d_heavy/2, since both masses go as the distance
+squared and the speed does not); the same medians with own1.
+
+Known before this line was written: the factors on all the baryons that the heavy
+disks imply are on record (data/object_own_added.txt: 1.29 to 3.11 for the nine,
+median 1.64, which is +0.21 dex), and I had worked out by hand for two of the nine
+(UGC 12732 and UGC 128) that the catalogue's masses sit near V^4 / (G a0). Forecast
+with that knowledge: a shape and not mass 0.65, undecided 0.30, consistent 0.05.
+Script calcs/object_mass_speed.py, output data/object_mass_speed.txt; first half only,
+committed tables only, nothing of the locked half computed; compute: under a second.
