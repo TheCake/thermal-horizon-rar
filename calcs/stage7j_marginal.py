@@ -457,7 +457,11 @@ else:
     assert not WSHAPE and not FUNCS and not QLAW and not ARMTAG \
         and not ESEC and not WSRV and not WSAT, \
         'T3MODE=two: WSHAPE/FUNCS/QLAW/ARMTAG/ESEC/WSRV/WSAT must be off'
-    assert SAMPLE in ('full', 'fullpow', 'fullpowbe'), \
+    # stage 4QE (2026-12-14): the Cookson selection and its complement are
+    # admitted with the EDR3 source, so that their refit can store the
+    # cell log-probabilities (the shared loader takes the sample mask)
+    assert SAMPLE in ('full', 'fullpow', 'fullpowbe') or (
+        SAMPLE in ('cook', 'anticook') and T3_SRC == 'edr3'), \
         'T3MODE=two runs on the frozen full sample (and its injections)'
     T3['two'] = True
     T3['tobs'] = float(os.environ['T3_TOBS'])
@@ -476,6 +480,72 @@ else:
     T3['agrid'] = os.environ.get('T3_AGRID', '')
     assert T3['agrid'] in ('', 'fine'), T3['agrid']
     T3['laws'] = os.environ.get('T3_LAWS', '')
+# Stage 4QE (2026-12-14, Paper 1 recomputed on corrected pair velocities).
+# T3_ROT is the switch of the shared loader calcs/dr4_t3_loader.py: unset
+# = the pair velocities of the inline block below; '1' = the turn of the
+# east/north axes between the two stars removed (stage 4QB). With T3_ROT
+# unset this script runs as it did, line for line. With T3_ROT=1 and the
+# EDR3 source it runs only in T3MODE=two (the mode that stores the cell
+# log-probabilities), on the sky samples, under a tag that starts with
+# 'rot'. Then (a) the loader with the switch OFF is still compared with
+# the inline block bit for bit, (b) the data velocities, angles and
+# histograms of the fit are the shared loader's corrected ones (asserted),
+# (c) the model side is untouched: it reads no pair velocity, and every
+# array without one is asserted unchanged, (d) the same run also sums the
+# cubes on the histograms of the inline block (the switch-off cubes,
+# files stage7j_cubeoff_* and stage7j_cubevtoff_*), and the archive
+# identity gates are evaluated on those. T3_ROTREF = a path with {seed}
+# and {law} that names the archived cube of the same configuration with
+# the switch off (gate G4QE-0: equal exactly, abort-grade), or 'none'.
+# The DR4 source (T3_SRC=dr4) reads the switch inside the build, as before.
+_rot_raw = os.environ.get('T3_ROT', '')
+assert _rot_raw in ('', '1'), f'T3_ROT: unknown {_rot_raw!r}'
+T3ROT = (_rot_raw == '1') and T3_SRC == 'edr3'
+T3_ROTREF = os.environ.get('T3_ROTREF', '')
+if T3ROT:
+    assert T3TWO, ('T3_ROT=1 with the EDR3 source needs T3MODE=two: the '
+                   'legacy mode reads only its inline block and would fit '
+                   'the uncorrected velocities without a word')
+    assert SAMPLE in ('full', 'cook', 'anticook'), \
+        'T3_ROT=1 (EDR3 source) runs on the sky samples'
+    assert T3_TAG.startswith('rot'), \
+        'T3_ROT=1 (EDR3 source): T3_TAG must start with rot'
+    assert T3_ROTREF == 'none' or (
+        'stage7j_cube_' in T3_ROTREF and '{seed}' in T3_ROTREF
+        and '{law}' in T3_ROTREF), \
+        ('T3_ROT=1 (EDR3 source): T3_ROTREF must name the switch-off '
+         'reference cube (a path with {seed} and {law}), or be none')
+    assert os.environ.get('T3GATES') != '1' \
+        and os.environ.get('T3SENS') != '1', \
+        'T3_ROT=1 (EDR3 source): the gate and sensitivity entries are off'
+else:
+    assert not (T3_SRC == 'edr3' and T3_TAG.startswith('rot')), \
+        'a tag that starts with rot is kept for T3_ROT=1 runs'
+    assert not T3_ROTREF, 'T3_ROTREF is set but T3_ROT=1 (EDR3) is not'
+# Stage 4QE: T3_OCACHE = a directory in which the integrated wide orbits
+# (the array returned by run(), one file per grid cell) are kept, so that
+# a second sample at the same seeds does not integrate them again, and a
+# restarted step does not either. The orbits depend on the seed, the
+# family, the amplitude, eta, w_rad, the eccentricity sector and the
+# integrator, and on nothing else: not on the sample, not on the transfer
+# rule, not on any data (every input of run() is drawn before the noise
+# pools are touched). Unset = no file is read or written. Allowed only
+# with T3_ROT=1 and a named reference, so that gate G4QE-0 (the
+# switch-off cube equal to the archived cube in every bit) stands behind
+# every cube built from cached orbits.
+T3_OCACHE = os.environ.get('T3_OCACHE', '')
+if T3_OCACHE:
+    assert T3ROT and T3_ROTREF != 'none', \
+        'T3_OCACHE needs T3_ROT=1 (EDR3 source) and a reference in T3_ROTREF'
+    os.makedirs(T3_OCACHE, exist_ok=True)
+
+
+def _t3_ocache_path(seed, law, al, eta, wr, ein, erf):
+    # Newton cells (amplitude 0) are the same for both families
+    fam = 'newton' if al == 0.0 else law
+    return os.path.join(
+        T3_OCACHE, f"orbit_s{seed}_{fam}_a{al:.3f}_e{eta:.3f}_w{wr:.3f}"
+        f"_x{ein:.3f}_r{erf:.3f}_adapt{os.environ.get('ADAPT', '1')}.npy")
 
 src = open('calcs/stage2b_population.py').read()
 ns = {}
@@ -614,9 +684,22 @@ for b in SBINS:
 # NOISE_O come from it (same pair order: one pick index = one pair).
 NOISE_O = None
 T3_RANGE = {}
+# stage 4QE: the sample mask handed to the shared loader (None = the full
+# sample, the call as it was). With T3_ROT=1 the switch is taken out of
+# the environment for the check below, so that the loader with the switch
+# OFF is still compared with the inline block on every run; it is put
+# back in the stage 4QE block that follows.
+_T3XM = None
+if T3TWO and SAMPLE in ('cook', 'anticook'):
+    _T3XM = np.load('data/stage7l_cookmask.npy')
+    if SAMPLE == 'anticook':
+        _T3XM = ~_T3XM
+if T3ROT:
+    _rot_env = os.environ.pop('T3_ROT')
 if T3TWO:
     from dr4_t3_loader import t3_load
-    _L = _LD if T3_SRC == 'dr4' else t3_load('edr3', T3['sigo'], d=d)
+    _L = _LD if T3_SRC == 'dr4' else t3_load('edr3', T3['sigo'], d=d,
+                                             extra_mask=_T3XM)
     assert np.array_equal(_L['ok'], ok) \
         and all(np.array_equal(_L[k_], v_) for k_, v_ in (
             ('s_d', s_d), ('Mtot_d', Mtot_d), ('vt_d', vt_d),
@@ -653,6 +736,81 @@ if T3TWO:
         print("T3 WARNING: SEL_LEGACY=1 / ADAPT=0 = the pre-correction-22/23"
               " world (identity regression against the 8L-b archive cubes "
               "ONLY; never a DR4 run)", flush=True)
+
+# Stage 4QE, T3_ROT=1 with the EDR3 source. The block above has compared
+# the loader with the switch OFF against the inline block. Here the
+# switch goes back on: every array that holds no pair velocity must be
+# unchanged, and the data velocities, angles and histograms of the fit
+# become the shared loader's corrected ones. DATA_OFF keeps the
+# histograms of the inline block for the switch-off cubes.
+DATA_OFF = None
+T3ROT_MSG = ''
+if T3ROT:
+    os.environ['T3_ROT'] = _rot_env
+    assert _L['rot'] is False, 'the switch-off check ran with the switch on'
+    _LR = t3_load('edr3', T3['sigo'], d=d, extra_mask=_T3XM)
+    assert _LR['rot'] is True, 'the shared loader did not apply T3_ROT=1'
+    assert np.array_equal(_LR['ok'], ok) \
+        and all(np.array_equal(_LR[k_], v_) for k_, v_ in (
+            ('s_d', s_d), ('Mtot_d', Mtot_d), ('sig_S', sig_ok))) \
+        and all(np.array_equal(a_, b_) for a_, b_ in
+                zip(_LR['noise_pool'] + _LR['noise_pool_O'],
+                    noise_pool + NOISE_O)), \
+        'T3_ROT=1 changed an array that holds no pair velocity'
+    DATA_OFF = [h_.copy() for h_ in data_2d]
+    _vt_off, _gam_off = vt_d, gam_d
+    vt_d, gam_d, data_2d = _LR['vt_d'], _LR['gam_d'], _LR['data_2d']
+    # private copies of the loader's corrected arrays: the fit arrays are
+    # compared with them again at the start of every seed
+    _T3ROT_REF = dict(vt_d=_LR['vt_d'].copy(), gam_d=_LR['gam_d'].copy(),
+                      data_2d=[h_.copy() for h_ in _LR['data_2d']])
+
+    def _t3rot_check():
+        assert np.array_equal(vt_d, _T3ROT_REF['vt_d']) \
+            and np.array_equal(gam_d, _T3ROT_REF['gam_d']) \
+            and len(data_2d) == len(_T3ROT_REF['data_2d']) \
+            and all(np.array_equal(a_, b_) for a_, b_ in
+                    zip(data_2d, _T3ROT_REF['data_2d'])), \
+            'the fit arrays are not the corrected arrays of the shared loader'
+        assert all(np.array_equal(a_, b_) for a_, b_ in
+                   zip(_L['data_2d'], DATA_OFF)), \
+            'the switch-off histograms are not those of the inline block'
+        assert all(float(a_.sum()) == float(b_.sum()) for a_, b_ in
+                   zip(data_2d, DATA_OFF)), 'pair counts per bin differ'
+    _t3rot_check()
+
+    def _t3rot_cell(vt_, gm_):
+        # the (velocity, angle) cell of each pair, as np.histogram2d
+        # places it (last edge inclusive)
+        iv_ = np.clip(np.searchsorted(VE, np.clip(vt_, 0.021, 5.9),
+                                      side='right') - 1, 0, NV-1)
+        ig_ = np.clip(np.searchsorted(GE, gm_, side='right') - 1, 0, NG-1)
+        return iv_*NG + ig_
+    _c_off, _c_on = _t3rot_cell(_vt_off, _gam_off), _t3rot_cell(vt_d, gam_d)
+    _nch, _nb = [], []
+    for bi_, b in enumerate(SBINS):
+        m = (s_d>=b[0])&(s_d<b[1])
+        _nb.append(int(m.sum()))
+        _nch.append(int(np.count_nonzero(_c_off[m] != _c_on[m])))
+        # the cell index reproduces both histograms
+        for c_, h_ in ((_c_off[m], DATA_OFF[bi_]), (_c_on[m], data_2d[bi_])):
+            assert np.array_equal(
+                np.bincount(c_, minlength=NV*NG).reshape(NV, NG), h_), \
+                'cell index does not reproduce the histogram'
+    assert sum(_nch) > 0, 'T3_ROT=1 moved no pair: the switch did not act'
+    _nout_on = int(np.count_nonzero((vt_d < VE[0]) | (vt_d > VE[-1])))
+    T3ROT_MSG = (
+        f"T3ROT (stage 4QE): T3_ROT=1, EDR3 source, sample {SAMPLE}, "
+        f"{len(vt_d)} pairs ({_nb} per separation bin). Loader with the "
+        f"switch off = the inline block, bit for bit; mask, separations, "
+        f"masses and noise pools unchanged by the switch; the fit arrays "
+        f"are the shared loader's corrected velocities, angles and "
+        f"histograms. Pairs in another (velocity, angle) cell: "
+        f"{sum(_nch)} ({_nch} per bin); sum|histogram difference| = "
+        f"{[int(np.abs(a_-b_).sum()) for a_, b_ in zip(data_2d, DATA_OFF)]}"
+        f"; pairs outside the histogram range after the correction: "
+        f"{_nout_on}; switch-off reference: {T3_ROTREF}")
+    print(T3ROT_MSG, flush=True)
 
 N = 500_000
 A_GRID  = np.array([0.0, 0.5, 1.0, 1.5, 2.0])
@@ -858,6 +1016,9 @@ def _lnL_point_two(p, o, diag=None):
                     len(SQ_GRID), len(WS_GRID)))
     out_vt = np.zeros_like(out)
     lpp = np.full(out.shape + (len(SBINS), NV, NG), np.nan)
+    if T3ROT:
+        # stage 4QE: the switch-off cubes (histograms of the inline block)
+        out_off = np.zeros_like(out); out_vt_off = np.zeros_like(out)
     n_out = 0; n_all = 0; f_max = 0.0
     for bi, b in enumerate(SBINS):
         idx = np.where((s_kau>=b[0])&(s_kau<b[1]))[0]
@@ -871,6 +1032,8 @@ def _lnL_point_two(p, o, diag=None):
         d1_i, d2_i = _t3_deviates(p, idx, sg0, sgO)
         sk_i = s_kau[idx]
         dvt = data_2d[bi].sum(axis=1)      # gamma-collapsed data (7J-g)
+        if T3ROT:
+            dvt_off = DATA_OFF[bi].sum(axis=1)
         for fi, fcm in enumerate(FCOMP_GRID):
             cvp = np.zeros(len(idx)); cvq = np.zeros(len(idx))
             cvpO = np.zeros(len(idx)); cvqO = np.zeros(len(idx))
@@ -934,6 +1097,15 @@ def _lnL_point_two(p, o, diag=None):
                                 out_vt[fi, ci, yi, pi, ki, 0, si, 0] += \
                                     np.sum(dvt*np.log(pp.sum(axis=1)))
                                 lpp[fi, ci, yi, pi, ki, 0, si, 0, bi] = lg_
+                                if T3ROT:
+                                    # stage 4QE: the same two sums on
+                                    # the histograms of the inline block
+                                    out_off[fi, ci, yi, pi, ki, 0, si, 0] += \
+                                        np.sum(DATA_OFF[bi]*lg_)
+                                    out_vt_off[fi, ci, yi, pi, ki, 0, si, 0] += \
+                                        np.sum(dvt_off*np.log(pp.sum(axis=1)))
+    if T3ROT:
+        T3_LAST['off'] = (out_off, out_vt_off)
     T3_LAST['lpp'] = lpp
     T3_RANGE['out'] = T3_RANGE.get('out', 0) + n_out
     T3_RANGE['all'] = T3_RANGE.get('all', 0) + n_all
@@ -1207,6 +1379,9 @@ LNPI[inr] = np.interp(FCOMP_GRID[inr], xg, lp)
 P(f"STAGE 7J-B {SAMPLE} seeds {SEEDS_REQ}: wr={WR_GRID.tolist()}, "
   f"fcomp={FCOMP_GRID.tolist()}, fpm={FPM_GRID.tolist()}; "
   f"ln pi(fcomp) = {np.round(LNPI, 2).tolist()}")
+if T3ROT:
+    with open(OUT, 'a') as _f:      # printed above; saved with the rows
+        _f.write(T3ROT_MSG + "\n")
 
 if SAMPLE in POWS:
     if SAMPLE in ('strictpow', 'strictpowbe'):
@@ -1366,8 +1541,13 @@ def have_rows():
                 float(m.group(4)) if AMP != 'photow' else 0.0)
     return out
 
+T3_OCN = {'read': 0, 'written': 0}      # stage 4QE: orbit cache counters
+
+
 def run_seed(seed):
     t0 = time.time()
+    if T3ROT:
+        _t3rot_check()
     p = build_pop(seed)
     PHW = (AMP == 'photow')
     if FUNCS:
@@ -1391,14 +1571,23 @@ def run_seed(seed):
         # T3: the per-cell log-probability table (float64), shape =
         # cube shape + (len(SBINS), NV, NG); part of the resume key
         lpath = f'data/stage7j_logpp_{SAMPLE}{TAG}_{seed}_{law}.npy'
+        # stage 4QE (T3_ROT=1): the switch-off cubes of the same run,
+        # part of the resume key
+        opath = f'data/stage7j_cubeoff_{SAMPLE}{TAG}_{seed}_{law}.npy'
+        ovpath = f'data/stage7j_cubevtoff_{SAMPLE}{TAG}_{seed}_{law}.npy'
+        cube_off = cubevt_off = None
         cubevt = None
         if os.path.exists(cpath) and (not PHW or os.path.exists(vpath)) \
-                and (not T3['two'] or os.path.exists(lpath)):
+                and (not T3['two'] or os.path.exists(lpath)) \
+                and (not T3ROT or (os.path.exists(opath)
+                                   and os.path.exists(ovpath))):
             cube = np.load(cpath)
             if cube.ndim == 7:      # legacy raw cube without the K axis
                 cube = cube[..., None]
             if PHW:
                 cubevt = np.load(vpath)
+            if T3ROT:
+                cube_off, cubevt_off = np.load(opath), np.load(ovpath)
         else:
             shp = (len(A_GRID), len(E_GRID), len(WR_GRID))
             if ESEC:
@@ -1417,6 +1606,10 @@ def run_seed(seed):
                 t3lp = np.full(shp + (len(SBINS), NV, NG), np.nan)
                 t3_newt = {}
                 T3_RANGE.clear()
+            if T3ROT:
+                cube_off = np.full(shp, np.nan)
+                cubevt_off = np.full(shp, np.nan)
+                off_newt = {}
             newt_cache = {}
             # 8G: legacy mode carries the singleton (1.0, 0.90) cell,
             # so this loop is the legacy loop cell-for-cell there
@@ -1437,6 +1630,8 @@ def run_seed(seed):
                                 cubevt[ix] = _vv
                             if T3['two']:
                                 t3lp[ix] = t3_newt[ck]
+                            if T3ROT:
+                                cube_off[ix], cubevt_off[ix] = off_newt[ck]
                             continue
                         if ein == 1.0 and erf == 0.90:
                             e_s = e_of(p, eta, wr)
@@ -1446,8 +1641,25 @@ def run_seed(seed):
                         mode = 5 if al > 0 else 1
                         kw = dict(a0=A0_CAN, tab=tab_a, lny0=LNY0, dlny=DLNY,
                                   vp=vp) if al > 0 else {}
-                        o = run(p['a_s'], e_s, p['psi0'], p['f_ip'], p['M_s'],
-                                p['uph'], 8, 2500, mode, **kw)
+                        o = None
+                        if T3_OCACHE:
+                            # stage 4QE: the orbits of this cell, if kept
+                            ocp_ = _t3_ocache_path(seed, law, al, eta, wr,
+                                                   ein, erf)
+                            if os.path.exists(ocp_):
+                                o = np.load(ocp_)
+                                assert o.dtype == np.float64 \
+                                    and o.shape == (N, 7), (ocp_, o.shape)
+                                T3_OCN['read'] += 1
+                        if o is None:
+                            o = run(p['a_s'], e_s, p['psi0'], p['f_ip'], p['M_s'],
+                                    p['uph'], 8, 2500, mode, **kw)
+                            if T3_OCACHE:
+                                assert o.dtype == np.float64 \
+                                    and o.shape == (N, 7), o.shape
+                                np.save(ocp_ + '.part.npy', o)
+                                os.replace(ocp_ + '.part.npy', ocp_)
+                                T3_OCN['written'] += 1
                         l2, lv = lnL_point(p, o)
                         if not (WSRV or WSAT):   # strip the wx axis (len 1)
                             l2 = l2[:, :, :, :, :, 0]
@@ -1470,6 +1682,24 @@ def run_seed(seed):
                             t3lp[ix] = lp_
                             if al == 0.0:
                                 t3_newt[ck] = lp_
+                        if T3ROT:
+                            # stage 4QE: T3MODE=two is the photow3 grid;
+                            # the wx (axis 5) and ws (last) axes are
+                            # stripped exactly as for l2 and lv above
+                            lo_, lvo_ = T3_LAST['off']
+                            lo_ = lo_[:, :, :, :, :, 0][..., 0]
+                            lvo_ = lvo_[:, :, :, :, :, 0][..., 0]
+                            cube_off[ix] = lo_
+                            cubevt_off[ix] = lvo_
+                            if al == 0.0:
+                                off_newt[ck] = (lo_, lvo_)
+            if T3_OCACHE:
+                P(f"T3 orbit cache {law} seed {seed}: {T3_OCN['read']} cells "
+                  f"read from {T3_OCACHE}, {T3_OCN['written']} integrated "
+                  f"and written (counts since the start of the process)")
+            if T3ROT:
+                np.save(opath, cube_off)
+                np.save(ovpath, cubevt_off)
             np.save(cpath, cube)
             if PHW:
                 np.save(vpath, cubevt)
@@ -1491,6 +1721,59 @@ def run_seed(seed):
                   f"Newton cells reused for BE are not recounted)")
         # Newton cache trick above only fills BE from simple within one
         # process run; cube files are per-law so reruns are consistent.
+        if T3ROT:
+            # Stage 4QE. (1) Both cubes of this run are rebuilt from the
+            # stored table (pass mark 1e-9, as for the reader). (2) Gate
+            # G4QE-0, abort-grade: the switch-off cubes must equal the
+            # archived cubes named by T3_ROTREF exactly. (3) The lineage
+            # gates below compare with archive cubes that were computed
+            # on the velocities of the inline block, so they are
+            # evaluated on the switch-off cubes; the corrected cubes come
+            # back before the PROF row.
+            assert bool(np.isfinite(cube).all()) \
+                and bool(np.isfinite(cubevt).all()) \
+                and bool(np.isfinite(cube_off).all()) \
+                and bool(np.isfinite(cubevt_off).all()), \
+                f'stage 4QE: non-finite cube value {law} seed {seed}'
+            lpt_ = np.load(lpath, mmap_mode='r')
+            assert lpt_.shape == cube.shape + (len(SBINS), NV, NG), lpt_.shape
+            rec_on = np.zeros(cube.shape); rec_off = np.zeros(cube.shape)
+            for bi in range(len(SBINS)):
+                blk_ = np.asarray(lpt_[..., bi, :, :])
+                rec_on += np.sum(data_2d[bi]*blk_, axis=(-2, -1))
+                rec_off += np.sum(DATA_OFF[bi]*blk_, axis=(-2, -1))
+            del lpt_
+            dr_on = float(np.max(np.abs(rec_on - cube)))
+            dr_off = float(np.max(np.abs(rec_off - cube_off)))
+            dch = float(np.max(np.abs(cube - cube_off)))
+            P(f"T3ROT {SAMPLE} seed {seed} {law}: max|cube rebuilt from "
+              f"the table - cube| = {dr_on:.2e} (corrected histograms), "
+              f"{dr_off:.2e} (histograms of the inline block) -> "
+              f"{'PASS' if max(dr_on, dr_off) <= 1e-9 else 'FAIL'} (bar "
+              f"1e-9); max|corrected cube - switch-off cube| = {dch:.3f}")
+            assert max(dr_on, dr_off) <= 1e-9, \
+                f'stage 4QE: table does not rebuild the cubes {law} {seed}'
+            assert dch > 0.0, 'stage 4QE: the correction changed no cell'
+            if T3_ROTREF == 'none':
+                P(f"G4QE-0 {SAMPLE} seed {seed} {law}: no switch-off "
+                  f"reference named (T3_ROTREF=none) - SKIPPED (disclosed)")
+            else:
+                rp_ = T3_ROTREF.format(seed=seed, law=law)
+                rv_ = rp_.replace('stage7j_cube_', 'stage7j_cubevt_')
+                rc_, rvv_ = np.load(rp_), np.load(rv_)
+                assert rc_.shape == cube_off.shape == rvv_.shape, \
+                    f'G4QE-0 shape {law} seed {seed}'
+                d0 = float(np.max(np.abs(cube_off - rc_)))
+                dv = float(np.max(np.abs(cubevt_off - rvv_)))
+                same_ = bool(np.array_equal(cube_off, rc_)
+                             and np.array_equal(cubevt_off, rvv_))
+                P(f"G4QE-0 {SAMPLE} seed {seed} {law}: switch-off cubes of "
+                  f"this run against {rp_} and its cubevt twin: max|diff| "
+                  f"= {d0:.2e} / vt {dv:.2e}; equal in every bit = {same_}"
+                  f" -> {'PASS' if same_ else 'FAIL'} (bar: exactly 0)")
+                assert same_, f'G4QE-0 FAILED {law} seed {seed}'
+            cube_on, cubevt_on = cube, cubevt
+            cube, cubevt = cube_off, cubevt_off
         pe = prior_eta.reshape((1, len(E_GRID)) + (1,)*(cube.ndim-2))
         cb = cube + pe
         cube9 = cube[..., 0] if WSHAPE else cube
@@ -1744,6 +2027,20 @@ def run_seed(seed):
             if not gb0:
                 P(f"ABORT {SAMPLE} seed {seed} {law}: GB0 failed")
                 continue
+        if T3ROT:
+            # stage 4QE: the row of the switch-off cube, in the format of
+            # the PROF row (the name differs so that the resume key never
+            # reads it); then the corrected cubes come back
+            prof_o, ahat_o, imax_o = profile_of(cb)
+            best_o = np.unravel_index(np.nanargmax(cb), cb.shape)
+            P(f"PROFOFF {SAMPLE} seed {seed} {law}: a_hat={ahat_o:.2f} "
+              f"(interior={0<imax_o<len(A_GRID)-1}), "
+              f"dN={float(np.nanmax(prof_o)-prof_o[0]):+.1f}, "
+              f"wr={WR_GRID[best_o[2]]}, fcomp={FCOMP_GRID[best_o[3]]}, "
+              f"fpm={FPM_GRID[best_o[6]]}, sq={SQ_GRID[best_o[8]]}")
+            cube, cubevt = cube_on, cubevt_on
+            cb = cube + pe
+            cube9 = cube[..., 0] if WSHAPE else cube
         # PROF: full freedom, no prior
         prof, ahat, imax = profile_of(cb)
         best = np.unravel_index(np.nanargmax(cb), cb.shape)

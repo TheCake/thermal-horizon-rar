@@ -139,6 +139,58 @@ cosg = np.abs(sx_*vx_+sy_*vy_)/np.maximum(np.hypot(sx_,sy_)*np.hypot(vx_,vy_),
                                           1e-12)
 gam_d = np.degrees(np.arccos(np.clip(cosg, 0, 1)))[ok]
 sig_c = ((4.74047/plx)*np.sqrt(0.5*(e_vx**2+e_vy**2)))
+# Stage 4QE (2026-12-14, Paper 1 recomputed on corrected pair velocities).
+# T3_ROT is the switch of the shared loader calcs/dr4_t3_loader.py (unset
+# = the velocities of the block above; '1' = the turn of the east/north
+# axes between the two stars removed). S9L_TAG renames the outputs of
+# this script and, with T3_ROT=1, names the sky tables of the corrected
+# run of calcs/stage9l_fpmmeter.py that are read for the sky statistic
+# (unset = the names as they were). With T3_ROT unset the script computes
+# what it did, line for line. With T3_ROT=1 the tag must start with 'rot'
+# (and only then may it): the loader with the switch OFF is first
+# compared with the block above bit for bit, then the data velocities and
+# angles become the shared loader's corrected ones; the mask,
+# separations, masses and errors are asserted unchanged. The reader
+# identity gate GB9LB-1 still reads the archived tables (switch off).
+import os
+_rot_raw = os.environ.get('T3_ROT', '')
+assert _rot_raw in ('', '1'), f'T3_ROT: unknown {_rot_raw!r}'
+T3ROT = (_rot_raw == '1')
+S9L_TAG = os.environ.get('S9L_TAG', '')
+assert S9L_TAG == '' or (S9L_TAG.isalnum() and S9L_TAG.islower()), S9L_TAG
+assert T3ROT == S9L_TAG.startswith('rot'), \
+    'T3_ROT=1 needs S9L_TAG starting with rot; such a tag needs T3_ROT=1'
+SFX = f'_{S9L_TAG}' if S9L_TAG else ''
+T3ROT_MSG = ''
+if T3ROT:
+    from dr4_t3_loader import t3_load
+    _rot_env = os.environ.pop('T3_ROT')
+    _L0 = t3_load('edr3', 'scale:1', d=d)
+    os.environ['T3_ROT'] = _rot_env
+    assert _L0['rot'] is False and np.array_equal(_L0['ok'], ok) \
+        and all(np.array_equal(_L0[k_], v_) for k_, v_ in (
+            ('s_d', s_d), ('Mtot_d', Mtot_d), ('vt_d', vt_d),
+            ('gam_d', gam_d), ('sig_S', sig_c[ok]))), \
+        'the shared loader (switch off) is not the inline block'
+    _LR = t3_load('edr3', 'scale:1', d=d)
+    assert _LR['rot'] is True and np.array_equal(_LR['ok'], ok) \
+        and all(np.array_equal(_LR[k_], v_) for k_, v_ in (
+            ('s_d', s_d), ('Mtot_d', Mtot_d), ('sig_S', sig_c[ok]))), \
+        'T3_ROT=1 changed an array that holds no pair velocity'
+    _nmv = int(np.count_nonzero((_LR['vt_d'] != vt_d)
+                                | (_LR['gam_d'] != gam_d)))
+    assert _nmv > 0, 'T3_ROT=1 moved no pair: the switch did not act'
+    vt_d, gam_d = _LR['vt_d'].copy(), _LR['gam_d'].copy()
+    assert np.array_equal(vt_d, _LR['vt_d']) \
+        and np.array_equal(gam_d, _LR['gam_d']), \
+        'the data arrays are not the corrected arrays of the shared loader'
+    T3ROT_MSG = (f"T3ROT (stage 4QE): T3_ROT=1; loader with the switch off "
+                 f"= the inline block, bit for bit; mask, separations, "
+                 f"masses and errors unchanged by the switch; data "
+                 f"velocities and angles are the shared loader's corrected "
+                 f"ones ({_nmv} of {len(vt_d)} pairs differ); outputs "
+                 f"tagged {S9L_TAG}")
+    print(T3ROT_MSG, flush=True)
 SBINS = [(0.2,2),(2,6),(6,20),(20,50)]
 # 9L amendment-1 standard: the meter reads the 0.2-2 kAU bin ALONE
 NB_BINS = 1
@@ -493,6 +545,8 @@ P("9L-b THE CALIBRATED CONTRAST STATISTIC (correction arc leg 1; "
   "bars pre-committed BEFORE the run; S = ln P(fpm>=2.1) - "
   "ln P(fpm<=1.8); flat posterior S = 0 exactly; NO credence "
   "movement under any letter)")
+if T3ROT:
+    P(T3ROT_MSG)
 P("")
 
 g0_ok = g1_ok = True
@@ -528,6 +582,28 @@ for seed in SEEDS:
         P(f"[seed {seed}] GB9LB-1 reader Q{qi+1}: E[fpm] = {ef_:.3f} "
           f"vs archived {ARCH_EFPM[seed][qi]:.2f} -> "
           f"{'PASS' if ok_r else 'FAIL'}")
+    if T3ROT:
+        # stage 4QE: the gate above has read the archived tables (switch
+        # off). The sky statistic below is read from the tables of the
+        # corrected run; their Q1 block must equal the cache of this run
+        # applied to the corrected Q1 histogram (pass mark of GB9LB-0).
+        npz = np.load(f'data/stage9l_tables{SFX}_{seed}.npz')
+        assert float(np.max(np.abs(npz['LNPI'] - LNPI))) <= 1e-9
+        T_off = T_nb
+        T_nb = npz['T']
+        assert T_nb.shape == T_off.shape, (T_nb.shape, T_off.shape)
+        dq1 = float(np.max(np.abs(T_nb[0] - np.tensordot(
+            C0, STRATA[0][0][0], axes=([6, 7], [0, 1])))))
+        dto = float(np.max(np.abs(T_nb - T_off)))
+        ok_c = (dq1 <= 1e-6) and (dto > 0.0)
+        g1_ok &= ok_c
+        P(f"[seed {seed}] T3ROT sky tables data/stage9l_tables{SFX}_"
+          f"{seed}.npz: max|Q1 table - cache x corrected Q1 histogram| = "
+          f"{dq1:.2e} (bar 1e-6); max|corrected - archived table| = "
+          f"{dto:.3f} (must be > 0) -> {'PASS' if ok_c else 'FAIL'}; "
+          f"E[fpm] Q1..Q4 = " + ", ".join(
+              f"{float(np.sum(marg_fpm(T_nb[qi])*FPM_GRID)):.3f}"
+              for qi in range(4)))
 
     # --- GB9LB-0 cache identity on one synthetic dataset (truth 2.1)
     pps = eval_pp_nb(pf, prj0, STRATA[0][1], STRATA[0][2],
@@ -639,7 +715,7 @@ for seed in SEEDS:
                       allS=np.array([allS[t] for t in TRUTHS]))
     P("")
 
-np.savez('data/stage9lb_calib.npz',
+np.savez(f'data/stage9lb_calib{SFX}.npz',
          truths=np.array(TRUTHS), R=R,
          **{f's{seed}_{k}': v for seed in save
             for k, v in save[seed].items() if k != 'allS'},
@@ -694,9 +770,9 @@ else:
           "onto the joint fits. NO credence movement (parked).")
 P(f"\ndone ({(time.time()-t0)/60:.1f} min)")
 
-with open('data/stage9lb_contrast.txt', 'w') as f:
+with open(f'data/stage9lb_contrast{SFX}.txt', 'w') as f:
     f.write("\n".join(L_) + "\n")
-print("\nsaved: data/stage9lb_contrast.txt")
+print(f"\nsaved: data/stage9lb_contrast{SFX}.txt")
 
 # ---------------------------------------------------------------------------
 # POST-ROUND-43 NOTE (2026-09-03, appended AFTER the report; non-functional;

@@ -90,6 +90,55 @@ cosg = np.abs(sx_*vx_+sy_*vy_)/np.maximum(np.hypot(sx_,sy_)*np.hypot(vx_,vy_),
                                           1e-12)
 gam_d = np.degrees(np.arccos(np.clip(cosg, 0, 1)))[ok]
 sig_c = ((4.74047/plx)*np.sqrt(0.5*(e_vx**2+e_vy**2)))
+# Stage 4QE (2026-12-14, Paper 1 recomputed on corrected pair velocities).
+# T3_ROT is the switch of the shared loader calcs/dr4_t3_loader.py (unset
+# = the velocities of the block above; '1' = the turn of the east/north
+# axes between the two stars removed). S9L_TAG renames the outputs
+# (naming only; unset = the names as they were). With T3_ROT unset the
+# script computes what it did, line for line. With T3_ROT=1 the tag must
+# start with 'rot' (and only then may it): the loader with the switch OFF
+# is first compared with the block above bit for bit, then the data
+# velocities and angles become the shared loader's corrected ones; the
+# mask, separations, masses and errors are asserted unchanged.
+import os
+_rot_raw = os.environ.get('T3_ROT', '')
+assert _rot_raw in ('', '1'), f'T3_ROT: unknown {_rot_raw!r}'
+T3ROT = (_rot_raw == '1')
+S9L_TAG = os.environ.get('S9L_TAG', '')
+assert S9L_TAG == '' or (S9L_TAG.isalnum() and S9L_TAG.islower()), S9L_TAG
+assert T3ROT == S9L_TAG.startswith('rot'), \
+    'T3_ROT=1 needs S9L_TAG starting with rot; such a tag needs T3_ROT=1'
+SFX = f'_{S9L_TAG}' if S9L_TAG else ''
+T3ROT_MSG = ''
+if T3ROT:
+    from dr4_t3_loader import t3_load
+    _rot_env = os.environ.pop('T3_ROT')
+    _L0 = t3_load('edr3', 'scale:1', d=d)
+    os.environ['T3_ROT'] = _rot_env
+    assert _L0['rot'] is False and np.array_equal(_L0['ok'], ok) \
+        and all(np.array_equal(_L0[k_], v_) for k_, v_ in (
+            ('s_d', s_d), ('Mtot_d', Mtot_d), ('vt_d', vt_d),
+            ('gam_d', gam_d), ('sig_S', sig_c[ok]))), \
+        'the shared loader (switch off) is not the inline block'
+    _LR = t3_load('edr3', 'scale:1', d=d)
+    assert _LR['rot'] is True and np.array_equal(_LR['ok'], ok) \
+        and all(np.array_equal(_LR[k_], v_) for k_, v_ in (
+            ('s_d', s_d), ('Mtot_d', Mtot_d), ('sig_S', sig_c[ok]))), \
+        'T3_ROT=1 changed an array that holds no pair velocity'
+    _nmv = int(np.count_nonzero((_LR['vt_d'] != vt_d)
+                                | (_LR['gam_d'] != gam_d)))
+    assert _nmv > 0, 'T3_ROT=1 moved no pair: the switch did not act'
+    vt_d, gam_d = _LR['vt_d'].copy(), _LR['gam_d'].copy()
+    assert np.array_equal(vt_d, _LR['vt_d']) \
+        and np.array_equal(gam_d, _LR['gam_d']), \
+        'the data arrays are not the corrected arrays of the shared loader'
+    T3ROT_MSG = (f"T3ROT (stage 4QE): T3_ROT=1; loader with the switch off "
+                 f"= the inline block, bit for bit; mask, separations, "
+                 f"masses and errors unchanged by the switch; data "
+                 f"velocities and angles are the shared loader's corrected "
+                 f"ones ({_nmv} of {len(vt_d)} pairs differ); outputs "
+                 f"tagged {S9L_TAG}")
+    print(T3ROT_MSG, flush=True)
 SBINS = [(0.2,2),(2,6),(6,20),(20,50)]
 # AMENDMENT 1 (post-G9L-2-fail, pre-quote, logged in NOTES): the
 # registered 0.2-6 window failed its own boost-premise gate at the
@@ -359,6 +408,8 @@ t0 = time.time()
 P("9L THE NARROW-PAIR FPM METER (round-13 D2; pre-reg committed "
   "BEFORE any run; THE DECIDER — movement by the pre-signed map "
   "ONLY; alpha = 0 => LAW-BLIND, rows = 2 seeds)")
+if T3ROT:
+    P(T3ROT_MSG)
 P("")
 
 def lse_cells(T, axes, ncells):
@@ -433,7 +484,7 @@ for seed in SEEDS:
     T_nb = np.zeros((4, 6, 2, 6, 3, 4, 2))
     for qi in range(4):
         T_nb[qi] = eval_block_nb(pf, prj0, *STRATA[qi][:4])
-    np.savez(f'data/stage9l_tables_{seed}.npz', T=T_nb, LNPI=LNPI)
+    np.savez(f'data/stage9l_tables{SFX}_{seed}.npz', T=T_nb, LNPI=LNPI)
     efpm = {}
     for qi in range(4):
         lw = logsumexp(T_nb[qi]
@@ -505,6 +556,6 @@ else:
         P("    CREDENCE (pre-signed map): HOLD 56.")
 P(f"\ndone ({(time.time()-t0)/60:.1f} min)")
 
-with open('data/stage9l_fpmmeter.txt', 'w') as f:
+with open(f'data/stage9l_fpmmeter{SFX}.txt', 'w') as f:
     f.write("\n".join(L_) + "\n")
-print("\nsaved: data/stage9l_fpmmeter.txt")
+print(f"\nsaved: data/stage9l_fpmmeter{SFX}.txt")

@@ -1,0 +1,176 @@
+STAGE 4QE, part E7: numbers of Paper 1's recomputed edition that no script printed so far
+(EDR3 catalogue only; no GPU; no archive asked; script calcs/stage4qe_extra.py; corrected velocities from calcs/dr4_t3_loader.py, T3_ROT=1)
+kept pairs: 14071; identity checks: 33, failed: 0
+
+0. IDENTITY CHECKS (the switch-off point first; one line each, both values)
+PASS  the loader's block and its public entry t3_load give the same pairs and velocities, switch off and on: kept pairs 14071, switch flags False and True | expected 14071, False and True, equal arrays
+PASS  ratio of medians 6-30 over 0.2-2 kAU, switch off then on, with stage 4QB's draw (seed 11, 400 resamples each, 68%), against data/stage4qb_rotation.txt line 37: stored 1.0784 (1.0537-1.1012) and 1.0600 (1.0368-1.0844) | here 1.0784 (1.0537-1.1012) and 1.0600 (1.0368-1.0844)
+PASS  P67/P84 the same ratio with the figure script's draw (seed 11, 2000 resamples), switch off, against data/paper1_figs.txt line 12: stored 1.0784 [1.051, 1.102] | here 1.0784 [1.051, 1.102]
+PASS  the same with the switch on, against the value of the first derivation (data/stage4qe_modelfree.txt, row P84): stored 1.0600 with [1.051, 1.102] -> [1.038, 1.082] | here 1.0600 [1.038, 1.082]
+PASS  P73/P76 census (band, overshoot) at s >= 6 kAU and at all separations, switch off, against data/stage11g_censusmatched.txt line 10: stored (9, 2, 39, 23) | here (9, 2, 39, 23)
+PASS  the same with the switch on, against the first derivation (data/stage4qe_modelfree.txt, rows P73 and P76: 8, 2, 37, 23): stored (8, 2, 37, 23) | here (8, 2, 37, 23)
+PASS  frame correction, identity point: the loader fed the catalogue's own proper motions through its argument pm gives the velocities and angles of T3_ROT=1 (mark: equal in every bit): largest |velocity difference| 0.0e+00, largest |angle difference| 0.0e+00 deg | mark 0 and 0
+PASS  frame correction: zero for every star at G of 13 or fainter, and the pairs of two such stars keep their velocity in every bit: pairs of two faint stars 3600, largest |velocity difference| among them 0.0e+00 | mark 0
+PASS  frame correction against the record of 2026-12-11 (data/dr4_t3_clean.txt lines 95-97; its sample is the 14,070 pairs matched to DR4, velocities from EDR3): the two brightness classes that hold the same pairs here give the record's ratios and intervals without and with the correction in every printed digit; the third differs by the one pair (mark: two classes equal, one pair more in the third): both stars at G of 13 or fainter: record 2727/297 1.0982 (1.0498-1.1640) | 1.0982 (1.0498-1.1640); both brighter than 13: record 3384/434 1.1206 (1.0812-1.1785) | 1.1188 (1.0871-1.1709); one of each: record 3838/630 0.9948 (0.9659-1.0357) | 0.9880 (0.9687-1.0280) | both stars at G of 13 or fainter: here 2728/297 1.0981 (1.0459-1.1666) | 1.0981 (1.0459-1.1666); both brighter than 13: here 3384/434 1.1206 (1.0812-1.1785) | 1.1188 (1.0871-1.1709); one of each: here 3838/630 0.9948 (0.9659-1.0357) | 0.9880 (0.9687-1.0280)
+PASS  presence test, the relative proper motion used: its velocity equals the loader's with the switch off (stage 4QB gate G1, mark 0), and with the loader's own removed term subtracted equals the loader's with T3_ROT=1 (gate G4, mark 1e-12): largest |difference| off 0.000e+00, on 6.661e-16 | stage 4QB printed 0.000e+00 and 6.661e-16
+PASS  presence test of stage 4QB, all five ranges in its own order and with its own stream (seed 1, 400 resamples), against data/stage4qb_rotation.txt lines 15-19: stored 5 lines, the last: 20-50   kAU (info) pairs   214: before +0.535 (+0.459 to +0.936), after -0.465 (-0.541 to -0.064); the 5 largest predicted terms carry 0.88 of the sum of squares | equal 5 of 5; here the last: 20-50   kAU (info) pairs   214: before +0.535 (+0.459 to +0.936), after -0.465 (-0.541 to -0.064); the 5 largest predicted terms carry 0.88 of the sum of squares
+PASS  the three pairs at 20-50 kAU that leave the band: ids, separation, velocity, angle and removed term over the velocity scale, against the first derivation (data/stage4qe_modelfree.txt lines 168-170): stored 3 lines | equal 3 of 3
+PASS  P82 the stored selection: 1194 pairs, all among the kept pairs: stored 1194 (N = 1194 in the paper) | here 1194, all kept True
+PASS  P82 step of the median velocity on the Cookson proxy selection, switch off (seed 7, 400 resamples), against data/stage7l_step.txt line 1: stored 0.985 (68% CI 0.909-1.060; N = 795/148) | here 0.985 (68% CI 0.909-1.060; N = 795/148)
+PASS  P82 the same with the switch on, against the first derivation (data/stage4qe_modelfree.txt, row P82: 0.996, 0.909-1.060 -> 0.904-1.055): stored 0.996 (0.904-1.055) | here 0.996 (0.904-1.055)
+PASS  the Cookson proxy selection: pairs with the fill value in both radial-velocity columns, with two catalogue values, with one, against the first derivation (data/stage4qe_modelfree.txt line 228: 589 and 605): stored 589, 605 | here 589, 605, 0
+PASS  the step on the pairs with two radial velocities, point values, against the first derivation (data/stage4qe_modelfree.txt line 228): stored 0.970 (N 430/69) -> 1.012 (N 430/69) | here 0.970 (N 430/69) -> 1.012 (N 430/69)
+PASS  how the fill value passes: lines 46, 81 and 82 of calcs/stage7l_cookmask.py read as quoted in block 4, and in the 589 pairs both columns are finite and equal: lines as quoted True | both finite and equal in all 589: True
+PASS  P70 the stored forward median (data/stage7ka_median.txt): two realizations, data ratio 1.078, and its own printed excess is the data ratio minus the reweighted model ratio: stored +0.069, +0.059 | here +0.069, +0.059
+PASS  P70/P91 excess at reweighted face value, as printed +0.059 to 0.069 (data ratio as printed minus the stored reweighted model ratio): printed +0.059 to +0.069 | reproduced +0.059 to +0.069
+PASS  P70/P91 excess after the scale-free allowance, as printed +0.042 to 0.046 (data ratio minus the model ratio divided by the model's scale-free control, both before the reweighting): printed +0.042 to +0.046 | reproduced +0.042 to +0.046
+PASS  P70 share of the gap covered, as printed 12 to 24% ((reweighted model ratio minus 1) over (data ratio minus 1)): printed 12 to 24 | reproduced 12 to 24
+PASS  P70 the forms tried for the two numbers: exactly one reproduces each printed range at the stored three decimals, and it is the one used: forms tried 7 and 4 | reproducing 1 and 1
+PASS  P70 'roughly half again its pre-correction size', face value: the excess as printed over the excess before corrections 22 and 23 (LEDGER.csv, row bin-7ka-median: model 1.033 and 1.043 against 1.078, excess +0.045 and +0.035); mark: both quotients between 1.4 and 1.7: printed 'roughly half again' | reproduced quotients 1.53, 1.69
+PASS  P75 the stored expectations of the fitted Newtonian cell (data/stage11g_censusmatched.txt): 4.2 to 4.3 band and 3.4 to 3.5 overshoot pairs, and the stored probabilities of nine or more and of two or fewer lie in the range that the two decimals of the expectations allow: stored 4.33: 3.279e-02, 3.51: 3.195e-01; 4.16: 2.652e-02, 3.35: 3.503e-01 | here 3.289e-02, 3.190e-01; 2.652e-02, 3.495e-01
+PASS  P75 probability of nine or more as printed, 0.027 to 0.033: printed 0.027 to 0.033 | reproduced 0.027 to 0.033 (at the stored expectations)
+PASS  P75 'about two standard deviations': the normal equivalent of the two probabilities, one-sided (mark: both round to 2): printed about two | reproduced 1.84 to 1.93 one-sided (2.13 to 2.22 two-sided)
+PASS  P75 the boosted cells at amplitudes 0.5 and 1 and companion fraction 0.10 (data/stage11g_censusmatched.txt): eight cells, expectations as printed 4.0 to 5.9, and each stored probability of nine or more lies in the range that its two decimals allow: printed 4.0 to 5.9; stored 4.05 to 5.94, probabilities 0.023 to 0.147 | here 0.023 to 0.147
+PASS  P82 the stored model steps (data/stage7l_step.txt) round to the steps as printed (boosted 1.08, Newtonian 1.01, zero point 1.00): printed 1.08, 1.01, 1.00 | stored boosted 1.075, 1.081, 1.079; Newtonian 1.010, 1.010; zero point 1.003, 1.003
+PASS  P82 'approximately 1.1 sigma' and 'below 1 sigma', at the steps as printed, in two readings of the sentence (A: their own sigma, 0.20 over 2.7; B: half the 68% interval of the step on our data, switch off): both readings give 1.1 and a separation below 1: printed 1.1 and below 1 | reproduced A 1.08 and 0.95; B 1.06 and 0.93
+PASS  P77 'P about 0.09' (data/stage8kb_nss.txt: two flagged among seven covered pairs of the nine, at the rate of the wide pairs 106/1437; the lab notebook gives it by hand): probability of two or more: printed about 0.09 | reproduced 0.089 as a binomial tail, 0.095 as a Poisson tail
+PASS  P77 the pairs of the first derivation's object-level list (data/stage4qe_modelfree.txt, part 3E) are the band pairs counted here with the switch on: stored separations 18.81, 19.66, 6.56, 7.26, 8.39, 8.82, 9.07, 9.83 | here 18.81, 19.66, 6.56, 7.26, 8.39, 8.82, 9.07, 9.83
+PASS  stored outputs untouched (SHA-256 before and after, 10 files): changed: none | expected none
+
+1. NUMBERS THAT WERE HAND ARITHMETIC (six sites: P07, P12, P70, P75, P82, P91; and the 'P about 0.09' of P77)
+The model side (forward median, census expectations, model steps) is read from stored outputs and is not recomputed here; those values were computed before this correction, with the older transfer rule, and stand only if the cell they were evaluated at does not move. The corrected column changes the data side alone.
+ID | line | quantity | as printed | reproduced, switch off | corrected | interval or note
+P70 | 192 | data ratio of medians 6-30 over 0.2-2 kAU | 1.078 | 1.0784 | 1.0600 | used below to three decimals, as stage 7K-a's own line does: 1.078 -> 1.060
+P70 | 192 | model ratio at the fitted Newtonian cell, reweighted (stored) | 1.009 to 1.019 | 1.009 to 1.019 | not recomputed | before the reweighting 1.006 to 1.015; scale-free control 0.975 to 0.980
+P70, P91 | 192, 285 | excess at reweighted face value = data ratio minus reweighted model ratio | +0.059 to 0.069 | +0.059 to +0.069 | +0.041 to +0.051 | per realization (31, 101): +0.069, +0.059 -> +0.051, +0.041; the three decimals of the stored model ratio allow +0.0405 to +0.0515; at the unrounded data ratio +0.0410 to +0.0510
+P70, P91 | 192, 285 | excess after the scale-free allowance = data ratio minus (model ratio over scale-free control), both before the reweighting | +0.042 to 0.046 | +0.042 to +0.046 | +0.024 to +0.028 | per realization: +0.0462, +0.0423 -> +0.0282, +0.0243; the three decimals of the stored values allow +0.0232 to +0.0292; at the unrounded data ratio +0.0243 to +0.0283
+P70 | 192 | share of the gap covered = (reweighted model ratio minus 1) over (data ratio minus 1) | 12 to 24% | 12 to 24% | 15 to 32% | per realization: 11.5, 24.4 -> 15.0, 31.7; the three decimals of the stored model ratio allow 14.2 to 32.5; at the unrounded data ratio 15.0 to 31.6
+P70 | 192 | 'roughly half again its pre-correction size', face value: excess over the excess before corrections 22 and 23 (ledger row bin-7ka-median: +0.045, +0.035 against the data ratio 1.078) | half again | 1.53 to 1.69 times | 1.13 to 1.17 times | the corrected excess is larger than the pre-correction one by +0.006 and +0.006. On the other basis, the pre-correction model ratio (1.033, 1.043) set against the corrected data ratio gives +0.027, +0.017, and the corrected excess is 1.89 to 2.41 times that. The two bases are different comparisons.
+P70 | 192 | the same after the allowance ('either way') | half again | NOT REPRODUCED | not computed | the pre-correction scale-free control is in no stored output of the working tree (the ledger row gives the model ratio and a baseline of 0.986 and 0.992 only)
+P07, P12 | 11, 21 | 'sharpen rather than remove', 'persists and sharpened': the sentences carry no number; the excess at face value behind them | (none) | before corrections 22 and 23 +0.035 to +0.045, as printed in draft 0.21 +0.059 to +0.069 | +0.041 to +0.051 | corrections 22 and 23 lowered the model side; this correction lowers the data side by 0.0184
+P70 | 192 | forms tried for 'after that allowance' (old data ratio, stored three decimals; the first is the one used):
+    +0.042 to +0.046 = as printed; corrected +0.024 to +0.028: data minus (model / control), both before the reweighting
+    +0.049 to +0.054 (not as printed); corrected +0.031 to +0.036: data minus (model / control), both reweighted
+    +0.038 to +0.043 (not as printed); corrected +0.020 to +0.025: data minus (reweighted model / control before the reweighting)
+    +0.043 to +0.047 (not as printed); corrected +0.025 to +0.029: data minus model minus (1 minus control), both before the reweighting
+    +0.039 to +0.044 (not as printed); corrected +0.021 to +0.026: data minus reweighted model minus (1 minus control before the reweighting)
+    +0.049 to +0.054 (not as printed); corrected +0.031 to +0.036: data minus model minus (1 minus control), both reweighted
+    +0.041 to +0.045 (not as printed); corrected +0.024 to +0.028: (data times control) minus model, both before the reweighting
+P70 | 192 | forms tried for the share covered (the first is the one used):
+    12 to 24% = as printed; corrected 15 to 32%: (reweighted model minus 1) over (data minus 1)
+    8 to 19% (not as printed); corrected 10 to 25%: (model minus 1) over (data minus 1), before the reweighting
+    23 to 35% (not as printed); corrected 29 to 44%: (reweighted model minus baseline) over (data minus baseline), baseline = the model's Newtonian ratio with baseline noise (the form of the superseded ledger row)
+    26 to 33% (not as printed); corrected 32 to 41%: the same with baseline = the reweighted scale-free control
+P75 | 218 | band pairs at s >= 6 kAU, angle >= 75 deg | nine | 9 | 8 | overshoot 2 -> 2
+P75, P91 | 218, 285 | probability of that many or more at the stored expectations 4.16 and 4.33 | 0.027 to 0.033 | 0.027 to 0.033 | 0.061 to 0.073 | per realization (31, 101): 0.0329, 0.0265 -> 0.0732, 0.0612; the two decimals of the stored expectations allow 0.061 to 0.074; expectations as stored
+P75 | 218 | the same as a normal equivalent, one-sided | about two standard deviations | 1.84 to 1.93 | 1.45 to 1.54 | two-sided: 2.13 to 2.22 -> 1.79 to 1.87
+P75 | 218 | boosted cells (amplitudes 0.5 and 1, companion fraction 0.10), expected band pairs (stored) | 4.0 to 5.9 | 4.05 to 5.94 | not recomputed | eight cells: two laws, two amplitudes, two realizations
+P75 | 218 | probability of the band count or more at those expectations | (not printed; 'do not reproduce the nine either') | 0.023 to 0.147 | 0.054 to 0.248 | per cell (law, amplitude, expectation: nine or more -> eight or more): simple 0.5 5.14: 0.078 -> 0.148; simple 1.0 4.70: 0.050 -> 0.104; BE 0.5 4.05: 0.023 -> 0.054; BE 1.0 5.66: 0.120 -> 0.211; simple 0.5 4.73: 0.052 -> 0.107; simple 1.0 5.94: 0.147 -> 0.248; BE 0.5 4.28: 0.031 -> 0.070; BE 1.0 5.37: 0.095 -> 0.175. At the expectations as printed, 4.0 and 5.9: 0.021 and 0.143 -> 0.051 and 0.242
+P75 | 218 | for comparison, the fitted Newtonian cell in the same terms | 0.027 to 0.033 | 0.027 to 0.033 | 0.061 to 0.073 | cells of the boosted set with a larger probability than the larger Newtonian one: 6 of 8 -> 6 of 8
+P82 | 244 | step on the Cookson proxy selection | 0.985 (0.909-1.060) | 0.985 (0.909-1.060) | 0.996 (0.904-1.055) | width of the 68% interval 0.151 -> 0.151
+P82 | 244 | 'approximately 1.1 sigma', reading A: (boosted step 1.08 minus zero point 1.00) over their sigma (0.20 over 2.7 = 0.0741) | 1.1 | 1.08 | 1.08 | holds no pair velocity of ours, so it cannot change; at the stored steps 1.01, 1.09, 1.07 (zero point 1.00) and 0.97, 1.05, 1.03 (zero point 1.003)
+P82 | 244 | the same, reading B: over half the 68% interval of the step on our data | 1.1 | 1.06 | 1.06 | half-interval 0.0754 -> 0.0753; at the stored steps 1.00, 1.08, 1.05
+P82 | 244 | 'below 1 sigma': (boosted 1.08 minus Newtonian 1.01) over sigma, reading A | below 1 | 0.95 | 0.95 | at the stored steps 0.88, 0.96, 0.93
+P82 | 244 | the same, reading B | below 1 | 0.93 | 0.93 | at the stored steps 0.86, 0.94, 0.92; 'on either statistic' names a second statistic (the likelihood read of the selection), which is model side and is not computed here
+P77 | 222 | probability of two or more flagged pairs among the covered at the rate of the wide pairs (106/1437) | about 0.09 | 0.089 (binomial; Poisson 0.095); 2 flagged of 7 covered | no pair flagged: 0 of 6 covered | probability of none among 6 at that rate 0.63; the object-level counts after the correction are those of the first derivation (data/stage4qe_modelfree.txt, part 3E)
+information | 192 | shift of the data ratio under the correction against its own 68% half-width | | | 0.0184 against 0.022 (the figure's draw) and 0.024 (stage 4QB's draw) | the same pairs before and after, so the two intervals are not independent
+information | 218 | the census with the frame correction of block 2 as well (not applied in the paper): (band, overshoot) (8, 2) -> (7, 1) | | | probability of the band count or more at the stored expectations 0.128 to 0.148; of the overshoot count or fewer 0.135 to 0.153 (without the frame correction: 0.061 to 0.073 and 0.320 to 0.350, the latter as stored) | membership in block 2
+
+2. THE BRIGHT-STAR FRAME OF EDR3 (not applied in the paper; 14071 pairs, T3_ROT=1 in both columns)
+Formula and constants: function cgb and table CGB21 of calcs/dr4_t3_clean.py (the script of 2026-12-11), imported. That script cites them as: "Cantat-Gaudin and Brandt (2021), arXiv:2103.07432v1, Table 1: G_min, G_max, omega_X, omega_Y, omega_Z [microarcsec/yr]". The function describes itself as: "the published correction [mas/yr] that is subtracted from the EDR3 pmra, pmdec of a star of magnitude g; zero at g >= 13". No other source is used here and the table was not compared with the publication again.
+The correction is subtracted from pmra and pmdec of each star brighter than 13 before the difference of the two stars is formed (through the loader's argument pm, so the removed turn of the axes is computed from the same proper motions).
+  stars of the kept pairs brighter than G = 13: 15150 of 28142; pairs: both stars at G of 13 or fainter 3600; both brighter than 13 4679; one of each 5792
+  quantity | without the frame correction | with it
+  ratio of medians 6-30 over 0.2-2 kAU | 1.0600 | 1.0658 | difference +0.0058
+    68% interval, the figure's draw (seed 11, 2000 resamples) | [1.038, 1.082] | [1.034, 1.083]
+    68% interval, the record's draw (seed 11, 400 resamples) | 1.0600 (1.0400-1.0814) | 1.0658 (1.0374-1.0840)
+    difference of the two ratios on the same resamples (seed 11, 2000): median +0.0004, 16 to 84 percent -0.0100 to +0.0087; share of resamples with a difference above zero 0.52
+  median velocity, 0.2-2 kAU ( 9950 pairs) | 0.5551 | 0.5540
+  median velocity,   2-6 kAU ( 2684 pairs) | 0.5820 | 0.5812
+  median velocity,  6-20 kAU ( 1223 pairs) | 0.5824 | 0.5774
+  median velocity, 20-50 kAU (  214 pairs) | 0.6412 | 0.6368
+  median velocity,  6-30 kAU ( 1361 pairs) | 0.5884 | 0.5905
+  census at s >= 6 kAU, angle >= 75 deg: (band, overshoot) | (8, 2) | (7, 1)
+  census at all separations: (band, overshoot) | (37, 23) | (33, 23)
+  per bin 0.2-2, 2-6, 6-20, 20-50 kAU: (band, overshoot) | [(19, 14), (10, 7), (8, 1), (0, 1)] | [(17, 15), (9, 7), (6, 1), (1, 0)]
+  pairs beyond 2.2 at s >= 6 kAU, angle >= 75 deg | 0 | 0
+  pairs at s >= 6 kAU that change class and are in the band or above it before or after: 5
+    3437767763039822336 3437768175356669568  s  23.06 kAU  G 11.12, 13.17  v 1.6712 -> 1.6064  angle 77.90 -> 75.07 deg  overshoot -> band
+    385375870598159744 385355362131635200  s  18.81 kAU  G 11.71, 14.17  v 1.6306 -> 1.4598  angle 77.90 -> 74.61 deg  band -> angle<75
+    2766840648166985728 2766864184587766400  s   8.82 kAU  G 9.23, 14.37  v 1.5893 -> 1.6144  angle 76.17 -> 74.73 deg  band -> angle<75
+    4325962979765837312 4325963117204360192  s   9.07 kAU  G 10.08, 12.77  v 1.4146 -> 1.4056  angle 85.89 -> 85.87 deg  band -> below
+    5433559037360770560 5433558663703021184  s  16.42 kAU  G 12.54, 15.07  v 1.3549 -> 1.6113  angle 82.21 -> 83.53 deg  below -> band
+  the same below 6 kAU: 5 (s 1.76 kAU v 1.6592 -> 1.6965 angle 76.76 -> 77.76 band -> overshoot; s 2.72 kAU v 1.6545 -> 1.6704 angle 82.93 -> 82.59 band -> overshoot; s 1.20 kAU v 1.5536 -> 1.5168 angle 75.24 -> 73.16 band -> angle<75; s 3.80 kAU v 1.4452 -> 1.4069 angle 85.95 -> 85.85 band -> below; s 3.38 kAU v 1.7099 -> 1.6539 angle 85.11 -> 85.51 overshoot -> band)
+  the band and overshoot pairs of the census, each: s 7.26 kAU v 1.5465 -> 1.5354 angle 82.52 -> 80.10; s 23.06 kAU v 1.6712 -> 1.6064 angle 77.90 -> 75.07; s 9.83 kAU v 1.5423 -> 1.5303 angle 81.91 -> 81.84; s 18.81 kAU v 1.6306 -> 1.4598 angle 77.90 -> 74.61; s 8.82 kAU v 1.5893 -> 1.6144 angle 76.17 -> 74.73; s 19.66 kAU v 1.5266 -> 1.5516 angle 86.54 -> 87.91; s 9.07 kAU v 1.4146 -> 1.4056 angle 85.89 -> 85.87; s 6.56 kAU v 1.6076 -> 1.6076 angle 80.07 -> 80.07; s 8.39 kAU v 1.5300 -> 1.5600 angle 81.53 -> 81.25; s 15.01 kAU v 2.1514 -> 2.1453 angle 84.20 -> 83.30
+  size of the correction (difference of the two stars' corrections over the pair's velocity scale): bin | median | 84% | largest
+     0.2-2    kAU | 0.0042 | 0.0195 | 0.0870
+       2-6    kAU | 0.0173 | 0.0463 | 0.1459
+       6-20   kAU | 0.0296 | 0.0855 | 0.2587
+      20-50   kAU | 0.0553 | 0.1450 | 0.3581
+  the correction scaled by a factor (information; the ratio of medians is not a smooth function of it): factor | ratio | census (band, overshoot) at s >= 6 kAU | at all separations
+    0.0 | 1.0600 | (8, 2) | (37, 23)
+    0.5 | 1.0607 | (9, 1) | (36, 23)
+    1.0 | 1.0658 | (7, 1) | (33, 23)
+    1.5 | 1.0651 | (5, 2) | (31, 24)
+    2.0 | 1.0710 | (8, 2) | (33, 25)
+  on record for comparison (14,070 pairs matched to DR4, EDR3 velocities, data/dr4_t3_clean.txt line 93): 1.0601 (1.0381-1.0828) -> 1.0659 (1.0351-1.0846)
+
+3. THE PRESENCE TEST OF STAGE 4QB AT 20-50 kAU, AND THE PAIRS THAT CARRY IT
+Slope through the origin of (relative proper motion along the predicted direction of the removed term) on (its predicted size): 1 = term present, 0 = absent. After the correction the slope is the one before minus 1 exactly, in every resample. Leverage of a pair = its predicted size squared over the sum of squares in the bin.
+  as stored (stage 4QB's stream, the fifth range drawn): 20-50   kAU (info) pairs   214: before +0.535 (+0.459 to +0.936), after -0.465 (-0.541 to -0.064); the 5 largest predicted terms carry 0.88 of the sum of squares
+  the five pairs of largest leverage (ids | s | leverage | removed term over the velocity scale | observed along the predicted direction over predicted, before | v before -> after | angle before -> after | class at s >= 6 kAU before -> after):
+    1. 4912580642524184960 4912898156569562624 | 37.33 kAU | 0.706 | 1.262 | +0.38 | 0.7434 -> 0.9674 | 80.62 -> 13.56 deg | below -> angle<75
+    2. 1129533212952778752 1129538469992757888 | 30.89 kAU | 0.094 | 1.950 | +0.87 | 1.6892 -> 0.2776 | 36.10 -> 14.60 deg | angle<75 -> angle<75
+    3. 947537650277895552 947523734583844992 | 47.77 kAU | 0.029 | 1.558 | +1.29 | 2.2247 -> 1.0507 | 49.58 -> 88.72 deg | angle<75 -> below
+    4. 4638716377925804672 4638727652215550848 | 23.26 kAU | 0.024 | 1.263 | +0.71 | 0.9600 -> 0.4934 | 33.20 -> 29.85 deg | angle<75 -> angle<75
+    5. 6407120925276577536 6407120822197420288 | 21.84 kAU | 0.023 | 1.124 | +1.49 | 1.6879 -> 0.5791 | 37.50 -> 48.30 deg | angle<75 -> angle<75
+  leverage of the five together: 0.876; of the other 209 pairs together: 0.124
+  pairs left out | pairs | slope before (68%) | slope after (68%), seed 1, 400 resamples, a fresh stream per row | slope after, 10000 resamples: 68% | 95% | share of resamples below zero
+    none     | 214 | +0.535 (+0.455 to +0.929) | -0.465 (-0.545 to -0.071) | -0.543 to -0.065 | -0.587 to +0.096 | 0.92
+    pair 1   | 213 | +0.909 (+0.780 to +1.018) | -0.091 (-0.220 to +0.018) | -0.208 to +0.030 | -0.382 to +0.165 | 0.77
+    pair 2   | 213 | +0.501 (+0.434 to +0.954) | -0.499 (-0.566 to -0.046) | -0.565 to -0.032 | -0.601 to +0.158 | 0.87
+    pair 3   | 213 | +0.513 (+0.438 to +0.886) | -0.487 (-0.562 to -0.114) | -0.557 to -0.106 | -0.599 to +0.061 | 0.95
+    pair 4   | 213 | +0.531 (+0.445 to +0.937) | -0.469 (-0.555 to -0.063) | -0.547 to -0.046 | -0.591 to +0.132 | 0.89
+    pair 5   | 213 | +0.513 (+0.444 to +0.875) | -0.487 (-0.556 to -0.125) | -0.558 to -0.114 | -0.598 to +0.037 | 0.96
+    all five | 209 | +0.781 (+0.549 to +0.987) | -0.219 (-0.451 to -0.013) | -0.454 to +0.005 | -0.731 to +0.202 | 0.83
+  change of the slope when a pair is left out (it is the same before and after the correction): pair 1 +0.374; pair 2 -0.034; pair 3 -0.023; pair 4 -0.004; pair 5 -0.023; all five +0.246
+  the same question without the weighting (pairs of the bin whose removed term exceeds a share of the velocity scale: observed along the predicted direction over predicted, before the correction, 16% / median / 84%; 1 = present):
+    above 0.05: 116 pairs: -2.93 / +0.75 / +3.65
+    above 0.10:  82 pairs: -1.93 / +0.89 / +3.01
+    above 0.20:  43 pairs: -1.22 / +0.91 / +1.94
+    above 0.50:  13 pairs: +0.58 / +0.91 / +1.46
+  census at 20-50 kAU (band, overshoot), before -> after: all 214 pairs (3, 1) -> (0, 1); without the five (3, 1) -> (0, 1)
+
+4. THE COOKSON PROXY SELECTION AND THE RADIAL VELOCITIES STORED AS 1e20
+  pairs of the selection: 1194; with the fill value 1.000000e+20 in both radial-velocity columns (no catalogue radial velocity for either star): 589; with two catalogue radial velocities: 605; with one: 0
+  how the fill value passes the cuts (calcs/stage7l_cookmask.py): line 46 tests the two columns with np.isfinite, and 1e20 is finite; line 81 (the cut 'both RVs finite') therefore removes no pair; line 82 (the cut on the difference of the two radial velocities, below 10 km/s) sees 1e20 minus 1e20 = 0 for a pair with no radial velocity at all and keeps it, and removes a pair with one missing value. So the selection holds pairs with two radial velocities that agree within 10 km/s and pairs with none.
+  the velocity cut of the selection (below 2.5) removes no selected pair on corrected velocities either: True (the first derivation, data/stage4qe_modelfree.txt lines 227 and 229, found the same rows before and after)
+  step = median velocity at 1.0 to 3.1 over median at 0.05 to 0.5 in normalized separation; 68% interval; N = pairs in the inner / outer range
+  pairs | as printed | reproduced, switch off | corrected (T3_ROT=1) | corrected, 10000 resamples: 68% | 95%
+    all of the selection (P82) (1194) | 0.985 (0.909-1.060) | 0.985 (0.909-1.060), N 795/148 | 0.996 (0.904-1.055), N 795/148 | 0.904-1.057 | 0.862-1.122
+    with two radial velocities (605) | not printed | 0.970 (0.906-1.109), N 430/69 | 1.012 (0.881-1.091), N 430/69 | 0.873-1.093 | 0.787-1.226
+    with no radial velocity (589) | not printed | 0.996 (0.867-1.098), N 365/79 | 0.980 (0.893-1.085), N 365/79 | 0.889-1.080 | 0.817-1.189
+  (each row draws with seed 7; the 400-resample columns use the recipe of the paper's interval)
+  half-width of the 68% interval, corrected: all pairs 0.075, pairs with two radial velocities 0.105; the two subsets differ by +0.032 in the corrected step
+
+5. THE THREE PAIRS AT 20-50 kAU THAT LEAVE THE CENSUS
+v = scaled velocity, angle = between velocity and separation, before -> after the turn of the axes is removed; the census column asks for an angle of 75 deg or more and the band for v in [1.414, 1.67).
+  6433194293044757888 6433194159906020096  s 34.22 kAU
+    v 1.6009 -> 1.4319; angle 89.84 -> 67.65 deg; class band -> angle<75
+    removed term: 0.615 of the pair's velocity scale (0.1366 mas/yr = 0.1223 km/s; velocity scale 0.1990 km/s)
+    why it is large: angular separation 181 arcsec (0.050 deg), mean declination -68.01 deg, proper motion 79.5 mas/yr, distance 188.9 pc
+    rank by leverage in the presence test of the bin: 20 of 214 (leverage 0.002); G 12.26, 13.32; with the frame correction of block 2 as well (0.329 of the velocity scale): v 1.3978, angle 80.93 deg, class below
+  6221677259776777984 6269715266391844992  s 39.55 kAU
+    v 1.5921 -> 1.2892; angle 75.07 -> 50.39 deg; class band -> angle<75
+    removed term: 0.683 of the pair's velocity scale (0.3477 mas/yr = 0.0974 km/s; velocity scale 0.1426 km/s)
+    why it is large: angular separation 669 arcsec (0.186 deg), mean declination -27.88 deg, proper motion 205.0 mas/yr, distance 59.1 pc
+    rank by leverage in the presence test of the bin: 8 of 214 (leverage 0.011); G 12.46, 13.76; with the frame correction of block 2 as well (0.104 of the velocity scale): v 1.3080, angle 54.92 deg, class angle<75
+  5006565006679943040 5006560505554219648  s 44.40 kAU
+    v 1.4904 -> 1.5342; angle 80.89 -> 62.63 deg; class band -> angle<75
+    removed term: 0.482 of the pair's velocity scale (0.1975 mas/yr = 0.0928 km/s; velocity scale 0.1924 km/s)
+    why it is large: angular separation 448 arcsec (0.124 deg), mean declination -32.71 deg, proper motion 236.2 mas/yr, distance 99.1 pc
+    rank by leverage in the presence test of the bin: 14 of 214 (leverage 0.004); G 8.98, 12.03; with the frame correction of block 2 as well (0.105 of the velocity scale): v 1.5103, angle 66.48 deg, class angle<75
+  for comparison, the removed term over the velocity scale in the bin (214 pairs): median 0.0597, 84% 0.2263, 97.5% 0.9782; pairs above 0.4: 16
+  which of the two changes takes each pair out (in the order above): with the old angle and the new velocity the three would read band, below, band; with the new angle and the old velocity angle<75, angle<75, angle<75
+
+checks PASS (33 of 33)

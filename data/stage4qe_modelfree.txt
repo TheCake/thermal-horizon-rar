@@ -1,0 +1,244 @@
+STAGE 4QE, part E1: model-free statistics of Paper 1 on pair velocities with the turn of the east/north axes removed
+(EDR3 catalogue only; no GPU; no archive asked; script calcs/stage4qe_modelfree.py; corrected velocities from calcs/dr4_t3_loader.py, T3_ROT=1)
+kept pairs: 14071; identity checks: 76, failed: 0
+
+1. IDENTITY CHECKS (switch off first; one line each, both values). Stored outputs are compared line for line; line endings and a leading byte-order mark are not compared.
+PASS  stage 4QB ratio 6-30 over 0.2-2 kAU, switch off (seed 11, 400 resamples, 68%): stage 4QB 1.0784 (1.0537-1.1012) | here 1.0784 (1.0537-1.1012)
+PASS  stage 4QB ratio 6-30 over 0.2-2 kAU, switch on: stage 4QB 1.0600 (1.0368-1.0844) | here 1.0600 (1.0368-1.0844)
+PASS  stage 4QB pairs above 1.4417 at 0.2-2 kAU (before, after, left, entered): stage 4QB (178, 178, 0, 0) | here (178, 178, 0, 0)
+PASS  stage 4QB pairs above 1.4417 at 2-6 kAU (before, after, left, entered): stage 4QB (101, 100, 2, 1) | here (101, 100, 2, 1)
+PASS  stage 4QB pairs above 1.4417 at 6-20 kAU (before, after, left, entered): stage 4QB (41, 39, 3, 1) | here (41, 39, 3, 1)
+PASS  stage 4QB pairs above 1.4417 at 20-50 kAU (before, after, left, entered): stage 4QB (13, 5, 8, 0) | here (13, 5, 8, 0)
+PASS  stage7i_ablations.py (census part), switch off: printed lines against data/stage7i_precheck.txt lines 1-4: stored 4 lines | equal 4 of 4 compared
+PASS  the pair list written with the switch off against data/ceiling_pairs.csv: stored 24 lines | equal 24 of 24 compared
+PASS  stage7i_ablations.py, switch off: velocities equal the loader's (T3_ROT unset): largest |velocity difference| 0.0e+00, largest |angle difference| 0.0e+00 deg | marks 1e-12 and 1e-6 deg
+PASS  stage7i_ablations.py, switch on: velocities equal the loader's (T3_ROT = 1): largest |velocity difference| 0.0e+00, largest |angle difference| 0.0e+00 deg | marks 1e-12 and 1e-6 deg
+PASS  P78 eleven pairs without the radial-velocity term (no cut, S/N > 3) and nine with it, switch off: printed (11, 11, 9) | reproduced (11, 11, 9)
+PASS  stage11g_censusmatched.py (data side), switch off: printed lines against data/stage11g_censusmatched.txt lines 4-12: stored 9 lines | equal 9 of 9 compared
+PASS  stage11g_censusmatched.py, switch off: velocities equal the loader's (T3_ROT unset): largest |velocity difference| 0.0e+00, largest |angle difference| 0.0e+00 deg | marks 1e-12 and 1e-6 deg
+PASS  stage11g_censusmatched.py, switch on: velocities equal the loader's (T3_ROT = 1): largest |velocity difference| 0.0e+00, largest |angle difference| 0.0e+00 deg | marks 1e-12 and 1e-6 deg
+PASS  P73 band and overshoot pairs at s >= 6 kAU, angle >= 75 deg, switch off: printed (9, 2) | reproduced (9, 2)
+PASS  P76 band and overshoot pairs at all separations, switch off: printed (39, 23) | reproduced (39, 23)
+PASS  P75 band pairs per bin (0.2-2, 2-6, 6-20, 20-50 kAU), switch off: stored [19, 11, 6, 3] | reproduced [19, 11, 6, 3]
+PASS  census counted from the loader's arrays alone, switch off (band and overshoot at s >= 6 kAU, then at all separations): loader arrays (9, 2, 39, 23) | stage 11G data side (9, 2, 39, 23)
+PASS  census counted from the loader's arrays alone, switch on (band and overshoot at s >= 6 kAU, then at all separations): loader arrays (8, 2, 37, 23) | stage 11G data side (8, 2, 37, 23)
+PASS  paper1_figures.py (loader, anchor, census blocks), switch off: printed lines against data/paper1_figs.txt lines 2-13: stored 12 lines | equal 12 of 12 compared
+PASS  paper1_figures.py, switch off: velocities equal the loader's (T3_ROT unset): largest |velocity difference| 0.0e+00, largest |angle difference| 0.0e+00 deg | marks 1e-12 and 1e-6 deg
+PASS  paper1_figures.py, switch on: velocities equal the loader's (T3_ROT = 1): largest |velocity difference| 0.0e+00, largest |angle difference| 0.0e+00 deg | marks 1e-12 and 1e-6 deg
+PASS  P84 figure 6, anchor ratio and its own bootstrap (seed 11, 2000 resamples), switch off: stored 1.0784 [1.051, 1.102] | reproduced 1.0784 [1.051, 1.102]
+PASS  P79 figure 5, observed (band, overshoot), and P73 pairs beyond 2.2, switch off: printed (9, 2), none beyond | reproduced (9, 2), beyond 0
+PASS  stage9e_mlquality.py, switch off: output against data/stage9e_mlquality.txt (the line of the run time left out): stored 22 lines | equal 21 of 21 compared
+PASS  stage9e_mlquality.py, switch off: velocities equal the loader's (T3_ROT unset): largest |velocity difference| 0.0e+00 | marks 1e-12 and 1e-6 deg
+PASS  stage9e_mlquality.py, switch on: velocities equal the loader's (T3_ROT = 1): largest |velocity difference| 0.0e+00 | marks 1e-12 and 1e-6 deg
+PASS  P49 Table 3, column 4 (ratio 6-50 over 0.2-2 kAU per quartile), switch off: printed 1.1216, 1.0355, 1.0700, 1.1498 | reproduced 1.1216, 1.0355, 1.0700, 1.1498
+PASS  P50 the factors 1.155 and 1.126, D and its bootstrap probability (seed 71, 2000 resamples), switch off: printed 1.155, 1.126, +0.077, 0.15 | reproduced 1.155, 1.126, +0.0770, 0.1530
+PASS  stage4q_perspective.py, switch off: printed lines against data/stage4q_perspective.txt lines 1-40: stored 40 lines | equal 40 of 40 compared
+PASS  stage4q_perspective.py (its corrected velocity), switch off: velocities equal the loader's (T3_ROT unset): largest |velocity difference| 5.8e-14 | marks 1e-12 and 1e-6 deg
+PASS  stage4q_perspective.py (its corrected velocity), switch on: velocities equal the loader's (T3_ROT = 1): largest |velocity difference| 5.8e-14 | marks 1e-12 and 1e-6 deg
+PASS  P81 slope 0.92 and prediction 1.016, switch off: stored 0.923, 1.0162 | reproduced 0.923, 1.0162
+PASS  P68 ratio without the radial-velocity term, switch off: printed 1.086 (stored 1.0863) | reproduced 1.086 (1.0863)
+PASS  P69 perpendicular component, ratio and interval of stage 4Q, switch off: printed 1.151 (1.115-1.197) | reproduced 1.151 (1.115-1.197)
+PASS  stage 4Q ratio with the radial-velocity term and its interval, switch off (the paper's 1.078, 1.052-1.103): stored 1.0784 (1.052-1.103) | reproduced 1.0784 (1.052-1.103)
+PASS  stage 4Q ratio with the radial-velocity term, switch on, against stage 4QB: stage 4QB 1.0600 | here 1.0600
+PASS  stage2c_vtilde_data.py ratio without the radial-velocity term (seed 3), switch off, against the value stage 4Q quotes: quoted 1.086 (1.064-1.110) | reproduced 1.086 (1.064-1.110)
+PASS  ratio without the radial-velocity term, switch on: stage 2C against stage 4Q (two scripts, each with its own corrected line): stage 2C 1.068 | stage 4Q 1.0678
+PASS  stage4j_gamma82.py, switch off: output against data/stage4j_gamma82.txt: stored 43 lines | equal 43 of 43 compared
+PASS  stage 4J, switch off: the edge lines of its two blocks (no cut, S/N > 3) agree: block 1 | block 2
+PASS  band pairs without the radial-velocity term, switch off: stage 4J against stage 7I: stage 4J 11 | stage 7I 11
+PASS  stage 4J, switch on: the edge lines of its two blocks (no cut, S/N > 3) agree: block 1 | block 2
+PASS  band pairs without the radial-velocity term, switch on: stage 4J against stage 7I: stage 4J 8 | stage 7I 8
+PASS  P74 formal-noise reference, switch off: expectations 0.9, 11.6, 0.5; eleven pairs at 3.75e-09 (stage 4J's own print; the paper rounds it to 3.8e-9); at the expectations as printed: nine or more 5e-7, nine or fewer 0.28, two or more 0.090: printed 0.9, 11.6, 0.5, 11 pairs, 3.8e-9, 5e-7, 0.28, 0.090 | reproduced 0.9, 11.6, 0.5, 11 pairs, 3.75e-09, 5e-07, 0.28, 0.090 (at the unrounded expectations: 5.1e-07, 0.275, 0.086)
+PASS  P77 median RUWE of the low-angle continuum at the same velocities (stage 4J), switch off: printed 1.28 | reproduced 1.28
+PASS  stage7l_cookmask.py, switch off: velocities equal the loader's (T3_ROT unset): largest |velocity difference| 2.2e-16 | marks 1e-12 and 1e-6 deg
+PASS  stage7l_cookmask.py, switch on: velocities equal the loader's (T3_ROT = 1): largest |velocity difference| 2.2e-16 | marks 1e-12 and 1e-6 deg
+PASS  stage7l_cookmask.py, switch off: the selection against data/stage7l_cookmask.npy (P82, N = 1194): stored 1194 pairs | reproduced 1194 pairs, same rows True
+PASS  stage7l_step.py (data block), switch off: printed line against data/stage7l_step.txt line 1: stored 1 lines | equal 1 of 1 compared
+PASS  stage7l_step.py, switch off: velocities equal the loader's (T3_ROT unset): largest |velocity difference| 2.2e-16 | marks 1e-12 and 1e-6 deg
+PASS  stage7l_step.py, switch on: velocities equal the loader's (T3_ROT = 1): largest |velocity difference| 2.2e-16 | marks 1e-12 and 1e-6 deg
+PASS  P82 step on the Cookson selection (seed 7, 400 resamples), switch off: printed 0.985 (0.909-1.060), N 795/148 of 1194 | reproduced 0.985 (0.909-1.060), N 795/148 of 1194
+PASS  stage7i_material.py, switch off: velocities equal the loader's (T3_ROT unset): largest |velocity difference| 0.0e+00 | marks 1e-12 and 1e-6 deg
+PASS  stage7i_material.py, switch on: velocities equal the loader's (T3_ROT = 1): largest |velocity difference| 0.0e+00 | marks 1e-12 and 1e-6 deg
+PASS  stage7i_material.py, switch off: output against data/stage7i_material.txt: stored 32 lines | equal 32 of 32 compared
+PASS  P69 perpendicular ratio under the strictest multiplicity cut (1.151 to 1.185; seed 20260725, 1000 resamples), switch off: stored 1.1512 and 1.1852 | reproduced 1.1512 and 1.1852
+PASS  stage8kb_nss.py, switch off (cached pulls): output against data/stage8kb_nss.txt (the four lines that report the fetch left out: the stored run fetched, this one reads the cache): stored 25 lines | equal 21 of 21 compared
+PASS  P77 the nine in the Gaia DR3 tables, switch off: no non-single-star solution, covered 7 of 9, flagged 2 at 34.22 and 44.40 kAU, probability 0.09: printed clean, 7 of 9, 2 at 34.2 and 44.4 kAU, 0.09 | reproduced clean True, 7 of 9, 2 at 34.22 and 44.40 kAU, binomial 0.089 (Poisson 0.095)
+PASS  the pair list against the direct count, switch off (band = rows with census_corr True; overshoot = rows with angle >= 75 and v in [1.67, 2.2)): list (9, 2) | direct count (9, 2)
+PASS  the pair list against the direct count, switch on (band = rows with census_corr True; overshoot = rows with angle >= 75 and v in [1.67, 2.2)): list (8, 2) | direct count (8, 2)
+PASS  P77 columns of the pair list, switch off: median of the larger RUWE 1.12 (nine) and 1.06 (eleven); chance alignment median 7e-4, span 7e-6 to 6e-3, sum 0.018: printed 1.12, 1.06, 7e-4, 7e-6, 6e-3, 0.018 | reproduced 1.12, 1.06, 7e-04, 7e-06, 6e-03, 0.018
+PASS  P77 archive search (stage 8O, stored output), switch off: stars of the band and overshoot pairs with an archive row: printed 3 of 22 | reproduced 3 of 22 (22 searched)
+PASS  probability of nine or more at the stored expectation 4.33 (realization 31), switch off: the stored value lies in the range allowed by the two decimals: stored 3.279e-02 | range 3.269e-02 to 3.310e-02 (at 4.33: 3.289e-02)
+PASS  probability of two or fewer at the stored expectation 3.51 (realization 31), switch off: the stored value lies in the range allowed by the two decimals: stored 3.195e-01 | range 3.181e-01 to 3.199e-01 (at 3.51: 3.190e-01)
+PASS  probability of 39 or more, all separations at the stored expectation 30.62 (realization 31), switch off: the stored value lies in the range allowed by the two decimals: stored 8.105e-02 | range 8.095e-02 to 8.124e-02 (at 30.62: 8.109e-02)
+PASS  probability of 23 or more, all separations at the stored expectation 20.15 (realization 31), switch off: the stored value lies in the range allowed by the two decimals: stored 2.910e-01 | range 2.906e-01 to 2.914e-01 (at 20.15: 2.910e-01)
+PASS  probability of nine or more, companion fraction 0.10 at the stored expectation 2.73 (realization 31), switch off: the stored value lies in the range allowed by the two decimals: stored 2.056e-03 | range 2.034e-03 to 2.084e-03 (at 2.73: 2.059e-03)
+PASS  probability of nine or more, companion fraction 0.35 at the stored expectation 6.65 (realization 31), switch off: the stored value lies in the range allowed by the two decimals: stored 2.265e-01 | range 2.259e-01 to 2.272e-01 (at 6.65: 2.265e-01)
+PASS  probability of nine or more at the stored expectation 4.16 (realization 101), switch off: the stored value lies in the range allowed by the two decimals: stored 2.652e-02 | range 2.634e-02 to 2.669e-02 (at 4.16: 2.652e-02)
+PASS  probability of two or fewer at the stored expectation 3.35 (realization 101), switch off: the stored value lies in the range allowed by the two decimals: stored 3.503e-01 | range 3.485e-01 to 3.505e-01 (at 3.35: 3.495e-01)
+PASS  probability of 39 or more, all separations at the stored expectation 29.31 (realization 101), switch off: the stored value lies in the range allowed by the two decimals: stored 4.964e-02 | range 4.956e-02 to 4.976e-02 (at 29.31: 4.966e-02)
+PASS  probability of 23 or more, all separations at the stored expectation 19.34 (realization 101), switch off: the stored value lies in the range allowed by the two decimals: stored 2.302e-01 | range 2.301e-01 to 2.308e-01 (at 19.34: 2.305e-01)
+PASS  probability of nine or more, companion fraction 0.10 at the stored expectation 3.03 (realization 101), switch off: the stored value lies in the range allowed by the two decimals: stored 4.010e-03 | range 4.010e-03 to 4.095e-03 (at 3.03: 4.052e-03)
+PASS  probability of nine or more, companion fraction 0.35 at the stored expectation 6.60 (realization 101), switch off: the stored value lies in the range allowed by the two decimals: stored 2.200e-01 | range 2.198e-01 to 2.211e-01 (at 6.60: 2.204e-01)
+PASS  stored outputs untouched (SHA-256 before and after, 18 files): changed: none | expected none
+
+2. TABLE (one line per printed number; 'printed' in brackets = stored but not in the paper)
+ID | line | quantity | as printed | reproduced, switch off | corrected | interval or note
+P08 | 11 | band pairs, s >= 6 kAU, angle >= 75 deg | 9 | 9 | 8 | 
+P08 | 11 | probability of that many or more at 4.2-4.3 expected | about 0.03 | 0.027 to 0.033 | 0.061 to 0.073 | rounding of the expectation allows 0.061 to 0.074; expectation as stored (model side, not recomputed here)
+P49 | 153 | Table 3 column 4, quartile 1 (ratio of medians 6-50 over 0.2-2 kAU) | 1.1216 | 1.1216 | 1.0917 | 
+P49 | 154 | Table 3 column 4, quartile 2 (ratio of medians 6-50 over 0.2-2 kAU) | 1.0355 | 1.0355 | 1.0325 | 
+P49 | 155 | Table 3 column 4, quartile 3 (ratio of medians 6-50 over 0.2-2 kAU) | 1.0700 | 1.0700 | 1.0431 | 
+P49 | 156 | Table 3 column 4, quartile 4 (ratio of medians 6-50 over 0.2-2 kAU) | 1.1498 | 1.1498 | 1.1403 | 
+P50 | 158 | worst over cleanest quartile, wide medians | 1.155 | 1.155 | 1.174 | 
+P50 | 158 | worst over cleanest quartile, narrow medians | 1.126 | 1.126 | 1.124 | 
+P50 | 158 | B(Q1) | 1.122 | 1.1216 | 1.0917 | 
+P50 | 158 | D = B(Q4) - B(Q1 to Q3) | +0.077 | +0.0770 | +0.0792 | bootstrap 5/50/95%: -0.0428/+0.0669/+0.1869 -> -0.0494/+0.0613/+0.1735
+P50 | 158 | bootstrap probability of D <= 0 (seed 71, 2000) | 0.15 | 0.1530 | 0.1960 | stage 9E class: GRAY-CARRIED -> GRAY-CARRIED
+P50 | 158 | ratio 6-50 over 0.2-2 kAU, all quartiles (stage 9E) | (1.0779, not in the paper) | 1.0779 | 1.0600 | 
+P68 | 192 | ratio 6-30 over 0.2-2 kAU without the radial-velocity term (stage 4Q) | 1.086 | 1.0863 | 1.0678 | interval of stage 4Q's draw: 1.061-1.110 -> 1.040-1.090
+P68 | 192 | the same, stage 2C (seed 3) | 1.086 | 1.086 | 1.068 | 1.064-1.110 -> 1.042-1.094
+P69 | 192 | perpendicular component, ratio 6-30 over 0.2-2 kAU (stage 4Q) | 1.151 | 1.151 | 1.130 | 1.115-1.197 -> 1.086-1.180 (stage 4Q's draw; stage 4QB printed 1.0836-1.1808 with its own)
+P69 | 192 | perpendicular ratio, strictest multiplicity cut (stage 7I-MATERIAL) | 1.185 | 1.1852 | 1.1658 | 16/50/84%: 1.1188, 1.1885, 1.2651 -> 1.1123, 1.1680, 1.2436; all pairs in the same script 1.1512 -> 1.1296
+P69 | 192 | ratio with the radial-velocity term, strictest cut (same script) | (1.0992, not in the paper) | 1.0992 | 1.0823 | 16/50/84%: 1.0646, 1.1019, 1.1335 -> 1.0522, 1.0862, 1.1144
+P73 | 214 | band pairs [1.414, 1.67) | nine | 9 | 8 | 
+P73 | 214 | overshoot pairs [1.67, 2.2) | two | 2 | 2 | 
+P73 | 214 | pairs beyond 2.2 | none | 0 | 0 | 
+P74 | 216 | formal noise, Newtonian edge: pairs leaked into the band | about 0.9 | 0.9 | 1.0 | unrounded 0.907 -> 0.981; median noise 0.0442 -> 0.0439
+P74 | 216 | probability of the band count or more at that expectation (as printed, one decimal) | 5e-7 (nine) | 5e-07 (9) | 1e-05 (8) | at the unrounded expectation: 5.1e-07 -> 9.0e-06
+P74 | 216 | band pairs without the radial-velocity term (stage 4J) | eleven | 11 | 8 | counts in [1.2,1.414) [1.414,1.67) [1.67,2.2) [2.2,3) [3,6): (11, 11, 1, 0, 0) -> (12, 8, 1, 0, 0)
+P74 | 216 | probability of that count or more (stage 4J's own print, unrounded expectation) | 3.8e-9 | 3.75e-09 | 8.97e-06 | the paper's 3.8e-9 is 3.75e-09 rounded once more
+P74 | 216 | formal noise, boosted edge 1.65: expected in the band | 11.6 | 11.6 | 12.7 | unrounded 11.646 -> 12.713
+P74 | 216 | the same, expected beyond the band | 0.5 | 0.5 | 0.5 | unrounded 0.484 -> 0.521
+P74 | 216 | probability of the band count or fewer at the boosted expectation (as printed, one decimal) | 0.28 (nine) | 0.28 (9) | 0.11 (8) | at the unrounded expectation: 0.275 -> 0.114
+P74 | 216 | probability of the overshoot count or more at the boosted expectation (as printed, one decimal) | 0.090 (two) | 0.090 (2) | 0.090 (2) | at the unrounded expectation: 0.086 -> 0.097
+P75 | 218 | band pairs against 4.2-4.3 expected | nine | 9 | 8 | 
+P75 | 218 | probability of that many or more | 0.027-0.033 | 0.027 to 0.033 | 0.061 to 0.073 | rounding allows 0.061 to 0.074; expectation as stored (model side, not recomputed here)
+P75 | 218 | overshoot pairs against 3.4-3.5 expected | two | 2 | 2 | 
+P75 | 218 | probability of that many or fewer | 0.320-0.350 | 0.32 to 0.35 | 0.32 to 0.35 | rounding allows 0.32 to 0.35; expectation as stored (model side, not recomputed here)
+P75 | 218 | band pairs at 20-50 kAU against about 0.7 expected | three | 3 | 0 | per bin (band, overshoot): [(19, 14), (11, 7), (6, 1), (3, 1)] -> [(19, 14), (10, 7), (8, 1), (0, 1)]
+P75 | 218 | probability of that many or more at 20-50 kAU | (not printed) | 0.031 to 0.039 | 1 to 1 | rounding allows 1 to 1; expectation as stored (model side, not recomputed here)
+P75 | 218 | probability of that many or fewer at 20-50 kAU | (not printed) | 0.99 to 1 | 0.48 to 0.51 | rounding allows 0.47 to 0.51; expectation as stored (model side, not recomputed here)
+P75 | 218 | band pairs at 6-20 kAU against 3.5-3.6 expected (stored) | (six, not printed) | 6 | 8 | 
+P75 | 218 | probability of that many or more at 6-20 kAU | (not printed) | 0.14 to 0.15 | 0.026 to 0.03 | rounding allows 0.026 to 0.03; expectation as stored (model side, not recomputed here)
+P75 | 218 | probability of the band count or more, companion fraction 0.10 (2.7-3.0 expected) | 2e-3 to 4e-3 | 0.0021 to 0.0041 | 0.007 to 0.013 | rounding allows 0.007 to 0.013; expectation as stored (model side, not recomputed here)
+P75 | 218 | the same, companion fraction 0.35 (6.6-6.7 expected) | 0.220-0.227 | 0.22 to 0.23 | 0.34 to 0.35 | rounding allows 0.34 to 0.35; expectation as stored (model side, not recomputed here)
+P76 | 220 | band pairs at all separations | 39 | 39 | 37 | 
+P76 | 220 | overshoot pairs at all separations | 23 | 23 | 23 | 
+P76 | 220 | probability of the band count or more at 29.3-30.6 expected | (0.050-0.081, stored) | 0.05 to 0.081 | 0.095 to 0.14 | rounding allows 0.095 to 0.14; expectation as stored (model side, not recomputed here)
+P76 | 220 | probability of the overshoot count or more at 19.3-20.1 expected | (0.23-0.29, stored) | 0.23 to 0.29 | 0.23 to 0.29 | rounding allows 0.23 to 0.29; expectation as stored (model side, not recomputed here)
+P77 | 222 | band pairs with no orbital, acceleration or trend solution in Gaia DR3 | all nine | 9 of 9 | 8 of 8 | 
+P77 | 222 | band pairs with radial-velocity or astrometric coverage | seven of nine | 7 of 9 | 6 of 8 | 
+P77 | 222 | covered pairs with a radial-velocity variability flag (separations, kAU) | two (34.2, 44.4) | 2 (34.22, 44.40) | 0 () | 
+P77 | 222 | probability of that many flagged among the covered at the wide-pair rate 106/1437 | about 0.09 | 0.089 | no pair flagged | binomial tail; as a Poisson tail 0.095 with the switch off; no script printed the paper's value
+P77 | 222 | stars of the band and overshoot pairs with an archive row (stage 8O) | three of twenty-two | 3 of 22 | 4 of 18 searched; 20 stars in all | stars never searched: 2; band pairs with the quiet decade-baseline read: 1 -> 1 star(s)
+P77 | 222 | median of the larger RUWE, band pairs | 1.12 | 1.12 | 1.09 | 
+P77 | 222 | the same, band pairs without the radial-velocity term | 1.06 | 1.06 | 1.09 | pairs: 11 -> 8
+P77 | 222 | the same, low-angle pairs at v 1.35-2.05 (stage 4J) | 1.28 | 1.28 | 1.15 | pairs: 25 -> 17
+P77 | 222 | chance alignment of the band pairs: median | 7e-4 | 7e-04 | 8e-04 | 
+P77 | 222 | chance alignment: smallest to largest | 7e-6 to 6e-3 | 7e-06 to 6e-03 | 1e-05 to 6e-03 | 
+P77 | 222 | chance alignment: sum over the band pairs | 0.018 | 0.018 | 0.014 | 
+P77 | 222 | low-angle pairs (angle < 30 deg) in [1.2,1.414) [1.414,1.67) [1.67,2.2) [2.2,3) [3,6) | runs past 3 | (17, 14, 9, 4, 1) | (17, 11, 4, 7, 1) | 
+P78 | 224 | rows of the released list | (23) | 23 | 21 | data/ceiling_pairs.csv -> data/ceiling_pairs_rot.csv
+P78 | 224 | band pairs without the radial-velocity term (no cut, S/N > 3) | eleven | 11, 11 | 8, 8 | 
+P78 | 224 | band pairs with it (stage 7I) | nine | 9 | 8 | 
+P78 | 224 | formal-noise leakage probability across the conventions | 3.8e-9 (eleven) to 5e-7 (nine) | 3.75e-09 (11) to 5e-07 (9) | 8.97e-06 (8) to 1e-05 (8) | first value: stage 4J's own print (unrounded expectation); second: at the expectation as printed, one decimal
+P79 | 226-230 | Figure 5, observed (band, overshoot) of the figure script | (9, 2) | (9, 2) | (8, 2) | its gate G-F2 asks for 9 and 2 and fails after the correction by construction
+P81 | 240 | slope of the widening rate on the predicted radial-velocity term, s > 6 kAU | 0.92 | 0.923 | 0.896 | 0.795-1.082 -> 0.766-1.072
+P81 | 240 | Newton plus perspective, predicted ratio | 1.016 | 1.0162 | 1.0157 | 
+P81 | 240 | observed ratio without the radial-velocity term | 1.086 | 1.0863 | 1.0678 | 
+P81 | 240 | ratio with the radial-velocity term (on record, stage 4QB) | 1.078 | 1.0784 | 1.0600 | stage 4Q's draw: 1.052-1.103 -> 1.037-1.083; stage 4QB's draw: 1.0600 (1.0368-1.0844)
+P82 | 244 | pairs of the Cookson proxy selection | 1194 | 1194 | 1194 | 
+P82 | 244 | step of the median velocity on that selection | 0.985 | 0.985 | 0.996 | 0.909-1.060 -> 0.904-1.055
+P82 | 244 | pairs in the two ranges of the step (inner/outer) | (795/148) | 795/148 | 795/148 | 
+P84 | 254-258 | Figure 6, anchor ratio of the figure script | 1.078 | 1.0784 | 1.0600 | its own draw (seed 11, 2000): [1.051, 1.102] -> [1.038, 1.082]; its gate G-F1 (within 0.002 of 1.0779) fails after the correction by construction
+P84 | 254-258 | Figure 6, the Cookson step it draws | 0.985 | 0.985 | 0.996 | 0.909-1.060 -> 0.904-1.055
+
+3. MEMBERSHIP OF THE CENSUS
+Velocity v = normalized relative velocity, angle = between velocity and separation; before -> after the turn is removed. Classes at s >= 6 kAU: angle<75; below [.., 1.414); band [1.414, 1.67); overshoot [1.67, 2.2); beyond. turn/scale = size of the removed term over the pair's velocity scale.
+
+A. Convention of the paper (radial-velocity term removed), s >= 6 kAU, angle >= 75 deg
+   band 9 -> 8; overshoot 2 -> 2; beyond 2.2: 0 -> 0
+   stay in the band: 6
+  4216240481043847552 4216240584123073664  s   6.56 kAU  v 1.6075 -> 1.6076  angle 80.06 -> 80.07 deg  band -> band  turn/scale 0.000
+  2766840648166985728 2766864184587766400  s   8.82 kAU  v 1.5902 -> 1.5893  angle 76.19 -> 76.17 deg  band -> band  turn/scale 0.001
+  620743651832022656 620743656127286528  s   7.26 kAU  v 1.5476 -> 1.5465  angle 82.66 -> 82.52 deg  band -> band  turn/scale 0.004
+  5161969258595542528 5163469610930944768  s   9.83 kAU  v 1.5410 -> 1.5423  angle 81.59 -> 81.91 deg  band -> band  turn/scale 0.009
+  3213116023990320000 3213110152770628224  s   8.39 kAU  v 1.5304 -> 1.5300  angle 81.52 -> 81.53 deg  band -> band  turn/scale 0.000
+  4885245477787379200 4885245099830257920  s  19.66 kAU  v 1.5184 -> 1.5266  angle 87.42 -> 86.54 deg  band -> band  turn/scale 0.025
+   leave the band: 3
+  6433194293044757888 6433194159906020096  s  34.22 kAU  v 1.6009 -> 1.4319  angle 89.84 -> 67.65 deg  band -> angle<75  turn/scale 0.615
+  6221677259776777984 6269715266391844992  s  39.55 kAU  v 1.5921 -> 1.2892  angle 75.07 -> 50.39 deg  band -> angle<75  turn/scale 0.683
+  5006565006679943040 5006560505554219648  s  44.40 kAU  v 1.4904 -> 1.5342  angle 80.89 -> 62.63 deg  band -> angle<75  turn/scale 0.482
+   enter the band: 2
+  385375870598159744 385355362131635200  s  18.81 kAU  v 1.6871 -> 1.6306  angle 75.78 -> 77.90 deg  overshoot -> band  turn/scale 0.083
+  4325962979765837312 4325963117204360192  s   9.07 kAU  v 1.4105 -> 1.4146  angle 85.80 -> 85.89 deg  below -> band  turn/scale 0.005
+   stay in the overshoot region: 1
+  3437767763039822336 3437768175356669568  s  23.06 kAU  v 1.6746 -> 1.6712  angle 77.95 -> 77.90 deg  overshoot -> overshoot  turn/scale 0.004
+   leave the overshoot region: 1
+  385375870598159744 385355362131635200  s  18.81 kAU  v 1.6871 -> 1.6306  angle 75.78 -> 77.90 deg  overshoot -> band  turn/scale 0.083
+   enter the overshoot region: 1
+  1149610570154926464 1149611738386037248  s  15.01 kAU  v 1.8730 -> 2.1514  angle 28.31 -> 84.20 deg  angle<75 -> overshoot  turn/scale 2.247
+
+B. Convention without the radial-velocity term, s >= 6 kAU, angle >= 75 deg (the paper's eleven)
+   band 11 -> 8; overshoot 1 -> 1
+   leave the band: 4
+  6433194293044757888 6433194159906020096  s  34.22 kAU  v 1.6080 -> 1.3831  angle 84.64 -> 73.23 deg  band -> angle<75  turn/scale 0.615
+  6221677259776777984 6269715266391844992  s  39.55 kAU  v 1.5807 -> 1.2598  angle 76.71 -> 52.03 deg  band -> angle<75  turn/scale 0.683
+  5006565006679943040 5006560505554219648  s  44.40 kAU  v 1.5102 -> 1.5844  angle 77.02 -> 59.31 deg  band -> angle<75  turn/scale 0.482
+  6780097946848159872 6780098256085807232  s  19.47 kAU  v 1.4141 -> 1.2902  angle 77.69 -> 78.87 deg  band -> below  turn/scale 0.127
+   enter the band: 1
+  385375870598159744 385355362131635200  s  18.81 kAU  v 1.6889 -> 1.6321  angle 75.54 -> 77.65 deg  overshoot -> band  turn/scale 0.083
+
+C. Per separation bin, convention of the paper, angle >= 75 deg (band, overshoot) before -> after, with pairs leaving and entering either region
+    0.2-2   kAU: (19, 14) -> (19, 14); left 0, entered 0
+      2-6   kAU: (11, 7) -> (10, 7); left 2, entered 1
+      6-20  kAU: (6, 1) -> (8, 1); left 0, entered 2
+     20-50  kAU: (3, 1) -> (0, 1); left 3, entered 0
+
+D. The released list (rule of stage 7I: s >= 6 kAU and either angle >= 75 with v in [1.20, 2.6) without the radial-velocity term, or angle >= 75 with v in [1.414, 2.6) with it): 23 rows in data/ceiling_pairs.csv -> 21 rows in data/ceiling_pairs_rot.csv
+   rows that leave the list: 4
+  6433194293044757888 6433194159906020096  s  34.22 kAU  v 1.6009 -> 1.4319  angle 89.84 -> 67.65 deg  band -> angle<75  turn/scale 0.615  | without the radial-velocity term: v 1.6080 -> 1.3831, angle 84.64 -> 73.23
+  6221677259776777984 6269715266391844992  s  39.55 kAU  v 1.5921 -> 1.2892  angle 75.07 -> 50.39 deg  band -> angle<75  turn/scale 0.683  | without the radial-velocity term: v 1.5807 -> 1.2598, angle 76.71 -> 52.03
+  5006565006679943040 5006560505554219648  s  44.40 kAU  v 1.4904 -> 1.5342  angle 80.89 -> 62.63 deg  band -> angle<75  turn/scale 0.482  | without the radial-velocity term: v 1.5102 -> 1.5844, angle 77.02 -> 59.31
+  4711108914988727808 4711108949348465152  s  12.42 kAU  v 1.2138 -> 1.1547  angle 78.62 -> 81.17 deg  below -> below  turn/scale 0.079  | without the radial-velocity term: v 1.2170 -> 1.1573, angle 77.89 -> 80.40
+   rows that enter the list: 2
+  1149610570154926464 1149611738386037248  s  15.01 kAU  v 1.8730 -> 2.1514  angle 28.31 -> 84.20 deg  angle<75 -> overshoot  turn/scale 2.247  | without the radial-velocity term: v 1.7532 -> 2.1696, angle 30.44 -> 80.58
+  5386566842404336000 5386565639813414144  s  13.40 kAU  v 1.0897 -> 1.2866  angle 77.61 -> 85.74 deg  below -> below  turn/scale 0.259  | without the radial-velocity term: v 1.0711 -> 1.2831, angle 83.52 -> 89.22
+   rows that stay with a changed label (band_raw, band_corr, census_raw_sn3, census_corr): 3
+  385375870598159744 385355362131635200  s 18.81 kAU  (above, above, False, False) -> (band, band, True, True)
+  6780097946848159872 6780098256085807232  s 19.47 kAU  (band, below, True, False) -> (below, below, False, False)
+  4325962979765837312 4325963117204360192  s 9.07 kAU  (below, below, False, False) -> (below, band, False, True)
+
+E. The band pairs after the correction in the cached Gaia DR3 pulls of stage 8K-b (per pair)
+  s =  18.81 kAU: ruwe = (1.47, 1.05), nss = (0, 0), orb/acc/trend = (0,0,0), rv_cov = (True, False), rv_var = (False, False) -> COVERED
+  s =   6.56 kAU: ruwe = (1.48, 1.16), nss = (0, 0), orb/acc/trend = (0,0,0), rv_cov = (False, False), rv_var = (False, False) -> COVERED
+  s =   8.82 kAU: ruwe = (0.89, 1.01), nss = (0, 0), orb/acc/trend = (0,0,0), rv_cov = (False, False), rv_var = (False, False) -> uncovered
+  s =   7.26 kAU: ruwe = (1.04, 1.05), nss = (0, 0), orb/acc/trend = (0,0,0), rv_cov = (False, False), rv_var = (False, False) -> uncovered
+  s =   9.83 kAU: ruwe = (1.07, 1.12), nss = (0, 0), orb/acc/trend = (0,0,0), rv_cov = (True, False), rv_var = (False, False) -> COVERED
+  s =   8.39 kAU: ruwe = (1.05, 1.24), nss = (0, 0), orb/acc/trend = (0,0,0), rv_cov = (True, True), rv_var = (False, False) -> COVERED
+  s =  19.66 kAU: ruwe = (0.96, 0.91), nss = (0, 0), orb/acc/trend = (0,0,0), rv_cov = (True, True), rv_var = (False, False) -> COVERED
+  s =   9.07 kAU: ruwe = (0.88, 1.03), nss = (0, 0), orb/acc/trend = (0,0,0), rv_cov = (True, False), rv_var = (False, False) -> COVERED
+
+4. INFORMATION
+Stage 4J run on the pipeline velocity itself (radial-velocity term removed, turn removed), so that the density below the edge, the noise and the counts share one convention (information; the paper's reference takes the expectation from the convention without the radial-velocity term):
+  counts [1.2,1.414) [1.414,1.67) [1.67,2.2) [2.2,3) [3,6): (11, 8, 2, 0, 0); Newtonian edge expects 0.895 in the band, probability of 8 or more 4.6e-06; boosted edge expects 11.657 and 0.473 beyond, probability of 8 or fewer 0.18, of 2 or more beyond 0.082
+Band pairs of the list with no catalogue radial velocity (systemic value 0.00): 2 of 9 -> 2 of 8. The column n_rv of the list reads 2 for every row in both files: missing values are stored as 1e20 and pass the script's test (known since stage 4QB).
+Overshoot pairs after the correction (ids, s, v, angle, RUWE of the two stars): 1149610570154926464 1149611738386037248 s 15.01 kAU v 2.1514 angle 84.20 RUWE 0.966, 4.559; 3437767763039822336 3437768175356669568 s 23.06 kAU v 1.6712 angle 77.90 RUWE 1.026, 1.008
+Label columns of the list: band_corr is set by the velocity alone, with no cut on the angle. Rows labelled band or above whose angle is below 75 deg: 0 -> 0. The older scripts that count by the label (the gates of stage 11G and of the figure script, the targets of stage 8O) read (band, overshoot) = (9, 2) -> (8, 2) from the list; the census itself is the column census_corr.
+Cookson proxy selection after the correction: the same rows as data/stage7l_cookmask.npy: True (its only cut on the velocity, v < 2.5, removes no pair before or after).
+Cookson proxy selection: of its 1194 -> 1194 pairs, 589 -> 589 have the fill value 1e20 in BOTH radial-velocity columns (they pass 'both finite' and 'difference < 10 km/s' for that reason) and 605 -> 605 have two catalogue radial velocities. On the pairs with two radial velocities alone the step is 0.970 (N 430/69) -> 1.012 (N 430/69), point values, no interval drawn. The selection itself is not changed here.
+Cookson proxy selection, cut by cut (before | after): + d < 130 pc                 -> 9609 | 9609; + plx S/N > 40 both          -> 9609 | 9609; + RUWE < 1.25 both           -> 7097 | 7097; + both RVs finite            -> 7097 | 7097; + |dRV| < 10 km/s            -> 3674 | 3674; + s in 1-30 kAU              -> 1567 | 1567; + sig_vt < 0.1               -> 1525 | 1525; + vt_corr < 2.5              -> 1525 | 1525; + 0.5 < BP-RP < 3.5 both     -> 1473 | 1473; + no overluminous (3J)       -> 1194 | 1194
+Stage 4Q component table (anchor median, wide median, ratio, interval), before -> after: vt 0.5550 0.6029 1.086 1.061 1.110 -> 0.5552 0.5928 1.068 1.040 1.090; vt_perp 0.2979 0.3430 1.151 1.115 1.197 -> 0.2980 0.3366 1.130 1.086 1.180; vt_rad 0.3320 0.3491 1.052 1.008 1.088 -> 0.3322 0.3454 1.040 0.996 1.075
+Stage 7I-MATERIAL, all rows (ratio, 16/50/84%), before -> after: baseline (14071) raw 1.0863 [1.0623, 1.0845, 1.1072] -> 1.0678 [1.0393, 1.0663, 1.0913]; baseline (14071) corr 1.0784 [1.0497, 1.0777, 1.0998] -> 1.0600 [1.0379, 1.0601, 1.0799]; baseline (14071) perp 1.1512 [1.1029, 1.1464, 1.1859] -> 1.1296 [1.0743, 1.1267, 1.1695]; RUWE<1.2 both raw 1.0873 [1.0548, 1.0840, 1.1229] -> 1.0651 [1.0428, 1.0640, 1.1059]; RUWE<1.2 both corr 1.0841 [1.0468, 1.0817, 1.1133] -> 1.0682 [1.0440, 1.0674, 1.0957]; RUWE<1.2 both perp 1.1358 [1.0632, 1.1276, 1.1871] -> 1.1070 [1.0593, 1.1072, 1.1721]; overluminous-free raw 1.0985 [1.0643, 1.0954, 1.1217] -> 1.0781 [1.0412, 1.0747, 1.1033]; overluminous-free corr 1.0840 [1.0599, 1.0865, 1.1114] -> 1.0700 [1.0397, 1.0684, 1.0921]; overluminous-free perp 1.1932 [1.1319, 1.1887, 1.2361] -> 1.1644 [1.0961, 1.1597, 1.2158]; strict (RUWE+overlum) raw 1.1031 [1.0706, 1.1056, 1.1419] -> 1.0800 [1.0559, 1.0852, 1.1208]; strict (RUWE+overlum) corr 1.0992 [1.0646, 1.1019, 1.1335] -> 1.0823 [1.0522, 1.0862, 1.1144]; strict (RUWE+overlum) perp 1.1852 [1.1188, 1.1885, 1.2651] -> 1.1658 [1.1123, 1.1680, 1.2436]
+Stage 9E after the correction, its own lines: [all] B = 1.0600 (wide med 0.5884 / narrow med 0.5551) / [Q1] B = 1.0917 (wide med 0.5889 / narrow med 0.5394) / [Q2] B = 1.0325 (wide med 0.5524 / narrow med 0.5350) / [Q3] B = 1.0431 (wide med 0.5554 / narrow med 0.5325) / [Q4] B = 1.1403 (wide med 0.6914 / narrow med 0.6064) / [Q123] B = 1.0611; [Q4] B = 1.1403; D = B(Q4)-B(Q123) = +0.0792 / bootstrap x2000: D pct 5/50/95 = -0.0494/+0.0613/+0.1735; P(D <= 0) = 0.1960; P(sign flip) = 0.1960
+Stage 11G data side after the correction, its own lines (its gate G24-2 asks for 9 and 2; the list it read here is data/ceiling_pairs_rot.csv, whatever its line says): S4 DATA SIDE (paper1_figures loader, perspective-corrected; gamma >= 75): / bin  0.2-2   kAU: band  19  overshoot  14 / bin    2-6   kAU: band  10  overshoot   7 / bin    6-20  kAU: band   8  overshoot   1 / bin   20-50  kAU: band   0  overshoot   1 / s >= 6 kAU (census range): band 8, overshoot 2   | all separations: band 37, overshoot 23 / ceiling_pairs.csv: band rows 8, overshoot rows 2, minimum s 6.12 kAU / G24-2 DATA: FAIL
+
+5. NOT REPRODUCED EXACTLY, OR NOT DONE HERE
+- Model expectations of Section 8 (4.2-4.3 band and 3.4-3.5 overshoot pairs, about 0.7 at 20-50 kAU, 2.7-3.0 and 6.6-6.7 on the companion ladder, 29.3-30.6 and 19.3-20.1 at all separations, the boosted cells): model side, GPU (calcs/stage11g_censusmatched.py, 28 min). Not recomputed. The probabilities in the table set the new counts against the STORED expectations, which are printed to two decimals; with the switch off the stored probabilities are reproduced only within the range that this rounding allows (checks above), not to every printed digit. Final values belong to the stage that re-evaluates the model side.
+- P77, archive search of the component stars (stage 8O): a network stage. Read here from its stored output for the stars searched in 2026; stars of pairs that enter the band or the overshoot region were never searched (count in the table).
+- P77, the probability 'about 0.09' of two flagged pairs among seven covered: no script printed it (lab notebook, by hand, 'P ~ 0.09'). Reproduced here as a binomial tail at the wide-pair rate (0.089) and as a Poisson tail (0.095).
+- P74, the probabilities 5e-7, 0.28 and 0.090: no stored output prints them. They are reproduced as Poisson tails, at the counts of the paper's convention, of stage 4J's expectations (convention without the radial-velocity term) ROUNDED to one decimal as stage 4J prints them (0.9, 11.6, 0.5), computed with stage 4J's own functions. At the unrounded expectations (0.907, 11.646, 0.484) the same tails are 5.1e-07, 0.275 and 0.086, so 0.28 and 0.090 are not reproduced to their printed digits that way. The paper's 3.8e-9 is stage 4J's printed 3.75e-09 rounded once more (to one decimal the unrounded value prints as 3.7e-09). The table gives both recipes.
+- P81, 'the fitted amplitudes by less than 0.03' (calcs/stage4r_corrected_refit.py) and P82, the fit of the removed pairs and the model steps (1.08, 1.01): GPU, not done here.
+- P79 and P84: the figures themselves are not rebuilt here; the table gives the numbers their data side would draw.
+- The sky values of the withdrawn narrow-bin meter (P21, P26): their route is a GPU refit; not R3, not done here.
+
+checks PASS (76 of 76)

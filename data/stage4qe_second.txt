@@ -1,0 +1,153 @@
+STAGE 4QE, SECOND DERIVATION of the turn of the east/north axes between the two stars of a pair
+=== PART A: the numbers of this script (written before any record of the other derivation was opened)
+sample from the shared loader (T3_ROT unset): 14071 pairs
+-- switch-off point (the paper's lines; must reproduce the loader and the paper)
+own uncorrected velocities against the loader's (T3_ROT unset): max|d v| = 0.00e+00, max|d angle| = 0.00e+00 deg; separations, masses and RUWE bit-equal
+own uncorrected histograms equal the loader's data histograms in every cell
+-- the turn: identities of this script's code
+transport to the midpoint (3-d vectors) against the closed form in the basis of star 1: max|d v| = 2.99e-13, max|d angle| = 5.55e-09 deg
+turn angle |chi| [arcsec]: median 3.59, 90% 35.4, max 2902; separation on the sky [arcsec]: median 9.6, max 2152
+change of the scaled speed by the correction (on minus off): median -0.0000, |.| 50/90/99/100% = 2.341e-04 / 6.341e-03 / 9.998e-02 / 1.412e+00
+   0.2-2 kAU (9950 pairs): median change -0.0000, median |change| 0.0001
+   2-6 kAU (2684 pairs): median change +0.0000, median |change| 0.0013
+   6-20 kAU (1223 pairs): median change -0.0001, median |change| 0.0058
+   20-50 kAU (214 pairs): median change -0.0009, median |change| 0.0275
+second-order sensitivity (other common bases, against the midpoint transport), |d v| 50/90/99/99.9/100%:
+   orthographic drop on the midpoint plane: 4.908e-11 / 2.604e-09 / 6.281e-08 / 3.760e-07 / 3.387e-05; max|d angle| = 4.84e-04 deg
+   exact turn into the basis of star 1, flat separation direction: 5.970e-10 / 1.992e-07 / 1.236e-05 / 1.155e-04 / 2.572e-03; max|d angle| = 1.06e+00 deg
+   first-order turn into the basis of star 1, flat separation direction: 6.578e-10 / 2.005e-07 / 1.236e-05 / 1.155e-04 / 2.581e-03; max|d angle| = 1.06e+00 deg
+   half turns to the middle, flat separation direction: 8.042e-15 / 6.187e-12 / 1.461e-09 / 2.518e-08 / 1.312e-06; max|d angle| = 5.20e-04 deg
+   exact turn into the basis of star 2, flat separation direction: 5.970e-10 / 1.992e-07 / 1.236e-05 / 1.155e-04 / 2.774e-03; max|d angle| = 1.06e+00 deg
+-- WITHOUT the correction (components differenced directly)
+[off] (2) P67 ratio of medians, 6-30 kAU (1361 pairs) over 0.2-2 kAU (9950 pairs) = 1.0784
+[off]     bootstrap of this script (default_rng(20261214), 10000 draws, arms independent): 68% [1.0502, 1.1010], 95% [1.0249, 1.1267]
+[off]     the figure's draw (default_rng(11), 2000 draws): 68% [1.051, 1.102]
+[off]     wide arm 6-50 kAU (1437 pairs): 1.0779
+[off] (3) P73 census (s >= 6 kAU, angle >= 75 deg): band [1.414, 1.67) = 9, overshoot [1.67, 2.2) = 2, beyond 2.2 = 0; column holds 262 pairs
+[off]     band      5006565006679943040 5006560505554219648  s =  44.40 kAU  v = 1.4904  angle = 80.89
+[off]     band      4885245477787379200 4885245099830257920  s =  19.66 kAU  v = 1.5184  angle = 87.42
+[off]     band      3213116023990320000 3213110152770628224  s =   8.39 kAU  v = 1.5304  angle = 81.52
+[off]     band      5161969258595542528 5163469610930944768  s =   9.83 kAU  v = 1.5410  angle = 81.59
+[off]     band      620743651832022656 620743656127286528  s =   7.26 kAU  v = 1.5476  angle = 82.66
+[off]     band      2766840648166985728 2766864184587766400  s =   8.82 kAU  v = 1.5902  angle = 76.19
+[off]     band      6221677259776777984 6269715266391844992  s =  39.55 kAU  v = 1.5921  angle = 75.07
+[off]     band      6433194293044757888 6433194159906020096  s =  34.22 kAU  v = 1.6009  angle = 89.84
+[off]     band      4216240481043847552 4216240584123073664  s =   6.56 kAU  v = 1.6075  angle = 80.06
+[off]     overshoot 3437767763039822336 3437768175356669568  s =  23.06 kAU  v = 1.6746  angle = 77.95
+[off]     overshoot 385375870598159744 385355362131635200  s =  18.81 kAU  v = 1.6871  angle = 75.78
+[off] (4) P49 quartile edges of the pair maximum of RUWE = 1.051/1.118/1.231
+[off]     Q1: wide arm 6-50 kAU 1.1216 (wide 480, narrow 2203); wide arm 6-30 kAU 1.1369 (wide 453)
+[off]     Q2: wide arm 6-50 kAU 1.0355 (wide 409, narrow 2372); wide arm 6-30 kAU 1.0359 (wide 387)
+[off]     Q3: wide arm 6-50 kAU 1.0700 (wide 281, narrow 2635); wide arm 6-30 kAU 1.0622 (wide 270)
+[off]     Q4: wide arm 6-50 kAU 1.1498 (wide 267, narrow 2740); wide arm 6-30 kAU 1.1307 (wide 251)
+[off]     Q1-Q3 together 1.0728; D = B(Q4) - B(Q1-Q3) = +0.0770
+-- WITH the correction (this script's code)
+[on ] (2) P67 ratio of medians, 6-30 kAU (1361 pairs) over 0.2-2 kAU (9950 pairs) = 1.0600
+[on ]     bootstrap of this script (default_rng(20261214), 10000 draws, arms independent): 68% [1.0367, 1.0811], 95% [1.0107, 1.1080]
+[on ]     the figure's draw (default_rng(11), 2000 draws): 68% [1.038, 1.082]
+[on ]     wide arm 6-50 kAU (1437 pairs): 1.0600
+[on ] (3) P73 census (s >= 6 kAU, angle >= 75 deg): band [1.414, 1.67) = 8, overshoot [1.67, 2.2) = 2, beyond 2.2 = 0; column holds 267 pairs
+[on ]     band      4325962979765837312 4325963117204360192  s =   9.07 kAU  v = 1.4146  angle = 85.89
+[on ]     band      4885245477787379200 4885245099830257920  s =  19.66 kAU  v = 1.5266  angle = 86.54
+[on ]     band      3213116023990320000 3213110152770628224  s =   8.39 kAU  v = 1.5300  angle = 81.53
+[on ]     band      5161969258595542528 5163469610930944768  s =   9.83 kAU  v = 1.5423  angle = 81.91
+[on ]     band      620743651832022656 620743656127286528  s =   7.26 kAU  v = 1.5465  angle = 82.52
+[on ]     band      2766840648166985728 2766864184587766400  s =   8.82 kAU  v = 1.5893  angle = 76.17
+[on ]     band      4216240481043847552 4216240584123073664  s =   6.56 kAU  v = 1.6076  angle = 80.07
+[on ]     band      385375870598159744 385355362131635200  s =  18.81 kAU  v = 1.6306  angle = 77.90
+[on ]     overshoot 3437767763039822336 3437768175356669568  s =  23.06 kAU  v = 1.6712  angle = 77.90
+[on ]     overshoot 1149610570154926464 1149611738386037248  s =  15.01 kAU  v = 2.1515  angle = 84.20
+[on ] (4) P49 quartile edges of the pair maximum of RUWE = 1.051/1.118/1.231
+[on ]     Q1: wide arm 6-50 kAU 1.0917 (wide 480, narrow 2203); wide arm 6-30 kAU 1.0956 (wide 453)
+[on ]     Q2: wide arm 6-50 kAU 1.0325 (wide 409, narrow 2372); wide arm 6-30 kAU 1.0358 (wide 387)
+[on ]     Q3: wide arm 6-50 kAU 1.0431 (wide 281, narrow 2635); wide arm 6-30 kAU 1.0518 (wide 270)
+[on ]     Q4: wide arm 6-50 kAU 1.1403 (wide 267, narrow 2740); wide arm 6-30 kAU 1.1054 (wide 251)
+[on ]     Q1-Q3 together 1.0611; D = B(Q4) - B(Q1-Q3) = +0.0792
+-- census, pairs whose place changes with the correction
+   6433194293044757888 6433194159906020096  s =  34.22 kAU: band (v = 1.6009, angle = 89.84) -> out (v = 1.4319, angle = 67.65)
+   6221677259776777984 6269715266391844992  s =  39.55 kAU: band (v = 1.5921, angle = 75.07) -> out (v = 1.2892, angle = 50.39)
+   385375870598159744 385355362131635200  s =  18.81 kAU: overshoot (v = 1.6871, angle = 75.78) -> band (v = 1.6306, angle = 77.90)
+   4325962979765837312 4325963117204360192  s =   9.07 kAU: out (v = 1.4105, angle = 85.80) -> band (v = 1.4146, angle = 85.89)
+   5006565006679943040 5006560505554219648  s =  44.40 kAU: band (v = 1.4904, angle = 80.89) -> out (v = 1.5342, angle = 62.63)
+   1149610570154926464 1149611738386037248  s =  15.01 kAU: out (v = 1.8730, angle = 28.31) -> overshoot (v = 2.1515, angle = 84.20)
+-- census with the correction, pairs near a cut (within 0.01 of 1.414, 1.67 or 2.2 at angle >= 74.5, or within 0.5 deg of 75 at 1.404 <= v < 2.21), s >= 6 kAU
+   3437767763039822336 3437768175356669568  s =  23.06 kAU  v = 1.6712  angle = 77.90
+   4325962979765837312 4325963117204360192  s =   9.07 kAU  v = 1.4146  angle = 85.89
+-- (5) fit side: data/stage7j_logpp_full_lker90_t3a2c_31_simple.npy
+cube summed from the stored cell log-probabilities with the uncorrected histograms against the stored cube data/stage7j_cube_full_lker90_t3a2c_31_simple.npy: max|d| = 4.37e-11 (shape (5, 2, 5, 6, 1, 2, 6, 3, 4))
+corrected histograms: 640 of 14071 pairs change cell; cube written to data/stage4qe_second_cube.npy; max = -56134.288 at index (0, 0, 1, 2, 0, 0, 5, 0, 1) (uncorrected: -56154.591 at (0, 0, 1, 2, 0, 0, 5, 0, 1)); max|corrected - uncorrected| over the cube = 43.77
+-- marks fixed before the run (those that need no other record)
+(2) without: 1.0784 against 1.0784 within 0.0005 -> PASS
+(2) with: 1.0600 against 1.0600 within 0.002 -> PASS
+(3) without: 9 and 2 against nine and two -> PASS
+(3) with: 8 and 2 against eight and two on record -> PASS (counts equal)
+(4) without: 1.1216, 1.0355, 1.0700, 1.1498 against the printed 1.1216, 1.0355, 1.0700, 1.1498 -> PASS
+(5) without: the stored cube is reproduced to 4.4e-11 -> PASS
+per-pair arrays written to data/stage4qe_second_pairs.npz (components vx, vy in mas/yr in the east/north basis of the midpoint, radial-velocity term included; scaled speed, angle)
+part A done (16 s)
+=== PART B: comparison with the other derivation (loader switch T3_ROT=1 and the records of stage 4QE), opened after part A was on disk
+-- (1) per pair: this script minus the loader (T3_ROT=1), in units of each pair's velocity scale (the scaled speed)
+|d speed| 50/90/99/99.9/100%: 1.809e-10 / 1.005e-08 / 2.375e-07 / 2.364e-06 / 1.381e-04; mean +2.83e-08, median +1.78e-10; this script larger in 99.7% of pairs
+component along the separation, |d| 50/90/99/99.9/100%: 2.106e-10 / 1.098e-08 / 2.495e-07 / 2.164e-06 / 1.322e-04
+component across the separation, |d| 50/90/99/99.9/100%: 2.878e-11 / 1.943e-09 / 7.433e-08 / 1.210e-06 / 4.058e-05
+|d angle| [deg] 50/90/99/99.9/100%: 9.154e-09 / 4.241e-07 / 8.864e-06 / 6.167e-05 / 6.663e-04
+pairs with |d speed| > 1e-6: 32; > 1e-5: 3; > 1e-4: 1
+largest: 4912580642524184960 4912898156569562624, s = 37.33 kAU, separation on the sky 2152 arcsec, turn -2902 arcsec: 0.967560 here, 0.967422 in the loader
+reason for the systematic part (read in the loader's code after part A): the loader takes the mean of two differences, one with star 1 dropped onto the tangent plane of star 2 and resolved in the triad of star 2, one the other way round. Dropping (not carrying) shortens the part along the arc by cos(theta), cos^2(theta/2) in the mean; components resolved in triads turned by +chi/2 and -chi/2 against the middle average to cos(chi/2) times the vector. Both factors make the loader's relative proper motion smaller, at second order in the angles.
+   this script with the factor cos(chi/2) on its relative proper motion, minus the loader: |d speed| 1.003e-10 / 5.479e-09 / 1.296e-07 / 7.802e-07 / 7.517e-05; positive in 98.1%
+   with cos(chi/2) and, on the part along the arc, cos^2(theta/2): |d speed| 6.361e-14 / 5.409e-11 / 9.994e-09 / 1.449e-07 / 7.439e-06; positive in 49.0% (no systematic part is left)
+   the rest is of third order (the two dropped along-arc parts differ by (1-cos(theta)) times the summed proper motion, turned by chi/2) plus the flat separation direction the loader keeps.
+   variant of this script 'orthographic drop on the midpoint plane' minus the loader: |d speed| 1.157e-10 / 6.530e-09 / 1.736e-07 / 2.268e-06 / 1.042e-04; max|d angle| 9.83e-04 deg
+   variant of this script 'exact turn into the basis of star 1, flat separation direction' minus the loader: |d speed| 1.349e-09 / 2.198e-07 / 1.253e-05 / 1.150e-04 / 2.433e-03; max|d angle| 1.06e+00 deg
+   variant of this script 'first-order turn into the basis of star 1, flat separation direction' minus the loader: |d speed| 1.350e-09 / 2.197e-07 / 1.253e-05 / 1.150e-04 / 2.443e-03; max|d angle| 1.06e+00 deg
+   variant of this script 'half turns to the middle, flat separation direction' minus the loader: |d speed| 1.801e-10 / 1.004e-08 / 2.401e-07 / 2.363e-06 / 1.368e-04; max|d angle| 6.48e-04 deg
+   variant of this script 'exact turn into the basis of star 2, flat separation direction' minus the loader: |d speed| 1.340e-09 / 2.186e-07 / 1.233e-05 / 1.160e-04 / 2.912e-03; max|d angle| 1.06e+00 deg
+-- (2) P67 ratio of medians 6-30 over 0.2-2 kAU
+without: 1.0784 (mark 1.0784 within 0.0005); with: 1.0600 here, 1.0600 from the loader's arrays, on record 1.0600 (mark 1.0600 within 0.002); interval of this script 68% [1.0367, 1.0811] (default_rng(20261214), 10000 draws)
+-- (3) P73 census
+with: band 8, overshoot 2 here; 8, 2 from the loader's arrays; on record (band, overshoot, beyond) 8, 2, 0
+same pairs in the band and in the overshoot region as from the loader's arrays: True
+the corrected pair list data/ceiling_pairs_rot.csv: band 8, overshoot 2; same identifiers as here: True; largest |speed difference| against its four printed decimals: 5.8e-05
+without: 9 and 2 (mark nine and two)
+-- (4) P49 Table 3, column 4 (wide arm 6-50 kAU)
+quartile | printed | here without | here with | on record with | difference
+   Q1 | 1.1216 | 1.1216 | 1.0917 | 1.0917 | +0.0000
+   Q2 | 1.0355 | 1.0355 | 1.0325 | 1.0325 | +0.0000
+   Q3 | 1.0700 | 1.0700 | 1.0431 | 1.0431 | +0.0000
+   Q4 | 1.1498 | 1.1498 | 1.1403 | 1.1403 | -0.0000
+largest |difference| 0.0000 (mark 0.003); the record's switch-off column 1.1216, 1.0355, 1.0700, 1.1498
+note, the quartile rule: the column is printed with the rule of calcs/stage9e_mlquality.py (np.digitize: a pair at an edge goes up); the loader's t3_strata, which feeds the fitted columns of the same table, puts a pair at an edge down. 1 pair differs (the pair at the exact median, 1 pair, s = 9.57 kAU). With the loader's rule the column reads 1.1216, 1.0342, 1.0742, 1.1498 without and 1.0917, 1.0325, 1.0456, 1.1403 with the correction: Q2 and Q3 move by up to 0.0042, more than the fourth decimal the table prints.
+note, the census by separation bin with the correction (6-20, 20-50 kAU): band 8, 0; overshoot 1, 1
+-- (5) fit side: the cube of this script against the cube rebuilt by the legs of calcs/stage4qd_edr3_refit.py (the route calcs/stage4qe_reads.py takes; it keeps the cube in a temporary folder, so the leg is run again here)
+pairs in a different histogram cell (this script against the loader's corrected arrays): 0 of 14071; the leg's own per-pair cells equal the loader's by this script's cell rule: True
+largest |difference| of lnL over the cube (43200 cells): 0.000e+00 (mark below 0.5)
+   (equal histograms through one matrix product give equal bits; summed bin by bin instead, this script's cube differs from the other by 5.1e-11; the other cube differs from the stored uncorrected cube by up to 43.77)
+the five-node read of calcs/stage7jz_read.py (run from its source through reader_A of calcs/stage12a_kernel_read.py), simple 31:
+   on the other derivation's cube: [simple 31] LANDED-CONV: a_marg=0.52 dN=+7.6 (unrounded amplitude 0.516916, gain over the Newtonian cell +7.617130)
+   on this script's cube:          [simple 31] LANDED-CONV: a_marg=0.52 dN=+7.6 (unrounded amplitude 0.516916, gain +7.617130)
+   change of the unrounded amplitude 0.0e+00, of the gain 0.0e+00; printed digits the same. A gain is a difference of two sums over the cube, so a cube difference of size e moves it by at most 2e; the mark of 0.5 alone would not protect the first decimal of the gain, the measured 0.0e+00 does.
+-- MARKS (fixed before the run)
+(2) without: PASS
+(2) with: PASS
+(3) without: PASS
+(3) with: PASS
+(4) without: PASS
+(4) with: PASS
+(5) without: PASS
+(5) with: PASS
+(1) has no mark: the distribution is printed above
+part B done (27 s)
+=== PART C: control, a sky with no relative motion (no mark)
+one space velocity per pair, normal with 30 km/s per axis (default_rng(20261215)); both stars at the pair parallax; radial velocity of the middle given to both stars. Scaled speed that comes out (truth: 0), median / 90% / max:
+   0.2-2 kAU: components differenced directly 0.0003 / 0.0022 / 0.190; with the turn removed 4.59e-07 / 3.36e-06 / 9.74e-05
+   2-6 kAU: components differenced directly 0.0028 / 0.0193 / 1.005; with the turn removed 4.91e-06 / 2.63e-05 / 2.75e-04
+   6-20 kAU: components differenced directly 0.0129 / 0.0896 / 1.776; with the turn removed 2.57e-05 / 1.34e-04 / 2.62e-03
+   20-50 kAU: components differenced directly 0.0591 / 0.2793 / 3.612; with the turn removed 1.09e-04 / 5.93e-04 / 5.16e-03
+what is left with the turn removed is the angle of the radial-velocity term: the paper's sep_AU*parallax/2.06265e8 against the true separation on the sky differs by a factor with median -2.0e-04, 1%/99% -5.4e-03 / +4.9e-03, extremes -8.8e-03 / +9.3e-03 (the separation in AU was formed with one star's parallax, the angle is recovered with the pair's mean).
+   with the true angle in that term the corrected speed is at most 2.7e-13 (round-off): the transport along the arc is exact for a pair sharing one velocity.
+   variant 'orthographic drop on the midpoint plane', true angle: max 4.45e-05, 99.9% 2.37e-07
+   variant 'exact turn into the basis of star 1, flat separation direction', true angle: max 2.30e-02, 99.9% 3.37e-04
+   variant 'first-order turn into the basis of star 1, flat separation direction', true angle: max 2.30e-02, 99.9% 3.37e-04
+   variant 'half turns to the middle, flat separation direction', true angle: max 1.13e-05, 99.9% 9.10e-08
+   variant 'exact turn into the basis of star 2, flat separation direction', true angle: max 2.30e-02, 99.9% 3.37e-04
+part C done (13 s)

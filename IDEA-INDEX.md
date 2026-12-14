@@ -22,7 +22,7 @@ Verdict words. HOLDS, FAILS, UNDECIDED, POWER-LIMITED (the data could not decide
 power check said so), RETRACTED, CORRECTED, OPEN, NOT RUN, STOPPED, MEASURED (a number
 with no pass mark), DO NOT REDO (with the reason).
 
-Rows: 690 in 23 groups. Sources: LOG.md lines 1 to 295, the do-not-redo lists of
+Rows: 691 in 23 groups. Sources: LOG.md lines 1 to 295, the do-not-redo lists of
 DIARY.md, PREDICTIONS.md, PAPER4-SEED.md Part B, TODO.md items 27 to 32.
 
 How far to trust it. On the day it was built, 36 rows drawn at random (6 from each of
@@ -533,7 +533,7 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | Which companion-fraction-pinned table is operative for Paper 1? | companions | EDR3 wide binaries | DO NOT REDO: data/paper1_figs.txt gate G-F4 (bin-fix-fcomptrade) | 2026-10-18 | DIARY.md:4374; data/paper1_figs.txt |
 | Can a pair sample 2, 4 or 8 times the present one return a letter of the DR4 registration under the rule that it must hold at every companion fraction of the ladder? | sample size, companion fraction, power | mocks only: the two mock sets of 2026-12-08 with a count multiplier (no DR4 velocity read); calcs/dr4_t3_read.py, T3_MOCKMULT | MEASURED: a forecast; across the ladder no letter at any size (DETECTION reaches 50 of 100 only where the true companion fraction is 0.35, LIMIT only where it is 0.10 and only at twice the pairs); by the gate DETECTION is no longer excluded at 2, 4, 8 times, LIMIT passes at 2 times only (56 of 100) and falls again (45, 29), NULL at no size; no false letter at a gated truth; an upper bound on reach | 2026-12-14 | calcs/dr4_t3_spec_D.md dated additions of 2026-12-14 (plan 6f7e774, outcome); data/dr4_t3_read_gates_mocks_x*.txt, data/dr4_t3_read_gates_abs_mocks_x*.txt |
 
-## BINARY-GEOMETRY (12)
+## BINARY-GEOMETRY (13)
 
 | idea | property | data | verdict | date | where |
 |---|---|---|---|---|---|
@@ -549,6 +549,7 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | Do Paper 1's fit numbers change when the axis turn is removed from EDR3 velocities? | separation | EDR3 wide binaries | MEASURED: barely move (0.567/+10.80, 0.767/+10.09); predicted drop missed | 2026-12-10 | 4QD; LOG.md:285; calcs/stage4qd_edr3_refit.py |
 | Does removing the axis turn between the two stars change the DR4 and EDR3 reads and Paper 1 fits? | separation, astrometric quality | DR4 pairs 14,070 and EDR3 pairs | DO NOT REDO: DR4 ratio fell half a point; EDR3 1.078 to 1.060; fits barely move | 2026-12-10 | 4QB, 4QD; DIARY.md:319 |
 | Are wide-pair statistics computed from plain pmra2 - pmra1 trustworthy in old stages? | separation, astrometric quality | EDR3 wide binaries, 76 old scripts | DO NOT REDO: do not trust; the axis turn between stars was never removed | 2026-12-09 | 4QB; DIARY.md:349 |
+| What do the numbers of Paper 1 become on pair velocities with the turn of the axes between the two stars removed? (the parts that need no GPU) | pair velocity, geometry, census, noise model | EDR3, the 14,071 pairs of Paper 1; model-free recounts, reads from stored cell log-probabilities, an independent second derivation | CORRECTED: every printed number first reproduced with the correction off; ratio 1.078 -> 1.060 (1.038-1.082); census of fast pairs nine and two -> eight and two, all three pairs at 20-50 kAU leave, probability against the stored expectation 0.03 -> 0.061-0.073, and with the published bright-star frame rotation applied as well seven and one (a fragile statistic); full-sample amplitudes 0.64 / 0.68 -> 0.57 / 0.77 (inside the spread of realizations); share at the top noise node 98.6-99.7% -> 76.9-87.2%; all-strata amplitude up to 0.175 (was below 0.16); the second derivation agrees to 1.4e-4 of the velocity scale and in every printed digit; older-rule values wait for the GPU; the paper is not yet edited | 2026-12-14 | calcs/stage4qe_modelfree.py, calcs/stage4qe_reads.py, calcs/stage4qe_second.py, calcs/stage4qe_extra.py and their outputs under data/ |
 
 ## BINARY-ORBITS (38)
 
