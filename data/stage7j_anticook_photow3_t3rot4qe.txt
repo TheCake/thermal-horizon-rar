@@ -1,0 +1,38 @@
+STAGE 7J-B anticook seeds [31]: wr=[0.1, 0.2, 0.3, 0.4, 0.5], fcomp=[0.0, 0.1, 0.2, 0.35, 0.5, 0.7], fpm=[1.2, 1.5, 1.8, 2.1, 2.4, 3.0]; ln pi(fcomp) = [-1584.82, -768.17, -268.1, -7.78, -1.06, -42.57]
+T3ROT (stage 4QE): T3_ROT=1, EDR3 source, sample anticook, 12877 pairs ([9454, 2200, 1025, 198] per separation bin). Loader with the switch off = the inline block, bit for bit; mask, separations, masses and noise pools unchanged by the switch; the fit arrays are the shared loader's corrected velocities, angles and histograms. Pairs in another (velocity, angle) cell: 528 ([88, 137, 209, 94] per bin); sum|histogram difference| = [92, 124, 118, 84]; pairs outside the histogram range after the correction: 15; switch-off reference: data/stage7j_cube_anticook_photow3_{seed}_{law}.npy
+T3 orbit cache simple seed 31: 50 cells read from data/stage4qe_orbits, 0 integrated and written (counts since the start of the process)
+T3 simple seed 31: log-prob table data/stage7j_logpp_anticook_photow3_t3rot4qe_31_simple.npy float64 (5, 2, 5, 6, 1, 2, 6, 3, 4, 4, 20, 6) (166 MB); max|cube rebuilt from table - cube| = 0.00e+00; kept model draws outside the histogram range [0.020000000000000004, 6.0]: 9.646e-04 of all cells' draws (max per cell 2.050e-03; Newton cells reused for BE are not recounted)
+T3ROT anticook seed 31 simple: max|cube rebuilt from the table - cube| = 0.00e+00 (corrected histograms), 0.00e+00 (histograms of the inline block) -> PASS (bar 1e-9); max|corrected cube - switch-off cube| = 44.863
+G4QE-0 anticook seed 31 simple: switch-off cubes of this run against data/stage7j_cube_anticook_photow3_31_simple.npy and its cubevt twin: max|diff| = 0.00e+00 / vt 0.00e+00; equal in every bit = True -> PASS (bar: exactly 0)
+GB0w anticook seed 31 simple: photo cube absent - SKIPPED (disclosed)
+GB0e anticook seed 31 simple: operative photow cube absent - SKIPPED (disclosed)
+PROFOFF anticook seed 31 simple: a_hat=0.42 (interior=True), dN=+6.3, wr=0.2, fcomp=0.2, fpm=2.4, sq=0.1
+PROF anticook seed 31 simple: a_hat=0.49 (interior=True), dN=+9.9, wr=0.2, fcomp=0.2, fpm=2.4, sq=0.1
+T3 orbit cache BE seed 31: 100 cells read from data/stage4qe_orbits, 0 integrated and written (counts since the start of the process)
+T3 BE seed 31: log-prob table data/stage7j_logpp_anticook_photow3_t3rot4qe_31_BE.npy float64 (5, 2, 5, 6, 1, 2, 6, 3, 4, 4, 20, 6) (166 MB); max|cube rebuilt from table - cube| = 0.00e+00; kept model draws outside the histogram range [0.020000000000000004, 6.0]: 9.857e-04 of all cells' draws (max per cell 2.465e-03; Newton cells reused for BE are not recounted)
+T3ROT anticook seed 31 BE: max|cube rebuilt from the table - cube| = 0.00e+00 (corrected histograms), 0.00e+00 (histograms of the inline block) -> PASS (bar 1e-9); max|corrected cube - switch-off cube| = 44.863
+G4QE-0 anticook seed 31 BE: switch-off cubes of this run against data/stage7j_cube_anticook_photow3_31_BE.npy and its cubevt twin: max|diff| = 0.00e+00 / vt 0.00e+00; equal in every bit = True -> PASS (bar: exactly 0)
+GB0w anticook seed 31 BE: photo cube absent - SKIPPED (disclosed)
+GB0e anticook seed 31 BE: operative photow cube absent - SKIPPED (disclosed)
+PROFOFF anticook seed 31 BE: a_hat=0.76 (interior=True), dN=+3.2, wr=0.2, fcomp=0.2, fpm=3.0, sq=0.1
+PROF anticook seed 31 BE: a_hat=0.76 (interior=True), dN=+7.5, wr=0.2, fcomp=0.2, fpm=2.4, sq=0.1
+  seed 31 done (14.2 min)
+STAGE 7J-B anticook seeds [101]: wr=[0.1, 0.2, 0.3, 0.4, 0.5], fcomp=[0.0, 0.1, 0.2, 0.35, 0.5, 0.7], fpm=[1.2, 1.5, 1.8, 2.1, 2.4, 3.0]; ln pi(fcomp) = [-1584.82, -768.17, -268.1, -7.78, -1.06, -42.57]
+T3ROT (stage 4QE): T3_ROT=1, EDR3 source, sample anticook, 12877 pairs ([9454, 2200, 1025, 198] per separation bin). Loader with the switch off = the inline block, bit for bit; mask, separations, masses and noise pools unchanged by the switch; the fit arrays are the shared loader's corrected velocities, angles and histograms. Pairs in another (velocity, angle) cell: 528 ([88, 137, 209, 94] per bin); sum|histogram difference| = [92, 124, 118, 84]; pairs outside the histogram range after the correction: 15; switch-off reference: data/stage7j_cube_anticook_photow3_{seed}_{law}.npy
+T3 orbit cache simple seed 101: 50 cells read from data/stage4qe_orbits, 0 integrated and written (counts since the start of the process)
+T3 simple seed 101: log-prob table data/stage7j_logpp_anticook_photow3_t3rot4qe_101_simple.npy float64 (5, 2, 5, 6, 1, 2, 6, 3, 4, 4, 20, 6) (166 MB); max|cube rebuilt from table - cube| = 0.00e+00; kept model draws outside the histogram range [0.020000000000000004, 6.0]: 9.964e-04 of all cells' draws (max per cell 2.191e-03; Newton cells reused for BE are not recounted)
+T3ROT anticook seed 101 simple: max|cube rebuilt from the table - cube| = 0.00e+00 (corrected histograms), 0.00e+00 (histograms of the inline block) -> PASS (bar 1e-9); max|corrected cube - switch-off cube| = 44.607
+G4QE-0 anticook seed 101 simple: switch-off cubes of this run against data/stage7j_cube_anticook_photow3_101_simple.npy and its cubevt twin: max|diff| = 0.00e+00 / vt 0.00e+00; equal in every bit = True -> PASS (bar: exactly 0)
+GB0w anticook seed 101 simple: photo cube absent - SKIPPED (disclosed)
+GB0e anticook seed 101 simple: operative photow cube absent - SKIPPED (disclosed)
+PROFOFF anticook seed 101 simple: a_hat=0.53 (interior=True), dN=+9.1, wr=0.2, fcomp=0.2, fpm=2.4, sq=0.1
+PROF anticook seed 101 simple: a_hat=0.59 (interior=True), dN=+8.4, wr=0.2, fcomp=0.2, fpm=2.4, sq=0.1
+T3 orbit cache BE seed 101: 100 cells read from data/stage4qe_orbits, 0 integrated and written (counts since the start of the process)
+T3 BE seed 101: log-prob table data/stage7j_logpp_anticook_photow3_t3rot4qe_101_BE.npy float64 (5, 2, 5, 6, 1, 2, 6, 3, 4, 4, 20, 6) (166 MB); max|cube rebuilt from table - cube| = 0.00e+00; kept model draws outside the histogram range [0.020000000000000004, 6.0]: 1.032e-03 of all cells' draws (max per cell 2.413e-03; Newton cells reused for BE are not recounted)
+T3ROT anticook seed 101 BE: max|cube rebuilt from the table - cube| = 0.00e+00 (corrected histograms), 0.00e+00 (histograms of the inline block) -> PASS (bar 1e-9); max|corrected cube - switch-off cube| = 44.607
+G4QE-0 anticook seed 101 BE: switch-off cubes of this run against data/stage7j_cube_anticook_photow3_101_BE.npy and its cubevt twin: max|diff| = 0.00e+00 / vt 0.00e+00; equal in every bit = True -> PASS (bar: exactly 0)
+GB0w anticook seed 101 BE: photo cube absent - SKIPPED (disclosed)
+GB0e anticook seed 101 BE: operative photow cube absent - SKIPPED (disclosed)
+PROFOFF anticook seed 101 BE: a_hat=0.55 (interior=True), dN=+14.2, wr=0.2, fcomp=0.2, fpm=3.0, sq=0.1
+PROF anticook seed 101 BE: a_hat=0.56 (interior=True), dN=+10.9, wr=0.2, fcomp=0.2, fpm=3.0, sq=0.1
+  seed 101 done (14.2 min)

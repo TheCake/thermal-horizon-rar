@@ -1,0 +1,27 @@
+STAGE 7K-a: data corrected-velocity 2C ratio = 1.078 (anchor 1.078, CI 1.052-1.103; N = 9950/1361)
+4QE T3_ROT=1 (outputs tagged rot4qe): the shared loader with the switch off equals the block of this script bit for bit (mask, separations, masses, velocities, errors); with the switch on the mask, separations, masses and errors are unchanged and 14071 of 14071 velocities differ. Data ratio on corrected velocities = 1.0600 (before the correction 1.0784; N = 9950/1361).
+4QE cells below: from data/stage7j_cube_full_photow3_t3rot4qe_<seed>_<law>.npy (older transfer rule, corrected velocities); the switch-off cubes of that fit equal the stored cubes in every bit. The line above and the lines '==>' are the stage's own and refer to the ratio before the correction; the lines '4QE' refer to the corrected ratio.
+
+== seed 31 ==
+G0-iii scale-free control: R = 0.975 nat / 0.985 rw -> FAIL [0.995, 1.005] (the wiring identity)
+G0-iv interior scale-free control (3-6 / 1-2 kAU): R = 1.003 -> PASS [0.995, 1.005] (the wiring identity, edge-free)
+G0-i  noise-off identity: R = 0.967 nat / 0.979 rw -> FAIL [0.995, 1.005]
+G0-ii baseline noise:     R = 0.976 nat / 0.988 rw -> FAIL [0.995, 1.015] (noise contribution +0.008)
+newton       alpha=0.0 eta=1.05 wr=0.2 fcomp=0.2 fpm=3.0 kw=1.0 sq=0.1: R = 1.007 nat / 1.010 reweighted
+  ==> R_N (reweighted) = 1.010 vs anchor 1.078 (CI 1.052-1.103): MEDIAN-SURVIVES; unabsorbed excess = +0.068
+  4QE seed 31: data ratio 1.0600; model at the Newton-best cell 1.006528 nat / 1.009915 reweighted; scale-free control 0.974576 nat; excess at reweighted face value (data - model reweighted) = +0.0501; excess after the scale-free allowance (data - model nat / control nat) = +0.0273; share of the gap covered ((model reweighted - 1)/(data - 1)) = 16.5%
+prof-simple  alpha=0.0 eta=1.05 wr=0.2 fcomp=0.2 fpm=3.0 kw=1.0 sq=0.1: R = 1.007 nat / 1.010 reweighted
+prof-BE      alpha=0.0 eta=1.05 wr=0.2 fcomp=0.2 fpm=3.0 kw=1.0 sq=0.1: R = 1.007 nat / 1.010 reweighted
+
+== seed 101 ==
+G0-iii scale-free control: R = 0.980 nat / 0.990 rw -> FAIL [0.995, 1.005] (the wiring identity)
+G0-iv interior scale-free control (3-6 / 1-2 kAU): R = 1.003 -> PASS [0.995, 1.005] (the wiring identity, edge-free)
+G0-i  noise-off identity: R = 0.973 nat / 0.984 rw -> FAIL [0.995, 1.005]
+G0-ii baseline noise:     R = 0.976 nat / 0.987 rw -> FAIL [0.995, 1.015] (noise contribution +0.003)
+newton       alpha=0.0 eta=1.05 wr=0.2 fcomp=0.2 fpm=3.0 kw=1.0 sq=0.1: R = 1.016 nat / 1.020 reweighted
+  ==> R_N (reweighted) = 1.020 vs anchor 1.078 (CI 1.052-1.103): MEDIAN-SURVIVES; unabsorbed excess = +0.058
+  4QE seed 101: data ratio 1.0600; model at the Newton-best cell 1.015927 nat / 1.019878 reweighted; scale-free control 0.979838 nat; excess at reweighted face value (data - model reweighted) = +0.0402; excess after the scale-free allowance (data - model nat / control nat) = +0.0232; share of the gap covered ((model reweighted - 1)/(data - 1)) = 33.1%
+prof-simple  alpha=0.5 eta=1.05 wr=0.2 fcomp=0.2 fpm=2.4 kw=1.0 sq=0.1: R = 1.087 nat / 1.088 reweighted
+prof-BE      alpha=1.0 eta=1.05 wr=0.2 fcomp=0.2 fpm=2.1 kw=1.4 sq=0.1: R = 1.050 nat / 1.059 reweighted
+
+done (5.0 min)

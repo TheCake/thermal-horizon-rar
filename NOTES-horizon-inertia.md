@@ -18378,3 +18378,63 @@ ID was right and the name wrong; it was scout-level then and was never used in a
 paper. Its abstract says the findings of Genzel et al. "all but exclude a value of the
 MOND constant of ~4a_0 at z~2, excluding, e.g., a_0 ∝ (1+z)^{3/2}". Booked the same day
 as an annotation to P3 in PREDICTIONS.md. The original entry is left as written.
+
+## 2026-12-14 -- stages 4QB to 4QE: the turn of the axes between the two stars of a pair (correction #27)
+
+**What was wrong.** Every EDR3 pair velocity since stage 2C was formed by differencing the pmra and
+pmdec components of the two stars as if both were given on one pair of axes. East and north at star 2
+are turned against those at star 1 by the angle chi, tan(chi/2) = sin((dec1+dec2)/2) tan(dRA/2) /
+cos(dDec/2). The omitted term has the size (systemic proper motion) x chi: it grows with the separation
+on the sky and with the systemic motion, so it is largest for wide, nearby, fast-moving pairs, which is
+where the program looked for a boost. Stage 4Q (correction #12) had removed only the radial-velocity part
+of the perspective effect. Found 2026-12-09 (stage 4QB) while following a DR4 per-cell read to the wide
+pairs. The fix is the switch T3_ROT of calcs/dr4_t3_loader.py (unset = the old velocities in every bit).
+An independent second derivation written without sight of the loader (calcs/stage4qe_second.py) agrees to
+1.4e-4 of the velocity scale at worst and in every printed digit; all eight marks fixed beforehand pass.
+
+**What changes (old -> corrected; every old number was first reproduced with the switch off).**
+- Anchor: ratio of medians 6-30 over 0.2-2 kAU 1.078 -> 1.060 (1.038-1.082).
+- Census of Section 8 (Paper 1): nine and two -> eight and two; a third of the membership changes; all
+  three pairs at 20-50 kAU and both flagged pairs leave; probability against the stored expectations
+  0.027-0.033 -> 0.061-0.073. WITHDRAWN: "about two standard deviations" and "grows with separation"
+  (they held on velocities formed by the plain difference). With the published rotation of the EDR3
+  bright-star frame applied as well the census is seven and one: it does not survive small changes.
+- Full-sample fits, leakage rule: 0.64 / 0.68 at +10.0 / +8.7 -> 0.57 / 0.77 at +10.8 / +10.1 (inside
+  the spread of realizations). Older rule (GPU refits of 2026-12-14, 4 h 07 min, switch-off cubes equal
+  to the archived ones in every bit): 0.52 / 0.59 at +8.0 / +8.8 -> 0.42 / 0.62 at +4.8 / +6.8; the two
+  realizations of the occupation family now differ by 0.35 (0.44 and 0.79), so the reader withholds a
+  class. WITHDRAWN for the older rule: "ambiguous under both rules" (no further realizations were run).
+- Share of the posterior at the top noise node: leakage rule 98.6-99.7% -> 76.9-87.2% in three cells of
+  four; older rule three of four -> two of four (98.3-99.8%), the other two at 33% and 36%, beside the
+  31% that the injections reach.
+- All-strata amplitude: largest value 0.175, so "below 0.16" FAILS. Posterior of the wobble scale
+  factor: node 1 now leads in every cell under the leakage rule (0.55 / 0.57 on 0.7 -> 0.20 / 0.06).
+- Clean strata (the basis of the limit): marginal amplitude 0.000-0.036 -> 0.000-0.011; the joint drop
+  at amplitude 0.5 stays at 13 to 32 units. STANDS.
+- Withdrawn narrow-bin meter: 1.4 and 1.7 sigma -> 1.2 and 1.2 (0.9-1.8 -> 0.7-1.4). Pairs removed by
+  the Cookson selection: 0.4-0.8 at 3-14 units -> 0.5-0.8 at 7-11.
+- Model side: the Newton-best cell did not move in any realization or family, so the census
+  expectations stand digit for digit. FOUND ON THE WAY: the stored model median of stage 7K-a
+  (2026-10-11 14:03) predates the change of the selection ceiling's noise term made that evening
+  (1.4142 -> 2.0 sigma; stage 11G had moved its reference for the same reason on 2026-10-30, stage 7K-a
+  was not rerun then). Present model: 1.007-1.016 before and 1.010-1.020 after the reweighting (was
+  1.006-1.015 and 1.009-1.019). Against the corrected data ratio the excess over the model is +0.040 to
+  +0.050 at face value (was +0.059 to +0.069) and +0.023 to +0.027 after the allowance (was +0.042 to
+  +0.046); the model covers 17-33% of the gap (was 12-24%). Only two of four fits now have a best cell
+  with an amplitude above zero (model ratios 1.088 and 1.059).
+
+**Not applied; sizes stated.** The published rotation of the EDR3 bright-star frame (Cantat-Gaudin and
+Brandt 2021): ratio 1.0658, census seven and one. The depth term (the two stars at different distances;
+stage 4QC): about one more point of the ratio (predicted 1.010 against 1.060 observed). 589 of the 1,194
+pairs of the Cookson-proxy selection have no catalogue radial velocity; on the 605 that have one the
+step reads 1.012 (0.881-1.091).
+
+**Forecasts of mine that missed.** 4QC: geometry predicting at least 1.02; the high proper-motion half
+at least 4% faster. 4QD: the gain over Newton falling by at least 3.
+
+**Credence.** None moves (35 and 8 move only by the table of DR4.md Section 9A).
+
+Scripts and outputs: calcs/stage4qb_rotation.py, calcs/stage4qc_geometry.py, calcs/stage4qd_edr3_refit.py;
+calcs/stage4qe_modelfree.py, calcs/stage4qe_reads.py, calcs/stage4qe_second.py, calcs/stage4qe_extra.py,
+calcs/stage4qe_queue.sh, calcs/stage4qe_gpu_reads.py, calcs/stage4qe_7ka_ceiling.py,
+calcs/stage4qe_figures.py, each with its output under data/. Paper 1 draft 0.22 carries the correction.

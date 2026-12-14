@@ -24,7 +24,31 @@ V0_CEIL = 2.978 if _os_sel.environ.get('SEL_LEGACY') == '1' else 2.106
 CS_CEIL = 2.8284 if _os_sel.environ.get('SEL_LEGACY') == '1' else 2.0
 from astropy.io import fits
 
-OUT = 'data/stage7l_step.txt'
+# Stage 4QE (2026-12-14, Paper 1 recomputed on corrected pair velocities).
+# T3_ROT is the switch of the shared loader calcs/dr4_t3_loader.py (unset =
+# the velocities of the data block below; '1' = the turn of the east/north
+# axes between the two stars removed). S7L_TAG renames the output (naming
+# only; unset = the name as it was). With T3_ROT unset the script computes
+# what it did, line for line. With T3_ROT=1 the tag must start with 'rot'
+# (and only then may it). Then (i) every line of the stage is still printed
+# as it was, so its first line is still the data step before the
+# correction; (ii) a line that starts with "4QE" gives the data step on the
+# shared loader's corrected velocities; (iii) the cells are chosen on the
+# older-rule cubes fitted on corrected velocities, the files
+# data/stage7j_cube_full_photow3_t3<tag>_<seed>_<law>.npy. The model side
+# reads no pair velocity (separations and errors of the selected pairs
+# only), so at a cell that has not moved its steps are those of the stored
+# output.
+_rot_raw = _os_sel.environ.get('T3_ROT', '')
+assert _rot_raw in ('', '1'), f'T3_ROT: unknown {_rot_raw!r}'
+T3ROT = (_rot_raw == '1')
+S7L_TAG = _os_sel.environ.get('S7L_TAG', '')
+assert S7L_TAG == '' or (S7L_TAG.isalnum() and S7L_TAG.islower()), S7L_TAG
+assert T3ROT == S7L_TAG.startswith('rot'), \
+    'T3_ROT=1 needs S7L_TAG starting with rot; such a tag needs T3_ROT=1'
+
+OUT = f'data/stage7l_step_{S7L_TAG}.txt' if S7L_TAG \
+    else 'data/stage7l_step.txt'
 open(OUT, 'w').close()
 def P(s):
     print(s, flush=True)
@@ -101,6 +125,73 @@ P(f"STAGE 7L L3: data step (cook mask, vt<2.5, r/rM {BB}/{BA}) = "
 # model noise pools from the cook-selected pairs, per statistic bin
 poolA = sig_c[cook & (rrm_d >= BA[0]) & (rrm_d < BA[1])]
 poolB = sig_c[cook & (rrm_d >= BB[0]) & (rrm_d < BB[1])]
+
+if T3ROT:      # stage 4QE; see the note at the top
+    from dr4_t3_loader import t3_load
+
+    def _step4qe(v):
+        """the lines of the data block above (masks, step, 400 resamples
+        with seed 7, 16th and 84th percentile) on the velocities v"""
+        with np.errstate(invalid='ignore'):
+            a_ = cook & (rrm_d >= BA[0]) & (rrm_d < BA[1]) & (v < 2.5)
+            b_ = cook & (rrm_d >= BB[0]) & (rrm_d < BB[1]) & (v < 2.5)
+        st_ = float(np.median(v[b_])/np.median(v[a_]))
+        rg_ = np.random.default_rng(7)
+        va_, vb_ = v[a_], v[b_]
+        bt_ = [np.median(rg_.choice(vb_, len(vb_)))
+               / np.median(rg_.choice(va_, len(va_))) for _ in range(400)]
+        lo_, hi_ = np.percentile(bt_, [16, 84])
+        return st_, float(lo_), float(hi_), int(a_.sum()), int(b_.sum())
+
+    assert _step4qe(vt_d) == (step_d, float(lo), float(hi), int(mA.sum()),
+                              int(mB.sum())), \
+        'the copy of the data block does not reproduce it'
+    _rot_env = _os_sel.environ.pop('T3_ROT')
+    _L0 = t3_load('edr3', 'scale:1', d=d, extra_mask=cook)
+    _os_sel.environ['T3_ROT'] = _rot_env
+    # the selection lies inside the quality cuts of the shared loader, so
+    # the loader with the selection as sample mask keeps exactly its pairs
+    assert _L0['rot'] is False and np.array_equal(_L0['ok'], cook), \
+        'the shared loader does not keep exactly the selected pairs'
+    _dv0 = float(np.max(np.abs(_L0['vt_d'] - vt_d[cook])))
+    assert _dv0 <= 1e-12 and np.array_equal(_L0['s_d'], s_kau[cook]) \
+        and np.array_equal(_L0['Mtot_d'], Mtot[cook]) \
+        and np.array_equal(_L0['sig_S'], sig_c[cook]), \
+        'the shared loader (switch off) is not the data block'
+    _LR = t3_load('edr3', 'scale:1', d=d, extra_mask=cook)
+    assert _LR['rot'] is True and np.array_equal(_LR['ok'], cook) \
+        and all(np.array_equal(_LR[k_], _L0[k_]) for k_ in (
+            's_d', 'Mtot_d', 'sig_S')), \
+        'T3_ROT=1 changed an array that holds no pair velocity'
+    _nmv = int(np.count_nonzero(_LR['vt_d'] != _L0['vt_d']))
+    assert _nmv > 0, 'T3_ROT=1 moved no pair: the switch did not act'
+    _v0 = np.full(len(vt_d), np.nan); _v0[cook] = _L0['vt_d']
+    _vr = np.full(len(vt_d), np.nan); _vr[cook] = _LR['vt_d']
+    _s0, _sr = _step4qe(_v0), _step4qe(_vr)
+    assert (f"{_s0[0]:.3f}", f"{_s0[1]:.3f}", f"{_s0[2]:.3f}") + _s0[3:] \
+        == (f"{step_d:.3f}", f"{lo:.3f}", f"{hi:.3f}", int(mA.sum()),
+            int(mB.sum())), \
+        'the loader with the switch off does not print the data step'
+    P(f"4QE T3_ROT=1 (outputs tagged {S7L_TAG}): the shared loader with the "
+      f"selection as sample mask keeps the same {int(cook.sum())} pairs; "
+      f"with the switch off its velocities equal those of the data block "
+      f"within {_dv0:.1e} (the block writes one product in another order) "
+      f"and give the line above digit for digit; separations, masses and "
+      f"errors are equal bit for bit and unchanged by the switch; with the "
+      f"switch on {_nmv} of {int(cook.sum())} velocities differ.")
+    P(f"4QE data step on corrected velocities (same masks, vt<2.5, seed 7, "
+      f"400 resamples) = {_sr[0]:.3f} (68% CI {_sr[1]:.3f}-{_sr[2]:.3f}; "
+      f"N = {_sr[3]}/{_sr[4]})")
+    for _s in (31, 101):
+        for _l in ('simple', 'BE'):
+            assert np.array_equal(
+                np.load(f'data/stage7j_cubeoff_full_photow3_t3{S7L_TAG}_'
+                        f'{_s}_{_l}.npy'),
+                np.load(f'data/stage7j_cube_full_photow3_{_s}_{_l}.npy')), \
+                f'switch-off cube of the corrected fit differs: {_s} {_l}'
+    P(f"4QE cells below: from data/stage7j_cube_full_photow3_t3{S7L_TAG}_"
+      f"<seed>_<law>.npy (older transfer rule, corrected velocities); the "
+      f"switch-off cubes of that fit equal the stored cubes in every bit.")
 
 # --- model machinery ------------------------------------------------------
 N = 500_000
@@ -255,6 +346,9 @@ for seed in (31, 101):
     cells = {}
     for law, TAB in (('simple', TAB_S), ('BE', TAB_B)):
         cw = np.load(f'data/stage7j_cube_full_photow3_{seed}_{law}.npy')
+        if globals().get('T3ROT'):   # stage 4QE, T3_ROT=1 only
+            cw = np.load(f'data/stage7j_cube_full_photow3_t3{S7L_TAG}_'
+                         f'{seed}_{law}.npy')
         cb = cw + prior_eta.reshape((1, 2, 1, 1, 1, 1, 1, 1, 1)) \
              + LNPI.reshape((1, 1, 1, -1, 1, 1, 1, 1, 1))
         if law == 'simple':

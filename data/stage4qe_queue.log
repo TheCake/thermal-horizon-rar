@@ -1,0 +1,35 @@
+2026-12-14T14:11:47Z QUEUE start (tag rot4qe; T3_ROT=1 in every step)
+2026-12-14T14:11:47Z STEP A31 start
+2026-12-14T15:58:32Z STEP A31 end exit 0 duration 6405 s (106 min)
+2026-12-14T15:58:32Z CHECK A31 simple: G4QE-0 PASS; switch-off row is a row of data/stage7j_full_photow3.txt: [PROF full seed 31 simple: a_hat=0.00 (interior=False), dN=+0.0, wr=0.2, fcomp=0.2, fpm=3.0, sq=0.1]
+2026-12-14T15:58:32Z RESULT A31 simple: PROF full seed 31 simple: a_hat=0.00 (interior=False), dN=+0.0, wr=0.2, fcomp=0.2, fpm=3.0, sq=0.1
+2026-12-14T15:58:32Z CHECK A31 BE: G4QE-0 PASS; switch-off row is a row of data/stage7j_full_photow3.txt: [PROF full seed 31 BE: a_hat=0.27 (interior=True), dN=+0.5, wr=0.2, fcomp=0.2, fpm=3.0, sq=0.1]
+2026-12-14T15:58:32Z RESULT A31 BE: PROF full seed 31 BE: a_hat=0.00 (interior=False), dN=+0.0, wr=0.2, fcomp=0.2, fpm=3.0, sq=0.1
+2026-12-14T15:58:32Z PROJECTION after A31: 4 fitter steps + meter = 26220 s (7 h 17 min) against the limit of 12 h
+2026-12-14T15:58:32Z STEP A101 start
+2026-12-14T17:44:45Z STEP A101 end exit 0 duration 6373 s (106 min)
+2026-12-14T17:44:45Z CHECK A101 simple: G4QE-0 PASS; switch-off row is a row of data/stage7j_full_photow3.txt: [PROF full seed 101 simple: a_hat=0.43 (interior=True), dN=+3.2, wr=0.2, fcomp=0.2, fpm=2.1, sq=0.1]
+2026-12-14T17:44:45Z RESULT A101 simple: PROF full seed 101 simple: a_hat=0.31 (interior=True), dN=+0.8, wr=0.2, fcomp=0.2, fpm=2.4, sq=0.1
+2026-12-14T17:44:45Z CHECK A101 BE: G4QE-0 PASS; switch-off row is a row of data/stage7j_full_photow3.txt: [PROF full seed 101 BE: a_hat=0.49 (interior=True), dN=+8.0, wr=0.2, fcomp=0.2, fpm=3.0, sq=0.1]
+2026-12-14T17:44:45Z RESULT A101 BE: PROF full seed 101 BE: a_hat=0.76 (interior=True), dN=+2.0, wr=0.2, fcomp=0.2, fpm=2.1, sq=0.1
+2026-12-14T17:44:45Z STEP M1 start
+2026-12-14T17:47:55Z STEP M1 end exit 0 duration 190 s (3 min)
+2026-12-14T17:47:55Z CHECK M1: the meter's own gates pass
+2026-12-14T17:47:55Z STEP M2 start
+2026-12-14T17:49:39Z STEP M2 end exit 0 duration 104 s (1 min)
+2026-12-14T17:49:39Z CHECK M2: corrected sky tables accepted in both realizations
+2026-12-14T17:49:39Z RESULT M2: [seed 31] PRIMARY Q1 z(truth) = 1.0:+1.18, 1.2:+1.31, 1.5:+1.21, 1.8:+0.97, 2.1:+1.18, 2.4:+1.06 [seed 101] PRIMARY Q1 z(truth) = 1.0:+1.22, 1.2:+1.33, 1.5:+1.37, 1.8:+0.83, 2.1:+0.71, 2.4:+0.85 
+2026-12-14T17:49:39Z STEP C31 start
+2026-12-14T18:04:03Z STEP C31 end exit 0 duration 864 s (14 min)
+2026-12-14T18:04:03Z CHECK C31 simple: G4QE-0 PASS; switch-off row is a row of data/stage7j_anticook_photow3.txt: [PROF anticook seed 31 simple: a_hat=0.42 (interior=True), dN=+6.3, wr=0.2, fcomp=0.2, fpm=2.4, sq=0.1]
+2026-12-14T18:04:03Z RESULT C31 simple: PROF anticook seed 31 simple: a_hat=0.49 (interior=True), dN=+9.9, wr=0.2, fcomp=0.2, fpm=2.4, sq=0.1
+2026-12-14T18:04:03Z CHECK C31 BE: G4QE-0 PASS; switch-off row is a row of data/stage7j_anticook_photow3.txt: [PROF anticook seed 31 BE: a_hat=0.76 (interior=True), dN=+3.2, wr=0.2, fcomp=0.2, fpm=3.0, sq=0.1]
+2026-12-14T18:04:04Z RESULT C31 BE: PROF anticook seed 31 BE: a_hat=0.76 (interior=True), dN=+7.5, wr=0.2, fcomp=0.2, fpm=2.4, sq=0.1
+2026-12-14T18:04:04Z STEP C101 start
+2026-12-14T18:18:28Z STEP C101 end exit 0 duration 864 s (14 min)
+2026-12-14T18:18:28Z CHECK C101 simple: G4QE-0 PASS; switch-off row is a row of data/stage7j_anticook_photow3.txt: [PROF anticook seed 101 simple: a_hat=0.53 (interior=True), dN=+9.1, wr=0.2, fcomp=0.2, fpm=2.4, sq=0.1]
+2026-12-14T18:18:28Z RESULT C101 simple: PROF anticook seed 101 simple: a_hat=0.59 (interior=True), dN=+8.4, wr=0.2, fcomp=0.2, fpm=2.4, sq=0.1
+2026-12-14T18:18:28Z CHECK C101 BE: G4QE-0 PASS; switch-off row is a row of data/stage7j_anticook_photow3.txt: [PROF anticook seed 101 BE: a_hat=0.55 (interior=True), dN=+14.2, wr=0.2, fcomp=0.2, fpm=3.0, sq=0.1]
+2026-12-14T18:18:28Z RESULT C101 BE: PROF anticook seed 101 BE: a_hat=0.56 (interior=True), dN=+10.9, wr=0.2, fcomp=0.2, fpm=3.0, sq=0.1
+2026-12-14T18:18:29Z orbit files removed (data/stage4qe_orbits)
+2026-12-14T18:18:29Z QUEUE end: all steps finished

@@ -38,8 +38,11 @@ Sources:
     data/stage4qb_rotation.txt line for line.
   Cookson step: the data block of calcs/stage7l_step.py, on the loader's
     velocities, with the stored selection data/stage7l_cookmask.npy.
-  model side (stored, read only): data/stage7ka_median.txt,
-    data/stage11g_censusmatched.txt, data/stage7l_step.txt; the pre-correction
+  model side (read only): data/stage7ka_median.txt (the forward median as
+    printed) and, for its corrected values, data/stage7ka_median_rot4qe.txt
+    with data/stage7ka_median_off4qe.txt (the model as it stands; see the
+    note at F_7KA below); data/stage11g_censusmatched.txt,
+    data/stage7l_step.txt; the pre-correction
     forward median from LEDGER.csv (row bin-7ka-median); the object-level
     counts from data/stage8kb_nss.txt and data/stage4qe_modelfree.txt.
 
@@ -76,6 +79,15 @@ OUT = 'data/stage4qe_extra.txt'
 F_4QB = 'data/stage4qb_rotation.txt'
 F_MF = 'data/stage4qe_modelfree.txt'
 F_7KA = 'data/stage7ka_median.txt'
+# the forward median of the model as it stands (runs of
+# calcs/stage4qe_gpu_runs.sh): the stored output above was written on
+# 2026-10-11 with the noise term of the model's selection ceiling at 1.4142
+# sigma; the model has had 2.0 since that evening, and the stored output is
+# not reproduced by it (data/stage4qe_gpu_reads.txt). The numbers of the
+# paper as printed are checked against the stored output; the corrected
+# values are taken from the present model.
+F_7KA_OFF = 'data/stage7ka_median_off4qe.txt'   # correction off
+F_7KA_ROT = 'data/stage7ka_median_rot4qe.txt'   # cells of the corrected fits
 F_11G = 'data/stage11g_censusmatched.txt'
 F_7L = 'data/stage7l_step.txt'
 F_MASK = 'data/stage7l_cookmask.npy'
@@ -83,8 +95,8 @@ F_8KB = 'data/stage8kb_nss.txt'
 F_FIG = 'data/paper1_figs.txt'
 F_CLEAN = 'data/dr4_t3_clean.txt'
 F_LEDGER = 'LEDGER.csv'
-STORED = [F_4QB, F_MF, F_7KA, F_11G, F_7L, F_MASK, F_8KB, F_FIG, F_CLEAN,
-          F_LEDGER]
+STORED = [F_4QB, F_MF, F_7KA, F_7KA_OFF, F_7KA_ROT, F_11G, F_7L, F_MASK,
+          F_8KB, F_FIG, F_CLEAN, F_LEDGER]
 
 CHK, NFAIL = [], [0]
 B1, B2, B3, B4, B5 = [], [], [], [], []
@@ -797,21 +809,38 @@ B4.append(f"  half-width of the 68% interval, corrected: all pairs "
 # 1. the numbers that were hand arithmetic
 # ===========================================================================
 H = 0.0005
-t7 = text(F_7KA)
-S7 = {}
-for sd_, blk in re.findall(r"== seed (\d+) ==\n(.*?)(?=\n\n|\Z)", t7, re.S):
-    c_ = re.search(r"G0-iii scale-free control: R = ([\d.]+) nat / ([\d.]+) "
-                   r"rw", blk)
-    b_ = re.search(r"G0-ii baseline noise:\s+R = ([\d.]+) nat / ([\d.]+) rw",
-                   blk)
-    n_ = re.search(r"^newton\s+alpha=0\.0 .*?: R = ([\d.]+) nat / ([\d.]+) "
-                   r"reweighted", blk, re.M)
-    e_ = re.search(r"R_N \(reweighted\) = ([\d.]+) vs anchor ([\d.]+) .*?"
-                   r"unabsorbed excess = ([+-][\d.]+)", blk)
-    S7[int(sd_)] = dict(c_nat=float(c_.group(1)), c_rw=float(c_.group(2)),
-                        b_nat=float(b_.group(1)), b_rw=float(b_.group(2)),
-                        n_nat=float(n_.group(1)), n_rw=float(n_.group(2)),
-                        anchor=float(e_.group(2)), ex=e_.group(3))
+def parse7(t7):
+    S7 = {}
+    for sd_, blk in re.findall(r"== seed (\d+) ==\n(.*?)(?=\n\n|\Z)", t7,
+                               re.S):
+        c_ = re.search(r"G0-iii scale-free control: R = ([\d.]+) nat / "
+                       r"([\d.]+) rw", blk)
+        b_ = re.search(r"G0-ii baseline noise:\s+R = ([\d.]+) nat / "
+                       r"([\d.]+) rw", blk)
+        n_ = re.search(r"^newton\s+alpha=0\.0 .*?: R = ([\d.]+) nat / "
+                       r"([\d.]+) reweighted", blk, re.M)
+        e_ = re.search(r"R_N \(reweighted\) = ([\d.]+) vs anchor ([\d.]+) "
+                       r".*?unabsorbed excess = ([+-][\d.]+)", blk)
+        # the lines of stage 4QE (corrected run only): unrounded values
+        q_ = re.search(
+            r"4QE seed \d+: data ratio ([\d.]+); model at the Newton-best "
+            r"cell ([\d.]+) nat / ([\d.]+) reweighted; scale-free control "
+            r"([\d.]+) nat; excess at reweighted face value \(data - model "
+            r"reweighted\) = ([+-][\d.]+); excess after the scale-free "
+            r"allowance \(data - model nat / control nat\) = ([+-][\d.]+); "
+            r"share of the gap covered \(\(model reweighted - 1\)/\(data - "
+            r"1\)\) = ([\d.]+)%", blk)
+        S7[int(sd_)] = dict(c_nat=float(c_.group(1)), c_rw=float(c_.group(2)),
+                            b_nat=float(b_.group(1)), b_rw=float(b_.group(2)),
+                            n_nat=float(n_.group(1)), n_rw=float(n_.group(2)),
+                            anchor=float(e_.group(2)), ex=e_.group(3),
+                            q=[float(x) for x in q_.groups()] if q_ else None)
+    return S7
+
+
+S7 = parse7(text(F_7KA))           # stored (ceiling 1.4142; as printed)
+S7O = parse7(text(F_7KA_OFF))      # present model, correction off
+S7P = parse7(text(F_7KA_ROT))      # present model, cells of the corrected fits
 SEEDS = sorted(S7)
 D_OLD = S7[SEEDS[0]]['anchor']
 D_NEW = float(f"{R1:.3f}")
@@ -827,8 +856,9 @@ share_br = lambda D, s: ((s['n_rw'] - H - 1.0)/(D - 1.0),  # noqa: E731
                          (s['n_rw'] + H - 1.0)/(D - 1.0))
 
 
-def both(fn, D):
-    return [fn(D, S7[s]) for s in SEEDS]
+def both(fn, D, T=None):
+    T = S7 if T is None else T
+    return [fn(D, T[s]) for s in SEEDS]
 
 
 def outer(fn, D):
@@ -843,22 +873,60 @@ check(f"P70 the stored forward median ({F_7KA}): two realizations, data "
       and all(f"{face(D_OLD, S7[s]):+.3f}" == S7[s]['ex'] for s in SEEDS),
       "stored " + ', '.join(S7[s]['ex'] for s in SEEDS),
       "here " + ', '.join(f"{face(D_OLD, S7[s]):+.3f}" for s in SEEDS))
-f_old, f_new = both(face, D_OLD), both(face, D_NEW)
+f_old, f_sup, f_new = both(face, D_OLD), both(face, D_NEW), \
+    both(face, D_NEW, S7P)
 check("P70/P91 excess at reweighted face value, as printed +0.059 to 0.069 "
       "(data ratio as printed minus the stored reweighted model ratio)",
       rng2(f_old, '+.3f') == '+0.059 to +0.069', "printed +0.059 to +0.069",
       f"reproduced {rng2(f_old, '+.3f')}")
-a_old, a_new = both(allow, D_OLD), both(allow, D_NEW)
+a_old, a_sup, a_new = both(allow, D_OLD), both(allow, D_NEW), \
+    both(allow, D_NEW, S7P)
 check("P70/P91 excess after the scale-free allowance, as printed +0.042 to "
       "0.046 (data ratio minus the model ratio divided by the model's "
       "scale-free control, both before the reweighting)",
       rng2(a_old, '+.3f') == '+0.042 to +0.046', "printed +0.042 to +0.046",
       f"reproduced {rng2(a_old, '+.3f')}")
-s_old, s_new = both(share, D_OLD), both(share, D_NEW)
+s_old, s_sup, s_new = both(share, D_OLD), both(share, D_NEW), \
+    both(share, D_NEW, S7P)
 check("P70 share of the gap covered, as printed 12 to 24% ((reweighted "
       "model ratio minus 1) over (data ratio minus 1))",
       rng2([100*x for x in s_old], '.0f') == '12 to 24', "printed 12 to 24",
       f"reproduced {rng2([100*x for x in s_old], '.0f')}")
+KEYS7 = ('n_nat', 'n_rw', 'c_nat', 'c_rw', 'b_nat', 'b_rw')
+d7 = max(abs(S7P[s][k] - S7[s][k]) for s in SEEDS for k in ('n_nat', 'n_rw'))
+check(f"P70 the forward median of the present model ({F_7KA_OFF}, "
+      f"{F_7KA_ROT}; noise term of the selection ceiling 2.0 sigma): the "
+      "Newton-best ratio and the controls are the same with the correction "
+      "off and at the cells of the corrected fits (the cell did not move); "
+      "against the stored output (1.4142 sigma) the controls are equal and "
+      "the Newton-best ratios higher by at most 0.001",
+      sorted(S7P) == SEEDS and sorted(S7O) == SEEDS
+      and all(S7P[s][k] == S7O[s][k] for s in SEEDS for k in KEYS7)
+      and all(S7P[s][k] == S7[s][k] for s in SEEDS
+              for k in ('c_nat', 'c_rw', 'b_nat', 'b_rw'))
+      and all(-1e-9 <= S7P[s][k] - S7[s][k] <= 0.001 + 1e-9 for s in SEEDS
+              for k in ('n_nat', 'n_rw')) and d7 > 0,
+      "stored " + ', '.join(f"{S7[s]['n_nat']:.3f} / {S7[s]['n_rw']:.3f}"
+                            for s in SEEDS),
+      "present " + ', '.join(f"{S7P[s]['n_nat']:.3f} / {S7P[s]['n_rw']:.3f}"
+                             for s in SEEDS)
+      + f"; largest difference {d7:.3f}")
+U7 = {s: S7P[s]['q'] for s in SEEDS}
+check("P70 the lines 4QE of the corrected run: its data ratio is the "
+      "corrected ratio of this script, its unrounded model values print as "
+      "its own lines, and its excess and share are the forms used here on "
+      "those unrounded values",
+      all(U7[s] is not None for s in SEEDS)
+      and all(f"{U7[s][0]:.4f}" == f"{R1:.4f}"
+              and f"{U7[s][1]:.3f}" == f"{S7P[s]['n_nat']:.3f}"
+              and f"{U7[s][2]:.3f}" == f"{S7P[s]['n_rw']:.3f}"
+              and f"{U7[s][3]:.3f}" == f"{S7P[s]['c_nat']:.3f}"
+              and abs(U7[s][4] - (R1 - U7[s][2])) <= 6e-5
+              and abs(U7[s][5] - (R1 - U7[s][1]/U7[s][3])) <= 6e-5
+              and abs(U7[s][6] - 100*(U7[s][2] - 1)/(R1 - 1)) <= 0.06
+              for s in SEEDS),
+      "data ratio " + ', '.join(f"{U7[s][0]:.4f}" for s in SEEDS),
+      "model " + ', '.join(f"{U7[s][1]:.6f} / {U7[s][2]:.6f}" for s in SEEDS))
 
 # the candidate forms tried for the two numbers that the paper's sentence
 # does not fix (all at the stored three decimals and the old data ratio)
@@ -1048,49 +1116,62 @@ check("P77 the pairs of the first derivation's object-level list "
 B1.append("1. NUMBERS THAT WERE HAND ARITHMETIC (six sites: P07, P12, P70, "
           "P75, P82, P91; and the 'P about 0.09' of P77)")
 B1.append("The model side (forward median, census expectations, model "
-          "steps) is read from stored outputs and is not recomputed here; "
-          "those values were computed before this correction, with the "
-          "older transfer rule, and stand only if the cell they were "
-          "evaluated at does not move. The corrected column changes the "
-          "data side alone.")
+          "steps) is read from outputs of other scripts and is not "
+          "recomputed here; it was computed with the older transfer rule "
+          "and stands where the cell it was evaluated at did not move (it "
+          "did not: data/stage4qe_gpu_reads.txt).")
+B1.append("The forward median is read twice. 'As printed' and 'reproduced' "
+          f"use {F_7KA}, the output of 2026-10-11 from which the paper took "
+          "its numbers. That output belongs to an earlier state of the "
+          "model's selection ceiling (noise term 1.4142 sigma; 2.0 since "
+          "that evening) and the present model does not give it again. The "
+          f"corrected column therefore uses {F_7KA_ROT}, the run of the "
+          "present model at the cells of the corrected fits; the value that "
+          "the stored model ratio would give is printed beside it and "
+          "marked superseded.")
 B1.append("ID | line | quantity | as printed | reproduced, switch off | "
           "corrected | interval or note")
 B1.append(f"P70 | 192 | data ratio of medians 6-30 over 0.2-2 kAU | 1.078 | "
           f"{R0:.4f} | {R1:.4f} | used below to three decimals, as stage "
           f"7K-a's own line does: {D_OLD:.3f} -> {D_NEW:.3f}")
 B1.append("P70 | 192 | model ratio at the fitted Newtonian cell, reweighted "
-          "(stored) | 1.009 to 1.019 | "
-          + rng2([S7[s]['n_rw'] for s in SEEDS], '.3f')
-          + " | not recomputed | before the reweighting "
-          + rng2([S7[s]['n_nat'] for s in SEEDS], '.3f')
-          + "; scale-free control "
-          + rng2([S7[s]['c_nat'] for s in SEEDS], '.3f'))
-o_ = outer(face_br, D_NEW)
+          "| 1.009 to 1.019 | "
+          + rng2([S7[s]['n_rw'] for s in SEEDS], '.3f') + " | "
+          + rng2([S7P[s]['n_rw'] for s in SEEDS], '.3f')
+          + " | present model (unrounded "
+          + ', '.join(f"{U7[s][2]:.6f}" for s in SEEDS)
+          + "); before the reweighting "
+          + rng2([S7[s]['n_nat'] for s in SEEDS], '.3f') + " -> "
+          + rng2([S7P[s]['n_nat'] for s in SEEDS], '.3f') + " (unrounded "
+          + ', '.join(f"{U7[s][1]:.6f}" for s in SEEDS)
+          + "); scale-free control "
+          + rng2([S7[s]['c_nat'] for s in SEEDS], '.3f') + " -> "
+          + rng2([S7P[s]['c_nat'] for s in SEEDS], '.3f') + " (unrounded "
+          + ', '.join(f"{U7[s][3]:.6f}" for s in SEEDS) + ")")
 B1.append(f"P70, P91 | 192, 285 | excess at reweighted face value = data "
           f"ratio minus reweighted model ratio | +0.059 to 0.069 | "
           f"{rng2(f_old, '+.3f')} | {rng2(f_new, '+.3f')} | per realization "
           f"(31, 101): {f_old[0]:+.3f}, {f_old[1]:+.3f} -> {f_new[0]:+.3f}, "
-          f"{f_new[1]:+.3f}; the three decimals of the stored model ratio "
-          f"allow {o_[0]:+.4f} to {o_[1]:+.4f}; at the unrounded data ratio "
-          f"{rng2(both(face, R1), '+.4f')}")
-o_ = outer(allow_br, D_NEW)
+          f"{f_new[1]:+.3f}; from the unrounded model and data ratios "
+          + ', '.join(f"{R1 - U7[s][2]:+.4f}" for s in SEEDS)
+          + f"; superseded (stored model ratio): {rng2(f_sup, '+.3f')}")
 B1.append(f"P70, P91 | 192, 285 | excess after the scale-free allowance = "
           f"data ratio minus (model ratio over scale-free control), both "
           f"before the reweighting | +0.042 to 0.046 | "
           f"{rng2(a_old, '+.3f')} | {rng2(a_new, '+.3f')} | per realization: "
           f"{a_old[0]:+.4f}, {a_old[1]:+.4f} -> {a_new[0]:+.4f}, "
-          f"{a_new[1]:+.4f}; the three decimals of the stored values allow "
-          f"{o_[0]:+.4f} to {o_[1]:+.4f}; at the unrounded data ratio "
-          f"{rng2(both(allow, R1), '+.4f')}")
-o_ = outer(share_br, D_NEW)
+          f"{a_new[1]:+.4f}; from the unrounded model and data ratios "
+          + ', '.join(f"{R1 - U7[s][1]/U7[s][3]:+.4f}" for s in SEEDS)
+          + f"; superseded (stored model ratio): {rng2(a_sup, '+.3f')}")
 B1.append(f"P70 | 192 | share of the gap covered = (reweighted model ratio "
           f"minus 1) over (data ratio minus 1) | 12 to 24% | "
           f"{rng2([100*x for x in s_old], '.0f')}% | "
           f"{rng2([100*x for x in s_new], '.0f')}% | per realization: "
           f"{100*s_old[0]:.1f}, {100*s_old[1]:.1f} -> {100*s_new[0]:.1f}, "
-          f"{100*s_new[1]:.1f}; the three decimals of the stored model "
-          f"ratio allow {100*o_[0]:.1f} to {100*o_[1]:.1f}; at the unrounded "
-          f"data ratio {rng2([100*x for x in both(share, R1)], '.1f')}")
+          f"{100*s_new[1]:.1f}; from the unrounded model and data ratios "
+          + ', '.join(f"{100*(U7[s][2] - 1)/(R1 - 1):.1f}" for s in SEEDS)
+          + "; superseded (stored model ratio): "
+          + rng2([100*x for x in s_sup], '.0f') + "%")
 if pre_ok:
     B1.append(f"P70 | 192 | 'roughly half again its pre-correction size', "
               f"face value: excess over the excess before corrections 22 "
@@ -1122,13 +1203,14 @@ B1.append("P70 | 192 | forms tried for 'after that allowance' (old data "
 for (nm, fn), hit in zip(CAND_A, hitA):
     B1.append(f"    {rng2(both(fn, D_OLD), '+.3f')} "
               f"{'= as printed' if hit else '(not as printed)'}; corrected "
-              f"{rng2(both(fn, D_NEW), '+.3f')}: {nm}")
+              f"{rng2(both(fn, D_NEW, S7P), '+.3f')}: {nm}")
 B1.append("P70 | 192 | forms tried for the share covered (the first is the "
           "one used):")
 for (nm, fn), hit in zip(CAND_S, hitS):
     B1.append(f"    {rng2([100*x for x in both(fn, D_OLD)], '.0f')}% "
               f"{'= as printed' if hit else '(not as printed)'}; corrected "
-              f"{rng2([100*x for x in both(fn, D_NEW)], '.0f')}%: {nm}")
+              f"{rng2([100*x for x in both(fn, D_NEW, S7P)], '.0f')}%: "
+              f"{nm}")
 B1.append(f"P75 | 218 | band pairs at s >= 6 kAU, angle >= 75 deg | nine | "
           f"{NB0} | {NB1} | overshoot {C0[1]} -> {C1[1]}")
 B1.append(f"P75, P91 | 218, 285 | probability of that many or more at the "

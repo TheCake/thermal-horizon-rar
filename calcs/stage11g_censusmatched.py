@@ -27,7 +27,39 @@ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='repla
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.chdir(os.path.dirname(HERE))
 
-OUTPATH = 'data/stage11g_censusmatched.txt'
+# Stage 4QE (2026-12-14, Paper 1 recomputed on corrected pair velocities).
+# T3_ROT is the switch of the shared loader calcs/dr4_t3_loader.py (unset =
+# the velocities of the data block below; '1' = the turn of the east/north
+# axes between the two stars removed). S11G_TAG renames the output (naming
+# only; unset = the name as it was). With T3_ROT unset the script computes
+# what it did, line for line. With T3_ROT=1 the tag must start with 'rot'
+# (and only then may it). Then (i) every line of the stage is still printed
+# as it was: its data side, its gate G24-2, the labels P(>=9) and P(<=2) and
+# the letter still refer to the counts before the correction, (9, 2); (ii)
+# lines that start with "4QE" give the counts on the shared loader's
+# corrected velocities and the probabilities of those counts at the landed
+# cell; (iii) the cells are chosen on the older-rule cubes fitted on
+# corrected velocities, the files
+# data/stage7j_cube_full_photow3_t3<tag>_<seed>_<law>.npy. The model side
+# reads no pair velocity, so at a cell that has not moved its expectations
+# are those of the stored output.
+_rot_raw = os.environ.get('T3_ROT', '')
+assert _rot_raw in ('', '1'), f'T3_ROT: unknown {_rot_raw!r}'
+T3ROT = (_rot_raw == '1')
+S11G_TAG = os.environ.get('S11G_TAG', '')
+assert S11G_TAG == '' or (S11G_TAG.isalnum() and S11G_TAG.islower()), S11G_TAG
+assert T3ROT == S11G_TAG.startswith('rot'), \
+    'T3_ROT=1 needs S11G_TAG starting with rot; such a tag needs T3_ROT=1'
+
+
+def _cube4qe(seed, law):
+    """T3_ROT=1 only: the older-rule cube fitted on corrected velocities"""
+    assert T3ROT
+    return np.load(f'data/stage7j_cube_full_photow3_t3{S11G_TAG}_'
+                   f'{seed}_{law}.npy')
+
+OUTPATH = (f'data/stage11g_censusmatched_{S11G_TAG}.txt' if S11G_TAG
+           else 'data/stage11g_censusmatched.txt')
 OUT = io.open(OUTPATH, 'w', encoding='utf-8')
 def P(s=''):
     print(s, flush=True); OUT.write(str(s) + '\n'); OUT.flush()
@@ -238,6 +270,75 @@ t7kb = io.open('data/stage7kb_census.txt', encoding='utf-8').read()
 old = re.findall(r"newton-best  \(fpm=3\.0, sq=0\.1\): mu_band = ([\d.]+), P\(>=9\) = [\dEe.+-]+ -> \S+  \[overshoot mu = ([\d.]+)", t7kb)
 P(f"  co-read: the pre-A8 (CS 1.4142) 7kb archive of 2026-10-11 13:58 printed {old} -- the Paper 1 0.18 figures 30.4/29.1/20/19")
 
+ROT4QE = None
+if T3ROT:      # stage 4QE; see the note at the top
+    from dr4_t3_loader import t3_load
+
+    def _bins4qe(v, g):
+        """the lines of the data block above (band and overshoot pairs per
+        separation bin at angles of 75 degrees or more) on velocities v and
+        angles g"""
+        pp_ = g >= 75
+        out_ = []
+        for b in SBINS:
+            m = (s_d >= b[0]) & (s_d < b[1]) & pp_
+            out_.append((int(np.sum(m & (v >= 1.414) & (v < 1.67))),
+                         int(np.sum(m & (v >= 1.67) & (v < 2.2)))))
+        return out_
+
+    assert _bins4qe(vt_d, gam_d) == data_bins, \
+        'the copy of the data block does not reproduce it'
+    _rot_env = os.environ.pop('T3_ROT')
+    _L0 = t3_load('edr3', 'scale:1', d=d)
+    os.environ['T3_ROT'] = _rot_env
+    assert _L0['rot'] is False and np.array_equal(_L0['ok'], ok) \
+        and all(np.array_equal(_L0[k_], v_) for k_, v_ in (
+            ('s_d', s_d), ('Mtot_d', Mtot_d), ('vt_d', vt_d),
+            ('gam_d', gam_d))), \
+        'the shared loader (switch off) is not the data block'
+    _LR = t3_load('edr3', 'scale:1', d=d)
+    assert _LR['rot'] is True and np.array_equal(_LR['ok'], ok) \
+        and all(np.array_equal(_LR[k_], v_) for k_, v_ in (
+            ('s_d', s_d), ('Mtot_d', Mtot_d))) \
+        and all(np.array_equal(a_, b_) for a_, b_ in zip(
+            _LR['noise_pool'], _L0['noise_pool'])), \
+        'T3_ROT=1 changed an array that holds no pair velocity'
+    _nmv = int(np.count_nonzero((_LR['vt_d'] != vt_d)
+                                | (_LR['gam_d'] != gam_d)))
+    assert _nmv > 0, 'T3_ROT=1 moved no pair: the switch did not act'
+    _bins_r = _bins4qe(_LR['vt_d'], _LR['gam_d'])
+    _rows_r = list(csv.DictReader(io.open('data/ceiling_pairs_rot.csv',
+                                          encoding='utf-8', newline='')))
+    _csv_r = (sum(1 for r in _rows_r if r['band_corr'] == 'band'),
+              sum(1 for r in _rows_r if r['band_corr'] == 'above'
+                  and 1.67 <= float(r['vt_corr']) < 2.2))
+    ROT4QE = dict(m=totals(_bins_r, MATCHED), all=totals(_bins_r, range(4)))
+    for _s in (31, 101):
+        for _l in ('simple', 'BE'):
+            assert np.array_equal(
+                np.load(f'data/stage7j_cubeoff_full_photow3_t3{S11G_TAG}_'
+                        f'{_s}_{_l}.npy'),
+                np.load(f'data/stage7j_cube_full_photow3_{_s}_{_l}.npy')), \
+                f'switch-off cube of the corrected fit differs: {_s} {_l}'
+    P(f"4QE T3_ROT=1 (outputs tagged {S11G_TAG}): the shared loader with "
+      f"the switch off equals the data block bit for bit (mask, "
+      f"separations, masses, velocities, angles); with the switch on the "
+      f"mask, separations, masses and noise pools are unchanged and {_nmv} "
+      f"of {len(vt_d)} pairs differ in velocity or angle.")
+    P("4QE data side on corrected velocities (same lines): "
+      + "; ".join(f"bin {b[0]}-{b[1]} kAU band {x[0]} overshoot {x[1]}"
+                  for b, x in zip(SBINS, _bins_r))
+      + f"; s >= 6 kAU band {ROT4QE['m'][0]}, overshoot {ROT4QE['m'][1]}; "
+      f"all separations band {ROT4QE['all'][0]}, overshoot "
+      f"{ROT4QE['all'][1]}; data/ceiling_pairs_rot.csv: band rows "
+      f"{_csv_r[0]}, overshoot rows {_csv_r[1]} -> "
+      f"{'the list agrees' if _csv_r == ROT4QE['m'] else 'THE LIST DIFFERS'}")
+    P(f"4QE cells below: from data/stage7j_cube_full_photow3_t3{S11G_TAG}_"
+      f"<seed>_<law>.npy (older transfer rule, corrected velocities); the "
+      f"switch-off cubes of that fit equal the stored cubes in every bit. "
+      f"Every other line is the stage's own and refers to the counts "
+      f"before the correction, ({NOBS}, {NHI}).")
+
 # ---- the model matrix --------------------------------------------------------
 t0 = time.time()
 G1_OK, letter_in = True, {}
@@ -249,6 +350,8 @@ for seed in (31, 101):
     P(f"\n================= seed {seed} =================")
     p = build_pop(seed)
     cw = np.load(f'data/stage7j_cube_full_photow3_{seed}_simple.npy')
+    if T3ROT:      # stage 4QE, T3_ROT=1 only
+        cw = _cube4qe(seed, 'simple')
     cbs = cw + prior_eta.reshape((1, 2, 1, 1, 1, 1, 1, 1, 1)) + LNPI.reshape((1, 1, 1, -1, 1, 1, 1, 1, 1))
     bx = np.unravel_index(np.nanargmax(cbs[0]), cbs[0].shape)
     ei, wi, fi, ci, yi, pi, ki, si = bx
@@ -274,6 +377,15 @@ for seed in (31, 101):
     s_a, pea, pda, pca, pja = stats_line("  all-bin (legacy convention) landed", mu_all, muh_all, legacy=True)
     P(s_a + f"  [data at all s: {nb_all}, {nh_all}; P(>= {nb_all}) {float(poisson.sf(nb_all-1, mu_all)):.3e}, P(>= {nh_all}) {float(poisson.sf(nh_all-1, muh_all)):.3e}]")
     letter_in[(seed, 'landed')] = (pe, pc, pj)
+    if T3ROT:      # stage 4QE: the corrected counts at the same expectations
+        (_nb, _nh), (_na, _ha) = ROT4QE['m'], ROT4QE['all']
+        P(f"  4QE seed {seed}: landed matched expectation {mu_m:.4f} / "
+          f"{muh_m:.4f}; counts on corrected velocities ({_nb}, {_nh}): "
+          f"P(>= {_nb}) {float(poisson.sf(_nb-1, mu_m)):.3e}, P(<= {_nh}) "
+          f"{float(poisson.cdf(_nh, muh_m)):.3e}; all separations "
+          f"{mu_all:.4f} / {muh_all:.4f} against ({_na}, {_ha}): "
+          f"P(>= {_na}) {float(poisson.sf(_na-1, mu_all)):.3e}, "
+          f"P(>= {_ha}) {float(poisson.sf(_ha-1, muh_all)):.3e}")
     # S7 separation trend
     P("S7 per-bin data/model band ratio at the landed cell: " + "  ".join(
         f"[{b[0]}-{b[1]}: {x[0]}/{m[0]:.2f}]" for b, x, m in zip(SBINS, data_bins, pb)))
@@ -303,6 +415,9 @@ for seed in (31, 101):
     P("S3 boost cells (matched s>=6):")
     for law, TAB in (('simple', TAB_S), ('BE', TAB_B)):
         cwl = np.load(f'data/stage7j_cube_full_photow3_{seed}_{law}.npy')
+        if globals().get('T3ROT'):   # stage 4QE, T3_ROT=1 only (absent and
+            # skipped where other scripts execute these lines from source)
+            cwl = _cube4qe(seed, law)
         cb = cwl + prior_eta.reshape((1, 2, 1, 1, 1, 1, 1, 1, 1)) + LNPI.reshape((1, 1, 1, -1, 1, 1, 1, 1, 1))
         cells = []
         bxa = np.unravel_index(np.nanargmax(cb), cb.shape)

@@ -1,6 +1,6 @@
 STAGE 4QE, part E7: numbers of Paper 1's recomputed edition that no script printed so far
 (EDR3 catalogue only; no GPU; no archive asked; script calcs/stage4qe_extra.py; corrected velocities from calcs/dr4_t3_loader.py, T3_ROT=1)
-kept pairs: 14071; identity checks: 33, failed: 0
+kept pairs: 14071; identity checks: 35, failed: 0
 
 0. IDENTITY CHECKS (the switch-off point first; one line each, both values)
 PASS  the loader's block and its public entry t3_load give the same pairs and velocities, switch off and on: kept pairs 14071, switch flags False and True | expected 14071, False and True, equal arrays
@@ -25,6 +25,8 @@ PASS  P70 the stored forward median (data/stage7ka_median.txt): two realizations
 PASS  P70/P91 excess at reweighted face value, as printed +0.059 to 0.069 (data ratio as printed minus the stored reweighted model ratio): printed +0.059 to +0.069 | reproduced +0.059 to +0.069
 PASS  P70/P91 excess after the scale-free allowance, as printed +0.042 to 0.046 (data ratio minus the model ratio divided by the model's scale-free control, both before the reweighting): printed +0.042 to +0.046 | reproduced +0.042 to +0.046
 PASS  P70 share of the gap covered, as printed 12 to 24% ((reweighted model ratio minus 1) over (data ratio minus 1)): printed 12 to 24 | reproduced 12 to 24
+PASS  P70 the forward median of the present model (data/stage7ka_median_off4qe.txt, data/stage7ka_median_rot4qe.txt; noise term of the selection ceiling 2.0 sigma): the Newton-best ratio and the controls are the same with the correction off and at the cells of the corrected fits (the cell did not move); against the stored output (1.4142 sigma) the controls are equal and the Newton-best ratios higher by at most 0.001: stored 1.006 / 1.009, 1.015 / 1.019 | present 1.007 / 1.010, 1.016 / 1.020; largest difference 0.001
+PASS  P70 the lines 4QE of the corrected run: its data ratio is the corrected ratio of this script, its unrounded model values print as its own lines, and its excess and share are the forms used here on those unrounded values: data ratio 1.0600, 1.0600 | model 1.006528 / 1.009915, 1.015927 / 1.019878
 PASS  P70 the forms tried for the two numbers: exactly one reproduces each printed range at the stored three decimals, and it is the one used: forms tried 7 and 4 | reproducing 1 and 1
 PASS  P70 'roughly half again its pre-correction size', face value: the excess as printed over the excess before corrections 22 and 23 (LEDGER.csv, row bin-7ka-median: model 1.033 and 1.043 against 1.078, excess +0.045 and +0.035); mark: both quotients between 1.4 and 1.7: printed 'roughly half again' | reproduced quotients 1.53, 1.69
 PASS  P75 the stored expectations of the fitted Newtonian cell (data/stage11g_censusmatched.txt): 4.2 to 4.3 band and 3.4 to 3.5 overshoot pairs, and the stored probabilities of nine or more and of two or fewer lie in the range that the two decimals of the expectations allow: stored 4.33: 3.279e-02, 3.51: 3.195e-01; 4.16: 2.652e-02, 3.35: 3.503e-01 | here 3.289e-02, 3.190e-01; 2.652e-02, 3.495e-01
@@ -35,32 +37,33 @@ PASS  P82 the stored model steps (data/stage7l_step.txt) round to the steps as p
 PASS  P82 'approximately 1.1 sigma' and 'below 1 sigma', at the steps as printed, in two readings of the sentence (A: their own sigma, 0.20 over 2.7; B: half the 68% interval of the step on our data, switch off): both readings give 1.1 and a separation below 1: printed 1.1 and below 1 | reproduced A 1.08 and 0.95; B 1.06 and 0.93
 PASS  P77 'P about 0.09' (data/stage8kb_nss.txt: two flagged among seven covered pairs of the nine, at the rate of the wide pairs 106/1437; the lab notebook gives it by hand): probability of two or more: printed about 0.09 | reproduced 0.089 as a binomial tail, 0.095 as a Poisson tail
 PASS  P77 the pairs of the first derivation's object-level list (data/stage4qe_modelfree.txt, part 3E) are the band pairs counted here with the switch on: stored separations 18.81, 19.66, 6.56, 7.26, 8.39, 8.82, 9.07, 9.83 | here 18.81, 19.66, 6.56, 7.26, 8.39, 8.82, 9.07, 9.83
-PASS  stored outputs untouched (SHA-256 before and after, 10 files): changed: none | expected none
+PASS  stored outputs untouched (SHA-256 before and after, 12 files): changed: none | expected none
 
 1. NUMBERS THAT WERE HAND ARITHMETIC (six sites: P07, P12, P70, P75, P82, P91; and the 'P about 0.09' of P77)
-The model side (forward median, census expectations, model steps) is read from stored outputs and is not recomputed here; those values were computed before this correction, with the older transfer rule, and stand only if the cell they were evaluated at does not move. The corrected column changes the data side alone.
+The model side (forward median, census expectations, model steps) is read from outputs of other scripts and is not recomputed here; it was computed with the older transfer rule and stands where the cell it was evaluated at did not move (it did not: data/stage4qe_gpu_reads.txt).
+The forward median is read twice. 'As printed' and 'reproduced' use data/stage7ka_median.txt, the output of 2026-10-11 from which the paper took its numbers. That output belongs to an earlier state of the model's selection ceiling (noise term 1.4142 sigma; 2.0 since that evening) and the present model does not give it again. The corrected column therefore uses data/stage7ka_median_rot4qe.txt, the run of the present model at the cells of the corrected fits; the value that the stored model ratio would give is printed beside it and marked superseded.
 ID | line | quantity | as printed | reproduced, switch off | corrected | interval or note
 P70 | 192 | data ratio of medians 6-30 over 0.2-2 kAU | 1.078 | 1.0784 | 1.0600 | used below to three decimals, as stage 7K-a's own line does: 1.078 -> 1.060
-P70 | 192 | model ratio at the fitted Newtonian cell, reweighted (stored) | 1.009 to 1.019 | 1.009 to 1.019 | not recomputed | before the reweighting 1.006 to 1.015; scale-free control 0.975 to 0.980
-P70, P91 | 192, 285 | excess at reweighted face value = data ratio minus reweighted model ratio | +0.059 to 0.069 | +0.059 to +0.069 | +0.041 to +0.051 | per realization (31, 101): +0.069, +0.059 -> +0.051, +0.041; the three decimals of the stored model ratio allow +0.0405 to +0.0515; at the unrounded data ratio +0.0410 to +0.0510
-P70, P91 | 192, 285 | excess after the scale-free allowance = data ratio minus (model ratio over scale-free control), both before the reweighting | +0.042 to 0.046 | +0.042 to +0.046 | +0.024 to +0.028 | per realization: +0.0462, +0.0423 -> +0.0282, +0.0243; the three decimals of the stored values allow +0.0232 to +0.0292; at the unrounded data ratio +0.0243 to +0.0283
-P70 | 192 | share of the gap covered = (reweighted model ratio minus 1) over (data ratio minus 1) | 12 to 24% | 12 to 24% | 15 to 32% | per realization: 11.5, 24.4 -> 15.0, 31.7; the three decimals of the stored model ratio allow 14.2 to 32.5; at the unrounded data ratio 15.0 to 31.6
-P70 | 192 | 'roughly half again its pre-correction size', face value: excess over the excess before corrections 22 and 23 (ledger row bin-7ka-median: +0.045, +0.035 against the data ratio 1.078) | half again | 1.53 to 1.69 times | 1.13 to 1.17 times | the corrected excess is larger than the pre-correction one by +0.006 and +0.006. On the other basis, the pre-correction model ratio (1.033, 1.043) set against the corrected data ratio gives +0.027, +0.017, and the corrected excess is 1.89 to 2.41 times that. The two bases are different comparisons.
+P70 | 192 | model ratio at the fitted Newtonian cell, reweighted | 1.009 to 1.019 | 1.009 to 1.019 | 1.010 to 1.020 | present model (unrounded 1.009915, 1.019878); before the reweighting 1.006 to 1.015 -> 1.007 to 1.016 (unrounded 1.006528, 1.015927); scale-free control 0.975 to 0.980 -> 0.975 to 0.980 (unrounded 0.974576, 0.979838)
+P70, P91 | 192, 285 | excess at reweighted face value = data ratio minus reweighted model ratio | +0.059 to 0.069 | +0.059 to +0.069 | +0.040 to +0.050 | per realization (31, 101): +0.069, +0.059 -> +0.050, +0.040; from the unrounded model and data ratios +0.0501, +0.0402; superseded (stored model ratio): +0.041 to +0.051
+P70, P91 | 192, 285 | excess after the scale-free allowance = data ratio minus (model ratio over scale-free control), both before the reweighting | +0.042 to 0.046 | +0.042 to +0.046 | +0.023 to +0.027 | per realization: +0.0462, +0.0423 -> +0.0272, +0.0233; from the unrounded model and data ratios +0.0273, +0.0232; superseded (stored model ratio): +0.024 to +0.028
+P70 | 192 | share of the gap covered = (reweighted model ratio minus 1) over (data ratio minus 1) | 12 to 24% | 12 to 24% | 17 to 33% | per realization: 11.5, 24.4 -> 16.7, 33.3; from the unrounded model and data ratios 16.5, 33.1; superseded (stored model ratio): 15 to 32%
+P70 | 192 | 'roughly half again its pre-correction size', face value: excess over the excess before corrections 22 and 23 (ledger row bin-7ka-median: +0.045, +0.035 against the data ratio 1.078) | half again | 1.53 to 1.69 times | 1.11 to 1.14 times | the corrected excess is larger than the pre-correction one by +0.005 and +0.005. On the other basis, the pre-correction model ratio (1.033, 1.043) set against the corrected data ratio gives +0.027, +0.017, and the corrected excess is 1.85 to 2.35 times that. The two bases are different comparisons.
 P70 | 192 | the same after the allowance ('either way') | half again | NOT REPRODUCED | not computed | the pre-correction scale-free control is in no stored output of the working tree (the ledger row gives the model ratio and a baseline of 0.986 and 0.992 only)
-P07, P12 | 11, 21 | 'sharpen rather than remove', 'persists and sharpened': the sentences carry no number; the excess at face value behind them | (none) | before corrections 22 and 23 +0.035 to +0.045, as printed in draft 0.21 +0.059 to +0.069 | +0.041 to +0.051 | corrections 22 and 23 lowered the model side; this correction lowers the data side by 0.0184
+P07, P12 | 11, 21 | 'sharpen rather than remove', 'persists and sharpened': the sentences carry no number; the excess at face value behind them | (none) | before corrections 22 and 23 +0.035 to +0.045, as printed in draft 0.21 +0.059 to +0.069 | +0.040 to +0.050 | corrections 22 and 23 lowered the model side; this correction lowers the data side by 0.0184
 P70 | 192 | forms tried for 'after that allowance' (old data ratio, stored three decimals; the first is the one used):
-    +0.042 to +0.046 = as printed; corrected +0.024 to +0.028: data minus (model / control), both before the reweighting
-    +0.049 to +0.054 (not as printed); corrected +0.031 to +0.036: data minus (model / control), both reweighted
-    +0.038 to +0.043 (not as printed); corrected +0.020 to +0.025: data minus (reweighted model / control before the reweighting)
-    +0.043 to +0.047 (not as printed); corrected +0.025 to +0.029: data minus model minus (1 minus control), both before the reweighting
-    +0.039 to +0.044 (not as printed); corrected +0.021 to +0.026: data minus reweighted model minus (1 minus control before the reweighting)
-    +0.049 to +0.054 (not as printed); corrected +0.031 to +0.036: data minus model minus (1 minus control), both reweighted
-    +0.041 to +0.045 (not as printed); corrected +0.024 to +0.028: (data times control) minus model, both before the reweighting
+    +0.042 to +0.046 = as printed; corrected +0.023 to +0.027: data minus (model / control), both before the reweighting
+    +0.049 to +0.054 (not as printed); corrected +0.030 to +0.035: data minus (model / control), both reweighted
+    +0.038 to +0.043 (not as printed); corrected +0.019 to +0.024: data minus (reweighted model / control before the reweighting)
+    +0.043 to +0.047 (not as printed); corrected +0.024 to +0.028: data minus model minus (1 minus control), both before the reweighting
+    +0.039 to +0.044 (not as printed); corrected +0.020 to +0.025: data minus reweighted model minus (1 minus control before the reweighting)
+    +0.049 to +0.054 (not as printed); corrected +0.030 to +0.035: data minus model minus (1 minus control), both reweighted
+    +0.041 to +0.045 (not as printed); corrected +0.023 to +0.027: (data times control) minus model, both before the reweighting
 P70 | 192 | forms tried for the share covered (the first is the one used):
-    12 to 24% = as printed; corrected 15 to 32%: (reweighted model minus 1) over (data minus 1)
-    8 to 19% (not as printed); corrected 10 to 25%: (model minus 1) over (data minus 1), before the reweighting
-    23 to 35% (not as printed); corrected 29 to 44%: (reweighted model minus baseline) over (data minus baseline), baseline = the model's Newtonian ratio with baseline noise (the form of the superseded ledger row)
-    26 to 33% (not as printed); corrected 32 to 41%: the same with baseline = the reweighted scale-free control
+    12 to 24% = as printed; corrected 17 to 33%: (reweighted model minus 1) over (data minus 1)
+    8 to 19% (not as printed); corrected 12 to 27%: (model minus 1) over (data minus 1), before the reweighting
+    23 to 35% (not as printed); corrected 31 to 45%: (reweighted model minus baseline) over (data minus baseline), baseline = the model's Newtonian ratio with baseline noise (the form of the superseded ledger row)
+    26 to 33% (not as printed); corrected 33 to 43%: the same with baseline = the reweighted scale-free control
 P75 | 218 | band pairs at s >= 6 kAU, angle >= 75 deg | nine | 9 | 8 | overshoot 2 -> 2
 P75, P91 | 218, 285 | probability of that many or more at the stored expectations 4.16 and 4.33 | 0.027 to 0.033 | 0.027 to 0.033 | 0.061 to 0.073 | per realization (31, 101): 0.0329, 0.0265 -> 0.0732, 0.0612; the two decimals of the stored expectations allow 0.061 to 0.074; expectations as stored
 P75 | 218 | the same as a normal equivalent, one-sided | about two standard deviations | 1.84 to 1.93 | 1.45 to 1.54 | two-sided: 2.13 to 2.22 -> 1.79 to 1.87
@@ -173,4 +176,4 @@ v = scaled velocity, angle = between velocity and separation, before -> after th
   for comparison, the removed term over the velocity scale in the bin (214 pairs): median 0.0597, 84% 0.2263, 97.5% 0.9782; pairs above 0.4: 16
   which of the two changes takes each pair out (in the order above): with the old angle and the new velocity the three would read band, below, band; with the new angle and the old velocity angle<75, angle<75, angle<75
 
-checks PASS (33 of 33)
+checks PASS (35 of 35)

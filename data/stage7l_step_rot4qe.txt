@@ -1,0 +1,20 @@
+STAGE 7L L3: data step (cook mask, vt<2.5, r/rM (1.0, 3.1)/(0.05, 0.5)) = 0.985 (68% CI 0.909-1.060; N = 795/148)
+4QE T3_ROT=1 (outputs tagged rot4qe): the shared loader with the selection as sample mask keeps the same 1194 pairs; with the switch off its velocities equal those of the data block within 1.1e-16 (the block writes one product in another order) and give the line above digit for digit; separations, masses and errors are equal bit for bit and unchanged by the switch; with the switch on 1194 of 1194 velocities differ.
+4QE data step on corrected velocities (same masks, vt<2.5, seed 7, 400 resamples) = 0.996 (68% CI 0.904-1.055; N = 795/148)
+4QE cells below: from data/stage7j_cube_full_photow3_t3rot4qe_<seed>_<law>.npy (older transfer rule, corrected velocities); the switch-off cubes of that fit equal the stored cubes in every bit.
+
+== seed 31 ==
+G0-7L scale-free control: step = 0.998 -> PASS [0.990, 1.010]
+e-run Newton baseline (absorbers off, fpm=1.2): step = 1.003 (the honest zero point)
+newton-best  alpha=0.0: step = 1.010 (fcomp=0.2, fpm=3.0, kw=1.0, sq=0.1)
+boost-simple alpha=0.0: step = 1.010 (fcomp=0.2, fpm=3.0, kw=1.0, sq=0.1)
+boost-BE     alpha=0.0: step = 1.010 (fcomp=0.2, fpm=3.0, kw=1.0, sq=0.1)
+
+== seed 101 ==
+G0-7L scale-free control: step = 1.001 -> PASS [0.990, 1.010]
+e-run Newton baseline (absorbers off, fpm=1.2): step = 1.003 (the honest zero point)
+newton-best  alpha=0.0: step = 1.010 (fcomp=0.2, fpm=3.0, kw=1.0, sq=0.1)
+boost-simple alpha=0.5: step = 1.082 (fcomp=0.2, fpm=2.4, kw=1.0, sq=0.1)
+boost-BE     alpha=1.0: step = 1.041 (fcomp=0.2, fpm=2.1, kw=1.4, sq=0.1)
+
+done (5.8 min)

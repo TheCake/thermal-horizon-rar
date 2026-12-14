@@ -42,7 +42,48 @@ from scipy.special import logsumexp
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.chdir(os.path.dirname(HERE))
-os.makedirs('papers/figs', exist_ok=True)
+# ---- stage 4QE (2026-12-14): switches for the corrected edition ------
+# With every switch unset this script is the build of draft 0.21: the
+# same lines run, the same files are written under the same names.
+#   T3_ROT=1  the pair velocities come from calcs/dr4_t3_loader.py with
+#             the turn of the east/north axes between the two stars of a
+#             pair removed, and every fit quantity comes from tables and
+#             cubes on those velocities (helpers and their checks:
+#             calcs/stage4qe_figures.py, class Corrected). A panel whose
+#             corrected input does not exist yet is not drawn; the file
+#             then carries the suffix _waiting. Needs P1F_OUT.
+#   P1F_OUT   directory for the figures and for the provenance text
+#             (paper1_figs.txt in that directory; unset: papers/figs and
+#             data/paper1_figs.txt as before)
+#   P1F_GPU=0 no GPU is used: the model curves of Figure 1 are left out
+#   P1F_QTAG  tag of the refit queue's outputs (default rot4qe)
+#   P1F_7KA, P1F_7L, P1F_11G  with T3_ROT=1 only: model-side texts to
+#             read in place of the stored ones (after a rerun at a cell
+#             that moved)
+import sys
+T3ROT = os.environ.pop('T3_ROT', '')
+if T3ROT not in ('', '1'):
+    raise SystemExit(f"T3_ROT: unknown {T3ROT!r}")
+T3ROT = (T3ROT == '1')
+FIGDIR = (os.environ.get('P1F_OUT') or 'papers/figs').replace('\\', '/')
+PROV = ('data/paper1_figs.txt' if FIGDIR == 'papers/figs'
+        else f'{FIGDIR}/paper1_figs.txt')
+USE_GPU = os.environ.get('P1F_GPU', '1') != '0'
+QTAG = os.environ.get('P1F_QTAG') or 'rot4qe'
+F11G, F7KA, F7L = ('data/stage11g_censusmatched.txt',
+                   'data/stage7ka_median.txt', 'data/stage7l_step.txt')
+if T3ROT:
+    if FIGDIR == 'papers/figs':
+        raise SystemExit("T3_ROT=1: set P1F_OUT to a directory of its own; "
+                         "the figures and the provenance text of draft 0.21 "
+                         "are not overwritten")
+    F11G = os.environ.get('P1F_11G') or F11G
+    F7KA = os.environ.get('P1F_7KA') or F7KA
+    F7L = os.environ.get('P1F_7L') or F7L
+def SFX(complete):
+    """file-name suffix of a figure that is not complete"""
+    return '' if complete else '_waiting'
+os.makedirs(FIGDIR, exist_ok=True)
 L_ = []
 def P(s):
     print(s, flush=True)
@@ -52,6 +93,9 @@ def openr(p):
     return io.open(p, encoding='utf-8', errors='replace').read()
 
 P("PAPER 1 FIGURES - provenance-gated build (0.18)")
+if T3ROT or FIGDIR != 'papers/figs' or not USE_GPU:
+    P(f"4QE switches: T3_ROT {'= 1' if T3ROT else 'unset'}; figures to "
+      f"{FIGDIR}; GPU {'used' if USE_GPU else 'not used'}")
 
 # ---------------- catalog loader (verbatim 9F construction) ---------
 from astropy.io import fits
@@ -181,7 +225,33 @@ P(f"G-F2 census regression: loader band/over = {n_band}/{n_over}; "
 # read from stage11g (model restricted to the census's own separation
 # range, s >= 6 kAU); the 7kb/11d all-separation expectations are RETIRED
 # for this figure and appear only as the labelled legacy co-read.
-t11g = openr('data/stage11g_censusmatched.txt')
+
+# ---- stage 4QE: the corrected pair velocities (T3_ROT=1 only) -------
+# Everything above this line ran on the velocities of the inline block,
+# so gates G-F1 and G-F2 above are the switch-off point inside this run
+# (the block above is left as it was: calcs/stage4qe_modelfree.py
+# executes it from this file's text). The corrected velocities come from
+# calcs/dr4_t3_loader.py; the anchor and census lines above are then
+# executed a second time, from this file's own text, on those arrays.
+OFF = {}       # with T3_ROT=1: the values of the uncorrected velocities
+C4 = None
+if T3ROT:
+    sys.path.insert(0, HERE)
+    import stage4qe_figures as S4F
+    C4 = S4F.Corrected(P, QTAG)
+    OFF.update(vt_d=vt_d, gam_d=gam_d, B_all=B_all, ci=ci, n_band=n_band,
+               n_over=n_over, vtp=vtp, nb_all_s=nb_all_s, nh_all_s=nh_all_s)
+    vt_d, gam_d = C4.velocities(d, dict(
+        ok=ok, s_d=s_d, Mtot_d=Mtot_d, vt_d=vt_d, gam_d=gam_d, sig_ok=sig_ok))
+    exec(C4.own('mask_n = (s_d >= 0.2)', 'g1 = abs(B_all'))
+    g1 = g1 and C4.gate_anchor(OFF, B_all, ci)
+    exec(C4.own('perp = (s_d >= 6)', 'rows = list(csv.DictReader('))
+    exec(C4.own('rows = list(csv.DictReader(', 'g2 = (n_band == 9',
+                swap=("'data/ceiling_pairs.csv'",
+                      "'data/ceiling_pairs_rot.csv'")))
+    g2 = g2 and C4.gate_census(OFF, n_band, n_over, c_band, c_over,
+                               nb_all_s, nh_all_s)
+t11g = openr(F11G)
 nb_m = [(float(a), float(b), float(pe), float(pc)) for a, b, pe, pc in re.findall(
     r"MATCHED s>=6 \(PRIMARY\) landed\s+mu_band\s+([\d.]+) mu_hi\s+([\d.]+) \| "
     r"P_excess=P\(>=9\) ([\dEe.+-]+) P_deficit=P\(<=9\) [\dEe.+-]+ "
@@ -206,7 +276,7 @@ P(f"G-F6 stage11g parse (matched census; letter {letter}): landed matched = "
   f"{[(a, b) for a, b, _, _ in nb_m]}, all-bin = {nb_all} -> {'PASS' if g6 else 'FAIL'}")
 assert g6
 
-t7ka = openr('data/stage7ka_median.txt')
+t7ka = openr(F7KA)
 Rn = [float(x) for x in re.findall(
     r"newton       alpha=0\.0 .*?: R = [\d.]+ nat / ([\d.]+) reweighted",
     t7ka)]
@@ -224,7 +294,7 @@ P(f"parsed 7K-a: forward newton R = {Rn}; boosted (alpha>0) R = "
   f"{Rboost} (of {len(prof_ka)} profiled rows); cell eta={ETA0} "
   f"wr={WR0} fcomp={FC_C} fpm={FPM_C} kw={KW_C} sq={SQ_C}")
 
-t7l = openr('data/stage7l_step.txt')
+t7l = openr(F7L)
 mstep = re.search(r"data step .* = ([\d.]+) \(68% CI ([\d.]+)-([\d.]+)",
                   t7l)
 step_d = (float(mstep.group(1)), float(mstep.group(2)),
@@ -237,6 +307,9 @@ step_boost = [float(s) for _, a, s in re.findall(
 assert len(step_nb) == 2 and len(step_boost) >= 2
 P(f"parsed 7L: data step = {step_d}; newton steps = {step_nb}; "
   f"boosted (alpha>0) steps = {step_boost}")
+if T3ROT:      # the observed step is a data number: the model-free record
+    OFF['step_d'] = step_d
+    step_d = C4.step(step_d)
 
 t9j = openr('data/stage9j_stdext.txt')
 qa = re.findall(r"Q([1-4])-alone full: a_marg = ([\d.]+)", t9j)
@@ -255,6 +328,14 @@ meter = {}
 for sd, q, v in mq:
     meter.setdefault(int(sd), {})[int(q)] = float(v)
 P(f"parsed 9L meter (withdrawn calibrator, audit record): {meter}")
+if T3ROT:      # Figure 2b: the meter of the queue's run, parsed as above
+    OFF['meter'] = meter
+    t9l = C4.meter_text()
+    if t9l is None:
+        meter = None
+    else:
+        exec(C4.own('mq = re.findall(', 'P(f"parsed 9L meter'))
+        P(f"4QE parsed 9L meter on corrected velocities: {meter}")
 
 # ---------------- Fig 3a recompute (shared combiner, rebuilt tables)
 A5 = np.array([0.0, 0.5, 1.0, 1.5, 2.0])
@@ -288,6 +369,10 @@ for i4, (law, seed) in enumerate(ORDER4):
       f"(9J printed {mdrop_t[i4]:.3f})")
 P(f"G-F3 9J M-DROP lineage (4 values, <=0.002) -> "
   f"{'PASS' if g3 else 'FAIL'}")
+if T3ROT:      # Figures 2a and 3a from the corrected strata tables
+    OFF.update(dose=dose, posts=posts)
+    dose, posts, _g3c = C4.strata(dose, posts, marg13, ORDER4)
+    g3 = g3 and _g3c
 
 # ---------------- Fig 3b recompute (fcomp-pinned, photow3 cubes) ----
 # grammar lifted verbatim from calcs/round54_gb.py GB-3 (round-verified)
@@ -344,6 +429,9 @@ P("operative fcomp-pinned table (CS = 2.0 cubes): " + "; ".join(
 P(f"G-F4 fcomp-pinned vs round-54 comparator within the A8-sanctioned "
   f"rebuild band (12 cells + D2, a<=0.05, dN<=1.5) -> "
   f"{'PASS' if g4 else 'FAIL'}")
+if T3ROT:      # Figure 3b from the older-rule cubes on corrected velocities
+    OFF.update(pin=pin, D2cur=D2cur)
+    pin, D2cur = C4.pinned(pin, D2cur, ORDER4)   # None while the queue runs
 
 # ---------------- Fig 4 parse: corrected + archived 7J-g reads ------
 RX_JG = re.compile(r"\[(simple|BE) (\d+) (2D|vt) (sqfree|sq0)\] "
@@ -376,10 +464,29 @@ g5 = (old_gap >= 0.15) and (abs(new_gap) <= 0.10)
 P(f"G-F5 phantom structure: archived vt-minus-2D (sq0 mean) = "
   f"{old_gap:+.3f} (phantom, bar >= +0.15); corrected = {new_gap:+.3f} "
   f"(agreement, bar |.| <= 0.10) -> {'PASS' if g5 else 'FAIL'}")
+MODEL_7K = MODEL_11G = CELL_KNOWN = True   # the model-side texts stand
+if T3ROT:      # Figure 4, right pair: the 7J-g reader on the new cubes
+    OFF.update(jg_new=jg_new, new_gap=new_gap)
+    _tjg = C4.phantom()                    # None while the queue runs
+    jg_new = parse_jg(_tjg) if _tjg is not None else None
+    if jg_new is not None:
+        assert len(jg_new) == 16, jg_new
+        new_gap = jg_mean(jg_new, 'vt', 'sq0') - jg_mean(jg_new, '2D', 'sq0')
+        P(f"4QE Figure 4 on corrected velocities: velocity-only minus joint "
+          f"(sq0 mean) = {new_gap:+.3f}; the bar of G-F5 for agreement "
+          f"(|.| <= 0.10) {'holds' if abs(new_gap) <= 0.10 else 'DOES NOT HOLD'}"
+          f" (reported, not a gate)")
+    # the cells at which the model side (7K-a, 7L, 11G, Figure 1) is evaluated
+    _cl = C4.cells(t7ka, t7l, t11g)
+    CELL_KNOWN, MODEL_7K, MODEL_11G = _cl['known'], _cl['m7k'], _cl['m11g']
+    if CELL_KNOWN:
+        ETA0, WR0, FC_C, FPM_C, KW_C, SQ_C = _cl['fig1']
 
-if not (g1 and g2 and g3 and g4 and g5):
+if not (g1 and g2 and g3 and g4 and g5) or (C4 is not None and not C4.ok):
     P("GATES FAILED - STOP, no figures written")
-    with io.open('data/paper1_figs.txt', 'w', encoding='utf-8') as f:
+    if C4 is not None:
+        C4.finish(FIGDIR)
+    with io.open(PROV, 'w', encoding='utf-8') as f:
         f.write("\n".join(L_)+"\n")
     raise SystemExit(1)
 
@@ -405,7 +512,7 @@ ax[0].legend(fontsize=6.5, loc='upper left')
 ax[0].set_title('(a) fitted amplitude by astrometric quality')
 ax[1].axhspan(1.89, 2.13, color='0.88')
 ax[1].axhline(2.00, color='k', ls=':', lw=0.8)
-for sd, m_ in ((31, 'o'), (101, 's')):
+for sd, m_ in (((31, 'o'), (101, 's')) if meter is not None else ()):
     ax[1].plot([1, 2, 3, 4], [meter[sd][q] for q in (1, 2, 3, 4)],
                marker=m_, lw=1, label=f'realization {sd}')
 ax[1].text(1.02, 2.015, 'flat-prior mean (2.00)', fontsize=7)
@@ -416,11 +523,15 @@ ax[1].set_xticklabels(['Q1', 'Q2', 'Q3', 'Q4'])
 ax[1].set_xlabel('RUWE quartile')
 ax[1].set_ylabel(r'$E[f_{\rm pm}]$ (0.2-2 kAU bin)')
 ax[1].set_ylim(1.75, 2.5)
-ax[1].legend(fontsize=6.5, loc='upper right')
+if meter is not None:
+    ax[1].legend(fontsize=6.5, loc='upper right')
+else:
+    S4F.waiting_note(ax[1], 'points not drawn:\nwaiting for the meter on\n'
+                     'corrected velocities', y=0.80)
 ax[1].set_title('(b) narrow-bin diagnostic (withdrawn calibrator)')
 fig.tight_layout()
 for ext in ('png', 'pdf'):
-    fig.savefig(f'papers/figs/fig2_dosecurve.{ext}')
+    fig.savefig(f'{FIGDIR}/fig2_dosecurve{SFX(meter is not None)}.{ext}')
 plt.close(fig)
 P("fig2 written (panel b re-annotated as the Section 4.1 audit record)")
 
@@ -436,25 +547,30 @@ ax[0].set_ylabel('posterior weight (clean strata)')
 ax[0].legend(fontsize=6.5)
 ax[0].set_title('(a) clean-strata posterior, measured companion prior')
 FPINS = [0.10, 0.20, 0.35]
-for i, (lw_, sd) in enumerate(ORDER4):
+for i, (lw_, sd) in enumerate(ORDER4 if pin is not None else ()):
     ys = [pin[(lw_, sd, fv)][0] for fv in FPINS]
     ax[1].plot(np.arange(3) + (i-1.5)*0.05, ys, marker=mk[i], ms=4,
                lw=1, label=labels[i])
-d10 = [pin[(l, s, 0.10)][1] for l, s in ORDER4]
-ax[1].text(0.06, 0.62, f'+{min(d10):.0f} to +{max(d10):.0f} lnL\n'
-           'over Newton', fontsize=7)
-ax[1].text(1.72, 0.045, r'$\alpha = 0$ exactly', fontsize=7)
+if pin is not None:
+    d10 = [pin[(l, s, 0.10)][1] for l, s in ORDER4]
+    ax[1].text(0.06, 0.62, f'+{min(d10):.0f} to +{max(d10):.0f} lnL\n'
+               'over Newton', fontsize=7)
+    ax[1].text(1.72, 0.045, r'$\alpha = 0$ exactly', fontsize=7)
+else:
+    S4F.waiting_note(ax[1], 'points not drawn:\nwaiting for the older-rule\n'
+                     'fits on corrected velocities')
 ax[1].set_xticks(np.arange(3))
 ax[1].set_xticklabels(['0.10\n(one step below)', '0.20\n(fitted)',
                        '0.35\n(measured)'], fontsize=7)
 ax[1].set_xlabel('companion fraction (pinned)')
 ax[1].set_ylabel(r'marginalized $\alpha$ (full sample)')
 ax[1].set_ylim(-0.05, 1.0)
-ax[1].legend(fontsize=6.5, loc='upper right')
+if pin is not None:
+    ax[1].legend(fontsize=6.5, loc='upper right')
 ax[1].set_title('(b) the amplitude-companion trade (Section 6.1)')
 fig.tight_layout()
 for ext in ('png', 'pdf'):
-    fig.savefig(f'papers/figs/fig3_priorfamily.{ext}')
+    fig.savefig(f'{FIGDIR}/fig3_priorfamily{SFX(pin is not None)}.{ext}')
 plt.close(fig)
 P("fig3 written (panel b = the fcomp-pinned trade)")
 
@@ -488,24 +604,29 @@ def rng3(vals):
     return f"{lo:.3f}" if f"{lo:.3f}" == f"{hi:.3f}" else f"{lo:.3f}-{hi:.3f}"
 pex = rng3([pe for _, _, pe, _ in nb_m]); pcl = rng3([pc for _, _, _, pc in nb_m])
 b05 = {fv: boost[('simple', 0.5, fv)] + boost[('BE', 0.5, fv)] for fv in (0.1, 0.35)}
+OBS_T, PGE_T, PLE_T = '(9, 2)', 'P(>=9)', 'P(<=2)'
+if T3ROT:      # the observed counts and the tail that belongs to them
+    OBS_T, PGE_T, PLE_T, pex = C4.census_labels(OFF, n_band, n_over, nb_m,
+                                                rng3, pex)
 txt = ("expected (band, overshoot) at s >= 6 kAU,\n"
-       "the census's own range; observed (9, 2):\n"
+       f"the census's own range; observed {OBS_T}:\n"
        f"  fitted Newton cell: {pair1(nb_m2)}\n"
-       f"    P(>=9) = {pex};  P(<=2) = {pcl}\n"
+       f"    {PGE_T} = {pex};  {PLE_T} = {pcl}\n"
        f"  Newton at companion fraction 0.10: {pair1([(a, b) for a, b, _ in lad[0.1]])}\n"
        f"  Newton at 0.35: {pair1([(a, b) for a, b, _ in lad[0.35]])}\n"
        f"  boosted alpha = 0.5 at 0.10: {pair1(b05[0.1])}; at 0.35: {pair1(b05[0.35])}\n"
        f"retired all-separation convention (0.18):\n"
        f"  model {rng2(nb_all)} vs data at all s ({nb_all_s}, {nh_all_s})")
-ax.text(0.985, 0.62, txt, transform=ax.transAxes, fontsize=6.0,
-        ha='right', va='top',
+# (with T3_ROT=1 the box sits higher: at 0.62 it hid the top of a bar)
+ax.text(0.985, 0.80 if T3ROT else 0.62, txt, transform=ax.transAxes,
+        fontsize=6.0, ha='right', va='top',
         bbox=dict(fc='white', ec='0.6', lw=0.5))
 ax.set_xlabel(r'$\tilde{v}$ (perpendicular column: '
               r'$s \geq 6$ kAU, $\gamma \geq 75^\circ$)')
 ax.set_ylabel('pairs')
 fig.tight_layout()
 for ext in ('png', 'pdf'):
-    fig.savefig(f'papers/figs/fig4_census.{ext}')
+    fig.savefig(f'{FIGDIR}/fig4_census{SFX(MODEL_11G)}.{ext}')
 plt.close(fig)
 P("fig4_census written (Figure 5 of the text; inset = matched-convention "
   "expectations from stage11g: fitted Newton cell, the companion ladder, "
@@ -538,48 +659,64 @@ ax.set_xlim(0.86, 1.22)
 ax.set_ylim(-0.6, len(rows5)-0.1)
 fig.tight_layout()
 for ext in ('png', 'pdf'):
-    fig.savefig(f'papers/figs/fig5_medians.{ext}')
+    fig.savefig(f'{FIGDIR}/fig5_medians{SFX(MODEL_7K)}.{ext}')
 plt.close(fig)
 P("fig5_medians written (Figure 6 of the text; boosted rows pool the "
   "alpha > 0 profiled cells only)")
 
 # ---- Fig 4 of the text: before/after window (file fig6_phantom) ----
-fig, ax = plt.subplots(figsize=(6.2, 3.4))
-configs = [(jg_old, 'vt', 'velocity-only\n(pre-correction\nwindow)'),
-           (jg_old, '2D', 'joint 2D\n(pre-correction\nwindow)'),
-           (jg_new, 'vt', 'velocity-only\n(corrected\nwindow)'),
-           (jg_new, '2D', 'joint 2D\n(corrected\nwindow)')]
-for i, (lw_, sd) in enumerate(ORDER4):
-    ysv = [src[(lw_, sd, ch, 'sq0')][0] for src, ch, _ in configs]
-    ax.plot(np.arange(4) + (i-1.5)*0.07, ysv, mk[i], ms=5,
-            label=labels[i])
-ax.axvline(1.5, color='0.75', lw=0.8)
-ax.annotate('', xy=(1.08, jg_mean(jg_old, '2D', 'sq0')+0.03),
-            xytext=(0.42, jg_mean(jg_old, 'vt', 'sq0')),
-            arrowprops=dict(arrowstyle='->', lw=1, color='0.3'))
-ax.text(0.30, 0.56, 'the direction channel\nvetoes the phantom',
-        fontsize=7, color='0.25')
-ax.text(2.52, 0.18, 'corrected window:\nchannels agree', fontsize=7,
-        color='0.25')
-ax.set_xticks(np.arange(4))
-ax.set_xticklabels([c[2] for c in configs], fontsize=7)
-ax.set_ylabel(r'fitted amplitude $\alpha$ (width-free configuration)')
-ax.axhline(0, color='0.7', lw=0.6)
-ax.set_ylim(-0.05, 1.0)
-ax.legend(fontsize=6.5, loc='upper left')
-fig.tight_layout()
-for ext in ('png', 'pdf'):
-    fig.savefig(f'papers/figs/fig6_phantom.{ext}')
-plt.close(fig)
-P("fig6_phantom written (Figure 4 of the text; the before/after "
-  "window design, archived leg @ " + arch_h[:9] + ")")
+# (with T3_ROT=1 the right pair comes from the older-rule cubes on
+# corrected velocities; while they do not exist the figure is not drawn)
+if jg_new is not None:
+    fig, ax = plt.subplots(figsize=(6.2, 3.4))
+    configs = [(jg_old, 'vt', 'velocity-only\n(pre-correction\nwindow)'),
+               (jg_old, '2D', 'joint 2D\n(pre-correction\nwindow)'),
+               (jg_new, 'vt', 'velocity-only\n(corrected\nwindow)'),
+               (jg_new, '2D', 'joint 2D\n(corrected\nwindow)')]
+    for i, (lw_, sd) in enumerate(ORDER4):
+        ysv = [src[(lw_, sd, ch, 'sq0')][0] for src, ch, _ in configs]
+        ax.plot(np.arange(4) + (i-1.5)*0.07, ysv, mk[i], ms=5,
+                label=labels[i])
+    ax.axvline(1.5, color='0.75', lw=0.8)
+    ax.annotate('', xy=(1.08, jg_mean(jg_old, '2D', 'sq0')+0.03),
+                xytext=(0.42, jg_mean(jg_old, 'vt', 'sq0')),
+                arrowprops=dict(arrowstyle='->', lw=1, color='0.3'))
+    ax.text(0.30, 0.56, 'the direction channel\nvetoes the phantom',
+            fontsize=7, color='0.25')
+    ax.text(2.52, 0.18, 'corrected window:\nchannels agree', fontsize=7,
+            color='0.25')
+    ax.set_xticks(np.arange(4))
+    ax.set_xticklabels([c[2] for c in configs], fontsize=7)
+    ax.set_ylabel(r'fitted amplitude $\alpha$ (width-free configuration)')
+    ax.axhline(0, color='0.7', lw=0.6)
+    ax.set_ylim(-0.05, 1.0)
+    ax.legend(fontsize=6.5, loc='upper left')
+    fig.tight_layout()
+    for ext in ('png', 'pdf'):
+        fig.savefig(f'{FIGDIR}/fig6_phantom.{ext}')
+    plt.close(fig)
+    P("fig6_phantom written (Figure 4 of the text; the before/after "
+      "window design, archived leg @ " + arch_h[:9] + ")")
+else:
+    P("4QE fig6_phantom NOT written (Figure 4 of the text): its right pair "
+      "waits for the older-rule fits on corrected velocities")
 
 # ---- Fig 1: data vs the two 7K-a worlds (GPU) ----------------------
-P("fig1: building model overlays (GPU, corrected integrator)...")
-src = io.open('calcs/stage2b_population.py', encoding='utf-8').read()
-ns = {}
-exec(src.split('# ---------- validation')[0], ns)
-run = ns['run']
+# the model curves are drawn only with the GPU and, with T3_ROT=1, only
+# once the cell is known on the corrected older-rule cubes
+FIG1_MODEL = USE_GPU and CELL_KNOWN
+if FIG1_MODEL:
+    P("fig1: building model overlays (GPU, corrected integrator)...")
+    src = io.open('calcs/stage2b_population.py', encoding='utf-8').read()
+    ns = {}
+    exec(src.split('# ---------- validation')[0], ns)
+    run = ns['run']
+else:
+    P("4QE fig1: the model curves are NOT built ("
+      + ("no GPU in this run" if not USE_GPU else "")
+      + ("; " if not USE_GPU and not CELL_KNOWN else "")
+      + ("the cell waits for the older-rule fits on corrected velocities"
+         if not CELL_KNOWN else "") + "); data histograms only")
 GM = 4*np.pi**2; A0_CAN = 7.99e-7
 def load_tab(path):
     t = np.load(path); y, b = t[0][::-1], t[1][::-1]
@@ -613,6 +750,8 @@ def build_stratum(pm):
     return D2, PLs, UB, FB, ND
 data_2d, noise_pool, UNI_B, FLY_B, NDATA = build_stratum(
     np.ones(len(s_d), dtype=bool))
+if T3ROT:      # the histograms drawn are those of the corrected tables' pairs
+    C4.hist_check(data_2d)
 N = 500_000
 FFLY_GRID = np.array([0.05, 0.10]); FC0 = 0.10
 KW_GRID = np.array([0.7, 1.0, 1.4])
@@ -735,10 +874,11 @@ def pp_at_cell(p, prj, fcm, ff, fpm, kwv, sqv):
         pp = (1-wtot)*p0 + wtot*mixc
         pps.append(pp)
     return pps
-pf = build_pop(31)
-e_f = e_of_x(pf, ETA0, WR0)
 pps = {}
-for lab, al in (('newton', 0.0), ('boost', 0.5)):
+if FIG1_MODEL:
+    pf = build_pop(31)
+    e_f = e_of_x(pf, ETA0, WR0)
+for lab, al in ((('newton', 0.0), ('boost', 0.5)) if FIG1_MODEL else ()):
     tab_a = 1.0 + al*(TAB_S-1.0)
     vp_f = vp_c(pf, e_f, tab_a)
     o_f = run(pf['a_s'], e_f, pf['psi0'], pf['f_ip'], pf['M_s'],
@@ -755,7 +895,8 @@ for bi, b in enumerate(SBINS):
     ax[0, bi].step(vcen, dv, where='mid', color='k', lw=1,
                    label='data')
     ax[1, bi].step(gcen, dg, where='mid', color='k', lw=1)
-    for lab, c in (('newton', 'tab:blue'), ('boost', 'tab:red')):
+    for lab, c in ((('newton', 'tab:blue'), ('boost', 'tab:red'))
+                   if FIG1_MODEL else ()):
         mv = pps[lab][bi].sum(axis=1)*nd
         mg = pps[lab][bi].sum(axis=0)*nd
         ax[0, bi].plot(vcen, mv, color=c, lw=1,
@@ -770,13 +911,24 @@ for bi, b in enumerate(SBINS):
         ax[0, bi].set_ylabel('pairs')
         ax[1, bi].set_ylabel('pairs')
         ax[0, bi].legend(fontsize=6)
+if not FIG1_MODEL:
+    ax[1, 0].text(0.97, 0.92, 'model curves not drawn (waiting)',
+                  transform=ax[1, 0].transAxes, ha='right', fontsize=6,
+                  color='0.4')
 fig.tight_layout()
 for ext in ('png', 'pdf'):
-    fig.savefig(f'papers/figs/fig1_vgamma.{ext}')
+    fig.savefig(f'{FIGDIR}/fig1_vgamma{SFX(FIG1_MODEL)}.{ext}')
 plt.close(fig)
-P("fig1 written (overlays at the 7K-a printed cell, realization 31, "
-  "simple family, corrected window + integrator; ffly = 0.05 disclosed)")
+if FIG1_MODEL:
+    P("fig1 written (overlays at the 7K-a printed cell, realization 31, "
+      "simple family, corrected window + integrator; ffly = 0.05 disclosed)")
+if T3ROT and FIG1_MODEL:
+    P(f"4QE fig1: with T3_ROT=1 the cell of the overlays is the Newton-best "
+      f"cell of the older-rule cube on corrected velocities: eta={ETA0} "
+      f"wr={WR0} fcomp={FC_C} fpm={FPM_C} kw={KW_C} sq={SQ_C}")
+if C4 is not None:
+    C4.finish(FIGDIR)
 
-with io.open('data/paper1_figs.txt', 'w', encoding='utf-8') as f:
+with io.open(PROV, 'w', encoding='utf-8') as f:
     f.write("\n".join(L_)+"\n")
-print("\nsaved: data/paper1_figs.txt")
+print("\nsaved: " + PROV)

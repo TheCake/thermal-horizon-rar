@@ -30,7 +30,31 @@ CS_CEIL = 2.8284 if _os_sel.environ.get('SEL_LEGACY') == '1' else 2.0
 import os, time
 from astropy.io import fits
 
-OUT = 'data/stage7ka_median.txt'
+# Stage 4QE (2026-12-14, Paper 1 recomputed on corrected pair velocities).
+# T3_ROT is the switch of the shared loader calcs/dr4_t3_loader.py (unset =
+# the velocities of the catalogue block below; '1' = the turn of the
+# east/north axes between the two stars removed). S7K_TAG renames the output
+# (naming only; unset = the name as it was). With T3_ROT unset the script
+# computes what it did, line for line. With T3_ROT=1 the tag must start with
+# 'rot' (and only then may it). Then (i) every line of the stage is still
+# printed as it was, so its first line and its lines "==>" still refer to
+# the data ratio before the correction; (ii) the cells are chosen on the
+# older-rule cubes fitted on corrected velocities, the files
+# data/stage7j_cube_full_photow3_t3<tag>_<seed>_<law>.npy; (iii) lines that
+# start with "4QE" give the data ratio on the shared loader's corrected
+# velocities and set the model against it. The model side reads no pair
+# velocity (separations and errors only), so at a cell that has not moved
+# its numbers are those of the stored output.
+_rot_raw = os.environ.get('T3_ROT', '')
+assert _rot_raw in ('', '1'), f'T3_ROT: unknown {_rot_raw!r}'
+T3ROT = (_rot_raw == '1')
+S7K_TAG = os.environ.get('S7K_TAG', '')
+assert S7K_TAG == '' or (S7K_TAG.isalnum() and S7K_TAG.islower()), S7K_TAG
+assert T3ROT == S7K_TAG.startswith('rot'), \
+    'T3_ROT=1 needs S7K_TAG starting with rot; such a tag needs T3_ROT=1'
+
+OUT = f'data/stage7ka_median_{S7K_TAG}.txt' if S7K_TAG \
+    else 'data/stage7ka_median.txt'
 open(OUT, 'w').close()
 def P(s):
     print(s, flush=True)
@@ -110,6 +134,47 @@ mw = (s_d >= 6.0) & (s_d < 30.0)
 R_data = float(np.median(vt_d[mw])/np.median(vt_d[mn]))
 P(f"STAGE 7K-a: data corrected-velocity 2C ratio = {R_data:.3f} "
   f"(anchor 1.078, CI 1.052-1.103; N = {mn.sum()}/{mw.sum()})")
+R_ROT = None
+if T3ROT:      # stage 4QE; see the note at the top
+    from dr4_t3_loader import t3_load
+    _rot_env = os.environ.pop('T3_ROT')
+    _L0 = t3_load('edr3', 'scale:1', d=d)
+    os.environ['T3_ROT'] = _rot_env
+    assert _L0['rot'] is False and np.array_equal(_L0['ok'], ok) \
+        and all(np.array_equal(_L0[k_], v_) for k_, v_ in (
+            ('s_d', s_d), ('Mtot_d', Mtot_d), ('vt_d', vt_d),
+            ('sig_S', sig_ok))), \
+        'the shared loader (switch off) is not the inline block'
+    _LR = t3_load('edr3', 'scale:1', d=d)
+    assert _LR['rot'] is True and np.array_equal(_LR['ok'], ok) \
+        and all(np.array_equal(_LR[k_], v_) for k_, v_ in (
+            ('s_d', s_d), ('Mtot_d', Mtot_d), ('sig_S', sig_ok))), \
+        'T3_ROT=1 changed an array that holds no pair velocity'
+    _nmv = int(np.count_nonzero(_LR['vt_d'] != vt_d))
+    assert _nmv > 0, 'T3_ROT=1 moved no pair: the switch did not act'
+    R_ROT = float(np.median(_LR['vt_d'][mw])/np.median(_LR['vt_d'][mn]))
+    # the corrected fit and the stored fit are one run: the cube that the
+    # run summed on the uncorrected histograms must be the stored cube
+    for _s in (31, 101):
+        for _l in ('simple', 'BE'):
+            assert np.array_equal(
+                np.load(f'data/stage7j_cubeoff_full_photow3_t3{S7K_TAG}_'
+                        f'{_s}_{_l}.npy'),
+                np.load(f'data/stage7j_cube_full_photow3_{_s}_{_l}.npy')), \
+                f'switch-off cube of the corrected fit differs: {_s} {_l}'
+    P(f"4QE T3_ROT=1 (outputs tagged {S7K_TAG}): the shared loader with the "
+      f"switch off equals the block of this script bit for bit (mask, "
+      f"separations, masses, velocities, errors); with the switch on the "
+      f"mask, separations, masses and errors are unchanged and {_nmv} of "
+      f"{len(vt_d)} velocities differ. Data ratio on corrected velocities "
+      f"= {R_ROT:.4f} (before the correction {R_data:.4f}; N = "
+      f"{mn.sum()}/{mw.sum()}).")
+    P(f"4QE cells below: from data/stage7j_cube_full_photow3_t3{S7K_TAG}_"
+      f"<seed>_<law>.npy (older transfer rule, corrected velocities); the "
+      f"switch-off cubes of that fit equal the stored cubes in every bit. "
+      f"The line above and the lines '==>' are the stage's own and refer "
+      f"to the ratio before the correction; the lines '4QE' refer to the "
+      f"corrected ratio.")
 
 # data s-distributions for reweighting (10 log sub-bins per 2C bin)
 SUBS = {}
@@ -318,6 +383,10 @@ for seed in (31, 101):
     cells = {}
     for law, TAB in (('simple', TAB_S), ('BE', TAB_B)):
         cw = np.load(f'data/stage7j_cube_full_photow3_{seed}_{law}.npy')
+        if globals().get('T3ROT'):   # stage 4QE, T3_ROT=1 only (absent and
+            # skipped where other scripts execute these lines from source)
+            cw = np.load(f'data/stage7j_cube_full_photow3_t3{S7K_TAG}_'
+                         f'{seed}_{law}.npy')
         cb = cw + prior_eta.reshape((1, 2, 1, 1, 1, 1, 1, 1, 1)) \
              + LNPI.reshape((1, 1, 1, -1, 1, 1, 1, 1, 1))
         if law == 'simple':
@@ -363,5 +432,16 @@ for seed in (31, 101):
               f"(CI 1.052-1.103): {cat}"
               + (f"; unabsorbed excess = {1.078-rw:+.3f}"
                  if rw < 1.052 else ""))
+            if T3ROT:      # stage 4QE: the same cell against the corrected
+                # data ratio; forms as in calcs/stage4qe_extra.py
+                P(f"  4QE seed {seed}: data ratio {R_ROT:.4f}; model at "
+                  f"the Newton-best cell {rn:.6f} nat / {rw:.6f} "
+                  f"reweighted; scale-free control {g0iii[0]:.6f} nat; "
+                  f"excess at reweighted face value (data - model "
+                  f"reweighted) = {R_ROT-rw:+.4f}; excess after the "
+                  f"scale-free allowance (data - model nat / control nat) "
+                  f"= {R_ROT-rn/g0iii[0]:+.4f}; share of the gap covered "
+                  f"((model reweighted - 1)/(data - 1)) = "
+                  f"{100*(rw-1)/(R_ROT-1):.1f}%")
 
 P(f"\ndone ({(time.time()-t0)/60:.1f} min)")

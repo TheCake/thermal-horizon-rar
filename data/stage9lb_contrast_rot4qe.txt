@@ -1,0 +1,52 @@
+9L-b THE CALIBRATED CONTRAST STATISTIC (correction arc leg 1; bars pre-committed BEFORE the run; S = ln P(fpm>=2.1) - ln P(fpm<=1.8); flat posterior S = 0 exactly; NO credence movement under any letter)
+T3ROT (stage 4QE): T3_ROT=1; loader with the switch off = the inline block, bit for bit; mask, separations, masses and errors unchanged by the switch; data velocities and angles are the shared loader's corrected ones (14071 of 14071 pairs differ); outputs tagged rot4qe
+
+[seed 31] GB9LB-1 LNPI identity: max|d| = 0.00e+00 -> PASS
+[seed 31] GB9LB-1 reader Q1: E[fpm] = 2.206 vs archived 2.21 -> PASS
+[seed 31] GB9LB-1 reader Q2: E[fpm] = 2.168 vs archived 2.17 -> PASS
+[seed 31] GB9LB-1 reader Q3: E[fpm] = 2.263 vs archived 2.26 -> PASS
+[seed 31] GB9LB-1 reader Q4: E[fpm] = 2.117 vs archived 2.12 -> PASS
+[seed 31] T3ROT sky tables data/stage9l_tables_rot4qe_31.npz: max|Q1 table - cache x corrected Q1 histogram| = 3.64e-12 (bar 1e-6); max|corrected - archived table| = 3.136 (must be > 0) -> PASS; E[fpm] Q1..Q4 = 2.130, 2.228, 2.300, 2.103
+[seed 31] GB9LB-0 cache identity: max|dT| = 3.64e-12 -> PASS
+[seed 31] calib truth 1.0: S = -0.180 +- 0.432 (R = 64)  (0.5 min)
+[seed 31] calib truth 1.2: S = -0.224 +- 0.424 (R = 64)  (0.5 min)
+[seed 31] calib truth 1.5: S = -0.199 +- 0.439 (R = 64)  (0.5 min)
+[seed 31] calib truth 1.8: S = -0.116 +- 0.460 (R = 64)  (0.5 min)
+[seed 31] calib truth 2.1: S = -0.104 +- 0.369 (R = 64)  (0.5 min)
+[seed 31] calib truth 2.4: S = -0.025 +- 0.336 (R = 64)  (0.5 min)
+[seed 31] GB9LB-2 monotonicity: min adjacent step = -0.044 vs -1 SE = -0.052 -> PASS
+[seed 31] GB9LB-3 power: D = S(2.4) - S(1.0) = 0.155 vs 2 sigma_pool = 0.824 -> FAIL
+[seed 31] SKY S(Q1..Q4) = +0.330, +0.599, +0.644, +0.354; pooled = +2.376
+[seed 31] PRIMARY Q1 z(truth) = 1.0:+1.18, 1.2:+1.31, 1.5:+1.21, 1.8:+0.97, 2.1:+1.18, 2.4:+1.06
+[seed 31] Q1 empirical exceedance counts (of 64) = 1.0:8, 1.2:5, 1.5:6, 1.8:6, 2.1:7, 2.4:6
+[seed 31] co-read sq=0.2 truth 1.0: S = -0.278 +- 0.488; z_sky = +1.25
+[seed 31] co-read sq=0.2 truth 2.4: S = +0.042 +- 0.420; z_sky = +0.69
+[seed 31] co-read eta=1.3 truth 1.0: S = -0.229 +- 0.469; z_sky(alt) = +1.70 (S_sky_alt = +0.566)
+[seed 31] co-read eta=1.3 truth 2.4: S = -0.024 +- 0.380; z_sky(alt) = +1.55 (S_sky_alt = +0.566)
+
+[seed 101] GB9LB-1 LNPI identity: max|d| = 0.00e+00 -> PASS
+[seed 101] GB9LB-1 reader Q1: E[fpm] = 2.129 vs archived 2.13 -> PASS
+[seed 101] GB9LB-1 reader Q2: E[fpm] = 2.266 vs archived 2.27 -> PASS
+[seed 101] GB9LB-1 reader Q3: E[fpm] = 2.249 vs archived 2.25 -> PASS
+[seed 101] GB9LB-1 reader Q4: E[fpm] = 2.304 vs archived 2.30 -> PASS
+[seed 101] T3ROT sky tables data/stage9l_tables_rot4qe_101.npz: max|Q1 table - cache x corrected Q1 histogram| = 3.64e-12 (bar 1e-6); max|corrected - archived table| = 3.153 (must be > 0) -> PASS; E[fpm] Q1..Q4 = 2.106, 2.187, 2.288, 2.279
+[seed 101] GB9LB-0 cache identity: max|dT| = 3.64e-12 -> PASS
+[seed 101] calib truth 1.0: S = -0.212 +- 0.426 (R = 64)  (1.2 min)
+[seed 101] calib truth 1.2: S = -0.316 +- 0.466 (R = 64)  (1.2 min)
+[seed 101] calib truth 1.5: S = -0.217 +- 0.381 (R = 64)  (1.2 min)
+[seed 101] calib truth 1.8: S = +0.014 +- 0.350 (R = 64)  (1.2 min)
+[seed 101] calib truth 2.1: S = -0.005 +- 0.435 (R = 64)  (1.2 min)
+[seed 101] calib truth 2.4: S = -0.030 +- 0.393 (R = 64)  (1.2 min)
+[seed 101] GB9LB-2 monotonicity: min adjacent step = -0.104 vs -1 SE = -0.051 -> FAIL
+[seed 101] GB9LB-3 power: D = S(2.4) - S(1.0) = 0.182 vs 2 sigma_pool = 0.821 -> FAIL
+[seed 101] SKY S(Q1..Q4) = +0.306, +0.461, +0.747, +0.637; pooled = +1.080
+[seed 101] PRIMARY Q1 z(truth) = 1.0:+1.22, 1.2:+1.33, 1.5:+1.37, 1.8:+0.83, 2.1:+0.71, 2.4:+0.85
+[seed 101] Q1 empirical exceedance counts (of 64) = 1.0:7, 1.2:4, 1.5:5, 1.8:15, 2.1:17, 2.4:11
+[seed 101] co-read sq=0.2 truth 1.0: S = -0.141 +- 0.357; z_sky = +1.25
+[seed 101] co-read sq=0.2 truth 2.4: S = +0.069 +- 0.411; z_sky = +0.58
+[seed 101] co-read eta=1.3 truth 1.0: S = -0.196 +- 0.450; z_sky(alt) = +1.85 (S_sky_alt = +0.637)
+[seed 101] co-read eta=1.3 truth 2.4: S = -0.085 +- 0.448; z_sky(alt) = +1.61 (S_sky_alt = +0.637)
+
+==> 9L-b LETTER (locked grammar): B-POWER-DEAD - the narrow bin cannot measure fpm at catalog grade (GB9LB-2 PASS/FAIL, GB9LB-3 FAIL/FAIL); the error claim moves ENTIRELY to the joint fits; the note is withdrawn or reframed onto them. NO credence movement.
+
+done (1.5 min)

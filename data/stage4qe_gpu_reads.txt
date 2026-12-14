@@ -1,0 +1,478 @@
+STAGE 4QE, the reads of the GPU refits: the numbers of Paper 1 on the older-rule full-sample fits, the fit of the
+pairs removed by the Cookson selection, the narrow-bin meter and the model side of the median and census
+statistics, on velocities with the axis turn removed. Run 2026-12-14 20:17:40 UTC. EDR3 catalogue only, no DR4 table, no GPU in
+this script. "Switch off" = the correction off (T3_ROT unset); "corrected" = T3_ROT=1 of calcs/dr4_t3_loader.py.
+Scripts executed or read from source (sha256 of the file): stage12a_kernel_read.py da8fc5c5271a5e09, stage7jz_read.py 26b0246a8b26b835, stage7jz5_eread.py 0c7db08b38db569c, paper1_figures.py 3169624dbff3d514, stage11e_paperreads.py 38fd0472584a82b0, stage7jg_read.py 2da77594b6c6f3d7, stage7j_marginal.py 2eae7eb6a2b12828, stage7ka_median.py b36068ea5f7ce235, stage7l_step.py 018c7a3d4a8cdad2, stage11g_censusmatched.py bdb00e67d8fff4b3, stage9l_fpmmeter.py d3434698c50f7cfb, stage9lb_contrast.py 8f940bb392640428, stage4qe_reads.py c3291ac366fbf916, stage4qe_figures.py f4ef39cce9a699ac, stage4qd_edr3_refit.py daebdf7e475c6676, dr4_t3_read.py f62d6cecd2c4cfc9, dr4_t3_loader.py 246be4908f178934
+Cells: simple 31, simple 101, BE 31, BE 101 (the paper's simple and occupation families; two population
+realizations each).
+
+IDENTITY CHECKS (the switch-off point; one line each)
+J01 the refit queue (data/stage4qe_queue.log): all steps finished, each fit equal to the stored fit at its switch-off point: 6 of 6 steps ended with exit 0; 8 of 8 lines 'G4QE-0 PASS; switch-off row is a row of' the stored text -> PASS
+J02 the switch-off cubes of the refits and their velocity-only twins against the stored cubes, sample full: 8 of 8 files equal in every byte of the array -> PASS
+J03 the switch-off cubes of the refits and their velocity-only twins against the stored cubes, sample anticook: 8 of 8 files equal in every byte of the array -> PASS
+J04 the fit texts of the refits: each cube is the stored cell log-probabilities times the histogram of the pairs (1e-9), and gate G4QE-0: 16 of 16 lines PASS -> PASS
+J05 the four full-sample readers of stage 12A (five-node read, extended noise grid, pinned companion fraction, physical envelope) on the switch-off cubes, text against their committed outputs: R1 reader A: text IDENTICAL to the committed output (34 lines); R1 reader B: text IDENTICAL to the committed output (9 lines); R1 reader C: text IDENTICAL to the committed output (1 lines); R1 reader D: text IDENTICAL to the committed output (4 lines) -> PASS
+J06 the older-rule block of data/stage12a_kernel_read.txt (reads, pin costs, the seven statements) from the switch-off cubes: 25 lines identical to the file's -> PASS
+J07 the registered comparison of the two rules (measurement() of stage 12A: shifts, bars, statements) with the switch-off cubes as the older side and the stored leakage-rule cubes as the newer, against data/stage12a_kernel_read.txt: 125 lines identical to lines 42 to 166 of the file -> PASS
+leg with the switch unset (run_leg of calcs/stage4qd_edr3_refit.py, cube a2c)
+J08 the leakage-rule cube a2c rebuilt with the switch unset (stored cell log-probabilities times the histogram of the pairs): against the stored cube, and the same registered comparison on it against data/stage12a_kernel_read.txt: largest |difference| in lnL 5.093e-11 (mark 1e-09); 125 lines identical -> PASS
+leg with the switch set (T3_ROT=1, cube a2c)
+J09 the two legs hold the same 14071 pairs, each in the same separation bin: pairs in another (velocity, angle) cell after the correction: 640; by separation bin 99, 180, 259, 102 -> PASS
+J10 the corrected leakage-rule reads of this run are those on record in data/stage4qe_reads.txt: 11 of 11 lines '[newer] ...' found there -> PASS
+J11 calcs/stage7jg_read.py (velocity-only against joint fit) on the noise nodes up to 2.4 of the stored older-rule cubes, and of the switch-off cubes, against data/stage7jg_read.txt: 52 lines identical, twice -> PASS
+J12 the profiled row of the fitter (its function profile_of, from source) on the eight switch-off cubes against the stored fit texts and against the rows PROFOFF of the refits, and on the eight corrected cubes against the rows PROF of the refits: 8 of 8, 8 of 8 and 8 of 8 rows found, character for character -> PASS
+J13 the meter run again with the switch unset (tag off4qe, integrator of its time, ADAPT=0): its two texts against data/stage9l_fpmmeter.txt and data/stage9lb_contrast.txt apart from the printed run times, its tables and its calibration arrays against the stored ones: texts 35 and 49 lines identical; tables equal in every bit: True; 12 calibration arrays equal in every bit: True -> PASS
+J14 the contrast statistic of the corrected run: the lines that do not read the sky (reader gate on the stored tables, cache, the 12 calibrations, monotonicity, power) against the stored text; the printed z of the sky against (S_sky - S_calib)/sd from the printed lines, in the stored and in the corrected text: 28 model-side lines identical; largest |z printed - z recomputed| 0.007 (stored) and 0.005 (corrected), mark 0.01 -> PASS
+J15 the cells at which the model side is evaluated, by the scripts' own lines on the stored older-rule cubes, against data/stage7ka_median.txt, data/stage7l_step.txt and data/stage11g_censusmatched.txt; and the same lines on the switch-off cubes: 6 of 6, 6 of 6, 2 of 2 and 20 of 20 cell lines found in the stored texts; switch-off cubes give the same 6 and 20 cells: True -> PASS
+J16 the forward median, step (i): calcs/stage7ka_median.py with the noise term of the model's selection ceiling at 1.4142 sigma, its value when the stored output was written, in place of 2.0 (calcs/stage4qe_7ka_ceiling.py; correction off), against its stored output apart from the printed run time: 23 lines identical -> PASS
+J17 the forward median, step (ii): the script as it stands (noise term 2.0 sigma), correction off (tag off4qe), against its stored output: equal in every line but seven, the lines at a fitted cell (Newton-best cell, its summary line and the best cell of the simple family in both realizations; the best cell of the occupation family in realization 31); in these each ratio is equal or higher by 0.001 and the summary's excess lower by 0.001: 16 of 23 lines identical; the other 7: realization 31 newton +0.001/+0.001; realization 31 ==> +0.001/-0.001; realization 31 prof-simple +0.001/+0.001; realization 31 prof-BE +0.001; realization 101 newton +0.001/+0.001; realization 101 ==> +0.001/-0.001; realization 101 prof-simple +0.001/+0.001 -> PASS
+J18 calcs/stage7l_step.py run again with the switch unset (tag off4qe, GPU), against its stored output apart from the printed dates and run times: 17 lines identical -> PASS
+J19 calcs/stage11g_censusmatched.py run again with the switch unset (tag off4qe, GPU), against its stored output apart from the printed dates and run times: 129 lines identical -> PASS
+J20 the corrected run of stage 7K-a (tag rot4qe): every line of the run with the switch unset is printed again except the rows of the cells that moved (the model side reads no pair velocity): 17 of 20 of its lines found again; not found: 3 rows of the 3 cells that moved -> PASS
+J21 the corrected run of stage 7L (tag rot4qe): every line of the run with the switch unset is printed again except the rows of the cells that moved; its data step on corrected velocities against row P82 of data/stage4qe_modelfree.txt: 11 of 14 of its lines found again; not found: 3 rows of the 3 cells that moved; data step ('0.996', '0.904', '1.055', '795', '148') against the record ('0.996', '0.909', '1.060', '0.904', '1.055') -> PASS
+J22 the corrected run of stage 11G (tag rot4qe): every line of the run with the switch unset is printed again except the rows of the cells that moved; its counts on corrected velocities against the model-free record (8 and 2 at 6 kAU and beyond, 37 and 23 at all separations) and against data/ceiling_pairs_rot.csv: 113 of 122 of its lines found again; not found: 9 rows of the 9 cells that moved; counts ('8', '2', '37', '23', 'the list agrees') -> PASS
+J23 the texts of the corrected runs carry the cells of the corrected cubes (the counter of calcs/stage4qe_figures.py: 7K-a, 7L, 11G Newton-best, 11G rows at amplitude 0.5): 6 of 6, 6 of 6, 2 of 2, 8 of 8 -> PASS
+J24 rows whose printed value is reproduced with the correction off, in the paper's rounding (the five rows of the forward median, P70, P70b, P91, P07, P12, through the chain of the checks J16 and J17: the script at the earlier ceiling gives the print, and the present model differs from it as J17 says): 43 of 43 -> PASS
+
+ROWS (ID | line in the paper | as printed, in plain characters | reproduced with the correction off | corrected |
+does a printed digit or count change | what the row is)
+P05 | L11 | printed: 0.52-0.59 | switch off: 0.52-0.59 [reproduced] | corrected: 0.42-0.62 | CHANGES | abstract: the two family means of the five-node read, older rule
+P06 | L11 | printed: 0.70-0.91, to one decimal 0.7-0.9; zero at the face-value rate in 4 of 4 | switch off: 0.70-0.91, to one decimal 0.7-0.9; zero at the face-value rate in 4 of 4 [reproduced] | corrected: 0.74-0.85, to one decimal 0.7-0.9; zero at the face-value rate in 4 of 4 | CHANGES | abstract; the older-rule side of "0.7-0.9" and of the zero
+P09 | L11 | printed: 3 of 4 | switch off: 3 of 4 [reproduced] | corrected: 2 of 4 | CHANGES | abstract: the sky side of the comparison with the injections (0-31% at the edge in the mock skies, which are model runs under the older rule and are not rerun); shares as P23
+P11 | L21 | printed: 0.70-0.91, to one decimal 0.7-0.9; zero at the face-value rate in 4 of 4 | switch off: 0.70-0.91, to one decimal 0.7-0.9; zero at the face-value rate in 4 of 4 [reproduced] | corrected: 0.74-0.85, to one decimal 0.7-0.9; zero at the face-value rate in 4 of 4 | CHANGES | as P06
+P16 | L65 | printed: 3 of 4 | switch off: 3 of 4 [reproduced] | corrected: 2 of 4 | CHANGES | Table 2, older-rule side: cells with more than half of the posterior on the top noise node
+P23 | L93 | printed: 98.6-99.8% in 3 of 4; 5% in the fourth | switch off: 98.6-99.8% in 3 of 4; 5% in the fourth [reproduced] | corrected: 98.3-99.8% in 2 of 4; 36%, 33% in the others | CHANGES | the sky side of the comparison with the injections (0-31% at the edge in the mock skies, which are model runs under the older rule and are not rerun)
+P24 | L99 | printed: 5-7 units and 0.2-0.3 of the amplitude (two-realization means); 98.6-99.8% in 3 of 4 | switch off: 5-7 units and 0.2-0.3 of the amplitude (two-realization means); 98.6-99.8% in 3 of 4 [reproduced] | corrected: 5-6 units and 0.2-0.3 of the amplitude (two-realization means); 98.3-99.8% in 2 of 4 | CHANGES | what the extension of the noise grid gives up, and the edge share
+X02 | L99 | printed: 3 of 4 | switch off: 3 of 4 [reproduced] | corrected: 2 of 4 | CHANGES | "a contrast the sky saturates and no injection matches": the sky side of the comparison with the injections (0-31% at the edge in the mock skies, which are model runs under the older rule and are not rerun)
+P29 | L131 | printed: 0.52 and 0.59 at 8.0 and 8.8; simple 0.44 and 0.60 at +3.6 and +12.5; occupation 0.49 and 0.70 at +6.4 and +11.2 | switch off: 0.52 and 0.59 at 8.0 and 8.8; simple 0.44 and 0.60 at +3.6 and +12.5; occupation 0.49 and 0.70 at +6.4 and +11.2 [reproduced] | corrected: 0.42 and 0.62 at 4.8 and 6.8; simple 0.31 and 0.54 at +1.2 and +8.4; occupation 0.44 and 0.79 at +4.0 and +9.6 | CHANGES | the five-node read under the older rule: family means, then realizations 31 and 101
+P30 | L135 | printed: mean shifts +0.121 (simple), +0.087 (occupation); top of the extended-grid range 0.51 to 0.64; five-node cells +0.154, +0.089, +0.238, -0.065; extended-grid cells simple 101 +0.200, occupation 31 +0.288; scatter between realizations 0.16 and 0.21 (older rule), 0.10 and 0.10 (leakage curve); occupation mean margin +8.8 to +8.7; top of the extended-grid margin +7.7 to +6.7 | switch off: mean shifts +0.121 (simple), +0.087 (occupation); top of the extended-grid range 0.51 to 0.64; five-node cells +0.154, +0.089, +0.238, -0.065; extended-grid cells simple 101 +0.200, occupation 31 +0.288; scatter between realizations 0.16 and 0.21 (older rule), 0.10 and 0.10 (leakage curve); occupation mean margin +8.8 to +8.7; top of the extended-grid margin +7.7 to +6.7 [reproduced] | corrected: mean shifts +0.144 (simple), +0.151 (occupation); top of the extended-grid range 0.76 to 0.63; five-node cells +0.212, +0.076, +0.331, -0.029; extended-grid cells simple 101 +0.211, occupation 31 +0.626; scatter between realizations 0.24 and 0.35 (older rule), 0.10 and 0.01 (leakage curve); occupation mean margin +6.8 to +10.1; top of the extended-grid margin +1.8 to +5.3 | CHANGES | leakage curve minus older rule, both sides on the same velocities; the paper describes the registered run of 2026-12-02 (five-node cells in the order simple 31, simple 101, occupation 31, occupation 101)
+P31 | L137 | printed: value 1 in 4 of 4 cells (per cell 1, 1, 1, 1); companion fraction 0.20 in 4 of 4; near-parabolic weight 0.20 in 4 of 4 | switch off: value 1 in 4 of 4 cells (per cell 1, 1, 1, 1); companion fraction 0.20 in 4 of 4; near-parabolic weight 0.20 in 4 of 4 [reproduced] | corrected: value 1 in 3 of 4 cells (per cell 1, 1, 1, 1.4); companion fraction 0.20 in 4 of 4; near-parabolic weight 0.20 in 4 of 4 | CHANGES | older rule: the node with the largest posterior of the wobble scale factor, of the companion fraction and of the near-parabolic weight
+P32 | L139 | printed: 0.013 | switch off: 0.013 [reproduced] | corrected: 0.002 | CHANGES | older rule: largest change of a two-realization mean over the scan of the prior anchor
+P33 | L139 | printed: 0.70-0.91 at 27-32; exactly zero at 0.35 in 4 of 4 | switch off: 0.70-0.91 at 27-32; exactly zero at 0.35 in 4 of 4 [reproduced] | corrected: 0.74-0.85 at 21-27; exactly zero at 0.35 in 4 of 4 | CHANGES | older rule: pinned at 0.10; pinned at 0.35
+P34 | L139 | printed: 16-24 at 0.10; 31-37 at 0.35 | switch off: 16-24 at 0.10; 31-37 at 0.35 [reproduced] | corrected: 18-28 at 0.10; 31-45 at 0.35 | CHANGES | older rule: kinematics cost of the pins, extended noise grid
+P35 | L139 | printed: 0.90-0.98; width node 0.1 in 4 of 4 | switch off: 0.90-0.98; width node 0.1 in 4 of 4 [reproduced] | corrected: 0.91-0.96; width node 0.1 in 4 of 4 | CHANGES | older rule: posterior probability of a width above zero (family means); node with the largest posterior
+P36 | L139 | printed: ambiguous (amplitude condition met, likelihood condition not met) | switch off: ambiguous (amplitude condition met, likelihood condition not met) [reproduced] | corrected: NOT GIVEN (deferral rule fired) (amplitude condition NOT met, likelihood condition not met) | CHANGES | older rule: the reader's own classification on the two-realization means; it gives none when the two realizations of a family differ by more than 0.25
+P37 | L139 | printed: 0.00-0.51 at +0.0 to +7.7; exactly zero: simple 31 | switch off: 0.00-0.51 at +0.0 to +7.7; exactly zero: simple 31 [reproduced] | corrected: 0.00-0.76 at +0.0 to +1.8; exactly zero: simple 31, BE 31 | CHANGES | older rule: extended noise grid
+P38 | L139 | printed: 0.54-0.80 at +12 to +21; cells meeting both conditions: none | switch off: 0.54-0.80 at +12 to +21; cells meeting both conditions: none [reproduced] | corrected: 0.49-0.80 at +10 to +21; cells meeting both conditions: none | CHANGES | older rule: physical envelope; conditions = amplitude at least 0.5 and lnL at least +25
+P55 | L170 | printed: 0.54-0.80; +12 to +21 | switch off: 0.54-0.80; +12 to +21 [reproduced] | corrected: 0.49-0.80; +10 to +21 | CHANGES | Table 4, row 1, bracket
+P56 | L171 | printed: 0.52 / 0.59; +8.0 / +8.8 | switch off: 0.52 / 0.59; +8.0 / +8.8 [reproduced] | corrected: 0.42 / 0.62; +4.8 / +6.8 | CHANGES | Table 4, row 2, bracket
+P57 | L172 | printed: 0.00-0.51; +0.0 to +7.7 | switch off: 0.00-0.51; +0.0 to +7.7 [reproduced] | corrected: 0.00-0.76; +0.0 to +1.8 | CHANGES | Table 4, row 3, bracket
+P58 | L173 | printed: 0.00 in 4 of 4 cells | switch off: 0.00 in 4 of 4 cells [reproduced] | corrected: 0.00 in 4 of 4 cells | same | Table 4, row 4: "both rules", the older-rule side
+P59 | L174 | printed: 0.70-0.91; +27 to +32 | switch off: 0.70-0.91; +27 to +32 [reproduced] | corrected: 0.74-0.85; +21 to +27 | CHANGES | Table 4, row 5, bracket
+P65b | L182-186 | printed: pinned at 0.10: 0.70-0.91 at +27 to +32; at the fitted 0.20: 0.00-0.51; at 0.35: zero in 4 of 4 | switch off: pinned at 0.10: 0.70-0.91 at +27 to +32; at the fitted 0.20: 0.00-0.51; at 0.35: zero in 4 of 4 [reproduced] | corrected: pinned at 0.10: 0.74-0.85 at +21 to +27; at the fitted 0.20: 0.00-0.76; at 0.35: zero in 4 of 4 | CHANGES | Figure 3, panel (b), drawn from the older-rule fits (the label inside prints the lnL range at 0.10; the figure is not redrawn here)
+P83 | L250 | printed: 98.6-99.8% in 3 of 4 | switch off: 98.6-99.8% in 3 of 4 [reproduced] | corrected: 98.3-99.8% in 2 of 4 | CHANGES | the sky side of the comparison with the injections (0-31% at the edge in the mock skies, which are model runs under the older rule and are not rerun)
+P87 | L280 | printed: 3 of 4 | switch off: 3 of 4 [reproduced] | corrected: 2 of 4 | CHANGES | conclusion 1: the sky side of the comparison with the injections (0-31% at the edge in the mock skies, which are model runs under the older rule and are not rerun)
+P90 | L284 | printed: 0.52 and 0.59; 0.0-0.5 on the extended grid; classification ambiguous | switch off: 0.52 and 0.59; 0.0-0.5 on the extended grid; classification ambiguous [reproduced] | corrected: 0.42 and 0.62; 0.0-0.8 on the extended grid; classification NOT GIVEN (deferral rule fired) | CHANGES | conclusion 5, the older-rule numbers
+P95 | L310 | printed: amplitudes 0.52 and 0.59 to 0.64 and 0.68 (margins +8.0 and +8.8 to +10.0 and +8.7); extended grid 0.00-0.51 to 0.00-0.64; envelope 0.54-0.80 to 0.65-0.78, lower end moved by +0.109; pinned at 0.10 0.70-0.91 to 0.71-0.92; envelope cells meeting both conditions under the leakage curve: simple 101 0.66 at +25.7; envelope means under the leakage curve +21.3 and +20.7; pin costs over their older-rule values 0.77 to 1.07; pin costs 16-24 and 31-37 (older), 17-24 and 28-35 (leakage); anchor scan 0.013 (older), 0.003 (leakage); edge share 98.6-99.7% against 98.6-99.8% | switch off: amplitudes 0.52 and 0.59 to 0.64 and 0.68 (margins +8.0 and +8.8 to +10.0 and +8.7); extended grid 0.00-0.51 to 0.00-0.64; envelope 0.54-0.80 to 0.65-0.78, lower end moved by +0.109; pinned at 0.10 0.70-0.91 to 0.71-0.92; envelope cells meeting both conditions under the leakage curve: simple 101 0.66 at +25.7; envelope means under the leakage curve +21.3 and +20.7; pin costs over their older-rule values 0.77 to 1.07; pin costs 16-24 and 31-37 (older), 17-24 and 28-35 (leakage); anchor scan 0.013 (older), 0.003 (leakage); edge share 98.6-99.7% against 98.6-99.8% [reproduced] | corrected: amplitudes 0.42 and 0.62 to 0.57 and 0.77 (margins +4.8 and +6.8 to +10.8 and +10.1); extended grid 0.00-0.76 to 0.00-0.63; envelope 0.49-0.80 to 0.62-0.79, lower end moved by +0.130; pinned at 0.10 0.74-0.85 to 0.77-0.86; envelope cells meeting both conditions under the leakage curve: simple 101 0.70 at +28.5; envelope means under the leakage curve +22.0 and +20.9; pin costs over their older-rule values 0.77 to 1.11; pin costs 18-28 and 31-45 (older), 18-23 and 29-37 (leakage); anchor scan 0.002 (older), 0.002 (leakage); edge share 76.9-87.2% against 98.3-99.8% | CHANGES | Appendix A, correction 25: the entry describes the registered run of 2026-12-02; here both rules on the same velocities
+P71 | L196 | printed: velocity-only 0.60-0.66 against joint 0.64-0.71 | switch off: velocity-only 0.60-0.66 against joint 0.64-0.71 [reproduced] | corrected: velocity-only 0.60-0.67 against joint 0.62-0.74 | CHANGES | width-free configuration, family means, older rule; the pair under the window of before correction 22 is an archived fit and is not repeated
+P72 | L200-204 | printed: joint 0.50, 0.78, 0.63, 0.78; velocity-only 0.57, 0.64, 0.64, 0.67 | switch off: joint 0.50, 0.78, 0.63, 0.78; velocity-only 0.57, 0.64, 0.64, 0.67 [reproduced] | corrected: joint 0.47, 0.77, 0.64, 0.83; velocity-only 0.56, 0.63, 0.64, 0.70 | CHANGES | Figure 4, right pair, per cell (simple 31, simple 101, occupation 31, occupation 101); the figure is not redrawn here
+P89 | L283 | printed: family means of the two channels differ by 0.03 and 0.05; the reader's own label: ABSORBER-LEVEL SEPARATION (M4 only) | switch off: family means of the two channels differ by 0.03 and 0.05; the reader's own label: ABSORBER-LEVEL SEPARATION (M4 only) [reproduced] | corrected: family means of the two channels differ by 0.02 and 0.07; the reader's own label: ABSORBER-LEVEL SEPARATION (M4 only) | CHANGES | conclusion 4, "the two channels agree"
+P21 | L91 | printed: 1.4 and 1.7 sigma at the formal-errors truth; 0.9-1.8 sigma across the ladder | switch off: 1.4 and 1.7 sigma at the formal-errors truth; 0.9-1.8 sigma across the ladder [reproduced] | corrected: 1.2 and 1.2 sigma at the formal-errors truth; 0.7-1.4 sigma across the ladder | CHANGES | the withdrawn narrow-bin meter of August 2026, with the integrator of that time; contrast statistic of the cleanest quartile
+P26b | L101-105 | printed: realization 31: 2.21, 2.17, 2.26, 2.12; realization 101: 2.13, 2.27, 2.25, 2.30 | switch off: realization 31: 2.21, 2.17, 2.26, 2.12; realization 101: 2.13, 2.27, 2.25, 2.30 [reproduced] | corrected: realization 31: 2.13, 2.23, 2.30, 2.10; realization 101: 2.11, 2.19, 2.29, 2.28 | CHANGES | Figure 2, panel (b): E[f_pm] per quartile Q1 to Q4; the caption's "about 1-2 sigma" is the range of P21; the figure is not redrawn here
+P82c | L244 | printed: 0.4-0.8 at 3-14 | switch off: 0.4-0.8 at 3-14 [reproduced] | corrected: 0.5-0.8 at 7-11 | CHANGES | profiled amplitudes of the pairs removed by the Cookson selection, older rule (the same 12,877 pairs before and after)
+P70 | L192 | printed: model 1.006-1.015 before the reweighting and 1.009-1.019 after it; scale-free control 0.975-0.980; share covered 12-24%; excess after the allowance +0.042 to +0.046; at face value +0.059 to +0.069; best cells with an amplitude above zero: 3 of 4, model 1.077-1.084 at amplitude 0.5 | at the earlier ceiling (1.4142 sigma), correction off: model 1.006-1.015 before the reweighting and 1.009-1.019 after it; scale-free control 0.975-0.980; share covered 12-24%; excess after the allowance +0.042 to +0.046; at face value +0.059 to +0.069; best cells with an amplitude above zero: 3 of 4, model 1.077-1.084 at amplitude 0.5 [reproduced] | present model (2.0 sigma), correction off: model 1.007-1.016 before the reweighting and 1.010-1.020 after it; scale-free control 0.975-0.980; share covered 13-26%; excess after the allowance +0.041 to +0.045; at face value +0.058 to +0.068; best cells with an amplitude above zero: 3 of 4, model 1.077-1.085 at amplitude 0.5 | corrected (present model): model 1.007-1.016 before the reweighting and 1.010-1.020 after it; scale-free control 0.975-0.980; share covered 17-33%; excess after the allowance +0.023 to +0.027; at face value +0.040 to +0.050; best cells with an amplitude above zero: 2 of 4, model 1.059-1.088 at amplitude 0.5/1 | CHANGES | calcs/stage7ka_median.py; data ratio 1.078 and 1.060 (three decimals, as the stage's own line prints it); unrounded values of the corrected run (data ratio 1.0600): model 1.006528 / 1.009915 and 1.015927 / 1.019878, control 0.974576 and 0.979838, share 16.5 and 33.1%, excess after the allowance +0.0273 and +0.0232, at face value +0.0501 and +0.0402
+P70b | L192 | printed: 3 of 4 best cells have an amplitude above zero: occupation 31 at amplitude 0.5: 1.077; simple 101 at amplitude 0.5: 1.084; occupation 101 at amplitude 0.5: 1.081; data ratio 1.078 | at the earlier ceiling (1.4142 sigma), correction off: 3 of 4 best cells have an amplitude above zero: occupation 31 at amplitude 0.5: 1.077; simple 101 at amplitude 0.5: 1.084; occupation 101 at amplitude 0.5: 1.081; data ratio 1.078 [reproduced] | present model (2.0 sigma), correction off: 3 of 4 best cells have an amplitude above zero: occupation 31 at amplitude 0.5: 1.077; simple 101 at amplitude 0.5: 1.085; occupation 101 at amplitude 0.5: 1.081; data ratio 1.078 | corrected (present model): 2 of 4 best cells have an amplitude above zero: simple 101 at amplitude 0.5: 1.088; occupation 101 at amplitude 1: 1.059; data ratio 1.0600 | CHANGES | "the boosted configurations reproduce the statistic": the model ratio (reweighted) at the best cell of each fit that has an amplitude above zero, beside the data ratio
+P91 | L285 | printed: excess after the allowance +0.042 to +0.046; at face value +0.059 to +0.069 | at the earlier ceiling (1.4142 sigma), correction off: excess after the allowance +0.042 to +0.046; at face value +0.059 to +0.069 [reproduced] | present model (2.0 sigma), correction off: excess after the allowance +0.041 to +0.045; at face value +0.058 to +0.068 | corrected (present model): excess after the allowance +0.023 to +0.027; at face value +0.040 to +0.050 | CHANGES | conclusion 6; as P70
+P07 | L11 | printed: +0.059 to +0.069 | at the earlier ceiling (1.4142 sigma), correction off: +0.059 to +0.069 [reproduced] | present model (2.0 sigma), correction off: +0.058 to +0.068 | corrected (present model): +0.040 to +0.050 | CHANGES | abstract, "a model-light median excess": the sentence prints no number; the excess at reweighted face value behind it
+P12 | L21 | printed: +0.059 to +0.069 | at the earlier ceiling (1.4142 sigma), correction off: +0.059 to +0.069 [reproduced] | present model (2.0 sigma), correction off: +0.058 to +0.068 | corrected (present model): +0.040 to +0.050 | CHANGES | as P07
+P82m | L244 | printed: best cells with an amplitude above zero (3 of 4, amplitude 0.5): step 1.08; Newtonian cell 1.01; zero point 1.00 | switch off: best cells with an amplitude above zero (3 of 4, amplitude 0.5): step 1.08; Newtonian cell 1.01; zero point 1.00 [reproduced] | corrected: best cells with an amplitude above zero (2 of 4, amplitude 0.5/1): step 1.04-1.08; Newtonian cell 1.01; zero point 1.00 | CHANGES | the predicted steps on the Cookson selection; calcs/stage7l_step.py, tag off4qe against tag rot4qe
+P75 | L218 | printed: band 4.2-4.3 and overshoot 3.4-3.5 expected; 20-50 kAU bin 0.7; at companion fraction 0.10 2.7-3.0; at 0.35 6.6-6.7; amplitudes 0.5 and 1 at 0.10 4.0-5.9 | switch off: band 4.2-4.3 and overshoot 3.4-3.5 expected; 20-50 kAU bin 0.7; at companion fraction 0.10 2.7-3.0; at 0.35 6.6-6.7; amplitudes 0.5 and 1 at 0.10 4.0-5.9 [reproduced] | corrected: band 4.2-4.3 and overshoot 3.3-3.5 expected; 20-50 kAU bin 0.7; at companion fraction 0.10 2.7-3.0; at 0.35 6.6-6.7; amplitudes 0.5 and 1 at 0.10 4.0-5.9 | CHANGES | calcs/stage11g_censusmatched.py, tag off4qe against tag rot4qe: the model expectations. They are the same before and after (the cells did not move); where the corrected column differs from the print it is by rounding alone (section ROUNDING)
+P76 | L220 | printed: 29.3-30.6 band and 19.3-20.1 overshoot | switch off: 29.3-30.6 band and 19.3-20.1 overshoot [reproduced] | corrected: 29.3-30.6 band and 19.3-20.2 overshoot | CHANGES | expectation at all separations; calcs/stage11g_censusmatched.py, tag off4qe against tag rot4qe: the model expectations. The same before and after; a different last digit is rounding alone (section ROUNDING)
+P75p | L218 | printed: 0.027-0.033 | switch off: 0.027-0.033 [reproduced] | corrected: 0.061-0.073 | CHANGES | probability of the observed band count or more at the landed expectation: nine before, eight after (the corrected value is printed by the run itself, lines 4QE); sites P08, P13, P78, P91, P94
+
+ROUNDING. Values with the correction off are given by the route of the paper (the stored output's digits rounded half up), so
+that they can be set against the print. Corrected values are the unrounded value rounded once. Where the two differ:
+  P38: 0.804618 is given as 0.80; by the route of the paper it would read 0.81
+  P55: 0.804618 is given as 0.80; by the route of the paper it would read 0.81
+  P75: 3.345700 is given as 3.3; by the route of the paper it would read 3.4
+  P76: 20.150200 is given as 20.2; by the route of the paper it would read 20.1
+  P82c: 7.475019 is given as 7; by the route of the paper it would read 8
+  P95: 0.804618 is given as 0.80; by the route of the paper it would read 0.81
+Rows P75 and P76 follow the paper's other route: the stored two-decimal expectation printed to one decimal as the machine rounds it (4.05 reads 4.0, 20.15 reads 20.1), except where the corrected run prints an expectation with four decimals (the two expectations of the landed cell, at 6 kAU and beyond and at all separations): those are rounded once and are listed above when the digit differs from the print. The expectations themselves are unchanged. Ends that the half-up route would print otherwise:
+  P75 (corrected): 4.05 is printed 4.0 here; half up it would be 4.1
+  P75 (off): 4.05 is printed 4.0 here; half up it would be 4.1
+  P76 (off): 20.15 is printed 20.1 here; half up it would be 20.2
+
+CELLS OF THE MODEL SIDE (grid cell with the largest value of the cube plus the priors, by the lines of
+calcs/stage7ka_median.py and calcs/stage11g_censusmatched.py; stored cubes -> cubes on corrected velocities)
+  best cell at zero amplitude, realization 31, family simple: alpha=0.0 eta=1.05 wr=0.2 fcomp=0.2 fpm=3.0 kw=1.0 sq=0.1 -> alpha=0.0 eta=1.05 wr=0.2 fcomp=0.2 fpm=3.0 kw=1.0 sq=0.1 | not moved
+  best cell at zero amplitude, realization 31, family occupation: alpha=0.0 eta=1.05 wr=0.2 fcomp=0.2 fpm=3.0 kw=1.0 sq=0.1 -> alpha=0.0 eta=1.05 wr=0.2 fcomp=0.2 fpm=3.0 kw=1.0 sq=0.1 | not moved
+  best cell at zero amplitude, realization 101, family simple: alpha=0.0 eta=1.05 wr=0.2 fcomp=0.2 fpm=3.0 kw=1.0 sq=0.1 -> alpha=0.0 eta=1.05 wr=0.2 fcomp=0.2 fpm=3.0 kw=1.0 sq=0.1 | not moved
+  best cell at zero amplitude, realization 101, family occupation: alpha=0.0 eta=1.05 wr=0.2 fcomp=0.2 fpm=3.0 kw=1.0 sq=0.1 -> alpha=0.0 eta=1.05 wr=0.2 fcomp=0.2 fpm=3.0 kw=1.0 sq=0.1 | not moved
+  best cell at any amplitude, realization 31, family simple: alpha=0.0 eta=1.05 wr=0.2 fcomp=0.2 fpm=3.0 kw=1.0 sq=0.1 -> alpha=0.0 eta=1.05 wr=0.2 fcomp=0.2 fpm=3.0 kw=1.0 sq=0.1 | not moved
+  best cell at any amplitude, realization 31, family occupation: alpha=0.5 eta=1.05 wr=0.2 fcomp=0.2 fpm=3.0 kw=1.0 sq=0.1 -> alpha=0.0 eta=1.05 wr=0.2 fcomp=0.2 fpm=3.0 kw=1.0 sq=0.1 | MOVED
+  best cell at any amplitude, realization 101, family simple: alpha=0.5 eta=1.05 wr=0.2 fcomp=0.2 fpm=2.1 kw=1.0 sq=0.1 -> alpha=0.5 eta=1.05 wr=0.2 fcomp=0.2 fpm=2.4 kw=1.0 sq=0.1 | MOVED
+  best cell at any amplitude, realization 101, family occupation: alpha=0.5 eta=1.05 wr=0.2 fcomp=0.2 fpm=3.0 kw=1.0 sq=0.1 -> alpha=1.0 eta=1.05 wr=0.2 fcomp=0.2 fpm=2.1 kw=1.4 sq=0.1 | MOVED
+  stage 11G, realization 31: simple pinned a=0.5 fc=0.1 (a=0.5, fc=0.1, fpm=3.0, kw=1.0, sq=0.2) -> simple pinned a=0.5 fc=0.1 (a=0.5, fc=0.1, fpm=3.0, kw=1.0, sq=0.2) | not moved
+  stage 11G, realization 31: simple pinned a=0.5 fc=0.35 (a=0.5, fc=0.35, fpm=1.2, kw=0.7, sq=0.0) -> simple pinned a=0.5 fc=0.35 (a=0.5, fc=0.35, fpm=1.2, kw=0.7, sq=0.0) | not moved
+  stage 11G, realization 31: simple pinned a=1.0 fc=0.1 (a=1.0, fc=0.1, fpm=2.1, kw=1.0, sq=0.2) -> simple pinned a=1.0 fc=0.1 (a=1.0, fc=0.1, fpm=2.1, kw=1.0, sq=0.2) | not moved
+  stage 11G, realization 31: simple pinned a=1.0 fc=0.35 (a=1.0, fc=0.35, fpm=1.5, kw=0.7, sq=0.0) -> simple pinned a=1.0 fc=0.35 (a=1.0, fc=0.35, fpm=1.5, kw=0.7, sq=0.0) | not moved
+  stage 11G, realization 31: BE pinned a=0.5 fc=0.1 (a=0.5, fc=0.1, fpm=3.0, kw=1.0, sq=0.2) -> BE pinned a=0.5 fc=0.1 (a=0.5, fc=0.1, fpm=3.0, kw=1.0, sq=0.2) | not moved
+  stage 11G, realization 31: BE pinned a=0.5 fc=0.35 (a=0.5, fc=0.35, fpm=1.8, kw=0.7, sq=0.0) -> BE pinned a=0.5 fc=0.35 (a=0.5, fc=0.35, fpm=2.1, kw=0.7, sq=0.0) | MOVED
+  stage 11G, realization 31: BE pinned a=1.0 fc=0.1 (a=1.0, fc=0.1, fpm=3.0, kw=1.0, sq=0.2) -> BE pinned a=1.0 fc=0.1 (a=1.0, fc=0.1, fpm=3.0, kw=1.0, sq=0.2) | not moved
+  stage 11G, realization 31: BE pinned a=1.0 fc=0.35 (a=1.0, fc=0.35, fpm=1.5, kw=0.7, sq=0.0) -> BE pinned a=1.0 fc=0.35 (a=1.0, fc=0.35, fpm=1.8, kw=0.7, sq=0.0) | MOVED
+  stage 11G, realization 101: simple pinned a=0.5 fc=0.1 (a=0.5, fc=0.1, fpm=3.0, kw=1.4, sq=0.2) -> simple pinned a=0.5 fc=0.1 (a=0.5, fc=0.1, fpm=3.0, kw=1.4, sq=0.2) | not moved
+  stage 11G, realization 101: simple pinned a=0.5 fc=0.35 (a=0.5, fc=0.35, fpm=1.2, kw=0.7, sq=0.1) -> simple pinned a=0.5 fc=0.35 (a=0.5, fc=0.35, fpm=1.2, kw=0.7, sq=0.0) | MOVED
+  stage 11G, realization 101: simple pinned a=1.0 fc=0.1 (a=1.0, fc=0.1, fpm=2.4, kw=1.0, sq=0.2) -> simple pinned a=1.0 fc=0.1 (a=1.0, fc=0.1, fpm=2.4, kw=1.0, sq=0.2) | not moved
+  stage 11G, realization 101: simple pinned a=1.0 fc=0.35 (a=1.0, fc=0.35, fpm=2.4, kw=0.7, sq=0.0) -> simple pinned a=1.0 fc=0.35 (a=1.0, fc=0.35, fpm=1.8, kw=0.7, sq=0.0) | MOVED
+  stage 11G, realization 101: BE pinned a=0.5 fc=0.1 (a=0.5, fc=0.1, fpm=3.0, kw=1.0, sq=0.2) -> BE pinned a=0.5 fc=0.1 (a=0.5, fc=0.1, fpm=3.0, kw=1.0, sq=0.2) | not moved
+  stage 11G, realization 101: BE pinned a=0.5 fc=0.35 (a=0.5, fc=0.35, fpm=2.1, kw=0.7, sq=0.0) -> BE pinned a=0.5 fc=0.35 (a=0.5, fc=0.35, fpm=1.2, kw=0.7, sq=0.1) | MOVED
+  stage 11G, realization 101: BE pinned a=1.0 fc=0.1 (a=1.0, fc=0.1, fpm=3.0, kw=1.4, sq=0.2) -> BE pinned a=1.0 fc=0.1 (a=1.0, fc=0.1, fpm=3.0, kw=1.4, sq=0.2) | not moved
+  stage 11G, realization 101: BE pinned a=1.0 fc=0.35 (a=1.0, fc=0.35, fpm=2.1, kw=0.7, sq=0.0) -> BE pinned a=1.0 fc=0.35 (a=1.0, fc=0.35, fpm=1.8, kw=0.7, sq=0.0) | MOVED
+VERDICT ON THE CELLS: the best cell at zero amplitude (the Newton-best cell) DID NOT MOVE in any realization or family. Of the four best cells at any amplitude 3 moved. Of the 16 cells of stage 11G with the amplitude and the companion fraction pinned, 0 of 8 moved at the fraction 0.10 and 6 of 8 at 0.35.
+What follows for the model side. The model side reads no pair velocity: the corrected run of each script prints every line of its run with the switch unset again, except the rows of cells that moved (checks above). So the correction changes no value that is evaluated at the Newton-best cell: the model ratio of medians and its controls, the expected band and overshoot pairs, the companion ladder at the landed noise, the Newtonian step. Of the values the paper prints at boosted cells, the census expectations at amplitudes 0.5 and 1 with the companion fraction 0.10 sit at cells that did not move; the median ratio and the step 'at the boosted configurations' were taken at the best cells of three of the four fits, of which one now lies at zero amplitude and the other two moved, so those are evaluated again (rows P70 and P82m).
+Whether today's code gives the stored outputs again with the switch unset is a separate matter: calcs/stage7ka_median.py reproduced through the two steps of the checks J16 and J17 (next section), calcs/stage7l_step.py reproduced, calcs/stage11g_censusmatched.py reproduced.
+
+THE FORWARD MEDIAN: THE STORED OUTPUT AND THE PRESENT MODEL (rows P70, P70b, P91, P07, P12)
+The cause in one sentence: data/stage7ka_median.txt was written on 2026-10-11 when the noise term of the model's selection ceiling was 1.4142 sigma, the term has been 2.0 sigma since that evening, and the output was not made again.
+That the fits of the paper belong to 2.0: the refits of this stage, made with the fitter as it stands (2.0), give the stored older-rule cubes again in every bit (checks J01 to J03). The stored text of stage 11G (data/stage11g_censusmatched.txt, line 'co-read') records the same change for a sibling output of that afternoon.
+The chain: (i) with 1.4142 put back, correction off, the script gives the stored output in every line (check J16), so the numbers of the paper are reproduced; (ii) the script as it stands, correction off, differs from it in seven lines by 0.001 (check J17); (iii) the script as it stands at the cells of the corrected fits, set against the corrected data ratio, is the result. The rows give all three.
+the seven lines, stored -> present model with the correction off:
+  newton       alpha=0.0 eta=1.05 wr=0.2 fcomp=0.2 fpm=3.0 kw=1.0 sq=0.1: R = 1.006 nat / 1.009 reweighted  ->  newton       alpha=0.0 eta=1.05 wr=0.2 fcomp=0.2 fpm=3.0 kw=1.0 sq=0.1: R = 1.007 nat / 1.010 reweighted
+  ==> R_N (reweighted) = 1.009 vs anchor 1.078 (CI 1.052-1.103): MEDIAN-SURVIVES; unabsorbed excess = +0.069  ->  ==> R_N (reweighted) = 1.010 vs anchor 1.078 (CI 1.052-1.103): MEDIAN-SURVIVES; unabsorbed excess = +0.068
+  prof-simple  alpha=0.0 eta=1.05 wr=0.2 fcomp=0.2 fpm=3.0 kw=1.0 sq=0.1: R = 1.006 nat / 1.009 reweighted  ->  prof-simple  alpha=0.0 eta=1.05 wr=0.2 fcomp=0.2 fpm=3.0 kw=1.0 sq=0.1: R = 1.007 nat / 1.010 reweighted
+  prof-BE      alpha=0.5 eta=1.05 wr=0.2 fcomp=0.2 fpm=3.0 kw=1.0 sq=0.1: R = 1.077 nat / 1.077 reweighted  ->  prof-BE      alpha=0.5 eta=1.05 wr=0.2 fcomp=0.2 fpm=3.0 kw=1.0 sq=0.1: R = 1.078 nat / 1.077 reweighted
+  newton       alpha=0.0 eta=1.05 wr=0.2 fcomp=0.2 fpm=3.0 kw=1.0 sq=0.1: R = 1.015 nat / 1.019 reweighted  ->  newton       alpha=0.0 eta=1.05 wr=0.2 fcomp=0.2 fpm=3.0 kw=1.0 sq=0.1: R = 1.016 nat / 1.020 reweighted
+  ==> R_N (reweighted) = 1.019 vs anchor 1.078 (CI 1.052-1.103): MEDIAN-SURVIVES; unabsorbed excess = +0.059  ->  ==> R_N (reweighted) = 1.020 vs anchor 1.078 (CI 1.052-1.103): MEDIAN-SURVIVES; unabsorbed excess = +0.058
+  prof-simple  alpha=0.5 eta=1.05 wr=0.2 fcomp=0.2 fpm=2.1 kw=1.0 sq=0.1: R = 1.084 nat / 1.084 reweighted  ->  prof-simple  alpha=0.5 eta=1.05 wr=0.2 fcomp=0.2 fpm=2.1 kw=1.0 sq=0.1: R = 1.085 nat / 1.085 reweighted
+
+NOT DONE HERE, AND WHY
+  P20, X05 (Figure 1): the model curves are drawn by the figure run (calcs/stage4qe_figures.py --gpu). The cell at which they are drawn is the Newton-best cell of realization 31, simple family: alpha=0.0 eta=1.05 wr=0.2 fcomp=0.2 fpm=3.0 kw=1.0 sq=0.1 (not moved), so the curves read no changed input.
+  P77 (search of archives for the stars of the band pairs): needs the network; not part of this stage.
+  P08, P13, P78, P79, P84, P94: no number of their own on the model side; they inherit the expectations of P75 (which stand, the cell did not move), the probabilities of row P75p, and the model points of P70 and P82m. Their observed counts are in data/stage4qe_modelfree.txt.
+  P25, P27, P15, P18, P39, P80, P81 (the fits of July and August 2026 under earlier model generations) and the left pair of Figure 4 (window of before correction 22): no fitter was prepared for them; not repeated.
+  The mock skies (0-31% at the noise edge; the injection and recovery tests): model runs under the older rule; they read no pair velocity of the real sky and were not rerun.
+  The figures are not redrawn here. Texts for the figure run: P1F_7KA=data/stage7ka_median_rot4qe.txt P1F_7L=data/stage7l_step_rot4qe.txt P1F_11G=data/stage11g_censusmatched_rot4qe.txt (cells of the corrected cubes found in them: 6 of 6, 6 of 6, 2 of 2, 8 of 8)
+
+DETAIL, OLDER RULE (per cell: correction off -> corrected (shift); the difference between the realizations 31 and 101
+of each family, off -> corrected; the cells whose shift is larger than that difference with the correction off)
+G01 five-node read, amplitude: simple 31 0.439 -> 0.305 (-0.134); simple 101 0.602 -> 0.541 (-0.060); BE 31 0.491 -> 0.442 (-0.048); BE 101 0.697 -> 0.790 (+0.092) | realizations 31 against 101: simple 0.162 -> 0.236, BE 0.207 -> 0.347 | shift larger than that difference: none
+G02 five-node read, lnL over Newton: simple 31 +3.60 -> +1.22 (-2.38); simple 101 +12.49 -> +8.43 (-4.07); BE 31 +6.38 -> +3.95 (-2.43); BE 101 +11.16 -> +9.59 (-1.57) | realizations 31 against 101: simple 8.90 -> 7.21, BE 4.77 -> 5.63 | shift larger than that difference: none
+G03 extended noise grid, amplitude: simple 31 0.000 -> 0.000 (+0.000); simple 101 0.442 -> 0.295 (-0.146); BE 31 0.271 -> 0.000 (-0.271); BE 101 0.507 -> 0.761 (+0.253) | realizations 31 against 101: simple 0.442 -> 0.295, BE 0.237 -> 0.761 | shift larger than that difference: BE 31, BE 101
+G04 extended noise grid, lnL over Newton: simple 31 +0.00 -> +0.00 (+0.00); simple 101 +3.09 -> +0.60 (-2.49); BE 31 +0.42 -> +0.00 (-0.42); BE 101 +7.70 -> +1.76 (-5.95) | realizations 31 against 101: simple 3.09 -> 0.60, BE 7.28 -> 1.76 | shift larger than that difference: none
+G05 extended noise grid, posterior share of the top noise node 3.0: simple 31 0.9977 -> 0.9983 (+0.0006); simple 101 0.0453 -> 0.3567 (+0.3114); BE 31 0.9856 -> 0.9833 (-0.0023); BE 101 0.9967 -> 0.3269 (-0.6698) | realizations 31 against 101: simple 0.9524 -> 0.6416, BE 0.0111 -> 0.6565 | shift larger than that difference: BE 101
+G06 physical envelope, amplitude: simple 31 0.539 -> 0.487 (-0.053); simple 101 0.636 -> 0.665 (+0.029); BE 31 0.593 -> 0.564 (-0.029); BE 101 0.799 -> 0.805 (+0.006) | realizations 31 against 101: simple 0.096 -> 0.178, BE 0.206 -> 0.240 | shift larger than that difference: none
+G07 physical envelope, lnL over Newton: simple 31 +12.40 -> +10.39 (-2.01); simple 101 +21.17 -> +21.11 (-0.06); BE 31 +17.65 -> +13.81 (-3.83); BE 101 +20.91 -> +21.46 (+0.55) | realizations 31 against 101: simple 8.78 -> 10.72, BE 3.26 -> 7.65 | shift larger than that difference: BE 31
+G08 pinned at 0.10, amplitude: simple 31 0.815 -> 0.742 (-0.074); simple 101 0.905 -> 0.813 (-0.092); BE 31 0.848 -> 0.853 (+0.005); BE 101 0.704 -> 0.762 (+0.058) | realizations 31 against 101: simple 0.090 -> 0.071, BE 0.144 -> 0.091 | shift larger than that difference: simple 101
+G09 pinned at 0.10, lnL over Newton: simple 31 +30.23 -> +22.32 (-7.92); simple 101 +31.86 -> +25.60 (-6.26); BE 31 +30.42 -> +26.82 (-3.60); BE 101 +27.13 -> +21.16 (-5.97) | realizations 31 against 101: simple 1.62 -> 3.28, BE 3.29 -> 5.66 | shift larger than that difference: simple 31, simple 101, BE 31, BE 101
+G10 kinematics cost of the pin at 0.10, six-node noise grid: simple 31 22.14 -> 27.69 (+5.55); simple 101 15.91 -> 18.22 (+2.32); BE 31 22.75 -> 23.02 (+0.27); BE 101 24.48 -> 23.66 (-0.82) | realizations 31 against 101: simple 6.23 -> 9.47, BE 1.73 -> 0.64 | shift larger than that difference: none
+G11 kinematics cost of the pin at 0.35, six-node noise grid: simple 31 36.59 -> 44.83 (+8.24); simple 101 30.91 -> 31.28 (+0.37); BE 31 37.13 -> 44.83 (+7.70); BE 101 35.63 -> 32.52 (-3.11) | realizations 31 against 101: simple 5.68 -> 13.55, BE 1.49 -> 12.31 | shift larger than that difference: simple 31, BE 31, BE 101
+G12 kinematics cost of the pin at 0.10, five-node noise grid: simple 31 15.85 -> 20.54 (+4.69); simple 101 15.91 -> 18.22 (+2.32); BE 31 24.77 -> 22.02 (-2.75); BE 101 22.87 -> 24.52 (+1.65) | realizations 31 against 101: simple 0.05 -> 2.32, BE 1.90 -> 2.50 | shift larger than that difference: simple 31, simple 101, BE 31
+G13 kinematics cost of the pin at 0.35, five-node noise grid: simple 31 33.39 -> 40.49 (+7.10); simple 101 30.91 -> 31.28 (+0.37); BE 31 36.48 -> 43.23 (+6.75); BE 101 29.58 -> 32.52 (+2.94) | realizations 31 against 101: simple 2.48 -> 9.21, BE 6.90 -> 10.71 | shift larger than that difference: simple 31
+G14 wobble scale factor, posterior on the value 1: simple 31 0.970 -> 0.932 (-0.037); simple 101 0.998 -> 0.998 (+0.000); BE 31 1.000 -> 0.999 (-0.001); BE 101 0.787 -> 0.016 (-0.772) | realizations 31 against 101: simple 0.028 -> 0.065, BE 0.213 -> 0.983 | shift larger than that difference: simple 31, BE 101
+G15 profiled amplitude, full sample: simple 31 0.000 -> 0.000 (+0.000); simple 101 0.430 -> 0.308 (-0.122); BE 31 0.274 -> 0.000 (-0.274); BE 101 0.495 -> 0.759 (+0.264) | realizations 31 against 101: simple 0.430 -> 0.308, BE 0.221 -> 0.759 | shift larger than that difference: BE 31, BE 101
+G16 profiled lnL over Newton, full sample: simple 31 +0.00 -> +0.00 (+0.00); simple 101 +3.24 -> +0.81 (-2.43); BE 31 +0.54 -> +0.00 (-0.54); BE 101 +7.96 -> +2.05 (-5.92) | realizations 31 against 101: simple 3.24 -> 0.81, BE 7.43 -> 2.05 | shift larger than that difference: none
+G17 profiled amplitude, removed pairs: simple 31 0.425 -> 0.490 (+0.065); simple 101 0.531 -> 0.594 (+0.063); BE 31 0.758 -> 0.758 (+0.001); BE 101 0.546 -> 0.558 (+0.013) | realizations 31 against 101: simple 0.107 -> 0.104, BE 0.212 -> 0.200 | shift larger than that difference: none
+G18 profiled lnL over Newton, removed pairs: simple 31 +6.27 -> +9.90 (+3.64); simple 101 +9.09 -> +8.36 (-0.73); BE 31 +3.20 -> +7.48 (+4.28); BE 101 +14.17 -> +10.89 (-3.28) | realizations 31 against 101: simple 2.82 -> 1.55, BE 10.97 -> 3.41 | shift larger than that difference: simple 31
+cell values that move by more than the difference between the two realizations of their family: 21 of 72 in 18 quantities
+two-realization means of the five-node read: simple 0.521 / +8.05 -> 0.423 / +4.82; occupation 0.594 / +8.77 -> 0.616 / +6.77; difference between the realizations: simple 0.162 -> 0.236, occupation 0.207 -> 0.347 (the reader withholds its classification above 0.25); class AMBIGUOUS-CARRIED -> NOT GIVEN (deferral rule fired)
+the seven statements of the registration of 2026-12-02 on the older-rule fit alone, correction off -> corrected: T1 TRUE -> TRUE; T2 TRUE -> TRUE; T3 TRUE -> FALSE; T4 TRUE -> FALSE; T5 TRUE -> TRUE; T6 TRUE -> FALSE; T7 TRUE -> TRUE (T7 compares a fit with itself here)
+the comparison of the two rules, leakage curve minus older rule, five-node means: simple +0.121 -> +0.144; occupation +0.087 -> +0.151 (correction off -> corrected; the tolerance of the registration was 0.11)
+meter, z of the sky per injected truth (cleanest quartile): realization 31: 1: +1.65 -> +1.18, 1.2: +1.79 -> +1.31, 1.5: +1.67 -> +1.21, 1.8: +1.41 -> +0.97, 2.1: +1.73 -> +1.18, 2.4: +1.66 -> +1.06; realization 101: 1: +1.37 -> +1.22, 1.2: +1.48 -> +1.33, 1.5: +1.55 -> +1.37, 1.8: +1.02 -> +0.83, 2.1: +0.86 -> +0.71, 2.4: +1.02 -> +0.85
+removed pairs, profiled rows: simple 31 0.425 / +6.27 -> 0.490 / +9.90; simple 101 0.531 / +9.09 -> 0.594 / +8.36; BE 31 0.758 / +3.20 -> 0.758 / +7.48; BE 101 0.546 / +14.17 -> 0.558 / +10.89
+forward median, corrected run, as its own lines print it (unrounded inputs): realization 31: data 1.0600, model 1.006528 / 1.009915, control 0.974576, excess at face value +0.0501, after the allowance +0.0273, share 16.5%; realization 101: data 1.0600, model 1.015927 / 1.019878, control 0.979838, excess at face value +0.0402, after the allowance +0.0232, share 33.1%
+forward median, best cells at any amplitude: realization 31 simple: amplitude 0, 1.007 / 1.010; realization 31 occupation: amplitude 0.5, 1.078 / 1.077; realization 101 simple: amplitude 0.5, 1.085 / 1.085; realization 101 occupation: amplitude 0.5, 1.080 / 1.081 -> realization 31 simple: amplitude 0, 1.007 / 1.010; realization 31 occupation: amplitude 0, 1.007 / 1.010; realization 101 simple: amplitude 0.5, 1.087 / 1.088; realization 101 occupation: amplitude 1, 1.050 / 1.059
+step on the Cookson selection, best cells at any amplitude: realization 31 simple: amplitude 0, step 1.010; realization 31 occupation: amplitude 0.5, step 1.075; realization 101 simple: amplitude 0.5, step 1.081; realization 101 occupation: amplitude 0.5, step 1.079 -> realization 31 simple: amplitude 0, step 1.010; realization 31 occupation: amplitude 0, step 1.010; realization 101 simple: amplitude 0.5, step 1.082; realization 101 occupation: amplitude 1, step 1.041
+stage 11G, rows whose cell moved (band, overshoot expected at 6 kAU and beyond): realization 31 occupation PROF: 4.17, 3.07 -> 4.33, 3.51; realization 31 occupation pinned a=0.5 fc=0.35: 7.77, 5.70 -> 7.80, 5.55; realization 31 occupation pinned a=1.0 fc=0.35: 7.02, 5.98 -> 7.18, 5.98; realization 101 simple PROF: 4.23, 3.12 -> 4.18, 3.29; realization 101 simple pinned a=0.5 fc=0.35: 6.43, 6.29 -> 6.09, 6.34; realization 101 simple pinned a=1.0 fc=0.35: 7.52, 5.73 -> 7.23, 5.88; realization 101 occupation PROF: 4.75, 3.50 -> 3.99, 2.34; realization 101 occupation pinned a=0.5 fc=0.35: 7.17, 6.13 -> 7.84, 6.20; realization 101 occupation pinned a=1.0 fc=0.35: 6.44, 6.46 -> 7.42, 6.77
+stage 11G, corrected run, lines 4QE: realization 31: 4.3275, 3.5072, 8, 2, 7.307e-02, 3.195e-01, 30.6186, 20.1502, 37, 23, 1.444e-01, 2.910e-01; realization 101: 4.1600, 3.3457, 8, 2, 6.124e-02, 3.503e-01, 29.3088, 19.3359, 37, 23, 9.533e-02, 2.302e-01
+
+THE READERS' OWN TEXT ON THE CORRECTED OLDER-RULE CUBES
+--- reader A (calcs/stage7jz_read.py)
+  landed anchor loaded: ln pi(fcomp) = [-4886.95, -761.36, -100.28, -2.33, -101.19, -1000000000.0]
+  conversion-widened anchor (OPERATIVE, amendment 11): ln pi(fcomp) = [-4886.95, -0.96, -0.43, -0.29, -4.97, -153.72]
+  [simple 31] D2 multiplicity cost: photo 39.0 -> photow 40.5 (ratio 1.04); PROF sq-gain +1.5
+  [simple 31] LANDED: a_marg=0.00 dN=+0.0 P(sq)=[0.99, 0.01, 0.0, 0.0] P(fpm)=[0.0, 0.01, 0.03, 0.16, 0.79] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+  [simple 31] LANDED-CONV: a_marg=0.31 dN=+1.2 P(sq)=[0.17, 0.83, 0.0, 0.0] P(fpm)=[0.16, 0.0, 0.03, 0.05, 0.76] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 1.0, 0.0, 0.0, 0.0]
+  [simple 31] LIT16: a_marg=0.31 dN=+1.2 P(sq)=[0.17, 0.83, 0.0, 0.0] P(fpm)=[0.16, 0.0, 0.03, 0.05, 0.76] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 1.0, 0.0, 0.0, 0.0]
+  [simple 31] MEAS(retracted): a_marg=0.00 dN=+0.0 P(sq)=[0.99, 0.01, 0.0, 0.0] P(fpm)=[0.0, 0.01, 0.03, 0.16, 0.79] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+  [simple 101] D2 multiplicity cost: photo 23.4 -> photow 31.3 (ratio 1.33); PROF sq-gain +7.8
+  [simple 101] LANDED: a_marg=0.00 dN=+0.0 P(sq)=[1.0, 0.0, 0.0, 0.0] P(fpm)=[0.0, 0.0, 0.0, 0.98, 0.01] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+  [simple 101] LANDED-CONV: a_marg=0.54 dN=+8.4 P(sq)=[0.0, 1.0, 0.0, 0.0] P(fpm)=[0.05, 0.02, 0.05, 0.16, 0.72] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 1.0, 0.0, 0.0, 0.0]
+  [simple 101] LIT16: a_marg=0.54 dN=+8.4 P(sq)=[0.0, 1.0, 0.0, 0.0] P(fpm)=[0.05, 0.02, 0.05, 0.16, 0.72] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 1.0, 0.0, 0.0, 0.0]
+  [simple 101] MEAS(retracted): a_marg=0.00 dN=+0.0 P(sq)=[1.0, 0.0, 0.0, 0.0] P(fpm)=[0.0, 0.0, 0.0, 0.98, 0.01] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+  [BE 31] D2 multiplicity cost: photo 37.5 -> photow 43.2 (ratio 1.15); PROF sq-gain +5.7
+  [BE 31] LANDED: a_marg=0.00 dN=+0.0 P(sq)=[0.99, 0.01, 0.0, 0.0] P(fpm)=[0.0, 0.01, 0.03, 0.16, 0.79] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+  [BE 31] LANDED-CONV: a_marg=0.44 dN=+4.0 P(sq)=[0.0, 1.0, 0.0, 0.0] P(fpm)=[0.0, 0.0, 0.5, 0.14, 0.36] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 1.0, 0.0, 0.0, 0.0]
+  [BE 31] LIT16: a_marg=0.44 dN=+4.0 P(sq)=[0.0, 1.0, 0.0, 0.0] P(fpm)=[0.0, 0.0, 0.5, 0.14, 0.36] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 1.0, 0.0, 0.0, 0.0]
+  [BE 31] MEAS(retracted): a_marg=0.00 dN=+0.0 P(sq)=[0.99, 0.01, 0.0, 0.0] P(fpm)=[0.0, 0.01, 0.03, 0.16, 0.79] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+  [BE 101] D2 multiplicity cost: photo 29.2 -> photow 32.5 (ratio 1.11); PROF sq-gain +3.3
+  [BE 101] LANDED: a_marg=0.00 dN=+0.0 P(sq)=[1.0, 0.0, 0.0, 0.0] P(fpm)=[0.0, 0.0, 0.0, 0.98, 0.01] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+  [BE 101] LANDED-CONV: a_marg=0.79 dN=+9.6 P(sq)=[0.07, 0.93, 0.0, 0.0] P(fpm)=[0.0, 0.0, 0.05, 0.85, 0.1] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 1.0, 0.0, 0.0, 0.0]
+  [BE 101] LIT16: a_marg=0.79 dN=+9.6 P(sq)=[0.07, 0.93, 0.0, 0.0] P(fpm)=[0.0, 0.0, 0.05, 0.85, 0.1] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 1.0, 0.0, 0.0, 0.0]
+  [BE 101] MEAS(retracted): a_marg=0.00 dN=+0.0 P(sq)=[1.0, 0.0, 0.0, 0.0] P(fpm)=[0.0, 0.0, 0.0, 0.98, 0.01] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+  
+  EXTENSION RULE FIRES (BE): |a_marg(31)-a_marg(101)| = 0.35 > 0.25 -> append seeds 202/303 before the verdict
+  simple seed-mean @ LANDED-CONV: a_marg=0.42 dN=+4.8 | D1 P(sq>0)=0.91 edge P(sq=0.3)=0.00 | D3 P(fpm=2.4)=0.74 | D2 ratio=1.19
+  BE seed-mean @ LANDED-CONV: a_marg=0.62 dN=+6.8 | D1 P(sq>0)=0.96 edge P(sq=0.3)=0.00 | D3 P(fpm=2.4)=0.23 | D2 ratio=1.13
+  
+  ANCHOR CURVE under the width channel (7J-e3 reference: a_marg 0.18-0.31, dN +2..+4 over 0.06-0.30):
+    sg=0.05 simple: 0.06:0.42/+5 0.08:0.42/+5 0.10:0.42/+5 0.12:0.42/+5 0.14:0.42/+5 0.16:0.42/+5 0.18:0.42/+5 0.20:0.42/+5 0.22:0.42/+5 0.24:0.42/+5 0.26:0.42/+5 0.28:0.42/+5 0.30:0.42/+5 0.32:0.42/+5 0.34:0.42/+5
+    sg=0.05 BE: 0.06:0.62/+7 0.08:0.62/+7 0.10:0.62/+7 0.12:0.62/+7 0.14:0.62/+7 0.16:0.62/+7 0.18:0.62/+7 0.20:0.62/+7 0.22:0.62/+7 0.24:0.62/+7 0.26:0.62/+7 0.28:0.62/+7 0.30:0.62/+7 0.32:0.62/+7 0.34:0.62/+7
+    sg=0.03 simple: 0.06:0.43/+5 0.08:0.42/+5 0.10:0.42/+5 0.12:0.42/+5 0.14:0.42/+5 0.16:0.42/+5 0.18:0.42/+5 0.20:0.42/+5 0.22:0.42/+5 0.24:0.42/+5 0.26:0.42/+5 0.28:0.42/+5 0.30:0.42/+5 0.32:0.42/+5 0.34:0.42/+5
+    sg=0.03 BE: 0.06:0.62/+7 0.08:0.62/+7 0.10:0.62/+7 0.12:0.62/+7 0.14:0.62/+7 0.16:0.62/+7 0.18:0.62/+7 0.20:0.62/+7 0.22:0.62/+7 0.24:0.62/+7 0.26:0.62/+7 0.28:0.62/+7 0.30:0.62/+7 0.32:0.62/+7 0.34:0.62/+7
+  ==> ANCHOR-CURVE READING: FLAT-PRESERVED (sigma=0.03 spans [0.0, 0.0], max dN [4.8, 6.8])
+--- reader B (calcs/stage7jz5_eread.py)
+  operative anchor (LANDED-CONV): [-4886.95, -0.96, -0.43, -0.29, -4.97, -153.72]
+  [simple 31] GE0(lineage-BREAK) 0.31/+1.2 vs shipped 0.74/+24.4 PASS | EXT: a_marg=0.00 dN=+0.0 P(fpm)=[0.0, 0.0, 0.0, 0.0, 0.0, 1.0] | Dwob=+88.1
+  [simple 101] GE0(lineage-BREAK) 0.54/+8.4 vs shipped 0.74/+23.2 PASS | EXT: a_marg=0.30 dN=+0.6 P(fpm)=[0.04, 0.01, 0.03, 0.1, 0.47, 0.36] | Dwob=+89.2
+  [BE 31] GE0(lineage-BREAK) 0.44/+4.0 vs shipped 0.75/+24.1 PASS | EXT: a_marg=0.00 dN=+0.0 P(fpm)=[0.0, 0.0, 0.01, 0.0, 0.01, 0.98] | Dwob=+90.3
+  [BE 101] GE0(lineage-BREAK) 0.79/+9.6 vs shipped 0.65/+22.4 PASS | EXT: a_marg=0.76 dN=+1.8 P(fpm)=[0.0, 0.0, 0.03, 0.57, 0.07, 0.33] | Dwob=+92.2
+  
+  GATES: GE0 lineage-BREAK ALL PASS (corrected world differs from the pre-fix shipped read, as required)
+  simple: P(fpm=3.0)=0.68, mode AT EDGE -> D3-EXT STILL-RIDING; a_marg=0.15 (shift -0.592) dN=+0.3; Dwob=+88.6
+  BE: P(fpm=3.0)=0.66, mode AT EDGE -> D3-EXT STILL-RIDING; a_marg=0.38 (shift -0.320) dN=+0.9; Dwob=+91.2
+--- reader C (calcs/paper1_figures.py, the pinned-fraction block)
+  operative fcomp-pinned table (CS = 2.0 cubes): [simple 31] 0.10:0.74/+22.3 0.20:0.00/+0.0 0.35:0.00/+0.0 D2(0.35)=+44.8; [BE 31] 0.10:0.85/+26.8 0.20:0.00/+0.0 0.35:0.00/+0.0 D2(0.35)=+44.8; [simple 101] 0.10:0.81/+25.6 0.20:0.30/+0.6 0.35:0.00/+0.0 D2(0.35)=+31.3; [BE 101] 0.10:0.76/+21.2 0.20:0.76/+1.8 0.35:0.00/+0.0 D2(0.35)=+32.5
+--- reader D (calcs/stage11e_paperreads.py, block E1)
+    [simple 31] PHYS: a_marg=0.49 dN=+10.4 P(fpm|<=1.8)=[0.83, 0.02, 0.16]
+    [simple 101] PHYS: a_marg=0.66 dN=+21.1 P(fpm|<=1.8)=[0.46, 0.15, 0.39]
+    [BE 31] PHYS: a_marg=0.56 dN=+13.8 P(fpm|<=1.8)=[0.0, 0.0, 1.0]
+    [BE 101] PHYS: a_marg=0.80 dN=+21.5 P(fpm|<=1.8)=[0.0, 0.03, 0.97]
+--- the older-rule block of calcs/stage12a_kernel_read.py (reads, pin costs, statements) on the corrected cubes
+  [older] A five-node read @ LANDED-CONV: simple 31 0.305/+1.22; simple 101 0.541/+8.43; BE 31 0.442/+3.95; BE 101 0.790/+9.59
+  [older] A means over the two realizations: simple a = 0.423, dN = +4.82, P(sq>0) = 0.91; BE a = 0.616, dN = +6.77, P(sq>0) = 0.96; deferral rule FIRES; class NOT GIVEN (deferral rule fired)
+  [older] A scale factor on the companions' wobble (grid 0.7 / 1 / 1.4), node with the largest posterior: simple 31 1 (P 0.932); simple 101 1 (P 0.998); BE 31 1 (P 0.999); BE 101 1.4 (P 0.984)
+  [older] B extended noise grid: simple 31 0.000/+0.00 P(fpm=3.0) 0.998; simple 101 0.295/+0.60 P(fpm=3.0) 0.357; BE 31 0.000/+0.00 P(fpm=3.0) 0.983; BE 101 0.761/+1.76 P(fpm=3.0) 0.327
+  [older] A minus B, means over the two realizations: simple a +0.276, dN +4.52; BE a +0.236, dN +5.89
+  [older] C pinned at 0.10: simple 31 0.742/+22.32; simple 101 0.813/+25.60; BE 31 0.853/+26.82; BE 101 0.762/+21.16
+  [older] C pinned at 0.20: simple 31 0.000/+0.00; simple 101 0.295/+0.60; BE 31 0.000/+0.00; BE 101 0.761/+1.76
+  [older] C pinned at 0.35: simple 31 0.000/+0.00; simple 101 0.000/+0.00; BE 31 0.000/+0.00; BE 101 0.000/+0.00
+  [older] D physical envelope (fpm <= 1.8): simple 31 0.487/+10.39; simple 101 0.665/+21.11; BE 31 0.564/+13.81; BE 101 0.805/+21.46
+  [older] kinematics cost of pinning the companion fraction at 0 / 0.10 / 0.20 / 0.35 / 0.50 / 0.70, six-node noise grid: simple 31 95.87 / 27.69 / 0.00 / 44.83 / 203.84 / 523.48; simple 101 92.88 / 18.22 / 0.00 / 31.28 / 187.31 / 503.08; BE 31 96.90 / 23.02 / 0.00 / 44.83 / 203.84 / 523.48; BE 101 106.40 / 23.66 / 0.00 / 32.52 / 188.55 / 504.32
+  [older] kinematics cost of pinning the companion fraction at 0 / 0.10 / 0.20 / 0.35 / 0.50 / 0.70, five-node noise grid (fpm <= 2.4): simple 31 88.71 / 20.54 / 0.00 / 40.49 / 196.69 / 516.33; simple 101 92.88 / 18.22 / 0.00 / 31.28 / 187.31 / 503.08; BE 31 92.49 / 22.02 / 0.00 / 43.23 / 199.44 / 519.07; BE 101 109.75 / 24.52 / 0.00 / 32.52 / 188.55 / 504.32
+  [older] T1 TRUE  read A: the companion-fraction node with the largest posterior is 0.20 in all four cells
+          read from: simple 31 0.20 (P 1.000); simple 101 0.20 (P 1.000); BE 31 0.20 (P 1.000); BE 101 0.20 (P 1.000)
+  [older] T2 TRUE  read A: the scan over the centre of the companion prior moves the mean amplitude by at most 0.11 in each family, and the script does not read KNEE-REAPPEARS
+          read from: simple span 0.002, largest mean lnL +4.82; BE span 0.002, largest mean lnL +6.77; script reading FLAT-PRESERVED
+  [older] T3 FALSE read A: the script labels the width channel CHANNEL-USED with no edge flag, and the width node with the largest posterior is 0.1 in all four cells
+          read from: script label not given (deferral rule fired); simple mean P(width > 0) 0.914; BE mean P(width > 0) 0.961; simple 31 0.1 (P 0.828); simple 101 0.1 (P 0.999); BE 31 0.1 (P 0.997); BE 101 0.1 (P 0.926)
+  [older] T4 FALSE read B: the top node of the noise grid (3.0) holds more than half of the posterior in exactly three of the four cells
+          read from: simple 31 0.9983; simple 101 0.3567; BE 31 0.9833; BE 101 0.3269; above 0.5: 2; at 0.985 or more (prints as 99%): 1
+  [older] T5 TRUE  read A: the near-parabolic weight with the largest posterior is 0.20 in all four cells
+          read from: simple 31 0.20 (P 1.000); simple 101 0.20 (P 1.000); BE 31 0.20 (P 1.000); BE 101 0.20 (P 1.000)
+  [older] T6 FALSE read B: exactly one cell has an amplitude of exactly zero, and it is a cell of the simple family
+          read from: cells at exactly zero: simple 31, BE 31
+  [older] T7 TRUE  the kinematics cost of each pin (0.10 and 0.35), in each cell and on either noise grid, lies between half and twice its older-rule value
+          read from: ratio to the older-rule value, cells in the order simple 31, simple 101, BE 31, BE 101: six-node grid at 0.10 1.00/1.00/1.00/1.00; six-node grid at 0.35 1.00/1.00/1.00/1.00; five-node grid at 0.10 1.00/1.00/1.00/1.00; five-node grid at 0.35 1.00/1.00/1.00/1.00
+--- calcs/stage12a_kernel_read.py, measurement(): leakage rule against older rule, BOTH on corrected velocities (a description; the bars are those of the registration of 2026-12-02 and this is not a registered run)
+  
+  the build log (data/stage7j_full_lker90.txt):
+    STAGE 7J-B full seeds [31, 101]: wr=[0.1, 0.2, 0.3, 0.4, 0.5], fcomp=[0.0, 0.1, 0.2, 0.35, 0.5, 0.7], fpm=[1.2, 1.5, 1.8, 2.1, 2.4, 3.0]; ln pi(fcomp) = [-1584.82, -768.17, -268.1, -7.78, -1.06, -42.57]
+    G12A-1 full seed 31 simple: max|lker90(fcomp=0)-photow3| = 0.00e+00 / vt 0.00e+00 -> PASS; max|lker90-photow3| at fcomp>0 = 1.27e+02 -> PASS
+    G12A-1 full seed 31 BE: max|lker90(fcomp=0)-photow3| = 0.00e+00 / vt 0.00e+00 -> PASS; max|lker90-photow3| at fcomp>0 = 1.22e+02 -> PASS
+    G12A-1 full seed 101 simple: max|lker90(fcomp=0)-photow3| = 0.00e+00 / vt 0.00e+00 -> PASS; max|lker90-photow3| at fcomp>0 = 1.26e+02 -> PASS
+    G12A-1 full seed 101 BE: max|lker90(fcomp=0)-photow3| = 0.00e+00 / vt 0.00e+00 -> PASS; max|lker90-photow3| at fcomp>0 = 1.26e+02 -> PASS
+    G8Lb-2 kernel magnitude (slot-1 draws): L q25/50/75/90 = [0.895, 1.0, 1.0, 1.0] vs S_legacy [0.478, 1.0, 1.0, 1.0]; mean L/S at P 3-18 yr = 1.66
+    G8Lb-2: printed 2 times; identical to the August line
+    build times: seed 31 111.5 min, seed 101 112.0 min
+  
+  newer rule, L(u) = 3(sin u - u cos u)/u^3, u = pi*2.83 yr/P (the _lker90 cubes):
+  [newer] A five-node read @ LANDED-CONV: simple 31 0.517/+7.62; simple 101 0.618/+13.99; BE 31 0.773/+10.21; BE 101 0.760/+9.97
+  [newer] A means over the two realizations: simple a = 0.567, dN = +10.80, P(sq>0) = 0.86; BE a = 0.767, dN = +10.09, P(sq>0) = 0.97; deferral rule silent; class AMBIGUOUS-CARRIED
+  [newer] A scale factor on the companions' wobble (grid 0.7 / 1 / 1.4), node with the largest posterior: simple 31 1 (P 0.787); simple 101 1 (P 0.999); BE 31 1 (P 0.942); BE 101 1 (P 0.893)
+  [newer] B extended noise grid: simple 31 0.000/+0.00 P(fpm=3.0) 0.837; simple 101 0.506/+5.29 P(fpm=3.0) 0.044; BE 31 0.626/+2.76 P(fpm=3.0) 0.872; BE 101 0.571/+2.79 P(fpm=3.0) 0.769
+  [newer] A minus B, means over the two realizations: simple a +0.314, dN +8.16; BE a +0.168, dN +7.32
+  [newer] C pinned at 0.10: simple 31 0.784/+25.57; simple 101 0.820/+28.69; BE 31 0.858/+32.08; BE 101 0.771/+23.77
+  [newer] C pinned at 0.20: simple 31 0.000/+0.00; simple 101 0.506/+5.29; BE 31 0.626/+2.76; BE 101 0.571/+2.79
+  [newer] C pinned at 0.35: simple 31 0.000/+0.00; simple 101 0.000/+0.00; BE 31 0.000/+0.00; BE 101 0.000/+0.00
+  [newer] D physical envelope (fpm <= 1.8): simple 31 0.617/+15.45; simple 101 0.700/+28.52; BE 31 0.703/+17.80; BE 101 0.788/+24.08
+  [newer] kinematics cost of pinning the companion fraction at 0 / 0.10 / 0.20 / 0.35 / 0.50 / 0.70, six-node noise grid: simple 31 88.43 / 22.06 / 0.00 / 34.67 / 214.77 / 564.22; simple 101 95.15 / 20.25 / 0.00 / 30.56 / 200.87 / 544.80; BE 31 92.21 / 18.10 / 0.00 / 37.43 / 217.53 / 566.97; BE 101 105.50 / 23.37 / 0.00 / 28.63 / 198.94 / 542.87
+  [newer] kinematics cost of pinning the companion fraction at 0 / 0.10 / 0.20 / 0.35 / 0.50 / 0.70, five-node noise grid (fpm <= 2.4): simple 31 86.40 / 20.04 / 0.00 / 39.66 / 212.84 / 562.19; simple 101 95.15 / 20.25 / 0.00 / 30.83 / 200.87 / 544.80; BE 31 90.55 / 20.26 / 0.00 / 42.77 / 215.95 / 565.31; BE 101 107.03 / 21.55 / 0.00 / 27.08 / 197.12 / 541.05
+  
+  the four scripts' own text under the newer rule, in full:
+  --- reader A (calcs/stage7jz_read.py)
+    landed anchor loaded: ln pi(fcomp) = [-4886.95, -761.36, -100.28, -2.33, -101.19, -1000000000.0]
+    conversion-widened anchor (OPERATIVE, amendment 11): ln pi(fcomp) = [-4886.95, -0.96, -0.43, -0.29, -4.97, -153.72]
+    [simple 31] D2 multiplicity cost: photo 38.8 -> photow 39.7 (ratio 1.02); PROF sq-gain +0.9
+    [simple 31] LANDED: a_marg=0.00 dN=+0.0 P(sq)=[1.0, 0.0, 0.0, 0.0] P(fpm)=[0.0, 0.01, 0.12, 0.19, 0.68] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    [simple 31] LANDED-CONV: a_marg=0.52 dN=+7.6 P(sq)=[0.28, 0.72, 0.0, 0.0] P(fpm)=[0.05, 0.0, 0.04, 0.09, 0.82] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 1.0, 0.0, 0.0, 0.0]
+    [simple 31] LIT16: a_marg=0.52 dN=+7.6 P(sq)=[0.28, 0.72, 0.0, 0.0] P(fpm)=[0.05, 0.0, 0.04, 0.09, 0.82] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 1.0, 0.0, 0.0, 0.0]
+    [simple 31] MEAS(retracted): a_marg=0.00 dN=+0.0 P(sq)=[1.0, 0.0, 0.0, 0.0] P(fpm)=[0.0, 0.01, 0.12, 0.19, 0.68] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    [simple 101] D2 multiplicity cost: photo 24.6 -> photow 30.8 (ratio 1.25); PROF sq-gain +6.2
+    [simple 101] LANDED: a_marg=0.00 dN=+0.0 P(sq)=[1.0, 0.0, 0.0, 0.0] P(fpm)=[0.0, 0.0, 0.0, 0.8, 0.2] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    [simple 101] LANDED-CONV: a_marg=0.62 dN=+14.0 P(sq)=[0.0, 1.0, 0.0, 0.0] P(fpm)=[0.03, 0.04, 0.06, 0.35, 0.53] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 1.0, 0.0, 0.0, 0.0]
+    [simple 101] LIT16: a_marg=0.62 dN=+14.0 P(sq)=[0.0, 1.0, 0.0, 0.0] P(fpm)=[0.03, 0.04, 0.06, 0.35, 0.53] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 1.0, 0.0, 0.0, 0.0]
+    [simple 101] MEAS(retracted): a_marg=0.00 dN=+0.0 P(sq)=[1.0, 0.0, 0.0, 0.0] P(fpm)=[0.0, 0.0, 0.0, 0.8, 0.2] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    [BE 31] D2 multiplicity cost: photo 40.2 -> photow 42.8 (ratio 1.06); PROF sq-gain +2.6
+    [BE 31] LANDED: a_marg=0.00 dN=+0.0 P(sq)=[1.0, 0.0, 0.0, 0.0] P(fpm)=[0.0, 0.01, 0.12, 0.19, 0.68] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    [BE 31] LANDED-CONV: a_marg=0.77 dN=+10.2 P(sq)=[0.05, 0.95, 0.0, 0.0] P(fpm)=[0.0, 0.0, 0.07, 0.15, 0.78] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 1.0, 0.0, 0.0, 0.0]
+    [BE 31] LIT16: a_marg=0.77 dN=+10.2 P(sq)=[0.05, 0.95, 0.0, 0.0] P(fpm)=[0.0, 0.0, 0.07, 0.15, 0.78] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 1.0, 0.0, 0.0, 0.0]
+    [BE 31] MEAS(retracted): a_marg=0.00 dN=+0.0 P(sq)=[1.0, 0.0, 0.0, 0.0] P(fpm)=[0.0, 0.01, 0.12, 0.19, 0.68] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    [BE 101] D2 multiplicity cost: photo 21.9 -> photow 27.1 (ratio 1.23); PROF sq-gain +5.1
+    [BE 101] LANDED: a_marg=0.00 dN=+0.0 P(sq)=[1.0, 0.0, 0.0, 0.0] P(fpm)=[0.0, 0.0, 0.0, 0.8, 0.2] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    [BE 101] LANDED-CONV: a_marg=0.76 dN=+10.0 P(sq)=[0.01, 0.99, 0.0, 0.0] P(fpm)=[0.0, 0.0, 0.06, 0.87, 0.07] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 1.0, 0.0, 0.0, 0.0]
+    [BE 101] LIT16: a_marg=0.76 dN=+10.0 P(sq)=[0.01, 0.99, 0.0, 0.0] P(fpm)=[0.0, 0.0, 0.06, 0.87, 0.07] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 1.0, 0.0, 0.0, 0.0]
+    [BE 101] MEAS(retracted): a_marg=0.00 dN=+0.0 P(sq)=[1.0, 0.0, 0.0, 0.0] P(fpm)=[0.0, 0.0, 0.0, 0.8, 0.2] P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    
+    simple seed-mean @ LANDED-CONV: a_marg=0.57 dN=+10.8 | D1 P(sq>0)=0.86 edge P(sq=0.3)=0.00 | D3 P(fpm=2.4)=0.67 | D2 ratio=1.14
+    BE seed-mean @ LANDED-CONV: a_marg=0.77 dN=+10.1 | D1 P(sq>0)=0.97 edge P(sq=0.3)=0.00 | D3 P(fpm=2.4)=0.43 | D2 ratio=1.15
+    
+    ==> 7J-z part 2 VERDICT @ LANDED-CONV: AMBIGUOUS-CARRIED  [D1 CHANNEL-USED; D2 NOT-CLOSED; D3 fpm-edge STILL RIDING]
+    
+    ANCHOR CURVE under the width channel (7J-e3 reference: a_marg 0.18-0.31, dN +2..+4 over 0.06-0.30):
+      sg=0.05 simple: 0.06:0.57/+11 0.08:0.57/+11 0.10:0.57/+11 0.12:0.57/+11 0.14:0.57/+11 0.16:0.57/+11 0.18:0.57/+11 0.20:0.57/+11 0.22:0.57/+11 0.24:0.57/+11 0.26:0.57/+11 0.28:0.57/+11 0.30:0.57/+11 0.32:0.57/+11 0.34:0.57/+11
+      sg=0.05 BE: 0.06:0.77/+10 0.08:0.77/+10 0.10:0.77/+10 0.12:0.77/+10 0.14:0.77/+10 0.16:0.77/+10 0.18:0.77/+10 0.20:0.77/+10 0.22:0.77/+10 0.24:0.77/+10 0.26:0.77/+10 0.28:0.77/+10 0.30:0.77/+10 0.32:0.77/+10 0.34:0.77/+10
+      sg=0.03 simple: 0.06:0.57/+11 0.08:0.57/+11 0.10:0.57/+11 0.12:0.57/+11 0.14:0.57/+11 0.16:0.57/+11 0.18:0.57/+11 0.20:0.57/+11 0.22:0.57/+11 0.24:0.57/+11 0.26:0.57/+11 0.28:0.57/+11 0.30:0.57/+11 0.32:0.57/+11 0.34:0.57/+11
+      sg=0.03 BE: 0.06:0.77/+10 0.08:0.77/+10 0.10:0.77/+10 0.12:0.77/+10 0.14:0.77/+10 0.16:0.77/+10 0.18:0.77/+10 0.20:0.77/+10 0.22:0.77/+10 0.24:0.77/+10 0.26:0.77/+10 0.28:0.77/+10 0.30:0.77/+10 0.32:0.77/+10 0.34:0.77/+10
+    ==> ANCHOR-CURVE READING: INTERMEDIATE (sigma=0.03 spans [0.0, 0.0], max dN [10.8, 10.1])
+  --- reader B (calcs/stage7jz5_eread.py)
+    operative anchor (LANDED-CONV): [-4886.95, -0.96, -0.43, -0.29, -4.97, -153.72]
+    [simple 31] GE0(lineage-BREAK) 0.52/+7.6 vs shipped 0.74/+24.4 PASS | EXT: a_marg=0.00 dN=+0.0 P(fpm)=[0.01, 0.0, 0.01, 0.02, 0.13, 0.84] | Dwob=+64.6
+    [simple 101] GE0(lineage-BREAK) 0.62/+14.0 vs shipped 0.74/+23.2 PASS | EXT: a_marg=0.51 dN=+5.3 P(fpm)=[0.03, 0.04, 0.05, 0.33, 0.5, 0.04] | Dwob=+57.5
+    [BE 31] GE0(lineage-BREAK) 0.77/+10.2 vs shipped 0.75/+24.1 PASS | EXT: a_marg=0.63 dN=+2.8 P(fpm)=[0.0, 0.0, 0.01, 0.02, 0.1, 0.87] | Dwob=+63.3
+    [BE 101] GE0(lineage-BREAK) 0.76/+10.0 vs shipped 0.65/+22.4 PASS | EXT: a_marg=0.57 dN=+2.8 P(fpm)=[0.0, 0.0, 0.01, 0.2, 0.02, 0.77] | Dwob=+65.2
+    
+    GATES: GE0 lineage-BREAK ALL PASS (corrected world differs from the pre-fix shipped read, as required)
+    simple: P(fpm=3.0)=0.44, mode AT EDGE -> D3-EXT STILL-RIDING; a_marg=0.25 (shift -0.487) dN=+2.6; Dwob=+61.1
+    BE: P(fpm=3.0)=0.82, mode AT EDGE -> D3-EXT STILL-RIDING; a_marg=0.60 (shift -0.102) dN=+2.8; Dwob=+64.3
+  --- reader C (calcs/paper1_figures.py, the pinned-fraction block)
+    operative fcomp-pinned table (CS = 2.0 cubes): [simple 31] 0.10:0.78/+25.6 0.20:0.00/+0.0 0.35:0.00/+0.0 D2(0.35)=+34.7; [BE 31] 0.10:0.86/+32.1 0.20:0.63/+2.8 0.35:0.00/+0.0 D2(0.35)=+37.4; [simple 101] 0.10:0.82/+28.7 0.20:0.51/+5.3 0.35:0.00/+0.0 D2(0.35)=+30.6; [BE 101] 0.10:0.77/+23.8 0.20:0.57/+2.8 0.35:0.00/+0.0 D2(0.35)=+28.6
+  --- reader D (calcs/stage11e_paperreads.py, block E1)
+      [simple 31] PHYS: a_marg=0.62 dN=+15.4 P(fpm|<=1.8)=[0.53, 0.03, 0.44]
+      [simple 101] PHYS: a_marg=0.70 dN=+28.5 P(fpm|<=1.8)=[0.24, 0.31, 0.45]
+      [BE 31] PHYS: a_marg=0.70 dN=+17.8 P(fpm|<=1.8)=[0.0, 0.04, 0.96]
+      [BE 101] PHYS: a_marg=0.79 dN=+24.1 P(fpm|<=1.8)=[0.02, 0.04, 0.95]
+  --- script B's own October check GE0 on the new cubes (not a check of this stage; where the new cubes come from is established by G12A-1): 4 PASS, 0 FAIL of 4
+  
+  shifts, newer minus older (unrounded values; amplitude, lnL):
+    A mean over the two realizations, simple: d_alpha = +0.144, d_dN = +5.98
+    A mean over the two realizations, BE: d_alpha = +0.151, d_dN = +3.32
+    simple 31: A +0.212/+6.40  B +0.000/+0.00  C0.10 +0.042/+3.25  C0.20 +0.000/+0.00  C0.35 +0.000/+0.00  D +0.130/+5.06
+    simple 31: pin cost, six-node grid: at 0.10 -5.63, at 0.35 -10.16; five-node grid: at 0.10 -0.50, at 0.35 -0.83
+    simple 101: A +0.076/+5.56  B +0.211/+4.69  C0.10 +0.007/+3.09  C0.20 +0.211/+4.69  C0.35 +0.000/+0.00  D +0.035/+7.41
+    simple 101: pin cost, six-node grid: at 0.10 +2.03, at 0.35 -0.71; five-node grid: at 0.10 +2.03, at 0.35 -0.45
+    BE 31: A +0.331/+6.25  B +0.626/+2.76  C0.10 +0.005/+5.26  C0.20 +0.626/+2.76  C0.35 +0.000/+0.00  D +0.138/+3.99
+    BE 31: pin cost, six-node grid: at 0.10 -4.92, at 0.35 -7.41; five-node grid: at 0.10 -1.76, at 0.35 -0.46
+    BE 101: A -0.029/+0.38  B -0.190/+1.03  C0.10 +0.009/+2.61  C0.20 -0.190/+1.03  C0.35 +0.000/+0.00  D -0.016/+2.62
+    BE 101: pin cost, six-node grid: at 0.10 -0.29, at 0.35 -3.88; five-node grid: at 0.10 -2.98, at 0.35 -5.44
+    reads whose amplitude moved by more than 0.11 in a cell: A simple 31, D simple 31, B simple 101, C0.20 simple 101, A BE 31, B BE 31, C0.20 BE 31, D BE 31, B BE 101, C0.20 BE 101
+    B, P(fpm=3.0): simple 31 0.9983 -> 0.8370; simple 101 0.3567 -> 0.0444; BE 31 0.9833 -> 0.8718; BE 101 0.3269 -> 0.7692
+    A, scan over the centre of the companion prior: simple span 0.002 -> 0.000, largest mean lnL +4.82 -> +10.80; BE span 0.002 -> 0.002, largest mean lnL +6.77 -> +10.09; script reading FLAT-PRESERVED -> INTERMEDIATE
+  
+  the bars (PREREG-P1-TRANSFER.md, Section 5):
+    B1 |d_alpha| <= 0.11 on read A's means over the two realizations: simple 0.144, BE 0.151 -> FAIL
+    B2 classification unchanged (AMBIGUOUS-CARRIED: yes), deferral rule silent (yes), mean lnL over Newton <= +12.5 in both families (yes) -> PASS
+    B3 extended noise grid: amplitude range 0.000-0.761 -> 0.000-0.626 (ends move +0.000, -0.135); lnL range +0.00..+1.76 -> +0.00..+5.29 -> FAIL
+    B3 pinned at 0.10: amplitude range 0.742-0.853 -> 0.771-0.858 (ends move +0.029, +0.005); lnL range +21.16..+26.82 -> +23.77..+32.08 -> PASS
+    B3 pinned at 0.20: amplitude range 0.000-0.761 -> 0.000-0.626 (ends move +0.000, -0.135); lnL range +0.00..+1.76 -> +0.00..+5.29 -> FAIL
+    B3 physical envelope: amplitude range 0.487-0.805 -> 0.617-0.788 (ends move +0.130, -0.016); lnL range +10.39..+21.46 -> +15.45..+28.52 -> FAIL
+    B3 pinned at 0.35: largest amplitude over the four cells 0.000 (older 0.000) <= 0.11 -> PASS
+    B4 five-node read: cells at amplitude >= 0.5 with lnL >= +25, older 0/4 -> newer 0/4 -> PASS
+    B4 extended noise grid: cells at amplitude >= 0.5 with lnL >= +25, older 0/4 -> newer 0/4 -> PASS
+    B4 pinned at 0.10: cells at amplitude >= 0.5 with lnL >= +25, older 2/4 -> newer 3/4; changed: simple 31 -> FAIL
+    B4 pinned at 0.20: cells at amplitude >= 0.5 with lnL >= +25, older 0/4 -> newer 0/4 -> PASS
+    B4 physical envelope: cells at amplitude >= 0.5 with lnL >= +25, older 0/4 -> newer 1/4; changed: simple 101 -> FAIL
+    B5 the worded statements, under the newer rule:
+  [newer] T1 TRUE  read A: the companion-fraction node with the largest posterior is 0.20 in all four cells
+          read from: simple 31 0.20 (P 1.000); simple 101 0.20 (P 1.000); BE 31 0.20 (P 1.000); BE 101 0.20 (P 1.000)
+  [newer] T2 TRUE  read A: the scan over the centre of the companion prior moves the mean amplitude by at most 0.11 in each family, and the script does not read KNEE-REAPPEARS
+          read from: simple span 0.000, largest mean lnL +10.80; BE span 0.002, largest mean lnL +10.09; script reading INTERMEDIATE
+  [newer] T3 TRUE  read A: the script labels the width channel CHANNEL-USED with no edge flag, and the width node with the largest posterior is 0.1 in all four cells
+          read from: script label CHANNEL-USED; simple mean P(width > 0) 0.857; BE mean P(width > 0) 0.968; simple 31 0.1 (P 0.717); simple 101 0.1 (P 0.998); BE 31 0.1 (P 0.945); BE 101 0.1 (P 0.992)
+  [newer] T4 TRUE  read B: the top node of the noise grid (3.0) holds more than half of the posterior in exactly three of the four cells
+          read from: simple 31 0.8370; simple 101 0.0444; BE 31 0.8718; BE 101 0.7692; above 0.5: 3; at 0.985 or more (prints as 99%): 0
+  [newer] T5 TRUE  read A: the near-parabolic weight with the largest posterior is 0.20 in all four cells
+          read from: simple 31 0.20 (P 1.000); simple 101 0.20 (P 1.000); BE 31 0.20 (P 1.000); BE 101 0.20 (P 1.000)
+  [newer] T6 TRUE  read B: exactly one cell has an amplitude of exactly zero, and it is a cell of the simple family
+          read from: cells at exactly zero: simple 31
+  [newer] T7 TRUE  the kinematics cost of each pin (0.10 and 0.35), in each cell and on either noise grid, lies between half and twice its older-rule value
+          read from: ratio to the older-rule value, cells in the order simple 31, simple 101, BE 31, BE 101: six-node grid at 0.10 0.80/1.11/0.79/0.99; six-node grid at 0.35 0.77/0.98/0.83/0.88; five-node grid at 0.10 0.98/1.11/0.92/0.88; five-node grid at 0.35 0.98/0.99/0.99/0.83
+    B5: 7 of 7 TRUE -> PASS
+  
+  ==> 12A VERDICT: OUTSIDE  [B1 FAIL; B2 pass; B3 FAIL; B4 FAIL; B5 pass]
+--- calcs/stage7jg_read.py on the corrected cubes (noise nodes up to 2.4)
+  7J-g operative anchor: LANDED-CONV (amendment 11)
+  [simple 31 2D sqfree] a_marg=0.31 dN=+1.2 W_a=0.23 | SD(wr)=0.000 SD(fcomp)=0.000 SD(sq)=0.038 SD(fpm)=0.446 | corr(a,wr)=-0.00 corr(a,fcomp)=-0.00 corr(a,sq)=-0.25
+     P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 1.0, 0.0, 0.0, 0.0] P(sq)=[0.17, 0.83, 0.0, 0.0]
+  [simple 31 2D sq0] a_marg=0.47 dN=+10.5 W_a=0.04 | SD(wr)=0.000 SD(fcomp)=0.000 SD(sq)=0.927 SD(fpm)=0.224 | corr(a,wr)=-0.00 corr(a,fcomp)=-0.00 corr(a,sq)=+0.00
+     P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 1.0, 0.0, 0.0, 0.0] P(sq)=[1.0]
+  [simple 31 vt sqfree] a_marg=0.48 dN=+9.9 W_a=0.05 | SD(wr)=0.001 SD(fcomp)=0.001 SD(sq)=0.037 SD(fpm)=0.326 | corr(a,wr)=-0.01 corr(a,fcomp)=-0.01 corr(a,sq)=-0.00
+     P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 1.0, 0.0, 0.0, 0.0] P(sq)=[0.16, 0.84, 0.0, 0.0]
+  [simple 31 vt sq0] a_marg=0.56 dN=+17.0 W_a=0.04 | SD(wr)=0.000 SD(fcomp)=0.000 SD(sq)=0.927 SD(fpm)=0.368 | corr(a,wr)=+0.00 corr(a,fcomp)=-0.00 corr(a,sq)=+0.00
+     P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 1.0, 0.0, 0.0, 0.0] P(sq)=[1.0]
+  [simple 101 2D sqfree] a_marg=0.54 dN=+8.4 W_a=0.07 | SD(wr)=0.000 SD(fcomp)=0.000 SD(sq)=0.003 SD(fpm)=0.315 | corr(a,wr)=-0.00 corr(a,fcomp)=-0.00 corr(a,sq)=-0.39
+     P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 1.0, 0.0, 0.0, 0.0] P(sq)=[0.0, 1.0, 0.0, 0.0]
+  [simple 101 2D sq0] a_marg=0.77 dN=+9.9 W_a=0.24 | SD(wr)=0.000 SD(fcomp)=0.000 SD(sq)=0.927 SD(fpm)=0.209 | corr(a,wr)=-0.00 corr(a,fcomp)=-0.00 corr(a,sq)=-0.00
+     P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 1.0, 0.0, 0.0, 0.0] P(sq)=[1.0]
+  [simple 101 vt sqfree] a_marg=0.55 dN=+14.8 W_a=0.04 | SD(wr)=0.000 SD(fcomp)=0.000 SD(sq)=0.015 SD(fpm)=0.319 | corr(a,wr)=-0.02 corr(a,fcomp)=-0.02 corr(a,sq)=-0.03
+     P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 1.0, 0.0, 0.0, 0.0] P(sq)=[0.02, 0.98, 0.0, 0.0]
+  [simple 101 vt sq0] a_marg=0.63 dN=+20.2 W_a=0.05 | SD(wr)=0.000 SD(fcomp)=0.000 SD(sq)=0.927 SD(fpm)=0.363 | corr(a,wr)=+0.00 corr(a,fcomp)=-0.00 corr(a,sq)=-0.00
+     P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 1.0, 0.0, 0.0, 0.0] P(sq)=[1.0]
+  [BE 31 2D sqfree] a_marg=0.44 dN=+4.0 W_a=0.10 | SD(wr)=0.000 SD(fcomp)=0.000 SD(sq)=0.005 SD(fpm)=0.276 | corr(a,wr)=-0.00 corr(a,fcomp)=-0.00 corr(a,sq)=-0.04
+     P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 1.0, 0.0, 0.0, 0.0] P(sq)=[0.0, 1.0, 0.0, 0.0]
+  [BE 31 2D sq0] a_marg=0.64 dN=+8.9 W_a=0.13 | SD(wr)=0.000 SD(fcomp)=0.000 SD(sq)=0.927 SD(fpm)=0.177 | corr(a,wr)=+0.00 corr(a,fcomp)=-0.00 corr(a,sq)=-0.00
+     P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 1.0, 0.0, 0.0, 0.0] P(sq)=[1.0]
+  [BE 31 vt sqfree] a_marg=0.53 dN=+12.3 W_a=0.05 | SD(wr)=0.000 SD(fcomp)=0.000 SD(sq)=0.008 SD(fpm)=0.328 | corr(a,wr)=-0.03 corr(a,fcomp)=-0.03 corr(a,sq)=-0.10
+     P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 1.0, 0.0, 0.0, 0.0] P(sq)=[0.01, 0.99, 0.0, 0.0]
+  [BE 31 vt sq0] a_marg=0.64 dN=+16.0 W_a=0.07 | SD(wr)=0.000 SD(fcomp)=0.000 SD(sq)=0.927 SD(fpm)=0.301 | corr(a,wr)=-0.00 corr(a,fcomp)=-0.00 corr(a,sq)=-0.00
+     P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 1.0, 0.0, 0.0, 0.0] P(sq)=[1.0]
+  [BE 101 2D sqfree] a_marg=0.79 dN=+9.6 W_a=0.06 | SD(wr)=0.000 SD(fcomp)=0.000 SD(sq)=0.026 SD(fpm)=0.119 | corr(a,wr)=+0.00 corr(a,fcomp)=-0.00 corr(a,sq)=-0.03
+     P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 1.0, 0.0, 0.0, 0.0] P(sq)=[0.07, 0.93, 0.0, 0.0]
+  [BE 101 2D sq0] a_marg=0.83 dN=+15.9 W_a=0.03 | SD(wr)=0.000 SD(fcomp)=0.000 SD(sq)=0.927 SD(fpm)=0.234 | corr(a,wr)=-0.00 corr(a,fcomp)=-0.00 corr(a,sq)=-0.00
+     P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 1.0, 0.0, 0.0, 0.0] P(sq)=[1.0]
+  [BE 101 vt sqfree] a_marg=0.58 dN=+15.3 W_a=0.05 | SD(wr)=0.000 SD(fcomp)=0.000 SD(sq)=0.005 SD(fpm)=0.472 | corr(a,wr)=-0.01 corr(a,fcomp)=-0.01 corr(a,sq)=-0.27
+     P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 1.0, 0.0, 0.0, 0.0] P(sq)=[0.0, 1.0, 0.0, 0.0]
+  [BE 101 vt sq0] a_marg=0.70 dN=+18.4 W_a=0.13 | SD(wr)=0.000 SD(fcomp)=0.000 SD(sq)=0.927 SD(fpm)=0.237 | corr(a,wr)=+0.00 corr(a,fcomp)=-0.00 corr(a,sq)=+0.00
+     P(wr)=[0.0, 1.0, 0.0, 0.0, 0.0] P(fcomp)=[0.0, 0.0, 1.0, 0.0, 0.0, 0.0] P(sq)=[1.0]
+  alpha=0 cross-law max|diff| (2D): ['0.00e+00', '0.00e+00'] (diagnostic)
+  alpha=0 cross-law max|diff| (vt): ['0.00e+00', '0.00e+00'] (diagnostic)
+  
+  [sqfree] simple seed-mean: a_marg 2D 0.42 vs vt 0.52 (shift 0.09); dN 2D +4.8 vs vt +12.4 (diff -7.5); W_a 2D 0.15 vs vt 0.04 (shrink -2.33)
+    [sqfree] M4 simple SD(wr): vt 0.001 -> 2D 0.000 (shrink +1.00)
+    [sqfree] M4 simple SD(fcomp): vt 0.001 -> 2D 0.000 (shrink +0.99)
+  [sqfree] BE seed-mean: a_marg 2D 0.62 vs vt 0.55 (shift 0.06); dN 2D +6.8 vs vt +13.8 (diff -7.0); W_a 2D 0.08 vs vt 0.05 (shrink -0.60)
+    [sqfree] M4 BE SD(wr): vt 0.000 -> 2D 0.000 (shrink +1.00)
+    [sqfree] M4 BE SD(fcomp): vt 0.000 -> 2D 0.000 (shrink +0.99)
+  [sq0] simple seed-mean: a_marg 2D 0.62 vs vt 0.60 (shift 0.02); dN 2D +10.2 vs vt +18.6 (diff -8.4); W_a 2D 0.14 vs vt 0.04 (shrink -2.11)
+    [sq0] M4 simple SD(wr): vt 0.000 -> 2D 0.000 (shrink +1.00)
+    [sq0] M4 simple SD(fcomp): vt 0.000 -> 2D 0.000 (shrink -419.03)
+  [sq0] BE seed-mean: a_marg 2D 0.74 vs vt 0.67 (shift 0.07); dN 2D +12.4 vs vt +17.2 (diff -4.8); W_a 2D 0.08 vs vt 0.10 (shrink +0.20)
+    [sq0] M4 BE SD(wr): vt 0.000 -> 2D 0.000 (shrink +1.00)
+    [sq0] M4 BE SD(fcomp): vt 0.000 -> 2D 0.000 (shrink -22.83)
+  
+  ==> 7J-g VERDICT (PRIMARY, sq free): ABSORBER-LEVEL SEPARATION (M4 only)
+  ==> 7J-g co-read (sq pinned 0, the four-absorber configuration): ABSORBER-LEVEL SEPARATION (M4 only)
+  (Paper-1 rule and the credence map are pre-committed in the docstring; applied in NOTES at booking.)
+--- the profiled rows of the fitter, corrected
+  PROF full seed 31 simple: a_hat=0.00 (interior=False), dN=+0.0, wr=0.2, fcomp=0.2, fpm=3.0, sq=0.1
+  PROF full seed 101 simple: a_hat=0.31 (interior=True), dN=+0.8, wr=0.2, fcomp=0.2, fpm=2.4, sq=0.1
+  PROF full seed 31 BE: a_hat=0.00 (interior=False), dN=+0.0, wr=0.2, fcomp=0.2, fpm=3.0, sq=0.1
+  PROF full seed 101 BE: a_hat=0.76 (interior=True), dN=+2.0, wr=0.2, fcomp=0.2, fpm=2.1, sq=0.1
+  PROF anticook seed 31 simple: a_hat=0.49 (interior=True), dN=+9.9, wr=0.2, fcomp=0.2, fpm=2.4, sq=0.1
+  PROF anticook seed 101 simple: a_hat=0.59 (interior=True), dN=+8.4, wr=0.2, fcomp=0.2, fpm=2.4, sq=0.1
+  PROF anticook seed 31 BE: a_hat=0.76 (interior=True), dN=+7.5, wr=0.2, fcomp=0.2, fpm=2.4, sq=0.1
+  PROF anticook seed 101 BE: a_hat=0.56 (interior=True), dN=+10.9, wr=0.2, fcomp=0.2, fpm=3.0, sq=0.1
+--- the run log of the model side (data/stage4qe_gpu_runs.log)
+  2026-12-14T18:33:55Z RUNS start
+  2026-12-14T18:33:55Z STEP K_off start
+  2026-12-14T18:39:39Z STEP K_off end exit 0 duration 344 s (6 min)
+  2026-12-14T18:39:39Z STEP K_rot start
+  2026-12-14T18:44:53Z STEP K_rot end exit 0 duration 314 s (5 min)
+  2026-12-14T18:44:53Z STEP L_off start
+  2026-12-14T18:55:08Z STEP L_off end exit 0 duration 615 s (10 min)
+  2026-12-14T18:55:08Z STEP L_rot start
+  2026-12-14T19:01:08Z STEP L_rot end exit 0 duration 360 s (6 min)
+  2026-12-14T19:01:08Z STEP M1_off start
+  2026-12-14T19:04:18Z STEP M1_off end exit 0 duration 190 s (3 min)
+  2026-12-14T19:04:18Z STEP M2_off start
+  2026-12-14T19:06:00Z STEP M2_off end exit 0 duration 102 s (2 min)
+  2026-12-14T19:06:00Z STEP G_off start
+  2026-12-14T19:27:28Z STEP G_off end exit 0 duration 1288 s (21 min)
+  2026-12-14T19:27:28Z STEP G_rot start
+  2026-12-14T19:49:00Z STEP G_rot end exit 0 duration 1292 s (22 min)
+  2026-12-14T19:49:00Z RUNS end: all steps finished
+  2026-12-14T19:49:13Z RUNS start
+  2026-12-14T19:49:13Z STEP K_off skipped (finished: data/stage7ka_median_off4qe.txt)
+  2026-12-14T19:49:13Z STEP K_rot skipped (finished: data/stage7ka_median_rot4qe.txt)
+  2026-12-14T19:49:13Z STEP L_off skipped (finished: data/stage7l_step_off4qe.txt)
+  2026-12-14T19:49:13Z STEP L_rot skipped (finished: data/stage7l_step_rot4qe.txt)
+  2026-12-14T19:49:14Z STEP M1_off skipped (finished: data/stage9l_fpmmeter_off4qe.txt)
+  2026-12-14T19:49:14Z STEP M2_off skipped (finished: data/stage9lb_contrast_off4qe.txt)
+  2026-12-14T19:49:14Z STEP G_off skipped (finished: data/stage11g_censusmatched_off4qe.txt)
+  2026-12-14T19:49:14Z STEP G_rot skipped (finished: data/stage11g_censusmatched_rot4qe.txt)
+  2026-12-14T19:49:14Z STEP K_cs start
+  2026-12-14T19:54:58Z STEP K_cs end exit 0 duration 344 s (6 min)
+  2026-12-14T19:54:58Z RUNS end: all steps finished
+
+runtime 27 s
+identity checks: 24 of 24 PASS
