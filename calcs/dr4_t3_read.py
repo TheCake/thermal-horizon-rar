@@ -51,6 +51,9 @@ truth cell; full sample = sum of the quartiles; read with both
 realizations under every option, law, node and convention by decide().
 When an option lacks registered-grade full-sample tables, DETECTION and
 NULL counts are upper bounds and LIMIT/SMALL-AMPLITUDE are bracketed.
+Env T3_MOCKMULT=k (mode mocks only, see mock_mult()): every mock holds k
+times the real pairs, output data/dr4_t3_read_<tag>_mocks_x<k>.txt; unset
+or 1 = the mocks as before.
 
 No DR4 table is read; the pairs come from t3_load('edr3') only.
 """
@@ -796,6 +799,25 @@ GATE_SPEC = {      # letter: (reach truths alpha, false-letter truths alpha)
     'LIMIT': ([0.0, 0.1, 0.2], [0.5, 1.0])}
 COLS = ('DET_L', 'DET_U', 'NULL', 'LIMIT', 'SMALL-AMPLITUDE', 'unnamed')
 
+def mock_mult():
+    """env T3_MOCKMULT, read by run_mocks() and by main() in mode mocks
+    only: unset, '' or '1' -> 1 (every mock holds the real pair counts:
+    the reader as it was before the switch, same output). An integer
+    k >= 2 -> every mock holds k times the pairs: per quality quartile
+    and separation bin the real pair count times k, drawn from the same
+    cell probabilities of the same generating table (one multinomial
+    draw of k*n pairs, which is the pair list repeated k times with every
+    copy drawn independently). The tables, the truth cells and the
+    reading are unchanged, so the added pairs are as well measured as
+    the real ones. The output then goes to ..._mocks_x<k>.txt and says
+    so in the line after the mock seed line. Anything else raises."""
+    v = os.environ.get('T3_MOCKMULT', '')
+    if v in ('', '1'):
+        return 1
+    if not re.fullmatch(r'[1-9]\d*', v):
+        raise ValueError(f"T3_MOCKMULT: unknown {v!r}")
+    return int(v)
+
 def truth_cell_full(cube, ai, fi):
     """the realization's own data-MAP cell at (alpha, node), prior_eta on
     (full sample; used by the stand-in mock sanity gate R6 only)"""
@@ -1040,6 +1062,15 @@ def run_mocks(cfg, nmock):
       f"both, as the data); generated under option "
       f"'{gen}', read under every option {opts}, both laws, nodes "
       f"{cfg['nodes']}, conventions ext/env1.5/env1.8; no bootstrap")
+    mult = mock_mult()
+    if mult != 1:
+        P(f"COUNT MULTIPLIER {mult} (env T3_MOCKMULT): every mock holds "
+          f"{mult} times the real pairs ({mult*pp['n']} in place of "
+          f"{pp['n']}): per quality quartile and separation bin the real "
+          f"count times {mult}, drawn from the same cell probabilities of "
+          f"the same tables. A planning forecast for a larger sample whose "
+          f"added pairs are as well measured as the real ones; the gate "
+          f"lines below are not gates of the registration.")
     if cfg.get('truth_fpm') is not None:
         P(f"truth f_pm of every quartile overridden by the node "
           f"{cfg['truth_fpm']} (config truth_fpm)")
@@ -1096,6 +1127,9 @@ def run_mocks(cfg, nmock):
     cq_data = {q: pp['dq'][q].reshape(nsb, -1).sum(axis=1)
                for q in range(4)}
     tot_data = np.array([pp['data_2d'][bi].sum() for bi in range(nsb)])
+    if mult != 1:                # env T3_MOCKMULT: k times the pairs
+        cq_data = {q: mult*c for q, c in cq_data.items()}
+        tot_data = mult*tot_data
     truths = [(a, f) for a in MOCK_ALPHAS for f in MOCK_FCOMPS] + MOCK_EXTRA
     fg = np.asarray(cfg['fcomp_grid'])
     rng = np.random.default_rng(MOCK_SEED)
@@ -1634,7 +1668,10 @@ def main():
                  f"{'_rot' if rot_on() else ''}"
                  f"{'_boot' if a.nboot is not None else ''}.txt")
     else:
-        open_out(f"data/dr4_t3_read_{cfg['tag']}_{a.mode}.txt")
+        # env T3_MOCKMULT = k >= 2 (mode mocks): its own output file
+        mm = mock_mult() if a.mode == 'mocks' else 1
+        open_out(f"data/dr4_t3_read_{cfg['tag']}_{a.mode}"
+                 f"{'' if mm == 1 else f'_x{mm}'}.txt")
     if cfg.get('dry_run') and a.mode == 'mocks':
         P(f"DRY RUN: {cfg['dry_run']}")
     P(f"DR4 Test 3 reader, mode {a.mode}, tag {cfg['tag']}, "

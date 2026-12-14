@@ -1,0 +1,173 @@
+dr4_road_counts.py: candidate pairs for a larger sample. A planning forecast, not a test.
+No DR4 proper motion, parallax or velocity is read; no archive is asked.
+
+1. IDENTITY CHECKS (each one asserted; the script stops at the first that fails)
+  the ladder of Paper 1's Table 1, cuts applied in sequence:
+    catalogue rows                                       1,817,594   Table 1:  1,817,594   equal
+    chance-alignment probability below 0.01              1,148,051   Table 1:  1,148,051   equal
+    both parallaxes above 5 mas                            111,391   Table 1:    111,391   equal
+    parallax signal to noise above 20, both stars          100,432   Table 1:    100,432   equal
+    parallaxes consistent within 3 sigma                    95,019   Table 1:     95,019   equal
+    projected separation 200 AU to 50 kAU                   78,789   Table 1:     78,789   equal
+    both stars on the main sequence (2.6 < M_G < 14.2)      74,502   Table 1:     74,502   equal
+    pair velocity precision below 0.03 km/s                 14,071   Table 1:     14,071   equal
+  I1 the eight counts equal the table in papers/paper1_wide_binaries.md and the ladder in data/paper1_figs.txt: True
+  I2 the loader's mask (dr4_t3_loader._arrays) holds 14,071 pairs and equals the conjunction of the eight steps row for row: True
+  I3 the loader's mask with the four proper-motion errors set to zero holds 74,502 pairs, equals the conjunction of the first seven steps row for row: True; cutting it at a precision statistic below 0.03 gives the loader's mask back row for row: True
+  I4 the same mask through dr4_t3_build.frozen(), whose source identifiers equal data/dr4_t0_ids.csv: True
+  pairs that pass every cut except the precision cut: 74,502; of these Paper 1 kept 14,071; fail only the precision cut: 60,431
+    column parallax1: stored as >f8
+    column parallax_error1: stored as >f4
+    column pmra_error1: stored as >f4
+    column pmdec_error1: stored as >f4
+    column phot_g_mean_mag1: stored as >f4
+    column sep_AU: stored as >f8
+
+2. PAIRS INSIDE 200 PC THAT FAIL ONLY THE PRECISION CUT (EDR3 errors), by projected separation [kAU]
+                                                         0.2-2       2-6      6-20     20-50       all
+  every cut except precision                             56062     12416      5197       827     74502
+  kept by Paper 1 (precision below 0.03)                  9950      2684      1223       214     14071
+  fail only the precision cut                            46112      9732      3974       613     60431
+  how far from passing: the precision statistic over the cut value (1 = at the cut), pairs failing only that cut
+                                                         0.2-2       2-6      6-20     20-50       all
+  first quartile                                          1.96      1.79      1.70      1.56      1.91
+  median                                                  3.29      2.98      2.75      2.41      3.18
+  third quartile                                          5.50      5.11      4.64      4.04      5.36
+  largest                                                26.37     25.48     15.73     13.06     26.37
+  within a factor 2 of the cut                           11900      2953      1327       247     16427
+  within a factor 3                                      21009      4891      2153       384     28437
+  within a factor 4                                      27579      6261      2714       458     37012
+  beyond a factor 4                                      18533      3471      1260       155     23419
+
+3. RATIO OF DR4 TO EDR3 FORMAL PROPER-MOTION ERRORS, stars of the pairs of the descriptive read
+  DR4 side: data/dr4_t3_pull/pullA.vot (sha256 953b8eca22a1732d), columns pmra_error and pmdec_error [mas/yr]; its 29,225 rows hold the columns astro_pipeline, astrometric_gof_al, astrometric_params, astrometry_origin, blended, dec, phot_g_mean_mag, pmdec_error, pmra_error, pmra_pmdec_corr, quality_flag, ra, ref_epoch, ruwe, source_id, star, unreliable_astrometry, visibility_periods_used
+  matched by calcs/dr4_t3_build.py build() with T3_MATCH=src and no pull B: velocities formed: False
+  DR4 build: 14071 frozen pairs, 14070 matched, 1 lost; quality statistic used: ruwe
+  archive jobs of pull A (data/dr4_t3_jobs.json; the file's sha256 equals its record there). Error and quality columns (all-source astrometry), then G (gaia_source); identifier, creation time UTC:
+    pullA1_part_3000_000  13859705-f2df-11f1-9646-bc97e148b76b-O  2026-12-08T08:12:14.434Z
+    pullA1_part_3000_001  23a53fec-f2df-11f1-9646-bc97e148b76b-O  2026-12-08T08:12:41.485Z
+    pullA1_part_3000_002  2ca75063-f2df-11f1-9646-bc97e148b76b-O  2026-12-08T08:12:56.598Z
+    pullA1_part_3000_003  35ac46bb-f2df-11f1-9646-bc97e148b76b-O  2026-12-08T08:13:11.730Z
+    pullA1_part_3000_004  3ea68ecc-f2df-11f1-9646-bc97e148b76b-O  2026-12-08T08:13:26.793Z
+    pullA1_part_3000_005  4789f35e-f2df-11f1-9646-bc97e148b76b-O  2026-12-08T08:13:41.704Z
+    pullA1_part_3000_006  4e129f01-f2df-11f1-9646-bc97e148b76b-O  2026-12-08T08:13:52.666Z
+    pullA1_part_3000_007  56e513a3-f2df-11f1-9646-bc97e148b76b-O  2026-12-08T08:14:07.467Z
+    pullA1_part_3000_008  5fdd5fcb-f2df-11f1-9646-bc97e148b76b-O  2026-12-08T08:14:22.516Z
+    pullA1_part_3000_009  68c1d5cf-f2df-11f1-9646-bc97e148b76b-O  2026-12-08T08:14:37.435Z
+    pullA2_part_3000_000  6f234a50-f2df-11f1-9646-bc97e148b76b-O  2026-12-08T08:14:48.140Z
+    pullA2_part_3000_001  72b79500-f2df-11f1-9646-bc97e148b76b-O  2026-12-08T08:14:54.145Z
+    pullA2_part_3000_002  765d6be7-f2df-11f1-9646-bc97e148b76b-O  2026-12-08T08:15:00.265Z
+    pullA2_part_3000_003  79f7f836-f2df-11f1-9646-bc97e148b76b-O  2026-12-08T08:15:06.311Z
+    pullA2_part_3000_004  7d90afb4-f2df-11f1-9646-bc97e148b76b-O  2026-12-08T08:15:12.345Z
+    pullA2_part_3000_005  81245e0b-f2df-11f1-9646-bc97e148b76b-O  2026-12-08T08:15:18.346Z
+    pullA2_part_3000_006  84b79723-f2df-11f1-9646-bc97e148b76b-O  2026-12-08T08:15:24.344Z
+    pullA2_part_3000_007  8853d0ef-f2df-11f1-9646-bc97e148b76b-O  2026-12-08T08:15:30.401Z
+    pullA2_part_3000_008  8bebec1f-f2df-11f1-9646-bc97e148b76b-O  2026-12-08T08:15:36.431Z
+    pullA2_part_3000_009  8f89d3c3-f2df-11f1-9646-bc97e148b76b-O  2026-12-08T08:15:42.499Z
+  EDR3 side: pmra_error1/2 and pmdec_error1/2 of data/edr3_binaries.fits.gz
+  28,140 stars of 14,070 pairs. Ratio DR4 / EDR3, all stars: median 0.305 in right ascension, 0.301 in declination, 0.303 both; 16th to 84th percentile 0.232 to 0.385; share of ratios above 1: 0.0070
+  by EDR3 G magnitude (a bin is 'measured' with at least 100 matched stars; another bin takes the ratio of the nearest measured bin):
+          G   stars  median RA  median Dec   16th-84th, both   ratio used (RA, Dec)
+      0-8       678      0.263       0.258    0.200-0.328      0.263, 0.258
+      8-9      1321      0.280       0.276    0.234-0.346      0.280, 0.276
+      9-10     2429      0.291       0.286    0.243-0.353      0.291, 0.286
+     10-11     3241      0.276       0.272    0.226-0.339      0.276, 0.272
+     11-12     3465      0.242       0.236    0.197-0.296      0.242, 0.236
+     12-13     4016      0.257       0.251    0.206-0.316      0.257, 0.251
+     13-14     4643      0.335       0.329    0.277-0.404      0.335, 0.329
+     14-15     4745      0.351       0.347    0.297-0.417      0.351, 0.347
+     15-16     2833      0.357       0.355    0.306-0.425      0.357, 0.355
+     16-17      721      0.360       0.353    0.306-0.422      0.360, 0.353
+     17-18       48      0.355       0.343    0.300-0.423      0.360, 0.353   (not measured: taken from 16-17)
+     18-19        0                                            0.360, 0.353   (not measured: taken from 16-17)
+     19-22        0                                            0.360, 0.353   (not measured: taken from 16-17)
+  per pair, the loader's error per axis [km/s]: EDR3 median 0.0143, DR4 median 0.0043 (LOG.md L276 gives 0.0043), median of DR4 / EDR3 0.314; by separation bin 0.315, 0.313, 0.310, 0.304
+  the ladder's precision statistic of these pairs on their DR4 errors [km/s]: median 0.0061, 84th percentile 0.0092, 95th 0.0115, largest 0.1319; pairs at or above 0.03: 69 (LOG.md L271: a cut on the DR4 error drops 69 pairs); the same statistic on their EDR3 errors: median 0.0202, 84th percentile 0.0268
+
+4. FORECAST: THE PRECISION CUT ON DR4-SIZE ERRORS, pairs inside 200 pc
+  Each star's EDR3 errors are multiplied by the median ratio of its magnitude bin, then the loader's cuts are applied. ASSUMPTION: a star of a pair not yet observed in DR4 improves like the matched stars of its magnitude, and stars fainter than the measured bins like the faintest measured bin. No DR4 error of these pairs has been read.
+  check of the recipe on the 14,070 matched pairs (forecast over true DR4 statistic): median 0.999, 16th to 84th percentile 0.830 to 1.161
+  of the 14,071 pairs Paper 1 kept, 14,071 pass on the scaled errors as well
+                                                         0.2-2       2-6      6-20     20-50       all
+  fail only the precision cut (EDR3)                     46112      9732      3974       613     60431
+  of these pass on DR4-size errors (forecast)            19962      4645      2054       365     27026
+    with a star in a bin not measured                     2378       682       281        48      3389
+  still fail on DR4-size errors                          26150      5087      1920       248     33405
+  new pairs over the pairs Paper 1 kept                   2.01      1.73      1.68      1.71      1.92
+  magnitude bins not measured: G 17-18, 18-19, 19-22
+  how well measured the new pairs would be: forecast DR4 statistic [km/s] of the pairs in the row 'of these pass on DR4-size errors'
+    first quartile                                      0.0140    0.0137    0.0137    0.0137    0.0139
+    median                                              0.0187    0.0182    0.0180    0.0176    0.0186
+    third quartile                                      0.0241    0.0235    0.0235    0.0231    0.0239
+  for scale, the pairs already read: median 0.0061 on their DR4 errors, 0.0202 on their EDR3 errors. On this forecast the new pairs would be measured in DR4 about as well as the present pairs were in EDR3, and less well than the present pairs are in DR4.
+  the same with one ratio for every star and both coordinates (how much the forecast leans on the ratio):
+  ratio 0.236: smallest measured bin median              28894      6516      2827       475     38712
+  ratio 0.360: largest measured bin median               19310      4512      2007       355     26184
+  ratio 0.250: gain of 4 (DR4.md L450, upper)            27579      6261      2714       458     37012
+  ratio 0.370: gain of 2.7 (DR4.md L450, lower)          18576      4373      1946       349     25244
+  ratio 0.500: ratio 0.5                                 11900      2953      1327       247     16427
+  ratio 1.000: ratio 1: no gain (check)                      0         0         0         0         0
+  the same with the scatter of the ratio: each star takes the ratios of a matched star of its magnitude bin drawn at random (20 draws, seed 20261214); mean count and range over the draws:
+    mean                                                 19251      4517      1986       353     26106
+    smallest and largest total                                                              25979-26212
+  a tighter cut on the forecast DR4 statistic, pairs failing only the EDR3 precision cut:
+  forecast DR4 statistic below 0.03 km/s                 19962      4645      2054       365     27026
+  forecast DR4 statistic below 0.02 km/s                 11207      2755      1241       225     15428
+  forecast DR4 statistic below 0.015 km/s                 6119      1510       684       119      8432
+  forecast DR4 statistic below 0.01 km/s                   747       184        72        12      1015
+  as well measured in DR4 as the pairs already read (their true DR4 statistic):
+  below their median, 0.0061 km/s                            0         0         0         0         0
+  below their 84th percentile, 0.0092 km/s                 450       102        39         5       596
+  below their 95th percentile, 0.0115 km/s                2198       533       237        37      3005
+  below their largest, 0.1319 km/s                       45361      9652      3950       612     59575
+  stars of these pairs by magnitude bin (pairs failing only the EDR3 precision cut; of them the forecast new pairs):
+    G  0-8 :     275     200   measured
+    G  8-9 :    1266     798   measured
+    G  9-10:    3834    2265   measured
+    G 10-11:    5534    3129   measured
+    G 11-12:    6906    4058   measured
+    G 12-13:    7228    4129   measured
+    G 13-14:    8540    4909   measured
+    G 14-15:   12639    7688   measured
+    G 15-16:   19425   12002   measured
+    G 16-17:   23550   11393   measured
+    G 17-18:   18256    3262   not measured
+    G 18-19:   10947     219   not measured
+    G 19-22:    2462       0   not measured
+
+5. BEYOND THE DISTANCE CUT (both parallaxes above 5 mas = 200 pc): the same cuts with the distance cut moved out
+  Parallax signal to noise, parallax consistency, chance-alignment probability and the main-sequence cut stay on EDR3 values; only the proper-motion errors are scaled. Counts are cumulative: both parallaxes above 1000/far mas.
+  to 200 pc: every cut except precision 74,502; precision on EDR3 errors 14,071; on DR4-size errors 41,097; rows where the loader's mask and the written-out ladder differ: 0, 0, 0
+  to 300 pc: every cut except precision 167,497; precision on EDR3 errors 15,444; on DR4-size errors 62,189; rows where the loader's mask and the written-out ladder differ: 0, 0, 0
+  to 400 pc: every cut except precision 249,391; precision on EDR3 errors 15,477; on DR4-size errors 76,067; rows where the loader's mask and the written-out ladder differ: 0, 0, 0
+  to 600 pc: every cut except precision 357,032; precision on EDR3 errors 15,477; on DR4-size errors 89,206; rows where the loader's mask and the written-out ladder differ: 0, 0, 0
+  shells (pairs with at least one star beyond the inner limit), by projected separation [kAU]:
+                                                         0.2-2       2-6      6-20     20-50       all
+  200-300 pc: every cut except precision                 65159     18475      7907      1454     92995
+  200-300 pc: precision on EDR3 errors                     747       382       186        58      1373
+  200-300 pc: on DR4-size errors (forecast)              12975      5053      2469       595     21092
+    of these not in the EDR3-precision row               12228      4671      2283       537     19719
+    with a star in a bin not measured                       44        27        12         5        88
+    median forecast DR4 statistic [km/s]                0.0184    0.0176    0.0175    0.0171    0.0180
+  300-400 pc: every cut except precision                 51922     19875      8598      1499     81894
+  300-400 pc: precision on EDR3 errors                      12        12         7         2        33
+  300-400 pc: on DR4-size errors (forecast)               7312      4050      2012       504     13878
+    of these not in the EDR3-precision row                7300      4038      2005       502     13845
+    with a star in a bin not measured                        0         0         0         0         0
+    median forecast DR4 statistic [km/s]                0.0202    0.0195    0.0188    0.0191    0.0198
+  400-600 pc: every cut except precision                 58995     31784     14321      2541    107641
+  400-600 pc: precision on EDR3 errors                       0         0         0         0         0
+  400-600 pc: on DR4-size errors (forecast)               5331      4804      2420       584     13139
+    of these not in the EDR3-precision row                5331      4804      2420       584     13139
+    with a star in a bin not measured                        0         0         0         0         0
+    median forecast DR4 statistic [km/s]                0.0234    0.0226    0.0223    0.0220    0.0229
+
+6. SUMMARY (forecast; pairs whose DR4 velocities are unread)
+                                                         0.2-2       2-6      6-20     20-50       all
+  inside 200 pc, new on DR4-size errors                  19962      4645      2054       365     27026
+  200 to 600 pc, on DR4-size errors                      25618     13907      6901      1683     48109
+  both                                                   45580     18552      8955      2048     75135
+  pairs Paper 1 kept (for scale)                          9950      2684      1223       214     14071
+  both over the pairs Paper 1 kept                        4.58      6.91      7.32      9.57      5.34
+  median forecast DR4 statistic [km/s]: new pairs inside 200 pc 0.0186, pairs of 200 to 600 pc 0.0202; pairs already read 0.0061 (their true DR4 errors)
+  These are counts of candidates under EDR3 selection: a pair must still be found in DR4, and its DR4 errors are forecast from its magnitude, not read.

@@ -22,7 +22,7 @@ Verdict words. HOLDS, FAILS, UNDECIDED, POWER-LIMITED (the data could not decide
 power check said so), RETRACTED, CORRECTED, OPEN, NOT RUN, STOPPED, MEASURED (a number
 with no pass mark), DO NOT REDO (with the reason).
 
-Rows: 688 in 23 groups. Sources: LOG.md lines 1 to 295, the do-not-redo lists of
+Rows: 689 in 23 groups. Sources: LOG.md lines 1 to 295, the do-not-redo lists of
 DIARY.md, PREDICTIONS.md, PAPER4-SEED.md Part B, TODO.md items 27 to 32.
 
 How far to trust it. On the day it was built, 36 rows drawn at random (6 from each of
@@ -411,7 +411,7 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | Would the gas-dominated disks of 66 to 163 km/s in the first half still ask for a heavy stellar disk if their curves had only the locked half's median five points and reach? | data quality, gas, mass-to-light, rotation speed | SPARC, the 10 first-half gas-dominated disks of the band, curves thinned (2,000 draws) | UNDECIDED: with five points 0.58 (inside 5.5 scale lengths) and 0.77 (whole curve) of the thinned curves still ask, the line wanted 0.60 in both; depth and reach lower the count from nine of ten to six or eight of ten, not near one of nine | 2026-12-14 | OBJECT-TABLE.md (dated addition of 2026-12-14 and its outcome); calcs/object_thin.py; data/object_thin.txt |
 | Do published kinematic remarks (warp, asymmetry, doubt about the curve) single out the disks that take a heavy disk? Graded by a reader not told which ask | kinematics, warp, asymmetry, curve shape | first half, 41 disks of 66 to 163 km/s; Swaters et al. 2009 notes, Verheijen and Sancisi 2001 Table 6 marks | FAILS: by its line the remarks do not single the askers out, weakly (4 of 6 askers against 12 of 14 others), but the line had no room to read otherwise and the second source grades nearly every galaxy alike; on the notes of the first source alone 2 of 3 against 3 of 5, too few; DO NOT REDO with these two sources; no candidate on published kinematic remarks for the locked half (names of locked galaxies were seen) | 2026-12-14 | OBJECT-TABLE.md dated additions of 2026-12-14 (plan, outcome); calcs/object_kin_read.py; data/object_kin_grades.csv |
 
-## SELECTION (16)
+## SELECTION (17)
 
 | idea | property | data | verdict | date | where |
 |---|---|---|---|---|---|
@@ -431,6 +431,7 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | What carried the trap-#34 excess in the hemisphere read? | selection | SPARC pull grid | MEASURED: EDGE censoring 15-23% carried all of it | 2026-09-28 | 10Z; DIARY.md:1432 |
 | Is galaxy composition separable from data coverage in SPARC? | selection, gas | SPARC | MEASURED: composition IS coverage (rank corr -0.89; p 0.014 to 0.09-0.17) | 2026-09-21 | 10V; DIARY.md:1684 |
 | What quality cut and protocol should the DR4 plan treat as baseline? | astrometric quality, selection | literature (Guerriero, Boufourou) | DO NOT REDO: read Guerriero (RUWE_lim 1.15); Boufourou protocol is baseline | 2026-09-01 | DIARY.md:2060 |
+| How many further wide pairs could a larger sample hold once the precision cut is taken on DR4-size errors? | sample size, precision, distance, separation | El-Badry EDR3 catalogue on disk; ratio of DR4 to EDR3 proper-motion errors measured on the 28,140 stars of the pairs already read (pull A, error columns only) | MEASURED: a forecast; inside 200 pc 60,431 pairs fail only the precision cut and 27,026 of them would pass on DR4-size errors (2,054 at 6-20 kAU, 365 at 20-50), 1.9 times the present sample, measured in DR4 about as well as the present pairs were in EDR3 (median 0.019 km/s); 48,109 more between 200 and 600 pc; DR4 errors are 0.30 of the EDR3 ones in the median; planning only, no DR4 velocity read | 2026-12-14 | calcs/dr4_road_counts.py; data/dr4_road_counts.txt |
 
 ## BINARY-COMPANIONS (94)
 
