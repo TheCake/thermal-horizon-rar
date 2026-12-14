@@ -1,0 +1,88 @@
+
+object_thin.py, run 2026-12-14 06:11:21 UTC
+thinning the curves of the gas-dominated disks of the middle band, first half of the object table only;
+plan: OBJECT-TABLE.md, dated addition of 2026-12-14; spends no locked test; moves no credence
+
+  CHECK pass: the halves are those of the object table (149 of 149)
+  CHECK pass: the band, and the two medians of properties taken from the locked half, are those of the plan (19 disks, 10 first, 9 locked; median points 5.0, median last radius 5.502 scale lengths)
+  CHECK pass: every disk that is thinned is of the first half and has a disk scale length (10 disks)
+  CHECK pass: setting (a): the tenth note's fit of the band comes back (the 19 in aggregate, a0 held, the set's factor at 1) (dial +0.178 against +0.178)
+  CHECK pass: setting (a): the grid value of the dial and the scatter are those on record (dial on the grid +0.25, scatter 0.0221 dex)
+  CHECK pass: settings (b) and (c): the scatter of the kind is that on record (0.0298 (standard function), 0.0314 (ours))
+  CHECK pass: identity point: with every point kept the own factors of data/object_own.csv come back (settings (b), (c)) (10 disks, largest difference 4.1e-05 dex)
+  CHECK pass: identity point: setting (a) gives 9 of 10 above twice (9 of 10)
+  CHECK pass: the script's own stacking of a galaxy's points equals the instance of seed_bands2 (every point kept, three settings)
+  CHECK pass: a stack of two copies of a curve gives two columns equal to the single one, and doubled errors are four times the variance (UGC05716, setting (a))
+
+THE TEN, by speed (setting (a): dial +0.25, scatter 0.0221 dex; own factor = lowest grid value, every point kept)
+    name          V   points  inside 5.502 Rd  last radius/Rd  range of log y   own factor
+    UGC05716     73.1     11          5           10.85         0.471       3.02
+    UGC00731     73.3     12         12            4.74         0.644       7.94
+    UGC08490     78.6     30         10           15.15         1.232       2.63
+    UGC06446     82.2     14         11            6.39         0.334       3.98
+    NGC2915      83.5     21          1           18.25         0.608       5.25
+    UGC06667     83.8      8          8            1.52         0.589       6.03
+    UGC12732     98.0     16         11            7.78         0.311       3.02
+    NGC1003     109.8     35          9           18.78         1.343       0.76
+    UGC00128    129.3     21         12            9.03         1.009       6.92
+    NGC0289     163.0     22         10           10.55         1.565       2.63
+    medians of the ten: points 18.5, last radius 9.79 Rd, range 0.626 dex; of the locked nine (properties): 5 points, 5.50 Rd, 0.272 dex
+
+  CHECK pass: no thinned curve has every value of the grid refused (such a curve would count as not asking) (0 curves)
+
+SETTING (a), the one the line is read in: the share of draws that ask, galaxy by galaxy (order as above), f their mean,
+    the chance that nine such disks show at most one, and the medians over the ten of the thinned curves' range of log y
+    and last radius (whole = disks whose curve, or whose inner part, has no more than n points and is not drawn)
+  T   inside 5.502 scale lengths, then n at random
+      n     f   chance   range  last/Rd whole | U5716 U0731 U8490 U6446 N2915 U6667 U2732 N1003 U0128 N0289
+      3  0.498  0.0200  0.264    4.62     1  |  0.00  0.93  0.69  0.50  1.00  1.00  0.00  0.00  0.79  0.07
+      4  0.554  0.0085  0.354    4.78     1  |  0.00  0.99  0.70  0.76  1.00  1.00  0.00  0.00  0.95  0.14
+      5  0.579  0.0056  0.394    4.89     2  |  0.00  1.00  0.71  0.92  1.00  1.00  0.00  0.00  0.99  0.16
+      6  0.585  0.0050  0.422    5.21     2  |  0.00  1.00  0.64  0.97  1.00  1.00  0.00  0.00  1.00  0.23
+      8  0.661  0.0011  0.495    5.21     3  |  1.00  1.00  0.41  1.00  1.00  1.00  0.00  0.00  1.00  0.20
+     10  0.600  0.0038  0.532    5.21     6  |  1.00  1.00  0.00  1.00  1.00  1.00  0.00  0.00  1.00  0.00
+     12  0.800  0.0000  0.561    5.93    10  |  1.00  1.00  1.00  1.00  1.00  1.00  1.00  0.00  1.00  0.00
+  R   n of all the points at random
+      n     f   chance   range  last/Rd whole | U5716 U0731 U8490 U6446 N2915 U6667 U2732 N1003 U0128 N0289
+      3  0.596  0.0041  0.346    8.06     0  |  0.70  0.92  0.50  0.61  1.00  1.00  0.37  0.00  0.69  0.17
+      4  0.711  0.0003  0.414    8.49     0  |  0.87  0.99  0.62  0.87  1.00  1.00  0.63  0.00  0.85  0.27
+      5  0.768  0.0001  0.530    8.93     0  |  0.94  1.00  0.70  0.97  1.00  1.00  0.79  0.00  0.92  0.35
+      6  0.801  0.0000  0.575    9.13     0  |  0.98  1.00  0.77  0.99  1.00  1.00  0.91  0.00  0.96  0.39
+      8  0.835  0.0000  0.606    9.36     1  |  1.00  1.00  0.88  1.00  1.00  1.00  0.98  0.00  0.99  0.50
+     10  0.852  0.0000  0.617    9.36     1  |  1.00  1.00  0.93  1.00  1.00  1.00  1.00  0.00  1.00  0.59
+     12  0.864  0.0000  0.617    9.79     3  |  1.00  1.00  0.97  1.00  1.00  1.00  1.00  0.00  1.00  0.67
+  E   n points spread evenly by rank (one curve)
+      n     f   chance   range  last/Rd whole | U5716 U0731 U8490 U6446 N2915 U6667 U2732 N1003 U0128 N0289
+      3  0.500  0.0195  0.599    9.79     0  |  0.00  1.00  1.00  1.00  1.00  1.00  0.00  0.00  0.00  0.00
+      4  0.800  0.0000  0.607    9.79     0  |  1.00  1.00  1.00  1.00  1.00  1.00  1.00  0.00  1.00  0.00
+      5  0.800  0.0000  0.626    9.79     0  |  1.00  1.00  1.00  1.00  1.00  1.00  1.00  0.00  1.00  0.00
+      6  0.800  0.0000  0.616    9.79     0  |  1.00  1.00  1.00  1.00  1.00  1.00  1.00  0.00  1.00  0.00
+      8  0.800  0.0000  0.626    9.79     1  |  1.00  1.00  1.00  1.00  1.00  1.00  1.00  0.00  1.00  0.00
+     10  0.800  0.0000  0.616    9.79     1  |  1.00  1.00  1.00  1.00  1.00  1.00  1.00  0.00  1.00  0.00
+     12  0.800  0.0000  0.626    9.79     3  |  1.00  1.00  1.00  1.00  1.00  1.00  1.00  0.00  1.00  0.00
+  T2  as T, the error of every point doubled
+      n     f   chance   range  last/Rd whole | U5716 U0731 U8490 U6446 N2915 U6667 U2732 N1003 U0128 N0289
+      3  0.386  0.0829  0.264    4.62     1  |  0.00  0.64  0.49  0.00  1.00  1.00  0.00  0.00  0.73  0.00
+      4  0.443  0.0418  0.354    4.78     1  |  0.00  0.87  0.63  0.02  1.00  1.00  0.00  0.00  0.91  0.00
+      5  0.478  0.0265  0.394    4.89     2  |  0.00  0.98  0.73  0.09  1.00  1.00  0.00  0.00  0.99  0.00
+      6  0.502  0.0190  0.422    5.21     2  |  0.00  1.00  0.77  0.25  1.00  1.00  0.00  0.00  1.00  0.00
+      8  0.672  0.0008  0.495    5.21     3  |  1.00  1.00  1.00  0.72  1.00  1.00  0.00  0.00  1.00  0.00
+     10  0.700  0.0004  0.532    5.21     6  |  1.00  1.00  1.00  1.00  1.00  1.00  0.00  0.00  1.00  0.00
+     12  0.700  0.0004  0.561    5.93    10  |  1.00  1.00  1.00  1.00  1.00  1.00  0.00  0.00  1.00  0.00
+
+SETTINGS (b) the standard function and (c) ours, each with the scatter of the kind: f at each n (these decide nothing)
+      thinning  setting  n=3   n=4   n=5   n=6   n=8   n=10  n=12 
+      T         (b)      0.505 0.570 0.606 0.620 0.718 0.700 0.800
+      T         (c)      0.374 0.430 0.473 0.491 0.499 0.600 0.600
+      R         (b)      0.585 0.711 0.776 0.814 0.846 0.863 0.873
+      R         (c)      0.439 0.538 0.610 0.658 0.699 0.712 0.719
+      E         (b)      0.500 0.800 0.800 0.800 0.800 0.900 0.800
+      E         (c)      0.400 0.600 0.700 0.700 0.700 0.700 0.700
+      T2        (b)      0.416 0.471 0.504 0.530 0.678 0.700 0.700
+      T2        (c)      0.307 0.355 0.385 0.399 0.421 0.583 0.600
+
+MARK
+  setting (a), n = 5: f = 0.579 on T (chance of at most one in nine 0.0056) and 0.768 on R (0.0001): UNDECIDED
+  (enough: both at most 0.35; not enough: both at least 0.60; forecast: not enough 0.55, undecided 0.35, enough 0.10)
+
+checks: 11 of 11 pass

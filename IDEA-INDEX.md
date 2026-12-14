@@ -22,7 +22,7 @@ Verdict words. HOLDS, FAILS, UNDECIDED, POWER-LIMITED (the data could not decide
 power check said so), RETRACTED, CORRECTED, OPEN, NOT RUN, STOPPED, MEASURED (a number
 with no pass mark), DO NOT REDO (with the reason).
 
-Rows: 676 in 23 groups. Sources: LOG.md lines 1 to 295, the do-not-redo lists of
+Rows: 677 in 23 groups. Sources: LOG.md lines 1 to 295, the do-not-redo lists of
 DIARY.md, PREDICTIONS.md, PAPER4-SEED.md Part B, TODO.md items 27 to 32.
 
 How far to trust it. On the day it was built, 36 rows drawn at random (6 from each of
@@ -352,7 +352,7 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | Does the disk factor the gas-dominated class asks for differ between flow and measured distances? | distance, mass-to-light, gas, rotation speed | SPARC gas-dominated: 22 flow, 16 measured | UNDECIDED: 3.98 (every draw above 1.5) against 1.65 (draws 0.57 to 9.72); share 0.357, not by the mark; tangled with speed (middle half 15 flow of 19, slow half 7) | 2026-12-13 | PAPER4-SEED.md tenth note; data/seed_dist.txt |
 | Does the kind of distance matter inside the gas-dominated middle band (the lean toward flow distances of the tenth note)? | distance, expansion rate, rotation speed | SPARC, first half of the object table (10 gas-dominated disks of 66-163 km/s) | MEASURED: no; the three disks whose distances do not come from the flow model ask as the six with flow distances; the lean is the speed band (7 of 11 flow-distance disks in the middle band, 3 of 9 others) | 2026-12-13 | OBJECT-TABLE.md dated additions; data/object_own.txt part III |
 
-## DATA-QUALITY (42)
+## DATA-QUALITY (43)
 
 | idea | property | data | verdict | date | where |
 |---|---|---|---|---|---|
@@ -398,6 +398,7 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | Does the Flynn 2026 HI corpus add decomposed kinematics beyond SPARC? | gas, data quality | Flynn 2026 HI corpus | DO NOT REDO: no; LITTLE THINGS V_obs-only, WALLABY undecomposed | 2026-08-09 | DIARY.md:3009 |
 | Does a quality flag explain the tension? | data quality | SPARC | DO NOT REDO: dead hypothesis (9B) | 2026-08-06 | 9B; DIARY.md:4323 |
 | Do SPARC galaxies with the lower quality flag sit below the equation? | data quality | SPARC disks, first half of the object table | OPEN: rank correlation -0.34, p 0.003 among 116 looks; a measurement effect is likely | 2026-12-12 | data/object_table.txt look 22 |
+| Would the gas-dominated disks of 66 to 163 km/s in the first half still ask for a heavy stellar disk if their curves had only the locked half's median five points and reach? | data quality, gas, mass-to-light, rotation speed | SPARC, the 10 first-half gas-dominated disks of the band, curves thinned (2,000 draws) | UNDECIDED: with five points 0.58 (inside 5.5 scale lengths) and 0.77 (whole curve) of the thinned curves still ask, the line wanted 0.60 in both; depth and reach lower the count from nine of ten to six or eight of ten, not near one of nine | 2026-12-14 | OBJECT-TABLE.md (dated addition of 2026-12-14 and its outcome); calcs/object_thin.py; data/object_thin.txt |
 
 ## SELECTION (16)
 

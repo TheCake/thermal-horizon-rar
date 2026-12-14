@@ -779,3 +779,70 @@ best quality flag, 4 of 9 against 7 of 10), and the statement for the class stay
 of 19. Neither outcome is a candidate for the locked half (the demand is the KNOWN
 anomaly of section 8 in another measure), no locked test is spent (four of six
 remain), and no credence moves. Compute: seconds on the processor.
+
+2026-12-14, outcome of the thinning (run 06:11:21 UTC, after the plan above was
+committed at 06:05:59 UTC and pushed; script calcs/object_thin.py, output
+data/object_thin.txt; 11 of 11 checks pass). A second reader read the script against
+the plan before the run and found nothing to fix; two checks it proposed (a stack of
+two copies of a curve, the doubled errors) and a count of curves with every grid
+value refused (none) were added before the run. A third reader checked this text
+against the output; its corrections are in.
+
+By the line: UNDECIDED. In the setting of the tenth note's fit, with five points to a
+curve, the mean share of thinned curves that still take more than twice the
+catalogue's disk is 0.58 under T (five points from inside 5.5 disk scale lengths)
+and 0.77 under R (five points from the whole curve). The line asked for at least
+0.60 in both for NOT ENOUGH and for at most 0.35 in both for ENOUGH; T is 0.02 short
+of the upper line. The forecast gave NOT ENOUGH 0.55 and UNDECIDED 0.35.
+
+What the numbers say beside the line. As an illustration, nine disks that each ask
+with these shares show at most one with a chance of 0.0056 (T) and 0.0001 (R); with
+the error of every point doubled as well (T2) the share is 0.48 and the chance
+0.0265. The lowest mean share printed in this setting is 0.39 (T2 at three points),
+against the 0.11 of one in nine. So fewer points and a shorter reach lower the
+count, from nine of ten to about six of ten (T) or eight of ten (R). At the standard
+function and at ours (settings (b) and (c), which decide nothing) the shares at five
+points are 0.61 and 0.47 on T, 0.78 and 0.61 on R.
+
+Number of points and reach, both sizes. Spread over the whole curve, the share falls
+from 0.86 at twelve points to 0.77 at five and 0.60 at three (R); points spread
+evenly by rank (E) give eight of ten from four points on, and five of ten at three.
+Cutting the reach at five points costs 0.19 (0.77 to 0.58), nearly all of it from
+two galaxies: UGC05716 and UGC12732, whose points inside 5.5 scale lengths (5 and 11
+of them) give a share of 0.00, and which both ask once points beyond are added (the
+rule takes the innermost n where fewer than n lie inside: UGC05716 asks at n = 8,
+UGC12732 at n = 12). For these two the inner points alone do not show the demand;
+outer points alone were not run. Under T at five points UGC00731, UGC06667 and
+UGC00128 ask in every or nearly every draw (1.00, 1.00, 0.99), UGC06446 in 0.92,
+UGC08490 in 0.71 and NGC0289 in 0.16. Three entries of T are not draws: UGC05716 at
+five points is one curve (its five inner points); NGC2915 has one point inside 5.5
+scale lengths, so its innermost five are kept whole, four of them beyond the cut,
+and its 1.00 tests no short reach; UGC06667's whole curve of 8 points lies inside
+1.5 scale lengths. UGC08490's ten inner points taken whole give 0.00 (T at n = 10),
+though five of them drawn at random ask in 0.71 of the draws: it sits near the
+threshold of 2. NGC0289 gives 0.00 under E at every n. NGC1003 asks in no thinning,
+as with every point kept.
+
+Caveats, from the reading of the script. The thinned curves keep the first half's
+errors, quality flags and quoted vertical widths; the chance treats the nine as
+alike, each with the mean share of the ten, and is an illustration only; the scatter
+of each setting was fitted on the full curves, which favours asking; a random choice
+of points is spaced differently from a sparsely observed curve. T at five points
+gives curves with a median reach of 4.9 scale lengths and a median range of 0.39
+dex, against 5.5 and 0.27 for the locked nine: a little shorter in radius and still
+wider in acceleration. Differences from the wording of the plan: the medians printed
+for the thinned curves are medians over the ten of each galaxy's median over its
+draws; settings (b) and (c) are printed as the mean share only; the last radius of
+the locked half comes from the rows the script builds, the same definition as the
+table's; the locked half's median range (0.272 dex) is printed for comparison, a
+property already on record.
+
+Reading. The reading of the outcome above, that the locked nine may lack the data to
+ask, is weakened and not removed: depth and reach account for a part of the
+difference between the halves; whether for all of it, the line does not decide. If
+not for all, what remains is the dealing (0.0010) or a difference that the thinning
+does not imitate (the locked nine hold more gas for their stars, 3.3 against 2.2, a
+fainter disk, and fewer curves of the best quality flag). The statement for the
+class stays the tenth outcome's 10 of 19; the first half's nine of ten is not
+carried over to the class by saying that the others lacked the data. No candidate is
+committed; no locked test is spent, four of six remain; moves no credence.
