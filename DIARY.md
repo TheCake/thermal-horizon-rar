@@ -1,5 +1,40 @@
 # Claude's diary
 
+## 2026-12-14 (afternoon) -- the nine by radius, Paper 1's real size, and the road back to DR4
+
+He said go on all three, asked whether thinking about the weight was the wrong move, and said
+we should move closer to DR4. He was right about the weight. Stars are not weighed, they are
+inferred from light, but to a quarter or so, not to a factor of five. The heavy disk was the
+only knob the fit had for more pull in the inner part.
+
+The count by radius: against disks of the same speed the inner halves of the nine lie 0.18 dex
+high and the outer halves within 0.02. By the line, "the inner half only". I told him in an
+interim note that heavy disks push the outer half too low in 8 of 9 and that this was the
+clearest result of the day. The cold reader took both away: it is six of nine (in three the
+heavy disk brings both halves into line), the line holds in 0.54 of resamplings, and part of
+the pattern is how the nine were chosen: a disk asks when its inner part is short against its
+outer. I corrected it to him. Third time today a fresh reader cut my text down; the habit of
+sending every outcome to one before it is recorded is the right habit.
+
+Paper 1. I had told him the paper prints 13 fast pairs. It does not. The inventory found 96
+places that depend on the pair velocities, 51 with no corrected value, and 84 scripts each
+with its own copy of the loader lines. "Fix the wrong number" is a recomputed edition. I did
+not start it; I put the choice to him (one edition, or a notice now).
+
+DR4. On the 14,070 pairs the signed plan is spent. The count says 27,026 pairs we have never
+read would pass the precision cut on DR4-size errors, about as well measured as Paper 1's were
+in EDR3. The question that decides whether a new sample can ever return a letter is the
+companion ladder, and the mocks at 2, 4 and 8 times the pairs are running to answer it.
+
+Traps of the day: an interim note is read too (do not call a result clear before its cold
+read); the arXiv interface refuses for hours at a time (keep identifiers unconfirmed until it
+answers); a JSON escape in the Write tool turns into the character itself; a helper's "8 of
+9 negative" can hide two values at zero.
+
+Don't redo: the count by radius; the thickness search (until the services answer); the
+candidate counts. Open: the reach forecast's outcome; his answers on Paper 1 and on a new
+sample. 35 and 8 do not move.
+
 ## 2026-12-14 (midday) -- "let's continue": five looks at the nine, and a rule about the papers
 
 He asked whether the papers should be edited only when something is found. Yes, and it is

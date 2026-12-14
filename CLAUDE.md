@@ -9,33 +9,33 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-14 11:18 UTC = 12:18 CET)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-14 13:02 UTC = 14:02 CET)
 
 - Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8),
   §9B (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions (a3d2a43, 1a235e7).
 - **Test 3 STOPPED (lost pairs 5.27% > 5%): contributes 0, never restarted, Test 4 not run.**
-  DESCRIPTIVE READ (14,070 pairs): **no letter; 35 and 8 do not move.** Paper 1 (4QD, 8c5834c):
-  fits barely move; ratio 1.060 not 1.078; fast pairs 13 -> 5. PAPER 1: AUTHOR'S DECISION.
-- **AUTHOR'S RULE 12-14: papers are edited when something is found, not after every check.** Held
-  edits: HELD LIST in private/t3_prep/STATE.md. Paper 2 = draft 0.15 (6782c8e, correction 26: the
-  gas-dominated reversal withdrawn as established; it needs disks 2.5-3.5x). Paper 1 keeps
-  "twenty-five". lit0818 G6 fails since 12-12 (70-word sentence, PREDICTIONS.md L444).
-- THE NINE (first half: 9 of 10 gas-dominated disks of 66-163 km/s take > 2x the catalogue's
-  disk; class 10 of 19). 12-14, by pre-set lines (OBJECT-TABLE.md additions; PAPER4-SEED.md notes
-  12 and 13; 1e5c7db): thinning UNDECIDED; CO at one centre 10-26x short; published halo fits
-  (Li+2020) do NOT take heavy disks (0 of 9) and fit the nine better than other band disks: a
-  point for the halo, no proof; kinematic remarks: no sign of singling out, too thin (the line
-  had no room); star-forming gas short 7.7-84x (undecided); mass against V^4: "a shape and not
-  mass" on a thin margin (0.61 of resamplings: a lead). CAUSE UNKNOWN. NO credence moves. No
-  candidate on published kinematic remarks for the locked half (locked names were seen).
-- SEED CHECKS 12-11/13 (PAPER4-SEED.md Part B Addendum 4): host pull, density switch, quenching
-  times, response-side pressure FAIL; three UNDECIDED (see IDEA-INDEX.md).
-- **IDEA-INDEX.md** (686 rows): grep before any new test; one row per verdict (calcs/index_add.py).
-- **THE OBJECT TABLE** (OBJECT-TABLE.md; calcs/object_*.py): 149 disks + 93 dwarfs halved by
-  SHA-256 of the name; **2 of 6 locked tests spent; never rerun object_locked.py except
-  with `check`.** TRAP: counts over both halves leak the locked half (1 of 9 is in paper 2).
-- AUTHOR'S CALL, not started: Paper 1 correction (a wrong public number); DR4 full-sample fits
-  (42-60 GPU-h, code not ready: ETA first); Zenodo versions. State: private/t3_prep/STATE.md.
+  DESCRIPTIVE READ (14,070 pairs): **no letter; 35 and 8 do not move.** On these pairs the signed
+  plan is spent: 35 moves only by a NEW test on unread pairs (own registration + dated amendment
+  of §9A; PREREG L534-537), 8 only by Test 5 or P10. A larger sample needs the author's explicit YES.
+- **DR4 ROAD (author 12-14: "seriously consider moving closer to DR4"): private/t3_prep/
+  dr4_road_1214.md, questions at L166-175.** Counts (8caf881): 27,026 unread pairs inside 200 pc
+  would pass the precision cut on DR4-size errors (1.9x; as well measured as Paper 1's were in
+  EDR3), 48,109 more to 600 pc. REACH FORECAST on mocks at 2/4/8x pairs (plan 6f7e774 in
+  calcs/dr4_t3_spec_D.md; switch T3_MOCKMULT; started 13:00 UTC, 1.7 h CPU): outputs
+  data/dr4_t3_read_gates*_mocks_x*.txt; ITS OUTCOME ADDITION IS OWED.
+- **PAPER 1 (author: fix): inventory private/t3_prep/paper1_corr_facts_1214.md: 96 sites depend on
+  the pair velocities, 51 without a corrected value; 84 scripts carry their own loader copy; 41
+  sites redo without GPU, the rest 4-10 GPU-h. The ratio 1.078 (now 1.060) is printed; "13 -> 5"
+  is NOT in the paper (its census of nine and two pairs was never recounted). ASKED: one
+  recomputed edition or a notice now. Nothing edited.** Paper 2 = draft 0.15 (6782c8e). RULE
+  12-14: papers are edited on findings only (HELD LIST in STATE.md).
+- THE NINE (first half; OBJECT-TABLE.md additions and PAPER4-SEED.md notes 12 to 14): the heavy
+  disks may be a stand-in for an inner excess (+0.18 dex inner, outer within 0.02, against
+  speed-matched disks; 0.54 of resamplings; partly selection); published halo fits do not take
+  them; star-forming gas short 7.7-84x; no thickness measure. CAUSE UNKNOWN. No credence moves.
+- **IDEA-INDEX.md** (689 rows): grep before any new test; one row per verdict (calcs/index_add.py).
+- **THE OBJECT TABLE**: 149 disks + 93 dwarfs halved by SHA-256 of the name; **2 of 6 locked tests
+  spent; never rerun object_locked.py except with `check`**. State: private/t3_prep/STATE.md.
 
 ## What binds (quote DR4.md, never paraphrase it from memory)
 
