@@ -85,9 +85,13 @@ gate("G-SOL-6", "requires a choice of horizon, and we use the instantaneous Hubb
 # -> P2 now carries twenty-three at both sites, matching P1.
 # advanced 2026-10-30 (correction #24): both papers carry twenty-four.
 # advanced 2026-12-03 (correction #25): both papers carry twenty-five.
+# advanced 2026-12-14 (P2 0.15: correction #26, section 8): Paper 2 carries
+# twenty-six at both sites; Paper 1 is not edited (its draft 0.21 is dated
+# 2026-12-03) and keeps twenty-five, so the gate demands twenty-five in
+# Paper 1 and twenty-six in Paper 2.
 gate("G-SOL-7", "twenty-five are on record" in P1
-     and "The program logged twenty-five corrections" in P2
-     and "Twenty-five corrections logged during the program" in P2
+     and "The program logged twenty-six corrections" in P2
+     and "Twenty-six corrections logged during the program" in P2
      and "nineteen" not in P1.lower() and "nineteen" not in P2.lower())
 
 # G-SOL-8

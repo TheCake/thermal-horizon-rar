@@ -538,7 +538,11 @@ for i, (a_, b_) in enumerate(ctrl):
                va='top')
     ax[1].text(0.63, 0.885 - i*0.115, b_, fontsize=6.8, va='top',
                color='0.3')
-ax[1].set_title('(b) none dissolves the sign reversal')
+# heading changed 2026-12-14 (P2 0.15, correction #26): the gas-dominated fit of
+# panel (a) lies at the upper bound (2.5) of the disk mass-to-light rescaling and
+# all eight controls were run at that bound; the old heading read "(b) none
+# dissolves the sign reversal"
+ax[1].set_title('(b) the eight controls, run at the bound')
 fig.tight_layout()
 for ext in ('png', 'pdf'):
     fig.savefig(f'papers/figs/p2_fig5_gddial.{ext}')

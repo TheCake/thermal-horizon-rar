@@ -574,10 +574,17 @@ ok9 &= has("Under the newer rule, which that paper now adopts (correction 25 in 
 ok9 &= "about seven hours after the Gaia DR4 release and before any DR4 table was queried" in P2
 ok9 &= has("the full-sample amplitudes rose from {e} and {f} to {a} and {b}, outside those tolerances, and the fit "
            "remains classified as ambiguous", P2, a=nA, b=nB, e=oA, f=oB)
-ok9 &= "*Draft 0.14 (" in P2 and "Draft 0.13 (2026-12-02)" in P2 and "twenty-four" not in P2.lower()
-ok9 &= "Twenty-five corrections logged during the program" in P2 and "The program logged twenty-five corrections" in P2
+# advanced 2026-12-14 (P2 0.15: correction #26, section 8): the head of Paper 2's draft line is 0.15 and the 0.14
+# line persists unstarred; Paper 2 carries twenty-six at both sites.  Paper 1 is not edited (draft 0.21 of
+# 2026-12-03) and keeps "twenty-five are on record" (G25-8 above); the README needles follow with their own comment.
+ok9 &= "*Draft 0.15 (" in P2 and "Draft 0.14 (2026-12-03)" in P2 and "Draft 0.13 (2026-12-02)" in P2 \
+    and "twenty-four" not in P2.lower()
+ok9 &= "Twenty-six corrections logged during the program" in P2 and "The program logged twenty-six corrections" in P2
 # the README: the count and the range of corrections the archived drafts predate
-ok9 &= "corrections 22 to 25" in README and "**Twenty-five corrections and counting.**" in README \
+# advanced 2026-12-14 (correction #26, Paper 2 draft 0.15): the README now reads "corrections 22 to 26" and
+# "Twenty-six corrections and counting." (the two needles the paper edit of the same day had left unchanged);
+# its other needles below, on correction #25, are not touched.
+ok9 &= "corrections 22 to 26" in README and "**Twenty-six corrections and counting.**" in README \
     and "twenty-four" not in README.lower()
 ok9 &= has("the full-sample amplitude rose from {e} and {f} to {a} and {b}, outside those tolerances; the fit stays "
            "classified as ambiguous", README, a=nA, b=nB, e=oA, f=oB)

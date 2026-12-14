@@ -635,6 +635,36 @@ CHECKS = [
     ('bin-12a-fcomptrade', 'simple 31 0.919/+31.84; simple 101 0.923/+34.72; BE 31 '
      '0.844/+33.13; BE 101 0.707/+28.02',
      'data/stage12a_kernel_read.txt'),
+    # correction #26 (2026-12-14; Paper 2 draft 0.15, Section 8): the five rows
+    # gal-c26-*, tokens copied verbatim from the outputs (spacing included)
+    ('gal-c26-diskbound', 'factor free up to 2.5: -1.309  at 2.50; free up to '
+     '10: -1.689  at 3.54', 'data/seed_bands.txt'),
+    ('gal-c26-diskbound', 'opening the bound moves the dial by 0.379 -> PINNED '
+     'BY THE BOUND', 'data/seed_bands.txt'),
+    ('gal-c26-diskbound', 'a0 free: fitted factor 5th 2.09, median 3.35, 95th '
+     '5.31', 'data/seed_bands_added.txt'),
+    ('gal-c26-diskbound', 'draws: 5th -2.275, median -0.215, 95th +1.831',
+     'data/seed_bands_added.txt'),
+    ('gal-c26-pergalaxy', "sigma 0.3: set's factor free up to 10: lambda "
+     "-0.547 , set's factor 1.83", 'data/seed_hier.txt'),
+    ('gal-c26-pergalaxy', 'lambda 5th -1.556, median -0.609, 95th +0.528',
+     'data/seed_hier.txt'),
+    ('gal-c26-halffits', 'gas-dominated, middle               10 disks; own '
+     'factor, median:  3.42 (dial 0),  3.00 (dial 1); above 2:  9 and  8',
+     'data/object_own.txt'),
+    ('gal-c26-halffits', 'gas-dominated, middle    dial 1:  10 disks; own  '
+     '2.78; above 2:  9', 'data/object_own_added.txt'),
+    ('gal-c26-halffits', 'vertical width 1 dex, dial 0: 9 of 10 above twice '
+     "the catalogue's disk: A DEMAND OF SHAPE", 'data/object_own_added.txt'),
+    ('gal-c26-thinning', 'setting (a), n = 5: f = 0.579 on T (chance of at most '
+     'one in nine 0.0056) and 0.768 on R (0.0001): UNDECIDED',
+     'data/object_thin.txt'),
+    ('gal-c26-rederive', 'T2 dial -1.704 (parabola -1.689; c1 = dial/2 = '
+     '-0.852)  f 3.467', 'data/paper2_sec8_rederive.txt'),
+    ('gal-c26-rederive', 'above 2, of the 10: 9 at dial 0, 8 at dial 1',
+     'data/paper2_sec8_rederive.txt'),
+    ('gal-c26-rederive', 'above 2, of the 10: 9 at dial 0, 9 at dial 1',
+     'data/paper2_sec8_rederive.txt'),
 ]
 g5bad = []
 for rid, tok, f in CHECKS:

@@ -1,0 +1,18 @@
+paper2_sec8_full.py, run 2026-12-14 07:10:25 UTC
+the fitted disk factor (1 = the catalogue's mass-to-light ratio) on the engine of section 8; lambda = 2 c1
+  ^ = at the upper bound of the fit; flag as in seed_bands.py (* an optimum at an end of the grid of lambda)
+  full sample (149 galaxies)
+    a0 free, factor free up to  2.5: lambda +0.969  c1 +0.485; disk factor 1.14 ; a0 1.12e-10
+    a0 free, factor free up to 10.0: lambda +0.969  c1 +0.485; disk factor 1.14 ; a0 1.12e-10
+    a0 held, factor free up to  2.5: lambda +0.841  c1 +0.420; disk factor 1.19 ; a0 1.20e-10
+    a0 held, factor free up to 10.0: lambda +0.841  c1 +0.420; disk factor 1.19 ; a0 1.20e-10
+  gas-dominated (38 galaxies)
+    a0 free, factor free up to  2.5: lambda -1.309  c1 -0.655; disk factor 2.50^; a0 1.02e-10
+    a0 free, factor free up to 10.0: lambda -1.689  c1 -0.844; disk factor 3.54 ; a0 1.02e-10
+    a0 held, factor free up to  2.5: lambda -1.497  c1 -0.749; disk factor 2.50^; a0 1.20e-10
+    a0 held, factor free up to 10.0: lambda -1.798  c1 -0.899; disk factor 3.19 ; a0 1.20e-10
+  disk-dominated (111 galaxies)
+    a0 free, factor free up to  2.5: lambda +1.337  c1 +0.669; disk factor 1.04 ; a0 1.16e-10
+    a0 free, factor free up to 10.0: lambda +1.337  c1 +0.669; disk factor 1.04 ; a0 1.16e-10
+    a0 held, factor free up to  2.5: lambda +1.262  c1 +0.631; disk factor 1.03 ; a0 1.20e-10
+    a0 held, factor free up to 10.0: lambda +1.262  c1 +0.631; disk factor 1.03 ; a0 1.20e-10

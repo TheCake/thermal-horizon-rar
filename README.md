@@ -4,7 +4,7 @@
 of the universe's own horizon? A research program that tests that idea hard, run as
 an open human + AI collaboration.**
 
-*(Updated 2026-12-03. The citable versions of the results are the three papers:
+*(Updated 2026-12-14. The citable versions of the results are the three papers:
 [papers/paper1_wide_binaries.md](papers/paper1_wide_binaries.md) and
 [papers/paper2_rar_coefficients.md](papers/paper2_rar_coefficients.md), archived
 at DOI [10.5281/zenodo.22050990](https://doi.org/10.5281/zenodo.22050990), and
@@ -12,7 +12,7 @@ at DOI [10.5281/zenodo.22050990](https://doi.org/10.5281/zenodo.22050990), and
 meter built from the a0 = cH0/2pi inversion), archived at DOI
 [10.5281/zenodo.22923373](https://doi.org/10.5281/zenodo.22923373).
 The archived copies of the first two are drafts of September 2026 and predate
-corrections 22 to 25; the files in this repository are the current drafts.
+corrections 22 to 26; the files in this repository are the current drafts.
 [PAPER.md](PAPER.md) is the frozen internal record the first two grew from, kept
 with a running errata block. This is an active research program, not a settled
 result, and none of it has yet been peer-reviewed.)*
@@ -169,21 +169,27 @@ This program's identity is its discipline:
   retracted; superseded numbers are pointed forward, never deleted). Six audit
   gates verify it mechanically, including grepping quoted values against the actual
   stage outputs.
-- **Twenty-five corrections and counting.** The program's lab notebook logs every
+- **Twenty-six corrections and counting.** The program's lab notebook logs every
   retraction and correction, and Paper 1's Appendix A lists those that changed the
   paper's conclusions. They include the embarrassing ones (a claimed priority that a
   careful read revoked; three hallucinated citations caught by primary-source rules; a
   headline significance that deflated 4× under an honest error model; a headline
   calibration claim withdrawn after it failed a null-injection test; three defects in
   the binary forward model, two found by an outside AI audit of the public code and one
-  by a fresh re-derivation, each pre-registered before its repair). The latest is
-  correction 25: two sets of fits in Paper 1 had used different rules for how much of a
+  by a fresh re-derivation, each pre-registered before its repair). Correction 25: two
+  sets of fits in Paper 1 had used different rules for how much of a
   hidden companion's orbital motion survives in a Gaia proper motion. Re-measured under
   the newer rule on the same EDR3 data, with tolerances committed before the run (about
   seven hours after the Gaia DR4 release; no DR4 table had been queried), the
   full-sample amplitude rose from 0.52 and 0.59 to 0.64 and 0.68, outside those
-  tolerances; the fit stays classified as ambiguous. Wrong things die fast and publicly
-  here.
+  tolerances; the fit stays classified as ambiguous. The latest is correction 26: Paper
+  2 had reported that gas-dominated galaxies fit a coefficient of the opposite sign,
+  through eight controls. That fit lay at the upper bound of a nuisance parameter, the
+  mass-to-light ratio of the stellar disk. A clearly negative value is obtained only
+  with stellar disks 2.5 to 3.5 times heavier than the population value; at the
+  population value the coefficient is consistent with zero. Paper 2 (Section 8) withdraws the
+  reversal as an established result and states what stays open. Wrong things die fast
+  and publicly here.
 - **Signed falsifiers.** [PREDICTIONS.md](PREDICTIONS.md) lists the predictions with
   numeric kill conditions, including the parameter-free ones (example: the tail
   exponent can never exceed ¾; one clean void galaxy beyond that kills the

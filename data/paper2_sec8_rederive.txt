@@ -1,0 +1,174 @@
+PAPER 2, SECTION 8: AN INDEPENDENT RE-DERIVATION (calcs/paper2_sec8_rederive.py)
+run started 2026-12-14 06:24:16 UTC
+points from the shared loader (seed_bands.engine, imported and not read); likelihood,
+optimiser, profiling and resampling written here from the formulas of the specification
+sets: ALL = the 38 gas-dominated galaxies of the loader; SLOW = V <= 66.25 km/s (19);
+MIDDLE = the other 19; first-half galaxies of MIDDLE: 10
+galaxy names: the file name in E["gals"][key] without "_rotmod.dat", matched exactly to
+the column "name" of data/object_table.csv (rows of kind "disk")
+the dial is quoted twice: "dial" = the continuous minimum of the profile (grid of 0.25
+from -6 to +6, then a bounded search between the neighbours of the lowest value);
+"parabola" = the vertex of the parabola through the lowest three grid values
+
+CHECKS OF THE MACHINERY
+C1 offset integral, analytic minus numerical (one first-half galaxy): -3.64e-12
+C2 a galaxy's d, nested grids minus scalar search, largest of the first-half ten: 6.8e-07
+
+T1. ALL, a0 free, one disk factor f for every galaxy, f <= 2.5
+T1 dial -1.316 (parabola -1.309; c1 = dial/2 = -0.658)  f 2.500  log10 a0 -9.986 (a0 1.033e-10)  s 0.0567  -2lnL -1623.993  [f AT ITS CEILING 2.5]
+T2. As T1 with f <= 10
+T2 dial -1.704 (parabola -1.689; c1 = dial/2 = -0.852)  f 3.467  log10 a0 -9.992 (a0 1.019e-10)  s 0.0560  -2lnL -1634.551  [no parameter at a bound]
+
+T3. ALL, a0 free, f held
+T3 f = 0.5: dial +0.315 (parabola +0.316; c1 +0.158)  log10 a0 -9.887  s 0.0905  -2lnL -1357.600  minus T2: +276.950  [no parameter at a bound]
+T3 f = 1.0: dial -0.097 (parabola -0.095; c1 -0.049)  log10 a0 -9.946  s 0.0700  -2lnL -1508.127  minus T2: +126.423  [no parameter at a bound]
+T3 f = 1.5: dial -0.640 (parabola -0.638; c1 -0.320)  log10 a0 -9.964  s 0.0622  -2lnL -1573.986  minus T2: +60.565  [no parameter at a bound]
+T3 f = 2.0: dial -1.029 (parabola -1.023; c1 -0.515)  log10 a0 -9.977  s 0.0585  -2lnL -1606.770  minus T2: +27.780  [no parameter at a bound]
+T3 f = 2.5: dial -1.316 (parabola -1.309; c1 -0.658)  log10 a0 -9.986  s 0.0567  -2lnL -1623.993  minus T2: +10.558  [no parameter at a bound]
+T3 f = 4.0: dial -1.860 (parabola -1.856; c1 -0.930)  log10 a0 -9.990  s 0.0565  -2lnL -1632.033  minus T2: +2.518  [no parameter at a bound]
+
+T4. ALL, a0 free, a factor for each galaxy F_j = f * 10^d_j, |d_j| <= 0.9, penalty (d_j/0.3)^2,
+    f <= 10, every d_j minimised at each trial of the other parameters (dial and f only)
+T4 dial -0.555 (parabola -0.544; c1 -0.277)  f 1.843  [no parameter at a bound]
+(after T4: 0.3 min)
+
+CHECKS OF THE OPTIMISER
+C3 T1: all parameters together from dial 0: dial -1.316, -2lnL minus the profile route +1.87e-08
+C3 T2: all parameters together from dial 0: dial -1.704, -2lnL minus the profile route -3.00e-09
+C3 T3: all parameters together from dial 0: dial -0.097, -2lnL minus the profile route -9.27e-10
+C3 T4: all parameters together from dial 0: dial -0.555, -2lnL minus the profile route -3.52e-11
+C4 T2: the quick settings of the resampling (grid of 0.5, loose tolerances) minus the careful ones: dial +0.0000, f -0.0000
+C4 T3: the quick settings of the resampling (grid of 0.5, loose tolerances) minus the careful ones: dial -0.0002, f +0.0000
+C4 T4: the quick settings of the resampling (grid of 0.5, loose tolerances) minus the careful ones: dial +0.0001, f -0.0000
+(after the checks: 0.4 min)
+
+T6. SLOW (19 galaxies), a0 held at 1.2e-10, f held: the dial
+T6 f = 0.5: dial -1.002 (parabola -0.999; c1 -0.501)  s 0.0703  [no parameter at a bound]
+T6 f = 1.0: dial -1.705 (parabola -1.701; c1 -0.853)  s 0.0668  [no parameter at a bound]
+T6 f = 1.5: dial -2.199 (parabola -2.194; c1 -1.099)  s 0.0658  [no parameter at a bound]
+T6 f = 2.0: dial -2.537 (parabola -2.531; c1 -1.269)  s 0.0654  [no parameter at a bound]
+T6 f = 2.5: dial -2.768 (parabola -2.761; c1 -1.384)  s 0.0651  [no parameter at a bound]
+T6 f = 4.0: dial -3.106 (parabola -3.100; c1 -1.553)  s 0.0648  [no parameter at a bound]
+
+T7. A galaxy's own disk factor 10^d_j: a0 held, f = 1, dial fixed, penalty (d_j/0.3)^2;
+    s minimises the total over ALL 38 with every d_j profiled (the penalties in the total);
+    values printed for the first-half galaxies of MIDDLE only
+
+T7, catalogue widths w_j
+  dial 0: s = 0.0299 (if the penalties are left out of the total that s minimises: s = 0.0277, largest change of a first-half factor 0.240)
+          C5 the factors below by the scalar route, largest difference: 1.1e-05
+  dial 1: s = 0.0314 (if the penalties are left out of the total that s minimises: s = 0.0291, largest change of a first-half factor 0.118)
+          C5 the factors below by the scalar route, largest difference: 1.1e-05
+  galaxy           dial 0     dial 1
+  NGC0289           2.576      1.936
+  NGC1003           0.834      0.627
+  NGC2915           5.499      4.322
+  UGC00128          6.576      4.636
+  UGC00731          7.943      7.943   (d at its bound)
+  UGC05716          2.955      2.537
+  UGC06446          3.941      3.382
+  UGC06667          6.065      5.212
+  UGC08490          2.842      2.030
+  UGC12732          2.969      2.659
+  above 2, of the 10: 9 at dial 0, 8 at dial 1
+  median of the 10: 3.455 at dial 0, 3.020 at dial 1
+
+T7, every w_j = 1 dex
+  dial 0: s = 0.0291 (if the penalties are left out of the total that s minimises: s = 0.0271, largest change of a first-half factor 0.174)
+          C5 the factors below by the scalar route, largest difference: 8.4e-06
+  dial 1: s = 0.0307 (if the penalties are left out of the total that s minimises: s = 0.0282, largest change of a first-half factor 0.143)
+          C5 the factors below by the scalar route, largest difference: 1.5e-05
+  galaxy           dial 0     dial 1
+  NGC0289           2.718      2.061
+  NGC1003           0.836      0.629
+  NGC2915           3.211      2.824
+  UGC00128          7.769      5.178
+  UGC00731          7.943      7.943   (d at its bound)
+  UGC05716          3.011      2.587
+  UGC06446          4.142      3.618
+  UGC06667          4.555      4.781
+  UGC08490          2.859      2.038
+  UGC12732          3.041      2.732
+  above 2, of the 10: 9 at dial 0, 9 at dial 1
+  median of the 10: 3.126 at dial 0, 2.778 at dial 1
+
+T8. U_j = (10^d_j - 1) / G_j at dial 0 with the catalogue widths, G_j = gas_to_star of
+    data/object_table.csv; first-half galaxies of MIDDLE only
+  galaxy             10^d          G          U
+  NGC0289           2.576      1.014      1.555
+  NGC1003           0.834      2.293     -0.072
+  NGC2915           5.499      2.108      2.134
+  UGC00128          6.576      1.645      3.391
+  UGC00731          7.943     14.881      0.467
+  UGC05716          2.955      4.949      0.395
+  UGC06446          3.941      3.713      0.792
+  UGC06667          6.065      1.540      3.288
+  UGC08490          2.842      1.883      0.978
+  UGC12732          2.969      5.840      0.337
+  median U of the 10: 0.885
+(after T8: 0.5 min)
+
+T5. Galaxy resampling: 200 draws of 38 galaxies with replacement (numpy default_rng, seed 20261214),
+    the same draws for T2, T3 (f = 1) and T4; quick settings (dial grid of 0.5, then the bounded search)
+    14 worker processes, 2.7 min
+C6 the first 8 draws refitted with the careful settings, largest difference from the quick ones:
+   T2 dial 0.0003, T2 f 0.0005, T3 dial 0.0004, T4 dial 0.0003, T4 f 0.0003
+T5 T2  f     5/50/95: 2.088 / 3.357 / 5.087   (draws with f within 0.01 of 10: 1; of 2.5 or less: 23)
+T5 T2  dial  5/50/95: -2.350 / -1.635 / -0.688   (draws at the edge of the dial's range: 0)
+T5 T3  dial  5/50/95: -2.040 / -0.006 / +1.588   (draws at the edge: 0; draws with dial < 0: 101)
+T5 T4  dial  5/50/95: -1.483 / -0.559 / +0.513   (draws at the edge: 0; draws with dial < 0: 165)
+T5 T4  f     5/50/95: 1.056 / 1.814 / 3.016
+(after T5: 3.1 min)
+
+ADDED AFTER THE TARGETS WERE OPENED (2026-12-14; every line above is computed as in the first run)
+A1. The fits above read at the lowest grid value of the dial (grid of 0.25) instead of at the
+    continuous minimum of the profile: the reading under which the largest gaps to the targets close
+A1 T1: lowest grid dial -1.25: f 2.500, a0 1.020e-10, -2lnL above the continuous minimum +0.226; at the continuous minimum (dial -1.316): f 2.500, a0 1.033e-10
+A1 T2: lowest grid dial -1.75: f 3.539, a0 1.024e-10, -2lnL above the continuous minimum +0.098; at the continuous minimum (dial -1.704): f 3.467, a0 1.019e-10
+A1 T4: lowest grid dial -0.50: f 1.820, a0 1.096e-10, -2lnL above the continuous minimum +0.059; at the continuous minimum (dial -0.555): f 1.843, a0 1.103e-10
+A1 T3, -2lnL minus T2 with both taken at their lowest grid value (in brackets: both at their
+   continuous minimum, as in T3 above):
+A1 T3 f = 0.5: +276.869 (+276.950); lowest grid dial +0.25, continuous +0.315
+A1 T3 f = 1.0: +126.428 (+126.423); lowest grid dial +0.00, continuous -0.097
+A1 T3 f = 1.5: +60.738 (+60.565); lowest grid dial -0.75, continuous -0.640
+A1 T3 f = 2.0: +27.714 (+27.780); lowest grid dial -1.00, continuous -1.029
+A1 T3 f = 2.5: +10.687 (+10.558); lowest grid dial -1.25, continuous -1.316
+A1 T3 f = 4.0: +3.678 (+2.518); lowest grid dial -1.75, continuous -1.860
+
+A2. A second, larger resampling for T2 and T3 (f = 1) only: 2000 draws, seed 20261215, quick settings;
+    it asks whether the gaps of T5 to the targets for T3 (0.21 to 0.24) are the noise of 200 draws
+A2 T2  f     5/50/95: 2.164 / 3.399 / 5.072
+A2 T3  dial  5/50/95: -2.210 / -0.131 / +1.844   (share of draws with dial < 0: 0.550)
+A2 T2  f     across 10 blocks of 200 draws: 5th 2.07 to 2.35 (sd 0.08), median 3.29 to 3.48 (sd 0.06), 95th 4.71 to 5.73 (sd 0.28)
+A2 T3  dial  across 10 blocks of 200 draws: 5th -2.71 to -1.70 (sd 0.33), median -0.30 to +0.05 (sd 0.12), 95th +1.63 to +2.17 (sd 0.16)
+
+total wall-clock: 5.1 min
+
+ADDED 2026-12-14, SECOND REQUEST
+(this block was run alone, with the option --second, and appended to the output of the full run
+ above; for it the 2000 draws of A2 were drawn and fitted again; a full run prints the same block here)
+(as above: "dial" = the continuous minimum of the profile, "parabola" = the vertex through the lowest
+ three values of the grid of 0.25; the values at the lowest grid dial are given beside)
+
+T9. ALL, a0 free, a factor for each galaxy as in T4 but with the penalty (d_j/0.1)^2, f <= 10
+T9 dial -1.090 (parabola -1.082; c1 -0.545)  f 2.658  a0 1.020e-10; at the lowest grid dial -1.00: f 2.578, a0 1.012e-10  [no parameter at a bound]
+   check, all parameters together from dial 0: dial -1.090, -2lnL minus the profile route -9.48e-10
+
+T10. The dial of T2 (ALL, a0 free, one common factor, f <= 10) under resampling
+T10 200 draws (seed 20261214): the line "T5 T2  dial" above, printed in the first run
+T10 2000 draws (seed 20261215, the draws of A2): dial 5/50/95: -2.377 / -1.661 / -0.691
+T10 across 10 blocks of 200 draws: 5th -2.45 to -2.19 (sd 0.08), median -1.73 to -1.59 (sd 0.05), 95th -0.87 to -0.45 (sd 0.12)
+    draws with the dial within 0.01 of the edge of its range: 0
+    the same draws again, as a check that they are those of A2: T2 f 2.164 / 3.399 / 5.072; T3 dial -2.210 / -0.131 / +1.844
+
+T11. One common factor, a0 free, on two larger sets of the loader (a fit over each whole set)
+T11 full sample (GD_LIST + DD_LIST), f <= 2.5: dial +0.960 (parabola +0.969; c1 +0.480)  f 1.150  a0 1.124e-10  s 0.0567  [no parameter at a bound]
+    at the lowest grid dial +1.00: f 1.142, a0 1.117e-10; check, all parameters together from dial 0: dial +0.960, -2lnL minus the profile route -1.26e-09
+T11 full sample (GD_LIST + DD_LIST), f <= 10.0: dial +0.960 (parabola +0.969; c1 +0.480)  f 1.150  a0 1.124e-10  s 0.0567  [no parameter at a bound]
+    at the lowest grid dial +1.00: f 1.142, a0 1.117e-10; check, all parameters together from dial 0: dial +0.960, -2lnL minus the profile route -1.32e-09
+T11 disk-dominated (DD_LIST), f <= 2.5: dial +1.331 (parabola +1.337; c1 +0.665)  f 1.024  a0 1.150e-10  s 0.0546  [no parameter at a bound]
+    at the lowest grid dial +1.25: f 1.040, a0 1.165e-10; check, all parameters together from dial 0: dial +1.331, -2lnL minus the profile route -9.42e-10
+T11 disk-dominated (DD_LIST), f <= 10.0: dial +1.331 (parabola +1.337; c1 +0.665)  f 1.024  a0 1.150e-10  s 0.0546  [no parameter at a bound]
+    at the lowest grid dial +1.25: f 1.040, a0 1.165e-10; check, all parameters together from dial 0: dial +1.331, -2lnL minus the profile route -8.37e-10
+
+(the block of the second request: 0.5 min)

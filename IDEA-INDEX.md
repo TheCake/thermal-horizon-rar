@@ -22,7 +22,7 @@ Verdict words. HOLDS, FAILS, UNDECIDED, POWER-LIMITED (the data could not decide
 power check said so), RETRACTED, CORRECTED, OPEN, NOT RUN, STOPPED, MEASURED (a number
 with no pass mark), DO NOT REDO (with the reason).
 
-Rows: 679 in 23 groups. Sources: LOG.md lines 1 to 295, the do-not-redo lists of
+Rows: 681 in 23 groups. Sources: LOG.md lines 1 to 295, the do-not-redo lists of
 DIARY.md, PREDICTIONS.md, PAPER4-SEED.md Part B, TODO.md items 27 to 32.
 
 How far to trust it. On the day it was built, 36 rows drawn at random (6 from each of
@@ -314,7 +314,7 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | Is the 9T tension (r = 0.398 below floor 0.454) real? | curve shape | SPARC | RETRACTED: dissolves at measured error; was a grid point | 2026-08-08 | 9T; DIARY.md:3903 |
 | Do the nine gas-dominated disks that ask for a heavy stellar disk have published bars, warps or non-circular motions (search by name, first half)? | curve shape, data quality, inclination | the atomic-gas studies behind the SPARC curves and later ones, 16 papers checked at the source | MEASURED: the observers state doubt about the curve for 2 of 9 (a strong warp, UGC 8490; non-circular inner motions, NGC 2915), report a two-sided difference for 2 more, nothing for 3; no control was read and the cause of the demand is not shown | 2026-12-14 | PAPER4-SEED.md Part B Addendum 4, twelfth dated note; calcs/paper2_sec8_co.py; data/paper2_sec8_co.txt |
 
-## MASS-TO-LIGHT (15)
+## MASS-TO-LIGHT (17)
 
 | idea | property | data | verdict | date | where |
 |---|---|---|---|---|---|
@@ -333,6 +333,8 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | Does the gas-dominated reversal exist with a disk factor free for each galaxy under a 0.3 dex penalty? | mass-to-light, gas | SPARC 38 gas-dominated galaxies | MEASURED: no longer established (dial -0.55, draws -1.56 to +0.53; -0.21 at the catalogue's value, draws -1.27 to +1.08); the demand for heavy disks is uneven (13 to 17 of 38 above twice; 10 to 15 of the 19 of 66-163 km/s) | 2026-12-13 | PAPER4-SEED.md tenth note; data/seed_hier.txt |
 | Which gas-dominated galaxies ask for a heavy stellar disk when each has its own factor, and what do they share? | mass-to-light, gas, rotation speed, data quality | SPARC, first half of the object table (20 gas-dominated disks of 75) | MEASURED: nothing stands out among 83 looks; 9 of the 10 of 66-163 km/s ask for more than twice the catalogue (26 to 151 in -2 ln L each), and still 9 of 10 with every galaxy free to shift by 1 dex (a demand of shape); in the slow band 7 of 10 indifferent, DDO154 and NGC3109 lighter; the fits over both halves leave 1 of 9 for the locked half, whose disks of the band hold a median of 5 points against 18.5 | 2026-12-13 | OBJECT-TABLE.md dated additions; data/object_own.txt, data/object_own_added.txt, data/object_own_balance.txt |
 | Is the demand for heavy disks in gas-dominated galaxies already in the published record? | mass-to-light, gas, curve shape | published fits of single galaxies | HOLDS: known elsewhere; the table of Li et al. 2018 (arXiv:1803.00022; our function, prior 0.5 with 0.1 dex) gives 0.86 to 2.49 for eight of the nine heavy first-half disks and 0.19, 0.21 for DDO154, NGC3109, undiscussed; Swaters et al. 2010 (curve too low inside, too high outside), Sanders 1996 (NGC 2915) | 2026-12-13 | PAPER4-SEED.md eleventh note, first part |
+| Is the sign reversal of the leading coefficient in gas-dominated galaxies (paper 2, section 8) an established result? | gas, mass-to-light, curve shape | SPARC 38 gas-dominated, 111 disk-dominated; fits with the disk factor bounded, lifted, held, and one per galaxy | CORRECTED: no; the fit lay at the ceiling (2.5) of the disk factor; a clearly negative coefficient only with disks 2.5 to 3.5 times the catalogue (-0.84, bootstrap -1.20 to -0.33), -0.05 at the catalogue value, -0.54 / -0.27 with a factor per galaxy (0.1 / 0.3 dex); paper 2 draft 0.15, correction 26 | 2026-12-14 | papers/paper2_rar_coefficients.md sec. 8; calcs/seed_bands.py, calcs/seed_bands2.py, calcs/paper2_sec8_rederive.py |
+| Is the disk factor of the full-sample fit (149 galaxies) of the section-8 engine at a bound, as the gas-dominated one was? | mass-to-light, data quality | SPARC 149, the section-8 engine, bound at 2.5 and at 10 | MEASURED: interior, 1.14 with a0 free and 1.19 with a0 held, the same at both bounds (c1 +0.48 / +0.42); the disk-dominated fit 1.04 | 2026-12-14 | calcs/paper2_sec8_full.py; data/paper2_sec8_full.txt |
 
 ## DISTANCE-INCLINATION (15)
 
