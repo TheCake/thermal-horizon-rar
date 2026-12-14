@@ -22,7 +22,7 @@ Verdict words. HOLDS, FAILS, UNDECIDED, POWER-LIMITED (the data could not decide
 power check said so), RETRACTED, CORRECTED, OPEN, NOT RUN, STOPPED, MEASURED (a number
 with no pass mark), DO NOT REDO (with the reason).
 
-Rows: 686 in 23 groups. Sources: LOG.md lines 1 to 295, the do-not-redo lists of
+Rows: 688 in 23 groups. Sources: LOG.md lines 1 to 295, the do-not-redo lists of
 DIARY.md, PREDICTIONS.md, PAPER4-SEED.md Part B, TODO.md items 27 to 32.
 
 How far to trust it. On the day it was built, 36 rows drawn at random (6 from each of
@@ -244,7 +244,7 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | How precise is leg A of the H0 meter alone? | a0, distance | SPARC 67 galaxies (41 anchored + 26 UMa) | MEASURED: sigma(H0_A) 12.2; agreement test is leg-A-limited | 2026-09-20 | 10S; DIARY.md:1841 |
 | Has anyone run the anchored/flow split on SPARC for H0 before? | a0, distance | SPARC, Schombert McGaugh Lelli 2020 | DO NOT REDO: SML20 bTFR ladder H0 75.1, no lock; must-cite | 2026-09-20 | 10S; DIARY.md:1845 |
 
-## CURVE-SHAPE (68)
+## CURVE-SHAPE (69)
 
 | idea | property | data | verdict | date | where |
 |---|---|---|---|---|---|
@@ -316,8 +316,9 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | Is the 9T tension (r = 0.398 below floor 0.454) real? | curve shape | SPARC | RETRACTED: dissolves at measured error; was a grid point | 2026-08-08 | 9T; DIARY.md:3903 |
 | Do the nine gas-dominated disks that ask for a heavy stellar disk have published bars, warps or non-circular motions (search by name, first half)? | curve shape, data quality, inclination | the atomic-gas studies behind the SPARC curves and later ones, 16 papers checked at the source | MEASURED: the observers state doubt about the curve for 2 of 9 (a strong warp, UGC 8490; non-circular inner motions, NGC 2915), report a two-sided difference for 2 more, nothing for 3; no control was read and the cause of the demand is not shown | 2026-12-14 | PAPER4-SEED.md Part B Addendum 4, twelfth dated note; calcs/paper2_sec8_co.py; data/paper2_sec8_co.txt |
 | Do published dark-halo fits of the gas-dominated disks that take a heavy disk still take one? | gas, mass-to-light, halo, curve shape | first half, 9 gas-dominated disks of 66 to 163 km/s; Li et al. 2020 (12 halo fits) and Li et al. 2018 (acceleration relation), published tables | MEASURED: a halo takes the demand over by its line (0 of 9 above 1.0 under NFW with cosmological priors; the disks stay at the centre of a 0.1 dex prior, so close to given); the nine are fitted better than the other band disks in the halo fits (1.05 against 2.94) and worse in the 2018 fits (4.02 against 2.49), not one scale; three of the nine poor in every halo fit | 2026-12-14 | OBJECT-TABLE.md dated additions of 2026-12-14 (plan, outcome); calcs/object_halo_read.py; data/object_halo_read.txt |
+| Where along the curve does the law fall short in the gas-dominated disks that take a heavy disk: the inner half, or the whole curve? | curve shape, radius, gas, mass-to-light | first half, 9 gas-dominated disks of 66 to 163 km/s against 27 speed-matched entries (17 disks that do not ask, all star-dominated); residuals at the catalogue weights, no offset | HOLDS: the inner half only, by its line, thinly (inner +0.18 dex, outer -0.02 dex against the matched disks; 0.54 of resamplings; inner above outer in all nine, partly by how they were chosen); with the heavy disks the outer half lies 0.08 to 0.27 dex low in six of the nine and is mended in three (seen after the fact); kind and asking are not separated; a lead | 2026-12-14 | OBJECT-TABLE.md dated additions of 2026-12-14 (plan eb8eccf, outcome); calcs/object_radius.py; data/object_radius.txt |
 
-## MASS-TO-LIGHT (18)
+## MASS-TO-LIGHT (19)
 
 | idea | property | data | verdict | date | where |
 |---|---|---|---|---|---|
@@ -339,6 +340,7 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | Is the sign reversal of the leading coefficient in gas-dominated galaxies (paper 2, section 8) an established result? | gas, mass-to-light, curve shape | SPARC 38 gas-dominated, 111 disk-dominated; fits with the disk factor bounded, lifted, held, and one per galaxy | CORRECTED: no; the fit lay at the ceiling (2.5) of the disk factor; a clearly negative coefficient only with disks 2.5 to 3.5 times the catalogue (-0.84, bootstrap -1.20 to -0.33), -0.05 at the catalogue value, -0.54 / -0.27 with a factor per galaxy (0.1 / 0.3 dex); paper 2 draft 0.15, correction 26 | 2026-12-14 | papers/paper2_rar_coefficients.md sec. 8; calcs/seed_bands.py, calcs/seed_bands2.py, calcs/paper2_sec8_rederive.py |
 | Is the disk factor of the full-sample fit (149 galaxies) of the section-8 engine at a bound, as the gas-dominated one was? | mass-to-light, data quality | SPARC 149, the section-8 engine, bound at 2.5 and at 10 | MEASURED: interior, 1.14 with a0 free and 1.19 with a0 held, the same at both bounds (c1 +0.48 / +0.42); the disk-dominated fit 1.04 | 2026-12-14 | calcs/paper2_sec8_full.py; data/paper2_sec8_full.txt |
 | Is a demand for heavy disks in gas-rich dwarfs already in print? (Swaters et al. 2011 maximum-disk fits; Swaters, Sanders and McGaugh 2010 fits of MOND) | mass-to-light, curve shape, literature | arXiv:1101.3120, arXiv:1005.5456; values for first-half names only | MEASURED: read; related, not the same demand: maximum-disk R-band ratios up to about 15, the highest called unlikely for stars, unseen matter laid out like the stars (cold molecular gas) named as a possible explanation; the high ratios are not confined to the galaxies that ask here; MUST-CITE if section 8 of paper 2 is edited again | 2026-12-14 | OBJECT-TABLE.md dated additions of 2026-12-14 (plan, outcome); section M |
+| Is there a published measure of thickness or vertical motion that would weigh the disks of the nine without their light? | thickness, vertical dispersion, mass-to-light, literature | the nine first-half names; arXiv:2410.09762 (UGC 6667 stellar scale height), arXiv:1103.4427 (NGC 2915, modelled gas scale height) | MEASURED: read; none found for any of the nine (a photometric scale height for UGC 6667, a modelled gas scale height for NGC 2915); the search was incomplete (services refused requests), so nothing found is not nothing published | 2026-12-14 | OBJECT-TABLE.md dated additions of 2026-12-14 (plan eb8eccf, outcome); section V |
 
 ## DISTANCE-INCLINATION (15)
 

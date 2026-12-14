@@ -1,0 +1,55 @@
+object_radius.py: where along the curve does the law fall short? (OBJECT-TABLE.md, addition of 2026-12-14, section R)
+first half only. Residual of a point = log10(observed acceleration) - log10(g_N nu(g_N/a0)): standard function, a0 = 1.2e-10 m/s2,
+the catalogue's weights (disk 0.5, bulge 0.7, own factor 1), no offset. Each curve is split at the median radius of its points
+(the middle point of an odd number goes inside); I and O are the medians of the residuals inside and outside.
+
+IDENTITY CHECK (before anything is read)
+    the halves are those of the object table (149 of 149 names); the 41 band disks have the kind, the speed and the number of points of the tables: yes
+    the engine holds the disk at 0.5 and the bulge at 0.7, grid value 0 of the own factor is the factor 1 exactly, a0 is 1.2e-10: yes
+    the scatter of each kind, refitted as calcs/object_own.py does (both halves in aggregate, a parameter of the set): gas-dominated 0.0298 (standard function) and 0.0314 (ours), star-dominated 0.0425 and 0.0411: those on record
+    compared, for each of the 41 band disks, with the standard function and with ours: -2 ln L of the galaxy at each of the 31 grid values of its
+    own factor (offset marginalised, penalty included), rebuilt point by point from this script's residuals, against the table of
+    calcs/object_own.py: largest difference 0.0e+00 over 2536 values (6 not allowed, the same ones: yes); the own factor
+    found from the rebuilt table against data/object_own.csv (own0 and own1, four decimals there): largest difference 5.0e-05 dex; the end flags agree: yes
+    the check passes
+
+THE SETS: 41 band disks of the first half: 9 gas-dominated that ask, 3 star-dominated that ask, 29 that do not ask (1 of them gas-dominated)
+
+THE NINE, by name: I and O at the catalogue's weights, and with the galaxy's own disk factor 10**own0 (dex)
+    name            V   n  (in + out)   own factor       I_cat   O_cat     I_own   O_own
+    NGC0289     163.0    22 (11 + 11)        2.57       -0.018  -0.112    -0.170  -0.221
+    NGC2915      83.5    21 (11 + 10)        5.49       +0.319  +0.225    +0.041  +0.026
+    UGC00128    129.3    21 (11 + 10)        6.58       +0.101  -0.049    -0.263  -0.267
+    UGC00731     73.3    12 ( 6 +  6)        7.94*      +0.272  -0.074    -0.036  -0.172
+    UGC05716     73.1    11 ( 6 +  5)        2.96       +0.078  -0.058    -0.080  -0.105
+    UGC06446     82.2    14 ( 7 +  7)        3.95       +0.203  +0.031    -0.039  -0.076
+    UGC06667     83.8     8 ( 4 +  4)        6.06       +0.357  +0.195    +0.094  -0.005
+    UGC08490     78.6    30 (15 + 15)        2.84       +0.205  +0.106    +0.005  -0.003
+    UGC12732     98.0    16 ( 8 +  8)        2.97       +0.122  -0.030    -0.096  -0.111
+    medians of the nine                                 +0.203  -0.030    -0.039  -0.105
+    (* = the own factor is at the upper end of its grid: the factor is a lower bound and the I and O beside it are those of that bound)
+
+THE MATCHED GROUP: for each of the nine, the three band disks that do not ask nearest in log10 V (name, V)
+    NGC0289     163.0:  NGC3949 163.0,  NGC6946 158.9,  NGC4051 157.0
+    NGC2915      83.5:  UGC11557 85.0,  NGC2976 85.4,  UGC07323 85.6
+    UGC00128    129.3:  NGC2403 131.2,  NGC4085 131.5,  UGC03580 126.2
+    UGC00731     73.3:  UGC07151 73.5,  UGC06818 71.2,  F583-4 69.9
+    UGC05716     73.1:  UGC07151 73.5,  UGC06818 71.2,  F583-4 69.9
+    UGC06446     82.2:  UGC05721 79.7,  UGC06923 79.6,  UGC11557 85.0
+    UGC06667     83.8:  UGC11557 85.0,  NGC2976 85.4,  UGC07323 85.6
+    UGC08490     78.6:  UGC06923 79.6,  UGC05721 79.7,  UGC07151 73.5
+    UGC12732     98.0:  NGC0300 93.3,  UGC07399 103.0,  NGC0247 104.9
+    27 entries, 17 different disks (0 of them gas-dominated); median speed of the nine 83.5 km/s, of the entries 85.0 km/s
+    the medians of the matched group itself: I +0.021, O -0.009
+
+THE LINE (I' >= +0.05 and |O'| <= 0.04: the inner half only (a shape); I' >= +0.05 and O' >= +0.05: the whole curve; otherwise undecided):
+    I' = +0.182, O' = -0.022: THE INNER HALF ONLY (A SHAPE)
+    (forecast of the plan: the inner half only 0.50, the whole curve 0.15, undecided 0.35)
+
+BESIDE, WITHOUT A LINE
+    the nine drawn again with replacement, each with its three matched disks (20000 draws, seed 1217): the line reads the inner half only in 0.543, the whole curve in 0.175, undecided in 0.282
+    with our function, nu = 1/(1 - exp(-sqrt(y))), the same nine and the same matched disks: medians of the nine I +0.139, O -0.065; of the matched group I -0.051, O -0.078;
+        I' = +0.191, O' = +0.012; by the line's marks: inner. With the own factor 10**own1 (median 3.39, 1 at the end of the grid, 9 of 9 allowed): medians I -0.085, O -0.126
+    with our function and the sets taken by own1 (8 gas-dominated that ask, 1 star-dominated that ask, 32 that do not; 24 matched entries): I' = +0.201, O' = +0.038; by the line's marks: inner
+    with the split at 2.2 disk scale lengths (inner = at or inside it), for the galaxies that keep at least two points on each side: 6 of the nine, 15 of the 27 matched entries (11 of the 17 disks);
+        those of the nine against their own matched disks that keep two points (12 entries): medians of the nine I +0.219, O -0.004; of the matched I +0.061, O +0.009; I' = +0.159, O' = -0.013; by the line's marks: inner

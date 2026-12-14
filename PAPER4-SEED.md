@@ -2646,3 +2646,27 @@ nine a one-function law does not give the curve from the catalogued
 matter (with the standard function for all nine, with ours for eight),
 the published halo fits with their added freedom fit six of the nine
 well and three poorly, and the cause stays unknown.
+
+Fourteenth dated note to Addendum 4 (2026-12-14, 12:23 UTC by the clock;
+moves no credence; no paper is edited). The thirteenth note left "a
+shape and not mass" on a thin margin. The same afternoon the curves
+themselves were read by radius under a line set beforehand
+(OBJECT-TABLE.md, dated additions of 2026-12-14, section R). Against
+disks of the same speed that do not ask, at the catalogue's weights, the
+inner halves of the nine curves lie 0.18 dex high and the outer halves
+within 0.02 dex: the inner half only, by the line, which holds in 0.54
+of resamplings and is therefore no firmer than the count of the
+thirteenth note. The inner half lies above the outer in all nine, which
+is partly how the nine were chosen. With the heavy disks and no offset
+the inner halves are mended; the outer halves then lie 0.08 to 0.27 dex
+low in six of the nine and are mended too in the three whose outer
+halves lay high before. So for six of the nine the heavy disk may be a
+stand-in of the fit for more inner acceleration, and for three it brings
+both halves to within 0.1 dex; the split was seen after the fact. No
+published measure of thickness or vertical motion was found that would
+weigh any of these disks without its light. What is left is an inner
+excess with readings not told apart: the inner curves,
+inward-concentrated mass of another kind (a halo supplies it; so would a
+mass-to-light ratio rising inward), a difference between gas-dominated
+disks and the star-dominated ones they were compared with, or the law at
+these radii.

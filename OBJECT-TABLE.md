@@ -1191,3 +1191,77 @@ in the text before use.
 What is not done. Nothing of the locked half is computed or read; no locked test is
 spent and no candidate is committed, four of six remain. No paper is edited on the
 strength of these two. Moves no credence. Compute: seconds.
+
+2026-12-14, outcome of the count by radius and of the reading (plan above: eb8eccf,
+pushed 11:59 UTC; the script was written after it and run once, 3.2 s). First half
+only. Script and output: calcs/object_radius.py, data/object_radius.txt. A fresh
+checker read a first draft of this text against the output; what it corrected is
+carried below.
+
+R. By the line: THE INNER HALF ONLY (A SHAPE) (forecast 0.50). I' = +0.182 dex, O' =
+-0.022 dex. The nine at the catalogue's weights: median I +0.203, median O -0.030;
+their matched disks (27 entries, 17 different disks, median speed 85.0 against 83.5
+km/s): +0.021 and -0.009. Identity check: the fit of calcs/object_own.py, rebuilt
+point by point from this script's residuals, agrees at every one of 2,536 grid values
+(largest difference 0; 6 grid values are refused in both).
+
+What the line is worth. Its reading holds in 0.54 of resamplings (the nine drawn again
+with their matched disks; the whole curve in 0.18, undecided in 0.28), so it is no
+firmer than the count T of this morning. Galaxy by galaxy, I lies above O in all nine,
+by 0.09 to 0.35 dex (the medians of the nine differ by 0.233, those of the matched
+group by 0.030); that is partly what choosing disks that ask for a heavier disk would
+produce, since a disk asks when its inner part is short against its outer part. What
+the choice does not produce by itself is where the outer half lies, and there the nine
+are mixed: three lie high in the outer half too (NGC 2915 +0.23, UGC 6667 +0.20, UGC
+8490 +0.11), one lies at +0.03 (UGC 6446) and five between -0.03 and -0.11. The
+variants printed read "inner" as well, one of them narrowly: our function with the
+same nine, I' +0.191 and O' +0.012; our function with the sets taken by its own
+factors (8 ask), +0.201 and +0.038, inside the mark of 0.04 by 0.002; the split at 2.2
+disk scale lengths, +0.159 and -0.013 (6 of the nine keep two points on each side, set
+against the 12 of their matched entries that do; that pairing was the script's choice,
+the plan did not fix it).
+
+The heavy disks. With the galaxy's own heavy disk and no offset the inner half is
+mended (median I -0.039) and the outer half lies low in the median (O -0.105): below
+-0.07 in 6 of the 9, near zero in two (UGC 6667, UGC 8490) and above zero in NGC 2915.
+So for six of the nine a heavier disk moves the misfit outward, and for the three
+whose outer half lay high at the catalogue's weights it brings both halves to within
+0.1 dex; that split was seen after the fact. The fits of calcs/object_own.py leave an
+offset free for each galaxy and can take the outer deficit up in it.
+
+Weaknesses. All 17 matched disks are star-dominated (one gas-dominated band disk does
+not ask), so asking is not separated from being gas-dominated: a difference in how the
+two kinds answer to fixed weights would look the same. The split at each curve's own
+median radius need not fall at the same place in units of the disk in the two groups;
+the split at 2.2 scale lengths is printed for that reason. UGC 6667 has 8 points; the
+own factor of UGC 731 is at the upper end of its grid, so its heavy-disk numbers are
+those of that bound. The scatter of each kind is refitted on both halves in aggregate,
+as calcs/object_own.py does (a parameter of the set, equal to the values on record).
+
+V. No line. No published measure was found that weighs the disk of any of the nine
+without its light. UGC 6667, seen edge-on: a stellar scale height from 3.6 micron
+images, 0.27 +/- 0.05 kpc with a radial scale length of 2.14 kpc (arXiv:2410.09762,
+row found in the text); that is light, and no vertical velocity dispersion goes with
+it. NGC 2915: "h = 413 pc as the approximate scale-height of the gaseous" disc in
+Elson et al. 2011 (arXiv:1103.4427), a value their model assumes a dispersion for. For
+UGC 6446 one paper extrapolates a dispersion from other galaxies and says the galaxy
+is not in its sample (arXiv:1512.02162, read by the helper only). For UGC 128, UGC
+731, UGC 5716, UGC 8490, UGC 12732 and NGC 289 nothing was found. The search was
+incomplete: two bibliographic services refused the requests and the arXiv interface
+did not answer, so three identifiers were seen in the texts and not at their listings,
+and nothing found is not nothing published.
+
+Reading. By its line R reads the misfit of the nine as one of shape: against
+speed-matched disks the inner half lies 0.18 dex high at the catalogue's weights and
+the outer half within 0.02 dex, on a margin as thin as that of T. For six of the nine
+a heavier disk then leaves the outer half 0.08 to 0.27 dex low, so for those the heavy
+disks of the fits may be a stand-in for more inner acceleration; this block does not
+test that. What remains is an inner excess in nine gas-dominated disks, with readings
+this block does not tell apart: the inner curves measured too high; mass concentrated
+inward that is neither in the catalogued gas nor in the stars at a uniform weight (a
+halo, or a mass-to-light ratio that rises inward); a difference of the gas-dominated
+kind against the star-dominated comparison disks, which this count cannot separate
+from asking; or a one-function law of this family not holding at these radii. Part of
+the excess follows from how the nine were chosen. Nothing here is about the locked
+half or the class. No candidate is committed; no locked test is spent, four of six
+remain; no paper is edited; moves no credence.
