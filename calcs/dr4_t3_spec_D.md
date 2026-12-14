@@ -1175,3 +1175,149 @@ looking, so their intervals understate the play in them. With 1,229 unflagged pa
 6-30 kAU the sample cannot carry a finer division.
 
 Part of the descriptive read. No letter fires and no credence moves.
+
+## Addition, 2026-12-14 13:00 UTC: whether a letter comes within reach with 2, 4 and 8 times the pairs; mocks only, written before they are run
+
+Why. On the 14,070 pairs both mock sets vetoed DETECTION, NULL and LIMIT on reach before any
+DR4 velocity was read (data/dr4_t3_gates_forecast.txt L7-24). The registration had given the
+reason beforehand: "a letter must hold at every node of the companion ladder: DETECTION
+fails at the 0.35 node unless the true fraction is there (a_S below 0.5 or D0 below 25), and
+LIMIT fails at the 0.10 node unless the true fraction is there (X05 below 10)"
+(PREREG-DR4-T3T4.md L481-484). Before a larger pair sample is considered, this addition asks
+whether more pairs change that. It is planning for a possible new sample. It is not a gate
+of the registration and it is not a test.
+
+What is run. calcs/dr4_t3_read.py in mode `mocks` with the new switch `T3_MOCKMULT` = 2, 4
+and 8, on the two mock sets of 2026-12-08: calcs/dr4_t3_cfg_gates.json (truths carried over
+from the fit of the EDR3-configuration tables) and calcs/dr4_t3_cfg_gates_abs.json (truths =
+the best fit of the DR4-configuration tables to the EDR3 velocities). Everything else is as
+on 2026-12-08: the tables of the tags evn, ev0, ev1 (DR4 errors of pull A, EDR3 velocities
+as stand-in; files written 11:02 to 14:17 UTC on 2026-12-08, before the first job of pull B
+was created at 14:58:08 UTC), 100 mocks per truth and generating family, mock seed 20261207,
+strata clauses only, environment `T3_MATCH=src T3_VEL=edr3`, and a pull directory that holds
+pull A alone. Six runs; outputs data/dr4_t3_read_gates_mocks_x2.txt, _x4.txt, _x8.txt and
+data/dr4_t3_read_gates_abs_mocks_x2.txt, _x4.txt, _x8.txt. About 17 minutes each on the CPU,
+1.7 hours one after the other; the time does not grow with the multiplier, because a mock is
+a histogram of fixed shape whatever the number of pairs in it.
+
+The switch. With `T3_MOCKMULT` = k every mock holds k times the pairs: per quality quartile
+and separation bin the real pair count times k, drawn multinomially from the same bin
+probabilities of the same generating table (one draw of k n pairs, which is the pair list
+repeated k times with every copy drawn independently). Truth cells, tables, the reading and
+the pass marks are unchanged. Unset or 1 is the reader as it was. Identity check, made on
+2026-12-14 before this addition: with the switch unset both mock sets of 2026-12-08 were run
+again into new files (12:22 to 12:57 UTC). All 109 lines of each stored output are
+reproduced; the only bytes that differ are the time of day in the first line and the elapsed
+seconds the reader prints (14 and 16 lines), and with those fields masked the files are
+byte-identical.
+
+No DR4 velocity is read. The mocks draw their velocities from the model tables. From the
+real pairs they take the number of pairs per quality quartile and separation bin
+(calcs/dr4_t3_read.py L1127-1129) and nothing else; the quartiles come from the DR4 ruwe of
+pull A and the tables carry the DR4 errors of pull A. The runs are made with `T3_VEL=edr3`
+and a pull directory without pull B (with pull B present calcs/dr4_t3_build.py L435-437
+raises), so no DR4 proper motion and no DR4 parallax is opened. No archive is asked. No test
+is run and no letter can fire.
+
+What the multiplied mocks assume, and why their reach is an upper bound.
+
+1. The added pairs are copies of the present ones: same errors, same separations, same
+   quality quartiles. A real larger sample is less well measured. By
+   calcs/dr4_road_counts.py (data/dr4_road_counts.txt, a forecast from EDR3 errors times the
+   measured ratio of DR4 to EDR3 errors) the pairs that could be added under the cuts of
+   Paper 1's Table 1 have a forecast precision statistic of 0.019 km/s at the median, against
+   0.006 km/s for the present pairs on their DR4 errors.
+2. Strata clauses only: the DETECTION and NULL counts are upper bounds of the full
+   conjunction (PREREG L428-432).
+3. The supply. The same count gives 27,026 candidate pairs inside 200 pc (1.9 times the
+   present sample), 61,996 out to 400 pc (4.4 times) and 75,135 out to 600 pc (5.3 times),
+   and a new test would hold new pairs only. So k = 2 is about what 200 pc can supply, k = 4
+   needs the pairs out to about 400 pc, and k = 8 is more than the catalogue holds under
+   these cuts; it is run for the trend.
+
+A reach that fails at size k in these mocks fails for a real sample of that size. A reach
+that passes says only that the size does not forbid the letter.
+
+Lines to be read. The pass marks are the registration's, unchanged: "Reach. A letter must be
+returned by at least 50 of 100 mocks at one or more of its reach truths: for DETECTION,
+alpha = 1.0 with any of the three companion fractions; for NULL, alpha = 0 with any of the
+three; for LIMIT, alpha = 0, 0.1 or 0.2 with any of the three. A letter that fails is
+vetoed." (PREREG L418-422). "False letter. A letter is vetoed if more than 5 of 100 mocks
+return it at any one of these truths: for DETECTION, alpha = 0 with any of the three
+companion fractions; for NULL, alpha = 0.1, 0.2 or 0.5 with any of the three; for LIMIT,
+alpha = 0.5 or 1.0 with any of the three." (L423-427). "each must pass for mocks generated
+from either family" (L416-417). "The false-letter gates must pass in both sets. The reach
+gates must pass in the first set" (L437-438).
+
+Fixed here, per letter and size k: the letter is "within reach at size k" when, in the
+output of the first set at that multiplier, its line under "Section 11 gates" does not print
+FAIL for reach, and in both sets it prints PASS for the false letter. In counts:
+
+- DETECTION: the column "DETECTION LOWER" is at least 50 of 100 at alpha 1.0 with one of the
+  companion fractions 0.10, 0.20, 0.35, for mocks generated from the simple family and for
+  mocks generated from the occupation family (the fraction may differ between the two); the
+  column UPPER is at most 5 at alpha 0 with each of the three fractions, both families, both
+  sets. The counts are strata-clause upper bounds, so the reader prints OPEN and never PASS
+  for this reach: within reach means not excluded.
+- NULL: at least 50 at alpha 0 with one of the three fractions, both families; at most 5 at
+  alpha 0.1, 0.2 and 0.5 with each fraction. Upper bounds as well, so OPEN at best.
+- LIMIT: the lower end of the printed range is at least 50 at alpha 0, 0.1 or 0.2 with one
+  of the three fractions, both families; the upper end is at most 5 at alpha 0.5 and 1.0
+  with each fraction.
+
+The reach line of the second set is printed beside it; under the registration it binds only
+when the fitted inflation is large (L440-444).
+
+A second line is read beside the gate, because the gate asks for one truth and the true
+companion fraction is one unknown value. "Across the ladder at size k": the same count is at
+least 50 at each of the three true companion fractions (DETECTION at alpha 1.0, NULL and
+LIMIT at alpha 0), both families, first set. Where it is not, the block "Why" of the output
+names the pinned node and the clause that fail.
+
+What each outcome would mean for a new sample.
+
+- A letter not within reach at 2, 4 and 8: under the signed rule (every letter at the nodes
+  0.10, 0.20 and 0.35) no sample of this kind can return it, however many pairs. If that
+  holds for all three letters, a new sample can only describe, unless the companion fraction
+  is measured first or a dated amendment of 9A changes the rule. Both are the author's
+  decisions.
+- Within reach by the gate at k = 2 or 4, but not across the ladder: a new sample could
+  return the letter only if the true companion fraction sits at the end of the ladder that
+  favours it (at the present size 0.35 for DETECTION and 0.10 for LIMIT). The registration
+  of a new test would have to say so, and "no letter" would remain its likely outcome.
+- Within reach across the ladder at a size the catalogue can supply: the size does not
+  forbid the letter at any fraction of the ladder. The added pairs would be less well
+  measured than these mocks assume, so the next step would be the same mocks on tables built
+  with the forecast errors of the new pairs (a table run on the GPU, hours), before any
+  registration.
+- LIMIT within reach and DETECTION not, or the reverse: the new test could move the
+  anomaly-real number in one direction only. Its registration and the amendment of 9A would
+  have to state that.
+- A false-letter gate that passes at the present size and fails at a larger one: fitting at
+  a wrong pinned fraction, or the difference between the two population realizations of the
+  tables, grows with the number of pairs into a wrong letter. Then the tables (larger
+  populations or more realizations) come before the sample.
+
+Statements with probabilities, written before the runs.
+
+Each on the first set unless said; "within reach" as fixed above.
+
+- (M1) LIMIT is within reach at k = 2 / 4 / 8: 0.70 / 0.50 / 0.30. At the present size it
+  misses the mark by 2 to 6 mocks of 100; what the difference between the two realizations
+  of the tables adds to D0 grows with k and can take it out of reach again.
+- (M2) DETECTION is within reach (not excluded) at k = 2 / 4 / 8: 0.55 / 0.75 / 0.80.
+- (M3) NULL is within reach (not excluded) at one of the three sizes: 0.25.
+- (M4) Some letter is within reach across the ladder at k = 4: 0.07.
+- (M5) At truth alpha 1.0 with a true companion fraction of 0.10, mocks of the occupation
+  family, the node 0.35 still fails "a_S>=0.5" in at least 90 of 100 at k = 8: 0.85.
+- (M6) At truth alpha 0 with a true companion fraction of 0.35, the node 0.10 still fails
+  the LIMIT clauses in at least 90 of 100 at k = 8, both families: 0.80.
+- (M7) A false-letter gate fails at some size in one of the two sets: 0.15.
+- (M8) Wall-clock of the six runs one after the other: 1.6 to 1.9 hours: 0.80.
+
+In one sentence: more pairs are expected to bring LIMIT and DETECTION within reach of the
+gate where the companion fraction happens to favour them, and to leave the ladder rule in
+force, so that no letter is within reach at every fraction of the ladder.
+
+Not read and not changed by this block: any DR4 proper motion, parallax or velocity; the
+registration; DR4.md. Planning only. No letter fires and no credence moves.
