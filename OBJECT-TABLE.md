@@ -951,3 +951,198 @@ median 1.64, which is +0.21 dex), and I had worked out by hand for two of the ni
 with that knowledge: a shape and not mass 0.65, undecided 0.30, consistent 0.05.
 Script calcs/object_mass_speed.py, output data/object_mass_speed.txt; first half only,
 committed tables only, nothing of the locked half computed; compute: under a second.
+
+2026-12-14, outcome of the three readings and the two counts (plans above: 72c7da0,
+pushed 10:30 UTC, and bb9a62a, pushed 10:52 UTC; each reading and run below was made
+after the plan that names it). First half only. Scripts and outputs:
+calcs/object_halo_read.py, calcs/object_kin_read.py with data/object_kin_grades.csv,
+calcs/object_sf_read.py, calcs/object_mass_speed.py, each with data/<same name>.txt. A
+fresh checker read the four scripts and a first draft of this text; what it corrected
+is carried below and is named where it changes a reading.
+
+In short. By their lines: a halo takes the demand over (H), the remarks do not single
+the askers out (K), undecided (S), a shape and not mass (T). Two of these are weaker
+than their lines say: the line of K could not have read otherwise, and the line of T
+holds in 0.61 of resamplings. What stands is small: the published halo fits do not
+take the heavy disks, and gas that forms stars at the ordinary rate is short of the
+extra mass 7.7 times or more in the six galaxies with a rate.
+
+H. By the line: A HALO TAKES THE DEMAND OVER (k = 0 of the nine; forecast 0.70).
+Source: Li, Lelli, McGaugh and Schombert 2020 (arXiv:2001.10538; ApJS 247, 31 by its
+catalogue at VizieR, J/ApJS/247/31), table 1 from the VizieR mirror at CfA,
+cross-checked against the authors' files on the SPARC site; Li et al. 2018 (A&A 615,
+A3) from the table of the e-print and the site's copy. In both papers the disk carries
+a prior centred on 0.5 at 3.6 micron with a width of 0.1 dex, distance and inclination
+are fitted too under their own priors, and the tabulated values are posterior maxima;
+under the cosmological priors the stellar mass is tied once more, through the relation
+of stellar mass to halo mass. Under the NFW profile with the cosmological priors the
+disks of the nine read 0.44 to 0.64 (median 0.51): they stay at the centre of their
+prior, as do those of the 29 that do not ask (median 0.48). The mark of 1.0 is three
+widths of the prior away, so k = 0 was close to given once a halo is free. Of the
+twelve published halo fits (seven profiles, five of them under two sets of priors),
+nine have none of the nine above 1.0 and three have 1, 2 and 1. In the 2018 fits of
+the acceleration relation 5 of the nine are above 1.0 (median 1.04; one more reads
+1.00). Of the 3 star-dominated disks that ask, none is above 1.0 under the line's fit
+(1 and 2 of the 3 under two of the other fits); of the 29 that do not ask, none (at
+most 2 in any fit).
+
+Fit quality, without a line (reduced chi-squared). The two papers are not on one scale
+(the 2018 number is computed on accelerations, the 2020 ones on velocities), and a
+halo brings two or three more free numbers for each galaxy; what can be compared is,
+inside each paper, the nine against the 29. In the 2018 fits the nine are the worse
+fitted (median 4.02 against 2.49; six of the nine above 2, three at 1.00 or below).
+Under the line's halo fit they are the better fitted (1.05 against 2.94; four of the
+nine above 2). Over the twelve halo fits the medians run from 0.25 to 1.38 for the
+nine and from 1.31 to 2.94 for the 29. Three of the nine are at 1.95 or more in every
+halo fit (NGC 289, UGC 128, UGC 5716). That the 2018 fits are poor for the nine is the
+demand seen a second time (the prior holds the disk back from what the curve would
+take), not a second fact. In the 2018 fits the distances of the nine move by factors
+of 0.71 to 1.32 and the inclinations by up to 16 degrees. A defect of the published
+table: J/ApJS/247/31/table1 repeats the reduced chi-squared of the NFW fit with
+cosmological priors in both Einasto fits (41 of 41 band disks); the Einasto qualities
+above are from the authors' files, where they differ. What the reading says: with a
+halo free, the curves stop pushing the disk against its prior. It does not say what
+the disks weigh. The script was run four times by the helper who wrote it: the first
+run gave the line's answer and already carried one block that the plan does not list
+(fitted distances and inclinations); the later runs added the comparison with the
+site's copies.
+
+K. By the line: THE REMARKS DO NOT SINGLE THE ASKERS OUT (forecast 0.40); the line
+could not have read otherwise, see below. The reader, not told which ask, found a
+remark for 20 of the 41 names: 8 in the notes of Swaters et al. 2009 and 12 in
+Verheijen and Sancisi 2001 (six of the 12 also have a row of numbers in the 2009
+paper, as do five names counted as having no note). Askers with a remark: 6 of 12,
+graded A or B 4 (0.67). Others: 14 of 29, graded A or B 12 (0.86). Difference -0.19.
+Grade A alone: 1 of 6 against 4 of 14. Of the nine, 5 have a remark; 3 are graded A or
+B and one A (UGC 8490).
+
+What the line of K is worth. The text of the 2001 paper lacks the atlas pages that
+carry its remarks; the grades from it rest on the marks of its Table 6 (warp,
+asymmetry, interaction), whose columns the reader assigned by position, and those
+marks grade nearly every galaxy B (2 of 3 askers, 9 of 9 others). With the others at
+12 of 14, six askers of six would have given +0.14, still on the "do not" side: the
+line as it was set had no room to single the askers out. On the notes of the 2009
+paper alone it is 2 of 3 against 3 of 5, too few by the line's own first clause. With
+every question mark raised by a step (NGC 4051 B?, UGC 7399 0?, UGC 12732 0?, and the
+five names with only a row of numbers counted as notes graded 0) the shares are 5 of 6
+and 13 of 19, difference +0.149. NGC 4010 and NGC 4138 are graded A by the rule's
+clause on a strong warp; their authors do not call the curves doubtful. In plain
+terms: the reading finds no sign that the remarks single the askers out, and it is too
+thin to exclude it. The fault lies in the line and in the choice of the second source.
+The twelfth note of PAPER4-SEED.md drew on further papers for NGC 2915 and UGC 6446;
+this reading keeps to two papers so that askers and others are read alike.
+
+S. By the line: UNDECIDED (forecast 0.50). The six with a rate (z0MGS, each matched by
+its PGC number): the extra disk mass over the gas that would keep the star formation
+going for 2 Gyr is 7.7, 8.5, 11.2, 21.0, 52.0 and 83.7; 10 or more in 4 of the 6 where
+the line asks for 5, 3 or less in none. With c1 = 1/2: 4.3 to 69.6, 10 or more in 3.
+With 1.9 Gyr the counts are the same. The catalogue's 0.20 dex on a rate moves the
+count between 3 and 6, and the lowest ratio down to 4.9. The extra mass is 0.34 to 3.4
+times the galaxy's catalogued gas (1.33 MHI). Context without a line: for their
+starlight the askers form stars at the rate of the others (one catalogue disk mass is
+6.8 depletion times of their star formation in the median, against 7.5 for the band
+disks that do not ask; among the six it runs from 3.8 to 16.5). For three of the six
+the WISE band 4 flux is negative or weak (negative for one, 7 and 10 times its
+background scatter for two), so their rates probably rest on the far ultraviolet; how
+the catalogue treats such cases was not read. Five of the six lie outside the formal
+z0MGS sample; the three without a rate are not in z0MGS. Beyond the cache the helper
+made one query that returned rows (the tracer and the flags of the six) and read the
+table's column descriptions; no number of the line rests on them. In plain terms: gas
+that forms stars at the rate molecular gas does in nearby disks falls short of the
+extra mass 7.7 to 84 times in the six with a rate; the line asked for 10 times in five
+of six and found it in four.
+
+T. By the line: A SHAPE AND NOT MASS (forecast 0.65); the margin is thin, see below.
+The 29 that do not ask: median m 1.693, that is 49 solar masses per (km/s)^4, with a
+spread of 0.20 dex (V^4 / (G a0) would be 1.798). The nine: median d_cat +0.06 dex
+(single galaxies from -0.38 to +0.32), median d_heavy +0.22 dex. The heavy disk brings
+2 of the 9 nearer to the reference (NGC 2915 and UGC 8490). The factors on the
+distance that would undo d_heavy run from 0.52 to 0.99, median 0.77; a higher speed
+would undo it as well (median factor 1.14), which for four of the nine is an
+inclination lower by 4 to 8 degrees and for four others by 15 to 34. With c1 = 1/2 (8
+ask): +0.04 and +0.19. The own factor of UGC 731 is at the upper end of its grid
+(7.94), so its d_heavy is a lower bound.
+
+What the line of T is worth (lines added to the script after the first run, on the
+checker's objections; they are not the line). The 29 are faster than the nine (median
+110 against 84 km/s), 28 of them are star-dominated disks whose m rests on the assumed
+0.5, and among them m falls with speed (slope -0.54 +/- 0.36 per dex). Against that
+trend at each galaxy's own speed the nine read +0.03 and +0.21 (a shape, by the line's
+marks). Against the 12 of the 29 at or below 100 km/s the 7 of the nine there read
+-0.07 and +0.14 (undecided, by the same marks). Against V^4 / (G a0) itself the nine
+read -0.04 and +0.12. Drawing the nine and the 29 again with replacement, the line
+reads a shape in 0.61 of the draws, undecided in 0.36 and consistent in 0.03. The
+count sets total mass against one speed and shows nothing by radius. The speed column
+is the catalogue's flat speed where it gives one and the largest observed speed
+otherwise. The script was drafted minutes before its plan was committed and first run
+after the push; the numbers of the line are those of the first run.
+
+M. No line. Swaters, Sancisi, van Albada and van der Hulst 2011 (arXiv:1101.3120;
+maximum-disk fits of 18 late-type dwarf and low-surface-brightness galaxies, R band).
+Its abstract: "the distribution of the total mass density is closely coupled to that
+of the luminous mass density in the inner parts of late-type dwarf galaxies", with
+"Some of the mass-to-light ratios required in our maximum disk fits" being "high,
+however, up to about 15 in the R-band, with the highest values occurring in galaxies
+with the lowest surface brightnesses". Its text says of values as high as 15 that they
+"appear unlikely, as they would require a strong bias in the initial mass function
+towards low-mass stars, or a large fraction of the stellar mass being locked up in
+stellar remnants", and that "The presence of a nonstellar component of mass with a
+distribution similar to that of the stars, e.g., in the form of cold molecular gas as
+suggested by Pfenniger & Combes (1994) and Revaz et al. (2009), could provide an
+explanation." Its maximum-disk ratios for first-half names of the band: UGC 731 15.1,
+UGC 6446 4.0, UGC 7323 3.0, UGC 7399 7.7, UGC 8490 4.4, UGC 12732 7.5. Swaters,
+Sanders and McGaugh 2010 (arXiv:1005.5456, ApJ 718, 380 by the arXiv listing; fits of
+MOND to 27 dwarf and low-surface-brightness galaxies, R band): "for about a quarter of
+the galaxies in the sample there are noticeable discrepancies between the observed and
+the predicted curves"; "The mass-to-light ratios span a large range, from 0 up to 10."
+Its ratios with a0 fixed, first-half names of the band: UGC 731 4.3, UGC 5721 3.9, UGC
+6446 1.1, UGC 7323 0.8, UGC 7399 9.6, UGC 8490 3.0, F568-V1 5.4, F583-4 1.9 (the
+column roles of that table were read from its header). This is a related result and
+not the same demand: a maximum-disk fit scales every disk as far up as the inner curve
+allows, and the high ratios of both papers are not confined to the galaxies that ask
+here (UGC 7399, which does not ask, has 7.7 and 9.6; UGC 6446, which asks, has 1.1 in
+the 2010 fit).
+
+Reading. For nine of the ten faster gas-dominated disks of the first half, a
+one-function law with either of the two functions tried (nine ask with the standard
+function, eight with ours) does not give the curve from the catalogued matter without
+a disk of more than twice the catalogue's weight. That was known before today. What
+today adds, in the order of its weight. (1) In the published halo fits the disks of
+the nine stay at the centre of their prior, and the nine are fitted better there than
+the band disks that do not ask, where in the published fits of the acceleration
+relation they are fitted worse. That is the direction expected of a model with two or
+three more free numbers for each galaxy, now seen in published fits for these nine. It
+is a point for the halo and no proof, and for three of the nine no published halo fit
+is good either. (2) Gas forming stars at the ordinary rate falls short of the extra
+mass 7.7 times or more in the six with a rate (undecided by its line). (3) At the
+catalogue's weights the nine have, in the median, the mass for their speed that the
+band disks that do not ask have, and with the heavy disks they lie above them by 0.22
+dex (0.12 dex above V^4 / (G a0) itself; the spread of single galaxies is 0.20 dex).
+By its line this reads as a shape and not mass, on a thin margin. If it holds, mass
+added to the disk would under such a law have to come with a nearer distance or a
+lower inclination; the published fits of 2018 moved five of the nine nearer by 10 to
+29 per cent and two farther. (4) The published remarks on the kinematics give no sign
+of singling the askers out, on a reading too thin to exclude it. (5) Maximum-disk fits
+showed in 2011 that the inner curves of such dwarfs can be had from the starlight
+scaled up, and their authors named unseen matter laid out like the stars as a possible
+explanation. What this outcome does not show: that the curves are sound; that a halo
+is the cause (it has the freedom to fit); anything about the locked half or about the
+class, for which the record's statement stays that about half ask (10 of 19). No
+candidate is committed; no locked test is spent, four of six remain; no paper is
+edited; moves no credence.
+
+Disclosed. (a) The reader of K wrote into a working file, verbatim, sentences of the
+two papers that name 13 galaxies outside the list of 41, six of them of the locked
+half by the checker's count (published remarks on warps and asymmetries; one such
+sentence grounds two A grades and passed before me in a search output). None is a
+measure of this program and none is used; the names are removed from the file.
+Consequence: no candidate built on published kinematic remarks will be taken to the
+locked half. (b) In M a search showed about two dozen rows of the sample table of the
+2010 paper (distances, magnitudes, rotation speeds and the acceleration at the last
+measured point; no fitted quantity), among them galaxies outside the list. None was
+used. (c) In H the helper saw, in the header of the published table, the ranges of its
+columns over all its galaxies. (d) The checker read the scripts of H and S and did not
+rerun them; it reran the other two as they then stood and found their outputs
+identical. Both were changed afterwards on its findings (the lines of K by source,
+which had counted a name under a paper that holds only a row of numbers for it; the
+flag and the added lines of T), and those changes were not read a second time.

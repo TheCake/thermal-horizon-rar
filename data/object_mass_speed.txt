@@ -1,0 +1,43 @@
+object_mass_speed.py: would the heavy disks agree with the mass that the outer speed asks for? (OBJECT-TABLE.md, addition of 2026-12-14, section T)
+first half only. m = log10((0.5 L[3.6] + 1.33 MHI) / V^4), solar masses and km/s; d = m minus the median of m over the band disks that do not ask.
+
+own0 (c1 = 0, the line's): 9 gas-dominated that ask, 3 star-dominated that ask, 29 that do not ask
+    reference: median m of those that do not ask 1.693; for comparison log10(1 / (G a0)) = 1.798; spread of m among them (half the 16th-to-84th range) 0.202 dex
+    name        V    own factor   d_cat  d_heavy   distance factor that would undo d_heavy
+    NGC0289     163.0    2.57     +0.319  +0.569   0.52
+    NGC2915      83.5    5.49     -0.382  +0.007   0.99
+    UGC00128    129.3    6.58     +0.061  +0.554   0.53
+    UGC00731     73.3    7.94*    +0.255  +0.413   0.62
+    UGC05716     73.1    2.96     +0.094  +0.217   0.78
+    UGC06446     82.2    3.95     +0.014  +0.225   0.77
+    UGC06667     83.8    6.06     -0.137  +0.339   0.68
+    UGC08490     78.6    2.84     -0.109  +0.106   0.89
+    UGC12732     98.0    2.97     +0.098  +0.208   0.79
+    (* = the own factor is at the upper end of its grid: that factor and d_heavy are lower bounds, the distance factor an upper bound)
+    the gas-dominated that ask: median d_cat +0.061, median d_heavy +0.225; |d_heavy| below |d_cat| in 2 of 9; median distance factor that would undo d_heavy 0.77
+    the star-dominated that ask: median d_cat +0.058, median d_heavy +0.244
+    THE LINE (median d_cat <= -0.10 and d_heavy nearer zero: consistent; |median d_cat| <= 0.10 and median d_heavy >= +0.15: a shape and not mass; otherwise undecided): the nine hold the mass their speed asks for at the catalogue's weights and heavy disks would make them too heavy: A SHAPE AND NOT MASS
+
+own1 (c1 = 1/2, beside): 8 gas-dominated that ask, 1 star-dominated that ask, 32 that do not ask
+    reference: median m of those that do not ask 1.694; for comparison log10(1 / (G a0)) = 1.798; spread of m among them (half the 16th-to-84th range) 0.202 dex
+    the gas-dominated that ask: median d_cat +0.037, median d_heavy +0.192; |d_heavy| below |d_cat| in 2 of 8; median distance factor that would undo d_heavy 0.80
+    the star-dominated that ask: median d_cat +0.058, median d_heavy +0.203
+
+ADDED AFTER THE FIRST RUN, on a checker's objections; own0; not the line.
+    median speed: the nine 83.5 km/s, the 29 that do not ask 109.8 km/s; of the 29, 28 are star-dominated
+    against V^4 / (G a0) itself: the nine at the catalogue's weights -0.043, with the heavy disks +0.120; the 29 -0.105
+    m against log10 V among the 29: least-squares slope -0.54 +/- 0.36 per dex. Against that line at each galaxy's own speed: the nine median d_cat +0.025, median d_heavy +0.209; by the line's marks: shape
+    at or below 100 km/s only: 7 of the nine against 12 of the 29 (their median m 1.774): median d_cat -0.066, median d_heavy +0.137; by the line's marks: undecided
+    the nine and the 29 drawn again with replacement (20000 draws, seed 1216): the line reads a shape and not mass in 0.61, undecided in 0.36, consistent in 0.03
+    a higher speed undoes d_heavy as well as a nearer distance (V^4 goes as 1 / sin^4 of the inclination): the factor on the speed, and the
+    change of the table's inclination that would give it (degrees; "-" where none is needed or no inclination is in the table):
+    NGC0289    speed factor 1.39   inclination 46 -> 31 (-15)
+    NGC2915    speed factor 1.00   inclination 56 -> 56 (-0)
+    UGC00128   speed factor 1.38   inclination 57 -> 38 (-19)
+    UGC00731   speed factor 1.27   inclination 57 -> 41 (-16)
+    UGC05716   speed factor 1.13   inclination 54 -> 46 (-8)
+    UGC06446   speed factor 1.14   inclination 51 -> 43 (-8)
+    UGC06667   speed factor 1.22   inclination 89 -> 55 (-34)
+    UGC08490   speed factor 1.06   inclination 50 -> 46 (-4)
+    UGC12732   speed factor 1.13   inclination 39 -> 34 (-5)
+    median speed factor 1.14

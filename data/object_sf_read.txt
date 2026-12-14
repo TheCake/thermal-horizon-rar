@@ -1,0 +1,69 @@
+object_sf_read.py: could gas forming stars at the ordinary rate be the extra disk mass? (OBJECT-TABLE.md, addition of 2026-12-14, section S)
+first half only. Band 66.2 < V <= 163 km/s: 41 first-half disks, 10 gas-dominated (9 ask: own0 factor > 2), 31 star-dominated (3 ask).
+r = extra / (SFR x TAU); extra = (factor - 1) x 0.5 x L[3.6]; SFR = z0MGS rate moved to the table's distance; TAU = 2.0e+09 yr (the line's; 1.9e+09 yr beside it).
+z0MGS cache: data/ext_seed/z0mgs/z0mgsdr1index_columns.csv, 15748 rows, asked 2026-12-12 19:27:54 UTC; SHA-256 equals the one kept with the request. Kept in memory: 36 rows, all matched to first-half disks of the band.
+Tracer, uncertainty and flags (beside; no number of the line rests on them): asked 2026-12-14 10:37:13 UTC, 1320 bytes, 6 rows for 6 PGC numbers.
+
+The gas-dominated askers with a rate in the table: 6 of 9.
+NGC0289: match by PGC 3089
+    z0MGS log SFR 0.160 at 21.50 Mpc; the table's distance 20.80 Mpc; SFR at the table's distance 1.353e+00 solar masses/yr; log_ssfr table -10.2900, cache logsfr - logmass -10.2900 (difference +0.0000)
+    gas that would keep that rate going for 2.0 Gyr: 2.71e+09 solar masses (0.074 of 1.33 MHI)
+    own0 (c1 = 0, the line's): own disk factor 2.57; extra disk mass 5.67e+10 solar masses (1.55 of 1.33 MHI); r = 21.0 (with 1.9 Gyr: 22.1)
+    own1 (c1 = 1/2, beside): own disk factor 1.94; extra disk mass 3.38e+10 solar masses (0.93 of 1.33 MHI); r = 12.5 (with 1.9 Gyr: 13.2)
+    tracer (method_sfr): FUV+WISE4; e_logsfr 0.20 dex (r of own0 from 13.2 to 33.2 over that uncertainty); has fuv/nuv/wise3/wise4: 1/1/1/1; flux over its background scatter: fuv 1344.7, nuv 1348.0, wise3 525.5, wise4 245.9
+    flags raised (star, saturation, overlap): none; distance uncertainty 0.125 dex; in the formal z0MGS sample: 1
+UGC00128: match by PGC 913
+    z0MGS log SFR -0.450 at 67.64 Mpc; the table's distance 64.50 Mpc; SFR at the table's distance 3.226e-01 solar masses/yr; log_ssfr table -10.1800, cache logsfr - logmass -10.1800 (difference +0.0000)
+    gas that would keep that rate going for 2.0 Gyr: 6.45e+08 solar masses (0.065 of 1.33 MHI)
+    own0 (c1 = 0, the line's): own disk factor 6.58; extra disk mass 3.36e+10 solar masses (3.39 of 1.33 MHI); r = 52.0 (with 1.9 Gyr: 54.7)
+    own1 (c1 = 1/2, beside): own disk factor 4.65; extra disk mass 2.19e+10 solar masses (2.22 of 1.33 MHI); r = 34.0 (with 1.9 Gyr: 35.8)
+    tracer (method_sfr): FUV+WISE4; e_logsfr 0.20 dex (r of own0 from 32.8 to 82.4 over that uncertainty); has fuv/nuv/wise3/wise4: 1/1/1/1; flux over its background scatter: fuv 355.3, nuv 148.2, wise3 -3.4, wise4 -1.9
+    flags raised (star, saturation, overlap): none; distance uncertainty 0.093 dex; in the formal z0MGS sample: 0
+UGC06446: match by PGC 35202
+    z0MGS log SFR -0.880 at 17.10 Mpc; the table's distance 12.00 Mpc; SFR at the table's distance 6.492e-02 solar masses/yr; log_ssfr table -9.4500, cache logsfr - logmass -9.4500 (difference +0.0000)
+    gas that would keep that rate going for 2.0 Gyr: 1.30e+08 solar masses (0.071 of 1.33 MHI)
+    own0 (c1 = 0, the line's): own disk factor 3.95; extra disk mass 1.46e+09 solar masses (0.79 of 1.33 MHI); r = 11.2 (with 1.9 Gyr: 11.8)
+    own1 (c1 = 1/2, beside): own disk factor 3.39; extra disk mass 1.18e+09 solar masses (0.64 of 1.33 MHI); r = 9.1 (with 1.9 Gyr: 9.6)
+    tracer (method_sfr): FUV+WISE4; e_logsfr 0.20 dex (r of own0 from 7.1 to 17.8 over that uncertainty); has fuv/nuv/wise3/wise4: 1/1/1/1; flux over its background scatter: fuv 495.1, nuv 234.5, wise3 6.3, wise4 19.4
+    flags raised (star, saturation, overlap): none; distance uncertainty 0.125 dex; in the formal z0MGS sample: 0
+UGC06667: match by PGC 36343
+    z0MGS log SFR -1.720 at 17.10 Mpc; the table's distance 18.00 Mpc; SFR at the table's distance 2.111e-02 solar masses/yr; log_ssfr table -10.7300, cache logsfr - logmass -10.7300 (difference +0.0000)
+    gas that would keep that rate going for 2.0 Gyr: 4.22e+07 solar masses (0.039 of 1.33 MHI)
+    own0 (c1 = 0, the line's): own disk factor 6.06; extra disk mass 3.53e+09 solar masses (3.29 of 1.33 MHI); r = 83.7 (with 1.9 Gyr: 88.1)
+    own1 (c1 = 1/2, beside): own disk factor 5.21; extra disk mass 2.94e+09 solar masses (2.73 of 1.33 MHI); r = 69.6 (with 1.9 Gyr: 73.3)
+    tracer (method_sfr): FUV+WISE4; e_logsfr 0.20 dex (r of own0 from 52.8 to 132.7 over that uncertainty); has fuv/nuv/wise3/wise4: 1/1/1/1; flux over its background scatter: fuv 245.6, nuv 283.5, wise3 29.8, wise4 9.5
+    flags raised (star, saturation, overlap): none; distance uncertainty 0.125 dex; in the formal z0MGS sample: 0
+UGC08490: match by PGC 47368
+    z0MGS log SFR -1.530 at 3.25 Mpc; the table's distance 4.65 Mpc; SFR at the table's distance 6.041e-02 solar masses/yr; log_ssfr table -9.5400, cache logsfr - logmass -9.5400 (difference +0.0000)
+    gas that would keep that rate going for 2.0 Gyr: 1.21e+08 solar masses (0.126 of 1.33 MHI)
+    own0 (c1 = 0, the line's): own disk factor 2.84; extra disk mass 9.36e+08 solar masses (0.98 of 1.33 MHI); r = 7.7 (with 1.9 Gyr: 8.2)
+    own1 (c1 = 1/2, beside): own disk factor 2.03; extra disk mass 5.24e+08 solar masses (0.55 of 1.33 MHI); r = 4.3 (with 1.9 Gyr: 4.6)
+    tracer (method_sfr): FUV+WISE4; e_logsfr 0.20 dex (r of own0 from 4.9 to 12.3 over that uncertainty); has fuv/nuv/wise3/wise4: 1/1/1/1; flux over its background scatter: fuv 4432.9, nuv 319.0, wise3 66.1, wise4 63.8
+    flags raised (star, saturation, overlap): none; distance uncertainty 0.035 dex; in the formal z0MGS sample: 0
+UGC12732: match by PGC 72087
+    z0MGS log SFR -0.900 at 15.10 Mpc; the table's distance 13.20 Mpc; SFR at the table's distance 9.620e-02 solar masses/yr; log_ssfr table -9.8700, cache logsfr - logmass -9.8700 (difference +0.0000)
+    gas that would keep that rate going for 2.0 Gyr: 1.92e+08 solar masses (0.040 of 1.33 MHI)
+    own0 (c1 = 0, the line's): own disk factor 2.97; extra disk mass 1.64e+09 solar masses (0.34 of 1.33 MHI); r = 8.5 (with 1.9 Gyr: 9.0)
+    own1 (c1 = 1/2, beside): own disk factor 2.66; extra disk mass 1.39e+09 solar masses (0.28 of 1.33 MHI); r = 7.2 (with 1.9 Gyr: 7.6)
+    tracer (method_sfr): FUV+WISE4; e_logsfr 0.20 dex (r of own0 from 5.4 to 13.5 over that uncertainty); has fuv/nuv/wise3/wise4: 1/1/1/1; flux over its background scatter: fuv 1074.5, nuv 180.8, wise3 -6.4, wise4 7.4
+    flags raised (star, saturation, overlap): star_flag_wise3=1; distance uncertainty 0.125 dex; in the formal z0MGS sample: 0
+
+The gas-dominated askers without a rate in the table: 3.
+NGC2915: PGC 26761 is not in z0MGS
+UGC00731: PGC 4202 is not in z0MGS
+UGC05716: PGC 31081 is not in z0MGS
+
+THE LINE (own0, TAU = 2.0e+09 yr): r sorted: 7.7, 8.5, 11.2, 21.0, 52.0, 83.7
+    r >= 10 in 4 of 6, r <= 3 in 0 of 6; the line asks for at least 5: UNDECIDED
+    beside, not the line: own0 with 1.9e+09 yr: r sorted 8.2, 9.0, 11.8, 22.1, 54.7, 88.1; >= 10 in 4, <= 3 in 0: undecided
+    beside, not the line: own1 with 2.0e+09 yr: r sorted 4.3, 7.2, 9.1, 12.5, 34.0, 69.6; >= 10 in 3, <= 3 in 0: undecided
+    beside, not the line: own1 with 1.9e+09 yr: r sorted 4.6, 7.6, 9.6, 13.2, 35.8, 73.3; >= 10 in 3, <= 3 in 0: undecided
+    beside, not the line: with every rate at the upper end of its z0MGS uncertainty, r >= 10 in 3 and <= 3 in 0 of 6; at the lower end, 6 and 0
+
+Context, without a line: one catalogue disk mass, 0.5 x L[3.6], in units of SFR x 2.0 Gyr (first half, the band; no names).
+gas-dominated askers with a rate: n = 6, median 6.8 (lowest 3.8, highest 16.5)
+band disks that do not ask and have a rate, both kinds: n = 28, median 7.5 (lowest 2.8, highest 81.7)
+    of these, star-dominated: n = 27, median 8.0 (lowest 2.8, highest 81.7)
+    of these, gas-dominated: n = 1, median 6.1 (lowest 6.1, highest 6.1)
+star-dominated askers with a rate: n = 1, median 13.4 (lowest 13.4, highest 13.4)
+The band disks that do not ask: 29, of which 28 have a rate in the table.

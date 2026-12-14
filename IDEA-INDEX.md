@@ -22,7 +22,7 @@ Verdict words. HOLDS, FAILS, UNDECIDED, POWER-LIMITED (the data could not decide
 power check said so), RETRACTED, CORRECTED, OPEN, NOT RUN, STOPPED, MEASURED (a number
 with no pass mark), DO NOT REDO (with the reason).
 
-Rows: 681 in 23 groups. Sources: LOG.md lines 1 to 295, the do-not-redo lists of
+Rows: 686 in 23 groups. Sources: LOG.md lines 1 to 295, the do-not-redo lists of
 DIARY.md, PREDICTIONS.md, PAPER4-SEED.md Part B, TODO.md items 27 to 32.
 
 How far to trust it. On the day it was built, 36 rows drawn at random (6 from each of
@@ -32,7 +32,7 @@ line, none contradicted its source. Those two and one incomplete verdict were
 corrected. Expect about one row in twenty to be off in such ways, and read the source.
 
 
-## GAS (30)
+## GAS (31)
 
 | idea | property | data | verdict | date | where |
 |---|---|---|---|---|---|
@@ -66,6 +66,7 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | Can ordinary unseen mass that follows the starlight (molecular gas, a higher mass-to-light ratio) supply the heavy disks? | gas, molecular gas, mass-to-light | published surveys, 19 papers checked at source | OPEN by the mark for a factor on the disk (1.0 to 1.6 published, against lines at 1.5 and 1.8); galaxy by galaxy the nine heavy disks of the first half need 0.34 to 3.4 times their catalogued gas mass (median of the ten 0.89) against survey medians of 0.09 to 0.27 for molecular over atomic gas; no CO survey covers such galaxies | 2026-12-13 | PAPER4-SEED.md eleventh note; data/object_own_added.txt |
 | Do the two kinds differ inside the middle band in the mass they ask for, in units of all the baryons? | gas, rotation speed, mass-to-light | SPARC, first half of the object table (10 gas-dominated and 31 disk-dominated disks of 66-163 km/s) | MEASURED (first half; the known anomaly in another measure, not a candidate): factor on the baryons 1.63 against 1.06 at the standard function (p 0.0003; shape alone p 0.016), 1.45 against 0.94 at our function; the band is not one speed (median 83.7 against 110.6 km/s) | 2026-12-13 | OBJECT-TABLE.md dated additions; data/object_own_added.txt looks 256-259 |
 | Does molecular gas seen in CO supply the extra inner mass that nine gas-dominated disks of 66 to 163 km/s ask for (search by name, first half)? | gas, molecular gas, mass-to-light | published CO pointings of 5 of the 9 (Boeker 2003, Leroy 2005, Matthews 2005, Hunt 2026), all at the centre | FAILS: where the comparison could be made like for like (UGC 12732, central beam) the limit is 10 to 26 times below the mass asked for; three non-detections and two small central masses in all; no CO mass of a whole disk exists for any of the nine; gas that CO does not trace is not excluded | 2026-12-14 | PAPER4-SEED.md Part B Addendum 4, twelfth dated note; calcs/paper2_sec8_co.py; data/paper2_sec8_co.txt |
+| Could gas that forms stars at the ordinary rate (molecular depletion time 2 Gyr) be the extra disk mass of the gas-dominated disks that take a heavy disk? | gas, star formation, molecular gas | first half, 6 of the 9 with a z0MGS star formation rate | UNDECIDED: by its line (ratio 10 or more in 4 of 6, the line asked 5); the ratio is 7.7 to 84, in none 3 or less; the extra mass is 0.34 to 3.4 times the catalogued gas | 2026-12-14 | OBJECT-TABLE.md dated additions of 2026-12-14 (plan, outcome); calcs/object_sf_read.py; data/object_sf_read.txt |
 
 ## PRESSURE-NOISE (10)
 
@@ -82,7 +83,7 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | Does gas pressure, weighed on either side of the boost with a constant dispersion, explain the gas-dominated anomaly? | pressure, gas, a0 | SPARC gas- and disk-dominated galaxies | DO NOT REDO: fails; free a0 swallows it, held a0 moves 0.3 of 1.5 | 2026-12-12 | DIARY.md:37; seed_gas_pressure.py |
 | Does pressure support explain the gas-dominated tension, in amplitude and shape? | pressure, gas | SPARC | DO NOT REDO: dead; sign-inverted (8Y/9C) | 2026-08-06 | 8Y, 9C; DIARY.md:4322 |
 
-## SPEED-MASS (5)
+## SPEED-MASS (6)
 
 | idea | property | data | verdict | date | where |
 |---|---|---|---|---|---|
@@ -91,6 +92,7 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | At equal rotation speed, do gas-dominated and disk-dominated galaxies differ once a0 is held and the grid of the dial is opened? | rotation speed, gas, curve shape | SPARC, bands below 66 and 66 to 163 km/s | MEASURED: not shown to differ (shares 0.110 and 0.155 by the mark; 0.210 and 0.432 at the catalogue's disk factor); the verdict GAS of test A1 does not stand | 2026-12-13 | PAPER4-SEED.md ninth note; calcs/seed_bands.py; data/seed_bands.txt |
 | Does the dial differ between bands of rotation speed inside one kind of galaxy? | rotation speed, mass-to-light | SPARC, three bands of speed | UNDECIDED: fast against middle disk-dominated enters with the disk factor free (0.013) and gives 0.068 at the catalogue's factor; middle against slow gas-dominated 0.195 and 0.018; fast disk-dominated above our function in four variants | 2026-12-13 | PAPER4-SEED.md ninth note; data/seed_bands.txt; data/seed_bands_added.txt |
 | Is the step of the dial between the middle and fast disk-dominated bands seen at equal acceleration, or a step with acceleration inside a band? | rotation speed, acceleration, curve shape | SPARC disk-dominated, 66-163 and above 163 km/s | UNDECIDED: in the common window +1.09 against +1.30, share 0.292; upper against lower half of a band 0.695 and 0.438 | 2026-12-13 | PAPER4-SEED.md tenth note; data/seed_regime.txt |
+| Would the heavy disks agree with the mass that the outer speed asks for (mass over the fourth power of the speed)? | rotation speed, mass, mass-to-light, distance, inclination | first half, 9 gas-dominated askers against the 29 band disks that do not ask | HOLDS: a shape and not mass by its line (median +0.06 dex at the catalogue weights, +0.22 with the heavy disks), on a thin margin: 0.61 of resamplings, undecided against a reference at or below 100 km/s, +0.12 against V^4/(G a0) itself; a lead, not a result | 2026-12-14 | OBJECT-TABLE.md dated additions of 2026-12-14 (plan, outcome); calcs/object_mass_speed.py; data/object_mass_speed.txt |
 
 ## BRIGHTNESS (2)
 
@@ -242,7 +244,7 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | How precise is leg A of the H0 meter alone? | a0, distance | SPARC 67 galaxies (41 anchored + 26 UMa) | MEASURED: sigma(H0_A) 12.2; agreement test is leg-A-limited | 2026-09-20 | 10S; DIARY.md:1841 |
 | Has anyone run the anchored/flow split on SPARC for H0 before? | a0, distance | SPARC, Schombert McGaugh Lelli 2020 | DO NOT REDO: SML20 bTFR ladder H0 75.1, no lock; must-cite | 2026-09-20 | 10S; DIARY.md:1845 |
 
-## CURVE-SHAPE (67)
+## CURVE-SHAPE (68)
 
 | idea | property | data | verdict | date | where |
 |---|---|---|---|---|---|
@@ -313,8 +315,9 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | Does the 9T kill fire on the measured SPARC tail exponent? | curve shape | SPARC | POWER-LIMITED: needed sigma_p <= 0.02, got >= 0.075; U-POWER | 2026-08-08 | 9T, 9U; DIARY.md:3900 |
 | Is the 9T tension (r = 0.398 below floor 0.454) real? | curve shape | SPARC | RETRACTED: dissolves at measured error; was a grid point | 2026-08-08 | 9T; DIARY.md:3903 |
 | Do the nine gas-dominated disks that ask for a heavy stellar disk have published bars, warps or non-circular motions (search by name, first half)? | curve shape, data quality, inclination | the atomic-gas studies behind the SPARC curves and later ones, 16 papers checked at the source | MEASURED: the observers state doubt about the curve for 2 of 9 (a strong warp, UGC 8490; non-circular inner motions, NGC 2915), report a two-sided difference for 2 more, nothing for 3; no control was read and the cause of the demand is not shown | 2026-12-14 | PAPER4-SEED.md Part B Addendum 4, twelfth dated note; calcs/paper2_sec8_co.py; data/paper2_sec8_co.txt |
+| Do published dark-halo fits of the gas-dominated disks that take a heavy disk still take one? | gas, mass-to-light, halo, curve shape | first half, 9 gas-dominated disks of 66 to 163 km/s; Li et al. 2020 (12 halo fits) and Li et al. 2018 (acceleration relation), published tables | MEASURED: a halo takes the demand over by its line (0 of 9 above 1.0 under NFW with cosmological priors; the disks stay at the centre of a 0.1 dex prior, so close to given); the nine are fitted better than the other band disks in the halo fits (1.05 against 2.94) and worse in the 2018 fits (4.02 against 2.49), not one scale; three of the nine poor in every halo fit | 2026-12-14 | OBJECT-TABLE.md dated additions of 2026-12-14 (plan, outcome); calcs/object_halo_read.py; data/object_halo_read.txt |
 
-## MASS-TO-LIGHT (17)
+## MASS-TO-LIGHT (18)
 
 | idea | property | data | verdict | date | where |
 |---|---|---|---|---|---|
@@ -335,6 +338,7 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | Is the demand for heavy disks in gas-dominated galaxies already in the published record? | mass-to-light, gas, curve shape | published fits of single galaxies | HOLDS: known elsewhere; the table of Li et al. 2018 (arXiv:1803.00022; our function, prior 0.5 with 0.1 dex) gives 0.86 to 2.49 for eight of the nine heavy first-half disks and 0.19, 0.21 for DDO154, NGC3109, undiscussed; Swaters et al. 2010 (curve too low inside, too high outside), Sanders 1996 (NGC 2915) | 2026-12-13 | PAPER4-SEED.md eleventh note, first part |
 | Is the sign reversal of the leading coefficient in gas-dominated galaxies (paper 2, section 8) an established result? | gas, mass-to-light, curve shape | SPARC 38 gas-dominated, 111 disk-dominated; fits with the disk factor bounded, lifted, held, and one per galaxy | CORRECTED: no; the fit lay at the ceiling (2.5) of the disk factor; a clearly negative coefficient only with disks 2.5 to 3.5 times the catalogue (-0.84, bootstrap -1.20 to -0.33), -0.05 at the catalogue value, -0.54 / -0.27 with a factor per galaxy (0.1 / 0.3 dex); paper 2 draft 0.15, correction 26 | 2026-12-14 | papers/paper2_rar_coefficients.md sec. 8; calcs/seed_bands.py, calcs/seed_bands2.py, calcs/paper2_sec8_rederive.py |
 | Is the disk factor of the full-sample fit (149 galaxies) of the section-8 engine at a bound, as the gas-dominated one was? | mass-to-light, data quality | SPARC 149, the section-8 engine, bound at 2.5 and at 10 | MEASURED: interior, 1.14 with a0 free and 1.19 with a0 held, the same at both bounds (c1 +0.48 / +0.42); the disk-dominated fit 1.04 | 2026-12-14 | calcs/paper2_sec8_full.py; data/paper2_sec8_full.txt |
+| Is a demand for heavy disks in gas-rich dwarfs already in print? (Swaters et al. 2011 maximum-disk fits; Swaters, Sanders and McGaugh 2010 fits of MOND) | mass-to-light, curve shape, literature | arXiv:1101.3120, arXiv:1005.5456; values for first-half names only | MEASURED: read; related, not the same demand: maximum-disk R-band ratios up to about 15, the highest called unlikely for stars, unseen matter laid out like the stars (cold molecular gas) named as a possible explanation; the high ratios are not confined to the galaxies that ask here; MUST-CITE if section 8 of paper 2 is edited again | 2026-12-14 | OBJECT-TABLE.md dated additions of 2026-12-14 (plan, outcome); section M |
 
 ## DISTANCE-INCLINATION (15)
 
@@ -356,7 +360,7 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | Does the disk factor the gas-dominated class asks for differ between flow and measured distances? | distance, mass-to-light, gas, rotation speed | SPARC gas-dominated: 22 flow, 16 measured | UNDECIDED: 3.98 (every draw above 1.5) against 1.65 (draws 0.57 to 9.72); share 0.357, not by the mark; tangled with speed (middle half 15 flow of 19, slow half 7) | 2026-12-13 | PAPER4-SEED.md tenth note; data/seed_dist.txt |
 | Does the kind of distance matter inside the gas-dominated middle band (the lean toward flow distances of the tenth note)? | distance, expansion rate, rotation speed | SPARC, first half of the object table (10 gas-dominated disks of 66-163 km/s) | MEASURED: no; the three disks whose distances do not come from the flow model ask as the six with flow distances; the lean is the speed band (7 of 11 flow-distance disks in the middle band, 3 of 9 others) | 2026-12-13 | OBJECT-TABLE.md dated additions; data/object_own.txt part III |
 
-## DATA-QUALITY (43)
+## DATA-QUALITY (44)
 
 | idea | property | data | verdict | date | where |
 |---|---|---|---|---|---|
@@ -403,6 +407,7 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | Does a quality flag explain the tension? | data quality | SPARC | DO NOT REDO: dead hypothesis (9B) | 2026-08-06 | 9B; DIARY.md:4323 |
 | Do SPARC galaxies with the lower quality flag sit below the equation? | data quality | SPARC disks, first half of the object table | OPEN: rank correlation -0.34, p 0.003 among 116 looks; a measurement effect is likely | 2026-12-12 | data/object_table.txt look 22 |
 | Would the gas-dominated disks of 66 to 163 km/s in the first half still ask for a heavy stellar disk if their curves had only the locked half's median five points and reach? | data quality, gas, mass-to-light, rotation speed | SPARC, the 10 first-half gas-dominated disks of the band, curves thinned (2,000 draws) | UNDECIDED: with five points 0.58 (inside 5.5 scale lengths) and 0.77 (whole curve) of the thinned curves still ask, the line wanted 0.60 in both; depth and reach lower the count from nine of ten to six or eight of ten, not near one of nine | 2026-12-14 | OBJECT-TABLE.md (dated addition of 2026-12-14 and its outcome); calcs/object_thin.py; data/object_thin.txt |
+| Do published kinematic remarks (warp, asymmetry, doubt about the curve) single out the disks that take a heavy disk? Graded by a reader not told which ask | kinematics, warp, asymmetry, curve shape | first half, 41 disks of 66 to 163 km/s; Swaters et al. 2009 notes, Verheijen and Sancisi 2001 Table 6 marks | FAILS: by its line the remarks do not single the askers out, weakly (4 of 6 askers against 12 of 14 others), but the line had no room to read otherwise and the second source grades nearly every galaxy alike; on the notes of the first source alone 2 of 3 against 3 of 5, too few; DO NOT REDO with these two sources; no candidate on published kinematic remarks for the locked half (names of locked galaxies were seen) | 2026-12-14 | OBJECT-TABLE.md dated additions of 2026-12-14 (plan, outcome); calcs/object_kin_read.py; data/object_kin_grades.csv |
 
 ## SELECTION (16)
 

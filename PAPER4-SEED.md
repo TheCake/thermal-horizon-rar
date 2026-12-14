@@ -2588,3 +2588,61 @@ other than the ten (a table of CO limits; remarks on single galaxies in
 the 2009 and 2010 papers of the late-type dwarfs; photometric notes of
 the Ursa Major papers). None is used, and none is a measure of this
 program. Moves no credence; edits nothing in the papers by itself.
+
+Thirteenth dated note to Addendum 4 (2026-12-14, 11:16 UTC by the clock;
+moves no credence; no paper is edited). What the twelfth note left open
+was looked up the same day under lines set beforehand. The plans, the
+numbers and the weaknesses are in OBJECT-TABLE.md (dated additions of
+2026-12-14); only the result is carried here, and it concerns the nine
+gas-dominated disks of the first half that ask, not the class.
+
+The twelfth note listed what observers remark about the kinematics of
+the nine and said that no comparison group had been read. One has now
+been read, by a reader who was not told which galaxies ask, in two
+papers (Swaters et al. 2009; Verheijen and Sancisi 2001). Of the disks
+of the band that ask and have a remark, 4 of 6 carry one of asymmetry or
+doubt (3 of 5 among the nine); of the others, 12 of 14. The reading
+gives no sign that such remarks single the askers out. It is too thin to
+exclude it: for one of the two papers it rests on marks in a table that
+grade nearly every galaxy alike, and the line set for it could not have
+read otherwise.
+
+The twelfth note left open gas that CO does not trace. Gas that formed
+stars at the rate molecular gas does in nearby disks (a depletion time
+of 2 Gyr; Bigiel et al. 2008, Leroy et al. 2008) would, for the six of
+the nine with a measured rate, amount to between 1/84 and 1/7.7 of the
+extra disk mass. The line set for this count asked for a tenth or less
+in five of the six and found it in four: undecided by the line, and in
+none of the six near enough for such gas to be the mass. The extra mass
+is 0.34 to 3.4 times all the atomic gas with its helium.
+
+Two things are new. First, in the published halo fits of the same
+galaxies (Li et al. 2020) the disks of the nine stay at the centre of
+their prior, none above 1.0 under the NFW profile with cosmological
+priors, with a median reduced chi-squared of 1.05 (four of the nine
+above 2), where the published fits of the acceleration relation (Li et
+al. 2018) take disks above 1.0 for five of the nine with a median of
+4.02. The two numbers are not on one scale and a halo has two or three
+more free numbers for each galaxy: a point for the halo in published
+fits, not a proof. Second, at the catalogue's weights the nine hold in
+the median the mass for their speed that the band disks that do not ask
+hold (+0.06 dex; their spread is 0.20 dex), and with the heavy disks
+they would lie 0.22 dex above them (0.12 dex above V^4 / (G a0)). By the
+line set beforehand this reads as a shape and not mass; the margin is
+smaller than the spread (the line holds in 0.61 of resamplings), and the
+count is of total mass against one speed. If it holds, mass added to the
+disk would under a law of this family have to come with a nearer
+distance or a lower inclination.
+
+A related result is older. Swaters et al. 2011 showed that the inner
+curves of late-type dwarfs can be had from the starlight scaled up in
+maximum-disk fits, with R-band mass-to-light ratios up to about 15, of
+which they called the highest unlikely for stars, and they named unseen
+matter laid out like the stars, such as cold molecular gas, as a
+possible explanation. It is not the same demand: the high ratios there
+are not confined to the galaxies that ask here. For the question of this
+essay the outcome marks a limit of what was read and no door: for these
+nine a one-function law does not give the curve from the catalogued
+matter (with the standard function for all nine, with ours for eight),
+the published halo fits with their added freedom fit six of the nine
+well and three poorly, and the cause stays unknown.

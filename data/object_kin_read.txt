@@ -1,0 +1,38 @@
+object_kin_read.py: do the published kinematic remarks single out the disks that take a heavy disk? (OBJECT-TABLE.md, addition of 2026-12-14, section K)
+first half only; the band 66.2 < V <= 163 km/s: 12 ask (9 gas-dominated, 3 star-dominated), 29 do not. Grades by a reader not told which ask.
+
+the 41 names with a note or remark in either source:
+    name       gas-dominated asks remark in  grade
+    NGC3917    0             0    V          B
+    NGC3949    0             0    V          B
+    NGC3972    0             0    V          B
+    NGC4010    0             0    V          A
+    NGC4051    0             0    V          B?
+    NGC4085    0             0    V          B
+    NGC4138    0             0    V          A
+    NGC4183    0             1    V          B
+    UGC00731   1             1    S          B
+    UGC04278   0             0    S          A
+    UGC05721   0             0    S          A
+    UGC05986   0             0    S          B
+    UGC06446   1             1    V          0
+    UGC06667   1             1    V          B
+    UGC06818   0             0    V          B
+    UGC06923   0             0    V          B
+    UGC07399   0             0    S          0?
+    UGC08490   1             1    S          A
+    UGC11557   0             0    S          0
+    UGC12732   1             1    S          0?
+
+askers with a note 6 of 12, graded A or B 4 (A 1); others with a note 14 of 29, graded A or B 12 (A 4)
+THE LINE (fewer than 4 askers or 8 others with a note: too few; difference of the shares >= 0.40: single out; <= 0.15: do not; between: undecided):
+    shares 0.67 and 0.86, difference -0.19: THE REMARKS DO NOT SINGLE THE ASKERS OUT
+    grade A alone: 1 of 6 and 4 of 14
+
+beside, not the line:
+    the room the line had: with the others at 12 of 14, all 6 askers graded A or B would give a difference of +0.143
+    remarks of Swaters et al. 2009 alone: askers 2 of 3 graded A or B, others 3 of 5; too few to say
+    marks and remarks of Verheijen and Sancisi 2001 alone: askers 2 of 3 graded A or B, others 9 of 9; too few to say
+    every grade with a question mark raised by one step (a "none?" counted as a note graded 0): askers 5 of 6, others 13 of 19; shares 0.83 and 0.68, difference +0.15: THE REMARKS DO NOT SINGLE THE ASKERS OUT
+    the nine gas-dominated askers alone: 5 with a note, 3 graded A or B, 1 graded A; without a note: NGC0289, NGC2915, UGC00128, UGC05716
+    grades with a question mark: NGC0247 none?, NGC0300 none?, NGC2403 none?, NGC3198 none?, NGC4051 B?, NGC5585 none?, UGC07399 0?, UGC12732 0?

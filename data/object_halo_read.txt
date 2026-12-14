@@ -1,0 +1,128 @@
+object_halo_read.py: published halo fits of first-half SPARC disks, read for the disk mass-to-light ratio they take
+sources: Li et al. 2020 (ApJS 247, 31), VizieR J/ApJS/247/31/table1, and Li et al. 2018 (A&A 615, A3), the table of its appendix;
+         beside them the copies of both on the SPARC site (cross-check only). Nothing is fitted here.
+  SHA-256 VizieR table1                      2de68fcd6461d1d1be32b37b1d115a2e32184b4e8c9f81f7b8fb5c7340c4acbb
+  SHA-256 2018 Table.tex                     68c50a25734e62430aacc215e839b264f2327cad438e3957027982af459cbf61
+  SHA-256 site parameter_RAR.mrt             b58691f2a36927c7e245e75248a63955e0d3031c6f6eede6d83f5d2b90585965
+  SHA-256 site parameter_pISO.mrt            3dfaa350cd4e9640e09974cf6ece81b05644059eee1b97fae3bd72b8d072a028
+  SHA-256 site parameter_Burkert.mrt         a9b2c3f53691c1c7cf055c9caaab5ac008de430d3e77ac7b2c8fb692b1d9a9f2
+  SHA-256 site parameter_NFW_Flat.mrt        c6701ea2064d435beb22b0d7958eddfda7a88c1291f5a2c7d407106395161178
+  SHA-256 site parameter_NFW_LCDM.mrt        682335a9666d6e67651cc34897fd8968de8849ddd12703a378127bc5f0438abd
+  SHA-256 site parameter_Einasto_Flat.mrt    9a94b9696164ffe3367fe33f6fc807163ffbc15def8d35314ca2c7aee9e254a5
+  SHA-256 site parameter_Einasto_LCDM.mrt    a53a63b81fb18ea3382635480e8e6f59e1ce3ed2a7e09827bc6cf05cd36e704e
+  SHA-256 site parameter_DC14_Flat.mrt       bb7161a6a290cc14e7243d298fcb49af62f2b89dd6de6c573a4f438b275b9685
+  SHA-256 site parameter_DC14_LCDM.mrt       84dbf161187a13a10c21619311052e2b6c448b2c85fb856e5c9668c7f90aa2e0
+  SHA-256 site parameter_coreNFW_Flat.mrt    5b1d6875179baf5327f743c6361efce42147c067836f82fed87ef08690a892c5
+  SHA-256 site parameter_coreNFW_LCDM.mrt    87e06ccd8a759e4e0cad8cb53710b6b17cd47c17dddd6bf9a0619f5b6f61fba3
+  SHA-256 site parameter_Lucky13_Flat.mrt    dd7c22524eed4362de004187bca0d563e9cc6675875794d98fd16b98bd862cd9
+  SHA-256 site parameter_Lucky13_LCDM.mrt    7d030ab6a346a05f6b2fc96bb5a7f93414a9e7732a8ace1996c94d83181a779b
+THE LINE, fixed before any row was read: table J/ApJS/247/31/table1, fit NFW-LCDM, column Ydisk, above 1.0 (strictly).
+  k of the nine above: 2 or fewer = a halo takes the demand over; 6 or more = the demand stays; 3 to 5 = undecided.
+first half only. Band 66.2 < V <= 163 km/s: 41 first-half disks = 9 gas-dominated that ask (own factor 10**own0 > 2) + 3 star-dominated that ask + 29 that do not ask.
+rows kept (first-half disks, of 75): VizieR [75]; 2018 table 75; site RAR 75; site halo tables [75].
+
+Loader checks (not the line).
+  IC2574 against Table 1 as printed in the 2020 paper (arXiv v2): VizieR disk ratio agrees in 12 of 12 fits, reduced chi2 in 12 of 12;
+      site files: disk ratio 12 of 12, reduced chi2 10 of 12. 2018 table: disk ratio 0.07 against 0.07 stated in that paper's text.
+  VizieR against the site files, the 41 band disks in 12 fits (492 pairs of rows): disk ratio differs in 0, reduced chi2 in 81.
+      reduced chi2 differs, per fit: pISO-Flat 0; Burkert-Flat 0; NFW-Flat 0; NFW-LCDM 0; Einasto-Flat 40; Einasto-LCDM 41; DC14-Flat 0; DC14-LCDM 0; coreNFW-Flat 0; coreNFW-LCDM 0; Lucky13-Flat 0; Lucky13-LCDM 0.
+      the reduced chi2 of Einasto-Flat / Einasto-LCDM equals that of NFW-LCDM in 41 / 41 of the 41 band disks in VizieR, in 1 / 0 in the site files: the published table repeats one column of reduced chi2 in the two Einasto fits; for those two the site files are the ones to read.
+  2018 table against the site RAR file, band disks in both (41): disk ratio differs in 0, reduced chi2 in 36 (largest difference 0.005); tokens per row in the site RAR file: [10].
+  band names not found: RAR 2018 0; pISO-Flat 0; Burkert-Flat 0; NFW-Flat 0; NFW-LCDM 0; Einasto-Flat 0; Einasto-LCDM 0; DC14-Flat 0; DC14-LCDM 0; coreNFW-Flat 0; coreNFW-LCDM 0; Lucky13-Flat 0; Lucky13-LCDM 0; site RAR 0; site halo tables [0].
+
+The nine (gas-dominated, in the band, own factor above 2): the disk mass-to-light ratio at 3.6 micron of each published fit.
+  own = 0.5 x 10**own0 (our fit, no halo); RAR18 = Li et al. 2018; then the twelve fits of Li et al. 2020 (F = flat priors on the halo, L = LCDM priors).
+  name         own   RAR18 pISO-F Burk-F  NFW-F  NFW-L  Ein-F  Ein-L DC14-F DC14-L cNFW-F cNFW-L  L13-F  L13-L
+  NGC0289     1.29    0.92   0.45   0.56   0.48   0.53   0.49   0.46   0.44   0.49   0.49   0.55   0.51   0.57
+  NGC2915     2.75    0.32   0.41   0.42   0.40   0.44   0.43   0.40   0.41   0.48   0.41   0.44   0.42   0.44
+  UGC00128    3.29    2.49   0.57   0.33   0.45   0.53   0.48   0.54   0.64   0.63   1.53   1.47   0.40   0.43
+  UGC00731    3.97    2.39   0.50   0.49   0.51   0.55   0.51   0.52   0.54   0.47   0.51   0.47   0.49   0.43
+  UGC05716    1.48    1.41   0.50   0.72   0.45   0.45   0.52   0.45   0.58   0.69   0.57   0.62   0.54   0.53
+  UGC06446    1.97    1.04   0.50   0.51   0.51   0.51   0.49   0.47   0.53   0.66   0.51   0.80   0.51   0.49
+  UGC06667    3.03    1.00   0.51   0.50   0.50   0.64   0.50   0.53   0.49   0.56   0.51   0.54   0.50   0.51
+  UGC08490    1.42    0.86   0.51   0.81   0.50   0.48   0.48   0.49   0.60   0.96   0.91   1.16   0.53   1.24
+  UGC12732    1.49    1.07   0.48   0.54   0.52   0.50   0.51   0.51   0.53   0.59   0.57   0.59   0.50   0.53
+The nine: the reduced chi-squared of the same fits (the 2018 one is on accelerations, the 2020 ones on velocities).
+  name               RAR18 pISO-F Burk-F  NFW-F  NFW-L  Ein-F  Ein-L DC14-F DC14-L cNFW-F cNFW-L  L13-F  L13-L
+  NGC0289             2.13   1.97   2.06   1.95   2.06   2.06   2.06   1.98   2.14   1.95   2.05   1.97   2.04
+  NGC2915             4.02   0.71   0.56   0.97   1.05   1.05   1.05   0.52   0.75   0.69   0.77   0.67   0.86
+  UGC00128            6.25   3.56   9.26   3.57   3.71   3.71   3.71   3.90   3.95   6.00   6.62   4.73   5.08
+  UGC00731            6.42   0.22   0.56   0.45   0.54   0.54   0.54   0.31   0.63   0.42   0.81   0.17   0.41
+  UGC05716            5.66   3.07   2.35   2.49   2.49   2.49   2.49   2.12   2.48   2.32   2.96   2.50   2.88
+  UGC06446            1.00   0.22   0.51   0.27   0.36   0.36   0.36   0.28   0.59   0.53   1.38   0.27   0.91
+  UGC06667            5.36   0.39   0.17   2.28   3.46   3.46   3.46   0.22   0.52   0.26   3.44   0.48   0.52
+  UGC08490            0.34   0.21   0.42   0.13   0.29   0.29   0.29   0.15   0.29   0.24   0.49   0.24   0.74
+  UGC12732            0.50   0.24   0.44   0.24   0.26   0.26   0.26   0.20   0.34   0.24   0.68   0.28   0.68
+The nine: the reduced chi-squared in the copies of the SPARC site (the file of the RAR fits, then the twelve halo files).
+  name               RAR18 pISO-F Burk-F  NFW-F  NFW-L  Ein-F  Ein-L DC14-F DC14-L cNFW-F cNFW-L  L13-F  L13-L
+  NGC0289             2.13   1.97   2.06   1.95   2.06   2.03   2.19   1.98   2.14   1.95   2.05   1.97   2.04
+  NGC2915             4.02   0.71   0.56   0.97   1.05   0.71   0.94   0.52   0.75   0.69   0.77   0.67   0.86
+  UGC00128            6.25   3.56   9.26   3.57   3.71   3.81   3.86   3.90   3.95   6.00   6.62   4.73   5.08
+  UGC00731            6.41   0.22   0.56   0.45   0.54   0.13   0.26   0.31   0.63   0.42   0.81   0.17   0.41
+  UGC05716            5.66   3.07   2.35   2.49   2.49   2.54   3.04   2.12   2.48   2.32   2.96   2.50   2.88
+  UGC06446            1.00   0.22   0.51   0.27   0.36   0.25   0.31   0.28   0.59   0.53   1.38   0.27   0.91
+  UGC06667            5.36   0.39   0.17   2.28   3.46   0.15   1.54   0.22   0.52   0.26   3.44   0.48   0.52
+  UGC08490            0.34   0.21   0.42   0.13   0.29   0.12   0.36   0.15   0.29   0.24   0.49   0.24   0.74
+  UGC12732            0.50   0.24   0.44   0.24   0.26   0.21   0.36   0.20   0.34   0.24   0.68   0.28   0.68
+
+THE LINE: under NFW-LCDM of J/ApJS/247/31/table1, k = 0 of the nine have a disk ratio above 1.0 (exactly at 1.0: 0). Reading by the line: A HALO TAKES THE DEMAND OVER.
+  the same count in the site copy of that fit: 0 of 9.
+
+Without a line: disks above 1.0 and the median disk ratio, per published fit (no names). "a/b med" = a above of b found, median.
+  fit           the nine         the 3 that ask   the 29 that do not
+  RAR 2018      5/9  1.04       1/3  0.81       0/29 0.44      
+  pISO-Flat     0/9  0.50       0/3  0.51       0/29 0.51      
+  Burkert-Flat  0/9  0.51       0/3  0.49       2/29 0.51      
+  NFW-Flat      0/9  0.50       0/3  0.51       0/29 0.48      
+  NFW-LCDM      0/9  0.51       0/3  0.53       0/29 0.48         <- the line
+  Einasto-Flat  0/9  0.49       0/3  0.50       0/29 0.49      
+  Einasto-LCDM  0/9  0.49       0/3  0.50       0/29 0.48      
+  DC14-Flat     0/9  0.53       0/3  0.49       0/29 0.50      
+  DC14-LCDM     0/9  0.59       0/3  0.63       1/29 0.53      
+  coreNFW-Flat  1/9  0.51       0/3  0.50       1/29 0.50      
+  coreNFW-LCDM  2/9  0.59       1/3  0.99       1/29 0.57      
+  Lucky13-Flat  0/9  0.50       0/3  0.48       0/29 0.51      
+  Lucky13-LCDM  1/9  0.51       2/3  1.23       1/29 0.56      
+  site copies, the nine only: RAR 5/9; pISO-Flat 0/9; Burkert-Flat 0/9; NFW-Flat 0/9; NFW-LCDM 0/9; Einasto-Flat 0/9; Einasto-LCDM 0/9; DC14-Flat 0/9; DC14-LCDM 0/9; coreNFW-Flat 1/9; coreNFW-LCDM 2/9; Lucky13-Flat 0/9; Lucky13-LCDM 1/9
+
+Without a line: median reduced chi-squared per published fit (a blank in the table counts as infinite; no names).
+  fit           the nine   the 3 that ask   the 29 that do not
+  RAR 2018      4.02       1.13             2.49               blanks: 0
+  pISO-Flat     0.39       0.19             1.58               blanks: 0
+  Burkert-Flat  0.56       0.44             1.31               blanks: 0
+  NFW-Flat      0.97       0.28             2.03               blanks: 0
+  NFW-LCDM      1.05       0.33             2.94               blanks: 0
+  Einasto-Flat  1.05       0.33             2.94               blanks: 0
+  Einasto-LCDM  1.05       0.33             2.94               blanks: 0
+  DC14-Flat     0.31       0.20             1.53               blanks: 0
+  DC14-LCDM     0.63       0.33             2.33               blanks: 0
+  coreNFW-Flat  0.53       0.49             1.58               blanks: 0
+  coreNFW-LCDM  1.38       1.38             2.27               blanks: 0
+  Lucky13-Flat  0.48       0.22             1.56               blanks: 0
+  Lucky13-LCDM  0.86       0.57             2.32               blanks: 0
+The same medians from the copies of the SPARC site (see the loader checks for where the copies differ from the published tables).
+  RAR 2018      4.02       1.13             2.49               blanks: 0
+  pISO-Flat     0.39       0.19             1.58               blanks: 0
+  Burkert-Flat  0.56       0.44             1.31               blanks: 0
+  NFW-Flat      0.97       0.28             2.03               blanks: 0
+  NFW-LCDM      1.05       0.33             2.94               blanks: 0
+  Einasto-Flat  0.25       0.20             1.56               blanks: 0
+  Einasto-LCDM  0.94       0.33             2.06               blanks: 0
+  DC14-Flat     0.31       0.20             1.53               blanks: 0
+  DC14-LCDM     0.63       0.33             2.33               blanks: 0
+  coreNFW-Flat  0.53       0.49             1.58               blanks: 0
+  coreNFW-LCDM  1.38       1.38             2.27               blanks: 0
+  Lucky13-Flat  0.48       0.22             1.56               blanks: 0
+  Lucky13-LCDM  0.86       0.57             2.32               blanks: 0
+
+Beside, not in the plan: these fits move the distance and the inclination too. The nine under NFW-LCDM and in the 2018 fits:
+  fitted distance over the object table's, and fitted inclination minus the object table's (degrees).
+  NGC0289    NFW-LCDM: D ratio 1.04, inclination +2.1; 2018: D ratio 0.71, inclination -3.1
+  NGC2915    NFW-LCDM: D ratio 1.01, inclination +2.4; 2018: D ratio 1.15, inclination +14.3
+  UGC00128   NFW-LCDM: D ratio 0.97, inclination +4.7; 2018: D ratio 0.90, inclination -16.3
+  UGC00731   NFW-LCDM: D ratio 1.09, inclination +0.4; 2018: D ratio 0.76, inclination -0.4
+  UGC05716   NFW-LCDM: D ratio 1.03, inclination +2.7; 2018: D ratio 0.87, inclination -5.4
+  UGC06446   NFW-LCDM: D ratio 1.13, inclination -0.1; 2018: D ratio 0.97, inclination -0.1
+  UGC06667   NFW-LCDM: D ratio 1.14, inclination +0.0; 2018: D ratio 1.32, inclination +0.0
+  UGC08490   NFW-LCDM: D ratio 1.09, inclination -2.9; 2018: D ratio 1.03, inclination +0.7
+  UGC12732   NFW-LCDM: D ratio 1.02, inclination +4.2; 2018: D ratio 0.86, inclination -2.2
