@@ -9,7 +9,7 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-14 13:02 UTC = 14:02 CET)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-14 23:44 UTC = 00:44 CET)
 
 - Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8),
   §9B (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions (a3d2a43, 1a235e7).
@@ -17,23 +17,23 @@ are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
   DESCRIPTIVE READ (14,070 pairs): **no letter; 35 and 8 do not move.** On these pairs the signed
   plan is spent: 35 moves only by a NEW test on unread pairs (own registration + dated amendment
   of §9A; PREREG L534-537), 8 only by Test 5 or P10. A larger sample needs the author's explicit YES.
-- **DR4 ROAD (author 12-14: "seriously consider moving closer to DR4"): private/t3_prep/
-  dr4_road_1214.md, questions at L166-175.** Counts (8caf881): 27,026 unread pairs inside 200 pc
-  would pass the precision cut on DR4-size errors (1.9x; as well measured as Paper 1's were in
-  EDR3), 48,109 more to 600 pc. REACH FORECAST on mocks at 2/4/8x pairs (plan 6f7e774 in
-  calcs/dr4_t3_spec_D.md; switch T3_MOCKMULT; started 13:00 UTC, 1.7 h CPU): outputs
-  data/dr4_t3_read_gates*_mocks_x*.txt; ITS OUTCOME ADDITION IS OWED.
-- **PAPER 1 (author: fix): inventory private/t3_prep/paper1_corr_facts_1214.md: 96 sites depend on
-  the pair velocities, 51 without a corrected value; 84 scripts carry their own loader copy; 41
-  sites redo without GPU, the rest 4-10 GPU-h. The ratio 1.078 (now 1.060) is printed; "13 -> 5"
-  is NOT in the paper (its census of nine and two pairs was never recounted). ASKED: one
-  recomputed edition or a notice now. Nothing edited.** Paper 2 = draft 0.15 (6782c8e). RULE
-  12-14: papers are edited on findings only (HELD LIST in STATE.md).
-- THE NINE (first half; OBJECT-TABLE.md additions and PAPER4-SEED.md notes 12 to 14): the heavy
-  disks may be a stand-in for an inner excess (+0.18 dex inner, outer within 0.02, against
-  speed-matched disks; 0.54 of resamplings; partly selection); published halo fits do not take
-  them; star-forming gas short 7.7-84x; no thickness measure. CAUSE UNKNOWN. No credence moves.
-- **IDEA-INDEX.md** (689 rows): grep before any new test; one row per verdict (calcs/index_add.py).
+- **PAPER 1 = DRAFT 0.22, CORRECTION 27, the recomputed edition (ef2645b; stage 4QE in 35005cd, 05cfe1c).**
+  Axis turn removed (T3_ROT=1): ratio 1.060 (1.038-1.082) against 1.010-1.020 modeled; census 8 and
+  2, P 0.061-0.073, fragile; full sample 0.57 / 0.77 (older rule 0.42 / 0.62, no class). THE LIMIT
+  STANDS: clean strata 0.00-0.01, amplitude 0.5 excluded by 12-31 (4.5-18 converted). FOUND 12-14:
+  the stratified fits had the ceiling term 1.4142 (refit with 2.0, tag c20); the injection fits of
+  10-11 still have it (not repeated, about 2 GPU-h; disclosed). The depth term is larger than the
+  removed term at census separations (stated). HELD: naturalness pass and the LaTeX copy (before
+  any Zenodo / journal version), Zenodo for the cell tables, two more older-rule realizations (3.5
+  GPU-h). Paper 2 = draft 0.16. RULE: papers are edited on findings only (HELD LIST in STATE.md).
+- **DR4 ROAD: private/t3_prep/dr4_road_1214.md (questions L166-175).** 27,026 unread pairs inside
+  200 pc would pass on DR4-size errors (8caf881). REACH FORECAST (364ff11): across the companion
+  ladder no letter at 2, 4 or 8 times the pairs. THE AUTHOR'S CALLS, all open: a new sample (explicit
+  yes), the ladder rule or measuring the companion share first, the full-sample DR4 fits (42-60+ GPU-h).
+- THE NINE (first half; OBJECT-TABLE.md additions, PAPER4-SEED.md notes 12 to 14): heavy disks may
+  stand in for an inner excess (+0.18 dex inner, outer within 0.02; 0.54 of resamplings; partly
+  selection); halo fits do not take them. CAUSE UNKNOWN. No credence moves.
+- **IDEA-INDEX.md** (693 rows): grep before any new test; one row per verdict (calcs/index_add.py).
 - **THE OBJECT TABLE**: 149 disks + 93 dwarfs halved by SHA-256 of the name; **2 of 6 locked tests
   spent; never rerun object_locked.py except with `check`**. State: private/t3_prep/STATE.md.
 
@@ -75,7 +75,7 @@ are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 | the DR3-to-DR4 match trap | `match-table trap` | CLAUDE-HISTORY.md, DR4-T0-READING.md |
 | how to run the emulator blocks in WSL | `wsl.exe` | CLAUDE-HISTORY.md |
 | quote checkers for the two records | `qcheck` / `dr4_quote_check` | CLAUDE-HISTORY.md |
-| gate suites to run after a paper edit | `ALL TEN suites` | CLAUDE-HISTORY.md |
+| gate suites to run after a paper edit | `ALL TEN suites` | CLAUDE-HISTORY.md (an eleventh since 2026-12-14: data/corr27_gates.py) |
 | line-ending and encoding traps | `Line endings` | CLAUDE-HISTORY.md |
 | Zenodo deposit by API | `Zenodo by API` | CLAUDE-HISTORY.md |
 | outside reads (Grok, Gemini) | `Outside reads` | CLAUDE-HISTORY.md |
@@ -154,9 +154,9 @@ are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 - [LEDGER.csv](LEDGER.csv) + [LEDGER.md](LEDGER.md): every headline number with script, output, status;
   `py calcs/stage6q_worldtable.py` = the six-gate audit. [PREDICTIONS.md](PREDICTIONS.md): the signed
   prediction ledger (append-only annotations). [TODO.md](TODO.md): the long-form queue (items 27–32 live).
-- Papers: papers/paper1_wide_binaries.md (0.21), paper2_rar_coefficients.md (0.14), paper3_mechanism.md
+- Papers: papers/paper1_wide_binaries.md (0.22), paper2_rar_coefficients.md (0.16), paper3_mechanism.md
   (not for circulation), paperF_hubble_meter.md (0.5); style contract papers/STYLE.md; the frozen
-  internal record PAPER.md (body frozen at v4.0, ERRATA block E1–E5 at the top).
+  internal record PAPER.md (body frozen at v4.0, ERRATA block E1–E9 at the top).
 - DR4: DR4.md (the day-one plan v2 + §9A, the credence map signed 2026-12-02 in 84f9de6);
   DR4-T0-READING.md (what the release documentation says about companions, read 12-02 before
   any query; inputs calcs/dr4_t0_{window,sample,signal,reading_manifest}.py);

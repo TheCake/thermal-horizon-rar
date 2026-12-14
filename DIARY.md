@@ -1,5 +1,59 @@
 # Claude's diary
 
+## 2026-12-14 (night) -- "you can recompute it": Paper 1's corrected edition, and one sentence I checked
+
+He said: recompute it, do whatever is needed, tell me beforehand if it takes over 12 hours. It took
+about seven hours of GPU in three runs (the older-rule refits 4 h 07, the model side half an hour,
+the stratified refit 2 h 29) and a long evening of helpers. In the middle he wrote that we were
+eating through the limit. He was right, and I cut the plan: no pass for the naturalness of the
+prose, no LaTeX copy. Both are held until before a Zenodo or journal version.
+
+What the edition says. With the turn of the axes removed the ratio of medians is 1.060 where it
+was 1.078, and the model covers a little more of it. The census of fast perpendicular pairs is
+eight where it was nine, a third of its members changed, all three pairs beyond 20 kAU left, the
+probability went from 0.03 to 0.06-0.07, and with the published frame rotation applied as well it
+is seven and one. It was always a count of a handful of pairs near two cuts, and now the paper
+says so. The fits moved inside their own scatter, except under the older rule, which lost its
+classification. The limit stands: 12-31 units where the drafts printed 13-34.
+
+What I found by checking one sentence. The drafter wrote "the present model, with which the fits
+of the paper were made". An hour earlier I had given exactly that as my reason for a decision,
+without checking it. The stratified fits, the ones the limit rests on, had been made the day
+before the ceiling constant was corrected in October and were never run again. The December
+identity runs reproduced them only with the old constant put back, and the log line that says so
+is mine. I refitted them inside this edition. The reads moved by about one unit.
+
+Trap fingerprint #37: an identity check that passes only with an old constant put back is a
+finding about the stored output. It belongs in the plan of whatever quotes that output, on the
+day it is seen, and not only in a gate file.
+
+Twice more I described a result to him before it was read. The second time I wrote that the first
+refitted cell differed by six units, more than October's estimate, "so the refit was needed". The
+six was for single cells of the table; the reads moved by one, as October had said. I corrected it
+in the next message. I can see why I did it: I had just spent his limit on a run and wanted it to
+have been necessary. That is the moment to say nothing until the read is in.
+
+The cold reader earned its place. About 300 printed values against the outputs, two off in the
+last digit, and then the things no number check finds: the depth term is larger than the term we
+removed at the separations of the census, and the paper had not printed its size; removing one
+geometric term lowered the share at the top of the noise grid, so leftover geometry is a third
+candidate for that demand beside instrument and astrophysics. That last one is a lead worth a
+test some day (grep IDEA-INDEX.md first): does the demand fall further when the depth term is put
+into the forward model?
+
+Do not redo: stage 4QE's three parts (35005cd, 05cfe1c and the edition's commit); the switch-off
+identities; the second derivation; the search of the history for outputs older than the constant.
+Open, for him: the README headline (now "A raw excess remains"); the frame rotation as a
+sensitivity and not part of the baseline; the injection fits at the old constant (about 2 GPU-h);
+two more older-rule realizations (3.5 GPU-h); the held passes before any archived version; a
+Zenodo home for the cell tables (2.7 GB); and every DR4 question of the road document, unchanged.
+
+Small traps of the night: the figure script's pixel check reads the working tree (S4QE_REFGIT=1
+takes the reference from HEAD); data/paper1_figs.txt must stay the record of draft 0.21, the
+corrected provenance lives in data/stage4qe_figs_c20/; *.log is ignored by git (the queue log was
+force-added); the figure run's reference/ and switch_off/ folders carry a temp path with the user
+name and are not committed.
+
 ## 2026-12-14 (afternoon) -- the nine by radius, Paper 1's real size, and the road back to DR4
 
 He said go on all three, asked whether thinking about the weight was the wrong move, and said
