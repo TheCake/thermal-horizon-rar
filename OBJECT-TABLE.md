@@ -846,3 +846,76 @@ fainter disk, and fewer curves of the best quality flag). The statement for the
 class stays the tenth outcome's 10 of 19; the first half's nine of ten is not
 carried over to the class by saying that the others lacked the data. No candidate is
 committed; no locked test is spent, four of six remain; moves no credence.
+
+2026-12-14, three readings and one count on the first half, written before any of them
+is made (clock 10:30 UTC; committed alone and pushed first). The author's go: "Other
+than that, let's continue", to the open items of the morning's report (a comparison
+read of the kinematic remarks; halo fits of the nine).
+
+The question. Nine of the ten gas-dominated disks of 66 to 163 km/s in the first half
+take more than twice the catalogue's disk, and 3 of the 31 star-dominated disks of
+that band do. The cause is unknown. Four things are looked up. In each, only galaxies
+of the first half are read, by name, through a filter applied in code before anything
+is shown; a slip is reported.
+
+H. Does the demand stay when a dark halo is on offer? Li, Lelli, McGaugh and Schombert
+2020 (arXiv:2001.10538) fitted halo profiles to the SPARC curves with the disk's
+mass-to-light ratio free under a prior; Li et al. 2018 (arXiv:1803.00022) fitted the
+radial acceleration relation with a prior of the same kind, and for eight of the nine
+returned disks of 1.7 to 5 times the prior's centre. If the per-galaxy tables of the
+2020 paper can be obtained (if not, this reading is not made, and fits of our own
+would need their own plan): the disk's fitted mass-to-light ratio of each of the nine
+under the NFW profile with that paper's cosmological priors. Which table and column
+that is, and what prior the disk carries, is read from the paper and written into the
+script before any row of a galaxy is read. The line: k, the number of the nine whose
+disk under that fit is above 1.0 (twice the catalogue's 0.5, the count used so far).
+k of 2 or fewer: a halo takes the demand over. k of 6 or more: the demand stays even
+with a halo on offer. 3 to 5: undecided. Printed with it, without a line: the same
+count under every other profile of the tables; the 2018 paper's values for the same
+nine at the same threshold; the quality of each fit where the tables give one; and the
+same counts for the other 32 first-half disks of the band (the 3 star-dominated ones
+that ask shown apart from the 29 that do not). Forecast: takes
+over 0.70, undecided 0.20, stays 0.10. Script calcs/object_halo_read.py, output
+data/object_halo_read.txt.
+
+K. Do the kinematic remarks single out the galaxies that ask? The morning's reading
+had no comparison group. Sources: the two papers already read that carry a note on
+each galaxy of a sample, Swaters et al. 2009 (arXiv:0901.4222) and Verheijen and
+Sancisi 2001 (arXiv:astro-ph/0101404). Set: the 41 first-half disks of the band, both
+kinds. A fresh reader is given the 41 names in alphabetical order, is not told which
+of them ask, takes out the note of every name that has one and grades it by a rule
+fixed here. A: the authors state doubt about the rotation curve or about a quantity
+it rests on (the inclination, a strong warp, non-circular motion said to affect the
+curve). B: an asymmetry or a disturbance is reported (lopsided, the two sides differ,
+a bar, a mild warp, an interaction) with no stated doubt about the curve. 0: a note
+with neither. The grades are set beside the asking only afterwards. The line, read on
+the share graded A or B: if fewer than 4 of the 12 that ask or fewer than 8 of the 29
+that do not have a note, too few to say; otherwise the remarks single the askers out
+if their share is higher than the others' by 0.40 or more, do not if the difference
+is 0.15 or less, undecided between. Forecast: too few 0.30, do not single out 0.40,
+undecided 0.20, single out 0.10.
+
+S. Could gas that forms stars at the ordinary rate be the mass? For the gas-dominated
+askers with a star formation rate in the table (6 of the 9 have one; that count was
+looked at before this line was written, the values were not): the extra disk mass
+asked for, (factor - 1) x 0.5 x L[3.6] in the setting of the count (c1 = 0; c1 = 1/2
+beside it), over the molecular mass that would keep the galaxy's star formation going
+for the molecular depletion time of nearby disks, taken as 2 Gyr (Bigiel et al. 2008,
+arXiv:0810.2541, and Leroy et al. 2008, arXiv:0810.2556; the published values are
+checked and printed beside this one, which stays the line's whatever they are). Star
+formation rate: z0MGS (Leroy et al. 2019) as matched in calcs/object_match.py, scaled
+to the table's distance. The line: the ratio is 10 or more in at least 5 of the 6:
+such gas cannot be the mass; 3 or less in at least 5 of the 6: it could; otherwise
+undecided. Forecast: cannot 0.40, undecided 0.50, could 0.10. Script
+calcs/object_sf_read.py, output data/object_sf_read.txt.
+
+M. A reading with no line: what two papers that fitted galaxies of this kind say about
+heavy disks, Swaters, Sanders and McGaugh 2010 (arXiv:1005.5456; fits of MOND to dwarf
+and low-surface-brightness galaxies) and Swaters, Sancisi, van Albada and van der
+Hulst 2011 (arXiv:1101.3120; maximum-disk fits of late-type dwarfs). Values are taken
+for first-half names only.
+
+What is not done. Nothing of the locked half is computed or read; no locked test is
+spent and no candidate is committed, four of six remain. No paper is edited: the
+author, today, asks that the papers be edited when something is found and not after
+every check. Moves no credence. Compute: seconds.
