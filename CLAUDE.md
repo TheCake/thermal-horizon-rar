@@ -9,7 +9,7 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-14 23:44 UTC = 00:44 CET)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-15 05:50 UTC = 06:50 CET)
 
 - Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8),
   §9B (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions (a3d2a43, 1a235e7).
@@ -22,18 +22,20 @@ are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
   2, P 0.061-0.073, fragile; full sample 0.57 / 0.77 (older rule 0.42 / 0.62, no class). THE LIMIT
   STANDS: clean strata 0.00-0.01, amplitude 0.5 excluded by 12-31 (4.5-18 converted). FOUND 12-14:
   the stratified fits had the ceiling term 1.4142 (refit with 2.0, tag c20); the injection fits of
-  10-11 still have it (not repeated, about 2 GPU-h; disclosed). The depth term is larger than the
-  removed term at census separations (stated). HELD: naturalness pass and the LaTeX copy (before
-  any Zenodo / journal version), Zenodo for the cell tables, two more older-rule realizations (3.5
-  GPU-h). Paper 2 = draft 0.16. RULE: papers are edited on findings only (HELD LIST in STATE.md).
-- **DR4 ROAD: private/t3_prep/dr4_road_1214.md (questions L166-175).** 27,026 unread pairs inside
-  200 pc would pass on DR4-size errors (8caf881). REACH FORECAST (364ff11): across the companion
-  ladder no letter at 2, 4 or 8 times the pairs. THE AUTHOR'S CALLS, all open: a new sample (explicit
-  yes), the ladder rule or measuring the companion share first, the full-sample DR4 fits (42-60+ GPU-h).
+  10-11 still have it (not repeated; disclosed). OUTSIDE READS 12-15 (Grok, Gemini; texts under
+  private/t3_prep/ext_reads_1215/): geometry confirmed (the same three terms and signs); BOTH say
+  "upper limit" is over-worded (12-31 rests on the companion prior; 4.5-18 at the converted rate;
+  per-stratum bar not met), no synthetic test under the leakage curve, two realizations only,
+  RUWE strata against unfiltered companion templates, no equation for correction 27. OPEN IDEA:
+  the component perpendicular to the systemic motion is free of the depth term (index row, not
+  run). NOT EDITED YET (author's call). Paper 2 = draft 0.16. HELD LIST in STATE.md.
+- **DR4 ROAD: private/t3_prep/dr4_road_1214.md (questions L166-175).** 27,026 unread pairs would
+  pass on DR4-size errors (8caf881). REACH FORECAST (364ff11): across the companion ladder no letter
+  at 2, 4, 8x pairs; with the fraction known, in reach at 2x. ASKED 12-15, OPEN: new sample (explicit
+  yes), amendment replacing the ladder by a measured fraction, full-sample DR4 fits (42-60+ GPU-h).
 - THE NINE (first half; OBJECT-TABLE.md additions, PAPER4-SEED.md notes 12 to 14): heavy disks may
-  stand in for an inner excess (+0.18 dex inner, outer within 0.02; 0.54 of resamplings; partly
-  selection); halo fits do not take them. CAUSE UNKNOWN. No credence moves.
-- **IDEA-INDEX.md** (693 rows): grep before any new test; one row per verdict (calcs/index_add.py).
+  stand in for an inner excess; halo fits do not take them. CAUSE UNKNOWN. No credence moves.
+- **IDEA-INDEX.md** (694 rows): grep before any new test; one row per verdict (calcs/index_add.py).
 - **THE OBJECT TABLE**: 149 disks + 93 dwarfs halved by SHA-256 of the name; **2 of 6 locked tests
   spent; never rerun object_locked.py except with `check`**. State: private/t3_prep/STATE.md.
 
@@ -92,8 +94,12 @@ are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
   (VizieR TAP → data/widebinaries_elbadry_rix2018.csv). Scripts in calcs/ document exact URLs.
 - `private/` is gitignored context (project origin documents); do not commit or publish it.
 - Agents: literature scouts on `sonnet` (haiku garbled arXiv IDs seven times in the record;
-  every ID/number a scout reports is verified at its source page before use); heavy
-  reviews and re-derivations on the default model; the physics/code stays in the main loop.
+  every ID/number a scout reports is verified at its source page before use). Since
+  2026-12-15 (author: usage is paid) helpers run on `opus` by default and every number an
+  Opus helper derives is recomputed by script before use; the default model only for a
+  registration's rules or a new model term; outside reads (Grok, Gemini) for independent
+  derivations and before any paper edition is called checked. The physics/code stays in
+  the main loop, which stays short.
 
 ## Discipline (this project's identity — keep it)
 - Every result gets a validation gate before trust; every claimed number has a script.
