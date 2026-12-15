@@ -100,3 +100,46 @@ pull the fit toward more companions and less amplitude there).
 
 A fourth check (the companion population of the clean strata filtered by a simulated quality
 flag) needs a new model term and gets its own dated addition to this file before it is run.
+
+## Addition, 2026-12-15 06:58 UTC: Part D, the nuisances at the end of their grids (plan, before any run)
+
+Found by part C (output data/stage4qf_synth.txt, read on 2026-12-15): at the nodes the real sky
+prefers on the clean strata, nuisance axes of the stratified tables sit at an end of their grids in
+all four cells. The wobble scale factor KW is at its lowest node (0.7 of 0.7, 1.0, 1.4); the share
+of unbound pairs FF at its lowest (0.05 of 0.05, 0.10); the second noise width WS at its highest
+(0.045 of 0, 0.045); and the posterior mean of the noise factor FPM in the cleanest quartile is
+2.97-2.99 on a grid that ends at 3.0, as the paper prints. A fitted quantity at the end of its grid
+may hide a preference beyond it, and the stratified result has not been read with these ends lifted.
+
+This part replaces the fourth check announced above (the companion population of the clean strata
+filtered by a simulated quality flag). The wobble scale factor is the model's own handle on how
+much companion motion the clean strata carry; lifting its lower end is the direct test of whether
+the quality cut has removed more of that motion than the templates allow. The filter itself is
+built only if this part shows the need.
+
+What: for realization 31 of both families (the occupation cell is the weakest the paper prints,
+E = 12.14), one axis at a time, the stratified fits with that axis extended by two nodes beyond
+its end and everything else as in tag c20:
+- KW: 0.35 and 0.5 added below 0.7.
+- FPM: 3.6 and 4.2 added above 3.0.
+- WS: 0.07 and 0.10 added above 0.045.
+- FF: 0.0 and 0.02 added below 0.05.
+Order: KW, FPM, then WS, FF. Identity before each axis is read: the extended table restricted to
+the old nodes equals the c20 table in every bit.
+Read on corrected velocities: E, E10, A, and the posterior of the extended axis on the clean
+strata (for FPM per clean stratum).
+Cost: not measured. If the time grows with the number of nodes it is at most 60 minutes per cell
+and axis, so at most 4 hours for KW and FPM and 4 more for WS and FF; the first cell gives the rate.
+Lines (fixed now; per axis and cell):
+- RESOLVED: the two added nodes together hold less than 0.20 of the axis' posterior, or its maximum
+  is at a node with a neighbour on both sides; and E moves by less than 3 units and A by less than
+  0.02.
+- CARRIED: the outermost added node holds 0.50 or more. The end was hiding a preference; no third
+  extension is run in this stage and the paper says that the axis is open on that side.
+- BETWEEN otherwise, reported with its numbers.
+- Whatever the line: the result WEAKENS under that axis if E falls below 5 or A rises above 0.05 in
+  a cell, and FAILS under it if E falls below 0.
+My statements: under KW the added nodes hold at least 0.20 in at least one cell, 0.60; E falls by
+more than 3 in at least one cell under KW, 0.40; the result WEAKENS under KW, 0.20. Under FPM the
+added nodes hold at least 0.20 in a clean stratum of at least one cell, 0.70; E moves by more than
+3 in either direction under FPM, 0.30. WS and FF: no change of E beyond 3 in any cell, 0.70.
