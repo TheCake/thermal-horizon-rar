@@ -92,3 +92,44 @@ EXPLAIN 0.45; E is at least 5 in every read of this stage, 0.90.
   test; the occupation family is run, and the paper's numbers are those with the term on.
 - DOES NOT EXPLAIN: the term is reported as tried and small; the small amplitude at free noise is
   then a property of the fit that geometry does not remove, and the paper says so.
+
+## Addition, 2026-12-15 22:18 UTC: the checks, the read of R0, and why R1 is run although G3 failed (written before R1)
+
+The checks (data/stage4qg_gates.txt, which is not rewritten). G1 PASS: R0 restricted to the old
+nodes equals the c20 tables, largest difference exactly 0 in 20 arrays. G2 PASS: with the term
+multiplied by zero the tables are identical byte for byte to those with the switch off. G4 PASS:
+the median of |zeta| over the simulated pairs is 0.5777 (0.5774 for isotropic orientations). G5
+PASS: the real pairs' kappa medians are 0.03132, 0.07849 and 0.26067 against 0.03132, 0.07849 and
+0.2607 of stage 4QC. G3 FAIL: the ratio of medians with the term on over off is +0.0144, against
+the mark +0.008 within 0.004.
+
+The mark of G3 was centred on the wrong number, by my misreading of stage 4QC. Its output of
+2026-12-09 (data/stage4qc_geometry.txt) gives the ratio 0.9960 with both terms off and 1.0080 with
+the depth term alone: the effect of the term, on over off, is +0.0120 there, and the 1.008 that
+the paper prints and that I took as the mark is a ratio to the median of the template. Against
++0.0120 the model's term is 1.20 times as large pooled over the strata (+0.0144) and 1.08 times
+weighted by the real pairs (+0.0130). The model draws the depth from its own orbits and the
+injection from an assumed law, whose own settings differ by a fifth among themselves. The
+ingredients of the term are exact (G4, G5) and so is its plumbing (G1, G2).
+
+A mark cannot be moved after its number is seen and the check then called passed. So: G3 stays on
+record as FAILED against its mark as written. R1 is run all the same, for the reason above; the
+rule of this plan that each check must pass is set aside for G3 alone, by this addition, before
+R1 is run; every read of a run with the term on carries that sentence; and it is put to the
+author, whose judgement that the stage should have stopped would void those reads.
+
+The read of R0 (both noise axes open, no depth term; simple family; data/stage4qg_read.txt): E
+29.47, E10 29.47, A 0.0017. The amplitude posterior has 0.991 on zero. The companion fraction is
+wholly on 0.10. The posterior means of FPM in the joint fit are 2.65, 1.99 and 3.06 (first to
+third quartile), with 0.19, 0.10 and 0.35 of the posterior on the added nodes; in the third
+quartile it has two humps, 0.195 on 6.0 and 0.185 on 2.1. WS has 0.81 on 0.10 and nothing on
+0.20. Lines: WS BRACKETED; FPM CARRIED by the letter, since the largest share of the third
+quartile is on the outermost node, by 0.01; the result neither WEAKENS nor FAILS. My statements:
+A above 0.05 in R0 (0.50), no; neither noise axis CARRIED (0.55), no by the letter.
+With both noise axes open the amplitude of the simple family is back on zero. The preference for
+0.2 of stage 4QF part D appeared when all further width had to pass through the noise factor.
+
+A change to the runs, made before they are run: R2 (occupation family, joint noise grid, no depth
+term) is run whatever the simple family reads, because the stratified numbers of the paper need
+both families on this noise grid. R3 follows the rule of the plan. Durations so far: R0 45 and 26
+minutes.
