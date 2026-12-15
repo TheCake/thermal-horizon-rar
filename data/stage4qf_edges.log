@@ -1,0 +1,40 @@
+2026-12-15T11:57:08Z queue run axes: kw fpm
+2026-12-15T11:57:08Z start 9i axis kw tag c20kw31s cell 31 simple (console data/stage4qf_console_9i_c20kw31s_20261215T115708Z.txt)
+2026-12-15T12:28:41Z end 9i axis kw tag c20kw31s cell 31 simple exit 0; duration 31 min 33 s
+2026-12-15T12:28:41Z start 9j axis kw tag c20kw31s cell 31 simple (console data/stage4qf_console_9j_c20kw31s_20261215T122841Z.txt)
+2026-12-15T12:47:38Z end 9j axis kw tag c20kw31s cell 31 simple exit 0; duration 18 min 57 s
+2026-12-15T12:47:39Z identity c20kw31s axis kw (old nodes) vs c20 cell 31 simple: PASS (largest |difference| per array: 9i.A_FINE 0; 9i.D2 0; 9i.FPM 0; 9i.LNPI 0; 9i.SQ 0; 9i.STD 0; 9i.SYN 0; 9i.eta 0; 9i.synD2 0; 9i.wr 0; 9i.lpp 0; 9j.A_EXT 0; 9j.D2 0; 9j.FPM 0; 9j.LNPI 0; 9j.SQ 0; 9j.STDX 0; 9j.eta 0; 9j.wr 0; 9j.lpp 0)
+2026-12-15T12:47:39Z start 9i axis kw tag c20kw31b cell 31 BE (console data/stage4qf_console_9i_c20kw31b_20261215T124739Z.txt)
+2026-12-15T13:19:13Z end 9i axis kw tag c20kw31b cell 31 BE exit 0; duration 31 min 34 s
+2026-12-15T13:19:13Z start 9j axis kw tag c20kw31b cell 31 BE (console data/stage4qf_console_9j_c20kw31b_20261215T131913Z.txt)
+2026-12-15T13:38:12Z end 9j axis kw tag c20kw31b cell 31 BE exit 0; duration 18 min 59 s
+2026-12-15T13:38:12Z start 9i axis fpm tag c20fpm31s cell 31 simple (console data/stage4qf_console_9i_c20fpm31s_20261215T133812Z.txt)
+2026-12-15T14:05:11Z end 9i axis fpm tag c20fpm31s cell 31 simple exit 0; duration 26 min 59 s
+2026-12-15T14:05:11Z start 9j axis fpm tag c20fpm31s cell 31 simple (console data/stage4qf_console_9j_c20fpm31s_20261215T140511Z.txt)
+2026-12-15T14:21:52Z end 9j axis fpm tag c20fpm31s cell 31 simple exit 0; duration 16 min 41 s
+2026-12-15T14:21:53Z identity c20fpm31s axis fpm (old nodes) vs c20 cell 31 simple: PASS (largest |difference| per array: 9i.A_FINE 0; 9i.D2 0; 9i.FPM 0; 9i.LNPI 0; 9i.SQ 0; 9i.STD 0; 9i.SYN 0; 9i.eta 0; 9i.synD2 0; 9i.wr 0; 9i.lpp 0; 9j.A_EXT 0; 9j.D2 0; 9j.FPM 0; 9j.LNPI 0; 9j.SQ 0; 9j.STDX 0; 9j.eta 0; 9j.wr 0; 9j.lpp 0)
+2026-12-15T14:21:53Z start 9i axis fpm tag c20fpm31b cell 31 BE (console data/stage4qf_console_9i_c20fpm31b_20261215T142153Z.txt)
+2026-12-15T14:48:51Z end 9i axis fpm tag c20fpm31b cell 31 BE exit 0; duration 26 min 58 s
+2026-12-15T14:48:51Z start 9j axis fpm tag c20fpm31b cell 31 BE (console data/stage4qf_console_9j_c20fpm31b_20261215T144851Z.txt)
+2026-12-15T15:05:34Z end 9j axis fpm tag c20fpm31b cell 31 BE exit 0; duration 16 min 43 s
+2026-12-15T15:05:34Z queue done (axes: kw fpm)
+2026-12-15T15:09:02Z queue run axes: ws ff
+2026-12-15T15:09:02Z start 9i axis ws tag c20ws31s cell 31 simple (console data/stage4qf_console_9i_c20ws31s_20261215T150902Z.txt)
+2026-12-15T15:44:51Z end 9i axis ws tag c20ws31s cell 31 simple exit 0; duration 35 min 49 s
+2026-12-15T15:44:51Z start 9j axis ws tag c20ws31s cell 31 simple (console data/stage4qf_console_9j_c20ws31s_20261215T154451Z.txt)
+2026-12-15T16:05:51Z end 9j axis ws tag c20ws31s cell 31 simple exit 0; duration 21 min 0 s
+2026-12-15T16:05:52Z identity c20ws31s axis ws (old nodes) vs c20 cell 31 simple: PASS (largest |difference| per array: 9i.A_FINE 0; 9i.D2 0; 9i.FPM 0; 9i.LNPI 0; 9i.SQ 0; 9i.STD 0; 9i.SYN 0; 9i.eta 0; 9i.synD2 0; 9i.wr 0; 9i.lpp 0; 9j.A_EXT 0; 9j.D2 0; 9j.FPM 0; 9j.LNPI 0; 9j.SQ 0; 9j.STDX 0; 9j.eta 0; 9j.wr 0; 9j.lpp 0)
+2026-12-15T16:05:52Z start 9i axis ws tag c20ws31b cell 31 BE (console data/stage4qf_console_9i_c20ws31b_20261215T160552Z.txt)
+2026-12-15T16:41:38Z end 9i axis ws tag c20ws31b cell 31 BE exit 0; duration 35 min 46 s
+2026-12-15T16:41:38Z start 9j axis ws tag c20ws31b cell 31 BE (console data/stage4qf_console_9j_c20ws31b_20261215T164138Z.txt)
+2026-12-15T17:02:41Z end 9j axis ws tag c20ws31b cell 31 BE exit 0; duration 21 min 3 s
+2026-12-15T17:02:41Z start 9i axis ff tag c20ff31s cell 31 simple (console data/stage4qf_console_9i_c20ff31s_20261215T170241Z.txt)
+2026-12-15T17:25:25Z end 9i axis ff tag c20ff31s cell 31 simple exit 0; duration 22 min 44 s
+2026-12-15T17:25:25Z start 9j axis ff tag c20ff31s cell 31 simple (console data/stage4qf_console_9j_c20ff31s_20261215T172525Z.txt)
+2026-12-15T17:40:04Z end 9j axis ff tag c20ff31s cell 31 simple exit 0; duration 14 min 39 s
+2026-12-15T17:40:04Z identity c20ff31s axis ff (old nodes) vs c20 cell 31 simple: PASS (largest |difference| per array: 9i.A_FINE 0; 9i.D2 0; 9i.FPM 0; 9i.LNPI 0; 9i.SQ 0; 9i.STD 0; 9i.SYN 0; 9i.eta 0; 9i.synD2 0; 9i.wr 0; 9i.lpp 0; 9j.A_EXT 0; 9j.D2 0; 9j.FPM 0; 9j.LNPI 0; 9j.SQ 0; 9j.STDX 0; 9j.eta 0; 9j.wr 0; 9j.lpp 0)
+2026-12-15T17:40:05Z start 9i axis ff tag c20ff31b cell 31 BE (console data/stage4qf_console_9i_c20ff31b_20261215T174005Z.txt)
+2026-12-15T18:02:52Z end 9i axis ff tag c20ff31b cell 31 BE exit 0; duration 22 min 47 s
+2026-12-15T18:02:52Z start 9j axis ff tag c20ff31b cell 31 BE (console data/stage4qf_console_9j_c20ff31b_20261215T180252Z.txt)
+2026-12-15T18:17:32Z end 9j axis ff tag c20ff31b cell 31 BE exit 0; duration 14 min 40 s
+2026-12-15T18:17:32Z queue done (axes: ws ff)

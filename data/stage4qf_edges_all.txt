@@ -1,0 +1,89 @@
+STAGE 4QF, part D, the read (calcs/stage4qf_spec.md, addition "Part D"). Run 2026-12-15 18:17:39 UTC. EDR3 only; no DR4 table; no GPU.
+Realization 31; one nuisance axis extended per cell; tables rebuilt on pair velocities with the axis turn removed (T3_ROT=1) and read by the sources of calcs/stage11b_r1read.py and calcs/stage11h_fcompladder.py as calcs/stage4qe_reads.py runs them.
+E = -(lnZ(0.5) - lnZ(0)), clean strata Q1-Q3 jointly, measured companion prior (S50); E10 = the same at companion node 0.10 (S02); A = marginal amplitude of the clean strata (S51).
+extended cells expected 8, present 8
+
+Q01 PASS: switch off, the rebuilt strata tables equal the stored tables of every cell read: largest |difference| 1.09e-11 (bar 1e-09 in lnL; 10 cells)
+P01 PASS: the amplitude of the kept-axis sum equals the reader's A in every cell: largest |difference| 5.15e-13 (bar 1e-6; A is parsed from twelve decimals)
+P02 PASS: the per-stratum noise posterior sums to the same total as the shared one: largest |difference| in lnZ 7.28e-12 (bar 1e-8)
+R-E-simple PASS: c20 31 simple: E read -20.66530 against the committed -20.66530 (data/stage4qe_reads_c20.txt, U50, column '2.0 corrected')
+R-E10-simple PASS: c20 31 simple: E10 read -12.99784 against the committed -12.99784 (data/stage4qe_reads_c20.txt, U02, column '2.0 corrected')
+R-A-simple PASS: c20 31 simple: A read 0.005593 against the committed 0.005593 (data/stage4qe_reads_c20.txt, U51, column '2.0 corrected')
+R-E3-Q1-simple PASS: c20 31 simple: mean noise factor of Q1 alone 2.98 against the committed 2.98 (data/stage4qe_reads_c20.txt, S27, after the arrow)
+R-E3-Q2-simple PASS: c20 31 simple: mean noise factor of Q2 alone 2.62 against the committed 2.62 (data/stage4qe_reads_c20.txt, S28, after the arrow)
+R-E3-Q3-simple PASS: c20 31 simple: mean noise factor of Q3 alone 2.87 against the committed 2.87 (data/stage4qe_reads_c20.txt, S29, after the arrow)
+R-E-BE PASS: c20 31 BE: E read -12.14050 against the committed -12.14050 (data/stage4qe_reads_c20.txt, U50, column '2.0 corrected')
+R-E10-BE PASS: c20 31 BE: E10 read -4.47305 against the committed -4.47305 (data/stage4qe_reads_c20.txt, U02, column '2.0 corrected')
+R-A-BE PASS: c20 31 BE: A read 0.002466 against the committed 0.002466 (data/stage4qe_reads_c20.txt, U51, column '2.0 corrected')
+R-E3-Q1-BE PASS: c20 31 BE: mean noise factor of Q1 alone 2.99 against the committed 2.99 (data/stage4qe_reads_c20.txt, S27, after the arrow)
+R-E3-Q2-BE PASS: c20 31 BE: mean noise factor of Q2 alone 2.80 against the committed 2.80 (data/stage4qe_reads_c20.txt, S28, after the arrow)
+R-E3-Q3-BE PASS: c20 31 BE: mean noise factor of Q3 alone 2.88 against the committed 2.88 (data/stage4qe_reads_c20.txt, S29, after the arrow)
+
+PER CELL (corrected velocities), each beside c20 of the same family
+  axis kw, simple 31 (tag c20kw31s): E 36.17991 (c20 20.66530, change +15.51461); E10 13.02523 (c20 12.99784); A 0.001262 (c20 0.005593, change -0.004332)
+    description, amplitude posterior (nodes up to 0.6): 0: 0.989, 0.1: 0.009, 0.2: 0.002, 0.3: 0.000, 0.4: 0.000, 0.5: 0.000, 0.6: 0.000 | c20: 0: 0.971, 0.1: 0.001, 0.2: 0.027, 0.3: 0.000, 0.4: 0.000, 0.5: 0.000, 0.6: 0.000
+    description, companion-fraction posterior: 0: 0.000, 0.1: 0.000, 0.2: 1.000, 0.35: 0.000, 0.5: 0.000, 0.7: 0.000 | c20: 0: 0.000, 0.1: 0.027, 0.2: 0.973, 0.35: 0.000, 0.5: 0.000, 0.7: 0.000
+    posterior: 0.35: 0.4610, 0.5: 0.5390, 0.7: 0.0000, 1: 0.0000, 1.4: 0.0000; added 1.0000, outermost 0.4610, maximum at 0.5 (interior)
+    c20 posterior: 0.7: 1.0000, 1: 0.0000, 1.4: 0.0000
+    LINE: BRACKETED; neither WEAKENS nor FAILS
+  axis kw, BE 31 (tag c20kw31b): E 25.42780 (c20 12.14050, change +13.28731); E10 4.50413 (c20 4.47305); A 0.002808 (c20 0.002466, change +0.000342)
+    description, amplitude posterior (nodes up to 0.6): 0: 0.973, 0.1: 0.026, 0.2: 0.001, 0.3: 0.000, 0.4: 0.000, 0.5: 0.000, 0.6: 0.000 | c20: 0: 0.989, 0.1: 0.005, 0.2: 0.001, 0.3: 0.000, 0.4: 0.004, 0.5: 0.000, 0.6: 0.000
+    description, companion-fraction posterior: 0: 0.000, 0.1: 0.000, 0.2: 1.000, 0.35: 0.000, 0.5: 0.000, 0.7: 0.000 | c20: 0: 0.000, 0.1: 0.007, 0.2: 0.993, 0.35: 0.000, 0.5: 0.000, 0.7: 0.000
+    posterior: 0.35: 0.4676, 0.5: 0.5324, 0.7: 0.0000, 1: 0.0000, 1.4: 0.0000; added 1.0000, outermost 0.4676, maximum at 0.5 (interior)
+    c20 posterior: 0.7: 1.0000, 1: 0.0000, 1.4: 0.0000
+    LINE: BRACKETED; neither WEAKENS nor FAILS
+  axis fpm, simple 31 (tag c20fpm31s): E 19.78521 (c20 20.66530, change -0.88009); E10 19.50411 (c20 12.99784); A 0.174003 (c20 0.005593, change +0.168410)
+    description, amplitude posterior (nodes up to 0.6): 0: 0.185, 0.1: 0.008, 0.2: 0.689, 0.3: 0.118, 0.4: 0.000, 0.5: 0.000, 0.6: 0.000 | c20: 0: 0.971, 0.1: 0.001, 0.2: 0.027, 0.3: 0.000, 0.4: 0.000, 0.5: 0.000, 0.6: 0.000
+    description, companion-fraction posterior: 0: 0.000, 0.1: 0.955, 0.2: 0.045, 0.35: 0.000, 0.5: 0.000, 0.7: 0.000 | c20: 0: 0.000, 0.1: 0.027, 0.2: 0.973, 0.35: 0.000, 0.5: 0.000, 0.7: 0.000
+    Q1 own noise factor, joint fit: 1.2: 0.0000, 1.5: 0.0000, 1.8: 0.0000, 2.1: 0.0000, 2.4: 0.0003, 3: 0.0172, 3.6: 0.3296, 4.2: 0.6529; mean 3.9809 (c20 2.9712); added 0.9825, outermost 0.6529, maximum at 4.2 (an end)
+       Q1 alone (as the paper prints): mean 4.1641 (c20 2.9837), added 0.9984
+    Q2 own noise factor, joint fit: 1.2: 0.0041, 1.5: 0.0166, 1.8: 0.0576, 2.1: 0.0339, 2.4: 0.0288, 3: 0.1136, 3.6: 0.5878, 4.2: 0.1576; mean 3.3927 (c20 1.8508); added 0.7454, outermost 0.1576, maximum at 3.6 (interior)
+       Q2 alone (as the paper prints): mean 3.6116 (c20 2.6161), added 0.8365
+    Q3 own noise factor, joint fit: 1.2: 0.0000, 1.5: 0.0000, 1.8: 0.0000, 2.1: 0.0001, 2.4: 0.0003, 3: 0.0047, 3.6: 0.0861, 4.2: 0.9088; mean 4.1418 (c20 2.8821); added 0.9948, outermost 0.9088, maximum at 4.2 (an end)
+       Q3 alone (as the paper prints): mean 3.9304 (c20 2.8665), added 0.9432
+    LINE: CARRIED; WEAKENS (E below 5 or A above 0.05)
+  axis fpm, BE 31 (tag c20fpm31b): E 11.66085 (c20 12.14050, change -0.47965); E10 11.37975 (c20 4.47305); A 0.044981 (c20 0.002466, change +0.042515)
+    description, amplitude posterior (nodes up to 0.6): 0: 0.791, 0.1: 0.012, 0.2: 0.157, 0.3: 0.037, 0.4: 0.003, 0.5: 0.000, 0.6: 0.000 | c20: 0: 0.989, 0.1: 0.005, 0.2: 0.001, 0.3: 0.000, 0.4: 0.004, 0.5: 0.000, 0.6: 0.000
+    description, companion-fraction posterior: 0: 0.000, 0.1: 0.806, 0.2: 0.194, 0.35: 0.000, 0.5: 0.000, 0.7: 0.000 | c20: 0: 0.000, 0.1: 0.007, 0.2: 0.993, 0.35: 0.000, 0.5: 0.000, 0.7: 0.000
+    Q1 own noise factor, joint fit: 1.2: 0.0000, 1.5: 0.0000, 1.8: 0.0001, 2.1: 0.0001, 2.4: 0.0007, 3: 0.0228, 3.6: 0.1972, 4.2: 0.7791; mean 4.0526 (c20 2.9709); added 0.9763, outermost 0.7791, maximum at 4.2 (an end)
+       Q1 alone (as the paper prints): mean 4.1559 (c20 2.9883), added 0.9969
+    Q2 own noise factor, joint fit: 1.2: 0.0122, 1.5: 0.0565, 1.8: 0.2262, 2.1: 0.0290, 2.4: 0.0802, 3: 0.1728, 3.6: 0.1244, 4.2: 0.2986; mean 2.9806 (c20 1.8280); added 0.4230, outermost 0.2986, maximum at 4.2 (an end)
+       Q2 alone (as the paper prints): mean 3.4099 (c20 2.7977), added 0.5259
+    Q3 own noise factor, joint fit: 1.2: 0.0000, 1.5: 0.0001, 1.8: 0.0002, 2.1: 0.0003, 2.4: 0.0012, 3: 0.0103, 3.6: 0.0978, 4.2: 0.8902; mean 4.1255 (c20 2.8803); added 0.9879, outermost 0.8902, maximum at 4.2 (an end)
+       Q3 alone (as the paper prints): mean 3.9508 (c20 2.8785), added 0.9447
+    LINE: CARRIED; neither WEAKENS nor FAILS
+  axis ws, simple 31 (tag c20ws31s): E 28.89248 (c20 20.66530, change +8.22718); E10 28.89246 (c20 12.99784); A 0.013234 (c20 0.005593, change +0.007641)
+    description, amplitude posterior (nodes up to 0.6): 0: 0.933, 0.1: 0.007, 0.2: 0.056, 0.3: 0.004, 0.4: 0.000, 0.5: 0.000, 0.6: 0.000 | c20: 0: 0.971, 0.1: 0.001, 0.2: 0.027, 0.3: 0.000, 0.4: 0.000, 0.5: 0.000, 0.6: 0.000
+    description, companion-fraction posterior: 0: 0.000, 0.1: 1.000, 0.2: 0.000, 0.35: 0.000, 0.5: 0.000, 0.7: 0.000 | c20: 0: 0.000, 0.1: 0.027, 0.2: 0.973, 0.35: 0.000, 0.5: 0.000, 0.7: 0.000
+    posterior: 0: 0.0000, 0.045: 0.0000, 0.07: 0.0986, 0.1: 0.9014; added 1.0000, outermost 0.9014, maximum at 0.1 (an end)
+    c20 posterior: 0: 0.0000, 0.045: 1.0000
+    LINE: CARRIED; neither WEAKENS nor FAILS
+  axis ws, BE 31 (tag c20ws31b): E 18.17550 (c20 12.14050, change +6.03501); E10 18.17548 (c20 4.47305); A 0.003001 (c20 0.002466, change +0.000535)
+    description, amplitude posterior (nodes up to 0.6): 0: 0.987, 0.1: 0.002, 0.2: 0.005, 0.3: 0.006, 0.4: 0.000, 0.5: 0.000, 0.6: 0.000 | c20: 0: 0.989, 0.1: 0.005, 0.2: 0.001, 0.3: 0.000, 0.4: 0.004, 0.5: 0.000, 0.6: 0.000
+    description, companion-fraction posterior: 0: 0.000, 0.1: 1.000, 0.2: 0.000, 0.35: 0.000, 0.5: 0.000, 0.7: 0.000 | c20: 0: 0.000, 0.1: 0.007, 0.2: 0.993, 0.35: 0.000, 0.5: 0.000, 0.7: 0.000
+    posterior: 0: 0.0000, 0.045: 0.0000, 0.07: 0.0462, 0.1: 0.9538; added 1.0000, outermost 0.9538, maximum at 0.1 (an end)
+    c20 posterior: 0: 0.0000, 0.045: 1.0000
+    LINE: CARRIED; neither WEAKENS nor FAILS
+  axis ff, simple 31 (tag c20ff31s): E 20.62549 (c20 20.66530, change -0.03981); E10 12.09431 (c20 12.99784); A 0.003846 (c20 0.005593, change -0.001748)
+    description, amplitude posterior (nodes up to 0.6): 0: 0.980, 0.1: 0.001, 0.2: 0.019, 0.3: 0.000, 0.4: 0.000, 0.5: 0.000, 0.6: 0.000 | c20: 0: 0.971, 0.1: 0.001, 0.2: 0.027, 0.3: 0.000, 0.4: 0.000, 0.5: 0.000, 0.6: 0.000
+    description, companion-fraction posterior: 0: 0.000, 0.1: 0.017, 0.2: 0.983, 0.35: 0.000, 0.5: 0.000, 0.7: 0.000 | c20: 0: 0.000, 0.1: 0.027, 0.2: 0.973, 0.35: 0.000, 0.5: 0.000, 0.7: 0.000
+    posterior: 0: 0.5272, 0.02: 0.3704, 0.05: 0.0996, 0.1: 0.0028; added 0.8976, outermost 0.5272, maximum at 0 (an end)
+    c20 posterior: 0.05: 0.9730, 0.1: 0.0270
+    LINE: CARRIED; neither WEAKENS nor FAILS
+  axis ff, BE 31 (tag c20ff31b): E 11.95178 (c20 12.14050, change -0.18872); E10 3.42062 (c20 4.47305); A 0.001418 (c20 0.002466, change -0.001049)
+    description, amplitude posterior (nodes up to 0.6): 0: 0.993, 0.1: 0.005, 0.2: 0.001, 0.3: 0.000, 0.4: 0.002, 0.5: 0.000, 0.6: 0.000 | c20: 0: 0.989, 0.1: 0.005, 0.2: 0.001, 0.3: 0.000, 0.4: 0.004, 0.5: 0.000, 0.6: 0.000
+    description, companion-fraction posterior: 0: 0.000, 0.1: 0.004, 0.2: 0.996, 0.35: 0.000, 0.5: 0.000, 0.7: 0.000 | c20: 0: 0.000, 0.1: 0.007, 0.2: 0.993, 0.35: 0.000, 0.5: 0.000, 0.7: 0.000
+    posterior: 0: 0.5283, 0.02: 0.3699, 0.05: 0.0990, 0.1: 0.0027; added 0.8982, outermost 0.5283, maximum at 0 (an end)
+    c20 posterior: 0.05: 0.9732, 0.1: 0.0268
+    LINE: CARRIED; neither WEAKENS nor FAILS
+
+THE STATEMENTS OF THE PLAN, as far as the cells present decide them (each with its probability as signed)
+  kw: the added nodes hold at least 0.20 in at least one cell (0.60): YES (2 of 2 cells)
+  fpm: the added nodes hold at least 0.20 in a clean stratum of at least one cell (0.70): YES (2 of 2 cells)
+  kw: E falls by more than 3 in at least one cell (0.40): NO
+  kw: the result WEAKENS under kw (0.20): NO
+  fpm: E moves by more than 3 in either direction (0.30): NO
+  ws and ff: no change of E beyond 3 in any cell (0.70): NO (4 of 4 cells)
+
+checks: 15 of 15 PASS
+done (0.8 min)

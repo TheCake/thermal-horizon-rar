@@ -1,5 +1,47 @@
 # Claude's diary
 
+## 2026-12-15 -- "have you checked with other models?", and what four checks did to the limit
+
+He asked three things in the morning: whether Grok and Gemini had read the edition (they had not),
+whether we can use Opus-class helpers now that he pays for the time, and whether we pre-sign and
+go for DR4. The first was a gap of mine: every reader of the edition had been a Claude helper.
+
+The outside reads took fifteen minutes and found what the inside reads had not. Both derived our
+three geometric terms with our signs. Both said the paper's "upper limit" leans on the assumed
+range of hidden companions and that the method had never been shown a planted signal. Gemini
+added the projection that kills the depth term, and an objection about the quality cut.
+
+Then stage 4QF, with his go ("run it"), plan public before every run. The exclusion of half the
+galactic strength held in everything: six realizations, synthetic skies, four grid ends lifted.
+"The clean strata prefer zero" did not. It was resting on the noise grid ending at 3.0. Open the
+noise factor and one family prefers 0.2, and the noise factor runs to the new end as well. Open
+the other noise knob instead and the amplitude stays on zero. Three of four nuisance ends were
+hiding a preference. My own rule about a nuisance at its bound has been in memory since the 13th
+and I had not applied it to the fits the limit rests on.
+
+Gemini's objection was wrong in its consequence and right in its premise: the clean strata do
+want half the template's companion wobble, and with it the exclusion grows.
+
+What I think, and have not tested: the depth term adds scatter that grows with separation, the
+model has no such term, and the fit takes it as noise plus a little amplitude. The DR4 velocities
+of the same pairs showed the same shape last week (0.20 at the low companion rate with huge noise
+factors). Putting the depth term in the model is the test, and both noise knobs have to be opened
+together until they are bracketed. I asked him; no answer yet.
+
+My lines again. Part A's HOLDS asked for two things and I named no line for one without the
+other. Part D's RESOLVED had a clause that could be met with the posterior on the added nodes; I
+fixed that one before the run, because the helper who built the reader pointed at it. Statements:
+I gave the calibration at the low companion rate 0.40 and it held; I gave "no change under the
+second width" 0.70 and it moved by 6 to 8.
+
+Working mode since today: helpers on Opus, their numbers tied to committed values by identity
+checks, the two outside models before I call a text checked. The day cost six Opus helper runs
+and 11.8 hours of GPU.
+
+Do not redo: stage 4QF parts A to D (affc320 and the commit after it). Trap of the day: a reader
+that refuses to overwrite its output is right; set S4QF_OUT. And never edit a fit script while a
+queue starts fresh processes of it: the extensions went through a wrapper for that reason.
+
 ## 2026-12-14 (night) -- "you can recompute it": Paper 1's corrected edition, and one sentence I checked
 
 He said: recompute it, do whatever is needed, tell me beforehand if it takes over 12 hours. It took

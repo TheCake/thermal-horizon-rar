@@ -256,3 +256,30 @@ under FPM I had not stated either way.
   rest on the grid ending at 3.0.
 - The two-point ranges of draft 0.22 are to be replaced by means with their spread over six
   realizations, and the per-stratum statement by its range (-0.2 to 6.6).
+
+## Addition, 2026-12-15 18:19 UTC: the outcome of part D for WS and FF
+
+Runs 15:09:02 to 18:17:32 UTC; identity on the old nodes exactly 0 for both axes. Output:
+data/stage4qf_edges_all.txt (all eight cells of part D; the four of KW and FPM as in
+data/stage4qf_edges.txt). Realization 31, both families.
+
+WS, the second noise width, extended above 0.045. The posterior goes to the new end: 0.90 (simple)
+and 0.95 (occupation) on 0.10, the rest on 0.07, nothing on the old nodes. Line: CARRIED; the axis
+is open on that side. E rises from 20.67 to 28.89 and from 12.14 to 18.18; the companion fraction
+moves wholly from 0.20 to 0.10, so E10 equals E (28.89 and 18.18, from 13.00 and 4.47); A stays
+near zero (0.013 and 0.003; the amplitude posterior has 0.93 and 0.99 on zero). Neither WEAKENS
+nor FAILS.
+FF, the share of unbound pairs, extended below 0.05. The posterior is 0.53 on 0, 0.37 on 0.02 and
+0.10 on 0.05 in both families. By the line CARRIED, since the largest share is on the outermost
+node; that node is zero, below which the share cannot go, so this end is closed by its meaning.
+E, E10 and A hardly move (E 20.63 and 11.95; E10 12.09 and 3.42; A 0.004 and 0.001).
+My statement (WS and FF: no change of E beyond 3 in any cell, 0.70): not met; under WS E rises by
+8.2 and 6.0.
+
+Part D as a whole, four axes: the exclusion of an amplitude of 0.5 is at least 11.7 in all eight
+extended cells and grows under two axes. Three of the four ends were hiding a preference (KW
+bracketed at 0.35-0.5; FPM and WS still at their new ends). The two noise axes do different things
+to the amplitude: with the noise factor free the simple family prefers 0.2; with the second width
+free both families stay on zero. In both cases the companion fraction moves from 0.20 to 0.10.
+What the amplitude does when both noise axes are free together, and far enough to be bracketed,
+has not been run.
