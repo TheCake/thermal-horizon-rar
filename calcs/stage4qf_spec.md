@@ -143,3 +143,27 @@ My statements: under KW the added nodes hold at least 0.20 in at least one cell,
 more than 3 in at least one cell under KW, 0.40; the result WEAKENS under KW, 0.20. Under FPM the
 added nodes hold at least 0.20 in a clean stratum of at least one cell, 0.70; E moves by more than
 3 in either direction under FPM, 0.30. WS and FF: no change of E beyond 3 in any cell, 0.70.
+
+## Addition, 2026-12-15 07:08 UTC: two definitions of Part D made exact (before any run of Part D)
+
+No fit of Part D has been run and no extended table exists. Preparing the reader showed two places
+where the lines above can be read in more than one way. They are fixed here.
+
+1. Which posterior of the noise factor FPM. The 2.97-2.99 quoted above is the posterior mean of a
+   stratum fitted alone, as the paper prints it. The exclusion E is read from the joint fit of the
+   clean strata, in which the noise factor of a stratum has another posterior. The lines of Part D
+   for FPM are applied to the posterior of each clean stratum IN THE JOINT FIT, because that is the
+   fit E comes from; the posterior of each stratum fitted alone is printed beside it as description.
+2. The line RESOLVED. Its clause on a maximum with a neighbour on both sides is withdrawn: as
+   written it could be met while the added nodes hold most of the posterior. The lines are now:
+   - RESOLVED: the two added nodes together hold less than 0.20 of the axis' posterior, and E moves
+     by less than 3 units and A by less than 0.02.
+   - BRACKETED: the two added nodes together hold 0.20 or more, the outermost added node holds less
+     than 0.50 and the largest posterior is not on it. The preference lay beyond the old end and
+     is contained by the extended grid; the values of E, E10 and A on the extended grid are then the
+     values for that axis.
+   - CARRIED: the outermost added node holds 0.50 or more, or the largest posterior is on it.
+   - WEAKENS and FAILS as written above, whatever the line.
+My statements above are unchanged. One fact seen while the reader was prepared, on the tables of
+tag c20 and before any extension: in the cell of realization 31 of the simple family the wobble
+scale factor has all of its posterior on its lowest node 0.7.
