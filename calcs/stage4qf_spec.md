@@ -167,3 +167,92 @@ where the lines above can be read in more than one way. They are fixed here.
 My statements above are unchanged. One fact seen while the reader was prepared, on the tables of
 tag c20 and before any extension: in the cell of realization 31 of the simple family the wobble
 scale factor has all of its posterior on its lowest node 0.7.
+
+## Addition, 2026-12-15 15:10 UTC: the outcome of parts A, B and C, and of part D for KW and FPM
+
+Runs: part A, identity cell 06:18 to 06:56 UTC (every shared array equal to the c20 table, largest
+difference exactly 0), four realizations 06:57:18 to 11:56:54 UTC; parts B and C on the CPU in the
+morning; part D for KW and FPM 11:57:08 to 15:05:34 UTC (identity on the old nodes exactly 0 for
+both axes). Part D for WS and FF is running as this is written and gets its own addition.
+Outputs: data/stage4qf_realizations.txt, data/stage4qf_depthfree_forecast.txt,
+data/stage4qf_depthfree.txt, data/stage4qf_synth.txt, data/stage4qf_edges.txt. The reader of part D
+was brought in step with the addition of 07:08 UTC (the line BRACKETED) before this outcome was
+written and prints two further posteriors as description; no number of its first print changed.
+
+### Part A: six realizations per family
+
+| | simple family | occupation family | draft 0.22 prints |
+|---|---|---|---|
+| E, measured companion prior | 25.8, sd 3.5 (20.7 to 30.7) | 17.3, sd 5.9 (11.6 to 25.9) | 12-31 |
+| E10, companion fraction 0.10 | 17.6, sd 2.9 (13.0 to 21.1) | 9.1, sd 4.2 (3.9 to 13.6) | 4.5-18 |
+| A | mean 0.020 (0.000 to 0.073) | mean 0.019 (0.000 to 0.078) | 0.00-0.01 |
+
+By the lines: every one of the twelve E is at least 5 (smallest 11.55), but A is above 0.05 in two
+cells (0.073, simple 404; 0.078, occupation 303). The plan asked for both under HOLDS and named no
+line for an exclusion that holds with an amplitude above the mark: NONE OF THE THREE lines applies,
+which is a gap in the plan and is reported as HOLDS not met. E10 HOLDS (smallest 3.85). The rule
+asks for no further realizations. The power test passes in all eight new cells (one of them
+recovers 0.20 from the injected 0.3); of the twelve, one fails, the cell of draft 0.22. The weakest
+single clean stratum of a cell runs from -0.18 (occupation 404, third quartile) to 6.60; it is at
+least 5 in three of twelve cells.
+My statements: E HOLDS 0.60, not met by the letter; E10 HOLDS 0.50, met; the power test fails in a
+new cell 0.50, no; further realizations needed 0.35, no.
+
+### Part B: the component free of the depth term
+
+Forecast, before the wide pairs were read: D_inj = 0.026 at the main setting of stage 4QC
+(0.018 to 0.027 over its settings); error of D from the sample size alone 0.048. So the check is
+POWER-LIMITED under every setting. Read: R_par 1.070 (95% 1.013 to 1.125), R_perp 1.071 (0.996 to
+1.140), D = -0.001 (-0.088 to +0.090); on the pairs with a usable radial velocity D = -0.004
+(-0.109 to +0.101). Line: POWER-LIMITED; UNDECIDED. The sample cannot tell D = 0 from D = 0.026.
+Description: at 20-50 kAU (214 pairs) the median of the parallel component is 0.409 and of the
+perpendicular one 0.348. My statement (POWER-LIMITED or UNDECIDED 0.75): met.
+
+### Part C: synthetic skies
+
+Identity: the path returns the committed E, E10 and A of the four cells to every printed digit;
+on the expected histogram all 24 truths peak at their own amplitude node. On the skies with a true
+amplitude of 0.5: E reaches 12 in 0 of 200 skies in every one of the 24 rows (four cells, three
+fractions, both reads), and A is at most 0.01 in none; the highest 95th percentile of E is +2.37
+and the medians run from -6.7 to -32.3. Lines: CALIBRATED at the companion fractions 0.10, 0.20 and
+0.35, for E and for A. My statements: CALIBRATED at 0.20 and 0.35 (0.80), met; at 0.10 (0.40), met
+although I gave it less than one half.
+Description, skies with a true amplitude of 0. Read with their own tables: median E 19.3 to 23.3
+(simple) and 14.2 to 16.5 (occupation), median A 0.000 to 0.003. Read with the tables of the other
+realization: median E 9.7 to 17.1 and 6.0 to 9.2, E at least 12 in 0.36 to 0.79 and 0.18 to 0.33 of
+the skies, median A 0.10 to 0.17. So the difference between two realizations of the model lowers E
+by 5 to 10 units and lifts the amplitude of a sky that has none.
+
+### Part D, KW and FPM (realization 31, both families)
+
+KW, the wobble scale factor, extended below 0.7. The whole posterior moves to the added nodes
+(0.46 on 0.35 and 0.54 on 0.5 in both families; nothing on 0.7 or above). Line: BRACKETED. E rises
+from 20.67 to 36.18 (simple) and from 12.14 to 25.43 (occupation); E10 does not move (13.00 to
+13.03; 4.47 to 4.50); A stays at 0.001 and 0.003; the companion fraction stays on 0.20. The clean
+strata ask for about half the companion motion of the templates, and with it the exclusion grows.
+Neither WEAKENS nor FAILS.
+FPM, the noise factor, extended above 3.0. In the joint fit the first and third quartiles put 0.65
+to 0.91 of their posterior on the new end 4.2 in both families (posterior means 3.98 to 4.14;
+fitted alone 3.93 to 4.16). Line: CARRIED: the axis is open on that side. E hardly moves (20.67 to
+19.79; 12.14 to 11.66) and E10 rises (13.00 to 19.50; 4.47 to 11.38), but the amplitude does not
+stay at zero: A goes from 0.006 to 0.174 in the simple family, where the amplitude posterior is
+0.19 on 0, 0.69 on 0.2 and 0.12 on 0.3, and from 0.002 to 0.045 in the occupation family (0.79 on
+0, 0.16 on 0.2, 0.04 on 0.3). With it the companion fraction moves from 0.20 to 0.10 (0.96 and
+0.81 of its posterior). By the line the result WEAKENS under FPM in the simple family (A above
+0.05).
+My statements: under KW the added nodes hold at least 0.20 (0.60), yes; E falls by more than 3
+under KW (0.40), no, it rises by 13 to 16; WEAKENS under KW (0.20), no. Under FPM the added nodes
+hold at least 0.20 (0.70), yes; E moves by more than 3 (0.30), no. That the amplitude leaves zero
+under FPM I had not stated either way.
+
+### What this means for the wording of Paper 1, by the plan's own section (nothing is edited here)
+
+- The exclusion of an amplitude of 0.5 or more held in every read of this stage: twelve
+  realizations (11.6 to 30.7), the synthetic skies (never returned when the amplitude was there),
+  and with the ends of KW and FPM lifted (11.7 to 36.2).
+- The statement that the clean strata prefer zero amplitude did not hold: across realizations A
+  reaches 0.08, and with the noise factor free above 3.0 one family prefers 0.2 while the noise
+  factor itself is still at the end of the grid. "0.00-0.01" and "two to three times formal" both
+  rest on the grid ending at 3.0.
+- The two-point ranges of draft 0.22 are to be replaced by means with their spread over six
+  realizations, and the per-stratum statement by its range (-0.2 to 6.6).

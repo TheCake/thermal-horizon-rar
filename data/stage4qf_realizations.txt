@@ -1,0 +1,76 @@
+STAGE 4QF, part A, the read (calcs/stage4qf_spec.md). Run 2026-12-15 11:57:08 UTC. EDR3 only; no DR4 table; no GPU.
+Stratified tables rebuilt on pair velocities with the axis turn removed (T3_ROT=1) from the stored cell log-probabilities of each cell; read by the sources of calcs/stage11b_r1read.py and calcs/stage11h_fcompladder.py as calcs/stage4qe_reads.py runs them.
+E = -(lnZ(0.5) - lnZ(0)), clean strata Q1-Q3 jointly, measured companion prior (key S50); E10 = the same at companion node 0.10 (S02); A = marginal amplitude of the clean strata (S51); weakest = the clean stratum with the smallest exclusion (S52-S54, as row P45).
+cells expected 12, present 12; identity cell c20id0 31 simple present
+
+Q01 PASS: switch off, the rebuilt strata tables equal the stored tables of every cell read: largest |difference| 1.09e-11 (bar 1e-09 in lnL; 13 cells)
+(the 104 grid entries the readers take from the stored files of their slots, A_FINE, A_EXT and LNPI, equal each cell's own)
+R-E-simple-31 PASS: simple 31: E read -20.66530 against the committed -20.66530 (data/stage4qe_reads_c20.txt, U50, column '2.0 corrected')
+R-E10-simple-31 PASS: simple 31: E10 read -12.99784 against the committed -12.99784 (data/stage4qe_reads_c20.txt, U02, column '2.0 corrected')
+R-A-simple-31 PASS: simple 31: A read 0.005593 against the committed 0.005593 (data/stage4qe_reads_c20.txt, U51, column '2.0 corrected')
+R-E-simple-101 PASS: simple 101: E read -30.73794 against the committed -30.73794 (data/stage4qe_reads_c20.txt, U50, column '2.0 corrected')
+R-E10-simple-101 PASS: simple 101: E10 read -18.39908 against the committed -18.39908 (data/stage4qe_reads_c20.txt, U02, column '2.0 corrected')
+R-A-simple-101 PASS: simple 101: A read 0.000070 against the committed 0.000070 (data/stage4qe_reads_c20.txt, U51, column '2.0 corrected')
+R-E-BE-31 PASS: BE 31: E read -12.14050 against the committed -12.14050 (data/stage4qe_reads_c20.txt, U50, column '2.0 corrected')
+R-E10-BE-31 PASS: BE 31: E10 read -4.47305 against the committed -4.47305 (data/stage4qe_reads_c20.txt, U02, column '2.0 corrected')
+R-A-BE-31 PASS: BE 31: A read 0.002466 against the committed 0.002466 (data/stage4qe_reads_c20.txt, U51, column '2.0 corrected')
+R-E-BE-101 PASS: BE 101: E read -25.90417 against the committed -25.90417 (data/stage4qe_reads_c20.txt, U50, column '2.0 corrected')
+R-E10-BE-101 PASS: BE 101: E10 read -13.64522 against the committed -13.64522 (data/stage4qe_reads_c20.txt, U02, column '2.0 corrected')
+R-A-BE-101 PASS: BE 101: A read 0.007899 against the committed 0.007899 (data/stage4qe_reads_c20.txt, U51, column '2.0 corrected')
+R-id0 PASS: identity cell c20id0 31 simple against c20 31 simple: E 20.665300209926 / 20.665300209926, E10 12.997838409065 / 12.997838409065, A 0.005593389959 / 0.005593389959
+
+PER CELL (corrected velocities; tag, realization, family)
+  c20        31 simple  E  20.67 (20.66530)  E10  13.00 (12.99784)  A 0.006 (0.005593)  weakest Q1 4.06 (Q1-Q3: 4.06/9.93/6.96)
+            power: [simple 31] G9I-P power (truth a=0.3): w(a) = 0.047/0.096/0.055/0.802/0.001/0.000/0.000; recovered a_marg = 0.261, P(a=0) = 0.047 -> PASS
+            gates: 9I GATES: G9I-0 4/4, G9I-1, G9I-2 4/4, G9I-3 4/4 - ALL PASS; 9J GATES: G9J-0 4/4, G9J-1, G9J-2 4/4 - ALL PASS
+  c20        31 BE      E  12.14 (12.14050)  E10   4.47 (4.47305)  A 0.002 (0.002466)  weakest Q1 2.27 (Q1-Q3: 2.27/4.56/3.07)
+            power: [BE 31] G9I-P power (truth a=0.3): w(a) = 0.001/0.002/0.004/0.993/0.000/0.000/0.000; recovered a_marg = 0.299, P(a=0) = 0.001 -> PASS
+            gates: 9I GATES: G9I-0 4/4, G9I-1, G9I-2 4/4, G9I-3 4/4 - ALL PASS; 9J GATES: G9J-0 4/4, G9J-1, G9J-2 4/4 - ALL PASS
+  c20       101 simple  E  30.74 (30.73794)  E10  18.40 (18.39908)  A 0.000 (0.000070)  weakest Q1 6.60 (Q1-Q3: 6.60/14.47/7.08)
+            power: [simple 101] G9I-P power (truth a=0.3): w(a) = 0.000/0.000/0.000/1.000/0.000/0.000/0.000; recovered a_marg = 0.300, P(a=0) = 0.000 -> PASS
+            gates: 9I GATES: G9I-0 4/4, G9I-1, G9I-2 4/4, G9I-3 4/4 - ALL PASS; 9J GATES: G9J-0 4/4, G9J-1, G9J-2 4/4 - ALL PASS
+  c20       101 BE      E  25.90 (25.90417)  E10  13.65 (13.64522)  A 0.008 (0.007899)  weakest Q3 3.62 (Q1-Q3: 5.52/9.75/3.62)
+            power: [BE 101] G9I-P power (truth a=0.3): w(a) = 0.004/0.711/0.242/0.041/0.002/0.000/0.000; recovered a_marg = 0.133, P(a=0) = 0.004 -> FAIL
+            gates: 9I GATES: G9I-0 4/4, G9I-1, G9I-2 4/4, G9I-3 4/4 - ALL PASS; 9J GATES: G9J-0 4/4, G9J-1, G9J-2 4/4 - ALL PASS
+  c20r202s  202 simple  E  27.38 (27.38183)  E10  19.47 (19.47011)  A 0.004 (0.004097)  weakest Q1 6.18 (Q1-Q3: 6.18/11.14/9.65)
+            power: [simple 202] G9I-P power (truth a=0.3): w(a) = 0.001/0.000/0.015/0.983/0.001/0.000/0.000; recovered a_marg = 0.298, P(a=0) = 0.001 -> PASS
+            gates: 9I GATES: G9I-0 4/4, G9I-1, G9I-2 4/4, G9I-3 4/4 - ALL PASS; 9J GATES: G9J-0 4/4, G9J-1, G9J-2 4/4 - ALL PASS
+  c20r202b  202 BE      E  20.96 (20.96414)  E10  13.05 (13.05272)  A 0.003 (0.002983)  weakest Q1 4.43 (Q1-Q3: 4.43/8.65/5.86)
+            power: [BE 202] G9I-P power (truth a=0.3): w(a) = 0.006/0.004/0.000/0.988/0.002/0.000/0.000; recovered a_marg = 0.298, P(a=0) = 0.006 -> PASS
+            gates: 9I GATES: G9I-0 4/4, G9I-1, G9I-2 4/4, G9I-3 4/4 - ALL PASS; 9J GATES: G9J-0 4/4, G9J-1, G9J-2 4/4 - ALL PASS
+  c20r303s  303 simple  E  23.96 (23.95774)  E10  21.12 (21.12223)  A 0.035 (0.034848)  weakest Q3 3.36 (Q1-Q3: 5.61/15.69/3.36)
+            power: [simple 303] G9I-P power (truth a=0.3): w(a) = 0.000/0.000/0.055/0.942/0.003/0.000/0.000; recovered a_marg = 0.295, P(a=0) = 0.000 -> PASS
+            gates: 9I GATES: G9I-0 4/4, G9I-1, G9I-2 4/4, G9I-3 4/4 - ALL PASS; 9J GATES: G9J-0 4/4, G9J-1, G9J-2 4/4 - ALL PASS
+  c20r303b  303 BE      E  11.55 (11.55407)  E10   8.72 (8.72001)  A 0.078 (0.078443)  weakest Q3 2.45 (Q1-Q3: 3.05/7.34/2.45)
+            power: [BE 303] G9I-P power (truth a=0.3): w(a) = 0.002/0.003/0.009/0.985/0.001/0.000/0.000; recovered a_marg = 0.298, P(a=0) = 0.002 -> PASS
+            gates: 9I GATES: G9I-0 4/4, G9I-1, G9I-2 4/4, G9I-3 4/4 - ALL PASS; 9J GATES: G9J-0 4/4, G9J-1, G9J-2 4/4 - ALL PASS
+  c20r404s  404 simple  E  24.81 (24.81193)  E10  15.55 (15.55150)  A 0.073 (0.072904)  weakest Q3 4.35 (Q1-Q3: 5.57/12.40/4.35)
+            power: [simple 404] G9I-P power (truth a=0.3): w(a) = 0.000/0.001/0.002/0.987/0.010/0.000/0.000; recovered a_marg = 0.301, P(a=0) = 0.000 -> PASS
+            gates: 9I GATES: G9I-0 4/4, G9I-1, G9I-2 4/4, G9I-3 4/4 - ALL PASS; 9J GATES: G9J-0 4/4, G9J-1, G9J-2 4/4 - ALL PASS
+  c20r404b  404 BE      E  13.11 (13.11166)  E10   3.85 (3.85469)  A 0.021 (0.020778)  weakest Q3 -0.18 (Q1-Q3: 2.69/7.99/-0.18)
+            power: [BE 404] G9I-P power (truth a=0.3): w(a) = 0.000/0.000/0.000/0.997/0.002/0.000/0.000; recovered a_marg = 0.300, P(a=0) = 0.000 -> PASS
+            gates: 9I GATES: G9I-0 4/4, G9I-1, G9I-2 4/4, G9I-3 4/4 - ALL PASS; 9J GATES: G9J-0 4/4, G9J-1, G9J-2 4/4 - ALL PASS
+  c20r505s  505 simple  E  27.25 (27.25258)  E10  18.33 (18.33029)  A 0.000 (0.000042)  weakest Q1 5.85 (Q1-Q3: 5.85/14.11/6.84)
+            power: [simple 505] G9I-P power (truth a=0.3): w(a) = 0.000/0.001/0.061/0.937/0.001/0.000/0.000; recovered a_marg = 0.294, P(a=0) = 0.000 -> PASS
+            gates: 9I GATES: G9I-0 4/4, G9I-1, G9I-2 4/4, G9I-3 4/4 - ALL PASS; 9J GATES: G9J-0 4/4, G9J-1, G9J-2 4/4 - ALL PASS
+  c20r505b  505 BE      E  20.06 (20.06322)  E10  11.14 (11.14095)  A 0.000 (0.000496)  weakest Q1 3.21 (Q1-Q3: 3.21/10.18/4.59)
+            power: [BE 505] G9I-P power (truth a=0.3): w(a) = 0.000/0.001/0.996/0.003/0.001/0.000/0.000; recovered a_marg = 0.200, P(a=0) = 0.000 -> PASS
+            gates: 9I GATES: G9I-0 4/4, G9I-1, G9I-2 4/4, G9I-3 4/4 - ALL PASS; 9J GATES: G9J-0 4/4, G9J-1, G9J-2 4/4 - ALL PASS
+
+PER FAMILY (over the realizations present; standard deviation with ddof 1)
+  simple E   n 6: mean 25.8012, sd 3.4563, min 20.6653, max 30.7379
+  simple E10 n 6: mean 17.6452, sd 2.9134, min 12.9978, max 21.1222
+  simple A   n 6: mean 0.0196, sd 0.0292, min 0.0000, max 0.0729
+  BE     E   n 6: mean 17.2896, sd 5.8698, min 11.5541, max 25.9042
+  BE     E10 n 6: mean 9.1478, sd 4.2309, min 3.8547, max 13.6452
+  BE     A   n 6: mean 0.0188, sd 0.0301, min 0.0005, max 0.0784
+
+THE LINES OF THE PLAN (calcs/stage4qf_spec.md, part A), on 12 of 12 cells
+  smallest E 11.5541 (c20r303b 303 BE); smallest E10 3.8547 (c20r404b 404 BE); largest A 0.078443
+  E: NONE OF THE THREE: every E at least 5 but an A above 0.05 (the plan names no line for this case)
+  E10: HOLDS (every E10 at least 2)
+  four further realizations (606, 707, 808, 909): not asked for (smallest E 11.55; the rule asks for them if it lies between 5 and 10, read on the twelve cells)
+  power test failed in 0 of 8 new cells
+
+checks: 14 of 14 PASS
+done (0.8 min)

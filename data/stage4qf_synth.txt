@@ -1,0 +1,211 @@
+STAGE 4QF part C: synthetic skies read by the same readers (2026-12-15 07:20)
+plan: calcs/stage4qf_spec.md, Part C (lines fixed before any run). EDR3 only, CPU only, no DR4 table read; moves no credence.
+tables of tag c20: data/stage9i_lpp_t3c20_{seed}_{law}.npy, data/stage9j_lpp_t3c20_{seed}_{law}.npy (cell log-probabilities); grids from the matching *_tables_* files
+pairs: calcs/dr4_t3_loader.py through pairs() of calcs/dr4_t3_read.py, T3_ROT=1 (corrected velocities)
+
+pairs 14071; histogram shape (separation bin, velocity bin, angle bin) = (4, 20, 6); pairs per stratum and separation bin (0.2-2, 2-6, 6-20, 20-50 kAU):
+  Q1: [2203, 835, 399, 81] (total 3518)
+  Q2: [2372, 736, 356, 54] (total 3518)
+  Q3: [2635, 602, 242, 38] (total 3517)
+  Q4: [2740, 511, 226, 41] (total 3518)
+PASS C00 corrected velocities in effect and pair count: n = 14071, rot = True
+  tables simple 31 loaded (13 s)
+  tables simple 101 loaded (13 s)
+  tables BE 31 loaded (13 s)
+  tables BE 101 loaded (14 s)
+
+AXES of a table (A, NQ, FC, FF, FPM, KW, SQ, WS), from load_strata of calcs/dr4_t3_read.py; grid values of FF, KW, WS from the source of calcs/stage9i_finealpha.py (not stored in the tables):
+  0 A   amplitude, 13 nodes: 0.0 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 1.1 1.2
+  1 NQ  quality quartile Q1..Q4 (clean strata = Q1-Q3, indices 0-2)
+  2 FC  companion fraction: [0.0, 0.1, 0.2, 0.35, 0.5, 0.7] (shared across the clean strata in all three reads)
+  3 FF  fly-by fraction f_fly: [0.05, 0.1] (shared)
+  4 FPM f_pm, per stratum: [1.2, 1.5, 1.8, 2.1, 2.4, 3.0] (source [1.2, 1.5, 1.8, 2.1, 2.4, 3.0])
+  5 KW  kw (wobble scale factor): [0.7, 1.0, 1.4] (shared)
+  6 SQ  sq, per stratum: [0.0, 0.1, 0.2, 0.3] (source [0.0, 0.1, 0.2, 0.3])
+  7 WS  ws2: [0.0, 0.045] (shared)
+  the measured companion prior LNPI over the FC nodes (ln weight; the same array in all four cells: True): 0.00: -4886.95, 0.10: -0.96, 0.20: -0.43, 0.35: -0.29, 0.50: -4.97, 0.70: -153.72
+  normalized prior weights: 0.00: 0.0000, 0.10: 0.2140, 0.20: 0.3645, 0.35: 0.4176, 0.50: 0.0039, 0.70: 0.0000
+  a truth fraction of 0.10, 0.20, 0.35 is the FC node of index 1, 2, 3 exactly (one node, the same in every stratum); each lies inside the support of the prior
+
+IDENTITY 1: the real corrected histogram through this path against data/stage4qe_reads_c20.txt (rows U50 = lnZ(0.5)-lnZ(0) marginal, U02 = the same at the node 0.10, U51 = marginal amplitude; last column = 2.0, corrected)
+PASS I1 U50 simple 31: this path -20.66530 (unrounded -20.665300209926), committed -20.66530
+PASS I1 U02 simple 31: this path -12.99784 (unrounded -12.997838409065), committed -12.99784
+PASS I1 U51 simple 31: this path 0.005593 (unrounded 0.005593389959), committed 0.005593
+PASS I1 U50 simple 101: this path -30.73794 (unrounded -30.737943324326), committed -30.73794
+PASS I1 U02 simple 101: this path -18.39908 (unrounded -18.399081712887), committed -18.39908
+PASS I1 U51 simple 101: this path 0.000070 (unrounded 0.000069807974), committed 0.000070
+PASS I1 U50 BE 31: this path -12.14050 (unrounded -12.140498365479), committed -12.14050
+PASS I1 U02 BE 31: this path -4.47305 (unrounded -4.473048931606), committed -4.47305
+PASS I1 U51 BE 31: this path 0.002466 (unrounded 0.002466104076), committed 0.002466
+PASS I1 U50 BE 101: this path -25.90417 (unrounded -25.904167851630), committed -25.90417
+PASS I1 U02 BE 101: this path -13.64522 (unrounded -13.645223950341), committed -13.64522
+PASS I1 U51 BE 101: this path 0.007899 (unrounded 0.007899033709), committed 0.007899
+  real sky, own tables: simple 31 E 20.67 E10 13.00 A 0.0056; simple 101 E 30.74 E10 18.40 A 0.0001; BE 31 E 12.14 E10 4.47 A 0.0025; BE 101 E 25.90 E10 13.65 A 0.0079
+
+TRUTHS: amplitude node and FC node pinned; FF, KW, WS at the joint maximum of the clean strata of the REAL corrected sky in the generating cell (each clean stratum maximized over its own FPM, SQ), FPM and SQ of each stratum at its maximum given those (truth_cells of calcs/dr4_t3_read.py on the corrected real tables; flat priors on these axes, so the largest likelihood is the largest posterior). Q4 is drawn at its own best cell but enters none of E, E10, A.
+  [simple 31] a 0.0 f 0.10: FF 0.05 KW 0.7 WS 0.045 | FPM Q1-Q4 3/1.8/3/3 | SQ Q1-Q4 0/0.1/0.1/0.3
+  [simple 31] a 0.0 f 0.20: FF 0.05 KW 0.7 WS 0.045 | FPM Q1-Q4 3/1.8/3/3 | SQ Q1-Q4 0/0/0/0.3
+  [simple 31] a 0.0 f 0.35: FF 0.05 KW 0.7 WS 0.045 | FPM Q1-Q4 3/1.8/2.4/3 | SQ Q1-Q4 0/0/0/0.2
+  [simple 31] a 0.5 f 0.10: FF 0.05 KW 0.7 WS 0.045 | FPM Q1-Q4 3/1.5/2.4/3 | SQ Q1-Q4 0/0.1/0.1/0.3
+  [simple 31] a 0.5 f 0.20: FF 0.05 KW 0.7 WS 0.045 | FPM Q1-Q4 3/1.5/3/3 | SQ Q1-Q4 0/0/0/0.3
+  [simple 31] a 0.5 f 0.35: FF 0.05 KW 0.7 WS 0.045 | FPM Q1-Q4 1.5/1.5/1.2/3 | SQ Q1-Q4 0/0/0/0.2
+  [simple 101] a 0.0 f 0.10: FF 0.05 KW 0.7 WS 0.045 | FPM Q1-Q4 3/3/3/3 | SQ Q1-Q4 0/0/0.1/0.3
+  [simple 101] a 0.0 f 0.20: FF 0.05 KW 0.7 WS 0.045 | FPM Q1-Q4 3/2.1/3/3 | SQ Q1-Q4 0/0/0/0.3
+  [simple 101] a 0.0 f 0.35: FF 0.05 KW 0.7 WS 0.045 | FPM Q1-Q4 3/2.1/2.1/3 | SQ Q1-Q4 0/0/0/0.2
+  [simple 101] a 0.5 f 0.10: FF 0.05 KW 0.7 WS 0.045 | FPM Q1-Q4 3/3/3/3 | SQ Q1-Q4 0/0/0.1/0.3
+  [simple 101] a 0.5 f 0.20: FF 0.05 KW 0.7 WS 0.045 | FPM Q1-Q4 3/1.5/3/3 | SQ Q1-Q4 0/0/0/0.3
+  [simple 101] a 0.5 f 0.35: FF 0.05 KW 0.7 WS 0.045 | FPM Q1-Q4 2.1/1.2/3/3 | SQ Q1-Q4 0/0/0/0.2
+  [BE 31] a 0.0 f 0.10: FF 0.05 KW 0.7 WS 0.045 | FPM Q1-Q4 3/1.8/3/3 | SQ Q1-Q4 0/0.1/0.1/0.3
+  [BE 31] a 0.0 f 0.20: FF 0.05 KW 0.7 WS 0.045 | FPM Q1-Q4 3/1.8/3/3 | SQ Q1-Q4 0/0/0/0.3
+  [BE 31] a 0.0 f 0.35: FF 0.05 KW 0.7 WS 0.045 | FPM Q1-Q4 3/1.8/2.4/3 | SQ Q1-Q4 0/0/0/0.2
+  [BE 31] a 0.5 f 0.10: FF 0.05 KW 0.7 WS 0.045 | FPM Q1-Q4 3/3/3/3 | SQ Q1-Q4 0/0/0.1/0.3
+  [BE 31] a 0.5 f 0.20: FF 0.05 KW 0.7 WS 0.045 | FPM Q1-Q4 3/2.4/2.4/3 | SQ Q1-Q4 0/0/0/0.3
+  [BE 31] a 0.5 f 0.35: FF 0.05 KW 0.7 WS 0.045 | FPM Q1-Q4 1.5/2.4/2.4/3 | SQ Q1-Q4 0/0/0/0.2
+  [BE 101] a 0.0 f 0.10: FF 0.05 KW 0.7 WS 0.045 | FPM Q1-Q4 3/3/3/3 | SQ Q1-Q4 0/0/0.1/0.3
+  [BE 101] a 0.0 f 0.20: FF 0.05 KW 0.7 WS 0.045 | FPM Q1-Q4 3/2.1/3/3 | SQ Q1-Q4 0/0/0/0.3
+  [BE 101] a 0.0 f 0.35: FF 0.05 KW 0.7 WS 0.045 | FPM Q1-Q4 3/2.1/2.1/3 | SQ Q1-Q4 0/0/0/0.2
+  [BE 101] a 0.5 f 0.10: FF 0.05 KW 0.7 WS 0.045 | FPM Q1-Q4 3/2.4/3/3 | SQ Q1-Q4 0/0.1/0.1/0.3
+  [BE 101] a 0.5 f 0.20: FF 0.05 KW 0.7 WS 0.045 | FPM Q1-Q4 2.4/2.4/3/3 | SQ Q1-Q4 0/0/0/0.3
+  [BE 101] a 0.5 f 0.35: FF 0.05 KW 0.7 WS 0.045 | FPM Q1-Q4 2.4/1.5/1.2/3 | SQ Q1-Q4 0/0/0/0.2
+
+IDENTITY 2: the reader on the EXPECTED histogram of each truth (real counts per stratum and separation bin x the truth cell's probabilities, expected_hists of calcs/dr4_t3_read.py), own tables: the amplitude node with the largest posterior (LNPI-marginal read, the read of E and A) must be the truth's. Printed beside it, as description: the same with the fraction pinned at the truth's node, and the cross read (tables of the other realization).
+  PASS [simple 31] truth a 0.0 f 0.10: peak 0.0 (truth 0.0); pinned-at-truth-fraction peak 0.0; E 24.03 E10 24.03 A 0.000 | cross read: peak 0.1, E 15.22 E10 15.22 A 0.085
+  PASS [simple 31] truth a 0.0 f 0.20: peak 0.0 (truth 0.0); pinned-at-truth-fraction peak 0.0; E 23.88 E10 -3.49 A 0.000 | cross read: peak 0.2, E 13.06 E10 -9.38 A 0.129
+  PASS [simple 31] truth a 0.0 f 0.35: peak 0.0 (truth 0.0); pinned-at-truth-fraction peak 0.0; E 21.69 E10 -33.03 A 0.000 | cross read: peak 0.0, E 11.46 E10 -36.76 A 0.115
+  PASS [simple 31] truth a 0.5 f 0.10: peak 0.5 (truth 0.5); pinned-at-truth-fraction peak 0.5; E -27.74 E10 -27.74 A 0.500 | cross read: peak 0.5, E -23.40 E10 -23.40 A 0.560
+  PASS [simple 31] truth a 0.5 f 0.20: peak 0.5 (truth 0.5); pinned-at-truth-fraction peak 0.5; E -26.75 E10 -39.73 A 0.500 | cross read: peak 0.5, E -21.52 E10 -37.66 A 0.633
+  PASS [simple 31] truth a 0.5 f 0.35: peak 0.5 (truth 0.5); pinned-at-truth-fraction peak 0.5; E -21.36 E10 -64.26 A 0.500 | cross read: peak 0.5, E -14.80 E10 -65.33 A 0.594
+  PASS [simple 101] truth a 0.0 f 0.10: peak 0.0 (truth 0.0); pinned-at-truth-fraction peak 0.0; E 23.24 E10 23.24 A 0.000 | cross read: peak 0.0, E 17.64 E10 17.64 A 0.119
+  PASS [simple 101] truth a 0.0 f 0.20: peak 0.0 (truth 0.0); pinned-at-truth-fraction peak 0.0; E 24.75 E10 -1.10 A 0.000 | cross read: peak 0.1, E 18.44 E10 -4.61 A 0.086
+  PASS [simple 101] truth a 0.0 f 0.35: peak 0.0 (truth 0.0); pinned-at-truth-fraction peak 0.0; E 22.94 E10 -32.69 A 0.000 | cross read: peak 0.1, E 15.82 E10 -32.26 A 0.075
+  PASS [simple 101] truth a 0.5 f 0.10: peak 0.5 (truth 0.5); pinned-at-truth-fraction peak 0.5; E -32.17 E10 -32.17 A 0.500 | cross read: peak 0.5, E -22.28 E10 -22.28 A 0.550
+  PASS [simple 101] truth a 0.5 f 0.20: peak 0.5 (truth 0.5); pinned-at-truth-fraction peak 0.5; E -28.53 E10 -44.21 A 0.500 | cross read: peak 0.5, E -16.73 E10 -36.38 A 0.525
+  PASS [simple 101] truth a 0.5 f 0.35: peak 0.5 (truth 0.5); pinned-at-truth-fraction peak 0.5; E -23.71 E10 -70.46 A 0.500 | cross read: peak 0.5, E -12.31 E10 -64.08 A 0.544
+  PASS [BE 31] truth a 0.0 f 0.10: peak 0.0 (truth 0.0); pinned-at-truth-fraction peak 0.0; E 16.02 E10 16.02 A 0.000 | cross read: peak 0.1, E 7.88 E10 7.88 A 0.091
+  PASS [BE 31] truth a 0.0 f 0.20: peak 0.0 (truth 0.0); pinned-at-truth-fraction peak 0.0; E 16.38 E10 -3.47 A 0.000 | cross read: peak 0.1, E 6.58 E10 -9.37 A 0.136
+  PASS [BE 31] truth a 0.0 f 0.35: peak 0.0 (truth 0.0); pinned-at-truth-fraction peak 0.0; E 15.03 E10 -23.76 A 0.000 | cross read: peak 0.1, E 6.46 E10 -28.27 A 0.114
+  PASS [BE 31] truth a 0.5 f 0.10: peak 0.5 (truth 0.5); pinned-at-truth-fraction peak 0.5; E -20.82 E10 -20.82 A 0.500 | cross read: peak 0.5, E -15.34 E10 -15.34 A 0.533
+  PASS [BE 31] truth a 0.5 f 0.20: peak 0.5 (truth 0.5); pinned-at-truth-fraction peak 0.5; E -18.38 E10 -25.69 A 0.500 | cross read: peak 0.5, E -13.25 E10 -22.64 A 0.523
+  PASS [BE 31] truth a 0.5 f 0.35: peak 0.5 (truth 0.5); pinned-at-truth-fraction peak 0.5; E -15.63 E10 -44.82 A 0.500 | cross read: peak 0.5, E -8.65 E10 -45.35 A 0.494
+  PASS [BE 101] truth a 0.0 f 0.10: peak 0.0 (truth 0.0); pinned-at-truth-fraction peak 0.0; E 15.56 E10 15.56 A 0.001 | cross read: peak 0.0, E 8.66 E10 8.66 A 0.137
+  PASS [BE 101] truth a 0.0 f 0.20: peak 0.0 (truth 0.0); pinned-at-truth-fraction peak 0.0; E 16.94 E10 -3.29 A 0.000 | cross read: peak 0.0, E 9.66 E10 -7.42 A 0.114
+  PASS [BE 101] truth a 0.0 f 0.35: peak 0.0 (truth 0.0); pinned-at-truth-fraction peak 0.0; E 16.30 E10 -27.57 A 0.000 | cross read: peak 0.1, E 8.72 E10 -25.30 A 0.091
+  PASS [BE 101] truth a 0.5 f 0.10: peak 0.5 (truth 0.5); pinned-at-truth-fraction peak 0.5; E -21.29 E10 -21.29 A 0.500 | cross read: peak 0.5, E -12.68 E10 -12.68 A 0.508
+  PASS [BE 101] truth a 0.5 f 0.20: peak 0.5 (truth 0.5); pinned-at-truth-fraction peak 0.5; E -18.92 E10 -30.23 A 0.500 | cross read: peak 0.5, E -9.66 E10 -24.23 A 0.486
+  PASS [BE 101] truth a 0.5 f 0.35: peak 0.5 (truth 0.5); pinned-at-truth-fraction peak 0.5; E -16.46 E10 -46.06 A 0.500 | cross read: peak 0.5, E -6.34 E10 -41.48 A 0.471
+  identity 2: 24 of 24 truths peak at their own amplitude node
+
+MOCKS: 200 skies per cell and truth; multinomial per stratum (Q1-Q4) and separation bin at the real counts (draw_mocks of calcs/dr4_t3_read.py); a separation bin the truth cell skips (NaN in the fitter) gets no pairs and is counted as lost. Seed of cell index ic (order simple 31, simple 101, BE 31, BE 101) and truth index it (order a0.0/f0.10, a0.0/f0.20, a0.0/f0.35, a0.5/f0.10, a0.5/f0.20, a0.5/f0.35): 20261215 + 100*ic + it (numpy default_rng).
+  [simple 31] truth a 0.0 f 0.10: seed 20261215, lost pairs per sky 0, read own (simple 31) and cross (simple 101) (4 s)
+  [simple 31] truth a 0.0 f 0.20: seed 20261216, lost pairs per sky 0, read own (simple 31) and cross (simple 101) (7 s)
+  [simple 31] truth a 0.0 f 0.35: seed 20261217, lost pairs per sky 0, read own (simple 31) and cross (simple 101) (11 s)
+  [simple 31] truth a 0.5 f 0.10: seed 20261218, lost pairs per sky 0, read own (simple 31) and cross (simple 101) (15 s)
+  [simple 31] truth a 0.5 f 0.20: seed 20261219, lost pairs per sky 0, read own (simple 31) and cross (simple 101) (18 s)
+  [simple 31] truth a 0.5 f 0.35: seed 20261220, lost pairs per sky 0, read own (simple 31) and cross (simple 101) (22 s)
+  [simple 101] truth a 0.0 f 0.10: seed 20261315, lost pairs per sky 0, read own (simple 101) and cross (simple 31) (26 s)
+  [simple 101] truth a 0.0 f 0.20: seed 20261316, lost pairs per sky 0, read own (simple 101) and cross (simple 31) (30 s)
+  [simple 101] truth a 0.0 f 0.35: seed 20261317, lost pairs per sky 0, read own (simple 101) and cross (simple 31) (33 s)
+  [simple 101] truth a 0.5 f 0.10: seed 20261318, lost pairs per sky 0, read own (simple 101) and cross (simple 31) (37 s)
+  [simple 101] truth a 0.5 f 0.20: seed 20261319, lost pairs per sky 0, read own (simple 101) and cross (simple 31) (41 s)
+  [simple 101] truth a 0.5 f 0.35: seed 20261320, lost pairs per sky 0, read own (simple 101) and cross (simple 31) (44 s)
+  [BE 31] truth a 0.0 f 0.10: seed 20261415, lost pairs per sky 0, read own (BE 31) and cross (BE 101) (48 s)
+  [BE 31] truth a 0.0 f 0.20: seed 20261416, lost pairs per sky 0, read own (BE 31) and cross (BE 101) (51 s)
+  [BE 31] truth a 0.0 f 0.35: seed 20261417, lost pairs per sky 0, read own (BE 31) and cross (BE 101) (55 s)
+  [BE 31] truth a 0.5 f 0.10: seed 20261418, lost pairs per sky 0, read own (BE 31) and cross (BE 101) (59 s)
+  [BE 31] truth a 0.5 f 0.20: seed 20261419, lost pairs per sky 0, read own (BE 31) and cross (BE 101) (63 s)
+  [BE 31] truth a 0.5 f 0.35: seed 20261420, lost pairs per sky 0, read own (BE 31) and cross (BE 101) (66 s)
+  [BE 101] truth a 0.0 f 0.10: seed 20261515, lost pairs per sky 0, read own (BE 101) and cross (BE 31) (70 s)
+  [BE 101] truth a 0.0 f 0.20: seed 20261516, lost pairs per sky 0, read own (BE 101) and cross (BE 31) (74 s)
+  [BE 101] truth a 0.0 f 0.35: seed 20261517, lost pairs per sky 0, read own (BE 101) and cross (BE 31) (77 s)
+  [BE 101] truth a 0.5 f 0.10: seed 20261518, lost pairs per sky 0, read own (BE 101) and cross (BE 31) (81 s)
+  [BE 101] truth a 0.5 f 0.20: seed 20261519, lost pairs per sky 0, read own (BE 101) and cross (BE 31) (85 s)
+  [BE 101] truth a 0.5 f 0.35: seed 20261520, lost pairs per sky 0, read own (BE 101) and cross (BE 31) (89 s)
+  lost pairs over all cells and truths (per sky, summed): 0
+
+TABLE per cell, truth and read: share(E >= 12), share(A <= 0.01); 5th/50th/95th percentiles of E, E10, A
+  [simple 31 ] a 0.0 f 0.10 own  : P(E>=12) 0.930  P(A<=0.01) 0.745 | E  +10.09  +22.49  +32.90 | E10  +10.09  +22.49  +32.90 | A 0.000 0.001 0.089
+  [simple 31 ] a 0.0 f 0.10 cross: P(E>=12) 0.595  P(A<=0.01) 0.100 | E   +2.88  +13.52  +25.60 | E10   +2.88  +13.52  +25.60 | A 0.004 0.113 0.289
+  [simple 31 ] a 0.0 f 0.20 own  : P(E>=12) 0.925  P(A<=0.01) 0.765 | E  +10.08  +21.60  +34.41 | E10  -11.30   -1.77  +10.83 | A 0.000 0.001 0.098
+  [simple 31 ] a 0.0 f 0.20 cross: P(E>=12) 0.490  P(A<=0.01) 0.095 | E   +1.76  +11.66  +23.64 | E10  -18.46   -7.96   +3.94 | A 0.005 0.138 0.283
+  [simple 31 ] a 0.0 f 0.35 own  : P(E>=12) 0.910  P(A<=0.01) 0.790 | E  +11.22  +19.33  +30.67 | E10  -44.74  -30.76  -20.18 | A 0.000 0.001 0.073
+  [simple 31 ] a 0.0 f 0.35 cross: P(E>=12) 0.355  P(A<=0.01) 0.060 | E   +0.73   +9.72  +21.15 | E10  -47.63  -36.83  -23.85 | A 0.007 0.165 0.297
+  [simple 31 ] a 0.5 f 0.10 own  : P(E>=12) 0.000  P(A<=0.01) 0.000 | E  -37.71  -26.49  -16.63 | E10  -37.77  -26.55  -17.32 | A 0.496 0.500 0.559
+  [simple 31 ] a 0.5 f 0.10 cross: P(E>=12) 0.000  P(A<=0.01) 0.000 | E  -35.31  -23.19  -12.10 | E10  -36.11  -23.28  -12.10 | A 0.414 0.593 0.887
+  [simple 31 ] a 0.5 f 0.20 own  : P(E>=12) 0.000  P(A<=0.01) 0.000 | E  -38.16  -26.64  -13.31 | E10  -53.21  -39.83  -27.01 | A 0.497 0.500 0.571
+  [simple 31 ] a 0.5 f 0.20 cross: P(E>=12) 0.000  P(A<=0.01) 0.000 | E  -34.02  -21.00   -8.78 | E10  -51.03  -39.37  -25.41 | A 0.421 0.648 0.898
+  [simple 31 ] a 0.5 f 0.35 own  : P(E>=12) 0.000  P(A<=0.01) 0.000 | E  -30.00  -20.32   -9.31 | E10  -71.79  -61.78  -49.82 | A 0.489 0.500 0.566
+  [simple 31 ] a 0.5 f 0.35 cross: P(E>=12) 0.000  P(A<=0.01) 0.000 | E  -26.22  -16.45   -4.48 | E10  -72.43  -61.42  -48.67 | A 0.398 0.588 0.859
+  [simple 101] a 0.0 f 0.10 own  : P(E>=12) 0.945  P(A<=0.01) 0.590 | E  +11.36  +21.72  +33.60 | E10  +11.36  +21.72  +33.60 | A 0.000 0.002 0.173
+  [simple 101] a 0.0 f 0.10 cross: P(E>=12) 0.730  P(A<=0.01) 0.080 | E   +6.32  +16.41  +27.18 | E10   +6.32  +16.41  +27.18 | A 0.005 0.123 0.300
+  [simple 101] a 0.0 f 0.20 own  : P(E>=12) 0.950  P(A<=0.01) 0.775 | E  +12.20  +23.27  +34.46 | E10  -12.47   -0.31  +13.37 | A 0.000 0.000 0.094
+  [simple 101] a 0.0 f 0.20 cross: P(E>=12) 0.785  P(A<=0.01) 0.085 | E   +6.08  +17.06  +27.57 | E10  -15.21   -2.12   +8.79 | A 0.002 0.103 0.254
+  [simple 101] a 0.0 f 0.35 own  : P(E>=12) 0.935  P(A<=0.01) 0.790 | E  +11.53  +20.63  +32.35 | E10  -44.61  -33.10  -19.81 | A 0.000 0.000 0.086
+  [simple 101] a 0.0 f 0.35 cross: P(E>=12) 0.650  P(A<=0.01) 0.135 | E   +3.79  +13.95  +24.33 | E10  -43.11  -31.43  -20.79 | A 0.003 0.100 0.255
+  [simple 101] a 0.5 f 0.10 own  : P(E>=12) 0.000  P(A<=0.01) 0.000 | E  -45.70  -32.26  -18.61 | E10  -45.77  -32.54  -18.61 | A 0.500 0.502 0.682
+  [simple 101] a 0.5 f 0.10 cross: P(E>=12) 0.000  P(A<=0.01) 0.000 | E  -34.07  -22.59  -12.64 | E10  -34.49  -22.82  -12.64 | A 0.489 0.618 0.873
+  [simple 101] a 0.5 f 0.20 own  : P(E>=12) 0.000  P(A<=0.01) 0.000 | E  -41.99  -29.10  -17.15 | E10  -58.65  -45.35  -32.73 | A 0.499 0.501 0.604
+  [simple 101] a 0.5 f 0.20 cross: P(E>=12) 0.000  P(A<=0.01) 0.000 | E  -27.39  -17.75   -6.79 | E10  -47.69  -36.78  -26.13 | A 0.406 0.579 0.822
+  [simple 101] a 0.5 f 0.35 own  : P(E>=12) 0.000  P(A<=0.01) 0.000 | E  -34.66  -23.58  -12.12 | E10  -81.10  -66.79  -54.59 | A 0.497 0.501 0.666
+  [simple 101] a 0.5 f 0.35 cross: P(E>=12) 0.000  P(A<=0.01) 0.000 | E  -24.65  -13.17   -2.17 | E10  -74.38  -62.53  -48.06 | A 0.357 0.600 0.888
+  [BE 31     ] a 0.0 f 0.10 own  : P(E>=12) 0.710  P(A<=0.01) 0.660 | E   +6.71  +15.39  +24.60 | E10   +6.71  +15.39  +24.60 | A 0.000 0.003 0.137
+  [BE 31     ] a 0.0 f 0.10 cross: P(E>=12) 0.205  P(A<=0.01) 0.095 | E   -2.48   +6.81  +18.06 | E10   -2.48   +6.81  +18.06 | A 0.006 0.116 0.299
+  [BE 31     ] a 0.0 f 0.20 own  : P(E>=12) 0.750  P(A<=0.01) 0.720 | E   +6.30  +15.68  +24.03 | E10  -10.17   -2.01   +7.43 | A 0.000 0.001 0.122
+  [BE 31     ] a 0.0 f 0.20 cross: P(E>=12) 0.180  P(A<=0.01) 0.050 | E   -2.35   +6.00  +15.86 | E10  -17.07   -8.35   +3.36 | A 0.011 0.146 0.333
+  [BE 31     ] a 0.0 f 0.35 own  : P(E>=12) 0.665  P(A<=0.01) 0.720 | E   +6.80  +14.18  +22.75 | E10  -30.84  -21.57  -13.33 | A 0.000 0.001 0.074
+  [BE 31     ] a 0.0 f 0.35 cross: P(E>=12) 0.190  P(A<=0.01) 0.055 | E   -1.46   +6.57  +15.14 | E10  -37.11  -26.57  -17.52 | A 0.009 0.127 0.346
+  [BE 31     ] a 0.5 f 0.10 own  : P(E>=12) 0.000  P(A<=0.01) 0.000 | E  -28.91  -19.25  -11.02 | E10  -28.91  -19.25  -11.02 | A 0.486 0.501 0.784
+  [BE 31     ] a 0.5 f 0.10 cross: P(E>=12) 0.000  P(A<=0.01) 0.000 | E  -23.86  -15.65   -5.21 | E10  -23.86  -15.65   -5.21 | A 0.354 0.574 0.890
+  [BE 31     ] a 0.5 f 0.20 own  : P(E>=12) 0.000  P(A<=0.01) 0.000 | E  -26.84  -18.48   -8.37 | E10  -37.23  -27.53  -16.81 | A 0.487 0.500 0.698
+  [BE 31     ] a 0.5 f 0.20 cross: P(E>=12) 0.000  P(A<=0.01) 0.000 | E  -22.49  -14.95   -4.10 | E10  -35.33  -25.66  -15.38 | A 0.335 0.582 0.908
+  [BE 31     ] a 0.5 f 0.35 own  : P(E>=12) 0.000  P(A<=0.01) 0.000 | E  -25.06  -15.23   -6.15 | E10  -53.42  -41.49  -31.64 | A 0.456 0.500 0.586
+  [BE 31     ] a 0.5 f 0.35 cross: P(E>=12) 0.000  P(A<=0.01) 0.000 | E  -16.52   -9.35   +1.40 | E10  -52.05  -41.48  -30.91 | A 0.222 0.516 0.938
+  [BE 101    ] a 0.0 f 0.10 own  : P(E>=12) 0.695  P(A<=0.01) 0.690 | E   +5.56  +14.74  +24.49 | E10   +5.56  +14.74  +24.49 | A 0.000 0.003 0.149
+  [BE 101    ] a 0.0 f 0.10 cross: P(E>=12) 0.255  P(A<=0.01) 0.050 | E   +0.21   +7.98  +17.64 | E10   +0.21   +7.98  +17.64 | A 0.010 0.170 0.337
+  [BE 101    ] a 0.0 f 0.20 own  : P(E>=12) 0.760  P(A<=0.01) 0.735 | E   +7.23  +16.53  +25.93 | E10  -12.15   -1.51   +7.50 | A 0.000 0.001 0.107
+  [BE 101    ] a 0.0 f 0.20 cross: P(E>=12) 0.325  P(A<=0.01) 0.115 | E   +1.05   +9.16  +19.40 | E10  -13.54   -4.98   +5.09 | A 0.002 0.140 0.339
+  [BE 101    ] a 0.0 f 0.35 own  : P(E>=12) 0.680  P(A<=0.01) 0.780 | E   +5.24  +15.37  +23.91 | E10  -36.34  -25.56  -17.98 | A 0.000 0.001 0.094
+  [BE 101    ] a 0.0 f 0.35 cross: P(E>=12) 0.250  P(A<=0.01) 0.120 | E   -2.91   +8.11  +17.58 | E10  -35.52  -24.71  -14.96 | A 0.003 0.130 0.326
+  [BE 101    ] a 0.5 f 0.10 own  : P(E>=12) 0.000  P(A<=0.01) 0.000 | E  -33.05  -22.07  -11.01 | E10  -33.05  -22.13  -11.01 | A 0.492 0.500 0.607
+  [BE 101    ] a 0.5 f 0.10 cross: P(E>=12) 0.000  P(A<=0.01) 0.000 | E  -22.85  -13.15   -4.16 | E10  -22.87  -13.16   -4.16 | A 0.395 0.575 0.918
+  [BE 101    ] a 0.5 f 0.20 own  : P(E>=12) 0.000  P(A<=0.01) 0.000 | E  -28.13  -18.77   -9.96 | E10  -38.01  -28.52  -18.86 | A 0.431 0.500 0.597
+  [BE 101    ] a 0.5 f 0.20 cross: P(E>=12) 0.000  P(A<=0.01) 0.000 | E  -18.60   -8.90   +0.02 | E10  -31.81  -23.87  -13.74 | A 0.251 0.502 0.851
+  [BE 101    ] a 0.5 f 0.35 own  : P(E>=12) 0.000  P(A<=0.01) 0.000 | E  -26.28  -15.17   -5.71 | E10  -53.63  -43.55  -33.12 | A 0.442 0.500 0.538
+  [BE 101    ] a 0.5 f 0.35 cross: P(E>=12) 0.000  P(A<=0.01) 0.000 | E  -14.70   -6.74   +2.37 | E10  -50.24  -39.34  -30.33 | A 0.191 0.500 0.877
+
+LINES of the plan (skies with a true amplitude of 0.5; a fraction is CALIBRATED only if every cell passes in both reads):
+  f 0.10, E (E reaches 12 in at most 5%): CALIBRATED
+  f 0.10, A (A at most 0.01 in at most 5%): CALIBRATED
+  f 0.20, E (E reaches 12 in at most 5%): CALIBRATED
+  f 0.20, A (A at most 0.01 in at most 5%): CALIBRATED
+  f 0.35, E (E reaches 12 in at most 5%): CALIBRATED
+  f 0.35, A (A at most 0.01 in at most 5%): CALIBRATED
+
+DESCRIPTION, skies with a true amplitude of 0 (median [5th, 95th] of E, E10, A; share with E >= 12; share with A <= 0.01):
+  f 0.10 [simple 31 ] own  : E +22.49 [+10.09, +32.90]  E10 +22.49 [+10.09, +32.90]  A 0.001 [0.000, 0.089]  P(E>=12) 0.930  P(A<=0.01) 0.745
+  f 0.10 [simple 31 ] cross: E +13.52 [+2.88, +25.60]  E10 +13.52 [+2.88, +25.60]  A 0.113 [0.004, 0.289]  P(E>=12) 0.595  P(A<=0.01) 0.100
+  f 0.10 [simple 101] own  : E +21.72 [+11.36, +33.60]  E10 +21.72 [+11.36, +33.60]  A 0.002 [0.000, 0.173]  P(E>=12) 0.945  P(A<=0.01) 0.590
+  f 0.10 [simple 101] cross: E +16.41 [+6.32, +27.18]  E10 +16.41 [+6.32, +27.18]  A 0.123 [0.005, 0.300]  P(E>=12) 0.730  P(A<=0.01) 0.080
+  f 0.10 [BE 31     ] own  : E +15.39 [+6.71, +24.60]  E10 +15.39 [+6.71, +24.60]  A 0.003 [0.000, 0.137]  P(E>=12) 0.710  P(A<=0.01) 0.660
+  f 0.10 [BE 31     ] cross: E +6.81 [-2.48, +18.06]  E10 +6.81 [-2.48, +18.06]  A 0.116 [0.006, 0.299]  P(E>=12) 0.205  P(A<=0.01) 0.095
+  f 0.10 [BE 101    ] own  : E +14.74 [+5.56, +24.49]  E10 +14.74 [+5.56, +24.49]  A 0.003 [0.000, 0.149]  P(E>=12) 0.695  P(A<=0.01) 0.690
+  f 0.10 [BE 101    ] cross: E +7.98 [+0.21, +17.64]  E10 +7.98 [+0.21, +17.64]  A 0.170 [0.010, 0.337]  P(E>=12) 0.255  P(A<=0.01) 0.050
+  f 0.20 [simple 31 ] own  : E +21.60 [+10.08, +34.41]  E10 -1.77 [-11.30, +10.83]  A 0.001 [0.000, 0.098]  P(E>=12) 0.925  P(A<=0.01) 0.765
+  f 0.20 [simple 31 ] cross: E +11.66 [+1.76, +23.64]  E10 -7.96 [-18.46, +3.94]  A 0.138 [0.005, 0.283]  P(E>=12) 0.490  P(A<=0.01) 0.095
+  f 0.20 [simple 101] own  : E +23.27 [+12.20, +34.46]  E10 -0.31 [-12.47, +13.37]  A 0.000 [0.000, 0.094]  P(E>=12) 0.950  P(A<=0.01) 0.775
+  f 0.20 [simple 101] cross: E +17.06 [+6.08, +27.57]  E10 -2.12 [-15.21, +8.79]  A 0.103 [0.002, 0.254]  P(E>=12) 0.785  P(A<=0.01) 0.085
+  f 0.20 [BE 31     ] own  : E +15.68 [+6.30, +24.03]  E10 -2.01 [-10.17, +7.43]  A 0.001 [0.000, 0.122]  P(E>=12) 0.750  P(A<=0.01) 0.720
+  f 0.20 [BE 31     ] cross: E +6.00 [-2.35, +15.86]  E10 -8.35 [-17.07, +3.36]  A 0.146 [0.011, 0.333]  P(E>=12) 0.180  P(A<=0.01) 0.050
+  f 0.20 [BE 101    ] own  : E +16.53 [+7.23, +25.93]  E10 -1.51 [-12.15, +7.50]  A 0.001 [0.000, 0.107]  P(E>=12) 0.760  P(A<=0.01) 0.735
+  f 0.20 [BE 101    ] cross: E +9.16 [+1.05, +19.40]  E10 -4.98 [-13.54, +5.09]  A 0.140 [0.002, 0.339]  P(E>=12) 0.325  P(A<=0.01) 0.115
+  f 0.35 [simple 31 ] own  : E +19.33 [+11.22, +30.67]  E10 -30.76 [-44.74, -20.18]  A 0.001 [0.000, 0.073]  P(E>=12) 0.910  P(A<=0.01) 0.790
+  f 0.35 [simple 31 ] cross: E +9.72 [+0.73, +21.15]  E10 -36.83 [-47.63, -23.85]  A 0.165 [0.007, 0.297]  P(E>=12) 0.355  P(A<=0.01) 0.060
+  f 0.35 [simple 101] own  : E +20.63 [+11.53, +32.35]  E10 -33.10 [-44.61, -19.81]  A 0.000 [0.000, 0.086]  P(E>=12) 0.935  P(A<=0.01) 0.790
+  f 0.35 [simple 101] cross: E +13.95 [+3.79, +24.33]  E10 -31.43 [-43.11, -20.79]  A 0.100 [0.003, 0.255]  P(E>=12) 0.650  P(A<=0.01) 0.135
+  f 0.35 [BE 31     ] own  : E +14.18 [+6.80, +22.75]  E10 -21.57 [-30.84, -13.33]  A 0.001 [0.000, 0.074]  P(E>=12) 0.665  P(A<=0.01) 0.720
+  f 0.35 [BE 31     ] cross: E +6.57 [-1.46, +15.14]  E10 -26.57 [-37.11, -17.52]  A 0.127 [0.009, 0.346]  P(E>=12) 0.190  P(A<=0.01) 0.055
+  f 0.35 [BE 101    ] own  : E +15.37 [+5.24, +23.91]  E10 -25.56 [-36.34, -17.98]  A 0.001 [0.000, 0.094]  P(E>=12) 0.680  P(A<=0.01) 0.780
+  f 0.35 [BE 101    ] cross: E +8.11 [-2.91, +17.58]  E10 -24.71 [-35.52, -14.96]  A 0.130 [0.003, 0.326]  P(E>=12) 0.250  P(A<=0.01) 0.120
+
+checks: 13 of 13 pass; identity 2: 24 of 24
+run time 103 s (CPU; mocks 89 s)
+Moves no credence; changes no wording by itself.

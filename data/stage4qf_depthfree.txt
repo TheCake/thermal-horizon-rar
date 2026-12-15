@@ -1,0 +1,66 @@
+STAGE 4QF PART B: the component of the pair velocity that is free of the depth term
+(plan calcs/stage4qf_spec.md, Part B). Invocation: read. Run 2026-12-15 06:23:40 UTC. EDR3 catalogue only; no DR4 table read.
+
+DEFINITIONS (enough to recompute R_par and R_perp from the loader's arrays)
+- Pairs: the 14,071 kept pairs of Paper 1, mask t3_load('edr3', 'scale:1')['ok'] of calcs/dr4_t3_loader.py.
+  close = projected separation s_d in [0.2, 2) kAU; wide = [6, 30) kAU (t3_load()['s_d'], kAU).
+- Relative velocity (star 2 minus star 1), mas/yr, as in dr4_t3_loader._arrays with T3_ROT=1:
+  vx = pmra2 - pmra1 - spx + pmcor*sux,  vy = pmdec2 - pmdec1 - spy + pmcor*suy,
+  (spx, spy) = dr4_t3_loader._triad_turn(d, d) = the mean of [star 1 carried into star 2's east/north axes] and
+  [star 2 carried into star 1's], i.e. the difference is the mean of the difference taken in star 2's axes and in star 1's;
+  pmcor = rvs*theta*plx/4.74047 along the separation unit vector (sux, suy) (the radial-velocity term; rvs = error-weighted
+  mean of the catalogue columns dr2_radial_velocity1/2, as in the loader; where no star has one the term is zero).
+  These arrays are internal to _arrays() (vx_, vy_) and are NOT returned by t3_load(); this script rebuilds them and checks
+  its scaled speed against t3_load()['vt_d'] to 1e-12.
+- Systemic proper motion (ax, ay): the mean of the two stars' proper motions expressed in the same two frames:
+  ax = 0.5*[0.5*(pmra2 + V1.p2) + 0.5*(V2.p1 + pmra1)], ay likewise with q (Vi = star i's proper motion as a 3-vector,
+  p/q = east/north unit vectors at the other star). u_hat = (ax, ay)/|(ax, ay)|; perp_hat = (-u_y, u_x) (u_hat turned by 90 deg;
+  its sign does not matter, only absolute values enter). Components are in (east, north) = (pmra, pmdec) order.
+- Components: v_par = vx*u_x + vy*u_y, v_perp = -vx*u_y + vy*u_x (mas/yr). Scaled as in Paper 1: x_scaled =
+  (4.74047/plx * x) / (0.9417*sqrt(Mtot/s_d)), plx = mean of parallax1, parallax2 (catalogue), Mtot = t3_load()['Mtot_d'],
+  s_d in kAU. So hypot(par, perp) scaled = t3_load()['vt_d'] (checked).
+- R_par = median|par_scaled|(wide) / median|par_scaled|(close); R_perp likewise; D = R_par - R_perp.
+- Usable radial velocity (subset): either star with a finite catalogue value of |RV| < 1e+19 (fill value 1e20 = missing), as stage 4QC.
+- Loader names: function dr4_t3_loader.t3_load (and _arrays inside it); returned arrays: ok, s_d (separation, kAU),
+  Mtot_d, vt_d (scaled speed), sig_S; the catalogue columns pmra1, pmdec1, pmra2, pmdec2 (proper motions), parallax1,
+  parallax2 (parallax), ra1, dec1, ra2, dec2; scale velocity v_c = 0.9417*sqrt(Mtot_d/s_d) km/s; the corrected components
+  vx_, vy_ and the radial-velocity weights are local to _arrays(); no radial-velocity flag is returned by the loader.
+- Radial-velocity column used: dr2_radial_velocity1/2; over the kept pairs 14499 star values carry the fill 1e20 and 0 are NaN.
+
+(1) IDENTITY
+  T3_ROT unset: largest |own scaled speed - loader vt_d| 4.4e-16 (mark 1e-12); |Mtot - Mtot_d| 0.0e+00; ratio of medians 6-30/0.2-2 kAU 1.0784 (mark 1.0784) -> PASS
+  T3_ROT = 1: largest |own scaled speed - loader vt_d| 4.4e-16 (mark 1e-12); |Mtot - Mtot_d| 0.0e+00; ratio of medians 6-30/0.2-2 kAU 1.0600 (mark 1.0600) -> PASS
+  split: largest |hypot(par, perp) - vt_d| over the kept pairs 1.3e-15 (mark 1e-12) -> PASS
+  systemic: median |common-frame mean| 60.321 mas/yr; largest relative difference from the plain mean (4QC's mu) 1.4e-04
+  pairs: close 9950, wide 1361; with a usable radial velocity: close 7060, wide 1065
+
+(3) ISOTROPY OF THE CLOSE PAIRS (0.2-2 kAU), paired bootstrap 2,000, seed 2
+  median |par| 0.3135, median |perp| 0.3197, ratio 0.9807 (68% 0.9620-0.9965; 95% 0.9484-1.0128)
+
+FROM THE FORECAST (data/stage4qf_depthfree_forecast.txt): D_inj 0.0262, sigma_D 0.0481, POWER-LIMITED yes; subset D_inj 0.0214
+
+ALL PAIRS (close 9950, wide 1361); paired bootstrap over pairs, 2000 draws, seed 12 (wide and close resampled separately, both components from the same draw)
+  R_par  +1.0699  68% +1.0455 to +1.0971  95% +1.0132 to +1.1251
+  R_perp +1.0709  68% +1.0323 to +1.1037  95% +0.9963 to +1.1403
+  D      -0.0011  68% -0.0422 to +0.0467  95% -0.0876 to +0.0900
+  R_full +1.0600  68% +1.0384 to +1.0816  95% +1.0130 to +1.1096
+  description: R_perp 1.0709 beside the full vector 1.0600 (stage 4QE 1.060)
+
+PAIRS WITH A USABLE RADIAL VELOCITY (close 7060, wide 1065); description, subset D_inj (depth only) 0.0214
+  R_par  +1.0590  68% +1.0287 to +1.0900  95% +0.9889 to +1.1265
+  R_perp +1.0625  68% +1.0222 to +1.1074  95% +0.9842 to +1.1454
+  D      -0.0035  68% -0.0589 to +0.0465  95% -0.1090 to +0.1010
+  R_full +1.0526  68% +1.0249 to +1.0780  95% +0.9986 to +1.1014
+
+PER SEPARATION BIN: median |par| and |perp| (scaled), bootstrap 2,000 (seed 12 stream), 68% and 95%
+   0.2-2    kAU  n  9950  par 0.3135 (0.3097-0.3168; 0.3063-0.3209)  perp 0.3197 (0.3156-0.3243; 0.3125-0.3277)
+     2-6    kAU  n  2684  par 0.3243 (0.3163-0.3328; 0.3113-0.3388)  perp 0.3394 (0.3301-0.3456; 0.3244-0.3519)
+     6-20   kAU  n  1223  par 0.3300 (0.3206-0.3371; 0.3073-0.3439)  perp 0.3410 (0.3314-0.3537; 0.3201-0.3676)
+    20-50   kAU  n   214  par 0.4093 (0.3820-0.4301; 0.3519-0.4486)  perp 0.3475 (0.3207-0.3662; 0.3070-0.3922)
+
+THE PLAN'S LINES (applied in the order the plan lists them):
+  DEPTH SHOWS needs the 95% interval of D (-0.0876 to +0.0900) to exclude 0 and D -0.0011 >= D_inj/2 0.0131: no
+  NO DEPTH AT THE PREDICTED SIZE needs the 95% interval of D below D_inj 0.0262: no
+
+POWER-LIMITED; UNDECIDED
+runtime 16 s

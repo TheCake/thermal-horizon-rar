@@ -19,10 +19,9 @@ are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
   of §9A; PREREG L534-537), 8 only by Test 5 or P10. A larger sample needs the author's explicit YES.
 - **PAPER 1 = DRAFT 0.22, CORRECTION 27, the recomputed edition (ef2645b; stage 4QE in 35005cd, 05cfe1c).**
   Axis turn removed (T3_ROT=1): ratio 1.060 (1.038-1.082) against 1.010-1.020 modeled; census 8 and
-  2, P 0.061-0.073, fragile; full sample 0.57 / 0.77 (older rule 0.42 / 0.62, no class). THE LIMIT
-  STANDS: clean strata 0.00-0.01, amplitude 0.5 excluded by 12-31 (4.5-18 converted). FOUND 12-14:
-  the stratified fits had the ceiling term 1.4142 (refit with 2.0, tag c20); the injection fits of
-  10-11 still have it (not repeated; disclosed). OUTSIDE READS 12-15 (Grok, Gemini; texts under
+  2, P 0.061-0.073, fragile; full sample 0.57 / 0.77; clean strata 0.00-0.01, amplitude 0.5 excluded
+  by 12-31 (4.5-18 converted); stratified fits refitted with the ceiling term 2.0 (tag c20; the
+  injection fits of 10-11 still at 1.4142, disclosed). OUTSIDE READS 12-15 (Grok, Gemini; texts under
   private/t3_prep/ext_reads_1215/): geometry confirmed (the same three terms and signs); BOTH say
   "upper limit" is over-worded (12-31 rests on the companion prior; 4.5-18 at the converted rate;
   per-stratum bar not met), no synthetic test under the leakage curve, two realizations only,

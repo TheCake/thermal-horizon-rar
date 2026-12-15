@@ -1,0 +1,25 @@
+9I THE FINE-ALPHA DROP SCAN (pre-reg committed BEFORE any run; decider-adjacent — movement by the pre-signed map ONLY)
+
+G9I-1 combiner analytic unit check: lse = 0.916290731874 vs ln(2.5) = 0.916290731874 -> PASS
+
+[simple 404] G9I-2 synthetic census (counts == ND, 3 strata) -> PASS
+[simple 404] G9I-0 / G9I-3 lineage gates SKIPPED (T3MODE=two off the identity point or T3_ETAWR given; no 9F product read)  (22.5 min)
+T3 [simple 404] log-prob table data/stage9i_lpp_t3c20r404s_404_simple.npy float64 shape (7, 4, 6, 2, 6, 3, 4, 2, 4, 20, 6) (186 MB); kept model draws outside the histogram range: 1.262e-03 of 15402646792
+[simple 404] M-DROP lnZ(a)-lnZ(0) = +0.0/+1.5/+3.2/-1.6/-10.1/-24.7/-37.5
+[simple 404] M-DROP fine: w(a) = 0.034/0.147/0.812/0.007/0.000/0.000/0.000; a_marg = 0.179, P(a=0) = 0.034, P(a<=0.1) = 0.181, dN = +1.6
+[simple 404] M-STD  fine: w(a) = 0.002/0.012/0.961/0.025/0.000/0.000/0.000; a_marg = 0.201, P(a=0) = 0.002, dN = +4.4
+    Q1-alone: w(a) = 0.44/0.15/0.22/0.16/0.02/0.00/0.00; a_marg = 0.118
+    Q2-alone: w(a) = 0.06/0.23/0.48/0.22/0.01/0.00/0.00; a_marg = 0.189
+    Q3-alone: w(a) = 0.00/0.10/0.83/0.05/0.01/0.00/0.00; a_marg = 0.197
+    Q4-alone: w(a) = 0.00/0.00/0.01/0.00/0.03/0.09/0.85; a_marg = 0.576
+[simple 404] profile a_hat(drop, fine) = 0.177
+[simple 404] G9I-P power (truth a=0.3): w(a) = 0.000/0.001/0.002/0.987/0.010/0.000/0.000; recovered a_marg = 0.301, P(a=0) = 0.000 -> PASS
+
+GATES: G9I-0 4/4, G9I-1, G9I-2 4/4, G9I-3 4/4 - ALL PASS
+T3: G9I-0 and G9I-3 were SKIPPED (off the identity point); the line above counts them as passed only by convention
+
+I-bars: POWER-FAIL rows 0/4; SMALL-ALPHA rows 1/4; NEWTON-FLAT rows 0/4
+==> 9I VERDICT (locked grammar): I-GRAY-CARRIED - rows stand as measurements.
+    CREDENCE (pre-signed map): HOLD 53.
+
+done (22.5 min)

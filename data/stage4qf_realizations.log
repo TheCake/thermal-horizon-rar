@@ -1,0 +1,39 @@
+2026-12-15T06:18:28Z start 9i tag c20id0 cell 31 simple (console data/stage4qf_console_9i_c20id0_20261215T061828Z.txt)
+2026-12-15T06:41:19Z end 9i tag c20id0 cell 31 simple exit 0
+2026-12-15T06:41:20Z start 9j tag c20id0 cell 31 simple (console data/stage4qf_console_9j_c20id0_20261215T064120Z.txt)
+2026-12-15T06:56:06Z end 9j tag c20id0 cell 31 simple exit 0
+2026-12-15T06:56:07Z identity c20id0 vs c20 cell 31 simple: PASS (largest |difference| per array: 9i.A_FINE 0; 9i.D2 0; 9i.FPM 0; 9i.LNPI 0; 9i.SQ 0; 9i.STD 0; 9i.SYN 0; 9i.eta 0; 9i.synD2 0; 9i.wr 0; 9i.lpp 0; 9j.A_EXT 0; 9j.D2 0; 9j.FPM 0; 9j.LNPI 0; 9j.SQ 0; 9j.STDX 0; 9j.eta 0; 9j.wr 0; 9j.lpp 0)
+2026-12-15T06:57:18Z queue run four seeds: 202 303 404 505
+2026-12-15T06:57:18Z start 9i tag c20r202s cell 202 simple (console data/stage4qf_console_9i_c20r202s_20261215T065718Z.txt)
+2026-12-15T07:20:32Z end 9i tag c20r202s cell 202 simple exit 0
+2026-12-15T07:20:32Z start 9i tag c20r202b cell 202 BE (console data/stage4qf_console_9i_c20r202b_20261215T072032Z.txt)
+2026-12-15T07:43:19Z end 9i tag c20r202b cell 202 BE exit 0
+2026-12-15T07:43:19Z start 9j tag c20r202s cell 202 simple (console data/stage4qf_console_9j_c20r202s_20261215T074319Z.txt)
+2026-12-15T07:57:58Z end 9j tag c20r202s cell 202 simple exit 0
+2026-12-15T07:57:58Z start 9j tag c20r202b cell 202 BE (console data/stage4qf_console_9j_c20r202b_20261215T075758Z.txt)
+2026-12-15T08:12:37Z end 9j tag c20r202b cell 202 BE exit 0
+2026-12-15T08:12:37Z start 9i tag c20r303s cell 303 simple (console data/stage4qf_console_9i_c20r303s_20261215T081237Z.txt)
+2026-12-15T08:35:21Z end 9i tag c20r303s cell 303 simple exit 0
+2026-12-15T08:35:21Z start 9i tag c20r303b cell 303 BE (console data/stage4qf_console_9i_c20r303b_20261215T083521Z.txt)
+2026-12-15T08:58:07Z end 9i tag c20r303b cell 303 BE exit 0
+2026-12-15T08:58:07Z start 9j tag c20r303s cell 303 simple (console data/stage4qf_console_9j_c20r303s_20261215T085807Z.txt)
+2026-12-15T09:12:47Z end 9j tag c20r303s cell 303 simple exit 0
+2026-12-15T09:12:47Z start 9j tag c20r303b cell 303 BE (console data/stage4qf_console_9j_c20r303b_20261215T091247Z.txt)
+2026-12-15T09:27:27Z end 9j tag c20r303b cell 303 BE exit 0
+2026-12-15T09:27:27Z start 9i tag c20r404s cell 404 simple (console data/stage4qf_console_9i_c20r404s_20261215T092727Z.txt)
+2026-12-15T09:50:08Z end 9i tag c20r404s cell 404 simple exit 0
+2026-12-15T09:50:08Z start 9i tag c20r404b cell 404 BE (console data/stage4qf_console_9i_c20r404b_20261215T095008Z.txt)
+2026-12-15T10:12:53Z end 9i tag c20r404b cell 404 BE exit 0
+2026-12-15T10:12:53Z start 9j tag c20r404s cell 404 simple (console data/stage4qf_console_9j_c20r404s_20261215T101253Z.txt)
+2026-12-15T10:27:33Z end 9j tag c20r404s cell 404 simple exit 0
+2026-12-15T10:27:33Z start 9j tag c20r404b cell 404 BE (console data/stage4qf_console_9j_c20r404b_20261215T102733Z.txt)
+2026-12-15T10:42:13Z end 9j tag c20r404b cell 404 BE exit 0
+2026-12-15T10:42:13Z start 9i tag c20r505s cell 505 simple (console data/stage4qf_console_9i_c20r505s_20261215T104213Z.txt)
+2026-12-15T11:04:57Z end 9i tag c20r505s cell 505 simple exit 0
+2026-12-15T11:04:57Z start 9i tag c20r505b cell 505 BE (console data/stage4qf_console_9i_c20r505b_20261215T110457Z.txt)
+2026-12-15T11:27:41Z end 9i tag c20r505b cell 505 BE exit 0
+2026-12-15T11:27:41Z start 9j tag c20r505s cell 505 simple (console data/stage4qf_console_9j_c20r505s_20261215T112741Z.txt)
+2026-12-15T11:42:17Z end 9j tag c20r505s cell 505 simple exit 0
+2026-12-15T11:42:17Z start 9j tag c20r505b cell 505 BE (console data/stage4qf_console_9j_c20r505b_20261215T114217Z.txt)
+2026-12-15T11:56:54Z end 9j tag c20r505b cell 505 BE exit 0
+2026-12-15T11:56:54Z queue done

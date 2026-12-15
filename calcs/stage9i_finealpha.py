@@ -109,6 +109,15 @@ else:
     _c = os.environ.get('T3_CELLS', '')
     T3['cells'] = ([(int(x.split(':')[0]), x.split(':')[1])
                     for x in _c.split(',')] if _c else None)
+# T3_SEEDX = 'seed,...' (stage 4QF, calcs/stage4qf_spec.md part A): further
+# realizations of the model population after SEEDS. They have no 7J cube
+# and no 8LB line, so T3MODE=two with T3_ETAWR is required. Unset, nothing
+# changes.
+_sx = os.environ.get('T3_SEEDX', '')
+T3_SEEDX = tuple(int(x) for x in _sx.split(',')) if _sx else ()
+if T3_SEEDX:
+    assert T3TWO and T3['etawr'] is not None, \
+        'T3_SEEDX needs T3MODE=two and T3_ETAWR'
 
 def _t3_fs(qi):
     # T3: the selection-side inflation of stratum qi (None = tied: the
@@ -256,6 +265,8 @@ KW_GRID = np.array([0.7, 1.0, 1.4])
 SQ_GRID = np.array([0.0, 0.1, 0.2, 0.3])
 WS2_GRID = np.array([0.0, 0.045])
 SEEDS = (31, 101)
+if T3_SEEDX:
+    SEEDS = SEEDS + tuple(s_ for s_ in T3_SEEDX if s_ not in SEEDS)
 prior_eta = -0.5*((E_GRID-1.3)/0.3)**2
 
 pz = np.load('data/stage7jz_prior.npz', allow_pickle=True)
