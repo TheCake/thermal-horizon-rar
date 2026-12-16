@@ -148,3 +148,101 @@ among them. I2: share on zero at least 0.50 in both (0.50): no; E at least 5 in 
 (4.49); D0 at least 10 (0.03): no. I3 AGREE (0.50): no.
 
 Paper 1 is not edited by this stage. No credence moves.
+
+## Addition, 2026-12-16 22:05 UTC: a correction of the outcome, and the plan of one computation
+
+Written before the computation it plans; committed alone and pushed first. EDR3 only, stored
+tables only, no fit and no GPU; moves no credence.
+
+### The correction
+
+The outcome above was read the same evening by three outside models (Codex, Gemini, Grok), each
+given this file, calcs/stage4qh_spec.md and the notice on Paper 1, and asked to judge the tables
+before reading "What it means". All three agree with the tables and with the withdrawal of the
+limit. All three call one step of "What it means" unsound, and one found an error of fact.
+
+1. Error of fact. "With the eccentricity weight, the companion motion and the noise all free" is
+   wrong for this stage: the weight was fixed at 0.15 in all twelve runs. Free were the companion
+   fractions, the companion motion scale and the two noise axes.
+2. The step withdrawn. "The two would meet somewhere near one half to two thirds. So the larger
+   part ... is a limit of the data in this model" and "a larger model alone will not restore a
+   limit or produce an amplitude from these pairs" are withdrawn as stated. The reasons, which I
+   accept: two model sizes fix neither the rate nor the meeting point of the own read and the
+   cross read; the share of the posterior on zero over thirteen nodes with a flat prior is a poor
+   yardstick (a flat posterior already leaves 0.08 on zero, and with the amplitudes 0 and 0.3
+   separated by three standard deviations the node at 0.1 would still take a third to a half of
+   a Newtonian sky's posterior); the own read rewards the sampling pattern of its tables.
+3. What stands: the line I1 is void; the tables; the real sky's numbers; the disagreement of the
+   halves; the roughness that does not fall with the number of populations. In words: three
+   million model orbits, read in this way, do not resolve the amplitude. Whether the pairs or
+   the sampling noise of the model tables set that limit is NOT SHOWN by this stage.
+
+The same over-reading stands in the message of commit f23fcf5, in the LOG line, in the index row
+and in the handoff block of that commit. History is not rewritten; the LOG, the index and the
+handoff are corrected in the commit that carries the outcome of the computation below.
+
+### The computation: the expected separation from the tables themselves
+
+All three readers proposed the same kind of check: compute from the model histograms how far
+apart two amplitudes are for a sky of the real size, without any synthetic sky and without a
+posterior over nodes. The stored tables hold, for every stratum, separation bin, histogram cell
+and grid node, the logarithm of the model probability p; the real sky gives the pair counts N
+per stratum and separation bin.
+
+Reference node: per family, the node of amplitude 0 that fits the real sky best with the six
+populations combined (the node the synthetic skies of I1 were drawn at). Directions from it: the
+amplitude, as the step from 0 to a for a = 0.1, 0.3, 0.5; and ten nuisance directions (companion
+fractions of the close and of the far star, companion motion scale, second noise width, each
+shared; first noise factor and the scale of the wide noise component, each per stratum), each
+as the central difference of p between the two neighbouring nodes (one-sided at a grid end,
+which is printed).
+
+For two disjoint sets of populations X and Y, with d_i the change of p along direction i and
+pbar the mean of the reference tables of X and Y:
+
+    F_ij(X, Y) = sum over strata, bins, cells of  N * d_i(X) * d_j(Y) / pbar   (symmetrized)
+
+Because X and Y share no orbit, the sampling noise of the tables does not add a positive term to
+F, as it does when one table is squared with itself. S(a) = F_aa is the squared distance between
+amplitude 0 and a with the nuisances held; S_free(a) = F_aa - F_an (F_nn)^-1 F_na is the same
+with the ten nuisance directions free (to first order); the expected log-likelihood difference
+is half of either, and the separation in standard deviations is its square root. Printed for
+the ten ways of splitting the six populations into three and three, with the mean and the
+spread over splits, per family, in total and per separation bin; and with the same quantities
+from one table squared with itself (own), which shows the size of the sampling term.
+
+Also printed, without a line: the expected log-likelihood difference of a Newtonian sky drawn
+from X and read with Y, at the reference node and maximized over the nuisance nodes; N times
+the divergence between the reference tables of X and of Y (the size of the tables' sampling
+noise in the units of the fit); the share R2 of the amplitude's information that the nuisance
+directions take, and which directions take most; and, if it can be done by slicing stored tables
+of populations 31 and 101 with no new assumption, the same with the eccentricity weight added as
+an eleventh direction (tables at weights 0.10 and 0.15 exist for both).
+
+Validation before the stored tables are read (a new estimator needs a gate): on stand-in
+histograms with a known answer (an analytic family with one signal and two nuisance parameters,
+tables built from finite samples of the size of ours, sky of the size of ours) the cross
+estimate must recover the known S_free within its spread over splits, and the own estimate must
+come out higher by about the expected sampling term. Identity: with X = Y the code returns the
+own value exactly.
+
+### The lines (fixed now), on sqrt(S_free(0.3)), mean over the ten splits, per family
+
+- NOT MEASURED, read first: if the spread over the ten splits is more than half of the mean in
+  either family, or the stand-in validation fails, the tables do not carry the answer and no
+  other word is given.
+- DATA-LIMITED: below 2 in both families. A model of this kind without sampling noise could not
+  tell 0.3 from zero at two standard deviations with these pairs.
+- RESOLVABLE IN PRINCIPLE: at least 3 in both families. The pairs carry the information; the
+  lack of resolution found in stages 4QH and 4QI is then the tables' sampling noise (or the
+  reading), and smoother or larger tables are worth their cost.
+- BETWEEN: every other case.
+
+Limits of the computation, stated beforehand: it is first order in the nuisances, whose grid
+steps are coarse; it holds the eccentricity weight at 0.15 (except in the printed eleventh
+direction); it describes this forward model, not the sky. It does not replace a calibration on
+synthetic skies; it says whether one is worth building.
+
+My statements: NOT MEASURED 0.10, DATA-LIMITED 0.30, BETWEEN 0.45, RESOLVABLE IN PRINCIPLE 0.15.
+Nuisances held, sqrt(S(0.3)) at least 3 in both families: 0.60. The nuisance directions take
+more than half of the information (R2 above 0.5) in both families: 0.50.
