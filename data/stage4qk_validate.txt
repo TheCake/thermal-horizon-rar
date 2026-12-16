@@ -1,0 +1,33 @@
+STAGE 4QK, validation of the read time over the orbit's own radial period (calcs/stage4qk_phase.py). Script calcs/stage4qk_validate.py, run 2026-12-16 22:56:42 UTC. Thresholds in the script header, written before the run. No fit; no EDR3 or DR4 table; moves no credence.
+population 31 head rebuilt: a 150.0-59998.8 AU, radial share 0.1500, e max 0.9950
+
+==== a. r at A = 0 and at a constant boost
+  A = 0, 500000 orbits (5.7 s): max |r - 1| 8.786e-11 (e there 0.001504, a 282.3); 99.9 pct 2.396e-12; {'n': 500000, 'apo_fallback': 0, 'vr2_nonpositive': 0, 'e_clamped': 0}
+a0: PASS (max |r - 1| 8.786e-11, bar 1e-10)
+  F = 1.2: max |r - sqrt(F)| 9.645e-11; {'n': 500000, 'apo_fallback': 0, 'vr2_nonpositive': 0, 'e_clamped': 0}
+aF1.2: PASS (max |r - sqrt F| 9.645e-11, bar 1e-6)
+  F = 1.5: max |r - sqrt(F)| 1.078e-10; {'n': 500000, 'apo_fallback': 0, 'vr2_nonpositive': 0, 'e_clamped': 0}
+aF1.5: PASS (max |r - sqrt F| 1.078e-10, bar 1e-6)
+
+==== b. quadrature against a direct CPU integration of the radial motion, 200 orbits
+  [simple A 0.3] max rel diff 2.359e-06 (e 0.9937, a 22378); median 1.21e-08; no period found 0; r range 1.00010-1.09790; {'n': 200, 'apo_fallback': 0, 'vr2_nonpositive': 0, 'e_clamped': 0}; 10 s
+  [simple A 0.6] max rel diff 9.994e-07 (e 0.9860, a 6648); median 1.07e-08; no period found 0; r range 1.00021-1.18775; {'n': 200, 'apo_fallback': 0, 'vr2_nonpositive': 0, 'e_clamped': 0}; 12 s
+  [simple A 1.0] max rel diff 2.956e-06 (e 0.9937, a 22378); median 1.43e-08; no period found 0; r range 1.00035-1.29791; {'n': 200, 'apo_fallback': 0, 'vr2_nonpositive': 0, 'e_clamped': 0}; 13 s
+  [BE A 0.3] max rel diff 5.353e-07 (e 0.9901, a 25443); median 2.20e-09; no period found 0; r range 1.00000-1.09334; {'n': 200, 'apo_fallback': 0, 'vr2_nonpositive': 0, 'e_clamped': 0}; 8 s
+  [BE A 0.6] max rel diff 7.246e-07 (e 0.9918, a 41725); median 3.41e-09; no period found 0; r range 1.00000-1.17932; {'n': 200, 'apo_fallback': 0, 'vr2_nonpositive': 0, 'e_clamped': 0}; 9 s
+  [BE A 1.0] max rel diff 6.830e-07 (e 0.9860, a 17619); median 4.86e-09; no period found 0; r range 1.00000-1.28505; {'n': 200, 'apo_fallback': 0, 'vr2_nonpositive': 0, 'e_clamped': 0}; 10 s
+b: PASS (largest relative difference over the six cases 2.956e-06, bar 1e-4)
+
+==== c. NOT RUN in this run (S4QK_NO_GPU=1; see run 1 in the script header)
+
+==== d. (information) full population 31: time, fallbacks, range; vp_c against the exact vp; apocentre found against a (1 + e)
+  [simple A 0.3] 5.5 s; r min 1.000067 median 1.001350 max 1.098575; share with 8(r-1) > 0.05: 0.303; apocentre fallbacks 0, nonpositive v_r^2 rows 0, e clamped 0; |vp_c/vp_exact - 1| max 2.87e-06 median 4.35e-09; |ra'/a(1+e) - 1| max 1.22e-03
+  [simple A 0.6] 5.5 s; r min 1.000134 median 1.002697 max 1.189006; share with 8(r-1) > 0.05: 0.382; apocentre fallbacks 0, nonpositive v_r^2 rows 0, e clamped 0; |vp_c/vp_exact - 1| max 5.51e-06 median 8.68e-09; |ra'/a(1+e) - 1| max 2.20e-03
+  [simple A 1.0] 5.6 s; r min 1.000223 median 1.004490 max 1.299830; share with 8(r-1) > 0.05: 0.450; apocentre fallbacks 0, nonpositive v_r^2 rows 0, e clamped 0; |vp_c/vp_exact - 1| max 8.71e-06 median 1.44e-08; |ra'/a(1+e) - 1| max 3.24e-03
+  [simple A 1.2] 5.5 s; r min 1.000267 median 1.005385 max 1.351839; share with 8(r-1) > 0.05: 0.477; apocentre fallbacks 0, nonpositive v_r^2 rows 0, e clamped 0; |vp_c/vp_exact - 1| max 1.02e-05 median 1.73e-08; |ra'/a(1+e) - 1| max 3.68e-03
+  [BE A 0.3] 5.5 s; r min 1.000000 median 1.000002 max 1.094041; share with 8(r-1) > 0.05: 0.227; apocentre fallbacks 0, nonpositive v_r^2 rows 0, e clamped 0; |vp_c/vp_exact - 1| max 2.95e-06 median 1.76e-11; |ra'/a(1+e) - 1| max 1.23e-03
+  [BE A 0.6] 5.5 s; r min 1.000000 median 1.000004 max 1.180614; share with 8(r-1) > 0.05: 0.256; apocentre fallbacks 0, nonpositive v_r^2 rows 0, e clamped 0; |vp_c/vp_exact - 1| max 5.73e-06 median 3.51e-11; |ra'/a(1+e) - 1| max 2.25e-03
+  [BE A 1.0] 5.5 s; r min 1.000000 median 1.000007 max 1.287018; share with 8(r-1) > 0.05: 0.277; apocentre fallbacks 0, nonpositive v_r^2 rows 0, e clamped 0; |vp_c/vp_exact - 1| max 9.18e-06 median 5.84e-11; |ra'/a(1+e) - 1| max 3.34e-03
+  [BE A 1.2] 5.5 s; r min 1.000000 median 1.000009 max 1.337049; share with 8(r-1) > 0.05: 0.284; apocentre fallbacks 0, nonpositive v_r^2 rows 0, e clamped 0; |vp_c/vp_exact - 1| max 1.08e-05 median 7.01e-11; |ra'/a(1+e) - 1| max 3.81e-03
+
+OVERALL: PASS (a0 PASS, aF1.2 PASS, aF1.5 PASS, b PASS)
