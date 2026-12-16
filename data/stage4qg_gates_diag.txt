@@ -1,0 +1,61 @@
+STAGE 4QG, checks G3, G4, G5 of the depth term (plan calcs/stage4qg_spec.md; definitions at the head of calcs/stage4qg_gates_body.py)
+run 2026-12-15 22:11:12 UTC; realization 31, simple family, eta 1.05, near-parabolic weight 0.3, amplitude 0.0 (Newtonian node). EDR3 only; no DR4 table read.
+Not in the model term: the turn of the axes and the radial-velocity term inside the model's selection step (the catalogue was cut on the plain difference), and the radial-velocity term of the pairs without a catalogue radial velocity.
+
+population: 500000 simulated pairs, 389258 with projected separation in 0.2-50 kAU (1.3 min)
+
+G3 (size): ratio of medians of the scaled velocity, 6-30 kAU over 0.2-2 kAU, term on over off; mark +0.008 within 0.004
+  nodes of run R0 (data/stage9i_tables_t3c20j0s_31_simple.npz):
+    Q1: companion fraction 0.1, unbound share 0.05, FPM 1.8, wobble scale factor 0.7, SQ 0.0, WS 0.1
+    Q2: companion fraction 0.1, unbound share 0.05, FPM 4.2, wobble scale factor 0.7, SQ 0.1, WS 0.045
+    Q3: companion fraction 0.2, unbound share 0.05, FPM 1.5, wobble scale factor 0.7, SQ 0.0, WS 0.1
+    Q4: companion fraction 0.5, unbound share 0.05, FPM 6.0, wobble scale factor 1.0, SQ 0.1, WS 0.1
+  nodes of tag c20 (data/stage9i_tables_t3c20_31_simple.npz), information:
+    Q1: companion fraction 0.1, unbound share 0.05, FPM 3.0, wobble scale factor 0.7, SQ 0.0, WS 0.045
+    Q2: companion fraction 0.1, unbound share 0.05, FPM 1.8, wobble scale factor 0.7, SQ 0.1, WS 0.045
+    Q3: companion fraction 0.2, unbound share 0.1, FPM 2.4, wobble scale factor 0.7, SQ 0.0, WS 0.045
+    Q4: companion fraction 0.7, unbound share 0.05, FPM 2.4, wobble scale factor 0.7, SQ 0.1, WS 0.045
+  nodes of run R0 (the check): pooled over the four strata
+    term off (factor 0): median 0.2-2 kAU 0.54987 (1171436 kept pairs), median 6-30 kAU 0.64442 (117741 kept pairs), ratio 1.17195
+    term on  (factor 1): median 0.2-2 kAU 0.54987 (1171428 kept pairs), median 6-30 kAU 0.65372 (117514 kept pairs), ratio 1.18886
+    ratio on / ratio off - 1 = +0.01443
+    information, Q1 alone: ratio off 1.20124, on 1.21070, on/off - 1 = +0.00788
+    information, Q2 alone: ratio off 1.10782, on 1.12729, on/off - 1 = +0.01758
+    information, Q3 alone: ratio off 1.18846, on 1.20860, on/off - 1 = +0.01695
+    information, Q4 alone: ratio off 1.24880, on 1.26539, on/off - 1 = +0.01329
+    information, weighted by the numbers of real pairs per stratum and range (0.2-2; 6-20; 20-30 kAU): ratio off 1.15060, on 1.16553, on/off - 1 = +0.01297
+    information, the same number on five parts of the population: +0.01382, +0.01573, +0.01400, +0.01471, +0.01553 (standard deviation 0.00087, so about 0.00039 on the whole)
+  nodes of tag c20 (information): pooled over the four strata
+    term off (factor 0): median 0.2-2 kAU 0.55062 (1176970 kept pairs), median 6-30 kAU 0.57534 (116820 kept pairs), ratio 1.04490
+    term on  (factor 1): median 0.2-2 kAU 0.55063 (1176975 kept pairs), median 6-30 kAU 0.58658 (116647 kept pairs), ratio 1.06528
+    ratio on / ratio off - 1 = +0.01950
+    information, Q1 alone: ratio off 1.07011, on 1.08249, on/off - 1 = +0.01157
+    information, Q2 alone: ratio off 1.03669, on 1.05901, on/off - 1 = +0.02153
+    information, Q3 alone: ratio off 1.04479, on 1.07021, on/off - 1 = +0.02433
+    information, Q4 alone: ratio off 1.07259, on 1.09677, on/off - 1 = +0.02255
+    information, weighted by the numbers of real pairs per stratum and range (0.2-2; 6-20; 20-30 kAU): ratio off 1.03178, on 1.04983, on/off - 1 = +0.01749
+    information, the same number on five parts of the population: +0.02002, +0.01702, +0.02189, +0.01990, +0.02260 (standard deviation 0.00217, so about 0.00097 on the whole)
+  (1.4 min)
+
+G4 (orientation)
+  (a) median |zeta| over all 500000 simulated pairs: 0.5777 (mark: between 0.5 and 0.7; 0.577 for isotropic orientations) -> PASS
+      information: over the 389258 pairs in 0.2-50 kAU 0.5011; by separation bin 0.2-2 kAU 0.5076; 2-6 kAU 0.4846; 6-20 kAU 0.4825; 20-50 kAU 0.4510; share with z > 0 over the pairs in range 0.5001
+  (b) Q1: mean added component along the separation -8.715e-05, Monte Carlo error 5.521e-05 (1.58 errors; mark at most 3) -> PASS; across the separation -2.562e-06 +- 4.376e-05 (information)
+      size of the added vector in units of the velocity scale, median (84th percentile) by separation bin: 0.2-2 kAU 0.0002 (0.0009); 2-6 kAU 0.0026 (0.0101); 6-20 kAU 0.0130 (0.0525); 20-50 kAU 0.0625 (0.2086) (information)
+  (b) Q2: mean added component along the separation -3.239e-05, Monte Carlo error 5.736e-05 (0.56 errors; mark at most 3) -> PASS; across the separation +5.949e-05 +- 8.084e-05 (information)
+      size of the added vector in units of the velocity scale, median (84th percentile) by separation bin: 0.2-2 kAU 0.0002 (0.0011); 2-6 kAU 0.0030 (0.0124); 6-20 kAU 0.0170 (0.0715); 20-50 kAU 0.1031 (0.3538) (information)
+  (b) Q3: mean added component along the separation +1.276e-04, Monte Carlo error 1.200e-04 (1.06 errors; mark at most 3) -> PASS; across the separation -1.743e-04 +- 7.144e-05 (information)
+      size of the added vector in units of the velocity scale, median (84th percentile) by separation bin: 0.2-2 kAU 0.0002 (0.0013); 2-6 kAU 0.0036 (0.0152); 6-20 kAU 0.0172 (0.0764); 20-50 kAU 0.0977 (0.3504) (information)
+  (b) Q4: mean added component along the separation +9.280e-05, Monte Carlo error 1.026e-04 (0.90 errors; mark at most 3) -> PASS; across the separation -6.806e-05 +- 1.160e-04 (information)
+      size of the added vector in units of the velocity scale, median (84th percentile) by separation bin: 0.2-2 kAU 0.0003 (0.0015); 2-6 kAU 0.0040 (0.0176); 6-20 kAU 0.0206 (0.0967); 20-50 kAU 0.0873 (0.3706) (information)
+      four strata averaged pair by pair: mean +2.522e-05, Monte Carlo error 4.529e-05 (information)
+
+G5 (real pairs): medians of kappa as calcs/stage4qg_depth.py computes it, in the bins of x = s/(7.03 kAU*sqrt(Mtot)) of stage 4QC
+  x [0.85, 1.5): 656 pairs (4QC: 656), median separation 8.84 kAU, median kappa 0.03132 against 0.03132 (ratio 1.0000; mark within 10 percent) -> PASS
+  x [1.5, 3.0): 431 pairs (4QC: 431), median separation 15.89 kAU, median kappa 0.07849 against 0.07849 (ratio 1.0001; mark within 10 percent) -> PASS
+  x [3.0, 10.0): 137 pairs (4QC: 137), median separation 30.43 kAU, median kappa 0.26067 against 0.2607 (ratio 0.9999; mark within 10 percent) -> PASS
+
+G3 FAIL: ratio of medians 6-30 over 0.2-2 kAU, term on over off, +0.01443 at the nodes of run R0 (mark +0.008 within 0.004); at the nodes of tag c20 +0.01950 (information)
+G4 PASS: median |zeta| 0.5777 over all simulated pairs (mark 0.5 to 0.7; 0.5011 over the pairs in 0.2-50 kAU, information); mean added component along the separation at most 1.58 Monte Carlo errors from zero in the four strata (mark 3)
+G5 PASS: medians of the real pairs' kappa 0.03132 vs 0.03132, 0.07849 vs 0.07849, 0.26067 vs 0.2607 of stage 4QC (mark within 10 percent)
+(1.4 min)

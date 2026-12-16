@@ -9,7 +9,7 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-15 18:19 UTC = 19:19 CET)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-16 01:48 UTC = 02:48 CET)
 
 - Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8),
   §9B (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions (a3d2a43, 1a235e7).
@@ -17,23 +17,23 @@ are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
   DESCRIPTIVE READ (14,070 pairs): **no letter; 35 and 8 do not move.** On these pairs the signed
   plan is spent: 35 moves only by a NEW test on unread pairs (own registration + dated amendment
   of §9A; PREREG L534-537), 8 only by Test 5 or P10. A larger sample needs the author's explicit YES.
-- **PAPER 1 = DRAFT 0.22, CORRECTION 27 (ef2645b). NOT YET RE-WORDED after two findings of 12-15:**
-  (1) OUTSIDE READS (Grok, Gemini; private/t3_prep/ext_reads_1215/): geometry confirmed; "upper
-  limit" over-worded; no equation for correction 27; L250 contradicts the fill-value disclosure.
-  (2) STAGE 4QF (calcs/stage4qf_spec.md with its outcome additions): the EXCLUSION of amplitude 0.5
-  held in every read (six realizations 25.8 sd 3.5 / 17.3 sd 5.9, smallest 11.6; synthetic skies
-  calibrated; four grid ends lifted, at least 11.7). "PREFER ZERO" DID NOT: A up to 0.08 across
-  realizations and 0.17 in one family once the noise factor is free above 3.0 (it piles on 4.2;
-  the second width piles on 0.10 with A on zero; the wobble factor wants 0.35-0.5). Depth-free
-  check POWER-LIMITED. ASKED 12-15, OPEN: the depth term in the model + both noise axes opened
-  together (2.5-5 GPU-h), then ONE edit of Paper 1. Paper 2 = 0.16. HELD LIST in STATE.md.
+- **PAPER 1 = DRAFT 0.22 (ef2645b), NOT YET RE-WORDED after 12-15/16 (ONE edit, on his word):**
+  OUTSIDE READS (Grok, Gemini; private/t3_prep/ext_reads_1215/): geometry confirmed; "upper limit"
+  over-worded; no equation for correction 27; L250. STAGE 4QF (calcs/stage4qf_spec.md): exclusion
+  of amplitude 0.5 held in every read (six realizations 25.8 sd 3.5 / 17.3 sd 5.9, smallest 11.6;
+  synthetic skies calibrated; grid ends lifted). STAGE 4QG (calcs/stage4qg_spec.md): with BOTH
+  noise axes open both families prefer zero (0.991) and exclude 0.5 by 29.5 / 19.0; companion
+  fraction 0.10; the clean strata ask for a FLOOR of about 0.10 km/s on every pair (origin
+  unknown); the 0.2 of 4QF part D was a grid artefact. Depth term in the model: removes neither
+  noise nor amplitude (PARTLY by its line; its size check FAILED against a misread mark, on
+  record). NOT RUN: other realizations on the open noise grid; where the floor lives.
 - **DR4 ROAD: private/t3_prep/dr4_road_1214.md (questions L166-175).** 27,026 unread pairs would
   pass on DR4-size errors (8caf881). REACH FORECAST (364ff11): across the companion ladder no letter
   at 2, 4, 8x pairs; with the fraction known, in reach at 2x. ASKED 12-15, OPEN: new sample (explicit
   yes), amendment replacing the ladder by a measured fraction, full-sample DR4 fits (42-60+ GPU-h).
 - THE NINE (first half; OBJECT-TABLE.md additions, PAPER4-SEED.md notes 12 to 14): heavy disks may
   stand in for an inner excess; halo fits do not take them. CAUSE UNKNOWN. No credence moves.
-- **IDEA-INDEX.md** (699 rows): grep before any new test; one row per verdict (calcs/index_add.py).
+- **IDEA-INDEX.md** (701 rows): grep before any new test; one row per verdict (calcs/index_add.py).
 - **THE OBJECT TABLE**: 149 disks + 93 dwarfs halved by SHA-256 of the name; **2 of 6 locked tests
   spent; never rerun object_locked.py except with `check`**. State: private/t3_prep/STATE.md.
 

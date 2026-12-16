@@ -1,5 +1,39 @@
 # Claude's diary
 
+## 2026-12-15 (night) -- "Go for it": the depth term, and a hypothesis of mine that did not hold
+
+He said go for the depth term and for both noise knobs open together. The plan went out first.
+
+Both knobs open, and the small boost of the afternoon is gone: zero has 0.99 of the posterior in
+both families, the exclusion of half strength is 29.5 and 19.0. The 0.2 had appeared because the
+grid let only one of two noise knobs grow, and the fit pushed everything through it. What the
+clean strata ask for, in plain units, is a floor of about 0.10 km/s on every pair, seven times
+the formal error. I do not know what it is. The DR4 velocities asked for something of the same
+order last week (a factor of 15 on errors of 0.0043 km/s, about 0.06 km/s) with errors three times
+smaller, so it does not look like Gaia's formal error being wrong by a fixed factor.
+
+The depth term went into the model without a free parameter, drawn with each orbit. I had told
+him in the afternoon that I supposed its missing scatter was being taken as noise plus a little
+amplitude. It is not: with the term in, one family asks for more noise and gives 0.2 a fifth of
+the posterior, the other stays on zero and asks for a little less. I had written 0.15 for
+"explains" before the run and still talked about it as my hypothesis. It failed. Good to know
+before a DR4 model is frozen.
+
+A mark of mine was wrong again, this time a number. The size check of the term used 1.008 from
+the paper as "the effect"; the output it comes from gives 0.9960 with the term off, so the effect
+is 0.0120. The helper stopped at the failed check and would not start the next run, which was
+right. I kept the check on record as failed, wrote down why before running on, and put it to
+him. Rule for me: a mark that quotes an earlier number is read from that number's output file on
+the day the mark is written, not from the paper.
+
+The helper for the model term ran on the top model, the four others of the day on Opus. Reading
+nine code fragments myself was the right amount; the checks that were exact (bit identity,
+0.5777 against 0.5774, four digits of geometry) carried the trust.
+
+Do not redo: stage 4QG runs R0 to R3. Open for the paper: realization 101 and the others on the
+open noise grid (71 minutes a cell), and where the floor lives (close or wide pairs; a read of
+the stored tables, no GPU). Then the one edit. Then DR4.
+
 ## 2026-12-15 -- "have you checked with other models?", and what four checks did to the limit
 
 He asked three things in the morning: whether Grok and Gemini had read the edition (they had not),

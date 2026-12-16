@@ -1,0 +1,45 @@
+2026-12-15T20:38:44Z queue run: r0
+2026-12-15T20:38:44Z start 9i run r0 tag c20j0s cell 31 simple depth 0 (console data/stage4qg_console_9i_c20j0s_20261215T203844Z.txt)
+2026-12-15T21:23:43Z end 9i run r0 tag c20j0s cell 31 simple depth 0 exit 0; duration 44 min 59 s
+2026-12-15T21:23:43Z start 9j run r0 tag c20j0s cell 31 simple depth 0 (console data/stage4qg_console_9j_c20j0s_20261215T212343Z.txt)
+2026-12-15T21:49:15Z end 9j run r0 tag c20j0s cell 31 simple depth 0 exit 0; duration 25 min 32 s
+2026-12-15T21:49:16Z G1 identity c20j0s (old nodes of FPM and WS) vs c20 cell 31 simple: PASS (largest |difference| per array: 9i.A_FINE 0; 9i.D2 0; 9i.FPM 0; 9i.LNPI 0; 9i.SQ 0; 9i.STD 0; 9i.SYN 0; 9i.eta 0; 9i.synD2 0; 9i.wr 0; 9i.lpp 0; 9j.A_EXT 0; 9j.D2 0; 9j.FPM 0; 9j.LNPI 0; 9j.SQ 0; 9j.STDX 0; 9j.eta 0; 9j.wr 0; 9j.lpp 0)
+2026-12-15T21:49:16Z queue done (runs: r0)
+2026-12-15T21:49:45Z checks G2 to G5: start
+2026-12-15T21:49:46Z start G2 9i tag c20jg2a reduced grid g2 depth 0 (console data/stage4qg_console_9i_c20jg2a_20261215T214946Z.txt)
+2026-12-15T21:55:40Z end G2 9i tag c20jg2a exit 0; duration 5 min 54 s
+2026-12-15T21:55:40Z start G2 9j tag c20jg2a reduced grid g2 depth 0 (console data/stage4qg_console_9j_c20jg2a_20261215T215540Z.txt)
+2026-12-15T22:00:38Z end G2 9j tag c20jg2a exit 0; duration 4 min 58 s
+2026-12-15T22:00:38Z start G2 9i tag c20jg2b reduced grid g2 depth 1 (console data/stage4qg_console_9i_c20jg2b_20261215T220038Z.txt)
+2026-12-15T22:06:26Z end G2 9i tag c20jg2b exit 0; duration 5 min 48 s
+2026-12-15T22:06:26Z start G2 9j tag c20jg2b reduced grid g2 depth 1 (console data/stage4qg_console_9j_c20jg2b_20261215T220626Z.txt)
+2026-12-15T22:10:59Z end G2 9j tag c20jg2b exit 0; duration 4 min 33 s
+2026-12-15T22:10:59Z G2 PASS: switch on with the term multiplied by zero (tag c20jg2b) against switch off (tag c20jg2a), every bit of every table (reduced grid g2: amplitudes 0.0, 0.3 (9I) and 0.7, 1.2 (9J); companion fraction, share of unbound pairs, wobble scale factor and SQ as in the joint grid; FPM 1.2, 3.0, 6.0; WS 0.0, 0.045, 0.20; realization 31, simple family): 9987106 numbers compared; largest |difference| per array: 9i.A_FINE 0; 9i.D2 0; 9i.FPM 0; 9i.LNPI 0; 9i.SQ 0; 9i.STD 0; 9i.SYN 0; 9i.eta 0; 9i.synD2 0; 9i.wr 0; 9i.lpp 0; 9j.A_EXT 0; 9j.D2 0; 9j.FPM 0; 9j.LNPI 0; 9j.SQ 0; 9j.STDX 0; 9j.eta 0; 9j.wr 0; 9j.lpp 0; statement of the term with factor 0 in the texts of the second run only: 9i yes, 9j yes
+2026-12-15T22:10:59Z start G3 G4 G5 (grid diag, depth on, T3GATES=1; console data/stage4qg_console_diag_c20jgd_20261215T221059Z.txt)
+2026-12-15T22:12:35Z end G3 G4 G5 exit 0; duration 1 min 36 s
+2026-12-15T22:12:35Z G3 (size): ratio of medians of the scaled velocity, 6-30 kAU over 0.2-2 kAU, term on over off; mark +0.008 within 0.004
+2026-12-15T22:12:35Z G4 (orientation)
+2026-12-15T22:12:35Z G5 (real pairs): medians of kappa as calcs/stage4qg_depth.py computes it, in the bins of x = s/(7.03 kAU*sqrt(Mtot)) of stage 4QC
+2026-12-15T22:12:35Z G3 FAIL: ratio of medians 6-30 over 0.2-2 kAU, term on over off, +0.01443 at the nodes of run R0 (mark +0.008 within 0.004); at the nodes of tag c20 +0.01950 (information)
+2026-12-15T22:12:35Z G4 PASS: median |zeta| 0.5777 over all simulated pairs (mark 0.5 to 0.7; 0.5011 over the pairs in 0.2-50 kAU, information); mean added component along the separation at most 1.58 Monte Carlo errors from zero in the four strata (mark 3)
+2026-12-15T22:12:35Z G5 PASS: medians of the real pairs' kappa 0.03132 vs 0.03132, 0.07849 vs 0.07849, 0.26067 vs 0.2607 of stage 4QC (mark within 10 percent)
+2026-12-15T22:12:35Z checks G2 to G5: done (data/stage4qg_gates.txt)
+2026-12-15T22:18:54Z queue run: r1 r2
+2026-12-15T22:18:54Z run r1 starts with G3 on record as FAIL, by the dated addition of 2026-12-15 in calcs/stage4qg_spec.md; G1, G2, G4, G5 on record as PASS
+2026-12-15T22:18:54Z start 9i run r1 tag c20j1s cell 31 simple depth 1 (console data/stage4qg_console_9i_c20j1s_20261215T221854Z.txt)
+2026-12-15T23:02:20Z end 9i run r1 tag c20j1s cell 31 simple depth 1 exit 0; duration 43 min 26 s
+2026-12-15T23:02:20Z start 9j run r1 tag c20j1s cell 31 simple depth 1 (console data/stage4qg_console_9j_c20j1s_20261215T230220Z.txt)
+2026-12-15T23:27:07Z end 9j run r1 tag c20j1s cell 31 simple depth 1 exit 0; duration 24 min 47 s
+2026-12-15T23:27:07Z start 9i run r2 tag c20j0b cell 31 BE depth 0 (console data/stage4qg_console_9i_c20j0b_20261215T232707Z.txt)
+2026-12-16T00:10:15Z end 9i run r2 tag c20j0b cell 31 BE depth 0 exit 0; duration 43 min 8 s
+2026-12-16T00:10:15Z start 9j run r2 tag c20j0b cell 31 BE depth 0 (console data/stage4qg_console_9j_c20j0b_20261216T001015Z.txt)
+2026-12-16T00:34:55Z end 9j run r2 tag c20j0b cell 31 BE depth 0 exit 0; duration 24 min 40 s
+2026-12-16T00:34:56Z G1 identity c20j0b (old nodes of FPM and WS) vs c20 cell 31 BE: PASS (largest |difference| per array: 9i.A_FINE 0; 9i.D2 0; 9i.FPM 0; 9i.LNPI 0; 9i.SQ 0; 9i.STD 0; 9i.SYN 0; 9i.eta 0; 9i.synD2 0; 9i.wr 0; 9i.lpp 0; 9j.A_EXT 0; 9j.D2 0; 9j.FPM 0; 9j.LNPI 0; 9j.SQ 0; 9j.STDX 0; 9j.eta 0; 9j.wr 0; 9j.lpp 0)
+2026-12-16T00:34:56Z queue done (runs: r1 r2)
+2026-12-16T00:36:10Z queue run: r3
+2026-12-16T00:36:11Z run r3 starts with G3 on record as FAIL, by the dated addition of 2026-12-15 in calcs/stage4qg_spec.md; G1, G2, G4, G5 on record as PASS
+2026-12-16T00:36:11Z start 9i run r3 tag c20j1b cell 31 BE depth 1 (console data/stage4qg_console_9i_c20j1b_20261216T003611Z.txt)
+2026-12-16T01:19:50Z end 9i run r3 tag c20j1b cell 31 BE depth 1 exit 0; duration 43 min 39 s
+2026-12-16T01:19:50Z start 9j run r3 tag c20j1b cell 31 BE depth 1 (console data/stage4qg_console_9j_c20j1b_20261216T011950Z.txt)
+2026-12-16T01:44:41Z end 9j run r3 tag c20j1b cell 31 BE depth 1 exit 0; duration 24 min 51 s
+2026-12-16T01:44:41Z queue done (runs: r3)

@@ -133,3 +133,51 @@ A change to the runs, made before they are run: R2 (occupation family, joint noi
 term) is run whatever the simple family reads, because the stratified numbers of the paper need
 both families on this noise grid. R3 follows the rule of the plan. Durations so far: R0 45 and 26
 minutes.
+
+## Addition, 2026-12-16 01:47 UTC: the outcome (four runs, realization 31)
+
+Runs: R0 2026-12-15 20:38 to 21:49 UTC; R1 22:18:54 to 23:27; R2 23:27 to 2026-12-16 00:34:56
+(its identity on the old nodes exactly 0); R3 00:36 to 01:44:41. About 71 minutes each. Output:
+data/stage4qg_read_all.txt (13 of 13 checks; the reader returns the committed c20 values to every
+digit when R0 is cut to the old nodes). Every read of R1 and R3 is made with check G3 on record as
+failed against its mark as written (addition above).
+
+| run | E | A | amplitude posterior on 0 / on 0.2 | FPM mean, joint fit, Q1 / Q2 / Q3 | WS on 0.10 |
+|---|---|---|---|---|---|
+| R0 simple, no depth term | 29.47 | 0.0017 | 0.991 / 0.009 | 2.65 / 1.99 / 3.06 | 0.81 |
+| R1 simple, depth term | 30.77 | 0.0422 | 0.789 / 0.209 | 3.06 / 2.34 / 3.28 | 0.62 |
+| R2 occupation, no depth term | 18.97 | 0.0018 | 0.991 / 0.004 | 2.65 / 1.99 / 3.06 | 0.81 |
+| R3 occupation, depth term | 20.74 | 0.0017 | 0.993 / 0.002 | 2.53 / 2.03 / 2.58 | 0.78 |
+
+In all four the companion fraction is on 0.10 (0.9997 or more), so E10 equals E; nothing of the
+posterior of WS is on 0.20; and the amplitude posterior has at most 0.004 on 0.3 or above.
+
+The noise axes (lines of stage 4QF part D). WS: BRACKETED in all four runs, with its largest
+share on 0.10 and the rest on 0.045 (with the depth term 0.05 to 0.06 also on 0). FPM: its posterior in the joint fit is broad from 1.2 to 2.4
+with a second hump on the outermost node 6.0 (0.17 to 0.34 of the first and third quartiles);
+by the letter CARRIED in R0, R1 and R2, where that hump is the largest single share of a quartile
+(by 0.01 in R0 and R2), and BRACKETED in R3. None of the runs WEAKENS or FAILS.
+In the code the second width is a floor added in quadrature to the scaled formal error of each
+pair, in km/s (calcs/stage9i_finealpha.py, lines 663-668): the clean strata ask for a floor near
+0.10 km/s.
+
+The depth term. Lines, applied mechanically: R1 against R0 PARTLY (A changes by 0.040, the FPM
+means of the first and third quartile rise by 0.41 and 0.22); R3 against R2 PARTLY (A unchanged,
+the FPM mean of the third quartile falls by 0.48 and of the first by 0.11). The two families do
+not move the same way: with the term the simple family gets a fifth of its amplitude posterior on
+0.2 and asks for more noise, the occupation family stays on zero and asks for less in one
+quartile. E rises by 1.3 and 1.8. What I had supposed before the stage, that the model without
+the term was taking its scatter as noise and as a small amplitude, is not what the runs show: the
+term removes neither.
+
+My statements: in R0 A above 0.05 (0.50), no; in R0 neither noise axis CARRIED (0.55), no by the
+letter; R1 against R0 PARTLY (0.40), met, and I had given DOES NOT EXPLAIN 0.45; E at least 5 in
+every read (0.90), yes, the smallest is 18.97.
+
+What this means, by the plan's own section, with stage 4QF. With both noise axes open, both
+families of realization 31 prefer zero amplitude and exclude 0.5 by 19 to 31 units; the preference
+for 0.2 of stage 4QF part D belonged to a grid on which only the noise factor could grow. By the
+plan the depth term belongs in the model (PARTLY), with the caution that its size check failed as
+written and that its effect is smaller than the spread between realizations measured in stage 4QF
+(standard deviation 3.5 and 5.9 in E). Not run: the other realizations on this noise grid; where
+in separation the floor of 0.10 km/s comes from.

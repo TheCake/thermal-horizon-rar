@@ -1,0 +1,79 @@
+STAGE 4QG, the read (plan calcs/stage4qg_spec.md). Run 2026-12-16 00:35:10 UTC. EDR3 only; no DR4 table; no GPU; moves no credence.
+Realization 31; joint noise grid (FPM 1.2, 1.5, 1.8, 2.1, 2.4, 3.0 with 4.2 and 6.0 added; WS 0.0, 0.045 with 0.10 and 0.20 added); tables rebuilt on pair velocities with the axis turn removed (T3_ROT=1) and read by the sources of calcs/stage11b_r1read.py and calcs/stage11h_fcompladder.py as calcs/stage4qe_reads.py runs them.
+E = -(lnZ(0.5) - lnZ(0)), clean strata Q1-Q3 jointly, measured companion prior; E10 = the same at companion node 0.10; A = marginal amplitude of the clean strata.
+runs present: R0 (simple, depth term off, tag c20j0s), R1 (simple, depth term on, tag c20j1s), R2 (BE, depth term off, tag c20j0b); not present: R3
+Not in the depth term: the turn of the axes and the radial-velocity term inside the model's selection step (the catalogue was cut on the plain difference), and the radial-velocity term of the pairs without a catalogue radial velocity.
+
+Q01 PASS: switch off, the rebuilt strata tables equal the stored tables of every cell read: largest |difference| 1.09e-11 (bar 1e-09 in lnL; 6 cells)
+P01 PASS: the amplitude of the kept-axis sum equals the reader's A in every cell: largest |difference| 5.15e-13 (bar 1e-6; A is parsed from twelve decimals)
+P02 PASS: the per-stratum noise posterior sums to the same total as the shared one: largest |difference| in lnZ 7.28e-12 (bar 1e-8)
+R-E-simple PASS: c20 31 simple: E read -20.66530 against the committed -20.66530 (data/stage4qe_reads_c20.txt, U50, column '2.0 corrected')
+R-E10-simple PASS: c20 31 simple: E10 read -12.99784 against the committed -12.99784 (data/stage4qe_reads_c20.txt, U02, column '2.0 corrected')
+R-A-simple PASS: c20 31 simple: A read 0.005593 against the committed 0.005593 (data/stage4qe_reads_c20.txt, U51, column '2.0 corrected')
+R-E-BE PASS: c20 31 BE: E read -12.14050 against the committed -12.14050 (data/stage4qe_reads_c20.txt, U50, column '2.0 corrected')
+R-E10-BE PASS: c20 31 BE: E10 read -4.47305 against the committed -4.47305 (data/stage4qe_reads_c20.txt, U02, column '2.0 corrected')
+R-A-BE PASS: c20 31 BE: A read 0.002466 against the committed 0.002466 (data/stage4qe_reads_c20.txt, U51, column '2.0 corrected')
+I-E PASS: R0 cut to the old nodes of FPM and WS: E read -20.66530 against the committed -20.66530 of c20 31 simple (data/stage4qe_reads_c20.txt, U50, column '2.0 corrected')
+I-E10 PASS: R0 cut to the old nodes of FPM and WS: E10 read -12.99784 against the committed -12.99784 of c20 31 simple (data/stage4qe_reads_c20.txt, U02, column '2.0 corrected')
+I-A PASS: R0 cut to the old nodes of FPM and WS: A read 0.005593 against the committed 0.005593 of c20 31 simple (data/stage4qe_reads_c20.txt, U51, column '2.0 corrected')
+I-c20 PASS: R0 cut to the old nodes reads the same numbers as tag c20 read here: lnZ(0.5)-lnZ(0) -20.665300209926 and -20.665300209926, at node 0.10 -12.997838409065 and -12.997838409065, A 0.005593389959 and 0.005593389959
+
+PER RUN (corrected velocities), each beside tag c20 of the same family
+  R0 (simple 31, depth term off, tag c20j0s): E 29.46559 (c20 20.66530, change +8.80029); E10 29.46559 (c20 12.99784); A 0.001727 (c20 0.005593, change -0.003866)
+    amplitude posterior: 0: 0.9913, 0.1: 0.0001, 0.2: 0.0085, 0.3: 0.0001, 0.4: 0.0000, 0.5: 0.0000, 0.6: 0.0000, 0.7: 0.0000, 0.8: 0.0000, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+      (c20: 0: 0.9714, 0.1: 0.0013, 0.2: 0.0272, 0.3: 0.0000, 0.4: 0.0000, 0.5: 0.0000, 0.6: 0.0000, 0.7: 0.0000, 0.8: 0.0000, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000)
+    companion-fraction posterior: 0: 0.0000, 0.1: 1.0000, 0.2: 0.0000, 0.35: 0.0000, 0.5: 0.0000, 0.7: 0.0000
+      (c20: 0: 0.0000, 0.1: 0.0269, 0.2: 0.9731, 0.35: 0.0000, 0.5: 0.0000, 0.7: 0.0000)
+    FPM of Q1 in the joint fit: 1.2: 0.1312, 1.5: 0.1335, 1.8: 0.1931, 2.1: 0.1505, 2.4: 0.1669, 3: 0.0365, 4.2: 0.0060, 6: 0.1823; mean 2.6505 (c20 2.9712); added nodes 0.1883, on 6.0 0.1823, largest on 1.8
+       Q1 fitted alone (as the paper prints, description): mean 4.6425 (c20 2.9837), added nodes 0.6735
+    FPM of Q2 in the joint fit: 1.2: 0.1585, 1.5: 0.1862, 1.8: 0.3679, 2.1: 0.0914, 2.4: 0.0715, 3: 0.0263, 4.2: 0.0957, 6: 0.0026; mean 1.9914 (c20 1.8508); added nodes 0.0982, on 6.0 0.0026, largest on 1.8
+       Q2 fitted alone (as the paper prints, description): mean 3.7035 (c20 2.6161), added nodes 0.6487
+    FPM of Q3 in the joint fit: 1.2: 0.0850, 1.5: 0.0900, 1.8: 0.1549, 2.1: 0.1850, 2.4: 0.1069, 3: 0.0308, 4.2: 0.1527, 6: 0.1947; mean 3.0629 (c20 2.8821); added nodes 0.3474, on 6.0 0.1947, largest on 6
+       Q3 fitted alone (as the paper prints, description): mean 3.0078 (c20 2.8665), added nodes 0.3087
+    WS: 0: 0.0030, 0.045: 0.1850, 0.1: 0.8120, 0.2: 0.0000; added nodes 0.8120, on 0.20 0.0000, largest on 0.1
+      (c20: 0: 0.0000, 0.045: 1.0000)
+    LINES of stage 4QF part D against c20: FPM CARRIED (Q1 BETWEEN, Q2 BETWEEN, Q3 CARRIED); WS BRACKETED; neither WEAKENS nor FAILS
+  R1 (simple 31, depth term ON, tag c20j1s): E 30.77496 (c20 20.66530, change +10.10966); E10 30.77467 (c20 12.99784); A 0.042207 (c20 0.005593, change +0.036614)
+    amplitude posterior: 0: 0.7892, 0.1: 0.0007, 0.2: 0.2088, 0.3: 0.0013, 0.4: 0.0000, 0.5: 0.0000, 0.6: 0.0000, 0.7: 0.0000, 0.8: 0.0000, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+      (c20: 0: 0.9714, 0.1: 0.0013, 0.2: 0.0272, 0.3: 0.0000, 0.4: 0.0000, 0.5: 0.0000, 0.6: 0.0000, 0.7: 0.0000, 0.8: 0.0000, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000)
+    companion-fraction posterior: 0: 0.0000, 0.1: 0.9998, 0.2: 0.0002, 0.35: 0.0000, 0.5: 0.0000, 0.7: 0.0000
+      (c20: 0: 0.0000, 0.1: 0.0269, 0.2: 0.9731, 0.35: 0.0000, 0.5: 0.0000, 0.7: 0.0000)
+    FPM of Q1 in the joint fit: 1.2: 0.2282, 1.5: 0.1603, 1.8: 0.0755, 2.1: 0.1158, 2.4: 0.0399, 3: 0.0043, 4.2: 0.1092, 6: 0.2667; mean 3.0613 (c20 2.9712); added nodes 0.3759, on 6.0 0.2667, largest on 6
+       Q1 fitted alone (as the paper prints, description): mean 3.2953 (c20 2.9837), added nodes 0.3901
+    FPM of Q2 in the joint fit: 1.2: 0.2554, 1.5: 0.1176, 1.8: 0.1693, 2.1: 0.0763, 2.4: 0.0486, 3: 0.1167, 4.2: 0.2082, 6: 0.0079; mean 2.3364 (c20 1.8508); added nodes 0.2161, on 6.0 0.0079, largest on 1.2
+       Q2 fitted alone (as the paper prints, description): mean 3.3180 (c20 2.6161), added nodes 0.4679
+    FPM of Q3 in the joint fit: 1.2: 0.2023, 1.5: 0.1324, 1.8: 0.1255, 2.1: 0.0403, 2.4: 0.0605, 3: 0.0540, 4.2: 0.0479, 6: 0.3371; mean 3.2827 (c20 2.8821); added nodes 0.3849, on 6.0 0.3371, largest on 6
+       Q3 fitted alone (as the paper prints, description): mean 5.0894 (c20 2.8665), added nodes 0.8757
+    WS: 0: 0.0479, 0.045: 0.3287, 0.1: 0.6235, 0.2: 0.0000; added nodes 0.6235, on 0.20 0.0000, largest on 0.1
+      (c20: 0: 0.0000, 0.045: 1.0000)
+    LINES of stage 4QF part D against c20: FPM CARRIED (Q1 CARRIED, Q2 BRACKETED, Q3 CARRIED); WS BRACKETED; neither WEAKENS nor FAILS (description: these lines are the plan's for the runs without the term)
+  R2 (BE 31, depth term off, tag c20j0b): E 18.96602 (c20 12.14050, change +6.82552); E10 18.96601 (c20 4.47305); A 0.001777 (c20 0.002466, change -0.000689)
+    amplitude posterior: 0: 0.9914, 0.1: 0.0022, 0.2: 0.0036, 0.3: 0.0028, 0.4: 0.0000, 0.5: 0.0000, 0.6: 0.0000, 0.7: 0.0000, 0.8: 0.0000, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+      (c20: 0: 0.9893, 0.1: 0.0053, 0.2: 0.0010, 0.3: 0.0004, 0.4: 0.0040, 0.5: 0.0000, 0.6: 0.0000, 0.7: 0.0000, 0.8: 0.0000, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000)
+    companion-fraction posterior: 0: 0.0000, 0.1: 1.0000, 0.2: 0.0000, 0.35: 0.0000, 0.5: 0.0000, 0.7: 0.0000
+      (c20: 0: 0.0000, 0.1: 0.0075, 0.2: 0.9925, 0.35: 0.0000, 0.5: 0.0000, 0.7: 0.0000)
+    FPM of Q1 in the joint fit: 1.2: 0.1312, 1.5: 0.1335, 1.8: 0.1931, 2.1: 0.1506, 2.4: 0.1670, 3: 0.0365, 4.2: 0.0085, 6: 0.1796; mean 2.6453 (c20 2.9709); added nodes 0.1882, on 6.0 0.1796, largest on 1.8
+       Q1 fitted alone (as the paper prints, description): mean 4.6174 (c20 2.9883), added nodes 0.6675
+    FPM of Q2 in the joint fit: 1.2: 0.1586, 1.5: 0.1862, 1.8: 0.3682, 2.1: 0.0912, 2.4: 0.0718, 3: 0.0273, 4.2: 0.0944, 6: 0.0023; mean 1.9884 (c20 1.8280); added nodes 0.0967, on 6.0 0.0023, largest on 1.8
+       Q2 fitted alone (as the paper prints, description): mean 3.4235 (c20 2.7977), added nodes 0.4152
+    FPM of Q3 in the joint fit: 1.2: 0.0851, 1.5: 0.0900, 1.8: 0.1550, 2.1: 0.1850, 2.4: 0.1069, 3: 0.0308, 4.2: 0.1524, 6: 0.1949; mean 3.0628 (c20 2.8803); added nodes 0.3473, on 6.0 0.1949, largest on 6
+       Q3 fitted alone (as the paper prints, description): mean 3.4589 (c20 2.8785), added nodes 0.4106
+    WS: 0: 0.0026, 0.045: 0.1852, 0.1: 0.8122, 0.2: 0.0000; added nodes 0.8122, on 0.20 0.0000, largest on 0.1
+      (c20: 0: 0.0000, 0.045: 1.0000)
+    LINES of stage 4QF part D against c20: FPM CARRIED (Q1 BETWEEN, Q2 BETWEEN, Q3 CARRIED); WS BRACKETED; neither WEAKENS nor FAILS
+
+R1 AGAINST R0 (the plan's lines, applied mechanically)
+  E 29.46559 -> 30.77496; E10 29.46559 -> 30.77467; A 0.001727 -> 0.042207 (change +0.040480)
+  mean FPM in the joint fit: Q1 2.6505 -> 3.0613 (+0.4107); Q2 1.9914 -> 2.3364 (+0.3450); Q3 3.0629 -> 3.2827 (+0.2198)
+  A without the term 0.001727 is at most 0.05; the mean FPM falls by -0.4107 (Q1) and -0.2198 (Q3), needed 0.5 in both
+  A changes by 0.040480 (line 0.03); the mean FPM of Q1 and Q3 changes by 0.4107 and 0.2198 (line 0.2)
+  LINE: PARTLY
+
+THE STATEMENTS OF THE PLAN, as far as the runs present decide them (each with its probability as written)
+  in R0 A is above 0.05 (0.50): NO (A 0.001727)
+  in R0 both noise axes are RESOLVED or BRACKETED, neither CARRIED (0.55): NO (FPM CARRIED, WS BRACKETED)
+  R1 against R0 (GEOMETRY EXPLAINS 0.15, PARTLY 0.40, DOES NOT EXPLAIN 0.45): PARTLY
+  E is at least 5 in every read of this stage (0.90): YES so far (smallest E 18.96602 over R0, R1, R2); PROVISIONAL, not every run is present
+
+checks: 13 of 13 PASS
+done (0.6 min)

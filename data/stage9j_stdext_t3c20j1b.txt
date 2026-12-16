@@ -1,0 +1,24 @@
+STAGE 4QG: the depth term is ON in the forward model (calcs/stage4qg_depth.py, factor 1): every simulated pair gets the added vector -zeta*kappa*(cos psi, sin psi) in units of its velocity scale, zeta from its own orbit, kappa and psi from the real pair that gives its noise.
+NOT included: the turn of the axes and the radial-velocity term inside the model's selection step (the catalogue was cut on the plain difference), and the radial-velocity term of the pairs without a catalogue radial velocity.
+
+9J THE FINE-STD EXTENSION (pre-reg committed BEFORE any run; measurement round; NO credence movement)
+
+G9J-1 combiner analytic unit check: lse = 0.916290731874 vs ln(2.5) = 0.916290731874 -> PASS
+
+T3 [BE 31] log-prob table data/stage9j_lpp_t3c20j1b_31_BE.npy float64 shape (6, 4, 6, 2, 8, 3, 4, 4, 4, 20, 6) (425 MB); kept model draws outside the histogram range: 1.152e-03 of 20048897460
+[BE 31] G9J-0 9I reload + new round-trip -> PASS  (24.6 min)
+[BE 31] G9J-2 subset regression: STD 0.001 vs 9I 0.001, DROP 0.020 vs 0.020 -> PASS
+[BE 31] M-STD  full: w(a) = 0.99/0.01/0.00/0.00/0.00/0.00/0.00/0.00/0.00/0.00/0.00/0.00/0.00; a_marg = 0.001, peak a = 0.0, P(top) = 0.000, dN = -7.3
+[BE 31] M-DROP full: a_marg = 0.020, P(a=0) = 0.857, P(a<=0.1) = 0.961, peak a = 0.0
+    Q1-alone full: a_marg = 0.076, peak = 0.0, P(top) = 0.000
+    Q2-alone full: a_marg = 0.116, peak = 0.1, P(top) = 0.000
+    Q3-alone full: a_marg = 0.073, peak = 0.0, P(top) = 0.000
+    Q4-alone full: a_marg = 0.276, peak = 0.2, P(top) = 0.000
+
+GATES: G9J-0 4/4, G9J-1, G9J-2 4/4 - ALL PASS
+
+J-bars: INTERIOR-rows 1/4; STILL-EDGE-rows 0/4
+==> 9J VERDICT (locked grammar): J-GRAY-CARRIED - rows stand as measurements.
+    NO credence movement (pre-stated; measurement round).
+
+done (24.6 min)
