@@ -1,0 +1,94 @@
+STAGE 4QG, PART U: the same pairs in the two releases (plan calcs/stage4qg_spec.md, addition 2026-12-16 07:37 UTC, Part U). Run 2026-12-16 07:42:11 UTC. Script calcs/stage4qg_releases.py. CPU only; stored pulls only, no archive query; reads no pair that had not been read (the 14,070 pairs of the descriptive read). Forms no statistic of the amplitude, fires no letter, moves no credence.
+DR4 pulls read (data/dr4_t3_pull/pullA.vot, pullB.vot, through calcs/dr4_t3_build.py read_pulls/build, T3_MATCH=src, the rule of the descriptive read). Archive jobs (data/dr4_t3_jobs.json):
+  pullA1_part_3000_000: job 13859705-f2df-11f1-9646-bc97e148b76b-O, created 2026-12-08T08:12:14.434Z, rows 3154
+  pullA1_part_3000_001: job 23a53fec-f2df-11f1-9646-bc97e148b76b-O, created 2026-12-08T08:12:41.485Z, rows 3143
+  pullA1_part_3000_002: job 2ca75063-f2df-11f1-9646-bc97e148b76b-O, created 2026-12-08T08:12:56.598Z, rows 3136
+  pullA1_part_3000_003: job 35ac46bb-f2df-11f1-9646-bc97e148b76b-O, created 2026-12-08T08:13:11.730Z, rows 3108
+  pullA1_part_3000_004: job 3ea68ecc-f2df-11f1-9646-bc97e148b76b-O, created 2026-12-08T08:13:26.793Z, rows 3095
+  pullA1_part_3000_005: job 4789f35e-f2df-11f1-9646-bc97e148b76b-O, created 2026-12-08T08:13:41.704Z, rows 3087
+  pullA1_part_3000_006: job 4e129f01-f2df-11f1-9646-bc97e148b76b-O, created 2026-12-08T08:13:52.666Z, rows 3127
+  pullA1_part_3000_007: job 56e513a3-f2df-11f1-9646-bc97e148b76b-O, created 2026-12-08T08:14:07.467Z, rows 3107
+  pullA1_part_3000_008: job 5fdd5fcb-f2df-11f1-9646-bc97e148b76b-O, created 2026-12-08T08:14:22.516Z, rows 3083
+  pullA1_part_3000_009: job 68c1d5cf-f2df-11f1-9646-bc97e148b76b-O, created 2026-12-08T08:14:37.435Z, rows 1187
+  pullA2_part_3000_000: job 6f234a50-f2df-11f1-9646-bc97e148b76b-O, created 2026-12-08T08:14:48.140Z, rows 2887
+  pullA2_part_3000_001: job 72b79500-f2df-11f1-9646-bc97e148b76b-O, created 2026-12-08T08:14:54.145Z, rows 2899
+  pullA2_part_3000_002: job 765d6be7-f2df-11f1-9646-bc97e148b76b-O, created 2026-12-08T08:15:00.265Z, rows 2867
+  pullA2_part_3000_003: job 79f7f836-f2df-11f1-9646-bc97e148b76b-O, created 2026-12-08T08:15:06.311Z, rows 2933
+  pullA2_part_3000_004: job 7d90afb4-f2df-11f1-9646-bc97e148b76b-O, created 2026-12-08T08:15:12.345Z, rows 2835
+  pullA2_part_3000_005: job 81245e0b-f2df-11f1-9646-bc97e148b76b-O, created 2026-12-08T08:15:18.346Z, rows 2881
+  pullA2_part_3000_006: job 84b79723-f2df-11f1-9646-bc97e148b76b-O, created 2026-12-08T08:15:24.344Z, rows 2930
+  pullA2_part_3000_007: job 8853d0ef-f2df-11f1-9646-bc97e148b76b-O, created 2026-12-08T08:15:30.401Z, rows 2912
+  pullA2_part_3000_008: job 8bebec1f-f2df-11f1-9646-bc97e148b76b-O, created 2026-12-08T08:15:36.431Z, rows 2862
+  pullA2_part_3000_009: job 8f89d3c3-f2df-11f1-9646-bc97e148b76b-O, created 2026-12-08T08:15:42.499Z, rows 2136
+  pullA: stacked 2026-12-08 08:15:49 from 2 parts -> data/dr4_t3_pull/pullA.vot, rows 29225
+  pullB_part_3000_000: job c77dc297-f317-11f1-9646-bc97e148b76b-O, created 2026-12-08T14:58:08.190Z, rows 3000
+  pullB_part_3000_001: job dddb791e-f317-11f1-9646-bc97e148b76b-O, created 2026-12-08T14:58:45.714Z, rows 3000
+  pullB_part_3000_002: job e41a2362-f317-11f1-9646-bc97e148b76b-O, created 2026-12-08T14:58:56.191Z, rows 3000
+  pullB_part_3000_003: job ea98e3f3-f317-11f1-9646-bc97e148b76b-O, created 2026-12-08T14:59:07.088Z, rows 3000
+  pullB_part_3000_004: job f104b8b3-f317-11f1-9646-bc97e148b76b-O, created 2026-12-08T14:59:17.861Z, rows 3000
+  pullB_part_3000_005: job f79e7b44-f317-11f1-9646-bc97e148b76b-O, created 2026-12-08T14:59:28.935Z, rows 3000
+  pullB_part_3000_006: job fe3e0a3c-f317-11f1-9646-bc97e148b76b-O, created 2026-12-08T14:59:40.047Z, rows 3000
+  pullB_part_3000_007: job 04b8ac05-f318-11f1-9646-bc97e148b76b-O, created 2026-12-08T14:59:50.917Z, rows 3000
+  pullB_part_3000_008: job 0b4eec36-f318-11f1-9646-bc97e148b76b-O, created 2026-12-08T15:00:01.968Z, rows 3000
+  pullB_part_3000_009: job 11b2355b-f318-11f1-9646-bc97e148b76b-O, created 2026-12-08T15:00:12.685Z, rows 1141
+  pullB: stacked 2026-12-08 15:00:19 from 1 parts -> data/dr4_t3_pull/pullB.vot, rows 28141
+Velocities: relative velocity star 2 minus star 1, two components (east, north), km/s; axis turn removed (T3_ROT=1, loader _triad_turn with each release's proper motions); loader's perspective term; both releases converted with the catalogue's EDR3 pair parallax (the paper's EDR3 velocities; T3_PLX unset). d = EDR3 minus DR4. Formal errors per component: 4.74047/plx*sqrt(e1^2+e2^2), EDR3 errors from the catalogue, DR4 errors from pull A; nested = EDR3^2 - DR4^2 (floored at 0), independent = EDR3^2 + DR4^2.
+Seeds: S_f draws 20261216 (1000 draws), resamplings 20261217 (1000, S_f inside each from 100 draws), synthetic control 20261218.
+
+DR4 build report (as printed by calcs/dr4_t3_build.py build()):
+  | MATCH RULE src: candidates only among the rows whose identifier is in gaia_source (dated addition of 2026-12-08 to PREREG-DR4-T3T4.md: descriptive read, Test 3 has stopped, no letter fires)
+  | DR4 build: 14071 frozen pairs, 14070 matched, 1 lost; quality statistic used: ruwe
+  |   lost by reason {'no candidate': 1, 'several candidates': 0, 'not six-parameter': 0, 'null ruwe': 0, 'null gof': 0}
+  |   lost by separation bin [[0.2, 2], [2, 6], [6, 20], [20, 50]]: [1, 0, 0, 0]
+  |   lost by EDR3 quality quartile (pair max ruwe, edges [1.0506, 1.1179, 1.2312]): [0, 0, 0, 1]
+  |   rows beyond 60.0 mas: 0; candidates with null G (position alone): 0; counterparts with null G: 0; largest counterpart distance 4.035e+01 mas
+  |   rows of pull A whose identifier is not in gaia_source: 1083
+  |   counterpart labels: {'astrometry_origin': {'all_source_astrometry': 26519, 'gaia_source_environment': 108, 'nss_acceleration_astro': 910, 'nss_multiple_orbits': 152, 'nss_two_body_orbit': 452}, 'quality_flag > 0': {'False': 28141}, 'unreliable_astrometry': {'False': 28137, 'True': 4}, 'blended': {'0': 28134, '1': 7}}
+
+CHECK 1: PASS: pairs per clean stratum and separation bin {0: (2203, 835, 399, 81), 1: (2372, 736, 356, 54), 2: (2635, 602, 242, 38)} equal data/stage4qg_split.txt item (iv) {0: (2203, 835, 399, 81), 1: (2372, 736, 356, 54), 2: (2635, 602, 242, 38)}
+CHECK 2: PASS: EDR3 velocities formed here reproduce the loader's corrected vt_d (t3_load('edr3'), T3_ROT=1) for all 14071 pairs: largest relative difference 4.57e-16 (pass < 1e-9)
+CHECK 4: PASS: DR4 velocities formed here reproduce the DR4 vt_d of the descriptive read (calcs/dr4_t3_read.py pairs(): t3_load('dr4', 'table'), here with T3_MATCH=src and T3_ROT=1, EDR3 pair parallax) for all 14070 pairs: largest relative difference 4.20e-16 (pass < 1e-9)
+
+Pairs of the clean strata Q1-Q3: 10553; not kept by the DR4 build: 0; kept but a DR4 proper motion or error missing, null-like (>= 1e10) or not positive: 0; used: 10553
+Units: median DR4/EDR3 proper-motion error ratio over the used pairs, pmra 0.288, pmdec 0.284 (both in mas/yr); median |d| component 0.0149 km/s
+
+CHECK 3: PASS: synthetic control, d replaced by draws from the nested formal errors (plus 0.10 km/s per component, or none): 0.2-2 kAU: added 0.10 -> X 0.1004; none -> X 0.0011; 2-6 kAU: added 0.10 -> X 0.1049; none -> X 0.0000 (pass: 0.090-0.110 and <= 0.02)
+
+PER SEPARATION BIN, pooled over Q1-Q3 (km/s; S_d and S_f are 1.4826 MAD of the two components pooled):
+  0.2-2 kAU: pairs used 7210, lost 0; S_d 0.0215; S_f nested 0.0116, independent 0.0130; X 0.0181 (16-84%: 0.0178-0.0184); X with S_f independent 0.0171 (no line); median formal error of d: nested 0.0130, independent 0.0146; nested variance floored at 0 in 43 pair-components (26 pairs)
+      S_d per stratum: Q1 0.0212 (2203 pairs); Q2 0.0216 (2372 pairs); Q3 0.0216 (2635 pairs)
+  2-6 kAU: pairs used 2173, lost 0; S_d 0.0236; S_f nested 0.0123, independent 0.0138; X 0.0202 (16-84%: 0.0195-0.0208); X with S_f independent 0.0192 (no line); median formal error of d: nested 0.0135, independent 0.0151; nested variance floored at 0 in 4 pair-components (3 pairs)
+      S_d per stratum: Q1 0.0249 (835 pairs); Q2 0.0228 (736 pairs); Q3 0.0230 (602 pairs)
+  6-20 kAU: pairs used 997, lost 0; S_d 0.0235; S_f nested 0.0124, independent 0.0138; X 0.0200 (16-84%: 0.0192-0.0209); X with S_f independent 0.0191 (no line); median formal error of d: nested 0.0136, independent 0.0153; nested variance floored at 0 in 0 pair-components (0 pairs)
+      S_d per stratum: Q1 0.0248 (399 pairs); Q2 0.0236 (356 pairs); Q3 0.0218 (242 pairs)
+  20-50 kAU: pairs used 173, lost 0; S_d 0.0226; S_f nested 0.0128, independent 0.0142; X 0.0187 (16-84%: 0.0165-0.0218); X with S_f independent 0.0176 (no line); median formal error of d: nested 0.0137, independent 0.0150; nested variance floored at 0 in 0 pair-components (0 pairs)
+      S_d per stratum: Q1 0.0225 (81 pairs); Q2 0.0230 (54 pairs); Q3 0.0237 (38 pairs)
+
+LINES (bins below 6 kAU): X/W = 0.0181/0.20 = 0.090 (0.2-2 kAU), 0.0202/0.10 = 0.202 (2-6 kAU); CHANGES if both >= 0.6, THE SAME if both <= 0.3, else BETWEEN.
+OUTCOME: THE SAME IN BOTH RELEASES
+
+PRINTED WITHOUT A LINE
+  X above 6 kAU: 6-20 kAU 0.0200 (16-84%: 0.0192-0.0209); 20-50 kAU 0.0187 (16-84%: 0.0165-0.0218)
+  X by thirds of distance (within each bin; edges in pc):
+    0.2-2 kAU (edges 87.1, 129): 0.0120 (S_d 0.0146, S_f 0.0084, 2404); 0.0185 (S_d 0.0222, S_f 0.0124, 2403); 0.0274 (S_d 0.0311, S_f 0.0149, 2403)
+    2-6 kAU (edges 98.6, 140): 0.0138 (S_d 0.0166, S_f 0.0093, 725); 0.0221 (S_d 0.0256, S_f 0.0130, 724); 0.0289 (S_d 0.0328, S_f 0.0154, 724)
+    6-20 kAU (edges 101, 142): 0.0142 (S_d 0.0170, S_f 0.0093, 333); 0.0202 (S_d 0.0242, S_f 0.0132, 332); 0.0292 (S_d 0.0331, S_f 0.0155, 332)
+    20-50 kAU (edges 112, 150): 0.0150 (S_d 0.0182, S_f 0.0102, 58); 0.0192 (S_d 0.0234, S_f 0.0134, 57); 0.0279 (S_d 0.0319, S_f 0.0155, 58)
+  X by thirds of angular separation (within each bin; edges in arcsec):
+    0.2-2 kAU (edges 4.68, 8.83): 0.0210 (S_d 0.0247, S_f 0.0130, 2404); 0.0186 (S_d 0.0221, S_f 0.0119, 2403); 0.0153 (S_d 0.0183, S_f 0.0100, 2403)
+    2-6 kAU (edges 22.7, 35.2): 0.0262 (S_d 0.0300, S_f 0.0146, 725); 0.0228 (S_d 0.0262, S_f 0.0130, 724); 0.0146 (S_d 0.0176, S_f 0.0098, 724)
+    6-20 kAU (edges 67.4, 101): 0.0243 (S_d 0.0285, S_f 0.0148, 333); 0.0207 (S_d 0.0243, S_f 0.0126, 332); 0.0149 (S_d 0.0180, S_f 0.0101, 332)
+    20-50 kAU (edges 182, 243): 0.0231 (S_d 0.0273, S_f 0.0145, 58); 0.0240 (S_d 0.0279, S_f 0.0143, 57); 0.0130 (S_d 0.0165, S_f 0.0101, 58)
+  X for pairs with a star brighter than G = 13 (EDR3 G) against the rest:
+    0.2-2 kAU: bright 0.0209 (S_d 0.0237, S_f 0.0111, 5026); rest 0.0114 (S_d 0.0171, S_f 0.0127, 2184)
+    2-6 kAU: bright 0.0234 (S_d 0.0263, S_f 0.0120, 1698); rest 0.0096 (S_d 0.0164, S_f 0.0133, 475)
+    6-20 kAU: bright 0.0231 (S_d 0.0262, S_f 0.0122, 763); rest 0.0094 (S_d 0.0162, S_f 0.0132, 234)
+    20-50 kAU: bright 0.0235 (S_d 0.0267, S_f 0.0126, 140); rest 0.0000 (S_d 0.0112, S_f 0.0141, 33)
+  share of pairs with |d| above five times its formal error (per component; a pair counts if either component does; nested error 0 counts as exceeded when d is not 0):
+    0.2-2 kAU: pairs nested 0.0964, independent 0.0727; components nested 0.0591, independent 0.0443
+    2-6 kAU: pairs nested 0.0930, independent 0.0718; components nested 0.0550, independent 0.0430
+    6-20 kAU: pairs nested 0.0923, independent 0.0552; components nested 0.0502, independent 0.0306
+    20-50 kAU: pairs nested 0.0867, independent 0.0520; components nested 0.0434, independent 0.0260
+
+done (1.1 min)
+checks: 4 of 4 PASS
