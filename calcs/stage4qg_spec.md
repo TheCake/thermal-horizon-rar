@@ -389,3 +389,125 @@ both). The last is separated from the first two by the split in angular separati
 and here. Neither outcome changes lines S2 and S3.
 
 My statements: THE SAME 0.50; BETWEEN 0.25; CHANGES 0.25.
+
+## Addition, 2026-12-16 07:46 UTC: the outcomes of Parts S2 and U, and three further runs fixed before they are made
+
+### Part S2, outcome (calcs/stage4qg_split2.py -> data/stage4qg_split2.txt; 17 checks pass; no GPU)
+
+(a) In the shared fit, 0.99 / 0.82 / 0.99 of the posterior of the three clean strata (R0; R2 the
+same) lies in cells of the noise factor and the second width whose total width is 0.08 to 0.12
+km/s. The hump of the noise factor on its last node, 6.0, sits at a second width of 0.045 km/s
+(total 0.099 km/s); the mass at low noise factors sits at 0.10 km/s. It is one total width
+written twice on a coarse grid, as two outside readers had pointed out; the line CARRIED of the
+outcome above for the noise factor described the grid and not a second demand.
+
+(b) The histograms are in the speed scaled by the circular speed. With the second width at zero
+the model predicts more slow pairs than are seen below 6 kAU (observed minus expected in the
+slowest seven of twenty bins: -111.5 against a root of 22.4 at 0.2 to 2 kAU, -32.7 against 12.0
+at 2 to 6 kAU), but the gain from the floor does not come from there: it comes from scaled speeds
+of 0.8 to 1.9 and from angles between separation and velocity of 30 to 90 degrees, while the
+slowest bins and the groups below 30 degrees lose. Total gain: 70.4, 18.8, 3.3 and 0 units in
+the four separation bins.
+
+(c) Median circular speed of the pairs: 1.274, 0.619, 0.355, 0.218 km/s; preferred second width
+over it: 0.157 (a lower bound, the width sits on the end of its grid), 0.162, 0.127, 0. Median
+angular separation 6.4, 28, 80, 205 arcsec; median distance 106 to 132 pc.
+
+So what the fits call a floor is, in the pairs below 6 kAU, a missing tail of the model at and
+above the circular speed, of about a sixth of that speed, at wide angles; it is not a lack of
+smearing at low speed.
+
+### Part U, outcome (calcs/stage4qg_releases.py -> data/stage4qg_releases.txt; 4 of 4 checks; no GPU)
+
+All 10,553 pairs of the clean strata have DR4 proper motions in the stored pulls (none lost).
+Spread of the difference between the two releases per component, beyond the formal errors: X =
+0.018, 0.020, 0.020, 0.019 km/s in the four separation bins (16th to 84th percentile within
+0.001 below 20 kAU). Against the floors the fits ask for below 6 kAU: 0.09 and 0.20 of them.
+Line: THE SAME IN BOTH RELEASES (my statement: 0.50). The control returns an added 0.10 km/s as
+0.100 and 0.105, and nothing as 0.001 and 0.000.
+
+Printed without a line: the spread of the difference is 1.77 to 1.92 times what the formal
+errors give (0.0215 to 0.0236 against 0.0116 to 0.0128 km/s); X rises with distance in every bin
+(0.012, 0.019, 0.027 km/s by thirds at 0.2 to 2 kAU), falls with angular separation, and is
+carried by pairs with a star brighter than G = 13 (0.021 to 0.024 km/s, against 0.000 to 0.011
+for the rest); 7 to 10 per cent of pairs differ by more than five times the formal error.
+
+So, by the plan's own section: the width of 0.10 to 0.20 km/s that the fits ask for below 6 kAU
+is not random error of the proper motions of either release and not the pull of companions with
+periods of a few years. What the measurement does carry, without any model, is an excess of about
+0.02 km/s, a factor of 1.8 to 1.9 on the formal error of the difference, behaving like an
+angular error of bright stars. What remains for the larger width: the orbit population of the
+model, motion or mass of companions that is constant over years, or an error common to both
+releases; the last is unlikely at 2 to 6 kAU, where the stars are 28 arcsec apart.
+
+### Why three further runs
+
+Three outside readers, asked independently, put two candidates first. One is the model's share
+of nearly radial orbits: the stratified fits carry a weight of 0.30 over eccentricities of 0.95
+to 0.995, the full-sample fits of the paper a fitted 0.20 over 0.9 to 0.995, and the paper says
+of this difference that its effect on the limit has not been measured. The other is the
+companion template: real hidden companions may add mass and little motion of the image (pairs of
+nearly equal stars), where the template gives every companion a full kick. In stage 4QF part D
+the wobble factor alone, free below 0.7, went to 0.35 to 0.5 and the exclusion grew. Both
+candidates can be tested with a changed input and no new model term.
+
+### Part V: the share of nearly radial orbits (GPU, two runs of about 71 minutes)
+
+R6 = simple family, realization 31, no depth term, the joint noise grid, with the weight of the
+near-parabolic component 0.10 in place of 0.30 (the environment value T3_ETAWR = 1.05,0.10; no
+script is changed). R7 = the same for the occupation family. The value 0.10 is a third of the
+convention's weight, chosen to see the direction and the size of the dependence; it is not a
+measured value.
+
+Check V0, before any read: the stored tables carry the weight 0.10 and the same first parameter
+1.05, and the queue's printed environment differs from that of R0 and R2 in this value and the
+tag only.
+
+Lines:
+- V1, the limit under the lighter component, on the shared fit of R6 and R7: zero preferred by
+  the thresholds of line Z (REPRODUCED at 0.90 in both, PARTLY at 0.50 in both, else NOT), and the
+  exclusion by the thresholds of line X (HOLDS at E of 5 in both, WEAKENED at 0, else FAILS).
+- V2, the floor, on the read with the second width free per separation bin (R6): FOLLOWS THE
+  ECCENTRICITY COMPONENT if the largest share of the second width is on 0.10 km/s or below in the
+  bin of 0.2 to 2 kAU (now 0.20) and on 0.045 or below in the bin of 2 to 6 kAU (now 0.10); DOES
+  NOT FOLLOW if both bins keep their node; PARTLY in every other case.
+Printed without a line: the difference of the log-evidence of the clean strata between the two
+weights (R6 minus R0, R7 minus R2; same realization, same draws), and the same per separation
+bin; the companion fraction; the noise factor.
+
+What it means: with V2 FOLLOWS the floor below 6 kAU is a property of the eccentricity
+convention of the stratified model, and the paper says so. In every case the paper quotes the
+limit under both weights, which is the sensitivity it had left unmeasured.
+
+My statements: V1 zero REPRODUCED 0.70, the exclusion HOLDS 0.90; V2 FOLLOWS 0.30, PARTLY 0.40,
+DOES NOT FOLLOW 0.30; the clean strata fit the weight 0.10 better than 0.30 (difference of
+log-evidence above zero in both families) 0.55.
+
+### Part K: quieter companions (GPU, one run of about 95 minutes)
+
+R8 = simple family, realization 31, no depth term, the joint noise grid, the weight 0.30, and
+the wobble factor on the nodes 0.25, 0.35, 0.5, 0.7 in place of 0.7, 1.0, 1.4. One family is
+enough for the question of the floor: at zero amplitude the two families are the same model.
+
+Check K0, before any read: the tables at the node 0.7 equal those of R0 at its node 0.7 exactly
+(largest absolute difference 0, same pattern of skipped bins).
+
+Lines:
+- K1, on the read with the second width free per separation bin: REPLACES THE FLOOR, DOES NOT
+  REPLACE, PARTLY, by the same two conditions as line V2.
+- K2, the wobble factor: its posterior, with the words of stage 4QF part D taken against the new
+  lowest node (CARRIED if 0.25 holds 0.50 or more or the largest share; BRACKETED if the largest
+  share is on 0.35 or 0.5; otherwise the posterior is printed).
+- K3, zero preferred and the exclusion, by the thresholds of lines Z and X, for this family.
+Printed without a line: the companion fraction (does it return from 0.10 to 0.20 or above), the
+noise factor, the difference of log-evidence against R0.
+
+What it means: with K1 REPLACES, the floor below 6 kAU is the template's companions being too
+loud, and the model for a DR4 test needs companions that carry mass with less motion; with DOES
+NOT REPLACE the template is not the origin.
+
+My statements: K1 REPLACES 0.25, PARTLY 0.40, DOES NOT REPLACE 0.35; companion fraction back on
+0.20 or above 0.50; zero preferred at 0.90 or more 0.80; E at least 5: 0.95.
+
+Order on the GPU after Part H: R6, R8, R7 (about four hours). Part T follows Part H as planned.
+EDR3 only for these runs; no credence moves.
