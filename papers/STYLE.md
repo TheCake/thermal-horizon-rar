@@ -54,8 +54,10 @@ Two-tier architecture adopted.
 ## Paper 1 (wide binaries) scaffold
 
 Working title: "A direction-resolved analysis of Gaia EDR3 wide
-binaries: pair-level velocity errors and an upper limit on the
-low-acceleration velocity boost".
+binaries: pair-level velocity errors and a
+forward-model test of the low-acceleration velocity boost" (since
+2026-12-16; it ended "and an upper limit on the low-acceleration
+velocity boost" until then).
 
 Section plan:
 1. Introduction (the conflicting literature; what this analysis adds:

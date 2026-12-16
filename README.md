@@ -4,7 +4,7 @@
 of the universe's own horizon? A research program that tests that idea hard, run as
 an open human + AI collaboration.**
 
-*(Updated 2026-12-14. The citable versions of the results are the three papers:
+*(Updated 2026-12-16. The citable versions of the results are the three papers:
 [papers/paper1_wide_binaries.md](papers/paper1_wide_binaries.md) and
 [papers/paper2_rar_coefficients.md](papers/paper2_rar_coefficients.md), archived
 at DOI [10.5281/zenodo.22050990](https://doi.org/10.5281/zenodo.22050990), and
@@ -65,26 +65,21 @@ Two datasets, chosen because they can check each other:
 Highlights (each number has a script, an output file, and a row in the audited
 [LEDGER.csv](LEDGER.csv); the papers state each with its full error budget):
 
-- **A raw excess remains; the verdict is an upper limit.** Wide binaries show
+- **A raw excess remains; the forward-model test does not decide.** Wide binaries show
   a median velocity excess of about 6% over Newton (1.060, 68% interval 1.038–1.082).
-  The forward model, with the measured hidden-companion population and the error
-  model included, absorbs a sixth to a third of that excess; the rest is a residual
-  the model does not account for, carried at small statistical weight. Paper 1's
-  headline is an **upper limit**: on the cleanest astrometric strata, a boost at or
-  above half the value galaxies would imply is excluded and zero is preferred. In the
-  full sample the fitted amplitude trades against the hidden-companion fraction: zero
-  at the face-value photometric companion rate, 0.8–0.9 of the galactic value one
-  grid step below the fitted fraction. The remaining question is a companion census,
-  which Gaia DR4 will measure directly. The paper's job is that accounting, in the open.
-
-  *Notice, 2026-12-16: this verdict is withdrawn pending a revised draft. The limit
-  rested on an eccentricity convention of the stratified model that the data disfavour.
-  With that component fitted, half strength is disfavoured by 5 to 8 log-likelihood
-  units (5 to 9 over all variants run), which is not an exclusion: the likelihood is
-  uneven by as much from one amplitude value to the next, and Newtonian synthetic skies
-  fitted across model populations look like the real sky in a third to two thirds of
-  cases. Neither a limit nor an amplitude is resolved. See the notice at the top of
-  [Paper 1](papers/paper1_wide_binaries.md).*
+  The forward model, with the measured hidden companions and error model, absorbs a
+  sixth to a third of that excess; the rest is an unexplained residual of small
+  statistical weight. The limit Paper 1 stated on the cleanest pairs was withdrawn on
+  2026-12-16: it rested on a fixed share of very eccentric orbits that the data
+  disfavour. With that share fitted or held near its preferred value, half the
+  galactic strength is disfavoured by 4.7 to 9.3 log-likelihood units in
+  single-population fits and by 4.5 and 9.4 in combined fits whose calibration failed:
+  short of an exclusion, and no boost is established. A defect in how the model
+  samples orbital phase under a boost, found the same day, potentially affects all
+  fitted non-zero amplitudes; see the notice. In the full sample the amplitude trades
+  against the companion fraction: zero at the face-value photometric companion rate,
+  0.8–0.9 of the galactic value one grid step lower. Gaia DR4 can measure companions
+  directly. See the notice in [Paper 1](papers/paper1_wide_binaries.md).
 - **Direction matters.** Added as a second observable, the velocity–separation
   *angle* caught a defect in our own pipeline: under the original selection window a
   velocity-only fit reported a boost that the angle data vetoed, and an external audit
