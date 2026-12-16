@@ -9,8 +9,16 @@ Runs of calcs/stage4qg.sh (realization 31, the joint noise grid: FPM 1.2 to
   R1  simple family, depth term on   (tag c20j1s)
   R2  occupation family (BE), off    (tag c20j0b)
   R3  occupation family (BE), on     (tag c20j1b)
+Part H (addition of 2026-12-16 07:22 UTC of the plan), realization 101 on
+the same joint grid, depth term off:
+  R4  simple family                  (tag c20j0s101)
+  R5  occupation family (BE)         (tag c20j0b101)
 Every run whose four files exist is read, beside the cell of tag c20 of the
-same family.
+same family and realization (for R4 and R5: tag c20, cell 101, the tables
+stage 4QF read for realization 101). R4 and R5 are read only if check H1
+(calcs/stage4qg_identity.py, run by calcs/stage4qg.sh) is on record as PASS
+in data/stage4qg.log; a run that fails H1 is not read. The two cells of tag
+c20 for realization 101 are read in every run of this script.
 
 The path is that of calcs/stage4qf_edges_read.py, whose functions are
 imported: the stratified tables are rebuilt on pair velocities with the turn
@@ -66,11 +74,30 @@ Identity of the reader:
   - the cell of tag c20 read by this script returns the committed E, E10, A
     (data/stage4qe_reads_c20.txt, rows U50, U02, U51, column "2.0
     corrected") to every printed digit;
+  - the same for the two cells of tag c20 for realization 101 (checks
+    R-E-simple-101 ... R-A-BE-101), whose committed values are also those
+    printed in data/stage4qf_realizations.txt (simple: E 30.73794, E10
+    18.39908, A 0.000070; BE: E 25.90417, E10 13.64522, A 0.007899);
   - R0 RESTRICTED TO THE OLD NODES of both axes (a copy of its four files
     cut to the first six FPM nodes and the first two WS nodes, written to a
     temporary directory outside the repository and removed afterwards)
     returns the same committed values of c20 31 simple to every printed
-    digit.
+    digit; R4 and R5, when read, the same against c20 101 of their family.
+
+Lines of part H (R4 and R5 together; printed only when both are read):
+  Z  zero preferred: REPRODUCED if the share of the amplitude posterior on
+     the node 0 is at least 0.90 in both runs; PARTLY if it is at least 0.50
+     in both and below 0.90 in at least one; NOT REPRODUCED if it is below
+     0.50 in at least one;
+  X  the exclusion of an amplitude of 0.5: HOLDS if E is at least 5 in both
+     runs; WEAKENED if E is at least 0 in both and below 5 in at least one;
+     FAILS if E is below 0 in at least one;
+  F  the floor: REPRODUCED if the second width is BRACKETED (line of stage
+     4QF part D, as above, against c20 101 of the family) with its largest
+     share on 0.10 in both runs; MOVED otherwise, and the posterior is
+     printed.
+  The companion-fraction posterior and the noise factor are printed without
+  a line.
 
 run from the repository root:  py -X utf8 calcs/stage4qg_read.py
 writes data/stage4qg_read.txt; an existing output is never overwritten (a
@@ -93,6 +120,11 @@ REF = 'data/stage4qe_reads_c20.txt'
 TOL = 1e-9
 RUNS4 = [('R0', 'simple', False, 'c20j0s'), ('R1', 'simple', True, 'c20j1s'),
          ('R2', 'BE', False, 'c20j0b'), ('R3', 'BE', True, 'c20j1b')]
+SEED_H = 101                                    # part H
+RUNS_H = [('R4', 'simple', False, 'c20j0s101'), ('R5', 'BE', False, 'c20j0b101')]
+QLOG = 'data/stage4qg.log'
+QF_REAL = 'data/stage4qf_realizations.txt'
+E31_PLAN = {'simple': 29.47, 'BE': 18.97}       # the plan's values of R0, R2
 FPM_J = [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]
 WS_J = [0.0, 0.045, 0.10, 0.20]
 NF_OLD, NW_OLD = 6, 2
@@ -168,6 +200,45 @@ def fmt(w, grid, nd=4):
     return ', '.join(f"{float(g):g}: {float(x):.{nd}f}" for g, x in zip(grid, w))
 
 
+def files_s(tag, law, seed, d='data'):
+    """the four files of a cell of any realization (the pattern of
+    calcs/stage4qf_edges_read.py, files(), whose seed is fixed at 31)"""
+    return dict(
+        t9i=f'{d}/stage9i_tables_t3{tag}_{seed}_{law}.npz',
+        t9j=f'{d}/stage9j_tables_t3{tag}_{seed}_{law}.npz',
+        l9i=f'{d}/stage9i_lpp_t3{tag}_{seed}_{law}.npy',
+        l9j=f'{d}/stage9j_lpp_t3{tag}_{seed}_{law}.npy')
+
+
+def h1_on_record(tag):
+    """'PASS' | 'FAIL' | 'none': the last line of check H1 of the tag in the
+    log of calcs/stage4qg.sh (as the queue itself reads it)"""
+    if not os.path.exists(QLOG):
+        return 'none'
+    hit = [l for l in io.open(QLOG, encoding='utf-8').read().split('\n')
+           if f'H1 identity {tag} ' in l]
+    if not hit:
+        return 'none'
+    return 'PASS' if ': PASS' in hit[-1] else 'FAIL'
+
+
+def qf_quoted(name):
+    """the committed value quoted by check NAME of data/stage4qf_realizations.txt"""
+    import re
+    for l in io.open(QF_REAL, encoding='utf-8').read().split('\n'):
+        m = re.match(rf'^{re.escape(name)} PASS: .* against the committed '
+                     r'(\S+) ', l)
+        if m:
+            return m.group(1)
+    return None
+
+
+def ref_key(c):
+    """key of the reference cell of tag c20 of a run (same family and
+    realization)"""
+    return f"c20_{c['law']}" + ('' if c['seed'] == SEED else f"_{c['seed']}")
+
+
 def main():
     for k in ('T3_SRC', 'T3_MATCH', 'T3_VEL', 'T3_PULLDIR', 'T3_ROT',
               'S4QE_STRATA', 'S4QE_STRATA_DIR', 'S4QE_OUT', 'S4QF_OUT',
@@ -200,27 +271,47 @@ def main():
             os.path.join(ROOT, 'data').lower()), outp
         sdir = os.path.abspath(sdir).replace('\\', '/')
         assert not sdir.lower().startswith(ROOT.replace('\\', '/').lower())
-    present = []
+    present, held = [], []
     for name, law, depth, tag in RUNS4:
         f = ER.files(tag, law, sdir) if sdir else ER.files(tag, law)
         if all(os.path.exists(p) for p in f.values()):
             present.append(dict(key=name, name=name, law=law, depth=depth,
-                                tag=tag, f=f))
+                                tag=tag, f=f, seed=SEED))
+    for name, law, depth, tag in RUNS_H:
+        f = files_s(tag, law, SEED_H, sdir or 'data')
+        if all(os.path.exists(p) for p in f.values()):
+            h1 = h1_on_record(tag)
+            if h1 != 'PASS' and not sdir:
+                held.append(f"{name} (tag {tag}): its files exist but check "
+                            f"H1 is {'FAIL' if h1 == 'FAIL' else 'not'} on "
+                            f"record{'' if h1 == 'FAIL' else ' as PASS'} in "
+                            f"{QLOG}; not read")
+                continue
+            present.append(dict(key=name, name=name, law=law, depth=depth,
+                                tag=tag, f=f, seed=SEED_H))
     if not present:
         print("stage 4QG read: no run of the stage exists yet; nothing written")
         return
     fams = [law for law in ('simple', 'BE')
-            if any(c['law'] == law for c in present)]
+            if any(c['law'] == law and c['seed'] == SEED for c in present)]
     cells = [dict(key=f'c20_{law}', name=f'c20 {law}', law=law, depth=False,
-                  tag='c20', f=ER.files('c20', law)) for law in fams]
+                  tag='c20', f=ER.files('c20', law), seed=SEED) for law in fams]
+    # the two cells of realization 101 of tag c20: read in every run (the
+    # reference of R4 and R5, and two identity checks of the reader)
+    cells += [dict(key=f'c20_{law}_{SEED_H}', name=f'c20 {law} {SEED_H}',
+                   law=law, depth=False, tag='c20', seed=SEED_H,
+                   f=files_s('c20', law, SEED_H)) for law in ('simple', 'BE')]
     cells += present
     r0 = next((c for c in present if c['name'] == 'R0'), None)
+    cuts = [c for c in present if c['name'] in ('R0', 'R4', 'R5')]
 
     out(f"STAGE 4QG, the read (plan calcs/stage4qg_spec.md). Run {stamp}. "
         "EDR3 only; no DR4 table; no GPU; moves no credence."
         + (" STAND-IN READ (a test of the reader; not a result)."
            if sdir else ""))
-    out("Realization 31; joint noise grid (FPM 1.2, 1.5, 1.8, 2.1, 2.4, 3.0 "
+    out("Realization 31 (R0 to R3) and 101 (R4, R5, part H; the cells of tag "
+        "c20 for 101 are read in every run); joint noise grid (FPM 1.2, 1.5, "
+        "1.8, 2.1, 2.4, 3.0 "
         "with 4.2 and 6.0 added; WS 0.0, 0.045 with 0.10 and 0.20 added); "
         "tables rebuilt on pair velocities with the axis turn removed "
         "(T3_ROT=1) and read by the sources of calcs/stage11b_r1read.py and "
@@ -232,19 +323,23 @@ def main():
         f"{c['name']} ({c['law']}, depth term {'on' if c['depth'] else 'off'}"
         f", tag {c['tag']})" for c in present)
         + "; not present: " + (', '.join(
-            n for n, _, _, _ in RUNS4
+            n for n, _, _, _ in RUNS4 + RUNS_H
             if not any(c['name'] == n for c in present)) or 'none'))
+    for h in held:
+        out(h)
     out(NOT_IN)
     out('')
 
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         tmpf = tmp.replace('\\', '/')
         assert not os.path.abspath(tmp).lower().startswith(ROOT.lower()), tmp
-        if r0 is not None:
-            fr = ER.files('r0old', 'simple', tmpf)
-            build_restricted(r0['f'], fr)
-            cells.append(dict(key='r0old', name='R0 cut to the old nodes',
-                              law='simple', depth=False, tag='r0old', f=fr))
+        for c in cuts:
+            ko = c['name'].lower() + 'old'
+            fr = files_s(ko, c['law'], c['seed'], tmpf)
+            build_restricted(c['f'], fr)
+            cells.append(dict(key=ko, name=f"{c['name']} cut to the old nodes",
+                              law=c['law'], depth=False, tag=ko, f=fr,
+                              seed=c['seed']))
         legc = [dict(key=c['key'], law=c['law'], f=c['f']) for c in cells]
         B = ER.run_leg('off', tmp, legc)
         A = ER.run_leg('on', tmp, legc)
@@ -257,9 +352,9 @@ def main():
 
         tape = M.Tape()
         S12, _ = M.take12(R, tape)
-        zref = {(kind, law): np.load(
-            f'data/stage9{kind}_tables_{SEED}_{law}.npz', allow_pickle=True)
-            for kind in 'ij' for law in fams}
+        zref = {(kind, c['law'], c['seed']): np.load(
+            f"data/stage9{kind}_tables_{c['seed']}_{c['law']}.npz",
+            allow_pickle=True) for kind in 'ij' for c in cells}
 
         class OwnTables(M.Tables):
             """the class of stage4qe_reads, serving the cell's own stored
@@ -287,7 +382,8 @@ def main():
             for kind, z, keys in (('i', zi, ('A_FINE', 'LNPI')),
                                   ('j', zj, ('A_EXT', 'LNPI'))):
                 for key in keys:
-                    assert np.array_equal(z[key], zref[(kind, c['law'])][key]), \
+                    assert np.array_equal(
+                        z[key], zref[(kind, c['law'], c['seed'])][key]), \
                         (k, kind, key)
             ALL = A['ALL_' + k]
             LNPI = A['LNPI_' + k]
@@ -345,6 +441,17 @@ def main():
                   f"c20 {SEED} {law}: {nm} read {got} against the committed "
                   f"{ref[(key, law, SEED)]} ({REF}, {key}, column '2.0 "
                   f"corrected')")
+    for law in ('simple', 'BE'):
+        v = vals[f'c20_{law}_{SEED_H}']
+        for key, nm, x in (('U50', 'E', v['j']), ('U02', 'E10', v['j10']),
+                           ('U51', 'A', v['A'])):
+            cm = ref[(key, law, SEED_H)]
+            ok, got = QA.same_digits(x, cm)
+            q4 = qf_quoted(f'R-{nm}-{law}-{SEED_H}')
+            check(f'R-{nm}-{law}-{SEED_H}', ok and q4 == cm,
+                  f"c20 {SEED_H} {law}: {nm} read {got} against the committed "
+                  f"{cm} ({REF}, {key}, column '2.0 corrected'; the value "
+                  f"quoted in {QF_REAL}: {q4})")
     if r0 is not None:
         v, vc = vals['r0old'], vals['c20_simple']
         for key, nm, x in (('U50', 'E', v['j']), ('U02', 'E10', v['j10']),
@@ -361,25 +468,45 @@ def main():
               f"read here: lnZ(0.5)-lnZ(0) {v['j']!r} and {vc['j']!r}, at "
               f"node 0.10 {v['j10']!r} and {vc['j10']!r}, A {v['A']!r} and "
               f"{vc['A']!r}")
+    for c in cuts:                      # R4, R5 (part H), as R0 above
+        if c['name'] == 'R0':
+            continue
+        v, vc = vals[c['name'].lower() + 'old'], vals[ref_key(c)]
+        for key, nm, x in (('U50', 'E', v['j']), ('U02', 'E10', v['j10']),
+                           ('U51', 'A', v['A'])):
+            cm = ref[(key, c['law'], c['seed'])]
+            ok, got = QA.same_digits(x, cm)
+            check(f"I-{nm}-{c['name']}", ok,
+                  f"{c['name']} cut to the old nodes of FPM and WS: {nm} read "
+                  f"{got} against the committed {cm} of c20 {c['seed']} "
+                  f"{c['law']} ({REF}, {key}, column '2.0 corrected')")
+        same = (v['j'] == vc['j'] and v['j10'] == vc['j10']
+                and v['A'] == vc['A'])
+        check(f"I-c20-{c['name']}", same,
+              f"{c['name']} cut to the old nodes reads the same numbers as tag "
+              f"c20 {c['seed']} {c['law']} read here: lnZ(0.5)-lnZ(0) "
+              f"{v['j']!r} and {vc['j']!r}, at node 0.10 {v['j10']!r} and "
+              f"{vc['j10']!r}, A {v['A']!r} and {vc['A']!r}")
     out('')
 
     # ---------------------------------------------------------- per run
     out("PER RUN (corrected velocities), each beside tag c20 of the same "
-        "family")
+        "family and realization")
     info = {}
     for c in present:
-        v, r = vals[c['key']], vals[f"c20_{c['law']}"]
+        v, r = vals[c['key']], vals[ref_key(c)]
+        cl = 'c20' if c['seed'] == SEED else f"c20 {c['seed']}"
         assert v['fpm'] == FPM_J and v['nws'] == len(WS_J), (v['fpm'], v['nws'])
         dE, dA = v['E'] - r['E'], v['A'] - r['A']
-        out(f"  {c['name']} ({c['law']} {SEED}, depth term "
+        out(f"  {c['name']} ({c['law']} {c['seed']}, depth term "
             f"{'ON' if c['depth'] else 'off'}, tag {c['tag']}): E {v['E']:.5f} "
-            f"(c20 {r['E']:.5f}, change {dE:+.5f}); E10 {v['E10']:.5f} (c20 "
-            f"{r['E10']:.5f}); A {v['A']:.6f} (c20 {r['A']:.6f}, change "
+            f"({cl} {r['E']:.5f}, change {dE:+.5f}); E10 {v['E10']:.5f} ({cl} "
+            f"{r['E10']:.5f}); A {v['A']:.6f} ({cl} {r['A']:.6f}, change "
             f"{dA:+.6f})")
         out(f"    amplitude posterior: {fmt(v['pa'], v['agrid'])}")
-        out(f"      (c20: {fmt(r['pa'], r['agrid'])})")
+        out(f"      ({cl}: {fmt(r['pa'], r['agrid'])})")
         out(f"    companion-fraction posterior: {fmt(v['pfc'], FCN)}")
-        out(f"      (c20: {fmt(r['pfc'], FCN)})")
+        out(f"      ({cl}: {fmt(r['pfc'], FCN)})")
         resf, means = [], {}
         for q in CLEAN:
             w = v['pf'][q]
@@ -387,10 +514,10 @@ def main():
             means[q] = float(np.sum(w*np.asarray(FPM_J)))
             mr = float(np.sum(r['pf'][q]*np.asarray(r['fpm'])))
             out(f"    FPM of Q{q + 1} in the joint fit: {fmt(w, FPM_J)}; mean "
-                f"{means[q]:.4f} (c20 {mr:.4f}); added nodes {sh[0]:.4f}, "
+                f"{means[q]:.4f} ({cl} {mr:.4f}); added nodes {sh[0]:.4f}, "
                 f"on 6.0 {sh[1]:.4f}, largest on {FPM_J[sh[3]]:g}")
             out(f"       Q{q + 1} fitted alone (as the paper prints, "
-                f"description): mean {v['e3'][q][1]:.4f} (c20 "
+                f"description): mean {v['e3'][q][1]:.4f} ({cl} "
                 f"{r['e3'][q][1]:.4f}), added nodes "
                 f"{float(v['e3'][q][0][NF_OLD:].sum()):.4f}")
             resf.append(sh)
@@ -399,7 +526,7 @@ def main():
         shw = shares(w, NW_OLD)
         out(f"    WS: {fmt(w, WS_J)}; added nodes {shw[0]:.4f}, on 0.20 "
             f"{shw[1]:.4f}, largest on {WS_J[shw[3]]:g}")
-        out(f"      (c20: {fmt(r['pws'], WS_J[:NW_OLD])})")
+        out(f"      ({cl}: {fmt(r['pws'], WS_J[:NW_OLD])})")
         lf = axis_line(resf, dE, dA)
         lw = axis_line([shw], dE, dA)
         weak = 'FAILS (E below 0)' if v['E'] < 0 else (
@@ -409,9 +536,10 @@ def main():
                         for i, q in enumerate(CLEAN))
         tail = '' if not c['depth'] else \
             ' (description: these lines are the plan\'s for the runs without the term)'
-        out(f"    LINES of stage 4QF part D against c20: FPM {lf} ({per}); "
+        out(f"    LINES of stage 4QF part D against {cl}: FPM {lf} ({per}); "
             f"WS {lw}; {weak}{tail}")
-        info[c['name']] = dict(v=v, means=means, lf=lf, lw=lw, weak=weak)
+        info[c['name']] = dict(v=v, means=means, lf=lf, lw=lw, weak=weak,
+                               shw=shw)
     out('')
 
     # ---------------------------------------------- with against without
@@ -476,12 +604,78 @@ def main():
     if 'R1' in geo:
         out(f"  R1 against R0 (GEOMETRY EXPLAINS 0.15, PARTLY 0.40, DOES NOT "
             f"EXPLAIN 0.45): {geo['R1']}")
-    emin = min(info[n]['v']['E'] for n in info)
-    out(f"  E is at least 5 in every read of this stage (0.90): "
-        f"{'YES' if emin >= 5 else 'NO'} so far (smallest E {emin:.5f} over "
-        f"{', '.join(info)})"
-        + ("" if len(info) == len(RUNS4) else
-           "; PROVISIONAL, not every run is present"))
+    # the statement of the first plan is about its four runs (R0 to R3)
+    i4 = [n for n in info if n in [x[0] for x in RUNS4]]
+    if i4:
+        emin = min(info[n]['v']['E'] for n in i4)
+        out(f"  E is at least 5 in every read of this stage (0.90): "
+            f"{'YES' if emin >= 5 else 'NO'} so far (smallest E {emin:.5f} "
+            f"over {', '.join(i4)})"
+            + ("" if len(i4) == len(RUNS4) else
+               "; PROVISIONAL, not every run is present"))
+    out('')
+
+    # ---------------------------------------------- part H (realization 101)
+    out("PART H, realization 101 on the open noise grid (addition of "
+        "2026-12-16 07:22 UTC of the plan; lines applied mechanically)")
+    hs = [n for n, _, _, _ in RUNS_H if n in info]
+    if len(hs) < len(RUNS_H):
+        out(f"  not decided: the lines need both R4 and R5; read here: "
+            f"{', '.join(hs) or 'neither'}"
+            + (f" ({'; '.join(held)})" if held else ''))
+    for n in hs:
+        v = info[n]['v']
+        out(f"  {n}: share of the amplitude posterior on 0 "
+            f"{float(v['pa'][0]):.4f} (node {float(v['agrid'][0]):g}); E "
+            f"{v['E']:.5f}; WS {fmt(v['pws'], WS_J)} (line of stage 4QF part "
+            f"D: {info[n]['lw']}, largest on {WS_J[info[n]['shw'][3]]:g})")
+    if len(hs) == len(RUNS_H):
+        for n in hs:
+            assert float(info[n]['v']['agrid'][0]) == 0.0, n
+        p0 = [float(info[n]['v']['pa'][0]) for n in hs]
+        es = [info[n]['v']['E'] for n in hs]
+        if all(p >= 0.90 for p in p0):
+            lz = 'REPRODUCED'
+        elif all(p >= 0.50 for p in p0):
+            lz = 'PARTLY'
+        else:
+            lz = 'NOT REPRODUCED'
+        if all(e >= 5 for e in es):
+            lx = 'HOLDS'
+        elif all(e >= 0 for e in es):
+            lx = 'WEAKENED'
+        else:
+            lx = 'FAILS'
+        fl = all(info[n]['lw'] == 'BRACKETED'
+                 and WS_J[info[n]['shw'][3]] == 0.10 for n in hs)
+        lfl = 'REPRODUCED' if fl else 'MOVED'
+        out(f"  LINE Z (zero preferred; 0.90 and 0.50 on the share on 0 in "
+            f"both runs): {lz} ({', '.join(f'{n} {p:.4f}' for n, p in zip(hs, p0))})")
+        out(f"  LINE X (exclusion of 0.5; E at least 5 / at least 0 in both "
+            f"runs): {lx} ({', '.join(f'{n} {e:.5f}' for n, e in zip(hs, es))})")
+        out(f"  LINE F (the floor; WS BRACKETED with its largest share on 0.10 "
+            f"in both runs): {lfl}"
+            + ('' if fl else ' (posteriors: ' + '; '.join(
+                f"{n} {fmt(info[n]['v']['pws'], WS_J)}" for n in hs) + ')'))
+        out("  printed without a line: the companion-fraction posterior and "
+            "the noise factor of each run, in its block above")
+        e31 = {}
+        for law, n31 in (('simple', 'R0'), ('BE', 'R2')):
+            if n31 in info:
+                e31[law] = (info[n31]['v']['E'], f'{n31} read here')
+            else:
+                e31[law] = (E31_PLAN[law], 'the value written in the plan')
+        above = all(info[n]['v']['E'] > e31[law][0]
+                    for n, law, _, _ in RUNS_H)
+        out("  THE STATEMENTS OF PART H (each with its probability as "
+            "written)")
+        out(f"    Z REPRODUCED (0.70): {'YES' if lz == 'REPRODUCED' else 'NO'}")
+        out(f"    X HOLDS (0.95): {'YES' if lx == 'HOLDS' else 'NO'}")
+        out(f"    F REPRODUCED (0.75): {'YES' if fl else 'NO'}")
+        out(f"    E above the values of realization 31 in both runs (0.60): "
+            f"{'YES' if above else 'NO'} (" + '; '.join(
+                f"{n} {info[n]['v']['E']:.5f} against {e31[law][0]:.5f} "
+                f"({e31[law][1]})" for n, law, _, _ in RUNS_H) + ")")
     out('')
 
     nbad = [n for n, ok in CHECKS if not ok]

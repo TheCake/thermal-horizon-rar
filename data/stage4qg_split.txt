@@ -1,0 +1,172 @@
+STAGE 4QG, PART S: where the floor comes from (plan calcs/stage4qg_spec.md, addition 2026-12-16 07:22 UTC, Part S). Run 2026-12-16 07:32:40 UTC. Stored tables only; EDR3 only; no DR4 table; no GPU; moves no credence.
+Script calcs/stage4qg_split.py. The reader's per-quartile tables rebuilt on pair velocities with the axis turn removed (T3_ROT=1), one histogram-matrix product per separation bin (0.2-2, 2-6, 6-20, 20-50 kAU); the combiner of calcs/stage4qg_read.py (Q1-Q3 jointly, FPM and SQ per stratum, FC FF KW WS shared, measured companion prior, flat over the 13 amplitude nodes and over every nuisance axis), with the second width WS and/or the noise factor FPM given an own value per separation bin (flat prior over the nodes in each bin).
+E = -(lnZ(0.5) - lnZ(0)); E10 = the same at companion node 0.10; A = marginal amplitude; WS nodes 0, 0.045, 0.1, 0.2 km/s; FPM nodes 1.2, 1.5, 1.8, 2.1, 2.4, 3, 4.2, 6.
+runs present: R0 (simple 31, depth term off, tag c20j0s), R1 (simple 31, depth term on, tag c20j1s), R2 (BE 31, depth term off, tag c20j0b), R3 (BE 31, depth term on, tag c20j1b); not present: R4, R5
+Lines S1, S2, S3 apply to R0 and R2 only; every other run is printed without a line.
+
+S0b-R0 PASS: R0: sum over the four separation bins against the table of the reader's leg (calcs/stage4qf_edges_read.py run_leg('on'), as calcs/stage4qg_read.py calls it): largest |difference| 1.09e-11; against the full product in the same leg 1.09e-11 (bar 1e-09)
+S0b-R1 PASS: R1: sum over the four separation bins against the table of the reader's leg (calcs/stage4qf_edges_read.py run_leg('on'), as calcs/stage4qg_read.py calls it): largest |difference| 1.09e-11; against the full product in the same leg 1.09e-11 (bar 1e-09)
+S0b-R2 PASS: R2: sum over the four separation bins against the table of the reader's leg (calcs/stage4qf_edges_read.py run_leg('on'), as calcs/stage4qg_read.py calls it): largest |difference| 9.09e-12; against the full product in the same leg 9.09e-12 (bar 1e-09)
+S0b-R3 PASS: R3: sum over the four separation bins against the table of the reader's leg (calcs/stage4qf_edges_read.py run_leg('on'), as calcs/stage4qg_read.py calls it): largest |difference| 1.09e-11; against the full product in the same leg 1.09e-11 (bar 1e-09)
+
+S0-R0 PASS: R0, WS forced equal in the four bins: E 29.46559 (committed 29.46559), A 0.001727 (committed 0.001727), amplitude posterior same in every printed digit, WS posterior 0: 0.0030, 0.045: 0.1850, 0.1: 0.8120, 0.2: 0.0000 (committed 0: 0.0030, 0.045: 0.1850, 0.1: 0.8120, 0.2: 0.0000)
+S0x-R0 PASS: (extra, not the plan's check) R0: E10 29.46559 (committed 29.46559), companion-fraction posterior same
+S0-R1 PASS: R1, WS forced equal in the four bins: E 30.77496 (committed 30.77496), A 0.042207 (committed 0.042207), amplitude posterior same in every printed digit, WS posterior 0: 0.0479, 0.045: 0.3287, 0.1: 0.6235, 0.2: 0.0000 (committed 0: 0.0479, 0.045: 0.3287, 0.1: 0.6235, 0.2: 0.0000)
+S0x-R1 PASS: (extra, not the plan's check) R1: E10 30.77467 (committed 30.77467), companion-fraction posterior same
+S0-R2 PASS: R2, WS forced equal in the four bins: E 18.96602 (committed 18.96602), A 0.001777 (committed 0.001777), amplitude posterior same in every printed digit, WS posterior 0: 0.0026, 0.045: 0.1852, 0.1: 0.8122, 0.2: 0.0000 (committed 0: 0.0026, 0.045: 0.1852, 0.1: 0.8122, 0.2: 0.0000)
+S0x-R2 PASS: (extra, not the plan's check) R2: E10 18.96601 (committed 18.96601), companion-fraction posterior same
+S0-R3 PASS: R3, WS forced equal in the four bins: E 20.74194 (committed 20.74194), A 0.001681 (committed 0.001681), amplitude posterior same in every printed digit, WS posterior 0: 0.0595, 0.045: 0.1561, 0.1: 0.7845, 0.2: 0.0000 (committed 0: 0.0595, 0.045: 0.1561, 0.1: 0.7845, 0.2: 0.0000)
+S0x-R3 PASS: (extra, not the plan's check) R3: E10 20.74164 (committed 20.74164), companion-fraction posterior same
+
+THE SPLIT READ: WS own value per separation bin (shared over Q1-Q3), FPM per stratum shared over the bins, all else as in the reader
+  R0 (simple 31, depth term off, tag c20j0s): E 29.60385; E10 29.60385; A 0.000930; share on amplitude 0 0.9938
+    amplitude posterior: 0: 0.9938, 0.1: 0.0031, 0.2: 0.0030, 0.3: 0.0000, 0.4: 0.0000, 0.5: 0.0000, 0.6: 0.0000, 0.7: 0.0000, 0.8: 0.0000, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+    companion-fraction posterior: 0: 0.0000, 0.1: 1.0000, 0.2: 0.0000, 0.35: 0.0000, 0.5: 0.0000, 0.7: 0.0000
+    WS in bin 0.2-2 kAU: 0: 0.0000, 0.045: 0.0000, 0.1: 0.0000, 0.2: 1.0000; on 0.10 or more 1.0000 -> asks
+    WS in bin 2-6 kAU: 0: 0.0000, 0.045: 0.0026, 0.1: 0.9974, 0.2: 0.0000; on 0.10 or more 0.9974 -> asks
+    WS in bin 6-20 kAU: 0: 0.0544, 0.045: 0.9456, 0.1: 0.0000, 0.2: 0.0000; on 0.10 or more 0.0000 -> does not ask
+    WS in bin 20-50 kAU: 0: 0.5314, 0.045: 0.4686, 0.1: 0.0000, 0.2: 0.0000; on 0.10 or more 0.0000 -> does not ask
+    largest WS tuples (bins 0.2-2/2-6/6-20/20-50): 0.2/0.1/0.045/0 0.4868; 0.2/0.1/0.045/0.045 0.4578; 0.2/0.1/0/0 0.0426; 0.2/0.1/0/0.045 0.0101; 0.2/0.045/0/0 0.0013
+    (forced equal, = the reader: E 29.46559, A 0.001727, share on 0 0.9913)
+  R1 (simple 31, depth term ON, tag c20j1s) [no line]: E 31.14618; E10 31.14618; A 0.000244; share on amplitude 0 0.9978
+    amplitude posterior: 0: 0.9978, 0.1: 0.0020, 0.2: 0.0002, 0.3: 0.0000, 0.4: 0.0000, 0.5: 0.0000, 0.6: 0.0000, 0.7: 0.0000, 0.8: 0.0000, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+    companion-fraction posterior: 0: 0.0000, 0.1: 1.0000, 0.2: 0.0000, 0.35: 0.0000, 0.5: 0.0000, 0.7: 0.0000
+    WS in bin 0.2-2 kAU: 0: 0.0000, 0.045: 0.0000, 0.1: 0.0000, 0.2: 1.0000; on 0.10 or more 1.0000
+    WS in bin 2-6 kAU: 0: 0.0000, 0.045: 0.0044, 0.1: 0.9956, 0.2: 0.0000; on 0.10 or more 0.9956
+    WS in bin 6-20 kAU: 0: 0.6904, 0.045: 0.3096, 0.1: 0.0000, 0.2: 0.0000; on 0.10 or more 0.0000
+    WS in bin 20-50 kAU: 0: 0.8906, 0.045: 0.1094, 0.1: 0.0000, 0.2: 0.0000; on 0.10 or more 0.0000
+    largest WS tuples (bins 0.2-2/2-6/6-20/20-50): 0.2/0.1/0/0 0.6490; 0.2/0.1/0.045/0 0.2372; 0.2/0.1/0.045/0.045 0.0723; 0.2/0.1/0/0.045 0.0371; 0.2/0.045/0/0 0.0042
+    (forced equal, = the reader: E 30.77496, A 0.042207, share on 0 0.7892)
+  R2 (BE 31, depth term off, tag c20j0b): E 16.72120; E10 16.72120; A 0.002079; share on amplitude 0 0.9882
+    amplitude posterior: 0: 0.9882, 0.1: 0.0070, 0.2: 0.0019, 0.3: 0.0017, 0.4: 0.0013, 0.5: 0.0000, 0.6: 0.0000, 0.7: 0.0000, 0.8: 0.0000, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+    companion-fraction posterior: 0: 0.0000, 0.1: 1.0000, 0.2: 0.0000, 0.35: 0.0000, 0.5: 0.0000, 0.7: 0.0000
+    WS in bin 0.2-2 kAU: 0: 0.0000, 0.045: 0.0000, 0.1: 0.0000, 0.2: 1.0000; on 0.10 or more 1.0000 -> asks
+    WS in bin 2-6 kAU: 0: 0.0000, 0.045: 0.0026, 0.1: 0.9973, 0.2: 0.0000; on 0.10 or more 0.9973 -> asks
+    WS in bin 6-20 kAU: 0: 0.0550, 0.045: 0.9450, 0.1: 0.0000, 0.2: 0.0000; on 0.10 or more 0.0000 -> does not ask
+    WS in bin 20-50 kAU: 0: 0.5302, 0.045: 0.4698, 0.1: 0.0000, 0.2: 0.0000; on 0.10 or more 0.0000 -> does not ask
+    largest WS tuples (bins 0.2-2/2-6/6-20/20-50): 0.2/0.1/0.045/0 0.4851; 0.2/0.1/0.045/0.045 0.4590; 0.2/0.1/0/0 0.0430; 0.2/0.1/0/0.045 0.0102; 0.2/0.045/0/0 0.0014
+    (forced equal, = the reader: E 18.96602, A 0.001777, share on 0 0.9914)
+  R3 (BE 31, depth term ON, tag c20j1b) [no line]: E 19.46691; E10 19.46691; A 0.000972; share on amplitude 0 0.9938
+    amplitude posterior: 0: 0.9938, 0.1: 0.0047, 0.2: 0.0002, 0.3: 0.0007, 0.4: 0.0006, 0.5: 0.0000, 0.6: 0.0000, 0.7: 0.0000, 0.8: 0.0000, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+    companion-fraction posterior: 0: 0.0000, 0.1: 1.0000, 0.2: 0.0000, 0.35: 0.0000, 0.5: 0.0000, 0.7: 0.0000
+    WS in bin 0.2-2 kAU: 0: 0.0000, 0.045: 0.0000, 0.1: 0.0000, 0.2: 1.0000; on 0.10 or more 1.0000
+    WS in bin 2-6 kAU: 0: 0.0000, 0.045: 0.0044, 0.1: 0.9956, 0.2: 0.0000; on 0.10 or more 0.9956
+    WS in bin 6-20 kAU: 0: 0.6876, 0.045: 0.3124, 0.1: 0.0000, 0.2: 0.0000; on 0.10 or more 0.0000
+    WS in bin 20-50 kAU: 0: 0.8894, 0.045: 0.1106, 0.1: 0.0000, 0.2: 0.0000; on 0.10 or more 0.0000
+    largest WS tuples (bins 0.2-2/2-6/6-20/20-50): 0.2/0.1/0/0 0.6464; 0.2/0.1/0.045/0 0.2386; 0.2/0.1/0.045/0.045 0.0736; 0.2/0.1/0/0.045 0.0369; 0.2/0.045/0/0 0.0042
+    (forced equal, = the reader: E 20.74194, A 0.001681, share on 0 0.9927)
+
+LINES S1, S2, S3 (R0 and R2; applied mechanically, as written in the plan)
+  R0: bins asking for the floor (share on 0.10 km/s or more >= 0.50): 0.2-2 yes (1.0000), 2-6 yes (0.9974), 6-20 no (0.0000), 20-50 no (0.0000)
+  R2: bins asking for the floor (share on 0.10 km/s or more >= 0.50): 0.2-2 yes (1.0000), 2-6 yes (0.9973), 6-20 no (0.0000), 20-50 no (0.0000)
+  S1 (where): CLOSE ONLY
+  S2 (zero preferred, floor free per bin): share on amplitude 0 R0 0.9938, R2 0.9882 -> HOLDS
+  S3 (exclusion, floor free per bin): E R0 29.60385, R2 16.72120 (shared fit: 29.46559, 18.96602) -> HOLDS
+  My statements (plan): S1 ALL SEPARATIONS 0.35, MIXED 0.30, CLOSE ONLY 0.25, WIDE ONLY 0.10 -> CLOSE ONLY; S2 HOLDS 0.55 -> HOLDS; S3 HOLDS 0.90 -> HOLDS
+
+PRINTED WITHOUT A LINE (i) FPM own value per separation bin (per stratum), WS shared
+  R0: E 28.85713; E10 28.85713; A 0.000037; share on amplitude 0 0.9998
+    amplitude posterior: 0: 0.9998, 0.1: 0.0000, 0.2: 0.0002, 0.3: 0.0000, 0.4: 0.0000, 0.5: 0.0000, 0.6: 0.0000, 0.7: 0.0000, 0.8: 0.0000, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+    companion-fraction posterior: 0: 0.0000, 0.1: 1.0000, 0.2: 0.0000, 0.35: 0.0000, 0.5: 0.0000, 0.7: 0.0000
+    WS (shared): 0: 0.0000, 0.045: 0.0002, 0.1: 0.9998, 0.2: 0.0000
+    FPM of Q1 per bin: 0.2-2: mean 5.506, on 4.2+6.0 0.909, largest on 6; 2-6: mean 2.665, on 4.2+6.0 0.181, largest on 3; 6-20: mean 1.695, on 4.2+6.0 0.001, largest on 1.2; 20-50: mean 1.826, on 4.2+6.0 0.010, largest on 1.5
+    FPM of Q2 per bin: 0.2-2: mean 5.973, on 4.2+6.0 0.997, largest on 6; 2-6: mean 2.289, on 4.2+6.0 0.092, largest on 2.1; 6-20: mean 1.624, on 4.2+6.0 0.000, largest on 1.8; 20-50: mean 1.898, on 4.2+6.0 0.033, largest on 1.5
+    FPM of Q3 per bin: 0.2-2: mean 5.893, on 4.2+6.0 0.988, largest on 6; 2-6: mean 4.610, on 4.2+6.0 0.711, largest on 6; 6-20: mean 1.748, on 4.2+6.0 0.006, largest on 1.2; 20-50: mean 1.975, on 4.2+6.0 0.066, largest on 1.2
+  R1: E 27.33702; E10 27.33702; A 0.004627; share on amplitude 0 0.9767
+    amplitude posterior: 0: 0.9767, 0.1: 0.0005, 0.2: 0.0225, 0.3: 0.0002, 0.4: 0.0000, 0.5: 0.0000, 0.6: 0.0000, 0.7: 0.0000, 0.8: 0.0000, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+    companion-fraction posterior: 0: 0.0000, 0.1: 1.0000, 0.2: 0.0000, 0.35: 0.0000, 0.5: 0.0000, 0.7: 0.0000
+    WS (shared): 0: 0.0000, 0.045: 0.0273, 0.1: 0.9727, 0.2: 0.0000
+    FPM of Q1 per bin: 0.2-2: mean 5.377, on 4.2+6.0 0.882, largest on 6; 2-6: mean 2.990, on 4.2+6.0 0.321, largest on 4.2; 6-20: mean 1.662, on 4.2+6.0 0.023, largest on 1.2; 20-50: mean 1.763, on 4.2+6.0 0.005, largest on 1.5
+    FPM of Q2 per bin: 0.2-2: mean 5.973, on 4.2+6.0 0.998, largest on 6; 2-6: mean 2.279, on 4.2+6.0 0.110, largest on 2.4; 6-20: mean 1.626, on 4.2+6.0 0.001, largest on 1.8; 20-50: mean 1.808, on 4.2+6.0 0.015, largest on 1.2
+    FPM of Q3 per bin: 0.2-2: mean 5.861, on 4.2+6.0 0.984, largest on 6; 2-6: mean 4.993, on 4.2+6.0 0.785, largest on 6; 6-20: mean 1.600, on 4.2+6.0 0.005, largest on 1.2; 20-50: mean 1.927, on 4.2+6.0 0.048, largest on 1.2
+  R2: E 20.02138; E10 20.02138; A 0.000018; share on amplitude 0 0.9999
+    amplitude posterior: 0: 0.9999, 0.1: 0.0000, 0.2: 0.0000, 0.3: 0.0000, 0.4: 0.0000, 0.5: 0.0000, 0.6: 0.0000, 0.7: 0.0000, 0.8: 0.0000, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+    companion-fraction posterior: 0: 0.0000, 0.1: 1.0000, 0.2: 0.0000, 0.35: 0.0000, 0.5: 0.0000, 0.7: 0.0000
+    WS (shared): 0: 0.0000, 0.045: 0.0001, 0.1: 0.9999, 0.2: 0.0000
+    FPM of Q1 per bin: 0.2-2: mean 5.506, on 4.2+6.0 0.909, largest on 6; 2-6: mean 2.664, on 4.2+6.0 0.181, largest on 3; 6-20: mean 1.695, on 4.2+6.0 0.001, largest on 1.2; 20-50: mean 1.826, on 4.2+6.0 0.010, largest on 1.5
+    FPM of Q2 per bin: 0.2-2: mean 5.973, on 4.2+6.0 0.997, largest on 6; 2-6: mean 2.289, on 4.2+6.0 0.091, largest on 2.1; 6-20: mean 1.624, on 4.2+6.0 0.000, largest on 1.8; 20-50: mean 1.898, on 4.2+6.0 0.033, largest on 1.5
+    FPM of Q3 per bin: 0.2-2: mean 5.893, on 4.2+6.0 0.988, largest on 6; 2-6: mean 4.610, on 4.2+6.0 0.711, largest on 6; 6-20: mean 1.748, on 4.2+6.0 0.006, largest on 1.2; 20-50: mean 1.975, on 4.2+6.0 0.066, largest on 1.2
+  R3: E 16.71089; E10 16.71089; A 0.000618; share on amplitude 0 0.9952
+    amplitude posterior: 0: 0.9952, 0.1: 0.0041, 0.2: 0.0001, 0.3: 0.0006, 0.4: 0.0000, 0.5: 0.0000, 0.6: 0.0000, 0.7: 0.0000, 0.8: 0.0000, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+    companion-fraction posterior: 0: 0.0000, 0.1: 1.0000, 0.2: 0.0000, 0.35: 0.0000, 0.5: 0.0000, 0.7: 0.0000
+    WS (shared): 0: 0.0000, 0.045: 0.0089, 0.1: 0.9911, 0.2: 0.0000
+    FPM of Q1 per bin: 0.2-2: mean 5.368, on 4.2+6.0 0.880, largest on 6; 2-6: mean 2.938, on 4.2+6.0 0.308, largest on 4.2; 6-20: mean 1.617, on 4.2+6.0 0.008, largest on 1.2; 20-50: mean 1.758, on 4.2+6.0 0.005, largest on 1.5
+    FPM of Q2 per bin: 0.2-2: mean 5.973, on 4.2+6.0 0.998, largest on 6; 2-6: mean 2.252, on 4.2+6.0 0.100, largest on 2.4; 6-20: mean 1.623, on 4.2+6.0 0.000, largest on 1.8; 20-50: mean 1.809, on 4.2+6.0 0.015, largest on 1.2
+    FPM of Q3 per bin: 0.2-2: mean 5.859, on 4.2+6.0 0.984, largest on 6; 2-6: mean 4.975, on 4.2+6.0 0.781, largest on 6; 6-20: mean 1.586, on 4.2+6.0 0.003, largest on 1.2; 20-50: mean 1.914, on 4.2+6.0 0.046, largest on 1.2
+
+PRINTED WITHOUT A LINE (ii) FPM and WS both split per separation bin
+  R0: E 29.80971; E10 29.80971; A 0.000266; share on amplitude 0 0.9982
+    amplitude posterior: 0: 0.9982, 0.1: 0.0011, 0.2: 0.0007, 0.3: 0.0001, 0.4: 0.0000, 0.5: 0.0000, 0.6: 0.0000, 0.7: 0.0000, 0.8: 0.0000, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+    companion-fraction posterior: 0: 0.0000, 0.1: 1.0000, 0.2: 0.0000, 0.35: 0.0000, 0.5: 0.0000, 0.7: 0.0000
+    WS in bin 0.2-2 kAU: 0: 0.0000, 0.045: 0.0000, 0.1: 0.0000, 0.2: 1.0000; on 0.10 or more 1.0000
+    WS in bin 2-6 kAU: 0: 0.0000, 0.045: 0.0013, 0.1: 0.9986, 0.2: 0.0000; on 0.10 or more 0.9986
+    WS in bin 6-20 kAU: 0: 0.3412, 0.045: 0.6588, 0.1: 0.0000, 0.2: 0.0000; on 0.10 or more 0.0000
+    WS in bin 20-50 kAU: 0: 0.0839, 0.045: 0.9159, 0.1: 0.0001, 0.2: 0.0000; on 0.10 or more 0.0001
+    FPM of Q1 per bin: 0.2-2: mean 2.291, on 4.2+6.0 0.115, largest on 1.2; 2-6: mean 2.667, on 4.2+6.0 0.181, largest on 3; 6-20: mean 5.074, on 4.2+6.0 0.974, largest on 6; 20-50: mean 2.454, on 4.2+6.0 0.149, largest on 2.1
+    FPM of Q2 per bin: 0.2-2: mean 2.954, on 4.2+6.0 0.364, largest on 4.2; 2-6: mean 2.282, on 4.2+6.0 0.093, largest on 2.1; 6-20: mean 2.206, on 4.2+6.0 0.097, largest on 1.8; 20-50: mean 2.170, on 4.2+6.0 0.092, largest on 1.8
+    FPM of Q3 per bin: 0.2-2: mean 2.600, on 4.2+6.0 0.211, largest on 1.2; 2-6: mean 4.832, on 4.2+6.0 0.770, largest on 6; 6-20: mean 4.221, on 4.2+6.0 0.612, largest on 6; 20-50: mean 3.060, on 4.2+6.0 0.334, largest on 4.2
+  R1: E 30.80969; E10 30.80969; A 0.000237; share on amplitude 0 0.9978
+    amplitude posterior: 0: 0.9978, 0.1: 0.0021, 0.2: 0.0001, 0.3: 0.0000, 0.4: 0.0000, 0.5: 0.0000, 0.6: 0.0000, 0.7: 0.0000, 0.8: 0.0000, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+    companion-fraction posterior: 0: 0.0000, 0.1: 1.0000, 0.2: 0.0000, 0.35: 0.0000, 0.5: 0.0000, 0.7: 0.0000
+    WS in bin 0.2-2 kAU: 0: 0.0000, 0.045: 0.0000, 0.1: 0.0000, 0.2: 1.0000; on 0.10 or more 1.0000
+    WS in bin 2-6 kAU: 0: 0.0000, 0.045: 0.0029, 0.1: 0.9971, 0.2: 0.0000; on 0.10 or more 0.9971
+    WS in bin 6-20 kAU: 0: 0.8826, 0.045: 0.1174, 0.1: 0.0000, 0.2: 0.0000; on 0.10 or more 0.0000
+    WS in bin 20-50 kAU: 0: 0.3247, 0.045: 0.6753, 0.1: 0.0000, 0.2: 0.0000; on 0.10 or more 0.0000
+    FPM of Q1 per bin: 0.2-2: mean 2.371, on 4.2+6.0 0.123, largest on 2.4; 2-6: mean 2.918, on 4.2+6.0 0.303, largest on 4.2; 6-20: mean 5.633, on 4.2+6.0 0.989, largest on 6; 20-50: mean 2.872, on 4.2+6.0 0.197, largest on 3
+    FPM of Q2 per bin: 0.2-2: mean 2.707, on 4.2+6.0 0.261, largest on 4.2; 2-6: mean 2.229, on 4.2+6.0 0.098, largest on 2.4; 6-20: mean 2.468, on 4.2+6.0 0.073, largest on 2.4; 20-50: mean 1.865, on 4.2+6.0 0.011, largest on 1.5
+    FPM of Q3 per bin: 0.2-2: mean 2.681, on 4.2+6.0 0.234, largest on 2.4; 2-6: mean 4.927, on 4.2+6.0 0.792, largest on 6; 6-20: mean 5.492, on 4.2+6.0 0.922, largest on 6; 20-50: mean 2.620, on 4.2+6.0 0.196, largest on 3
+  R2: E 17.03672; E10 17.03672; A 0.002504; share on amplitude 0 0.9869
+    amplitude posterior: 0: 0.9869, 0.1: 0.0069, 0.2: 0.0010, 0.3: 0.0047, 0.4: 0.0005, 0.5: 0.0000, 0.6: 0.0000, 0.7: 0.0000, 0.8: 0.0000, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+    companion-fraction posterior: 0: 0.0000, 0.1: 1.0000, 0.2: 0.0000, 0.35: 0.0000, 0.5: 0.0000, 0.7: 0.0000
+    WS in bin 0.2-2 kAU: 0: 0.0000, 0.045: 0.0000, 0.1: 0.0000, 0.2: 1.0000; on 0.10 or more 1.0000
+    WS in bin 2-6 kAU: 0: 0.0000, 0.045: 0.0016, 0.1: 0.9984, 0.2: 0.0000; on 0.10 or more 0.9984
+    WS in bin 6-20 kAU: 0: 0.3412, 0.045: 0.6588, 0.1: 0.0000, 0.2: 0.0000; on 0.10 or more 0.0000
+    WS in bin 20-50 kAU: 0: 0.0840, 0.045: 0.9159, 0.1: 0.0001, 0.2: 0.0000; on 0.10 or more 0.0001
+    FPM of Q1 per bin: 0.2-2: mean 2.292, on 4.2+6.0 0.115, largest on 1.2; 2-6: mean 2.661, on 4.2+6.0 0.180, largest on 3; 6-20: mean 5.071, on 4.2+6.0 0.972, largest on 6; 20-50: mean 2.453, on 4.2+6.0 0.148, largest on 2.1
+    FPM of Q2 per bin: 0.2-2: mean 2.950, on 4.2+6.0 0.363, largest on 4.2; 2-6: mean 2.282, on 4.2+6.0 0.093, largest on 2.1; 6-20: mean 2.203, on 4.2+6.0 0.097, largest on 1.8; 20-50: mean 2.170, on 4.2+6.0 0.092, largest on 1.8
+    FPM of Q3 per bin: 0.2-2: mean 2.603, on 4.2+6.0 0.212, largest on 1.2; 2-6: mean 4.827, on 4.2+6.0 0.769, largest on 6; 6-20: mean 4.217, on 4.2+6.0 0.612, largest on 6; 20-50: mean 3.058, on 4.2+6.0 0.333, largest on 4.2
+  R3: E 20.39053; E10 20.39053; A 0.001971; share on amplitude 0 0.9905
+    amplitude posterior: 0: 0.9905, 0.1: 0.0044, 0.2: 0.0002, 0.3: 0.0047, 0.4: 0.0002, 0.5: 0.0000, 0.6: 0.0000, 0.7: 0.0000, 0.8: 0.0000, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+    companion-fraction posterior: 0: 0.0000, 0.1: 1.0000, 0.2: 0.0000, 0.35: 0.0000, 0.5: 0.0000, 0.7: 0.0000
+    WS in bin 0.2-2 kAU: 0: 0.0000, 0.045: 0.0000, 0.1: 0.0000, 0.2: 1.0000; on 0.10 or more 1.0000
+    WS in bin 2-6 kAU: 0: 0.0000, 0.045: 0.0030, 0.1: 0.9969, 0.2: 0.0000; on 0.10 or more 0.9969
+    WS in bin 6-20 kAU: 0: 0.8772, 0.045: 0.1228, 0.1: 0.0000, 0.2: 0.0000; on 0.10 or more 0.0000
+    WS in bin 20-50 kAU: 0: 0.3255, 0.045: 0.6745, 0.1: 0.0000, 0.2: 0.0000; on 0.10 or more 0.0000
+    FPM of Q1 per bin: 0.2-2: mean 2.371, on 4.2+6.0 0.123, largest on 2.4; 2-6: mean 2.912, on 4.2+6.0 0.301, largest on 4.2; 6-20: mean 5.623, on 4.2+6.0 0.989, largest on 6; 20-50: mean 2.869, on 4.2+6.0 0.196, largest on 3
+    FPM of Q2 per bin: 0.2-2: mean 2.706, on 4.2+6.0 0.261, largest on 4.2; 2-6: mean 2.228, on 4.2+6.0 0.098, largest on 2.4; 6-20: mean 2.463, on 4.2+6.0 0.072, largest on 2.4; 20-50: mean 1.865, on 4.2+6.0 0.011, largest on 1.2
+    FPM of Q3 per bin: 0.2-2: mean 2.684, on 4.2+6.0 0.235, largest on 2.4; 2-6: mean 4.929, on 4.2+6.0 0.793, largest on 6; 6-20: mean 5.474, on 4.2+6.0 0.917, largest on 6; 20-50: mean 2.619, on 4.2+6.0 0.196, largest on 3
+
+PRINTED WITHOUT A LINE (iii) where the difference lnL(amplitude 0) - lnL(amplitude 0.5) comes from, per separation bin (positive = amplitude 0 favoured)
+  R0: best node amplitude 0, FC 0.1, FF index 0, KW index 0, WS 0.045; Q1 FPM 6 SQ index 0, Q2 FPM 4.2 SQ index 0, Q3 FPM 6 SQ index 1
+    Q1: 0.2-2 +1.146, 2-6 +3.615, 6-20 +9.058, 20-50 +4.824; sum +18.642
+    Q2: 0.2-2 -0.080, 2-6 +0.919, 6-20 +10.655, 20-50 +0.078; sum +11.572
+    Q3: 0.2-2 -0.601, 2-6 -2.027, 6-20 +5.872, 20-50 +1.176; sum +4.420
+    Q1-Q3: 0.2-2 +0.464, 2-6 +2.506, 6-20 +25.585, 20-50 +6.079; sum +34.634
+    marginalized on each bin alone (Q1-Q3 jointly, all nuisances of that bin's likelihood marginalized; these do not add up to E): 0.2-2 +5.258, 2-6 +9.633, 6-20 +15.997, 20-50 +0.398
+  R1: best node amplitude 0.2, FC 0.1, FF index 0, KW index 0, WS 0.045; Q1 FPM 4.2 SQ index 0, Q2 FPM 4.2 SQ index 0, Q3 FPM 6 SQ index 1
+    Q1: 0.2-2 +0.454, 2-6 +0.654, 6-20 +5.605, 20-50 +2.794; sum +9.507
+    Q2: 0.2-2 -0.296, 2-6 +3.174, 6-20 +13.777, 20-50 +0.352; sum +17.006
+    Q3: 0.2-2 -0.678, 2-6 -2.762, 6-20 +6.932, 20-50 +0.130; sum +3.623
+    Q1-Q3: 0.2-2 -0.521, 2-6 +1.066, 6-20 +26.315, 20-50 +3.276; sum +30.136
+    marginalized on each bin alone (Q1-Q3 jointly, all nuisances of that bin's likelihood marginalized; these do not add up to E): 0.2-2 +5.338, 2-6 +7.576, 6-20 +16.795, 20-50 +0.509
+  R2: best node amplitude 0, FC 0.1, FF index 0, KW index 0, WS 0.045; Q1 FPM 6 SQ index 0, Q2 FPM 4.2 SQ index 0, Q3 FPM 6 SQ index 1
+    Q1: 0.2-2 +0.889, 2-6 +3.859, 6-20 +7.054, 20-50 +3.607; sum +15.408
+    Q2: 0.2-2 -0.682, 2-6 +2.437, 6-20 +4.582, 20-50 +0.013; sum +6.351
+    Q3: 0.2-2 -0.113, 2-6 -2.895, 6-20 +4.649, 20-50 +0.560; sum +2.201
+    Q1-Q3: 0.2-2 +0.094, 2-6 +3.401, 6-20 +16.285, 20-50 +4.180; sum +23.960
+    marginalized on each bin alone (Q1-Q3 jointly, all nuisances of that bin's likelihood marginalized; these do not add up to E): 0.2-2 +4.252, 2-6 +8.397, 6-20 +7.851, 20-50 -0.371
+  R3: best node amplitude 0, FC 0.1, FF index 0, KW index 0, WS 0.045; Q1 FPM 6 SQ index 0, Q2 FPM 4.2 SQ index 0, Q3 FPM 6 SQ index 1
+    Q1: 0.2-2 +0.838, 2-6 +3.933, 6-20 +7.308, 20-50 +1.432; sum +13.511
+    Q2: 0.2-2 -0.353, 2-6 +3.572, 6-20 +7.251, 20-50 -0.405; sum +10.065
+    Q3: 0.2-2 -0.214, 2-6 -3.362, 6-20 +4.455, 20-50 -0.124; sum +0.755
+    Q1-Q3: 0.2-2 +0.271, 2-6 +4.142, 6-20 +19.014, 20-50 +0.903; sum +24.331
+    marginalized on each bin alone (Q1-Q3 jointly, all nuisances of that bin's likelihood marginalized; these do not add up to E): 0.2-2 +4.147, 2-6 +8.675, 6-20 +8.708, 20-50 -0.794
+
+PRINTED WITHOUT A LINE (iv) per clean stratum and separation bin: pairs, and the median formal pair-velocity error of the noise pool (km/s; calcs/dr4_t3_loader.py t3_load('edr3', 'scale:1') and t3_strata(): PLOs = sigma_O, the pool the fit draws the observed noise from (calcs/stage9i_finealpha.py lines 545-560, used at lines 630-631); PLs = sigma_S, identical here (scale:1): yes)
+  Q1: 0.2-2: 2203 pairs (reader histogram 2203, the fit's stored D2 2203), median 0.0143 km/s; 2-6: 835 pairs (reader histogram 835, the fit's stored D2 835), median 0.0150 km/s; 6-20: 399 pairs (reader histogram 399, the fit's stored D2 399), median 0.0151 km/s; 20-50: 81 pairs (reader histogram 81, the fit's stored D2 81), median 0.0154 km/s
+  Q2: 0.2-2: 2372 pairs (reader histogram 2372, the fit's stored D2 2372), median 0.0145 km/s; 2-6: 736 pairs (reader histogram 736, the fit's stored D2 736), median 0.0148 km/s; 6-20: 356 pairs (reader histogram 356, the fit's stored D2 356), median 0.0149 km/s; 20-50: 54 pairs (reader histogram 54, the fit's stored D2 54), median 0.0145 km/s
+  Q3: 0.2-2: 2635 pairs (reader histogram 2635, the fit's stored D2 2635), median 0.0135 km/s; 2-6: 602 pairs (reader histogram 602, the fit's stored D2 602), median 0.0139 km/s; 6-20: 242 pairs (reader histogram 242, the fit's stored D2 242), median 0.0142 km/s; 20-50: 38 pairs (reader histogram 38, the fit's stored D2 38), median 0.0134 km/s
+  The second width enters calcs/stage9i_finealpha.py lines 663-670 as sqrt((sg*fpm)^2 + (ws/4.74047)^2) with sg = pool value/4.74047: WS is in km/s, the same unit as the pool values above, added in quadrature to the scaled formal error of each pair.
+
+done (1.4 min)
+checks: 12 of 12 PASS
