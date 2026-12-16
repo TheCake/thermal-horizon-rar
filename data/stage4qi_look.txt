@@ -1,0 +1,352 @@
+STAGE 4QI, a look at the uneven growth of the distance (plan: calcs/stage4qi_spec.md, addition of 2026-12-16 22:29 UTC, plan commit c940ddc). Script calcs/stage4qi_look.py. Run 2026-12-16 22:33:35 UTC.
+Stored EDR3 tables only; no fit; no GPU; no DR4 file. Describes the forward model, not the sky; moves no credence. Description only, no verdict word.
+Notation: S(a, b) = sum over cells of N dX dY / pbar with dX = pX(b) - pX(a) (X = three populations), dY the same for the other three, pbar = six-population table at the reference node, amplitude 0; N = real pairs of the stratum and separation bin; mean over the ten splits (X contains population 31). "own" = the six-population table squared with itself (contains the sampling term). Nuisances held at the reference node throughout.
+velocity bin edges from calcs/stage9i_finealpha.py:201: VE = np.logspace(np.log10(0.02), np.log10(6.0), 21)
+velocity bin edges from calcs/stage9j_stdext.py:184: VE = np.logspace(np.log10(0.02), np.log10(6.0), 21)
+  scaled speed = projected relative speed / (0.9417 sqrt(M/s)) on the data side (stage9i_finealpha.py:192), |v|/vc with vc = 2 pi sqrt(M/s) on the model side (:411, :442); values are clipped to [0.021, 5.9] before binning (:239, :450), so speeds above 6.0 fall in the last bin
+  v01 [0.0200, 0.0266)
+  v02 [0.0266, 0.0354)
+  v03 [0.0354, 0.0471)
+  v04 [0.0471, 0.0626)
+  v05 [0.0626, 0.0832)
+  v06 [0.0832, 0.1107)
+  v07 [0.1107, 0.1472)
+  v08 [0.1472, 0.1958)
+  v09 [0.1958, 0.2605)
+  v10 [0.2605, 0.3464)
+  v11 [0.3464, 0.4607)
+  v12 [0.4607, 0.6128)
+  v13 [0.6128, 0.8150)
+  v14 [0.8150, 1.0840)
+  v15 [1.0840, 1.4417)
+  v16 [1.4417, 1.9175)
+  v17 [1.9175, 2.5503)
+  v18 [2.5503, 3.3919)
+  v19 [3.3919, 4.5112)
+  v20 [4.5112, 6.0000)
+real pairs per cell rebuilt (R.pairs, T3_ROT=1); totals per stratum and separation bin equal the pair line of data/stage4qi_sep.txt; clean pairs 10553
+[simple] six populations loaded (16 s)
+[BE] six populations loaded (19 s)
+
+==== 0. IDENTITY (S from amplitude 0, nuisances held, mean over the ten splits, against data/stage4qi_sep.txt, bar 5e-04)
+  PASS [simple] S(0.1): 2.67755, printed 2.6776, |difference| 4.9e-05
+  PASS [simple] S(0.3): 8.79672, printed 8.7967, |difference| 2.1e-05
+  PASS [simple] S(0.5): 56.86301, printed 56.8630, |difference| 5.9e-06
+  PASS [BE] S(0.1): 2.23366, printed 2.2337, |difference| 4.5e-05
+  PASS [BE] S(0.3): 6.01421, printed 6.0142, |difference| 9.3e-06
+  PASS [BE] S(0.5): 31.55210, printed 31.5521, |difference| 3.3e-06
+IDENTITY overall: PASS
+
+==== 1. WHERE S COMES FROM: shares of S(0, a) (mean over splits) per separation bin, velocity bin and angle group (strata summed; shares can be negative in single groups)
+  [simple] a 0.1: S 2.6776
+    separation bin (kAU)  0.2-2 0.046  2-6 0.504  6-20 0.408  20-50 0.041
+    velocity bin  v01 -0.001  v02 0.011  v03 0.003  v04 -0.014  v05 0.021  v06 0.002  v07 0.043  v08 0.014  v09 0.019  v10 0.052  v11 0.032  v12 0.047  v13 0.057  v14 0.256  v15 0.402  v16 0.025  v17 0.034  v18 -0.002  v19 -0.001  v20 -0.000
+    angle group (deg) 0-15 0.275  15-30 0.219  30-45 0.150  45-60 0.180  60-75 0.101  75-90 0.075
+    stratum (not asked) Q1 0.393  Q2 0.338  Q3 0.268
+  [simple] a 0.3: S 8.7967
+    separation bin (kAU)  0.2-2 0.052  2-6 0.506  6-20 0.407  20-50 0.035
+    velocity bin  v01 0.003  v02 -0.001  v03 -0.004  v04 0.000  v05 0.001  v06 0.009  v07 0.007  v08 0.006  v09 0.010  v10 0.029  v11 0.042  v12 0.056  v13 0.024  v14 0.123  v15 0.620  v16 0.069  v17 -0.001  v18 0.008  v19 0.001  v20 0.000
+    angle group (deg) 0-15 0.320  15-30 0.241  30-45 0.105  45-60 0.108  60-75 0.096  75-90 0.130
+    stratum (not asked) Q1 0.414  Q2 0.361  Q3 0.225
+  [simple] a 0.5: S 56.8630
+    separation bin (kAU)  0.2-2 0.017  2-6 0.443  6-20 0.495  20-50 0.045
+    velocity bin  v01 0.000  v02 0.000  v03 0.001  v04 0.001  v05 0.000  v06 0.008  v07 0.012  v08 0.015  v09 0.025  v10 0.048  v11 0.056  v12 0.044  v13 0.017  v14 0.165  v15 0.523  v16 0.078  v17 0.005  v18 0.000  v19 0.000  v20 0.000
+    angle group (deg) 0-15 0.249  15-30 0.213  30-45 0.142  45-60 0.149  60-75 0.129  75-90 0.119
+    stratum (not asked) Q1 0.416  Q2 0.366  Q3 0.218
+  [simple] increase S(0,0.5) - S(0,0.3) = 48.066: by separation bin 0.2-2 0.51 2-6 20.73 6-20 24.60 20-50 2.24; by velocity bin v03 0.12 v04 0.06 v06 0.36 v07 0.65 v08 0.80 v09 1.33 v10 2.48 v11 2.84 v12 2.01 v13 0.76 v14 8.33 v15 24.26 v16 3.80 v17 0.31
+    the twelve cells with the largest share of S(0, 0.5) (stratum, sep bin, v bin, angle group): share of S(0,0.5); share of S(0,0.3); p at a 0 / 0.3 / 0.5 (six combined); real pairs
+      Q1 6-20 v15 g1: 0.030; 0.034; 1.25e-02 / 1.56e-02 / 1.98e-02; 5
+      Q1 2-6 v15 g2: 0.029; 0.055; 7.91e-03 / 1.01e-02 / 1.19e-02; 7
+      Q1 2-6 v15 g1: 0.026; 0.044; 8.90e-03 / 1.10e-02 / 1.29e-02; 6
+      Q2 6-20 v15 g1: 0.024; 0.033; 1.16e-02 / 1.47e-02 / 1.83e-02; 2
+      Q2 2-6 v15 g2: 0.023; 0.041; 8.30e-03 / 1.03e-02 / 1.21e-02; 5
+      Q1 2-6 v15 g4: 0.022; 0.009; 7.49e-03 / 8.34e-03 / 1.08e-02; 5
+      Q1 6-20 v15 g2: 0.022; 0.017; 1.16e-02 / 1.37e-02 / 1.75e-02; 4
+      Q2 6-20 v15 g2: 0.021; 0.022; 1.04e-02 / 1.28e-02 / 1.62e-02; 1
+      Q2 2-6 v15 g1: 0.020; 0.037; 9.32e-03 / 1.14e-02 / 1.31e-02; 6
+      Q1 2-6 v15 g5: 0.020; 0.014; 7.29e-03 / 8.36e-03 / 1.04e-02; 4
+      Q1 2-6 v15 g3: 0.018; 0.009; 7.66e-03 / 8.52e-03 / 1.07e-02; 8
+      Q1 6-20 v14 g1: 0.017; 0.002; 3.04e-02 / 3.19e-02 / 3.90e-02; 10
+    number of cells (of 1440) that carry half / 80 per cent / 95 per cent of S(0,0.5): 30 / 124 / 300; of S(0,0.3): 20 / 76 / 155
+  [BE] a 0.1: S 2.2337
+    separation bin (kAU)  0.2-2 0.014  2-6 0.473  6-20 0.471  20-50 0.042
+    velocity bin  v01 -0.004  v02 0.016  v03 0.005  v04 -0.001  v05 -0.005  v06 0.048  v07 0.004  v08 0.044  v09 0.017  v10 0.015  v11 0.052  v12 0.064  v13 0.047  v14 0.256  v15 0.422  v16 0.001  v17 0.033  v18 -0.012  v19 -0.003  v20 -0.000
+    angle group (deg) 0-15 0.302  15-30 0.204  30-45 0.198  45-60 0.112  60-75 0.073  75-90 0.111
+    stratum (not asked) Q1 0.405  Q2 0.374  Q3 0.221
+  [BE] a 0.3: S 6.0142
+    separation bin (kAU)  0.2-2 0.014  2-6 0.510  6-20 0.414  20-50 0.062
+    velocity bin  v01 -0.004  v02 -0.004  v03 0.002  v04 -0.008  v05 -0.004  v06 0.008  v07 0.017  v08 -0.003  v09 0.023  v10 0.050  v11 0.031  v12 0.061  v13 0.022  v14 0.104  v15 0.645  v16 0.052  v17 -0.004  v18 0.010  v19 0.001  v20 -0.000
+    angle group (deg) 0-15 0.328  15-30 0.248  30-45 0.107  45-60 0.131  60-75 0.090  75-90 0.096
+    stratum (not asked) Q1 0.428  Q2 0.358  Q3 0.214
+  [BE] a 0.5: S 31.5521
+    separation bin (kAU)  0.2-2 0.006  2-6 0.423  6-20 0.523  20-50 0.048
+    velocity bin  v01 0.000  v02 0.001  v03 -0.000  v04 0.001  v05 0.001  v06 0.003  v07 0.013  v08 0.015  v09 0.031  v10 0.049  v11 0.050  v12 0.054  v13 0.025  v14 0.149  v15 0.515  v16 0.087  v17 0.004  v18 -0.000  v19 0.000  v20 -0.000
+    angle group (deg) 0-15 0.239  15-30 0.190  30-45 0.153  45-60 0.146  60-75 0.125  75-90 0.147
+    stratum (not asked) Q1 0.421  Q2 0.366  Q3 0.213
+  [BE] increase S(0,0.5) - S(0,0.3) = 25.538: by separation bin 0.2-2 0.10 2-6 10.28 6-20 14.00 20-50 1.15; by velocity bin v02 0.05 v04 0.09 v05 0.05 v06 0.06 v07 0.31 v08 0.50 v09 0.85 v10 1.25 v11 1.40 v12 1.33 v13 0.67 v14 4.07 v15 12.38 v16 2.43 v17 0.14 v18 -0.07
+    the twelve cells with the largest share of S(0, 0.5) (stratum, sep bin, v bin, angle group): share of S(0,0.5); share of S(0,0.3); p at a 0 / 0.3 / 0.5 (six combined); real pairs
+      Q1 2-6 v15 g1: 0.031; 0.060; 8.90e-03 / 1.09e-02 / 1.21e-02; 6
+      Q1 2-6 v15 g2: 0.027; 0.049; 7.91e-03 / 9.59e-03 / 1.08e-02; 7
+      Q1 6-20 v15 g1: 0.026; 0.036; 1.25e-02 / 1.51e-02 / 1.76e-02; 5
+      Q2 6-20 v15 g3: 0.024; 0.014; 9.52e-03 / 1.11e-02 / 1.40e-02; 4
+      Q2 6-20 v15 g1: 0.022; 0.035; 1.16e-02 / 1.42e-02 / 1.63e-02; 2
+      Q2 2-6 v15 g1: 0.021; 0.045; 9.32e-03 / 1.12e-02 / 1.23e-02; 6
+      Q1 2-6 v15 g6: 0.021; 0.018; 6.90e-03 / 7.90e-03 / 9.25e-03; 5
+      Q2 2-6 v15 g2: 0.020; 0.029; 8.30e-03 / 9.72e-03 / 1.10e-02; 5
+      Q1 6-20 v15 g3: 0.019; 0.014; 1.05e-02 / 1.21e-02 / 1.45e-02; 6
+      Q1 2-6 v15 g4: 0.018; 0.011; 7.49e-03 / 8.29e-03 / 9.77e-03; 5
+      Q2 6-20 v15 g2: 0.018; 0.023; 1.04e-02 / 1.24e-02 / 1.44e-02; 1
+      Q1 2-6 v15 g5: 0.018; 0.007; 7.29e-03 / 7.95e-03 / 9.51e-03; 4
+    number of cells (of 1440) that carry half / 80 per cent / 95 per cent of S(0,0.5): 32 / 109 / 248; of S(0,0.3): 20 / 61 / 112
+
+==== 2. IS THE GROWTH CONTINUOUS: S(0, a) and S between neighbouring nodes, mean +- sd over the ten splits (the sd understates the scatter: the splits share the six tables), sqrt beside; "own" = six-population table squared with itself
+  [simple] from amplitude 0
+    S(0, 0.1)     2.678 +-   0.154  sqrt  1.636  sqrt/a  16.36   own     5.769 sqrt  2.402
+    S(0, 0.2)     5.250 +-   0.250  sqrt  2.291  sqrt/a  11.46   own     8.776 sqrt  2.963
+    S(0, 0.3)     8.797 +-   0.153  sqrt  2.966  sqrt/a   9.89   own    12.300 sqrt  3.507
+    S(0, 0.4)    20.800 +-   0.184  sqrt  4.561  sqrt/a  11.40   own    24.183 sqrt  4.918
+    S(0, 0.5)    56.863 +-   0.167  sqrt  7.541  sqrt/a  15.08   own    60.184 sqrt  7.758
+    S(0, 0.6)   105.567 +-   0.127  sqrt 10.275  sqrt/a  17.12   own   108.670 sqrt 10.424
+    S(0, 0.7)    78.929 +-   0.125  sqrt  8.884  sqrt/a  12.69   own    82.277 sqrt  9.071
+    S(0, 0.8)    68.016 +-   0.175  sqrt  8.247  sqrt/a  10.31   own    71.821 sqrt  8.475
+    S(0, 0.9)    83.468 +-   0.258  sqrt  9.136  sqrt/a  10.15   own    87.098 sqrt  9.333
+    S(0, 1.0)   127.732 +-   0.143  sqrt 11.302  sqrt/a  11.30   own   131.218 sqrt 11.455
+    S(0, 1.1)   198.082 +-   0.196  sqrt 14.074  sqrt/a  12.79   own   201.643 sqrt 14.200
+    S(0, 1.2)   296.902 +-   0.141  sqrt 17.231  sqrt/a  14.36   own   300.615 sqrt 17.338
+  [simple] between neighbouring nodes (weight 1/pbar at amplitude 0, the plan's form; ALTERNATIVE, marked: weight 1/p6 at the lower node of the step)
+    S(0.0, 0.1)    2.678 +-  0.154  sqrt  1.636   own    5.769 sqrt  2.402   ALT(lower-node weight)    2.678 sqrt  1.636
+    S(0.1, 0.2)    0.639 +-  0.211  sqrt  0.799   own    3.712 sqrt  1.927   ALT(lower-node weight)    0.600 sqrt  0.775
+    S(0.2, 0.3)    1.282 +-  0.209  sqrt  1.132   own    4.417 sqrt  2.102   ALT(lower-node weight)    1.286 sqrt  1.134
+    S(0.3, 0.4)    4.152 +-  0.133  sqrt  2.038   own    7.264 sqrt  2.695   ALT(lower-node weight)    3.937 sqrt  1.984
+    S(0.4, 0.5)   10.366 +-  0.140  sqrt  3.220   own   13.345 sqrt  3.653   ALT(lower-node weight)    9.282 sqrt  3.047
+    S(0.5, 0.6)   12.383 +-  0.165  sqrt  3.519   own   15.320 sqrt  3.914   ALT(lower-node weight)   10.075 sqrt  3.174
+    S(0.6, 0.7)    4.058 +-  0.144  sqrt  2.014   own    6.903 sqrt  2.627   ALT(lower-node weight)    3.130 sqrt  1.769
+    S(0.7, 0.8)    2.702 +-  0.108  sqrt  1.644   own    5.884 sqrt  2.426   ALT(lower-node weight)    2.560 sqrt  1.600
+    S(0.8, 0.9)    2.331 +-  0.254  sqrt  1.527   own    5.485 sqrt  2.342   ALT(lower-node weight)    2.118 sqrt  1.455
+    S(0.9, 1.0)    5.595 +-  0.204  sqrt  2.365   own    8.715 sqrt  2.952   ALT(lower-node weight)    4.610 sqrt  2.147
+    S(1.0, 1.1)   10.189 +-  0.188  sqrt  3.192   own   13.288 sqrt  3.645   ALT(lower-node weight)    7.899 sqrt  2.811
+    S(1.1, 1.2)   14.558 +-  0.179  sqrt  3.815   own   17.622 sqrt  4.198   ALT(lower-node weight)    9.459 sqrt  3.076
+  [simple] neighbour steps per separation bin (mean over splits; not asked, to locate a step)
+    0.0->0.1  0.2-2   0.123  2-6   1.351  6-20   1.093  20-50   0.111
+    0.1->0.2  0.2-2   0.048  2-6   0.432  6-20   0.122  20-50   0.036
+    0.2->0.3  0.2-2   0.027  2-6   0.460  6-20   0.676  20-50   0.120
+    0.3->0.4  0.2-2   0.025  2-6   0.891  6-20   2.946  20-50   0.289
+    0.4->0.5  0.2-2   0.114  2-6   4.282  6-20   5.267  20-50   0.703
+    0.5->0.6  0.2-2   0.159  2-6   5.229  6-20   6.756  20-50   0.239
+    0.6->0.7  0.2-2  -0.010  2-6   0.662  6-20   2.996  20-50   0.410
+    0.7->0.8  0.2-2  -0.035  2-6   0.174  6-20   1.885  20-50   0.678
+    0.8->0.9  0.2-2   0.038  2-6   0.961  6-20   1.129  20-50   0.203
+    0.9->1.0  0.2-2   0.084  2-6   1.827  6-20   3.268  20-50   0.418
+    1.0->1.1  0.2-2   0.061  2-6   2.592  6-20   6.145  20-50   1.391
+    1.1->1.2  0.2-2   0.104  2-6   3.563  6-20  10.242  20-50   0.648
+  [BE] from amplitude 0
+    S(0, 0.1)     2.234 +-   0.166  sqrt  1.495  sqrt/a  14.95   own     5.149 sqrt  2.269
+    S(0, 0.2)     3.617 +-   0.146  sqrt  1.902  sqrt/a   9.51   own     6.735 sqrt  2.595
+    S(0, 0.3)     6.014 +-   0.173  sqrt  2.452  sqrt/a   8.17   own     9.174 sqrt  3.029
+    S(0, 0.4)    13.411 +-   0.172  sqrt  3.662  sqrt/a   9.16   own    16.625 sqrt  4.077
+    S(0, 0.5)    31.552 +-   0.172  sqrt  5.617  sqrt/a  11.23   own    34.621 sqrt  5.884
+    S(0, 0.6)    68.651 +-   0.151  sqrt  8.286  sqrt/a  13.81   own    71.608 sqrt  8.462
+    S(0, 0.7)    93.408 +-   0.109  sqrt  9.665  sqrt/a  13.81   own    96.487 sqrt  9.823
+    S(0, 0.8)    67.802 +-   0.098  sqrt  8.234  sqrt/a  10.29   own    70.912 sqrt  8.421
+    S(0, 0.9)    62.491 +-   0.151  sqrt  7.905  sqrt/a   8.78   own    65.882 sqrt  8.117
+    S(0, 1.0)    75.083 +-   0.160  sqrt  8.665  sqrt/a   8.67   own    78.341 sqrt  8.851
+    S(0, 1.1)   109.167 +-   0.175  sqrt 10.448  sqrt/a   9.50   own   112.441 sqrt 10.604
+    S(0, 1.2)   157.609 +-   0.201  sqrt 12.554  sqrt/a  10.46   own   160.917 sqrt 12.685
+  [BE] between neighbouring nodes (weight 1/pbar at amplitude 0, the plan's form; ALTERNATIVE, marked: weight 1/p6 at the lower node of the step)
+    S(0.0, 0.1)    2.234 +-  0.166  sqrt  1.495   own    5.149 sqrt  2.269   ALT(lower-node weight)    2.234 sqrt  1.495
+    S(0.1, 0.2)    0.273 +-  0.197  sqrt  0.523   own    3.160 sqrt  1.778   ALT(lower-node weight)    0.238 sqrt  0.488
+    S(0.2, 0.3)    0.547 +-  0.125  sqrt  0.739   own    3.372 sqrt  1.836   ALT(lower-node weight)    0.561 sqrt  0.749
+    S(0.3, 0.4)    2.290 +-  0.132  sqrt  1.513   own    5.078 sqrt  2.254   ALT(lower-node weight)    2.198 sqrt  1.482
+    S(0.4, 0.5)    5.408 +-  0.183  sqrt  2.325   own    8.209 sqrt  2.865   ALT(lower-node weight)    5.028 sqrt  2.242
+    S(0.5, 0.6)    8.534 +-  0.116  sqrt  2.921   own   11.305 sqrt  3.362   ALT(lower-node weight)    7.306 sqrt  2.703
+    S(0.6, 0.7)    4.291 +-  0.182  sqrt  2.071   own    7.060 sqrt  2.657   ALT(lower-node weight)    3.262 sqrt  1.806
+    S(0.7, 0.8)    3.734 +-  0.148  sqrt  1.932   own    6.519 sqrt  2.553   ALT(lower-node weight)    2.927 sqrt  1.711
+    S(0.8, 0.9)    2.101 +-  0.187  sqrt  1.450   own    4.967 sqrt  2.229   ALT(lower-node weight)    2.006 sqrt  1.416
+    S(0.9, 1.0)    1.612 +-  0.197  sqrt  1.270   own    4.506 sqrt  2.123   ALT(lower-node weight)    1.447 sqrt  1.203
+    S(1.0, 1.1)    3.603 +-  0.166  sqrt  1.898   own    6.373 sqrt  2.524   ALT(lower-node weight)    2.861 sqrt  1.691
+    S(1.1, 1.2)    5.713 +-  0.148  sqrt  2.390   own    8.599 sqrt  2.932   ALT(lower-node weight)    4.612 sqrt  2.148
+  [BE] neighbour steps per separation bin (mean over splits; not asked, to locate a step)
+    0.0->0.1  0.2-2   0.030  2-6   1.057  6-20   1.053  20-50   0.094
+    0.1->0.2  0.2-2   0.008  2-6   0.100  6-20   0.150  20-50   0.016
+    0.2->0.3  0.2-2   0.002  2-6   0.125  6-20   0.371  20-50   0.049
+    0.3->0.4  0.2-2   0.009  2-6   0.674  6-20   1.555  20-50   0.052
+    0.4->0.5  0.2-2  -0.008  2-6   1.541  6-20   3.459  20-50   0.415
+    0.5->0.6  0.2-2   0.025  2-6   2.924  6-20   5.249  20-50   0.335
+    0.6->0.7  0.2-2   0.037  2-6   2.243  6-20   1.967  20-50   0.043
+    0.7->0.8  0.2-2   0.008  2-6   0.595  6-20   2.954  20-50   0.177
+    0.8->0.9  0.2-2   0.003  2-6   0.460  6-20   1.011  20-50   0.627
+    0.9->1.0  0.2-2   0.012  2-6   0.582  6-20   0.940  20-50   0.078
+    1.0->1.1  0.2-2   0.012  2-6   1.117  6-20   2.213  20-50   0.261
+    1.1->1.2  0.2-2  -0.007  2-6   1.181  6-20   3.680  20-50   0.858
+
+==== 3. A HARD EDGE OF THE MODEL AGAINST THE HISTOGRAM EDGES
+  the model-side lines (selection ceiling, its constants, the boost table, the eccentricity law with eta, the floor of the cell probability):
+    calcs/stage9i_finealpha.py:27: V0_CEIL = 2.978 if _os_sel.environ.get('SEL_LEGACY') == '1' else 2.106
+    calcs/stage9i_finealpha.py:28: CS_CEIL = 2.8284 if _os_sel.environ.get('SEL_LEGACY') == '1' else 2.0
+    calcs/stage9i_finealpha.py:256: A_FINE = np.array([0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6])
+    calcs/stage9i_finealpha.py:367: def e_of_x(p, eta, wr):
+    calcs/stage9i_finealpha.py:369:                    [0.6, 1.0, eta, eta])
+    calcs/stage9i_finealpha.py:370:     e_pow = 0.95*p['u_e']**(1/(1+al))
+    calcs/stage9i_finealpha.py:373:     e_rad = erf+(0.995-erf)*p['u_e']
+    calcs/stage9i_finealpha.py:374:     return np.where(p['u_mix'] < wr, e_rad, e_pow)
+    calcs/stage9i_finealpha.py:384:     bst = np.interp(np.log(gN/A0_CAN), LNY_U, tab_a, right=1.0)
+    calcs/stage9i_finealpha.py:440:                         keep = vmag*4.74047 <= (V0_CEIL/np.sqrt(sk_i)
+    calcs/stage9i_finealpha.py:441:                                                 + CS_CEIL*sg0*4.74047)
+    calcs/stage9i_finealpha.py:442:                         vtn = (vmag/vc)[keep]
+    calcs/stage9i_finealpha.py:450:                                 np.clip(vts,0.021,5.9), gmn,
+    calcs/stage9i_finealpha.py:452:                             p0 = np.maximum(h/max(h.sum(),1), 1e-5)
+    calcs/stage9i_finealpha.py:496:         keep = vmag*4.74047 <= (V0_CEIL/np.sqrt(sk_i)
+    calcs/stage9i_finealpha.py:497:                                 + CS_CEIL*sg0*4.74047)
+    calcs/stage9i_finealpha.py:498:         vtn = (vmag/vc)[keep]
+    calcs/stage9i_finealpha.py:504:         h,_,_ = np.histogram2d(np.clip(vts,0.021,5.9), gmn,
+    calcs/stage9i_finealpha.py:506:         p0 = np.maximum(h/max(h.sum(),1), 1e-5)
+    calcs/stage9i_finealpha.py:672:                         keep = vmag*4.74047 <= (V0_CEIL/np.sqrt(sk_i)
+    calcs/stage9i_finealpha.py:673:                                                 + CS_CEIL*sg0*4.74047)
+    calcs/stage9i_finealpha.py:675:                         vtn = (vmagO/vc)[keep]
+    calcs/stage9i_finealpha.py:689:                                 np.clip(vts,0.021,5.9), gmn,
+    calcs/stage9i_finealpha.py:691:                             p0 = np.maximum(h/max(h.sum(),1), 1e-5)
+    calcs/stage9i_finealpha.py:751:         keep = vmag*4.74047 <= (V0_CEIL/np.sqrt(sk_i)
+    calcs/stage9i_finealpha.py:752:                                 + CS_CEIL*sg0*4.74047)
+    calcs/stage9i_finealpha.py:754:         vtn = (vmagO/vc)[keep]
+    calcs/stage9i_finealpha.py:760:         h,_,_ = np.histogram2d(np.clip(vts,0.021,5.9), gmn,
+    calcs/stage9i_finealpha.py:762:         p0 = np.maximum(h/max(h.sum(),1), 1e-5)
+    calcs/stage9i_finealpha.py:878:             tab_a = 1.0 + al*(TAB-1.0)
+    calcs/stage9j_stdext.py:22: V0_CEIL = 2.978 if _os_sel.environ.get('SEL_LEGACY') == '1' else 2.106
+    calcs/stage9j_stdext.py:23: CS_CEIL = 2.8284 if _os_sel.environ.get('SEL_LEGACY') == '1' else 2.0
+    calcs/stage9j_stdext.py:239: A_EXT = np.array([0.7, 0.8, 0.9, 1.0, 1.1, 1.2])
+    calcs/stage9j_stdext.py:351: def e_of_x(p, eta, wr):
+    calcs/stage9j_stdext.py:353:                    [0.6, 1.0, eta, eta])
+    calcs/stage9j_stdext.py:354:     e_pow = 0.95*p['u_e']**(1/(1+al))
+    calcs/stage9j_stdext.py:357:     e_rad = erf+(0.995-erf)*p['u_e']
+    calcs/stage9j_stdext.py:358:     return np.where(p['u_mix'] < wr, e_rad, e_pow)
+    calcs/stage9j_stdext.py:368:     bst = np.interp(np.log(gN/A0_CAN), LNY_U, tab_a, right=1.0)
+    calcs/stage9j_stdext.py:424:                         keep = vmag*4.74047 <= (V0_CEIL/np.sqrt(sk_i)
+    calcs/stage9j_stdext.py:425:                                                 + CS_CEIL*sg0*4.74047)
+    calcs/stage9j_stdext.py:426:                         vtn = (vmag/vc)[keep]
+    calcs/stage9j_stdext.py:434:                                 np.clip(vts,0.021,5.9), gmn,
+    calcs/stage9j_stdext.py:436:                             p0 = np.maximum(h/max(h.sum(),1), 1e-5)
+    calcs/stage9j_stdext.py:614:                         keep = vmag*4.74047 <= (V0_CEIL/np.sqrt(sk_i)
+    calcs/stage9j_stdext.py:615:                                                 + CS_CEIL*sg0*4.74047)
+    calcs/stage9j_stdext.py:617:                         vtn = (vmagO/vc)[keep]
+    calcs/stage9j_stdext.py:631:                                 np.clip(vts,0.021,5.9), gmn,
+    calcs/stage9j_stdext.py:633:                             p0 = np.maximum(h/max(h.sum(),1), 1e-5)
+    calcs/stage9j_stdext.py:693:         keep = vmag*4.74047 <= (V0_CEIL/np.sqrt(sk_i)
+    calcs/stage9j_stdext.py:694:                                 + CS_CEIL*sg0*4.74047)
+    calcs/stage9j_stdext.py:696:         vtn = (vmagO/vc)[keep]
+    calcs/stage9j_stdext.py:702:         h,_,_ = np.histogram2d(np.clip(vts,0.021,5.9), gmn,
+    calcs/stage9j_stdext.py:704:         p0 = np.maximum(h/max(h.sum(),1), 1e-5)
+    calcs/stage9j_stdext.py:797:             tab_a = 1.0 + al*(TAB-1.0)
+  reading: the ceiling compares |v| (model velocity after companions and noise) with V0_CEIL/sqrt(s_kAU) + CS_CEIL*sigma in km/s; its threshold contains no amplitude, but which model pairs pass depends on the amplitude through |v| (the boost table tab_a = 1 + a(TAB-1) enters the orbital speed). The cut is applied BEFORE the speed scatter exp(sq*g) (the SQ axis) and before clipping into [0.021, 5.9]. eta (T3_ETAWR = 1.05, 0.15) is the power of the eccentricity law beyond 1000 AU (p(e) ~ e^eta via e = 0.95 u^(1/(1+eta))), and 0.15 the weight of the e 0.95-0.995 component: neither is a cut on speed.
+  the ceiling in scaled speed without its noise term: 2.2359/sqrt(M_s), M_s uniform 0.6-2.4 (stage9i_finealpha.py:295): from 1.4433 (M 2.4) to 2.8866 (M 0.6); at M 1.5 1.8256. The noise term 2 sigma/vc adds to it, pair by pair.
+  edges near the bound: sqrt(2) = 1.4142 lies inside v15 [1.0840, 1.4417); the next edges are 1.4417, 1.9175, 2.5503; 1.5 is not an edge.
+  "above sqrt(2)" read literally as the velocity bins whose lower edge is at least sqrt(2): v16-v20 (from 1.4417); ALTERNATIVE (marked): also the bin that contains sqrt(2), v15-v20 (from 1.0840)
+  [simple] total model probability per separation bin in lower edge >= sqrt(2), six combined, strata averaged (per stratum in the next lines), by amplitude:
+    a 0.0  0.2-2 7.05e-03 (Q1 4.03e-03 Q2 5.24e-03 Q3 1.19e-02)  2-6 1.57e-02 (Q1 1.27e-02 Q2 1.38e-02 Q3 2.07e-02)  6-20 2.35e-02 (Q1 2.02e-02 Q2 2.11e-02 Q3 2.91e-02)  20-50 4.74e-02 (Q1 4.75e-02 Q2 4.29e-02 Q3 5.19e-02)
+    a 0.1  0.2-2 7.14e-03 (Q1 4.09e-03 Q2 5.32e-03 Q3 1.20e-02)  2-6 1.60e-02 (Q1 1.28e-02 Q2 1.40e-02 Q3 2.11e-02)  6-20 2.43e-02 (Q1 2.09e-02 Q2 2.19e-02 Q3 3.01e-02)  20-50 5.02e-02 (Q1 5.04e-02 Q2 4.54e-02 Q3 5.49e-02)
+    a 0.2  0.2-2 7.12e-03 (Q1 4.06e-03 Q2 5.30e-03 Q3 1.20e-02)  2-6 1.63e-02 (Q1 1.29e-02 Q2 1.41e-02 Q3 2.18e-02)  6-20 2.54e-02 (Q1 2.17e-02 Q2 2.25e-02 Q3 3.19e-02)  20-50 5.04e-02 (Q1 4.96e-02 Q2 4.58e-02 Q3 5.56e-02)
+    a 0.3  0.2-2 7.20e-03 (Q1 4.09e-03 Q2 5.37e-03 Q3 1.21e-02)  2-6 1.69e-02 (Q1 1.32e-02 Q2 1.47e-02 Q3 2.28e-02)  6-20 2.60e-02 (Q1 2.24e-02 Q2 2.30e-02 Q3 3.26e-02)  20-50 5.07e-02 (Q1 5.10e-02 Q2 4.57e-02 Q3 5.55e-02)
+    a 0.4  0.2-2 7.28e-03 (Q1 4.11e-03 Q2 5.45e-03 Q3 1.23e-02)  2-6 1.79e-02 (Q1 1.37e-02 Q2 1.58e-02 Q3 2.42e-02)  6-20 2.77e-02 (Q1 2.34e-02 Q2 2.44e-02 Q3 3.52e-02)  20-50 5.25e-02 (Q1 5.29e-02 Q2 4.74e-02 Q3 5.72e-02)
+    a 0.5  0.2-2 7.32e-03 (Q1 4.16e-03 Q2 5.49e-03 Q3 1.23e-02)  2-6 1.91e-02 (Q1 1.44e-02 Q2 1.65e-02 Q3 2.63e-02)  6-20 3.06e-02 (Q1 2.59e-02 Q2 2.69e-02 Q3 3.90e-02)  20-50 5.76e-02 (Q1 5.74e-02 Q2 5.15e-02 Q3 6.38e-02)
+    a 0.6  0.2-2 7.53e-03 (Q1 4.21e-03 Q2 5.72e-03 Q3 1.27e-02)  2-6 2.06e-02 (Q1 1.54e-02 Q2 1.80e-02 Q3 2.84e-02)  6-20 3.53e-02 (Q1 2.96e-02 Q2 3.14e-02 Q3 4.50e-02)  20-50 6.01e-02 (Q1 5.94e-02 Q2 5.43e-02 Q3 6.65e-02)
+    a 0.7  0.2-2 7.57e-03 (Q1 4.22e-03 Q2 5.71e-03 Q3 1.28e-02)  2-6 1.95e-02 (Q1 1.48e-02 Q2 1.71e-02 Q3 2.66e-02)  6-20 3.26e-02 (Q1 2.79e-02 Q2 2.86e-02 Q3 4.12e-02)  20-50 6.34e-02 (Q1 6.28e-02 Q2 5.73e-02 Q3 7.01e-02)
+    a 0.8  0.2-2 7.55e-03 (Q1 4.21e-03 Q2 5.66e-03 Q3 1.28e-02)  2-6 2.01e-02 (Q1 1.51e-02 Q2 1.75e-02 Q3 2.76e-02)  6-20 3.28e-02 (Q1 2.82e-02 Q2 2.90e-02 Q3 4.11e-02)  20-50 5.93e-02 (Q1 5.83e-02 Q2 5.39e-02 Q3 6.56e-02)
+    a 0.9  0.2-2 7.57e-03 (Q1 4.23e-03 Q2 5.68e-03 Q3 1.28e-02)  2-6 2.11e-02 (Q1 1.58e-02 Q2 1.86e-02 Q3 2.90e-02)  6-20 3.41e-02 (Q1 2.91e-02 Q2 3.03e-02 Q3 4.29e-02)  20-50 5.92e-02 (Q1 5.85e-02 Q2 5.40e-02 Q3 6.52e-02)
+    a 1.0  0.2-2 7.65e-03 (Q1 4.27e-03 Q2 5.78e-03 Q3 1.29e-02)  2-6 2.27e-02 (Q1 1.72e-02 Q2 1.97e-02 Q3 3.13e-02)  6-20 3.69e-02 (Q1 3.08e-02 Q2 3.30e-02 Q3 4.68e-02)  20-50 6.11e-02 (Q1 6.17e-02 Q2 5.48e-02 Q3 6.67e-02)
+    a 1.1  0.2-2 7.78e-03 (Q1 4.36e-03 Q2 5.86e-03 Q3 1.31e-02)  2-6 2.49e-02 (Q1 1.88e-02 Q2 2.19e-02 Q3 3.40e-02)  6-20 4.06e-02 (Q1 3.45e-02 Q2 3.60e-02 Q3 5.12e-02)  20-50 6.71e-02 (Q1 6.67e-02 Q2 6.03e-02 Q3 7.42e-02)
+    a 1.2  0.2-2 7.93e-03 (Q1 4.43e-03 Q2 6.01e-03 Q3 1.33e-02)  2-6 2.65e-02 (Q1 2.01e-02 Q2 2.36e-02 Q3 3.58e-02)  6-20 4.83e-02 (Q1 4.14e-02 Q2 4.36e-02 Q3 5.99e-02)  20-50 7.54e-02 (Q1 7.46e-02 Q2 6.85e-02 Q3 8.31e-02)
+    first amplitude at which the total exceeds 1e-04 (strata averaged): 0.2-2 0.0  2-6 0.0  6-20 0.0  20-50 0.0
+    first amplitude at which the total exceeds 1e-03 (strata averaged): 0.2-2 0.0  2-6 0.0  6-20 0.0  20-50 0.0
+  [simple] total model probability per separation bin in ALTERNATIVE, from v15, six combined, strata averaged (per stratum in the next lines), by amplitude:
+    a 0.0  0.2-2 5.08e-02 (Q1 3.92e-02 Q2 4.67e-02 Q3 6.67e-02)  2-6 6.70e-02 (Q1 5.88e-02 Q2 6.23e-02 Q3 7.99e-02)  6-20 8.75e-02 (Q1 8.52e-02 Q2 8.05e-02 Q3 9.67e-02)  20-50 1.40e-01 (Q1 1.51e-01 Q2 1.29e-01 Q3 1.42e-01)
+    a 0.1  0.2-2 5.15e-02 (Q1 3.98e-02 Q2 4.75e-02 Q3 6.73e-02)  2-6 7.02e-02 (Q1 6.22e-02 Q2 6.54e-02 Q3 8.30e-02)  6-20 9.39e-02 (Q1 9.19e-02 Q2 8.69e-02 Q3 1.03e-01)  20-50 1.47e-01 (Q1 1.57e-01 Q2 1.35e-01 Q3 1.49e-01)
+    a 0.2  0.2-2 5.17e-02 (Q1 4.01e-02 Q2 4.75e-02 Q3 6.75e-02)  2-6 7.28e-02 (Q1 6.49e-02 Q2 6.81e-02 Q3 8.54e-02)  6-20 9.75e-02 (Q1 9.57e-02 Q2 9.06e-02 Q3 1.06e-01)  20-50 1.49e-01 (Q1 1.60e-01 Q2 1.37e-01 Q3 1.50e-01)
+    a 0.3  0.2-2 5.20e-02 (Q1 4.03e-02 Q2 4.78e-02 Q3 6.78e-02)  2-6 7.55e-02 (Q1 6.75e-02 Q2 7.09e-02 Q3 8.80e-02)  6-20 1.02e-01 (Q1 1.00e-01 Q2 9.54e-02 Q3 1.11e-01)  20-50 1.50e-01 (Q1 1.61e-01 Q2 1.39e-01 Q3 1.50e-01)
+    a 0.4  0.2-2 5.24e-02 (Q1 4.07e-02 Q2 4.81e-02 Q3 6.82e-02)  2-6 8.02e-02 (Q1 7.24e-02 Q2 7.53e-02 Q3 9.29e-02)  6-20 1.09e-01 (Q1 1.08e-01 Q2 1.02e-01 Q3 1.18e-01)  20-50 1.59e-01 (Q1 1.70e-01 Q2 1.47e-01 Q3 1.59e-01)
+    a 0.5  0.2-2 5.28e-02 (Q1 4.11e-02 Q2 4.86e-02 Q3 6.87e-02)  2-6 8.84e-02 (Q1 8.09e-02 Q2 8.37e-02 Q3 1.01e-01)  6-20 1.22e-01 (Q1 1.21e-01 Q2 1.15e-01 Q3 1.31e-01)  20-50 1.73e-01 (Q1 1.83e-01 Q2 1.62e-01 Q3 1.73e-01)
+    a 0.6  0.2-2 5.36e-02 (Q1 4.20e-02 Q2 4.95e-02 Q3 6.94e-02)  2-6 9.30e-02 (Q1 8.57e-02 Q2 8.85e-02 Q3 1.05e-01)  6-20 1.41e-01 (Q1 1.40e-01 Q2 1.35e-01 Q3 1.49e-01)  20-50 1.79e-01 (Q1 1.90e-01 Q2 1.68e-01 Q3 1.79e-01)
+    a 0.7  0.2-2 5.39e-02 (Q1 4.22e-02 Q2 4.98e-02 Q3 6.96e-02)  2-6 9.00e-02 (Q1 8.22e-02 Q2 8.54e-02 Q3 1.02e-01)  6-20 1.29e-01 (Q1 1.28e-01 Q2 1.22e-01 Q3 1.37e-01)  20-50 1.86e-01 (Q1 1.98e-01 Q2 1.75e-01 Q3 1.86e-01)
+    a 0.8  0.2-2 5.39e-02 (Q1 4.22e-02 Q2 4.98e-02 Q3 6.96e-02)  2-6 9.20e-02 (Q1 8.48e-02 Q2 8.74e-02 Q3 1.04e-01)  6-20 1.26e-01 (Q1 1.25e-01 Q2 1.19e-01 Q3 1.34e-01)  20-50 1.74e-01 (Q1 1.85e-01 Q2 1.63e-01 Q3 1.74e-01)
+    a 0.9  0.2-2 5.42e-02 (Q1 4.25e-02 Q2 5.02e-02 Q3 7.00e-02)  2-6 9.67e-02 (Q1 8.96e-02 Q2 9.23e-02 Q3 1.08e-01)  6-20 1.31e-01 (Q1 1.30e-01 Q2 1.25e-01 Q3 1.39e-01)  20-50 1.73e-01 (Q1 1.84e-01 Q2 1.63e-01 Q3 1.73e-01)
+    a 1.0  0.2-2 5.46e-02 (Q1 4.29e-02 Q2 5.06e-02 Q3 7.04e-02)  2-6 1.03e-01 (Q1 9.59e-02 Q2 9.87e-02 Q3 1.14e-01)  6-20 1.43e-01 (Q1 1.42e-01 Q2 1.36e-01 Q3 1.50e-01)  20-50 1.80e-01 (Q1 1.92e-01 Q2 1.69e-01 Q3 1.80e-01)
+    a 1.1  0.2-2 5.52e-02 (Q1 4.34e-02 Q2 5.11e-02 Q3 7.09e-02)  2-6 1.10e-01 (Q1 1.03e-01 Q2 1.06e-01 Q3 1.21e-01)  6-20 1.57e-01 (Q1 1.57e-01 Q2 1.51e-01 Q3 1.64e-01)  20-50 2.02e-01 (Q1 2.13e-01 Q2 1.92e-01 Q3 2.01e-01)
+    a 1.2  0.2-2 5.58e-02 (Q1 4.42e-02 Q2 5.17e-02 Q3 7.15e-02)  2-6 1.14e-01 (Q1 1.08e-01 Q2 1.10e-01 Q3 1.25e-01)  6-20 1.81e-01 (Q1 1.81e-01 Q2 1.75e-01 Q3 1.86e-01)  20-50 2.22e-01 (Q1 2.32e-01 Q2 2.12e-01 Q3 2.21e-01)
+    first amplitude at which the total exceeds 1e-04 (strata averaged): 0.2-2 0.0  2-6 0.0  6-20 0.0  20-50 0.0
+    first amplitude at which the total exceeds 1e-03 (strata averaged): 0.2-2 0.0  2-6 0.0  6-20 0.0  20-50 0.0
+  [simple] smallest cell probability at amplitude 0 per separation bin (six combined; the code floors each cell at 1e-5 before renormalizing and mixing with the contaminant templates): 0.2-2 1.00e-05  2-6 9.98e-06  6-20 9.82e-06  20-50 8.50e-06
+  [simple] ALTERNATIVE per cell: 199 cells hold below 1e-04 at amplitude 0; the amplitude at which they first exceed 1e-04: 0.1: 8, 0.2: 1, 0.3: 0, 0.4: 0, 0.5: 0, 0.6: 0, 0.7: 0, 0.8: 0, 0.9: 1, 1.0: 0, 1.1: 0, 1.2: 0
+    their velocity bins: v17:12 v18:43 v19:72 v20:72
+  [simple] ALTERNATIVE per cell: 502 cells hold below 1e-03 at amplitude 0; the amplitude at which they first exceed 1e-03: 0.1: 5, 0.2: 0, 0.3: 1, 0.4: 1, 0.5: 4, 0.6: 0, 0.7: 0, 0.8: 0, 0.9: 0, 1.0: 0, 1.1: 2, 1.2: 1
+    their velocity bins: v01:54 v02:54 v03:54 v04:54 v16:12 v17:58 v18:72 v19:72 v20:72
+  [BE] total model probability per separation bin in lower edge >= sqrt(2), six combined, strata averaged (per stratum in the next lines), by amplitude:
+    a 0.0  0.2-2 7.05e-03 (Q1 4.03e-03 Q2 5.24e-03 Q3 1.19e-02)  2-6 1.57e-02 (Q1 1.27e-02 Q2 1.38e-02 Q3 2.07e-02)  6-20 2.35e-02 (Q1 2.02e-02 Q2 2.11e-02 Q3 2.91e-02)  20-50 4.74e-02 (Q1 4.75e-02 Q2 4.29e-02 Q3 5.19e-02)
+    a 0.1  0.2-2 7.08e-03 (Q1 4.07e-03 Q2 5.27e-03 Q3 1.19e-02)  2-6 1.60e-02 (Q1 1.28e-02 Q2 1.40e-02 Q3 2.11e-02)  6-20 2.42e-02 (Q1 2.10e-02 Q2 2.17e-02 Q3 3.00e-02)  20-50 5.05e-02 (Q1 5.04e-02 Q2 4.59e-02 Q3 5.53e-02)
+    a 0.2  0.2-2 7.10e-03 (Q1 4.03e-03 Q2 5.29e-03 Q3 1.20e-02)  2-6 1.62e-02 (Q1 1.28e-02 Q2 1.42e-02 Q3 2.17e-02)  6-20 2.52e-02 (Q1 2.18e-02 Q2 2.23e-02 Q3 3.14e-02)  20-50 4.99e-02 (Q1 4.93e-02 Q2 4.53e-02 Q3 5.50e-02)
+    a 0.3  0.2-2 7.11e-03 (Q1 4.05e-03 Q2 5.31e-03 Q3 1.20e-02)  2-6 1.63e-02 (Q1 1.27e-02 Q2 1.44e-02 Q3 2.20e-02)  6-20 2.54e-02 (Q1 2.19e-02 Q2 2.25e-02 Q3 3.17e-02)  20-50 5.09e-02 (Q1 5.09e-02 Q2 4.61e-02 Q3 5.56e-02)
+    a 0.4  0.2-2 7.13e-03 (Q1 4.06e-03 Q2 5.34e-03 Q3 1.20e-02)  2-6 1.73e-02 (Q1 1.34e-02 Q2 1.51e-02 Q3 2.33e-02)  6-20 2.70e-02 (Q1 2.33e-02 Q2 2.38e-02 Q3 3.38e-02)  20-50 5.15e-02 (Q1 5.26e-02 Q2 4.59e-02 Q3 5.61e-02)
+    a 0.5  0.2-2 7.14e-03 (Q1 4.05e-03 Q2 5.31e-03 Q3 1.21e-02)  2-6 1.83e-02 (Q1 1.42e-02 Q2 1.60e-02 Q3 2.47e-02)  6-20 2.90e-02 (Q1 2.45e-02 Q2 2.56e-02 Q3 3.68e-02)  20-50 5.43e-02 (Q1 5.45e-02 Q2 4.86e-02 Q3 5.99e-02)
+    a 0.6  0.2-2 7.22e-03 (Q1 4.10e-03 Q2 5.40e-03 Q3 1.22e-02)  2-6 1.94e-02 (Q1 1.47e-02 Q2 1.70e-02 Q3 2.65e-02)  6-20 3.23e-02 (Q1 2.68e-02 Q2 2.83e-02 Q3 4.16e-02)  20-50 5.91e-02 (Q1 5.87e-02 Q2 5.31e-02 Q3 6.55e-02)
+    a 0.7  0.2-2 7.30e-03 (Q1 4.19e-03 Q2 5.46e-03 Q3 1.23e-02)  2-6 1.96e-02 (Q1 1.48e-02 Q2 1.71e-02 Q3 2.70e-02)  6-20 3.49e-02 (Q1 2.95e-02 Q2 3.12e-02 Q3 4.40e-02)  20-50 6.16e-02 (Q1 6.18e-02 Q2 5.51e-02 Q3 6.77e-02)
+    a 0.8  0.2-2 7.29e-03 (Q1 4.16e-03 Q2 5.45e-03 Q3 1.23e-02)  2-6 1.93e-02 (Q1 1.47e-02 Q2 1.67e-02 Q3 2.64e-02)  6-20 3.20e-02 (Q1 2.74e-02 Q2 2.83e-02 Q3 4.05e-02)  20-50 6.17e-02 (Q1 6.10e-02 Q2 5.60e-02 Q3 6.81e-02)
+    a 0.9  0.2-2 7.30e-03 (Q1 4.17e-03 Q2 5.47e-03 Q3 1.23e-02)  2-6 1.98e-02 (Q1 1.51e-02 Q2 1.72e-02 Q3 2.71e-02)  6-20 3.27e-02 (Q1 2.84e-02 Q2 2.89e-02 Q3 4.09e-02)  20-50 5.89e-02 (Q1 5.81e-02 Q2 5.34e-02 Q3 6.51e-02)
+    a 1.0  0.2-2 7.31e-03 (Q1 4.17e-03 Q2 5.45e-03 Q3 1.23e-02)  2-6 2.08e-02 (Q1 1.57e-02 Q2 1.82e-02 Q3 2.84e-02)  6-20 3.39e-02 (Q1 2.89e-02 Q2 3.00e-02 Q3 4.28e-02)  20-50 5.88e-02 (Q1 5.82e-02 Q2 5.35e-02 Q3 6.48e-02)
+    a 1.1  0.2-2 7.32e-03 (Q1 4.15e-03 Q2 5.49e-03 Q3 1.23e-02)  2-6 2.20e-02 (Q1 1.68e-02 Q2 1.91e-02 Q3 3.02e-02)  6-20 3.67e-02 (Q1 3.13e-02 Q2 3.25e-02 Q3 4.63e-02)  20-50 6.05e-02 (Q1 6.13e-02 Q2 5.39e-02 Q3 6.64e-02)
+    a 1.2  0.2-2 7.38e-03 (Q1 4.18e-03 Q2 5.55e-03 Q3 1.24e-02)  2-6 2.36e-02 (Q1 1.81e-02 Q2 2.08e-02 Q3 3.19e-02)  6-20 3.93e-02 (Q1 3.32e-02 Q2 3.50e-02 Q3 4.96e-02)  20-50 6.51e-02 (Q1 6.50e-02 Q2 5.85e-02 Q3 7.17e-02)
+    first amplitude at which the total exceeds 1e-04 (strata averaged): 0.2-2 0.0  2-6 0.0  6-20 0.0  20-50 0.0
+    first amplitude at which the total exceeds 1e-03 (strata averaged): 0.2-2 0.0  2-6 0.0  6-20 0.0  20-50 0.0
+  [BE] total model probability per separation bin in ALTERNATIVE, from v15, six combined, strata averaged (per stratum in the next lines), by amplitude:
+    a 0.0  0.2-2 5.08e-02 (Q1 3.92e-02 Q2 4.67e-02 Q3 6.67e-02)  2-6 6.70e-02 (Q1 5.88e-02 Q2 6.23e-02 Q3 7.99e-02)  6-20 8.75e-02 (Q1 8.52e-02 Q2 8.05e-02 Q3 9.67e-02)  20-50 1.40e-01 (Q1 1.51e-01 Q2 1.29e-01 Q3 1.42e-01)
+    a 0.1  0.2-2 5.12e-02 (Q1 3.96e-02 Q2 4.71e-02 Q3 6.70e-02)  2-6 6.96e-02 (Q1 6.15e-02 Q2 6.47e-02 Q3 8.24e-02)  6-20 9.38e-02 (Q1 9.20e-02 Q2 8.69e-02 Q3 1.03e-01)  20-50 1.47e-01 (Q1 1.58e-01 Q2 1.35e-01 Q3 1.48e-01)
+    a 0.2  0.2-2 5.14e-02 (Q1 3.97e-02 Q2 4.73e-02 Q3 6.71e-02)  2-6 7.16e-02 (Q1 6.39e-02 Q2 6.72e-02 Q3 8.39e-02)  6-20 9.61e-02 (Q1 9.42e-02 Q2 8.93e-02 Q3 1.05e-01)  20-50 1.48e-01 (Q1 1.59e-01 Q2 1.36e-01 Q3 1.49e-01)
+    a 0.3  0.2-2 5.15e-02 (Q1 3.97e-02 Q2 4.74e-02 Q3 6.73e-02)  2-6 7.40e-02 (Q1 6.59e-02 Q2 6.92e-02 Q3 8.68e-02)  6-20 9.96e-02 (Q1 9.78e-02 Q2 9.28e-02 Q3 1.08e-01)  20-50 1.51e-01 (Q1 1.62e-01 Q2 1.40e-01 Q3 1.51e-01)
+    a 0.4  0.2-2 5.15e-02 (Q1 3.99e-02 Q2 4.75e-02 Q3 6.73e-02)  2-6 7.73e-02 (Q1 6.93e-02 Q2 7.27e-02 Q3 9.00e-02)  6-20 1.06e-01 (Q1 1.03e-01 Q2 9.90e-02 Q3 1.15e-01)  20-50 1.54e-01 (Q1 1.65e-01 Q2 1.43e-01 Q3 1.55e-01)
+    a 0.5  0.2-2 5.17e-02 (Q1 4.01e-02 Q2 4.76e-02 Q3 6.75e-02)  2-6 8.26e-02 (Q1 7.54e-02 Q2 7.78e-02 Q3 9.48e-02)  6-20 1.14e-01 (Q1 1.12e-01 Q2 1.07e-01 Q3 1.23e-01)  20-50 1.65e-01 (Q1 1.75e-01 Q2 1.54e-01 Q3 1.66e-01)
+    a 0.6  0.2-2 5.22e-02 (Q1 4.04e-02 Q2 4.81e-02 Q3 6.79e-02)  2-6 8.86e-02 (Q1 8.13e-02 Q2 8.39e-02 Q3 1.01e-01)  6-20 1.30e-01 (Q1 1.28e-01 Q2 1.23e-01 Q3 1.38e-01)  20-50 1.79e-01 (Q1 1.89e-01 Q2 1.68e-01 Q3 1.79e-01)
+    a 0.7  0.2-2 5.24e-02 (Q1 4.08e-02 Q2 4.83e-02 Q3 6.82e-02)  2-6 9.00e-02 (Q1 8.24e-02 Q2 8.55e-02 Q3 1.02e-01)  6-20 1.39e-01 (Q1 1.37e-01 Q2 1.32e-01 Q3 1.47e-01)  20-50 1.83e-01 (Q1 1.93e-01 Q2 1.73e-01 Q3 1.84e-01)
+    a 0.8  0.2-2 5.24e-02 (Q1 4.08e-02 Q2 4.84e-02 Q3 6.82e-02)  2-6 8.80e-02 (Q1 8.06e-02 Q2 8.34e-02 Q3 1.00e-01)  6-20 1.28e-01 (Q1 1.26e-01 Q2 1.21e-01 Q3 1.36e-01)  20-50 1.83e-01 (Q1 1.95e-01 Q2 1.72e-01 Q3 1.82e-01)
+    a 0.9  0.2-2 5.24e-02 (Q1 4.09e-02 Q2 4.83e-02 Q3 6.81e-02)  2-6 9.05e-02 (Q1 8.35e-02 Q2 8.58e-02 Q3 1.02e-01)  6-20 1.25e-01 (Q1 1.24e-01 Q2 1.19e-01 Q3 1.33e-01)  20-50 1.73e-01 (Q1 1.84e-01 Q2 1.62e-01 Q3 1.73e-01)
+    a 1.0  0.2-2 5.25e-02 (Q1 4.10e-02 Q2 4.84e-02 Q3 6.82e-02)  2-6 9.43e-02 (Q1 8.70e-02 Q2 8.96e-02 Q3 1.06e-01)  6-20 1.31e-01 (Q1 1.30e-01 Q2 1.25e-01 Q3 1.38e-01)  20-50 1.73e-01 (Q1 1.83e-01 Q2 1.63e-01 Q3 1.73e-01)
+    a 1.1  0.2-2 5.27e-02 (Q1 4.11e-02 Q2 4.85e-02 Q3 6.84e-02)  2-6 9.95e-02 (Q1 9.24e-02 Q2 9.53e-02 Q3 1.11e-01)  6-20 1.41e-01 (Q1 1.41e-01 Q2 1.34e-01 Q3 1.49e-01)  20-50 1.80e-01 (Q1 1.92e-01 Q2 1.69e-01 Q3 1.78e-01)
+    a 1.2  0.2-2 5.29e-02 (Q1 4.14e-02 Q2 4.89e-02 Q3 6.86e-02)  2-6 1.04e-01 (Q1 9.70e-02 Q2 9.97e-02 Q3 1.16e-01)  6-20 1.52e-01 (Q1 1.53e-01 Q2 1.46e-01 Q3 1.59e-01)  20-50 1.95e-01 (Q1 2.07e-01 Q2 1.84e-01 Q3 1.95e-01)
+    first amplitude at which the total exceeds 1e-04 (strata averaged): 0.2-2 0.0  2-6 0.0  6-20 0.0  20-50 0.0
+    first amplitude at which the total exceeds 1e-03 (strata averaged): 0.2-2 0.0  2-6 0.0  6-20 0.0  20-50 0.0
+  [BE] smallest cell probability at amplitude 0 per separation bin (six combined; the code floors each cell at 1e-5 before renormalizing and mixing with the contaminant templates): 0.2-2 1.00e-05  2-6 9.98e-06  6-20 9.82e-06  20-50 8.50e-06
+  [BE] ALTERNATIVE per cell: 199 cells hold below 1e-04 at amplitude 0; the amplitude at which they first exceed 1e-04: 0.1: 3, 0.2: 4, 0.3: 2, 0.4: 0, 0.5: 0, 0.6: 0, 0.7: 0, 0.8: 0, 0.9: 1, 1.0: 1, 1.1: 1, 1.2: 0
+    their velocity bins: v17:12 v18:43 v19:72 v20:72
+  [BE] ALTERNATIVE per cell: 502 cells hold below 1e-03 at amplitude 0; the amplitude at which they first exceed 1e-03: 0.1: 5, 0.2: 3, 0.3: 0, 0.4: 1, 0.5: 2, 0.6: 0, 0.7: 0, 0.8: 0, 0.9: 0, 1.0: 0, 1.1: 0, 1.2: 1
+    their velocity bins: v01:54 v02:54 v03:54 v04:54 v16:12 v17:58 v18:72 v19:72 v20:72
+
+==== 4. NEAR-EMPTY CELLS AND THE SQUARED FORM
+  [simple] all cells: cells dropped 0 of 1440, real pairs in them 0; S(0.1) 2.678 +- 0.154 sqrt 1.636; S(0.3) 8.797 +- 0.153 sqrt 2.966; S(0.5) 56.863 +- 0.167 sqrt 7.541
+  [simple] reference p < 1e-04 left out: cells dropped 199 of 1440, real pairs in them 5; S(0.1) 2.681 +- 0.149 sqrt 1.637; S(0.3) 8.726 +- 0.149 sqrt 2.954; S(0.5) 56.822 +- 0.167 sqrt 7.538
+  [simple] reference p < 1e-03 left out: cells dropped 502 of 1440, real pairs in them 131; S(0.1) 2.604 +- 0.185 sqrt 1.614; S(0.3) 8.728 +- 0.165 sqrt 2.954; S(0.5) 56.363 +- 0.186 sqrt 7.508
+  [simple] expected log-likelihood difference of a Newtonian sky of expected counts, held at the reference node: sum N p0 (ln p0 - ln pa), p0 from X and logs from Y, mean over the ten splits both ways (H), beside S/2; own = six-population table with itself (N KL)
+    a 0.1: H    1.259 +-  0.394   S/2    1.339   H/(S/2)  0.94   own    2.862   (not asked: H over cells with reference p >= 1e-4, X->Y only,    1.434)
+    a 0.2: H    2.569 +-  0.438   S/2    2.625   H/(S/2)  0.98   own    4.236   (not asked: H over cells with reference p >= 1e-4, X->Y only,    2.664)
+    a 0.3: H    4.079 +-  0.418   S/2    4.398   H/(S/2)  0.93   own    5.792   (not asked: H over cells with reference p >= 1e-4, X->Y only,    4.033)
+    a 0.4: H    9.458 +-  0.746   S/2   10.400   H/(S/2)  0.91   own   11.177   (not asked: H over cells with reference p >= 1e-4, X->Y only,    9.296)
+    a 0.5: H   24.814 +-  1.023   S/2   28.432   H/(S/2)  0.87   own   26.563   (not asked: H over cells with reference p >= 1e-4, X->Y only,   24.742)
+    a 0.6: H   43.391 +-  1.563   S/2   52.784   H/(S/2)  0.82   own   45.052   (not asked: H over cells with reference p >= 1e-4, X->Y only,   43.531)
+    a 0.7: H   33.789 +-  1.429   S/2   39.465   H/(S/2)  0.86   own   35.538   (not asked: H over cells with reference p >= 1e-4, X->Y only,   33.976)
+    a 0.8: H   28.603 +-  0.985   S/2   34.008   H/(S/2)  0.84   own   30.497   (not asked: H over cells with reference p >= 1e-4, X->Y only,   28.328)
+    a 0.9: H   34.216 +-  1.210   S/2   41.734   H/(S/2)  0.82   own   36.041   (not asked: H over cells with reference p >= 1e-4, X->Y only,   34.091)
+    a 1.0: H   51.131 +-  1.736   S/2   63.866   H/(S/2)  0.80   own   52.909   (not asked: H over cells with reference p >= 1e-4, X->Y only,   51.054)
+    a 1.1: H   76.947 +-  1.855   S/2   99.041   H/(S/2)  0.78   own   78.791   (not asked: H over cells with reference p >= 1e-4, X->Y only,   76.865)
+    a 1.2: H  108.741 +-  1.691   S/2  148.451   H/(S/2)  0.73   own  110.531   (not asked: H over cells with reference p >= 1e-4, X->Y only,  109.048)
+  [BE] all cells: cells dropped 0 of 1440, real pairs in them 0; S(0.1) 2.234 +- 0.166 sqrt 1.495; S(0.3) 6.014 +- 0.173 sqrt 2.452; S(0.5) 31.552 +- 0.172 sqrt 5.617
+  [BE] reference p < 1e-04 left out: cells dropped 199 of 1440, real pairs in them 5; S(0.1) 2.256 +- 0.173 sqrt 1.502; S(0.3) 5.942 +- 0.178 sqrt 2.438; S(0.5) 31.572 +- 0.172 sqrt 5.619
+  [BE] reference p < 1e-03 left out: cells dropped 502 of 1440, real pairs in them 131; S(0.1) 2.175 +- 0.164 sqrt 1.475; S(0.3) 6.071 +- 0.169 sqrt 2.464; S(0.5) 31.393 +- 0.158 sqrt 5.603
+  [BE] expected log-likelihood difference of a Newtonian sky of expected counts, held at the reference node: sum N p0 (ln p0 - ln pa), p0 from X and logs from Y, mean over the ten splits both ways (H), beside S/2; own = six-population table with itself (N KL)
+    a 0.1: H    1.115 +-  0.464   S/2    1.117   H/(S/2)  1.00   own    2.549   (not asked: H over cells with reference p >= 1e-4, X->Y only,    1.299)
+    a 0.2: H    1.758 +-  0.425   S/2    1.809   H/(S/2)  0.97   own    3.271   (not asked: H over cells with reference p >= 1e-4, X->Y only,    1.767)
+    a 0.3: H    2.838 +-  0.455   S/2    3.007   H/(S/2)  0.94   own    4.373   (not asked: H over cells with reference p >= 1e-4, X->Y only,    2.842)
+    a 0.4: H    6.083 +-  0.593   S/2    6.706   H/(S/2)  0.91   own    7.739   (not asked: H over cells with reference p >= 1e-4, X->Y only,    6.041)
+    a 0.5: H   14.212 +-  0.794   S/2   15.776   H/(S/2)  0.90   own   15.810   (not asked: H over cells with reference p >= 1e-4, X->Y only,   14.009)
+    a 0.6: H   29.283 +-  0.926   S/2   34.325   H/(S/2)  0.85   own   30.780   (not asked: H over cells with reference p >= 1e-4, X->Y only,   29.247)
+    a 0.7: H   38.573 +-  1.226   S/2   46.704   H/(S/2)  0.83   own   40.122   (not asked: H over cells with reference p >= 1e-4, X->Y only,   38.881)
+    a 0.8: H   28.970 +-  1.132   S/2   33.901   H/(S/2)  0.85   own   30.585   (not asked: H over cells with reference p >= 1e-4, X->Y only,   29.081)
+    a 0.9: H   26.370 +-  0.989   S/2   31.245   H/(S/2)  0.84   own   28.000   (not asked: H over cells with reference p >= 1e-4, X->Y only,   25.790)
+    a 1.0: H   30.945 +-  0.824   S/2   37.542   H/(S/2)  0.82   own   32.570   (not asked: H over cells with reference p >= 1e-4, X->Y only,   30.588)
+    a 1.1: H   43.692 +-  1.221   S/2   54.584   H/(S/2)  0.80   own   45.316   (not asked: H over cells with reference p >= 1e-4, X->Y only,   43.453)
+    a 1.2: H   62.067 +-  1.167   S/2   78.805   H/(S/2)  0.79   own   63.669   (not asked: H over cells with reference p >= 1e-4, X->Y only,   62.207)
+
+run time 19 s

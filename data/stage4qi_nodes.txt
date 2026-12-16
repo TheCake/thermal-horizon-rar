@@ -1,0 +1,136 @@
+STAGE 4QI, the amplitude nodes of the stored model tables (calcs/stage4qi_nodes.py; run 2026-12-16 22:39:42 UTC).
+DESCRIPTION ADDED AFTER THE LOOK (data/stage4qi_look.txt); not in a plan. Describes the forward model's tables, not the sky; moves no credence. Stored EDR3 tables only; no fit; no GPU; no DR4 file.
+Notation as data/stage4qi_look.txt: cross products over the ten splits (X contains 31), weight N/pbar with pbar the six-population table at the reference node, amplitude 0; own = six-population table with itself. Nodes 0-0.6 from the 9I tables, 0.7-1.2 from 9J.
+
+==================== [simple] (tables loaded, 3 s)
+  PASS identity S(0, 0.3): 8.79672, data/stage4qi_look.txt 8.7967, |difference| 2.1e-05 (bar 5e-04)
+  PASS identity S(0, 0.5): 56.86301, data/stage4qi_look.txt 56.8630, |difference| 5.9e-06 (bar 5e-04)
+  (i) C2(a) = sum N d2X d2Y / pbar, d2 = p(a) - (p(a-0.1)+p(a+0.1))/2; mean +- sd over the ten splits; own; beside: the neighbour steps S(a-0.1,a), S(a,a+0.1) (cross, mean)
+    a 0.1    C2    0.346 +-  0.092   own    2.546   steps   2.678 |   0.639   C2/mean step 0.21
+    a 0.2    C2    0.254 +-  0.139   own    2.517   steps   0.639 |   1.282   C2/mean step 0.26
+    a 0.3    C2    1.007 +-  0.130   own    3.295   steps   1.282 |   4.152   C2/mean step 0.37
+    a 0.4    C2    1.172 +-  0.100   own    3.376   steps   4.152 |  10.366   C2/mean step 0.16
+    a 0.5    C2    2.803 +-  0.093   own    4.951   steps  10.366 |  12.383   C2/mean step 0.25
+    a 0.6 *  C2    6.950 +-  0.125   own    9.042   steps  12.383 |   4.058   C2/mean step 0.85
+    a 0.7 *  C2    1.548 +-  0.083   own    3.726   steps   4.058 |   2.702   C2/mean step 0.46
+    a 0.8    C2    0.744 +-  0.139   own    3.118   steps   2.702 |   2.331   C2/mean step 0.30
+    a 0.9    C2    0.962 +-  0.165   own    3.228   steps   2.331 |   5.595   C2/mean step 0.24
+    a 1.0    C2    0.590 +-  0.146   own    2.862   steps   5.595 |  10.189   C2/mean step 0.07
+    a 1.1    C2    1.297 +-  0.118   own    3.511   steps  10.189 |  14.558   C2/mean step 0.10
+    (* = a node whose stencil crosses the 9I/9J boundary between 0.6 and 0.7)
+  (ii) at the 9I/9J boundary
+    C2(0.6) = 6.950 +- 0.125 (own 9.042); stencil 0.5, 0.6, 0.7
+    C2(0.7) = 1.548 +- 0.083 (own 3.726); stencil 0.6, 0.7, 0.8
+    S(0.4, 0.5) =   10.366 +-  0.140   own   13.345
+    S(0.5, 0.6) =   12.383 +-  0.165   own   15.320
+    S(0.6, 0.7) =    4.058 +-  0.144   own    6.903   <- crosses the boundary
+    S(0.7, 0.8) =    2.702 +-  0.108   own    5.884
+    S(0.8, 0.9) =    2.331 +-  0.254   own    5.485
+  (iii) r(a) of d2 between single populations: cross / sqrt(own_p own_q), mean over the fifteen pairs [min, max]; own_p = sum N d2_p^2 / pbar (median over the six)
+    a 0.1  r 0.026 [-0.069, 0.090]   own single median 13.367
+    a 0.2  r 0.018 [-0.049, 0.143]   own single median 13.878
+    a 0.3  r 0.068 [0.014, 0.140]   own single median 14.440
+    a 0.4  r 0.082 [0.025, 0.139]   own single median 14.258
+    a 0.5  r 0.178 [0.085, 0.270]   own single median 15.617
+    a 0.6  r 0.357 [0.304, 0.409]   own single median 19.403
+    a 0.7  r 0.106 [0.067, 0.147]   own single median 14.492
+    a 0.8  r 0.049 [-0.040, 0.115]   own single median 14.609
+    a 0.9  r 0.066 [-0.015, 0.153]   own single median 14.650
+    a 1.0  r 0.041 [-0.049, 0.183]   own single median 14.017
+    a 1.1  r 0.089 [0.032, 0.155]   own single median 14.741
+  (iii') NOT ASKED, marked: the same for the first differences d1 = p(a+0.1) - p(a)
+    0.0->0.1  r 0.126 [0.073, 0.193]
+    0.1->0.2  r 0.033 [-0.065, 0.130]
+    0.2->0.3  r 0.062 [0.003, 0.198]
+    0.3->0.4  r 0.182 [0.142, 0.247]
+    0.4->0.5  r 0.367 [0.328, 0.430]
+    0.5->0.6  r 0.413 [0.372, 0.444]
+    0.6->0.7  r 0.192 [0.140, 0.255]
+    0.7->0.8  r 0.124 [0.069, 0.173]
+    0.8->0.9  r 0.109 [0.029, 0.193]
+    0.9->1.0  r 0.230 [0.147, 0.318]
+    1.0->1.1  r 0.354 [0.310, 0.423]
+    1.1->1.2  r 0.442 [0.368, 0.495]
+
+==================== [BE] (tables loaded, 6 s)
+  PASS identity S(0, 0.3): 6.01421, data/stage4qi_look.txt 6.0142, |difference| 9.3e-06 (bar 5e-04)
+  PASS identity S(0, 0.5): 31.55210, data/stage4qi_look.txt 31.5521, |difference| 3.3e-06 (bar 5e-04)
+  (i) C2(a) = sum N d2X d2Y / pbar, d2 = p(a) - (p(a-0.1)+p(a+0.1))/2; mean +- sd over the ten splits; own; beside: the neighbour steps S(a-0.1,a), S(a,a+0.1) (cross, mean)
+    a 0.1    C2    0.349 +-  0.088   own    2.471   steps   2.234 |   0.273   C2/mean step 0.28
+    a 0.2    C2   -0.033 +-  0.093   own    2.050   steps   0.273 |   0.547   C2/mean step -0.08
+    a 0.3    C2    0.616 +-  0.096   own    2.654   steps   0.547 |   2.290   C2/mean step 0.43
+    a 0.4    C2    0.699 +-  0.100   own    2.764   steps   2.290 |   5.408   C2/mean step 0.18
+    a 0.5    C2    1.151 +-  0.140   own    3.148   steps   5.408 |   8.534   C2/mean step 0.17
+    a 0.6 *  C2    1.169 +-  0.110   own    3.224   steps   8.534 |   4.291   C2/mean step 0.18
+    a 0.7 *  C2    3.561 +-  0.118   own    5.605   steps   4.291 |   3.734   C2/mean step 0.89
+    a 0.8    C2    1.199 +-  0.122   own    3.239   steps   3.734 |   2.101   C2/mean step 0.41
+    a 0.9    C2    0.367 +-  0.165   own    2.509   steps   2.101 |   1.612   C2/mean step 0.20
+    a 1.0    C2    0.441 +-  0.123   own    2.479   steps   1.612 |   3.603   C2/mean step 0.17
+    a 1.1    C2    0.204 +-  0.117   own    2.280   steps   3.603 |   5.713   C2/mean step 0.04
+    (* = a node whose stencil crosses the 9I/9J boundary between 0.6 and 0.7)
+  (ii) at the 9I/9J boundary
+    C2(0.6) = 1.169 +- 0.110 (own 3.224); stencil 0.5, 0.6, 0.7
+    C2(0.7) = 3.561 +- 0.118 (own 5.605); stencil 0.6, 0.7, 0.8
+    S(0.4, 0.5) =    5.408 +-  0.183   own    8.209
+    S(0.5, 0.6) =    8.534 +-  0.116   own   11.305
+    S(0.6, 0.7) =    4.291 +-  0.182   own    7.060   <- crosses the boundary
+    S(0.7, 0.8) =    3.734 +-  0.148   own    6.519
+    S(0.8, 0.9) =    2.101 +-  0.187   own    4.967
+  (iii) r(a) of d2 between single populations: cross / sqrt(own_p own_q), mean over the fifteen pairs [min, max]; own_p = sum N d2_p^2 / pbar (median over the six)
+    a 0.1  r 0.026 [-0.025, 0.114]   own single median 13.162
+    a 0.2  r -0.003 [-0.045, 0.075]   own single median 12.607
+    a 0.3  r 0.047 [-0.041, 0.123]   own single median 12.703
+    a 0.4  r 0.054 [-0.022, 0.128]   own single median 13.065
+    a 0.5  r 0.087 [-0.011, 0.145]   own single median 12.918
+    a 0.6  r 0.086 [-0.024, 0.151]   own single median 13.606
+    a 0.7  r 0.226 [0.172, 0.274]   own single median 16.141
+    a 0.8  r 0.089 [0.030, 0.175]   own single median 13.353
+    a 0.9  r 0.028 [-0.032, 0.121]   own single median 13.202
+    a 1.0  r 0.035 [-0.042, 0.125]   own single median 12.921
+    a 1.1  r 0.016 [-0.056, 0.073]   own single median 12.327
+  (iii') NOT ASKED, marked: the same for the first differences d1 = p(a+0.1) - p(a)
+    0.0->0.1  r 0.112 [0.015, 0.247]
+    0.1->0.2  r 0.015 [-0.056, 0.094]
+    0.2->0.3  r 0.031 [-0.061, 0.144]
+    0.3->0.4  r 0.120 [0.040, 0.194]
+    0.4->0.5  r 0.244 [0.162, 0.301]
+    0.5->0.6  r 0.339 [0.278, 0.391]
+    0.6->0.7  r 0.206 [0.160, 0.266]
+    0.7->0.8  r 0.183 [0.123, 0.238]
+    0.8->0.9  r 0.109 [0.030, 0.183]
+    0.9->1.0  r 0.085 [-0.009, 0.162]
+    1.0->1.1  r 0.178 [0.122, 0.245]
+    1.1->1.2  r 0.248 [0.195, 0.294]
+
+==================== (iv) NOT ASKED, marked: the read phase of the orbits
+  8000 orbits of population 31 with semimajor axis 2-20 kAU (of 81597 in that range); phi = frac((8 + uph) P_N / P_rad); at amplitude 0 phi is uniform: share within 0.1 of pericenter 0.200, mean cos(2 pi phi) 0. 8(r-1) with r = P_N / P_rad: the number of extra radial periods completed by the read time. "frac<0.25" = share of orbits with frac(8(r-1)) < 0.25 (the read window sits just after pericenter).
+  [simple]
+    a 0.0  8(r-1) p10 -0.000 p50 0.000 p90 0.000   share near pericenter 0.2035   mean cos +0.0104   frac<0.25 0.506
+    a 0.1  8(r-1) p10 0.070 p50 0.161 p90 0.203   share near pericenter 0.2065   mean cos +0.0204   frac<0.25 0.992
+    a 0.2  8(r-1) p10 0.140 p50 0.319 p90 0.400   share near pericenter 0.1949   mean cos -0.0069   frac<0.25 0.321
+    a 0.3  8(r-1) p10 0.209 p50 0.474 p90 0.593   share near pericenter 0.1901   mean cos -0.0314   frac<0.25 0.153
+    a 0.4  8(r-1) p10 0.277 p50 0.626 p90 0.782   share near pericenter 0.1899   mean cos -0.0140   frac<0.25 0.076
+    a 0.5  8(r-1) p10 0.345 p50 0.776 p90 0.967   share near pericenter 0.2054   mean cos +0.0225   frac<0.25 0.101
+    a 0.6  8(r-1) p10 0.411 p50 0.922 p90 1.148   share near pericenter 0.2213   mean cos +0.0299   frac<0.25 0.266
+    a 0.7  8(r-1) p10 0.477 p50 1.067 p90 1.325   share near pericenter 0.1909   mean cos -0.0023   frac<0.25 0.404
+    a 0.8  8(r-1) p10 0.543 p50 1.208 p90 1.499   share near pericenter 0.1821   mean cos -0.0391   frac<0.25 0.257
+    a 0.9  8(r-1) p10 0.609 p50 1.348 p90 1.670   share near pericenter 0.1878   mean cos -0.0438   frac<0.25 0.142
+    a 1.0  8(r-1) p10 0.673 p50 1.485 p90 1.837   share near pericenter 0.1978   mean cos -0.0141   frac<0.25 0.147
+    a 1.1  8(r-1) p10 0.737 p50 1.620 p90 2.002   share near pericenter 0.2087   mean cos +0.0224   frac<0.25 0.176
+    a 1.2  8(r-1) p10 0.801 p50 1.754 p90 2.165   share near pericenter 0.2135   mean cos +0.0379   frac<0.25 0.228
+  [BE]
+    a 0.0  8(r-1) p10 -0.000 p50 0.000 p90 0.000   share near pericenter 0.2035   mean cos +0.0104   frac<0.25 0.506
+    a 0.1  8(r-1) p10 0.046 p50 0.143 p90 0.186   share near pericenter 0.2111   mean cos +0.0202   frac<0.25 0.998
+    a 0.2  8(r-1) p10 0.092 p50 0.283 p90 0.368   share near pericenter 0.1996   mean cos +0.0006   frac<0.25 0.400
+    a 0.3  8(r-1) p10 0.137 p50 0.421 p90 0.546   share near pericenter 0.1958   mean cos -0.0236   frac<0.25 0.244
+    a 0.4  8(r-1) p10 0.182 p50 0.557 p90 0.721   share near pericenter 0.1900   mean cos -0.0188   frac<0.25 0.164
+    a 0.5  8(r-1) p10 0.227 p50 0.690 p90 0.891   share near pericenter 0.2000   mean cos +0.0112   frac<0.25 0.152
+    a 0.6  8(r-1) p10 0.272 p50 0.821 p90 1.059   share near pericenter 0.2174   mean cos +0.0335   frac<0.25 0.224
+    a 0.7  8(r-1) p10 0.316 p50 0.950 p90 1.224   share near pericenter 0.2125   mean cos +0.0247   frac<0.25 0.359
+    a 0.8  8(r-1) p10 0.360 p50 1.077 p90 1.385   share near pericenter 0.1901   mean cos -0.0071   frac<0.25 0.395
+    a 0.9  8(r-1) p10 0.403 p50 1.202 p90 1.544   share near pericenter 0.1857   mean cos -0.0349   frac<0.25 0.262
+    a 1.0  8(r-1) p10 0.446 p50 1.325 p90 1.701   share near pericenter 0.1825   mean cos -0.0390   frac<0.25 0.153
+    a 1.1  8(r-1) p10 0.490 p50 1.447 p90 1.854   share near pericenter 0.1881   mean cos -0.0205   frac<0.25 0.147
+    a 1.2  8(r-1) p10 0.532 p50 1.566 p90 2.006   share near pericenter 0.1995   mean cos +0.0046   frac<0.25 0.170
+
+identity: PASS; run time 9 s

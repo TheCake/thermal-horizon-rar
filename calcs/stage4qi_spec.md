@@ -368,3 +368,77 @@ No word is attached. If the answer to 3 or 4 is yes, the squared distance is not
 measure at 0.5 and the outcome above is to be read with that; if the growth is uneven in well
 filled cells as well, the amplitude nodes of the model differ by more than the amplitude, and
 that is a question about how the tables are built.
+
+## Addition, 2026-12-16 22:53 UTC: the outcome of the look, and the defect it led to
+
+The look planned above was run by a helper at 22:33 UTC: calcs/stage4qi_look.py, output
+data/stage4qi_look.txt (19 s, stored tables only). Identity: S at 0.1, 0.3, 0.5, nuisances held,
+reproduces data/stage4qi_sep.txt to 4.9e-5 (bar 5e-4). Description; no word.
+
+1. Where S comes from. Velocity bin v15 (scaled speed 1.084-1.442) carries 0.40, 0.62, 0.52 of S
+   at 0.1, 0.3, 0.5 (simple; occupation 0.42, 0.65, 0.52), v14 (0.815-1.084) 0.26, 0.12, 0.17;
+   2-6 and 6-20 kAU carry 0.89-0.94, angles 0-30 deg 0.46-0.58. Of S(0,0.5) - S(0,0.3) = 48.1
+   (simple), v15 gives 24.3, v14 8.3, v09-v12 8.7. Half of S(0,0.5) sits in 30 (simple) and 32
+   (occupation) of 1440 cells, each holding about 1 per cent of the probability.
+2. The growth. S(0,a) for a = 0.1 to 1.2, simple: 2.68, 5.25, 8.80, 20.8, 56.9, 105.6, 78.9,
+   68.0, 83.5, 127.7, 198.1, 296.9; occupation: 2.23, 3.62, 6.01, 13.4, 31.6, 68.7, 93.4, 67.8,
+   62.5, 75.1, 109.2, 157.6 (spread over splits 0.10-0.26). Steps between neighbours, simple:
+   2.68, 0.64, 1.28, 4.15, 10.37, 12.38, 4.06, 2.70, 2.33, 5.60, 10.19, 14.56. Not continuous in
+   the sense of smooth growth: the first step is 4 times the second (8 for occupation); S rises
+   to 0.6 (simple), lies lower at 0.7 to 0.9 and rises again; the occupation law peaks at 0.7.
+3. A hard edge. The selection ceiling (stage9i_finealpha.py:440-441, :672-673; the same in 9J)
+   holds no amplitude in its threshold. Before noise it lies at scaled speed 1.443 to 2.887; its
+   lowest value is 0.1 per cent above the v15/v16 edge 1.4417, so it acts only from v16 up, where
+   probability is present at amplitude 0 already (7.1e-3 to 4.7e-2 per separation bin); no cell
+   crosses 1e-4 between 0.3 and 0.5. Answer: no.
+4. Nearly empty cells. Without the 199 cells below 1e-4 (5 real pairs) S(0.5) goes from 56.86 to
+   56.82 (simple) and 31.55 to 31.57; without the 502 below 1e-3 (131 pairs) to 56.36 and 31.39.
+   The expected log-likelihood difference has the same pattern, 7-13 per cent below S/2 at 0.3 to
+   0.5. Answer: no.
+
+Deviations listed by the look: in 3, "first appears" read as totals per separation bin, the
+per-cell reading printed beside it; "above sqrt(2)" read as bins with lower edge at least sqrt(2)
+(v16-v20), v15-v20 beside; 1.5 is no edge; in 2, a weight at the lower node printed beside the
+planned one (no pattern changes); items not asked printed and marked.
+
+### What followed (not in the plan of the look; description)
+
+A helper read the code that builds the tables and made one computation on them
+(calcs/stage4qi_nodes.py, data/stage4qi_nodes.txt, 22:39 UTC; identity with the look 2.1e-5).
+The defect: in calcs/stage2b_population.py the step is set from the Newtonian period,
+P = sqrt(a^3/M) (line 28), and the number of steps is (8 + u) x 2500 (line 51), from
+pericentre, u uniform: every model orbit is read after (8 + u) Newtonian periods. Under a boosted
+force with the turning points held, the radial period is shorter by a factor r, so the phase at
+the read is the fractional part of (8 + u) r: an interval of phase of width r - 1 starting at the
+fractional part of 8 (r - 1) is sampled at twice the density, and it moves with the amplitude
+and differs from orbit to orbit. The same random draws are used at every amplitude node and
+nothing random is shared between populations.
+Supporting numbers. Cross products between populations of the second differences between
+neighbouring nodes, a = 0.1 to 1.1, simple: 0.35, 0.25, 1.01, 1.17, 2.80, 6.95, 1.55, 0.74,
+0.96, 0.59, 1.30 (spread 0.08-0.17); occupation: 0.35, -0.03, 0.62, 0.70, 1.15, 1.17, 3.56,
+1.20, 0.37, 0.44, 0.20 (0.09-0.17). As correlations between single populations the common part
+is 0.36 and 0.23 at the spikes (0.6 simple, 0.7 occupation), 0.00-0.18 elsewhere. The boundary
+between the 9I tables (0-0.6) and the 9J tables (0.7-1.2) is not the cause: same code, same
+draws, and the step across it, 4.06 (simple) and 4.29, lies between its neighbours (12.38 and
+2.70; 8.53 and 3.73). Share of reads within 0.1 of pericentre in phase, 8000 orbits of
+population 31 at 2-20 kAU, against 0.200 for uniform phase (0.2035 at amplitude 0 by sampling):
+simple 0.2065 at 0.1, 0.190 at 0.3-0.4, 0.221 at 0.6, 0.182 at 0.8, 0.214 at 1.2; occupation
+0.211 at 0.1, 0.190 at 0.4, 0.217 at 0.6, 0.183 at 1.0: highs and lows where those of S fall.
+An outside model (Codex) called the phase argument correct with qualifications: step rounding
+ignored, each orbit is read once, the strip wraps round, an integer ratio gives a uniform phase
+(a shorter period alone does not guarantee a bias); and "alike in independent populations"
+overstates a partial agreement.
+Not established: that this defect is the whole cause of the unevenness (a prediction until
+corrected tables exist), and how much any fitted amplitude changes.
+
+Reach, without size: the Newtonian tables (amplitude 0) are not affected; every model table at
+non-zero amplitude built with this integrator is. That includes the stratified fits of stages
+4QE to 4QI (calcs/stage9i_finealpha.py, calcs/stage9j_stdext.py) and Paper 1's full-sample fits:
+Section 6.4 (calcs/stage7ka_median.py), 7 (calcs/stage9lb_contrast.py on the cubes of
+calcs/stage7j_marginal.py), 8 (calcs/stage7kb_census.py), 9 (calcs/stage7l_step.py and the 7J
+cubes); each calls run(..., uph, 8, 2500, ...). 66 scripts in calcs/ name the integrator.
+For this file: the distances of the 22:20 addition and of the look describe the tables as built,
+defect included. Next: a corrected reading time (each orbit read at a time uniform over its own
+radial period), tested in a stage of its own with its plan committed first (stage 4QK).
+
+No paper is edited by this addition. No credence moves.
