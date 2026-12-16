@@ -1,0 +1,665 @@
+STAGE 4QH, W6: prints from the stored tables (plan calcs/stage4qh_spec.md, addition 2026-12-16 10:25 UTC, items a-d; no lines). Script calcs/stage4qh_extra.py. Run 2026-12-16 12:59:33 UTC. Stored tables only; EDR3 only; no DR4 table; no GPU; moves no credence.
+Tables: the corrected data histograms (T3_ROT=1, the functions of calcs/dr4_t3_read.py the leg of calcs/stage4qf_edges_read.py composes) times the stored log-probabilities (9I then 9J; NaN bins set to 0); per separation bin the same product on that bin's cells. Combiner: ER.joint (Q1-Q3 jointly, FPM and SQ per stratum, FC FF KW WS shared, measured companion prior LNPI, flat over every node).
+(a) c(a) = lzA(a) - lzA(0), lzA = logsumexp of the joint over every axis but the amplitude: log marginal likelihood of the clean strata relative to amplitude 0 (c(0.5) = -E). Profile = the largest summand of the joint at that amplitude (log-likelihood of Q1-Q3 plus LNPI), relative to amplitude 0; beside it the largest log-likelihood alone. Best node = the node of the largest summand with prior: FC value, FF index (unbound share), KW value, WS (km/s); per stratum FPM value / SQ index. Roughness = rms of the five second differences of c over 0-0.6.
+(b) model probability averaged over populations 31 and 101 per stratum, cell and nuisance row before the logarithm (m + ln(0.5 e^(lp1-m) + 0.5 e^(lp2-m)), m the larger); a separation bin skipped (NaN) in either population at a row is skipped in the average at that row. (c) lnZ_b = logsumexp of the combiner of calcs/stage4qg_split.py on that bin alone (G2.lnz_bins), minus ln n_KW. (d) bin 6-20 kAU, nuisances at the best node of amplitude 0 of (a): per cell, count x (lp(a) - lp(0)) summed over Q1-Q3; positive = the cell favours the amplitude.
+kw-source PASS: the KW grid of calcs/stage9i_finealpha.py [0.7, 1.0, 1.4] equals [0.7, 1.0, 1.4]
+iii-wr-w30s PASS: w30s = R0 (tag c20j0s): stored (eta, wr) of the 9I and 9J tables (1.05, 0.3) and (1.05, 0.3); needed (1.05, 0.3)
+iii-kw-w30s PASS: w30s = R0: stored KW axis length 9I 3, 9J 3; nodes used [0.7, 1.0, 1.4] (constants; the tables store no KW grid)
+iii-wr-w30b PASS: w30b = R2 (tag c20j0b): stored (eta, wr) of the 9I and 9J tables (1.05, 0.3) and (1.05, 0.3); needed (1.05, 0.3)
+iii-kw-w30b PASS: w30b = R2: stored KW axis length 9I 3, 9J 3; nodes used [0.7, 1.0, 1.4] (constants; the tables store no KW grid)
+iii-wr-w10s PASS: w10s = R6 (tag c20j0se10): stored (eta, wr) of the 9I and 9J tables (1.05, 0.1) and (1.05, 0.1); needed (1.05, 0.1)
+iii-kw-w10s PASS: w10s = R6: stored KW axis length 9I 3, 9J 3; nodes used [0.7, 1.0, 1.4] (constants; the tables store no KW grid)
+iii-V0-w10s PASS: w10s = R6: check V0 of tag c20j0se10 in data/stage4qg.log: PASS (last matching line: 2026-12-16T09:24:26Z V0 check c20j0se10 vs c20j0s cell 31 simple (eta 1.05, wr 0.1): PASS (9i eta 1.05 wr 0.1 (as set; reference 1.05, 0.3); 9i shapes and fixed arrays as the reference; 9j eta 1.05 wr 0.1 (as set; reference 1.05, 0.3); 9j shapes and fixed arrays as the reference))
+iii-wr-w10b PASS: w10b = R7 (tag c20j0be10): stored (eta, wr) of the 9I and 9J tables (1.05, 0.1) and (1.05, 0.1); needed (1.05, 0.1)
+iii-kw-w10b PASS: w10b = R7: stored KW axis length 9I 3, 9J 3; nodes used [0.7, 1.0, 1.4] (constants; the tables store no KW grid)
+iii-V0-w10b PASS: w10b = R7: check V0 of tag c20j0be10 in data/stage4qg.log: PASS (last matching line: 2026-12-16T09:24:55Z V0 check c20j0be10 vs c20j0b cell 31 BE (eta 1.05, wr 0.1): PASS (9i eta 1.05 wr 0.1 (as set; reference 1.05, 0.3); 9i shapes and fixed arrays as the reference; 9j eta 1.05 wr 0.1 (as set; reference 1.05, 0.3); 9j shapes and fixed arrays as the reference))
+iii-wr-w00s PASS: w00s (tag c20j0se00): stored (eta, wr) of the 9I and 9J tables (1.05, 0.0) and (1.05, 0.0); needed (1.05, 0)
+iii-kw-w00s PASS: w00s: stored KW axis length 9I 3, 9J 3; nodes used [0.7, 1.0, 1.4] (constants; the tables store no KW grid)
+iii-W0-w00s PASS: w00s: check W0 of tag c20j0se00 in data/stage4qh.log: PASS (last matching line: 2026-12-16T11:24:16Z run w00s weight 0.00 W0 check c20j0se00 vs c20j0s cell 31 simple (eta 1.05, wr 0, KW rule std): PASS (9i eta 1.05 wr 0 (as set; reference 1.05, 0.3); 9i shapes as the reference; 9j eta 1.05 wr 0 (as set; reference 1.05, 0.3); 9j shapes as the reference))
+iii-wr-w05s PASS: w05s (tag c20j0se05): stored (eta, wr) of the 9I and 9J tables (1.05, 0.05) and (1.05, 0.05); needed (1.05, 0.05)
+iii-kw-w05s PASS: w05s: stored KW axis length 9I 3, 9J 3; nodes used [0.7, 1.0, 1.4] (constants; the tables store no KW grid)
+iii-W0-w05s PASS: w05s: check W0 of tag c20j0se05 in data/stage4qh.log: PASS (last matching line: 2026-12-16T12:24:50Z run w05s weight 0.05 W0 check c20j0se05 vs c20j0s cell 31 simple (eta 1.05, wr 0.05, KW rule std): PASS (9i eta 1.05 wr 0.05 (as set; reference 1.05, 0.3); 9i shapes as the reference; 9j eta 1.05 wr 0.05 (as set; reference 1.05, 0.3); 9j shapes as the reference))
+iii-wr-w15s PASS: w15s (tag c20j0se15): stored (eta, wr) of the 9I and 9J tables (1.05, 0.15) and (1.05, 0.15); needed (1.05, 0.15)
+iii-kw-w15s PASS: w15s: stored KW axis length 9I 3, 9J 3; nodes used [0.7, 1.0, 1.4] (constants; the tables store no KW grid)
+iii-W0-w15s PASS: w15s: check W0 of tag c20j0se15 in data/stage4qh.log: PASS (last matching line: 2026-12-16T12:37:09Z run w15s weight 0.15 W0 check c20j0se15 vs c20j0s cell 31 simple (eta 1.05, wr 0.15, KW rule std): PASS (9i eta 1.05 wr 0.15 (as set; reference 1.05, 0.3); 9i shapes as the reference; 9j eta 1.05 wr 0.15 (as set; reference 1.05, 0.3); 9j shapes as the reference))
+iii-wr-w20s PASS: w20s (tag c20j0se20): stored (eta, wr) of the 9I and 9J tables (1.05, 0.2) and (1.05, 0.2); needed (1.05, 0.2)
+iii-kw-w20s PASS: w20s: stored KW axis length 9I 3, 9J 3; nodes used [0.7, 1.0, 1.4] (constants; the tables store no KW grid)
+iii-W0-w20s PASS: w20s: check W0 of tag c20j0se20 in data/stage4qh.log: PASS (last matching line: 2026-12-16T12:45:26Z run w20s weight 0.20 W0 check c20j0se20 vs c20j0s cell 31 simple (eta 1.05, wr 0.2, KW rule std): PASS (9i eta 1.05 wr 0.2 (as set; reference 1.05, 0.3); 9i shapes as the reference; 9j eta 1.05 wr 0.2 (as set; reference 1.05, 0.3); 9j shapes as the reference))
+iii-wr-w00b PASS: w00b (tag c20j0be00): stored (eta, wr) of the 9I and 9J tables (1.05, 0.0) and (1.05, 0.0); needed (1.05, 0)
+iii-kw-w00b PASS: w00b: stored KW axis length 9I 3, 9J 3; nodes used [0.7, 1.0, 1.4] (constants; the tables store no KW grid)
+iii-W0-w00b PASS: w00b: check W0 of tag c20j0be00 in data/stage4qh.log: PASS (last matching line: 2026-12-16T11:40:31Z run w00b weight 0.00 W0 check c20j0be00 vs c20j0b cell 31 BE (eta 1.05, wr 0, KW rule std): PASS (9i eta 1.05 wr 0 (as set; reference 1.05, 0.3); 9i shapes as the reference; 9j eta 1.05 wr 0 (as set; reference 1.05, 0.3); 9j shapes as the reference))
+iii-wr-w05b PASS: w05b (tag c20j0be05): stored (eta, wr) of the 9I and 9J tables (1.05, 0.05) and (1.05, 0.05); needed (1.05, 0.05)
+iii-kw-w05b PASS: w05b: stored KW axis length 9I 3, 9J 3; nodes used [0.7, 1.0, 1.4] (constants; the tables store no KW grid)
+iii-W0-w05b PASS: w05b: check W0 of tag c20j0be05 in data/stage4qh.log: PASS (last matching line: 2026-12-16T12:40:06Z run w05b weight 0.05 W0 check c20j0be05 vs c20j0b cell 31 BE (eta 1.05, wr 0.05, KW rule std): PASS (9i eta 1.05 wr 0.05 (as set; reference 1.05, 0.3); 9i shapes as the reference; 9j eta 1.05 wr 0.05 (as set; reference 1.05, 0.3); 9j shapes as the reference))
+iii-wr-w15b PASS: w15b (tag c20j0be15): stored (eta, wr) of the 9I and 9J tables (1.05, 0.15) and (1.05, 0.15); needed (1.05, 0.15)
+iii-kw-w15b PASS: w15b: stored KW axis length 9I 3, 9J 3; nodes used [0.7, 1.0, 1.4] (constants; the tables store no KW grid)
+iii-W0-w15b PASS: w15b: check W0 of tag c20j0be15 in data/stage4qh.log: PASS (last matching line: 2026-12-16T12:44:37Z run w15b weight 0.15 W0 check c20j0be15 vs c20j0b cell 31 BE (eta 1.05, wr 0.15, KW rule std): PASS (9i eta 1.05 wr 0.15 (as set; reference 1.05, 0.3); 9i shapes as the reference; 9j eta 1.05 wr 0.15 (as set; reference 1.05, 0.3); 9j shapes as the reference))
+iii-wr-w20b PASS: w20b (tag c20j0be20): stored (eta, wr) of the 9I and 9J tables (1.05, 0.2) and (1.05, 0.2); needed (1.05, 0.2)
+iii-kw-w20b PASS: w20b: stored KW axis length 9I 3, 9J 3; nodes used [0.7, 1.0, 1.4] (constants; the tables store no KW grid)
+iii-W0-w20b PASS: w20b: check W0 of tag c20j0be20 in data/stage4qh.log: PASS (last matching line: 2026-12-16T12:45:50Z run w20b weight 0.20 W0 check c20j0be20 vs c20j0b cell 31 BE (eta 1.05, wr 0.2, KW rule std): PASS (9i eta 1.05 wr 0.2 (as set; reference 1.05, 0.3); 9i shapes as the reference; 9j eta 1.05 wr 0.2 (as set; reference 1.05, 0.3); 9j shapes as the reference))
+iii-wr-p101s PASS: p101s (tag c20j0s101e10): stored (eta, wr) of the 9I and 9J tables (1.05, 0.1) and (1.05, 0.1); needed (1.05, 0.1)
+iii-kw-p101s PASS: p101s: stored KW axis length 9I 3, 9J 3; nodes used [0.7, 1.0, 1.4] (constants; the tables store no KW grid)
+iii-W0-p101s PASS: p101s: check W0 of tag c20j0s101e10 in data/stage4qh.log: PASS (last matching line: 2026-12-16T12:29:35Z run p101s weight 0.10 W0 check c20j0s101e10 vs c20j0s cell 101 simple (eta 1.05, wr 0.1, KW rule std): PASS (9i eta 1.05 wr 0.1 (as set; reference 1.05, 0.3); 9i shapes as the reference; 9j eta 1.05 wr 0.1 (as set; reference 1.05, 0.3); 9j shapes as the reference))
+iii-P0-p101s PASS: p101s: check P0 of tag c20j0s101e10 in data/stage4qh.log: no FAIL (last matching line: 2026-12-16T12:29:36Z run p101s weight 0.10 P0 check c20j0s101e10 vs c20j0s101 cell 101 simple (arrays free of the weight): PASS (largest |difference| per array: 9i.A_FINE 0; 9i.D2 0; 9i.FPM 0; 9i.LNPI 0; 9i.SQ 0; 9j.A_EXT 0; 9j.D2 0; 9j.FPM 0; 9j.LNPI 0; 9j.SQ 0))
+iii-wr-p101b PASS: p101b (tag c20j0b101e10): stored (eta, wr) of the 9I and 9J tables (1.05, 0.1) and (1.05, 0.1); needed (1.05, 0.1)
+iii-kw-p101b PASS: p101b: stored KW axis length 9I 3, 9J 3; nodes used [0.7, 1.0, 1.4] (constants; the tables store no KW grid)
+iii-W0-p101b PASS: p101b: check W0 of tag c20j0b101e10 in data/stage4qh.log: PASS (last matching line: 2026-12-16T12:32:03Z run p101b weight 0.10 W0 check c20j0b101e10 vs c20j0b cell 101 BE (eta 1.05, wr 0.1, KW rule std): PASS (9i eta 1.05 wr 0.1 (as set; reference 1.05, 0.3); 9i shapes as the reference; 9j eta 1.05 wr 0.1 (as set; reference 1.05, 0.3); 9j shapes as the reference))
+iii-P0-p101b PASS: p101b: check P0 of tag c20j0b101e10 in data/stage4qh.log: no FAIL (last matching line: 2026-12-16T12:32:04Z run p101b weight 0.10 P0 check c20j0b101e10 vs c20j0b101 cell 101 BE (arrays free of the weight): PASS (largest |difference| per array: 9i.A_FINE 0; 9i.D2 0; 9i.FPM 0; 9i.LNPI 0; 9i.SQ 0; 9j.A_EXT 0; 9j.D2 0; 9j.FPM 0; 9j.LNPI 0; 9j.SQ 0))
+iii-wr-k10s PASS: k10s (tag c20j0ske10): stored (eta, wr) of the 9I and 9J tables (1.05, 0.1) and (1.05, 0.1); needed (1.05, 0.1)
+iii-kw-k10s PASS: k10s: stored KW axis length 9I 4, 9J 4; nodes used [0.25, 0.35, 0.5, 0.7] (constants; the tables store no KW grid); KW_NEW of calcs/stage4qg_runk.py [0.25, 0.35, 0.5, 0.7]
+iii-W0-k10s PASS: k10s: check W0 of tag c20j0ske10 in data/stage4qh.log: PASS (last matching line: 2026-12-16T12:53:14Z run k10s weight 0.10 W0 check c20j0ske10 vs c20j0s cell 31 simple (eta 1.05, wr 0.1, KW rule k): PASS (9i eta 1.05 wr 0.1 (as set; reference 1.05, 0.3); 9i shapes as the reference, KW 4 nodes; 9j eta 1.05 wr 0.1 (as set; reference 1.05, 0.3); 9j shapes as the reference, KW 4 nod)
+iii-K0-k10s PASS: k10s: check K0 of tag c20j0ske10 in data/stage4qh.log: PASS (last matching line: 2026-12-16T12:53:15Z run k10s weight 0.10 K0 check c20j0ske10 (KW [0.25, 0.35, 0.5, 0.7], node 0.7 = index 3) vs c20j0se10 (KW [0.7, 1.0, 1.4], index 0) cell 31 simple: PASS (largest |difference| per array: 9i.A_FINE 0; 9i.D2 0; 9i.FPM 0; 9i.LNPI 0; 9i.SQ 0; 9i.STD[kw 0.7] 0; 9i.SYN[kw 0.7] 0; 9i.et)
+iii-wr-k10b PASS: k10b (tag c20j0bke10): stored (eta, wr) of the 9I and 9J tables (1.05, 0.1) and (1.05, 0.1); needed (1.05, 0.1)
+iii-kw-k10b PASS: k10b: stored KW axis length 9I 4, 9J 4; nodes used [0.25, 0.35, 0.5, 0.7] (constants; the tables store no KW grid); KW_NEW of calcs/stage4qg_runk.py [0.25, 0.35, 0.5, 0.7]
+iii-W0-k10b PASS: k10b: check W0 of tag c20j0bke10 in data/stage4qh.log: PASS (last matching line: 2026-12-16T12:54:11Z run k10b weight 0.10 W0 check c20j0bke10 vs c20j0b cell 31 BE (eta 1.05, wr 0.1, KW rule k): PASS (9i eta 1.05 wr 0.1 (as set; reference 1.05, 0.3); 9i shapes as the reference, KW 4 nodes; 9j eta 1.05 wr 0.1 (as set; reference 1.05, 0.3); 9j shapes as the reference, KW 4 nodes))
+iii-K0-k10b PASS: k10b: check K0 of tag c20j0bke10 in data/stage4qh.log: PASS (last matching line: 2026-12-16T12:54:12Z run k10b weight 0.10 K0 check c20j0bke10 (KW [0.25, 0.35, 0.5, 0.7], node 0.7 = index 3) vs c20j0be10 (KW [0.7, 1.0, 1.4], index 0) cell 31 BE: PASS (largest |difference| per array: 9i.A_FINE 0; 9i.D2 0; 9i.FPM 0; 9i.LNPI 0; 9i.SQ 0; 9i.STD[kw 0.7] 0; 9i.SYN[kw 0.7] 0; 9i.eta 0;)
+iii-wr-p30s PASS: p30s = R4 (tag c20j0s101): stored (eta, wr) of the 9I and 9J tables (1.05, 0.3) and (1.05, 0.3); needed (1.05, 0.3)
+iii-kw-p30s PASS: p30s = R4: stored KW axis length 9I 3, 9J 3; nodes used [0.7, 1.0, 1.4] (constants; the tables store no KW grid)
+iii-H1-p30s PASS: p30s = R4: check H1 of tag c20j0s101 in data/stage4qg.log: PASS (last matching line: 2026-12-16T08:52:47Z H1 identity c20j0s101 (old nodes of FPM and WS) vs c20 cell 101 simple: PASS (largest |difference| per array: 9i.A_FINE 0; 9i.D2 0; 9i.FPM 0; 9i.LNPI 0; 9i.SQ 0; 9i.STD 0; 9i.SYN )
+iii-wr-p30b PASS: p30b = R5 (tag c20j0b101): stored (eta, wr) of the 9I and 9J tables (1.05, 0.3) and (1.05, 0.3); needed (1.05, 0.3)
+iii-kw-p30b PASS: p30b = R5: stored KW axis length 9I 3, 9J 3; nodes used [0.7, 1.0, 1.4] (constants; the tables store no KW grid)
+iii-H1-p30b PASS: p30b = R5: check H1 of tag c20j0b101 in data/stage4qg.log: PASS (last matching line: 2026-12-16T10:07:24Z H1 identity c20j0b101 (old nodes of FPM and WS) vs c20 cell 101 BE: PASS (largest |difference| per array: 9i.A_FINE 0; 9i.D2 0; 9i.FPM 0; 9i.LNPI 0; 9i.SQ 0; 9i.STD 0; 9i.SYN 0; 9)
+iii-wr-k30s PASS: k30s = R8 (tag c20j0sk): stored (eta, wr) of the 9I and 9J tables (1.05, 0.3) and (1.05, 0.3); needed (1.05, 0.3)
+iii-kw-k30s PASS: k30s = R8: stored KW axis length 9I 4, 9J 4; nodes used [0.25, 0.35, 0.5, 0.7] (constants; the tables store no KW grid)
+iii-K0-k30s PASS: k30s = R8: check K0 of tag c20j0sk in data/stage4qg.log: PASS (last matching line: 2026-12-16T09:51:03Z K0 check c20j0sk (KW [0.25, 0.35, 0.5, 0.7], node 0.7 = index 3) vs c20j0s (KW [0.7, 1.0, 1.4], index 0) cell 31 simple: PASS (largest |difference| per array: 9i.A_FINE 0; 9i.D2 0)
+runs read: w30s = R0 (simple 31, w 0.30, tag c20j0s), w30b = R2 (BE 31, w 0.30, tag c20j0b), w10s = R6 (simple 31, w 0.10, tag c20j0se10), w10b = R7 (BE 31, w 0.10, tag c20j0be10), w00s (simple 31, w 0.00, tag c20j0se00), w05s (simple 31, w 0.05, tag c20j0se05), w15s (simple 31, w 0.15, tag c20j0se15), w20s (simple 31, w 0.20, tag c20j0se20), w00b (BE 31, w 0.00, tag c20j0be00), w05b (BE 31, w 0.05, tag c20j0be05), w15b (BE 31, w 0.15, tag c20j0be15), w20b (BE 31, w 0.20, tag c20j0be20), p101s (simple 101, w 0.10, tag c20j0s101e10), p101b (BE 101, w 0.10, tag c20j0b101e10), k10s (simple 31, w 0.10, tag c20j0ske10), k10b (BE 31, w 0.10, tag c20j0bke10), p30s = R4 (simple 101, w 0.30, tag c20j0s101), p30b = R5 (BE 101, w 0.30, tag c20j0b101), k30s = R8 (simple 31, w 0.30, tag c20j0sk); files absent (pending): none; held by a failed check: none
+
+pairs 14071; corrected histograms of Q1-Q4 hold 3518, 3518, 3517, 3518 pairs
+Q01 PASS: switch off, the rebuilt tables equal the stored tables (STD, STDX) of every run read: largest |difference| 1.27e-11 (bar 1e-09; 19 runs)
+SB PASS: the per-bin tables sum over the four separation bins to the full table, every run: largest |difference| 1.09e-11 (bar 1e-09)
+separation bins skipped (NaN) in the stored log-probabilities, (row, stratum, bin) entries: w30s = R0 0, w30b = R2 0, w10s = R6 0, w10b = R7 0, w00s 0, w05s 0, w15s 0, w20s 0, w00b 0, w05b 0, w15b 0, w20b 0, p101s 0, p101b 0, k10s 0, k10b 0, p30s = R4 0, p30b = R5 0, k30s = R8 0
+a-E-R0 PASS: R0: -c(0.5) here 29.46559; E printed in data/stage4qg_read_all.txt 29.46559
+a-E-R2 PASS: R2: -c(0.5) here 18.96602; E printed in data/stage4qg_read_all.txt 18.96602
+a-E-R6 PASS: R6: -c(0.5) here 5.93781; E printed in data/stage4qg_read2.txt 5.93781
+a-E-R7 PASS: R7: -c(0.5) here 4.73136; E printed in data/stage4qg_read2.txt 4.73136
+a-E-R8 PASS: R8: -c(0.5) here 32.79568; E printed in data/stage4qg_read2.txt 32.79568
+a-E-R4 PASS: R4: -c(0.5) here 33.11010; E printed in data/stage4qg_read_r45.txt 33.11010
+a-E-R5 PASS: R5: -c(0.5) here 20.85923; E printed in data/stage4qg_read_r45.txt 20.85923
+
+(a) PER RUN: the marginal curve, the profile and the best nuisance node at each amplitude node
+  w30s = R0 (simple 31, w 0.30, KW 0.7/1/1.4, tag c20j0s)
+    E 29.46559; E10 29.46559; A 0.001727; share on 0 0.9913; roughness (rms of the second difference of the marginal curve over 0-0.6) 7.53893
+    second differences over 0.1-0.5: +13.09192, -8.87959, -2.76266, -5.02944, -1.00193
+    amplitude posterior: 0: 0.9913, 0.1: 0.0001, 0.2: 0.0085, 0.3: 0.0001, 0.4: 0.0000, 0.5: 0.0000, 0.6: 0.0000, 0.7: 0.0000, 0.8: 0.0000, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+    node: marginal c(a) | profile with prior | profile of the likelihood alone | best nuisance node (by the summand with prior)
+      0.0:    +0.00000 |    +0.00000 |    +0.00000 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 6/0, Q2 4.2/0, Q3 6/1
+      0.1:    -8.92795 |    -7.28089 |    -7.28089 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 6/0, Q2 4.2/1, Q3 6/1
+      0.2:    -4.76398 |    -3.13379 |    -3.13379 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 6/0, Q2 4.2/0, Q3 6/1
+      0.3:    -9.47960 |    -8.39689 |    -8.39689 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 2.1/1, Q3 6/1
+      0.4:   -16.95788 |   -15.68358 |   -15.68358 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 1.8/1, Q3 6/1
+      0.5:   -29.46559 |   -29.31345 |   -29.31345 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 1.5/1, Q3 6/1
+      0.6:   -42.97524 |   -41.49174 |   -41.49174 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 3/0, Q2 2.1/0, Q3 6/1
+      0.7:   -43.24895 |   -41.75286 |   -41.75286 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 2.4/0, Q3 6/1
+      0.8:   -34.35641 |   -32.68771 |   -32.68771 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 2.1/1, Q3 6/1
+      0.9:   -34.85428 |   -33.93142 |   -33.93142 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 3/0, Q2 1.5/0, Q3 6/1
+      1.0:   -51.69450 |   -51.52025 |   -51.52025 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 3/0, Q2 1.8/0, Q3 6/0
+      1.1:   -71.95203 |   -71.13987 |   -71.13987 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 1.2/0, Q3 4.2/1
+      1.2:  -104.01598 |  -103.73195 |  -103.73195 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 2.4/0, Q2 1.8/0, Q3 4.2/1
+  w30b = R2 (BE 31, w 0.30, KW 0.7/1/1.4, tag c20j0b)
+    E 18.96602; E10 18.96601; A 0.001777; share on 0 0.9914; roughness (rms of the second difference of the marginal curve over 0-0.6) 7.51018
+    second differences over 0.1-0.5: +6.61045, -0.74129, -8.18447, +3.76616, -12.51388
+    amplitude posterior: 0: 0.9914, 0.1: 0.0022, 0.2: 0.0036, 0.3: 0.0028, 0.4: 0.0000, 0.5: 0.0000, 0.6: 0.0000, 0.7: 0.0000, 0.8: 0.0000, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+    node: marginal c(a) | profile with prior | profile of the likelihood alone | best nuisance node (by the summand with prior)
+      0.0:    +0.00000 |    +0.00000 |    +0.00000 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 6/0, Q2 4.2/0, Q3 6/1
+      0.1:    -6.11623 |    -4.14615 |    -4.14615 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 6/0, Q2 3/1, Q3 6/1
+      0.2:    -5.62202 |    -3.10353 |    -3.10353 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 3/1, Q3 6/1
+      0.3:    -5.86910 |    -4.22334 |    -4.22334 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 6/0, Q2 3/1, Q3 6/1
+      0.4:   -14.30064 |   -14.09339 |   -14.09339 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 2.4/1, Q3 6/1
+      0.5:   -18.96602 |   -17.15408 |   -17.15408 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 3/0, Q3 6/1
+      0.6:   -36.14528 |   -35.00217 |   -35.00217 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 2.4/1, Q3 6/1
+      0.7:   -50.61951 |   -49.68110 |   -49.68110 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 2.4/1, Q3 4.2/1
+      0.8:   -40.54612 |   -38.76723 |   -38.76723 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 3/0, Q2 4.2/0, Q3 6/1
+      0.9:   -35.59721 |   -34.82313 |   -34.82313 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 3/0, Q2 2.4/1, Q3 4.2/1
+      1.0:   -36.43056 |   -34.48258 |   -34.48258 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 3/0, Q3 6/1
+      1.1:   -44.60871 |   -43.45226 |   -43.45226 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 2.4/0, Q3 4.2/1
+      1.2:   -66.43722 |   -65.23264 |   -65.23264 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 2.4/0, Q3 6/1
+  w10s = R6 (simple 31, w 0.10, KW 0.7/1/1.4, tag c20j0se10)
+    E 5.93781; E10 5.93781; A 0.266376; share on 0 0.2101; roughness (rms of the second difference of the marginal curve over 0-0.6) 4.48529
+    second differences over 0.1-0.5: +6.22012, -0.04357, -2.62374, -5.96781, -4.40436
+    amplitude posterior: 0: 0.2101, 0.1: 0.0043, 0.2: 0.0438, 0.3: 0.4287, 0.4: 0.3046, 0.5: 0.0006, 0.6: 0.0000, 0.7: 0.0000, 0.8: 0.0081, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+    node: marginal c(a) | profile with prior | profile of the likelihood alone | best nuisance node (by the summand with prior)
+      0.0:    +0.00000 |    +0.00000 |    +0.00000 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 3/0, Q2 1.8/1, Q3 1.8/2
+      0.1:    -3.89446 |    -4.19711 |    -4.19711 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 2.4/0, Q2 2.1/1, Q3 2.1/2
+      0.2:    -1.56880 |    -0.43683 |    -0.43683 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 4.2/0, Q2 2.1/1, Q3 1.2/2
+      0.3:    +0.71330 |    +1.68198 |    +1.68198 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 3/0, Q2 1.5/1, Q3 2.4/2
+      0.4:    +0.37165 |    +1.71478 |    +1.71478 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 2.4/0, Q2 1.8/1, Q3 2.4/2
+      0.5:    -5.93781 |    -4.35139 |    -3.50132 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.2/1, Q2 1.8/1, Q3 2.4/2
+      0.6:   -16.65162 |   -15.49620 |    -3.70310 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.5/0, Q2 1.2/1, Q3 2.1/2
+      0.7:   -10.07236 |    -9.14744 |    -2.35910 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 2.4/0, Q2 1.8/1, Q3 1.5/2
+      0.8:    -3.25627 |    -3.15700 |    +1.96069 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 2.4/0, Q2 1.8/1, Q3 1.8/2
+      0.9:   -12.01543 |   -11.25930 |    -0.26557 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 2.4/0, Q2 1.8/1, Q3 1.2/2
+      1.0:   -21.45183 |   -20.35045 |    -6.91343 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.2/0, Q2 1.2/1, Q3 1.5/2
+      1.1:   -40.20012 |   -39.31169 |   -19.64709 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.2/0, Q2 2.4/1, Q3 1.2/2
+      1.2:   -65.93967 |   -65.49498 |   -35.48394 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.5/0, Q2 1.8/1, Q3 1.2/1
+  w10b = R7 (BE 31, w 0.10, KW 0.7/1/1.4, tag c20j0be10)
+    E 4.73136; E10 4.73136; A 0.299985; share on 0 0.2052; roughness (rms of the second difference of the marginal curve over 0-0.6) 4.83661
+    second differences over 0.1-0.5: +7.89958, -1.27147, -0.32179, -7.17584, -1.16090
+    amplitude posterior: 0: 0.2052, 0.1: 0.0015, 0.2: 0.0284, 0.3: 0.1536, 0.4: 0.6027, 0.5: 0.0018, 0.6: 0.0000, 0.7: 0.0000, 0.8: 0.0001, 0.9: 0.0066, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+    node: marginal c(a) | profile with prior | profile of the likelihood alone | best nuisance node (by the summand with prior)
+      0.0:    +0.00000 |    +0.00000 |    +0.00000 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 3/0, Q2 1.8/1, Q3 1.8/2
+      0.1:    -4.93917 |    -3.86610 |    -3.86610 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 4.2/1, Q2 1.8/1, Q3 2.4/2
+      0.2:    -1.97876 |    -0.97307 |    -0.97307 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 4.2/0, Q2 1.8/1, Q3 2.4/2
+      0.3:    -0.28982 |    +0.15780 |    +0.15780 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.8/0, Q2 1.8/1, Q3 2.4/2
+      0.4:    +1.07733 |    +1.23042 |    +1.23042 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 2.4/0, Q2 3/1, Q3 2.4/2
+      0.5:    -4.73136 |    -3.23623 |    -3.23623 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 2.4/0, Q2 1.5/1, Q3 1.5/2
+      0.6:   -11.70095 |   -11.10491 |    -9.22610 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 2.1/0, Q2 1.2/1, Q3 2.4/2
+      0.7:   -15.36739 |   -14.93343 |    -8.78521 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.8/0, Q2 1.2/1, Q3 2.4/2
+      0.8:    -7.37058 |    -5.80653 |    -5.80653 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.5/0, Q2 1.8/1, Q3 1.5/2
+      0.9:    -3.43060 |    -3.44880 |    -3.44880 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.2/0, Q2 2.4/1, Q3 1.8/2
+      1.0:   -12.79106 |   -12.37336 |    -5.71217 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.5/0, Q2 1.8/1, Q3 1.5/2
+      1.1:   -17.94580 |   -17.44893 |    -9.61878 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.2/0, Q2 1.8/1, Q3 1.8/2
+      1.2:   -30.95868 |   -30.47580 |   -16.69131 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.8/0, Q2 1.8/1, Q3 2.1/2
+  w00s (simple 31, w 0.00, KW 0.7/1/1.4, tag c20j0se00)
+    E 21.16655; E10 21.16655; A 0.006924; share on 0 0.9518; roughness (rms of the second difference of the marginal curve over 0-0.6) 6.19416
+    second differences over 0.1-0.5: +0.19815, +4.62845, -4.05975, -11.50146, +4.64879
+    amplitude posterior: 0: 0.9518, 0.1: 0.0371, 0.2: 0.0018, 0.3: 0.0086, 0.4: 0.0007, 0.5: 0.0000, 0.6: 0.0000, 0.7: 0.0000, 0.8: 0.0000, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+    node: marginal c(a) | profile with prior | profile of the likelihood alone | best nuisance node (by the summand with prior)
+      0.0:    +0.00000 |    +0.00000 |    +0.00000 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/1, Q2 1.8/2, Q3 3/2
+      0.1:    -3.24471 |    -2.55826 |    -1.74166 | FC 0.1, FF index 1, KW 0.7, WS 0.045; FPM/SQ index Q1 2.1/1, Q2 1.8/2, Q3 2.1/2
+      0.2:    -6.29127 |    -5.93322 |    -6.21548 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 3/0, Q2 2.1/1, Q3 2.4/2
+      0.3:    -4.70937 |    -4.28217 |    +3.22964 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 2.4/1, Q2 2.1/2, Q3 1.2/2
+      0.4:    -7.18723 |    -6.13993 |    +0.57234 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 2.4/1, Q2 1.2/1, Q3 3/2
+      0.5:   -21.16655 |   -20.04061 |    -6.69056 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 2.1/1, Q2 1.8/1, Q3 2.4/2
+      0.6:   -30.49708 |   -29.16506 |    -6.66248 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 1.2/1, Q2 1.5/1, Q3 2.4/2
+      0.7:   -22.20908 |   -21.11789 |    -5.10897 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 2.4/1, Q2 1.8/2, Q3 2.1/2
+      0.8:   -18.00892 |   -17.28943 |    -4.90445 | FC 0.1, FF index 1, KW 0.7, WS 0; FPM/SQ index Q1 2.1/1, Q2 2.1/1, Q3 1.8/2
+      0.9:   -28.24951 |   -27.06857 |    -6.77059 | FC 0.1, FF index 1, KW 0.7, WS 0; FPM/SQ index Q1 1.2/1, Q2 3/1, Q3 1.2/2
+      1.0:   -40.84584 |   -40.06282 |   -16.42130 | FC 0.1, FF index 1, KW 0.7, WS 0; FPM/SQ index Q1 1.2/1, Q2 1.8/1, Q3 1.5/2
+      1.1:   -64.07221 |   -63.07069 |   -30.28401 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.8/1, Q2 2.4/1, Q3 3/2
+      1.2:   -86.10452 |   -84.96140 |   -49.15362 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.5/1, Q2 2.4/1, Q3 3/2
+  w05s (simple 31, w 0.05, KW 0.7/1/1.4, tag c20j0se05)
+    E 11.53130; E10 11.53130; A 0.014747; share on 0 0.9505; roughness (rms of the second difference of the marginal curve over 0-0.6) 4.41461
+    second differences over 0.1-0.5: +4.98632, +1.36421, -1.55228, -7.22205, -4.01896
+    amplitude posterior: 0: 0.9505, 0.1: 0.0061, 0.2: 0.0057, 0.3: 0.0211, 0.4: 0.0164, 0.5: 0.0000, 0.6: 0.0000, 0.7: 0.0000, 0.8: 0.0001, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+    node: marginal c(a) | profile with prior | profile of the likelihood alone | best nuisance node (by the summand with prior)
+      0.0:    +0.00000 |    +0.00000 |    +0.00000 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 3/0, Q2 1.8/1, Q3 1.8/2
+      0.1:    -5.04852 |    -5.68373 |    -1.14651 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 2.1/1, Q2 1.8/1, Q3 2.1/2
+      0.2:    -5.11072 |    -4.32824 |    -4.32824 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 4.2/0, Q2 3/1, Q3 1.2/2
+      0.3:    -3.80871 |    -3.95571 |    +3.48363 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 1.8/0, Q2 2.1/1, Q3 1.2/2
+      0.4:    -4.05898 |    -3.68057 |    +3.83578 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 3/0, Q2 1.8/1, Q3 2.4/2
+      0.5:   -11.53130 |   -10.06835 |    +2.60774 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.2/1, Q2 1.8/1, Q3 2.4/2
+      0.6:   -23.02258 |   -22.85930 |    +2.45755 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 2.1/1, Q2 1.8/1, Q3 2.1/2
+      0.7:   -13.53870 |   -12.34575 |    +4.43093 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 2.4/0, Q2 1.8/1, Q3 2.1/2
+      0.8:    -8.97751 |    -8.59090 |    +7.63268 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 2.1/1, Q2 2.1/1, Q3 2.4/2
+      0.9:   -16.35653 |   -14.69541 |    +6.44843 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.2/1, Q2 1.8/1, Q3 1.2/2
+      1.0:   -27.01639 |   -25.15037 |    -1.28691 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.2/1, Q2 1.2/1, Q3 1.5/2
+      1.1:   -46.93429 |   -46.50043 |   -13.10237 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.5/1, Q2 2.4/1, Q3 1.2/2
+      1.2:   -73.21559 |   -72.04571 |   -30.56077 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.5/1, Q2 1.8/1, Q3 1.2/2
+  w15s (simple 31, w 0.15, KW 0.7/1/1.4, tag c20j0se15)
+    E 8.14158; E10 8.14158; A 0.222094; share on 0 0.2380; roughness (rms of the second difference of the marginal curve over 0-0.6) 3.40472
+    second differences over 0.1-0.5: +3.00658, +0.62337, -3.39686, -5.52371, -2.54606
+    amplitude posterior: 0: 0.2380, 0.1: 0.0341, 0.2: 0.0986, 0.3: 0.5320, 0.4: 0.0961, 0.5: 0.0001, 0.6: 0.0000, 0.7: 0.0000, 0.8: 0.0011, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+    node: marginal c(a) | profile with prior | profile of the likelihood alone | best nuisance node (by the summand with prior)
+      0.0:    +0.00000 |    +0.00000 |    +0.00000 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 4.2/0, Q2 2.4/1, Q3 4.2/2
+      0.1:    -1.94412 |    -3.32756 |    -3.32756 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 2.1/0, Q2 2.1/1, Q3 2.1/2
+      0.2:    -0.88165 |    -1.12291 |    -1.12291 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 3/0, Q2 2.1/1, Q3 4.2/1
+      0.3:    +0.80418 |    +0.81640 |    +0.81640 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 4.2/0, Q2 1.5/1, Q3 2.4/2
+      0.4:    -0.90684 |    -0.77890 |    -0.77890 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 3/0, Q2 1.8/1, Q3 2.4/2
+      0.5:    -8.14158 |    -7.87542 |    -7.87542 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.5/0, Q2 1.8/1, Q3 2.4/2
+      0.6:   -17.92238 |   -18.05527 |   -18.05527 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.5/0, Q2 1.2/1, Q3 1.8/1
+      0.7:   -11.58909 |   -11.48354 |   -11.48354 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 2.4/0, Q2 1.8/1, Q3 1.5/2
+      0.8:    -5.37271 |    -5.92461 |    -5.92461 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 2.1/0, Q2 1.8/1, Q3 2.4/2
+      0.9:   -13.14427 |   -14.18772 |   -14.18772 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 2.4/0, Q2 2.1/1, Q3 1.2/2
+      1.0:   -21.45412 |   -21.56556 |   -21.56556 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.2/0, Q2 1.2/1, Q3 3/1
+      1.1:   -37.78082 |   -37.29222 |   -34.98021 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.2/0, Q2 2.4/1, Q3 1.5/1
+      1.2:   -61.69213 |   -61.45073 |   -47.90259 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.5/0, Q2 1.8/1, Q3 1.2/1
+  w20s (simple 31, w 0.20, KW 0.7/1/1.4, tag c20j0se20)
+    E 15.35736; E10 15.35736; A 0.153154; share on 0 0.3746; roughness (rms of the second difference of the marginal curve over 0-0.6) 5.35914
+    second differences over 0.1-0.5: +7.87297, -4.06874, -3.87338, -6.93793, -1.38771
+    amplitude posterior: 0: 0.3746, 0.1: 0.0069, 0.2: 0.3355, 0.3: 0.2782, 0.4: 0.0048, 0.5: 0.0000, 0.6: 0.0000, 0.7: 0.0000, 0.8: 0.0000, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+    node: marginal c(a) | profile with prior | profile of the likelihood alone | best nuisance node (by the summand with prior)
+      0.0:    +0.00000 |    +0.00000 |    +0.00000 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 1.8/1, Q3 4.2/1
+      0.1:    -3.99167 |    -5.10979 |    -5.10979 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 3/0, Q2 2.1/1, Q3 4.2/1
+      0.2:    -0.11036 |    -0.29069 |    -0.29069 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 3/0, Q2 2.1/1, Q3 4.2/1
+      0.3:    -0.29780 |    -0.63448 |    -0.63448 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 2.1/1, Q3 4.2/1
+      0.4:    -4.35862 |    -5.29421 |    -5.29421 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 2.4/0, Q2 1.5/1, Q3 4.2/1
+      0.5:   -15.35736 |   -17.11892 |   -17.11892 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 4.2/0, Q2 1.8/1, Q3 4.2/1
+      0.6:   -27.74382 |   -30.19965 |   -30.19965 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.5/0, Q2 1.2/1, Q3 2.1/1
+      0.7:   -19.31728 |   -19.16865 |   -19.16865 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 2.4/0, Q2 2.1/1, Q3 4.2/1
+      0.8:   -14.48593 |   -15.13933 |   -15.13933 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 3/0, Q2 1.8/1, Q3 4.2/1
+      0.9:   -19.97282 |   -21.00162 |   -21.00162 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 4.2/0, Q2 2.1/1, Q3 4.2/1
+      1.0:   -28.90702 |   -30.18377 |   -30.18377 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 3/0, Q2 1.5/1, Q3 3/1
+      1.1:   -47.35201 |   -48.27955 |   -48.27955 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.2/0, Q2 2.4/1, Q3 3/1
+      1.2:   -71.88969 |   -73.76194 |   -73.38031 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.5/0, Q2 1.5/0, Q3 3/1
+  w00b (BE 31, w 0.00, KW 0.7/1/1.4, tag c20j0be00)
+    E 12.24034; E10 12.24034; A 0.142507; share on 0 0.6398; roughness (rms of the second difference of the marginal curve over 0-0.6) 7.82051
+    second differences over 0.1-0.5: +2.81253, +4.12527, +2.95689, -16.48022, -0.72983
+    amplitude posterior: 0: 0.6398, 0.1: 0.0041, 0.2: 0.0004, 0.3: 0.0028, 0.4: 0.3529, 0.5: 0.0000, 0.6: 0.0000, 0.7: 0.0000, 0.8: 0.0000, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+    node: marginal c(a) | profile with prior | profile of the likelihood alone | best nuisance node (by the summand with prior)
+      0.0:    +0.00000 |    +0.00000 |    +0.00000 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/1, Q2 1.8/2, Q3 3/2
+      0.1:    -5.05997 |    -4.57618 |    -3.56685 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 3/1, Q2 1.5/2, Q3 4.2/2
+      0.2:    -7.30740 |    -6.54003 |    -5.53745 | FC 0.1, FF index 1, KW 0.7, WS 0; FPM/SQ index Q1 4.2/1, Q2 4.2/1, Q3 2.4/2
+      0.3:    -5.42957 |    -4.87008 |    -3.32860 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 3/1, Q2 1.8/2, Q3 1.2/2
+      0.4:    -0.59484 |    -0.10126 |    +1.75718 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 2.4/1, Q2 1.8/2, Q3 1.8/2
+      0.5:   -12.24034 |   -11.47843 |    -4.39935 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 2.4/1, Q2 1.2/2, Q3 1.5/2
+      0.6:   -24.61567 |   -23.67688 |    -9.88194 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 1.8/1, Q2 1.2/2, Q3 2.1/2
+      0.7:   -27.12494 |   -24.62542 |   -16.21377 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 2.4/1, Q2 1.2/2, Q3 2.4/2
+      0.8:   -21.64931 |   -21.85314 |    -9.33862 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 3/1, Q2 1.8/2, Q3 1.5/2
+      0.9:   -16.42787 |   -15.41950 |    -4.50071 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 1.2/1, Q2 1.2/1, Q3 1.2/2
+      1.0:   -26.48173 |   -25.97755 |    -4.18403 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 1.2/1, Q2 1.8/2, Q3 2.1/2
+      1.1:   -35.70798 |   -35.55529 |   -15.62168 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.8/1, Q2 2.4/1, Q3 2.4/2
+      1.2:   -50.71427 |   -48.49644 |   -28.51163 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.8/1, Q2 1.5/2, Q3 2.4/2
+  w05b (BE 31, w 0.05, KW 0.7/1/1.4, tag c20j0be05)
+    E 9.01363; E10 9.01363; A 0.060070; share on 0 0.8418; roughness (rms of the second difference of the marginal curve over 0-0.6) 5.35019
+    second differences over 0.1-0.5: +7.74675, +0.52188, +0.10978, -8.97295, -1.52057
+    amplitude posterior: 0: 0.8418, 0.1: 0.0012, 0.2: 0.0039, 0.3: 0.0214, 0.4: 0.1315, 0.5: 0.0001, 0.6: 0.0000, 0.7: 0.0000, 0.8: 0.0000, 0.9: 0.0001, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+    node: marginal c(a) | profile with prior | profile of the likelihood alone | best nuisance node (by the summand with prior)
+      0.0:    +0.00000 |    +0.00000 |    +0.00000 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 3/0, Q2 1.8/1, Q3 1.8/2
+      0.1:    -6.56258 |    -5.60744 |    -3.71666 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 4.2/1, Q2 3/1, Q3 2.4/2
+      0.2:    -5.37840 |    -4.91402 |    -3.81198 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 4.2/1, Q2 3/1, Q3 2.4/2
+      0.3:    -3.67235 |    -3.45363 |    -1.91854 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 1.2/1, Q2 1.2/1, Q3 1.2/2
+      0.4:    -1.85652 |    -1.94142 |    +3.37314 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 4.2/0, Q2 3/1, Q3 2.4/2
+      0.5:    -9.01363 |    -8.18364 |    -0.65531 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 2.4/0, Q2 1.5/1, Q3 1.5/2
+      0.6:   -17.69131 |   -17.98833 |    -0.57175 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.5/0, Q2 1.2/1, Q3 2.4/2
+      0.7:   -19.97992 |   -20.25460 |    -3.68047 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 2.4/1, Q2 2.1/1, Q3 2.4/2
+      0.8:   -10.96327 |   -10.08688 |    +1.14497 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.5/0, Q2 1.8/1, Q3 1.8/2
+      0.9:    -9.02896 |    -8.77908 |    +1.29315 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.2/0, Q2 2.1/1, Q3 1.8/2
+      1.0:   -16.84903 |   -15.82444 |    +1.62655 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.5/0, Q2 1.8/1, Q3 1.8/2
+      1.1:   -24.01413 |   -23.93885 |    -2.58107 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.2/0, Q2 1.8/1, Q3 1.8/2
+      1.2:   -38.45049 |   -37.57397 |   -11.99570 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.8/0, Q2 1.5/1, Q3 2.4/2
+  w15b (BE 31, w 0.15, KW 0.7/1/1.4, tag c20j0be15)
+    E 4.77144; E10 4.77144; A 0.339135; share on 0 0.0796; roughness (rms of the second difference of the marginal curve over 0-0.6) 4.87526
+    second differences over 0.1-0.5: +7.13673, +0.96016, -2.57359, -7.70855, -0.97006
+    amplitude posterior: 0: 0.0796, 0.1: 0.0007, 0.2: 0.0088, 0.3: 0.2716, 0.4: 0.6385, 0.5: 0.0007, 0.6: 0.0000, 0.7: 0.0000, 0.8: 0.0000, 0.9: 0.0001, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+    node: marginal c(a) | profile with prior | profile of the likelihood alone | best nuisance node (by the summand with prior)
+      0.0:    +0.00000 |    +0.00000 |    +0.00000 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 4.2/0, Q2 2.4/1, Q3 4.2/2
+      0.1:    -4.66862 |    -4.21089 |    -4.21089 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 4.2/0, Q2 1.8/1, Q3 2.4/2
+      0.2:    -2.20051 |    -2.04444 |    -2.04444 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 4.2/0, Q2 4.2/1, Q3 2.4/2
+      0.3:    +1.22776 |    -0.16066 |    -0.16066 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 2.4/0, Q2 1.2/1, Q3 4.2/1
+      0.4:    +2.08243 |    +1.19753 |    +1.19753 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 3/0, Q2 1.2/1, Q3 3/1
+      0.5:    -4.77144 |    -4.38054 |    -4.38054 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 2.4/0, Q2 1.5/1, Q3 1.2/2
+      0.6:   -12.59537 |   -13.49788 |   -13.49788 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.8/0, Q2 1.2/1, Q3 2.4/2
+      0.7:   -17.55489 |   -18.24422 |   -18.24422 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.8/0, Q2 1.2/1, Q3 2.4/2
+      0.8:    -9.91542 |   -10.07463 |   -10.07463 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.5/0, Q2 1.8/1, Q3 1.5/2
+      0.9:    -6.81537 |    -7.34855 |    -7.34855 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 2.1/0, Q2 2.4/1, Q3 1.8/2
+      1.0:   -13.27588 |   -14.32306 |   -14.32306 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.8/0, Q2 1.8/1, Q3 1.5/2
+      1.1:   -19.57747 |   -20.90716 |   -20.90716 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 2.1/0, Q2 2.4/1, Q3 1.8/1
+      1.2:   -30.21061 |   -30.73331 |   -30.73331 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.8/0, Q2 1.8/1, Q3 2.4/2
+  w20b (BE 31, w 0.20, KW 0.7/1/1.4, tag c20j0be20)
+    E 9.94197; E10 9.94197; A 0.292271; share on 0 0.2233; roughness (rms of the second difference of the marginal curve over 0-0.6) 6.15469
+    second differences over 0.1-0.5: +5.61327, +1.24370, -1.17933, -12.33948, -1.64071
+    amplitude posterior: 0: 0.2233, 0.1: 0.0031, 0.2: 0.0116, 0.3: 0.1517, 0.4: 0.6103, 0.5: 0.0000, 0.6: 0.0000, 0.7: 0.0000, 0.8: 0.0000, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+    node: marginal c(a) | profile with prior | profile of the likelihood alone | best nuisance node (by the summand with prior)
+      0.0:    +0.00000 |    +0.00000 |    +0.00000 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 1.8/1, Q3 4.2/1
+      0.1:    -4.28560 |    -4.71308 |    -4.71308 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 4.2/0, Q2 3/1, Q3 6/1
+      0.2:    -2.95792 |    -2.51412 |    -2.51412 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 4.2/0, Q2 4.2/1, Q3 6/1
+      0.3:    -0.38655 |    -1.19360 |    -1.19360 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 3/0, Q2 1.2/1, Q3 4.2/1
+      0.4:    +1.00548 |    -0.11072 |    -0.11072 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 3/0, Q2 1.8/1, Q3 3/1
+      0.5:    -9.94197 |   -11.23918 |   -11.23918 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 1.8/0, Q2 1.8/1, Q3 2.4/1
+      0.6:   -22.53012 |   -24.43750 |   -24.43750 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 2.1/0, Q2 1.2/1, Q3 3/1
+      0.7:   -28.59159 |   -30.48882 |   -30.48882 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 2.4/0, Q2 2.1/1, Q3 3/1
+      0.8:   -18.94058 |   -19.82449 |   -19.82449 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 3/0, Q2 1.8/1, Q3 4.2/1
+      0.9:   -15.48928 |   -17.63785 |   -17.63785 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 2.4/0, Q2 2.4/1, Q3 4.2/1
+      1.0:   -22.03487 |   -23.76093 |   -23.76093 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 1.2/0, Q2 1.2/0, Q3 4.2/1
+      1.1:   -25.99987 |   -27.50473 |   -27.50473 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 2.1/0, Q2 1.5/1, Q3 1.8/1
+      1.2:   -39.59933 |   -41.63084 |   -41.63084 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 2.1/0, Q2 1.8/1, Q3 2.4/1
+  p101s (simple 101, w 0.10, KW 0.7/1/1.4, tag c20j0s101e10)
+    E 8.61302; E10 8.61302; A 0.106300; share on 0 0.0272; roughness (rms of the second difference of the marginal curve over 0-0.6) 5.47738
+    second differences over 0.1-0.5: -8.05786, +5.73493, -3.24260, -4.73644, +4.38656
+    amplitude posterior: 0: 0.0272, 0.1: 0.9252, 0.2: 0.0100, 0.3: 0.0332, 0.4: 0.0043, 0.5: 0.0000, 0.6: 0.0000, 0.7: 0.0000, 0.8: 0.0001, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+    node: marginal c(a) | profile with prior | profile of the likelihood alone | best nuisance node (by the summand with prior)
+      0.0:    +0.00000 |    +0.00000 |    +0.00000 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 3/0, Q2 1.8/1, Q3 3/2
+      0.1:    +3.52705 |    +3.84147 |    +3.84147 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 4.2/0, Q2 2.4/1, Q3 3/2
+      0.2:    -1.00375 |    -2.33801 |    -2.33801 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 3/0, Q2 1.2/1, Q3 1.2/2
+      0.3:    +0.20037 |    +0.34021 |    +0.34021 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 2.1/1, Q2 2.4/1, Q3 3/2
+      0.4:    -1.83811 |    -2.28203 |    -2.28203 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 3/0, Q2 2.4/1, Q3 3/2
+      0.5:    -8.61302 |    -9.83669 |    -9.00294 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 2.1/0, Q2 1.8/1, Q3 1.8/2
+      0.6:   -11.00137 |   -11.19545 |    -1.47337 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 2.1/0, Q2 1.2/1, Q3 1.5/2
+      0.7:    -7.88963 |    -7.82271 |    -1.16668 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 2.4/0, Q2 1.2/1, Q3 1.8/2
+      0.8:    -5.64572 |    -5.69528 |    -1.19545 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 3/0, Q2 1.2/1, Q3 1.8/2
+      0.9:    -8.58705 |    -8.63575 |    -3.44803 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.2/0, Q2 1.2/1, Q3 1.8/2
+      1.0:   -23.63436 |   -24.53875 |    -9.83434 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 2.1/0, Q2 1.5/1, Q3 1.2/2
+      1.1:   -47.38373 |   -48.75374 |   -24.23156 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.8/0, Q2 1.8/1, Q3 1.5/2
+      1.2:   -67.78187 |   -68.15094 |   -39.64820 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.5/0, Q2 1.2/1, Q3 1.2/1
+  p101b (BE 101, w 0.10, KW 0.7/1/1.4, tag c20j0b101e10)
+    E 9.30281; E10 9.30281; A 0.115985; share on 0 0.0274; roughness (rms of the second difference of the marginal curve over 0-0.6) 6.26752
+    second differences over 0.1-0.5: -8.51477, +7.80558, -6.87110, -2.24739, +3.27380
+    amplitude posterior: 0: 0.0274, 0.1: 0.8769, 0.2: 0.0056, 0.3: 0.0886, 0.4: 0.0014, 0.5: 0.0000, 0.6: 0.0000, 0.7: 0.0000, 0.8: 0.0000, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+    node: marginal c(a) | profile with prior | profile of the likelihood alone | best nuisance node (by the summand with prior)
+      0.0:    +0.00000 |    +0.00000 |    +0.00000 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 3/0, Q2 1.8/1, Q3 3/2
+      0.1:    +3.46582 |    +2.94169 |    +2.94169 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 3/0, Q2 1.2/1, Q3 1.2/2
+      0.2:    -1.58312 |    -3.15896 |    -3.15896 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 1.8/0, Q2 2.1/1, Q3 1.2/2
+      0.3:    +1.17351 |    -0.06901 |    -0.06901 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 4.2/0, Q2 2.4/1, Q3 3/2
+      0.4:    -2.94096 |    -4.45695 |    -4.45695 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 3/0, Q2 1.8/1, Q3 3/2
+      0.5:    -9.30281 |    -9.91925 |    -9.91925 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 3/1, Q2 1.5/1, Q3 2.4/2
+      0.6:   -12.39087 |   -12.60080 |   -10.29227 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.2/0, Q2 1.8/1, Q3 1.5/2
+      0.7:   -15.64367 |   -16.11801 |   -13.22798 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.2/0, Q2 1.8/1, Q3 3/2
+      0.8:   -12.89914 |   -13.67299 |   -13.32414 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.5/0, Q2 1.5/1, Q3 1.5/2
+      0.9:   -11.01954 |   -11.07683 |    -9.88085 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 2.4/0, Q2 1.2/1, Q3 1.2/2
+      1.0:    -8.06395 |    -8.08247 |    -3.56152 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.2/0, Q2 1.2/1, Q3 3/2
+      1.1:   -17.53992 |   -17.33275 |    -8.07000 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.2/0, Q2 1.2/1, Q3 1.2/2
+      1.2:   -34.80492 |   -35.13172 |   -17.69795 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.2/1, Q2 1.8/1, Q3 1.8/2
+  k10s (simple 31, w 0.10, KW 0.25/0.35/0.5/0.7, tag c20j0ske10)
+    E 6.34637; E10 6.34637; A 0.080929; share on 0 0.7144; roughness (rms of the second difference of the marginal curve over 0-0.6) 5.75798
+    second differences over 0.1-0.5: -1.07595, +7.89581, -5.67984, -2.34885, -8.03072
+    amplitude posterior: 0: 0.7144, 0.1: 0.0645, 0.2: 0.0020, 0.3: 0.1644, 0.4: 0.0464, 0.5: 0.0013, 0.6: 0.0000, 0.7: 0.0000, 0.8: 0.0069, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+    node: marginal c(a) | profile with prior | profile of the likelihood alone | best nuisance node (by the summand with prior)
+      0.0:    +0.00000 |    +0.00000 |    +0.00000 | FC 0.1, FF index 0, KW 0.35, WS 0; FPM/SQ index Q1 4.2/1, Q2 1.8/2, Q3 4.2/2
+      0.1:    -2.40429 |    -3.47866 |    -3.47866 | FC 0.1, FF index 0, KW 0.35, WS 0.045; FPM/SQ index Q1 2.1/1, Q2 1.8/2, Q3 2.1/2
+      0.2:    -5.88453 |    -5.72459 |    -5.72459 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 4.2/0, Q2 2.1/1, Q3 1.2/2
+      0.3:    -1.46897 |    -1.72225 |    -1.72225 | FC 0.1, FF index 0, KW 0.35, WS 0; FPM/SQ index Q1 3/1, Q2 1.2/2, Q3 3/2
+      0.4:    -2.73324 |    -3.57298 |    -3.57298 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 2.4/0, Q2 1.8/1, Q3 2.4/2
+      0.5:    -6.34637 |    -5.75349 |    -5.75349 | FC 0.1, FF index 0, KW 0.25, WS 0; FPM/SQ index Q1 1.2/1, Q2 1.2/2, Q3 2.4/2
+      0.6:   -17.99022 |   -18.65195 |    -8.99086 | FC 0.1, FF index 0, KW 0.25, WS 0; FPM/SQ index Q1 1.5/1, Q2 1.2/2, Q3 2.1/2
+      0.7:   -11.66569 |   -11.98819 |    -7.64686 | FC 0.1, FF index 0, KW 0.35, WS 0; FPM/SQ index Q1 2.1/1, Q2 1.8/2, Q3 1.5/2
+      0.8:    -4.63667 |    -6.23719 |    -3.32707 | FC 0.1, FF index 0, KW 0.5, WS 0; FPM/SQ index Q1 2.1/1, Q2 1.8/1, Q3 1.5/2
+      0.9:   -12.64197 |   -13.28751 |    -5.55333 | FC 0.1, FF index 0, KW 0.25, WS 0; FPM/SQ index Q1 1.2/1, Q2 1.5/2, Q3 1.2/2
+      1.0:   -18.26337 |   -16.57736 |   -12.20119 | FC 0.1, FF index 0, KW 0.25, WS 0; FPM/SQ index Q1 1.2/1, Q2 1.2/2, Q3 1.5/2
+      1.1:   -39.05960 |   -39.18929 |   -24.93485 | FC 0.1, FF index 0, KW 0.25, WS 0; FPM/SQ index Q1 1.2/1, Q2 1.2/2, Q3 1.2/2
+      1.2:   -61.53231 |   -61.04851 |   -40.77170 | FC 0.1, FF index 0, KW 0.25, WS 0; FPM/SQ index Q1 1.2/1, Q2 1.5/2, Q3 1.2/2
+  k10b (BE 31, w 0.10, KW 0.25/0.35/0.5/0.7, tag c20j0bke10)
+    E 6.25387; E10 6.25387; A 0.093984; share on 0 0.7185; roughness (rms of the second difference of the marginal curve over 0-0.6) 3.25731
+    second differences over 0.1-0.5: +1.08660, +3.51519, -0.40090, -6.27315, -0.00904
+    amplitude posterior: 0: 0.7185, 0.1: 0.0431, 0.2: 0.0077, 0.3: 0.0457, 0.4: 0.1830, 0.5: 0.0014, 0.6: 0.0000, 0.7: 0.0000, 0.8: 0.0000, 0.9: 0.0005, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+    node: marginal c(a) | profile with prior | profile of the likelihood alone | best nuisance node (by the summand with prior)
+      0.0:    +0.00000 |    +0.00000 |    +0.00000 | FC 0.1, FF index 0, KW 0.35, WS 0; FPM/SQ index Q1 4.2/1, Q2 1.8/2, Q3 4.2/2
+      0.1:    -2.81418 |    -1.97699 |    -1.97699 | FC 0.1, FF index 0, KW 0.35, WS 0; FPM/SQ index Q1 4.2/1, Q2 1.2/2, Q3 2.4/2
+      0.2:    -4.54176 |    -5.23166 |    -5.23166 | FC 0.1, FF index 0, KW 0.35, WS 0; FPM/SQ index Q1 4.2/1, Q2 1.2/2, Q3 2.4/2
+      0.3:    -2.75414 |    -4.75704 |    -4.75704 | FC 0.1, FF index 0, KW 0.5, WS 0; FPM/SQ index Q1 4.2/1, Q2 1.8/1, Q3 1.2/2
+      0.4:    -1.36743 |    -2.98524 |    -2.98524 | FC 0.1, FF index 0, KW 0.25, WS 0; FPM/SQ index Q1 2.4/1, Q2 3/2, Q3 2.4/2
+      0.5:    -6.25387 |    -7.23280 |    -7.23280 | FC 0.1, FF index 0, KW 0.25, WS 0; FPM/SQ index Q1 2.4/1, Q2 1.5/2, Q3 1.8/2
+      0.6:   -11.14934 |   -11.81552 |   -11.81552 | FC 0.1, FF index 0, KW 0.5, WS 0; FPM/SQ index Q1 2.1/1, Q2 1.2/1, Q3 1.2/2
+      0.7:   -14.55418 |   -14.61104 |   -14.07297 | FC 0.1, FF index 0, KW 0.35, WS 0; FPM/SQ index Q1 1.8/1, Q2 1.2/2, Q3 1.5/2
+      0.8:   -10.43954 |   -11.09429 |   -11.09429 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.5/0, Q2 1.8/1, Q3 1.5/2
+      0.9:    -7.19241 |    -8.73656 |    -8.73656 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.2/0, Q2 2.4/1, Q3 1.8/2
+      1.0:   -13.29904 |   -13.81935 |   -10.99993 | FC 0.1, FF index 0, KW 0.25, WS 0; FPM/SQ index Q1 2.4/1, Q2 1.2/2, Q3 1.5/2
+      1.1:   -21.22781 |   -21.94893 |   -14.90654 | FC 0.1, FF index 0, KW 0.25, WS 0; FPM/SQ index Q1 1.5/1, Q2 1.8/2, Q3 1.8/2
+      1.2:   -29.90710 |   -29.92348 |   -21.97907 | FC 0.1, FF index 0, KW 0.25, WS 0; FPM/SQ index Q1 1.8/1, Q2 1.2/2, Q3 1.8/2
+  p30s = R4 (simple 101, w 0.30, KW 0.7/1/1.4, tag c20j0s101)
+    E 33.11010; E10 33.10985; A 0.000837; share on 0 0.9919; roughness (rms of the second difference of the marginal curve over 0-0.6) 6.68499
+    second differences over 0.1-0.5: -0.71953, +6.64921, -7.73703, -10.61464, -2.48663
+    amplitude posterior: 0: 0.9919, 0.1: 0.0080, 0.2: 0.0000, 0.3: 0.0001, 0.4: 0.0000, 0.5: 0.0000, 0.6: 0.0000, 0.7: 0.0000, 0.8: 0.0000, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+    node: marginal c(a) | profile with prior | profile of the likelihood alone | best nuisance node (by the summand with prior)
+      0.0:    +0.00000 |    +0.00000 |    +0.00000 | FC 0.1, FF index 0, KW 0.7, WS 0.1; FPM/SQ index Q1 1.2/0, Q2 1.5/0, Q3 4.2/1
+      0.1:    -4.81818 |    -3.66568 |    -3.66568 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 6/0, Q2 3/1, Q3 6/1
+      0.2:   -10.35590 |    -9.44652 |    -9.44652 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 3/0, Q3 6/1
+      0.3:    -9.24440 |    -8.57623 |    -8.57623 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 2.4/0, Q3 6/1
+      0.4:   -15.86993 |   -14.23419 |   -14.23419 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 4.2/1, Q3 6/1
+      0.5:   -33.11010 |   -32.00367 |   -32.00367 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 3/0, Q3 6/1
+      0.6:   -52.83690 |   -52.10540 |   -52.10540 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 3/0, Q3 6/1
+      0.7:   -47.02361 |   -46.52311 |   -46.52311 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 3/0, Q2 3/0, Q3 6/1
+      0.8:   -42.59148 |   -41.55512 |   -41.55512 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 2.1/0, Q3 6/1
+      0.9:   -37.22408 |   -35.84927 |   -35.84927 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 3/0, Q3 6/1
+      1.0:   -43.75373 |   -42.65855 |   -42.65855 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 1.8/0, Q3 6/1
+      1.1:   -71.01672 |   -69.87802 |   -69.87802 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 2.4/0, Q3 6/1
+      1.2:  -108.12346 |  -108.48136 |  -108.48136 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 1.8/0, Q2 2.1/1, Q3 4.2/1
+  p30b = R5 (BE 101, w 0.30, KW 0.7/1/1.4, tag c20j0b101)
+    E 20.85923; E10 20.85898; A 0.000593; share on 0 0.9957; roughness (rms of the second difference of the marginal curve over 0-0.6) 7.03962
+    second differences over 0.1-0.5: +3.31697, +3.21420, -8.66941, +2.13371, -12.11349
+    amplitude posterior: 0: 0.9957, 0.1: 0.0033, 0.2: 0.0003, 0.3: 0.0007, 0.4: 0.0000, 0.5: 0.0000, 0.6: 0.0000, 0.7: 0.0000, 0.8: 0.0000, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+    node: marginal c(a) | profile with prior | profile of the likelihood alone | best nuisance node (by the summand with prior)
+      0.0:    +0.00000 |    +0.00000 |    +0.00000 | FC 0.1, FF index 0, KW 0.7, WS 0.1; FPM/SQ index Q1 1.2/0, Q2 1.5/0, Q3 4.2/1
+      0.1:    -5.71292 |    -4.25723 |    -4.25723 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 6/0, Q2 2.4/0, Q3 6/1
+      0.2:    -8.10887 |    -7.17684 |    -7.17684 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 2.4/0, Q3 6/1
+      0.3:    -7.29062 |    -5.94062 |    -5.94062 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 6/0, Q2 2.4/1, Q3 6/1
+      0.4:   -15.14178 |   -14.00287 |   -14.00287 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 2.4/1, Q3 6/1
+      0.5:   -20.85923 |   -19.47688 |   -19.47688 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 2.4/1, Q3 6/1
+      0.6:   -38.69018 |   -37.96491 |   -37.96491 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 2.4/0, Q3 6/1
+      0.7:   -48.13632 |   -46.94530 |   -46.94530 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 2.4/0, Q3 6/1
+      0.8:   -45.52421 |   -44.82935 |   -44.82935 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 2.4/0, Q3 6/1
+      0.9:   -38.77346 |   -38.11590 |   -38.11590 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 2.4/0, Q3 6/1
+      1.0:   -38.10575 |   -37.06618 |   -37.06618 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 3/0, Q3 6/1
+      1.1:   -45.75813 |   -45.10603 |   -45.10603 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 2.1/0, Q3 4.2/1
+      1.2:   -62.41187 |   -61.85129 |   -61.85129 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 2.1/0, Q3 6/1
+  k30s = R8 (simple 31, w 0.30, KW 0.25/0.35/0.5/0.7, tag c20j0sk)
+    E 32.79568; E10 29.47089; A 0.000646; share on 0 0.9960; roughness (rms of the second difference of the marginal curve over 0-0.6) 4.75402
+    second differences over 0.1-0.5: +7.04799, -6.13355, -2.99404, -3.99341, -0.89294
+    amplitude posterior: 0: 0.9960, 0.1: 0.0015, 0.2: 0.0025, 0.3: 0.0000, 0.4: 0.0000, 0.5: 0.0000, 0.6: 0.0000, 0.7: 0.0000, 0.8: 0.0000, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+    node: marginal c(a) | profile with prior | profile of the likelihood alone | best nuisance node (by the summand with prior)
+      0.0:    +0.00000 |    +0.00000 |    +0.00000 | FC 0.2, FF index 0, KW 0.5, WS 0.045; FPM/SQ index Q1 3/0, Q2 1.8/0, Q3 6/0
+      0.1:    -6.52111 |    -7.01211 |    -7.01211 | FC 0.2, FF index 0, KW 0.5, WS 0.045; FPM/SQ index Q1 3/0, Q2 2.1/0, Q3 6/0
+      0.2:    -5.99422 |    -4.54011 |    -4.54011 | FC 0.2, FF index 0, KW 0.35, WS 0; FPM/SQ index Q1 4.2/0, Q2 4.2/0, Q3 6/1
+      0.3:   -11.60088 |   -10.62666 |   -10.62666 | FC 0.2, FF index 0, KW 0.35, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 2.1/1, Q3 4.2/1
+      0.4:   -20.20157 |   -19.21719 |   -18.68451 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 1.8/1, Q3 6/1
+      0.5:   -32.79568 |   -32.84706 |   -32.31438 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 1.5/1, Q3 6/1
+      0.6:   -46.28272 |   -45.02536 |   -44.49268 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 3/0, Q2 2.1/0, Q3 6/1
+      0.7:   -46.57993 |   -45.28647 |   -44.75379 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 2.4/0, Q3 6/1
+      0.8:   -37.68715 |   -36.22133 |   -35.68865 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 2.1/1, Q3 6/1
+      0.9:   -38.21353 |   -37.46504 |   -36.93236 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 3/0, Q2 1.5/0, Q3 6/1
+      1.0:   -55.11721 |   -55.05386 |   -54.52118 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 3/0, Q2 1.8/0, Q3 6/0
+      1.1:   -75.26731 |   -74.67348 |   -74.14080 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 1.2/0, Q3 4.2/1
+      1.2:  -107.19341 |  -107.26557 |  -106.73289 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 2.4/0, Q2 1.8/0, Q3 4.2/1
+  roughness per run: w30s = R0 7.53893, w30b = R2 7.51018, w10s = R6 4.48529, w10b = R7 4.83661, w00s 6.19416, w05s 4.41461, w15s 3.40472, w20s 5.35914, w00b 7.82051, w05b 5.35019, w15b 4.87526, w20b 6.15469, p101s 5.47738, p101b 6.26752, k10s 5.75798, k10b 3.25731, p30s = R4 6.68499, p30b = R5 7.03962, k30s = R8 4.75402
+
+(b) THE TWO MODEL POPULATIONS COMBINED (probabilities averaged before the logarithm)
+  w 0.30 simple: w30s = R0 with p30s = R4; (row, stratum, bin) entries 958464: skipped in one population only 0, in both 0 (all skipped in the average)
+    COMBINED: E 31.05175; E10 31.05171; A 0.000270; share on 0 0.9983; roughness 5.26120
+    w30s = R0 alone: E 29.46559; E10 29.46559; A 0.001727; share on 0 0.9913; roughness 7.53893
+    p30s = R4 alone: E 33.11010; E10 33.10985; A 0.000837; share on 0 0.9919; roughness 6.68499
+    combined, in full:
+      E 31.05175; E10 31.05171; A 0.000270; share on 0 0.9983; roughness (rms of the second difference of the marginal curve over 0-0.6) 5.26120
+      second differences over 0.1-0.5: +7.14132, -2.19683, -5.27033, -6.84257, -2.82473
+      amplitude posterior: 0: 0.9983, 0.1: 0.0008, 0.2: 0.0008, 0.3: 0.0001, 0.4: 0.0000, 0.5: 0.0000, 0.6: 0.0000, 0.7: 0.0000, 0.8: 0.0000, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+      node: marginal c(a) | profile with prior | profile of the likelihood alone | best nuisance node (by the summand with prior)
+        0.0:    +0.00000 |    +0.00000 |    +0.00000 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 6/0, Q2 4.2/0, Q3 6/1
+        0.1:    -7.12867 |    -5.60203 |    -5.60203 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 6/0, Q2 3/1, Q3 6/1
+        0.2:    -7.11601 |    -5.56502 |    -5.56502 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 6/0, Q2 3/0, Q3 6/1
+        0.3:    -9.30018 |    -8.10686 |    -8.10686 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 3/1, Q3 6/1
+        0.4:   -16.75468 |   -15.62113 |   -15.62113 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 4.2/1, Q3 6/1
+        0.5:   -31.05175 |   -30.32591 |   -30.32591 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 4.2/0, Q3 6/1
+        0.6:   -48.17356 |   -47.47850 |   -47.47850 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 3/0, Q3 6/1
+        0.7:   -45.06074 |   -43.45760 |   -43.45760 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 3/0, Q2 2.4/0, Q3 6/1
+        0.8:   -38.27179 |   -36.84633 |   -36.84633 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 2.1/1, Q3 6/1
+        0.9:   -36.33743 |   -34.58156 |   -34.58156 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 3/0, Q3 6/1
+        1.0:   -48.26701 |   -47.27024 |   -47.27024 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 1.8/0, Q3 6/1
+        1.1:   -71.34310 |   -70.50341 |   -70.50341 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 1.2/0, Q3 6/1
+        1.2:  -105.77218 |  -105.66571 |  -105.66571 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 1.5/0, Q2 1.8/0, Q3 4.2/1
+b-self-w30s PASS: w30s = R0 averaged with itself returns its own read (E, E10, A, amplitude posterior, curve, profile): largest |difference| 0.00e+00 (bar 1e-12; exact)
+  w 0.30 BE: w30b = R2 with p30b = R5; (row, stratum, bin) entries 958464: skipped in one population only 0, in both 0 (all skipped in the average)
+    COMBINED: E 19.81765; E10 19.81761; A 0.000798; share on 0 0.9958; roughness 7.38431
+    w30b = R2 alone: E 18.96602; E10 18.96601; A 0.001777; share on 0 0.9914; roughness 7.51018
+    p30b = R5 alone: E 20.85923; E10 20.85898; A 0.000593; share on 0 0.9957; roughness 7.03962
+    combined, in full:
+      E 19.81765; E10 19.81761; A 0.000798; share on 0 0.9958; roughness (rms of the second difference of the marginal curve over 0-0.6) 7.38431
+      second differences over 0.1-0.5: +5.36957, +1.54802, -9.06925, +3.50064, -12.12048
+      amplitude posterior: 0: 0.9958, 0.1: 0.0019, 0.2: 0.0008, 0.3: 0.0015, 0.4: 0.0000, 0.5: 0.0000, 0.6: 0.0000, 0.7: 0.0000, 0.8: 0.0000, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+      node: marginal c(a) | profile with prior | profile of the likelihood alone | best nuisance node (by the summand with prior)
+        0.0:    +0.00000 |    +0.00000 |    +0.00000 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 6/0, Q2 4.2/0, Q3 6/1
+        0.1:    -6.26043 |    -4.95521 |    -4.95521 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 6/0, Q2 3/1, Q3 6/1
+        0.2:    -7.15128 |    -5.48223 |    -5.48223 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 3/1, Q3 6/1
+        0.3:    -6.49412 |    -4.72300 |    -4.72300 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 6/0, Q2 3/1, Q3 6/1
+        0.4:   -14.90621 |   -13.42360 |   -13.42360 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 2.4/1, Q3 6/1
+        0.5:   -19.81765 |   -17.77664 |   -17.77664 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 3/1, Q3 6/1
+        0.6:   -36.84957 |   -35.80399 |   -35.80399 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 2.4/1, Q3 6/1
+        0.7:   -49.62723 |   -48.27401 |   -48.27401 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 2.4/1, Q3 6/1
+        0.8:   -43.11759 |   -42.30818 |   -42.30818 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 3/0, Q2 4.2/0, Q3 6/1
+        0.9:   -37.26406 |   -36.77255 |   -36.77255 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 2.4/0, Q3 6/1
+        1.0:   -36.88444 |   -34.81260 |   -34.81260 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 3/0, Q3 6/1
+        1.1:   -44.95710 |   -43.75462 |   -43.75462 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 2.4/0, Q3 4.2/1
+        1.2:   -64.33927 |   -63.10384 |   -63.10384 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 4.2/0, Q2 2.4/0, Q3 6/1
+b-self-w30b PASS: w30b = R2 averaged with itself returns its own read (E, E10, A, amplitude posterior, curve, profile): largest |difference| 0.00e+00 (bar 1e-12; exact)
+  w 0.10 simple: w10s = R6 with p101s; (row, stratum, bin) entries 958464: skipped in one population only 0, in both 0 (all skipped in the average)
+    COMBINED: E 7.84565; E10 7.84565; A 0.138055; share on 0 0.4706; roughness 3.05868
+    w10s = R6 alone: E 5.93781; E10 5.93781; A 0.266376; share on 0 0.2101; roughness 4.48529
+    p101s alone: E 8.61302; E10 8.61302; A 0.106300; share on 0 0.0272; roughness 5.47738
+    combined, in full:
+      E 7.84565; E10 7.84565; A 0.138055; share on 0 0.4706; roughness (rms of the second difference of the marginal curve over 0-0.6) 3.05868
+      second differences over 0.1-0.5: -0.12743, +3.49604, -3.37946, -4.79392, -0.36980
+      amplitude posterior: 0: 0.4706, 0.1: 0.1343, 0.2: 0.0337, 0.3: 0.2793, 0.4: 0.0788, 0.5: 0.0002, 0.6: 0.0000, 0.7: 0.0000, 0.8: 0.0030, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+      node: marginal c(a) | profile with prior | profile of the likelihood alone | best nuisance node (by the summand with prior)
+        0.0:    +0.00000 |    +0.00000 |    +0.00000 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 3/0, Q2 1.8/1, Q3 3/2
+        0.1:    -1.25424 |    -2.83363 |    -2.83363 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 2.1/0, Q2 2.1/1, Q3 1.5/2
+        0.2:    -2.63591 |    -2.82670 |    -2.82670 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 4.2/0, Q2 2.1/1, Q3 3/2
+        0.3:    -0.52155 |    -1.56948 |    -1.56948 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 3/0, Q2 2.4/1, Q3 3/2
+        0.4:    -1.78664 |    -2.82154 |    -2.82154 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 3/0, Q2 1.8/1, Q3 2.4/2
+        0.5:    -7.84565 |    -8.35348 |    -6.76421 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.2/1, Q2 1.8/1, Q3 1.8/2
+        0.6:   -14.27446 |   -14.35486 |    -3.77644 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.5/0, Q2 1.2/1, Q3 1.5/2
+        0.7:    -9.34890 |    -9.64035 |    -2.73252 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 2.4/0, Q2 1.8/1, Q3 1.8/2
+        0.8:    -5.04646 |    -5.93309 |    -1.22940 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 2.4/0, Q2 1.5/1, Q3 1.8/2
+        0.9:   -11.07294 |   -11.84258 |    -3.02181 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.2/0, Q2 1.2/1, Q3 1.2/2
+        1.0:   -23.03004 |   -23.67008 |   -10.97591 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.2/0, Q2 1.2/1, Q3 1.5/2
+        1.1:   -43.94596 |   -44.92178 |   -23.24763 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.2/0, Q2 1.8/1, Q3 1.5/2
+        1.2:   -67.48746 |   -67.12490 |   -39.42631 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.5/0, Q2 1.2/1, Q3 1.2/1
+b-self-w10s PASS: w10s = R6 averaged with itself returns its own read (E, E10, A, amplitude posterior, curve, profile): largest |difference| 0.00e+00 (bar 1e-12; exact)
+  w 0.10 BE: w10b = R7 with p101b; (row, stratum, bin) entries 958464: skipped in one population only 0, in both 0 (all skipped in the average)
+    COMBINED: E 7.84250; E10 7.84250; A 0.146415; share on 0 0.5000; roughness 3.60126
+    w10b = R7 alone: E 4.73136; E10 4.73136; A 0.299985; share on 0 0.2052; roughness 4.83661
+    p101b alone: E 9.30281; E10 9.30281; A 0.115985; share on 0 0.0274; roughness 6.26752
+    combined, in full:
+      E 7.84250; E10 7.84250; A 0.146415; share on 0 0.5000; roughness (rms of the second difference of the marginal curve over 0-0.6) 3.60126
+      second differences over 0.1-0.5: +0.78527, +4.34867, -4.20995, -5.02594, +1.52776
+      amplitude posterior: 0: 0.5000, 0.1: 0.0602, 0.2: 0.0159, 0.3: 0.3249, 0.4: 0.0986, 0.5: 0.0002, 0.6: 0.0000, 0.7: 0.0000, 0.8: 0.0000, 0.9: 0.0002, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+      node: marginal c(a) | profile with prior | profile of the likelihood alone | best nuisance node (by the summand with prior)
+        0.0:    +0.00000 |    +0.00000 |    +0.00000 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 3/0, Q2 1.8/1, Q3 3/2
+        0.1:    -2.11675 |    -3.25473 |    -3.25473 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 3/0, Q2 1.2/1, Q3 1.2/2
+        0.2:    -3.44823 |    -4.57172 |    -4.57172 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 4.2/0, Q2 2.4/1, Q3 2.4/2
+        0.3:    -0.43104 |    -2.29183 |    -2.29183 | FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 2.4/0, Q2 1.2/1, Q3 1.2/2
+        0.4:    -1.62380 |    -2.78496 |    -2.78496 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 2.4/0, Q2 3/1, Q3 2.4/2
+        0.5:    -7.84250 |    -8.56878 |    -8.56878 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 2.4/0, Q2 1.5/1, Q3 1.8/2
+        0.6:   -12.53345 |   -13.79974 |   -10.13809 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.8/0, Q2 1.5/1, Q3 2.4/2
+        0.7:   -16.11383 |   -17.47709 |   -11.83040 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.8/0, Q2 1.5/1, Q3 2.4/2
+        0.8:   -10.43305 |   -10.16739 |   -10.16739 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.5/0, Q2 1.8/1, Q3 1.5/2
+        0.9:    -7.72921 |    -8.92560 |    -8.63878 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 2.4/0, Q2 1.2/1, Q3 1.2/2
+        1.0:   -11.28975 |   -12.30209 |    -5.26589 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.2/0, Q2 1.2/1, Q3 2.4/2
+        1.1:   -18.29062 |   -18.43680 |   -10.18769 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.2/0, Q2 1.8/1, Q3 1.8/2
+        1.2:   -33.51320 |   -33.38933 |   -17.80477 | FC 0.1, FF index 0, KW 0.7, WS 0; FPM/SQ index Q1 1.8/0, Q2 1.8/1, Q3 1.8/2
+b-self-w10b PASS: w10b = R7 averaged with itself returns its own read (E, E10, A, amplitude posterior, curve, profile): largest |difference| 0.00e+00 (bar 1e-12; exact)
+
+(c) PER SEPARATION BIN AND WEIGHT: lnZ_b of each bin alone (every nuisance and the amplitude marginalized), population 31, relative to the largest in each row
+c-abs-R0 PASS: R0: lnZ_b here -28470.11972, -8620.71954, -4010.20972, -674.82578; data/stage4qg_read2.txt -28470.11972, -8620.71954, -4010.20972, -674.82578
+c-abs-R2 PASS: R2: lnZ_b here -28469.73729, -8620.68779, -4009.97291, -674.74821; data/stage4qg_read2.txt -28469.73729, -8620.68779, -4009.97291, -674.74821
+c-abs-R6 PASS: R6: lnZ_b here -28448.43697, -8621.83543, -4000.39774, -670.66992; data/stage4qg_read2.txt -28448.43697, -8621.83543, -4000.39774, -670.66992
+c-abs-R7 PASS: R7: lnZ_b here -28448.76121, -8621.67243, -3999.99227, -670.56254; data/stage4qg_read2.txt -28448.76121, -8621.67243, -3999.99227, -670.56254
+c-diff-R6-R0 PASS: R6 minus R0 per bin here +21.68275, -1.11589, +9.81199, +4.15587; data/stage4qg_read2.txt +21.68275, -1.11589, +9.81199, +4.15587
+c-diff-R7-R2 PASS: R7 minus R2 per bin here +20.97608, -0.98464, +9.98065, +4.18567; data/stage4qg_read2.txt +20.97608, -0.98464, +9.98065, +4.18567
+  [simple] weights read: 0.00 (w00s), 0.05 (w05s), 0.10 (w10s), 0.15 (w15s), 0.20 (w20s), 0.30 (w30s); pending: none
+    bin kAU   | w 0.00 | w 0.05 | w 0.10 | w 0.15 | w 0.20 | w 0.30 | preferred
+    0.2-2     | -171.92123 | -78.39307 | -22.28998 |  +0.00000 |  -2.98582 | -43.97273 | 0.15 (largest lnZ_b -28427.24560)
+    2-6       | -46.41971 | -22.80809 |  -7.18277 |  -0.27794 |  +0.00000 |  -6.06688 | 0.20 (largest lnZ_b -8615.75127)
+    6-20      |  -9.65107 |  -3.90534 |  -0.59541 |  +0.00000 |  -2.00507 | -10.40739 | 0.15 (largest lnZ_b -4000.90094)
+    20-50     |  +0.00000 |  -0.09575 |  -0.42950 |  -1.16148 |  -2.15072 |  -4.58537 | 0.00 (largest lnZ_b -671.33903)
+    all bins  | -230.91573 | -102.84551 | -27.79160 |  +0.00000 |  -9.31497 | -116.54489 | 0.15 (largest lnZ_b -41753.46716)
+  [BE] weights read: 0.00 (w00b), 0.05 (w05b), 0.10 (w10b), 0.15 (w15b), 0.20 (w20b), 0.30 (w30b); pending: none
+    bin kAU   | w 0.00 | w 0.05 | w 0.10 | w 0.15 | w 0.20 | w 0.30 | preferred
+    0.2-2     | -173.37118 | -78.60327 | -21.98266 |  +0.00000 |  -3.79355 | -42.95874 | 0.15 (largest lnZ_b -28427.87716)
+    2-6       | -46.70951 | -23.10177 |  -7.36864 |  -0.30935 |  +0.00000 |  -6.38400 | 0.20 (largest lnZ_b -8615.40240)
+    6-20      |  -9.93964 |  -4.23689 |  -0.73994 |  +0.00000 |  -2.00248 | -10.72059 | 0.15 (largest lnZ_b -4000.35094)
+    20-50     |  +0.00000 |  -0.07068 |  -0.45672 |  -1.14553 |  -2.17087 |  -4.64239 | 0.00 (largest lnZ_b -671.20443)
+    all bins  | -231.61426 | -103.81985 | -28.86422 |  +0.00000 |  -9.89332 | -117.64080 | 0.15 (largest lnZ_b -41752.37134)
+
+(d) BIN 6-20 kAU: lnL(a) - lnL(0) per cell, Q1-Q3 summed, nuisances at the best node of amplitude 0 of (a)
+  scaled-speed bin edges (VE of calcs/dr4_t3_loader.py, 20 bins; speeds clipped to 0.021-5.9): 0.0200, 0.0266, 0.0354, 0.0471, 0.0626, 0.0832, 0.1107, 0.1472, 0.1958, 0.2605, 0.3464, 0.4607, 0.6128, 0.8150, 1.0840, 1.4417, 1.9175, 2.5503, 3.3919, 4.5112, 6.0000
+  angle groups (GE, degrees, 6 groups): 0-15, 15-30, 30-45, 45-60, 60-75, 75-90
+  [simple w 0.10] w10s = R6: node of amplitude 0: FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 3/0, Q2 1.8/1, Q3 1.8/2
+d-sum-w10s-0.3 PASS: w10s = R6: the cells sum to -6.333347; the per-bin tables give -6.333347; |difference| 3.45e-13 (bar 1e-09)
+d-sum-w10s-0.5 PASS: w10s = R6: the cells sum to -15.775485; the per-bin tables give -15.775485; |difference| 8.53e-14 (bar 1e-09)
+    observed counts (Q1-Q3), per angle group over the 20 velocity bins (total 997):
+      0-15:    0    0    1    0    3    1    4    6   11   23   33   35   39   26    8    3    0    1    0    0
+      15-30:    1    0    1    1    2    2    4    7    4   13   21   28   27   28    8    4    1    1    0    0
+      30-45:    0    0    0    0    1    3    7    4    7    5   17   32   35   26   12    4    0    0    0    0
+      45-60:    1    0    0    0    1    0    3    4   11   16   22   26   40   28    7    0    1    0    0    0
+      60-75:    1    0    0    1    3    3    5    4    5   22   17   32   25   29   10    3    0    0    0    0
+      75-90:    1    0    0    0    6    3    5   11   12   15   23   28   25   30   14    4    0    0    0    0
+    lnL(0.3) - lnL(0) per cell, per angle group over the velocity bins (total -6.33335):
+      0-15: +0.000 +0.000 -0.314 +0.000 -0.201 -0.132 -0.799 -0.023 +0.355 -2.935 +0.432 -1.157 -2.850 +2.299 +2.099 +1.065 +0.000 -0.178 +0.000 +0.000  (group sum -2.3393)
+      15-30: -0.314 +0.000 -0.491 -0.058 -0.186 +0.207 -0.791 -0.159 -0.473 -1.006 -0.819 -0.309 -1.245 +1.120 +1.696 +2.215 -0.590 +0.512 +0.000 +0.000  (group sum -0.6913)
+      30-45: +0.000 +0.000 +0.000 +0.000 -0.040 +0.068 -1.344 +0.489 -0.228 -0.131 -0.673 -3.406 -1.980 +1.240 +3.065 +1.726 +0.000 +0.000 +0.000 +0.000  (group sum -1.2124)
+      45-60: -0.476 +0.000 +0.000 +0.000 -0.412 +0.000 +0.129 -0.287 -0.256 -0.829 -0.182 +0.263 -0.121 +0.548 +1.726 +0.000 +0.142 +0.000 +0.000 +0.000  (group sum +0.2468)
+      60-75: +0.269 +0.000 +0.000 -0.140 +0.111 +0.222 +0.146 +0.178 +0.323 -0.718 -0.874 -1.432 -0.581 +0.905 +1.185 +1.338 +0.000 +0.000 +0.000 +0.000  (group sum +0.9324)
+      75-90: +0.169 +0.000 +0.000 +0.000 -1.918 +0.592 -0.117 -1.861 -0.421 -0.246 +0.003 -1.308 -0.878 +0.014 +1.712 +0.990 +0.000 +0.000 +0.000 +0.000  (group sum -3.2696)
+      velocity-bin sums: -0.352 +0.000 -0.804 -0.198 -2.645 +0.957 -2.775 -1.662 -0.700 -5.865 -2.113 -7.349 -7.654 +6.126 +11.484 +7.334 -0.448 +0.334 +0.000 +0.000
+      largest positive: v 1.0840-1.4417, angle 30-45: +3.06530 (count 12); v 0.8150-1.0840, angle 0-15: +2.29877 (count 26); v 1.4417-1.9175, angle 15-30: +2.21493 (count 4)
+      largest negative: v 0.4607-0.6128, angle 30-45: -3.40557 (count 32); v 0.2605-0.3464, angle 0-15: -2.93469 (count 23); v 0.6128-0.8150, angle 0-15: -2.85050 (count 39)
+    lnL(0.5) - lnL(0) per cell, per angle group over the velocity bins (total -15.77549):
+      0-15: +0.000 +0.000 +0.020 +0.000 -0.980 -0.276 -1.006 -0.966 -0.481 -3.565 -2.184 -3.375 +3.479 +7.720 +3.968 +1.574 +0.000 -0.155 +0.000 +0.000  (group sum +3.7751)
+      15-30: -0.289 +0.000 -0.376 -0.075 +0.033 -0.146 -0.691 -0.472 -1.021 -0.395 -1.812 -1.261 -0.597 +6.021 +3.190 +1.883 -0.246 +0.545 +0.000 +0.000  (group sum +4.2912)
+      30-45: +0.000 +0.000 +0.000 +0.000 +0.134 +0.029 -0.700 -0.168 -0.890 -0.383 -2.044 -0.859 +0.089 +4.360 +4.766 +1.658 +0.000 +0.000 +0.000 +0.000  (group sum +5.9922)
+      45-60: -0.337 +0.000 +0.000 +0.000 -0.060 +0.000 -0.019 -0.632 -1.848 -2.783 -2.638 -3.854 -0.466 +2.645 +2.975 +0.000 +0.027 +0.000 +0.000 +0.000  (group sum -6.9907)
+      60-75: +0.014 +0.000 +0.000 +0.139 -0.270 -0.339 -1.361 -0.308 -0.548 -2.794 -2.201 -4.901 -2.625 +2.662 +2.806 +0.865 +0.000 +0.000 +0.000 +0.000  (group sum -8.8600)
+      75-90: +0.113 +0.000 +0.000 +0.000 -1.320 +0.028 -0.911 -2.694 -3.117 -3.399 -5.088 -4.033 -1.943 +3.490 +3.717 +1.173 +0.000 +0.000 +0.000 +0.000  (group sum -13.9834)
+      velocity-bin sums: -0.499 +0.000 -0.356 +0.064 -2.463 -0.703 -4.687 -5.241 -7.904 -13.318 -15.967 -18.284 -2.063 +26.899 +21.422 +7.154 -0.219 +0.390 +0.000 +0.000
+      largest positive: v 0.8150-1.0840, angle 0-15: +7.72036 (count 26); v 0.8150-1.0840, angle 15-30: +6.02133 (count 28); v 1.0840-1.4417, angle 30-45: +4.76584 (count 12)
+      largest negative: v 0.3464-0.4607, angle 75-90: -5.08834 (count 23); v 0.4607-0.6128, angle 60-75: -4.90130 (count 32); v 0.4607-0.6128, angle 75-90: -4.03293 (count 28)
+  [simple w 0.30] w30s = R0: node of amplitude 0: FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 6/0, Q2 4.2/0, Q3 6/1
+d-sum-w30s-0.3 PASS: w30s = R0: the cells sum to -8.879144; the per-bin tables give -8.879144; |difference| 2.81e-13 (bar 1e-09)
+d-sum-w30s-0.5 PASS: w30s = R0: the cells sum to -25.584821; the per-bin tables give -25.584821; |difference| 6.04e-14 (bar 1e-09)
+    observed counts (Q1-Q3), per angle group over the 20 velocity bins (total 997):
+      0-15:    0    0    1    0    3    1    4    6   11   23   33   35   39   26    8    3    0    1    0    0
+      15-30:    1    0    1    1    2    2    4    7    4   13   21   28   27   28    8    4    1    1    0    0
+      30-45:    0    0    0    0    1    3    7    4    7    5   17   32   35   26   12    4    0    0    0    0
+      45-60:    1    0    0    0    1    0    3    4   11   16   22   26   40   28    7    0    1    0    0    0
+      60-75:    1    0    0    1    3    3    5    4    5   22   17   32   25   29   10    3    0    0    0    0
+      75-90:    1    0    0    0    6    3    5   11   12   15   23   28   25   30   14    4    0    0    0    0
+    lnL(0.3) - lnL(0) per cell, per angle group over the velocity bins (total -8.87914):
+      0-15: +0.000 +0.000 +0.416 +0.000 -0.516 +0.174 +0.999 -0.117 +1.090 +0.280 +1.732 -2.740 -3.690 +1.256 +1.333 +0.715 +0.000 -0.261 +0.000 +0.000  (group sum +0.6719)
+      15-30: +0.379 +0.000 -0.171 -0.471 -0.077 +0.045 -0.834 +0.115 -0.232 +1.660 +0.033 -1.067 -1.552 +1.369 +1.053 +1.154 +0.309 -1.322 +0.000 +0.000  (group sum +0.3924)
+      30-45: +0.000 +0.000 +0.000 +0.000 -0.089 -0.015 -1.563 +0.540 -0.434 -0.632 -0.318 -1.027 -2.666 -1.025 +2.378 +0.840 +0.000 +0.000 +0.000 +0.000  (group sum -4.0106)
+      45-60: -0.673 +0.000 +0.000 +0.000 -0.367 +0.000 +0.264 +0.398 +0.115 -1.284 -1.455 -1.415 -0.186 -0.220 +0.835 +0.000 -0.373 +0.000 +0.000 +0.000  (group sum -4.3613)
+      60-75: -0.440 +0.000 +0.000 +0.457 +0.045 +0.005 -0.210 -0.416 -0.096 -0.770 -0.609 -1.091 +0.195 +1.089 +0.631 +0.101 +0.000 +0.000 +0.000 +0.000  (group sum -1.1096)
+      75-90: +0.346 +0.000 +0.000 +0.000 -0.837 +0.520 +0.297 -0.973 +0.629 -0.049 +1.347 -0.796 -0.680 -1.243 +0.772 +0.205 +0.000 +0.000 +0.000 +0.000  (group sum -0.4619)
+      velocity-bin sums: -0.388 +0.000 +0.245 -0.013 -1.842 +0.729 -1.048 -0.452 +1.072 -0.794 +0.729 -8.136 -8.578 +1.227 +7.001 +3.016 -0.065 -1.582 +0.000 +0.000
+      largest positive: v 1.0840-1.4417, angle 30-45: +2.37811 (count 12); v 0.3464-0.4607, angle 0-15: +1.73158 (count 33); v 0.2605-0.3464, angle 15-30: +1.65973 (count 13)
+      largest negative: v 0.6128-0.8150, angle 0-15: -3.69000 (count 39); v 0.4607-0.6128, angle 0-15: -2.73962 (count 35); v 0.6128-0.8150, angle 30-45: -2.66568 (count 35)
+    lnL(0.5) - lnL(0) per cell, per angle group over the velocity bins (total -25.58482):
+      0-15: +0.000 +0.000 +0.204 +0.000 -0.006 -0.010 +0.810 +0.048 -0.736 -2.586 -1.682 -1.562 +0.551 +5.246 +2.566 +1.355 +0.000 +0.214 +0.000 +0.000  (group sum +4.4124)
+      15-30: +0.123 +0.000 -0.242 +0.055 +0.007 -0.308 -0.129 -0.701 -0.398 +0.713 -1.469 +0.469 -0.123 +4.830 +1.831 +1.287 -0.163 -1.301 +0.000 +0.000  (group sum +4.4823)
+      30-45: +0.000 +0.000 +0.000 +0.000 -0.175 +0.619 -1.642 -0.457 -1.506 -1.084 -1.924 -1.563 +0.157 +1.707 +3.772 +1.336 +0.000 +0.000 +0.000 +0.000  (group sum -0.7597)
+      45-60: -1.099 +0.000 +0.000 +0.000 -0.183 +0.000 +0.594 +0.093 -1.973 -3.033 -2.996 -4.669 -0.551 +0.869 +1.675 +0.000 -0.123 +0.000 +0.000 +0.000  (group sum -11.3975)
+      60-75: -0.296 +0.000 +0.000 +0.152 +0.149 -0.650 -0.049 -0.391 -0.566 -2.696 -2.664 -5.131 -3.219 +2.168 +2.575 +0.124 +0.000 +0.000 +0.000 +0.000  (group sum -10.4927)
+      75-90: -0.103 +0.000 +0.000 +0.000 -1.241 +0.184 +0.333 -1.871 -0.513 -1.489 -2.432 -4.256 -0.930 -2.289 +1.980 +0.797 +0.000 +0.000 +0.000 +0.000  (group sum -11.8295)
+      velocity-bin sums: -1.375 +0.000 -0.038 +0.207 -1.449 -0.164 -0.083 -3.278 -5.692 -10.173 -13.167 -16.711 -4.116 +12.532 +14.398 +4.899 -0.286 -1.087 +0.000 +0.000
+      largest positive: v 0.8150-1.0840, angle 0-15: +5.24631 (count 26); v 0.8150-1.0840, angle 15-30: +4.83039 (count 28); v 1.0840-1.4417, angle 30-45: +3.77153 (count 12)
+      largest negative: v 0.4607-0.6128, angle 60-75: -5.13080 (count 32); v 0.4607-0.6128, angle 45-60: -4.66908 (count 26); v 0.4607-0.6128, angle 75-90: -4.25614 (count 28)
+  [BE w 0.10] w10b = R7: node of amplitude 0: FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 3/0, Q2 1.8/1, Q3 1.8/2
+d-sum-w10b-0.3 PASS: w10b = R7: the cells sum to -4.646748; the per-bin tables give -4.646748; |difference| 1.88e-13 (bar 1e-09)
+d-sum-w10b-0.5 PASS: w10b = R7: the cells sum to -8.645875; the per-bin tables give -8.645875; |difference| 1.35e-13 (bar 1e-09)
+    observed counts (Q1-Q3), per angle group over the 20 velocity bins (total 997):
+      0-15:    0    0    1    0    3    1    4    6   11   23   33   35   39   26    8    3    0    1    0    0
+      15-30:    1    0    1    1    2    2    4    7    4   13   21   28   27   28    8    4    1    1    0    0
+      30-45:    0    0    0    0    1    3    7    4    7    5   17   32   35   26   12    4    0    0    0    0
+      45-60:    1    0    0    0    1    0    3    4   11   16   22   26   40   28    7    0    1    0    0    0
+      60-75:    1    0    0    1    3    3    5    4    5   22   17   32   25   29   10    3    0    0    0    0
+      75-90:    1    0    0    0    6    3    5   11   12   15   23   28   25   30   14    4    0    0    0    0
+    lnL(0.3) - lnL(0) per cell, per angle group over the velocity bins (total -4.64675):
+      0-15: +0.000 +0.000 +0.154 +0.000 -0.854 -0.228 -0.150 +0.554 +1.174 -1.074 -0.028 -2.358 -1.363 +2.213 +1.063 +1.025 +0.000 -0.177 +0.000 +0.000  (group sum -0.0505)
+      15-30: -0.313 +0.000 +0.094 -0.161 -0.225 +0.044 -0.921 -0.686 -0.234 -0.213 -1.400 -1.111 -2.654 +0.647 +1.355 +1.892 -0.010 -0.008 +0.000 +0.000  (group sum -3.9030)
+      30-45: +0.000 +0.000 +0.000 +0.000 -0.515 -0.365 -0.984 +0.513 -0.573 -0.303 -1.061 -1.021 -0.687 +0.831 +3.291 +0.885 +0.000 +0.000 +0.000 +0.000  (group sum +0.0124)
+      45-60: -0.008 +0.000 +0.000 +0.000 -0.010 +0.000 -0.388 -0.072 +0.266 -1.342 -0.463 -1.234 -0.875 +0.430 +1.092 +0.000 -0.067 +0.000 +0.000 +0.000  (group sum -2.6716)
+      60-75: +0.879 +0.000 +0.000 +0.209 -0.385 +0.422 -0.044 +0.296 +0.027 -0.597 +1.216 -0.441 -0.128 +1.351 +1.470 +0.943 +0.000 +0.000 +0.000 +0.000  (group sum +5.2182)
+      75-90: -0.109 +0.000 +0.000 +0.000 -1.120 +0.724 -0.334 -1.170 -0.753 -0.010 -0.602 -0.365 -0.702 -0.204 +0.119 +1.273 +0.000 +0.000 +0.000 +0.000  (group sum -3.2522)
+      velocity-bin sums: +0.448 +0.000 +0.248 +0.048 -3.109 +0.597 -2.822 -0.565 -0.093 -3.538 -2.338 -6.531 -6.408 +5.268 +8.390 +6.020 -0.077 -0.185 +0.000 +0.000
+      largest positive: v 1.0840-1.4417, angle 30-45: +3.29120 (count 12); v 0.8150-1.0840, angle 0-15: +2.21321 (count 26); v 1.4417-1.9175, angle 15-30: +1.89228 (count 4)
+      largest negative: v 0.6128-0.8150, angle 15-30: -2.65404 (count 27); v 0.4607-0.6128, angle 0-15: -2.35845 (count 35); v 0.3464-0.4607, angle 15-30: -1.39991 (count 21)
+    lnL(0.5) - lnL(0) per cell, per angle group over the velocity bins (total -8.64587):
+      0-15: +0.000 +0.000 -0.185 +0.000 -0.602 -0.311 -0.383 -0.803 -0.454 -1.158 +2.023 -0.498 +1.570 +5.651 +3.030 +1.574 +0.000 -0.163 +0.000 +0.000  (group sum +9.2893)
+      15-30: -0.298 +0.000 -0.565 -0.257 +0.101 -0.414 -1.483 -0.949 -0.274 -1.102 -1.849 -1.111 +1.139 +4.179 +2.545 +1.931 -0.174 +1.331 +0.000 +0.000  (group sum +2.7501)
+      30-45: +0.000 +0.000 +0.000 +0.000 -0.321 -0.070 +0.032 +0.385 +0.134 -0.117 -0.490 -2.580 +1.357 +4.418 +4.078 +1.149 +0.000 +0.000 +0.000 +0.000  (group sum +7.9743)
+      45-60: -0.347 +0.000 +0.000 +0.000 -0.349 +0.000 -0.205 -1.132 -1.366 -1.939 -0.281 -1.726 +1.791 +2.969 +1.902 +0.000 -0.311 +0.000 +0.000 +0.000  (group sum -0.9925)
+      60-75: +0.155 +0.000 +0.000 +0.071 -0.287 -0.346 -0.493 -0.429 -0.603 -2.000 -1.904 -3.793 -3.047 +1.204 +2.566 +1.034 +0.000 +0.000 +0.000 +0.000  (group sum -7.8718)
+      75-90: +0.266 +0.000 +0.000 +0.000 -2.593 +0.401 -0.583 -2.360 -3.079 -3.747 -4.355 -4.441 -2.788 +0.869 +1.786 +0.828 +0.000 +0.000 +0.000 +0.000  (group sum -19.7953)
+      velocity-bin sums: -0.223 +0.000 -0.750 -0.186 -4.052 -0.740 -3.115 -5.288 -5.642 -10.063 -6.856 -14.149 +0.022 +19.290 +15.907 +6.517 -0.485 +1.168 +0.000 +0.000
+      largest positive: v 0.8150-1.0840, angle 0-15: +5.65079 (count 26); v 0.8150-1.0840, angle 30-45: +4.41755 (count 26); v 0.8150-1.0840, angle 15-30: +4.17876 (count 28)
+      largest negative: v 0.4607-0.6128, angle 75-90: -4.44092 (count 28); v 0.3464-0.4607, angle 75-90: -4.35474 (count 23); v 0.4607-0.6128, angle 60-75: -3.79272 (count 32)
+  [BE w 0.30] w30b = R2: node of amplitude 0: FC 0.1, FF index 0, KW 0.7, WS 0.045; FPM/SQ index Q1 6/0, Q2 4.2/0, Q3 6/1
+d-sum-w30b-0.3 PASS: w30b = R2: the cells sum to -5.499771; the per-bin tables give -5.499771; |difference| 9.59e-14 (bar 1e-09)
+d-sum-w30b-0.5 PASS: w30b = R2: the cells sum to -16.285028; the per-bin tables give -16.285028; |difference| 6.04e-14 (bar 1e-09)
+    observed counts (Q1-Q3), per angle group over the 20 velocity bins (total 997):
+      0-15:    0    0    1    0    3    1    4    6   11   23   33   35   39   26    8    3    0    1    0    0
+      15-30:    1    0    1    1    2    2    4    7    4   13   21   28   27   28    8    4    1    1    0    0
+      30-45:    0    0    0    0    1    3    7    4    7    5   17   32   35   26   12    4    0    0    0    0
+      45-60:    1    0    0    0    1    0    3    4   11   16   22   26   40   28    7    0    1    0    0    0
+      60-75:    1    0    0    1    3    3    5    4    5   22   17   32   25   29   10    3    0    0    0    0
+      75-90:    1    0    0    0    6    3    5   11   12   15   23   28   25   30   14    4    0    0    0    0
+    lnL(0.3) - lnL(0) per cell, per angle group over the velocity bins (total -5.49977):
+      0-15: +0.000 +0.000 +0.486 +0.000 +0.037 -0.086 +0.360 +0.132 +0.885 +0.950 +1.007 -2.012 -3.450 +0.006 +0.915 +0.565 +0.000 +0.200 +0.000 +0.000  (group sum -0.0068)
+      15-30: +0.298 +0.000 +0.133 -0.290 +0.017 -0.067 -0.290 +0.070 +0.061 +1.331 -1.152 +0.262 -1.214 +1.714 +0.680 +0.826 +0.457 -2.002 +0.000 +0.000  (group sum +0.8337)
+      30-45: +0.000 +0.000 +0.000 +0.000 -0.396 -0.145 -0.270 +0.251 -0.488 -0.720 +0.383 -1.400 -2.364 -1.599 +2.154 +0.359 +0.000 +0.000 +0.000 +0.000  (group sum -4.2349)
+      45-60: -0.285 +0.000 +0.000 +0.000 +0.022 +0.000 -0.169 +0.492 +0.565 -1.315 -0.671 -1.668 +0.198 -1.004 +0.879 +0.000 -0.369 +0.000 +0.000 +0.000  (group sum -3.3247)
+      60-75: +0.078 +0.000 +0.000 -0.167 +0.445 -0.329 +0.061 +0.016 -0.089 -1.710 -0.730 +1.408 -0.841 +1.873 +1.213 +0.207 +0.000 +0.000 +0.000 +0.000  (group sum +1.4342)
+      75-90: -0.118 +0.000 +0.000 +0.000 -0.573 -0.278 +0.377 -0.550 +0.876 +0.559 +1.231 +0.573 -0.034 -2.247 -0.410 +0.394 +0.000 +0.000 +0.000 +0.000  (group sum -0.2013)
+      velocity-bin sums: -0.026 +0.000 +0.618 -0.456 -0.448 -0.905 +0.069 +0.410 +1.808 -0.905 +0.068 -2.837 -7.706 -1.257 +5.432 +2.351 +0.088 -1.802 +0.000 +0.000
+      largest positive: v 1.0840-1.4417, angle 30-45: +2.15423 (count 12); v 0.8150-1.0840, angle 60-75: +1.87300 (count 29); v 0.8150-1.0840, angle 15-30: +1.71387 (count 28)
+      largest negative: v 0.6128-0.8150, angle 0-15: -3.45016 (count 39); v 0.6128-0.8150, angle 30-45: -2.36399 (count 35); v 0.8150-1.0840, angle 75-90: -2.24651 (count 30)
+    lnL(0.5) - lnL(0) per cell, per angle group over the velocity bins (total -16.28503):
+      0-15: +0.000 +0.000 +0.432 +0.000 -0.249 +0.293 +0.107 -0.300 +0.543 +0.644 -0.418 -2.669 +0.490 +2.633 +1.981 +1.134 +0.000 +0.004 +0.000 +0.000  (group sum +4.6247)
+      15-30: +0.117 +0.000 +0.145 +0.007 +0.057 -0.284 -0.282 -0.592 -0.078 +1.104 -1.402 -0.462 +0.918 +3.573 +1.450 +1.240 +0.201 -0.448 +0.000 +0.000  (group sum +5.2655)
+      30-45: +0.000 +0.000 +0.000 +0.000 +0.056 -0.403 -1.125 +0.081 -1.174 -0.423 -0.463 -1.262 -1.605 +1.383 +2.955 +1.199 +0.000 +0.000 +0.000 +0.000  (group sum -0.7827)
+      45-60: -0.549 +0.000 +0.000 +0.000 -0.349 +0.000 +0.259 +0.151 +0.283 -1.503 -1.071 -1.082 +0.360 +1.632 +1.276 +0.000 -0.237 +0.000 +0.000 +0.000  (group sum -0.8293)
+      60-75: +0.005 +0.000 +0.000 +0.006 +0.514 -0.398 -0.474 -0.174 -0.888 -3.233 -2.584 -2.558 -2.241 +0.618 +1.790 -0.055 +0.000 +0.000 +0.000 +0.000  (group sum -9.6707)
+      75-90: -0.236 +0.000 +0.000 +0.000 +1.368 -0.249 -0.393 -1.420 -1.329 -1.671 -2.647 -4.040 -2.534 -2.768 +0.554 +0.473 +0.000 +0.000 +0.000 +0.000  (group sum -14.8926)
+      velocity-bin sums: -0.662 +0.000 +0.577 +0.014 +1.396 -1.041 -1.908 -2.254 -2.643 -5.081 -8.586 -12.074 -4.611 +7.071 +10.006 +3.991 -0.035 -0.444 +0.000 +0.000
+      largest positive: v 0.8150-1.0840, angle 15-30: +3.57340 (count 28); v 1.0840-1.4417, angle 30-45: +2.95482 (count 12); v 0.8150-1.0840, angle 0-15: +2.63347 (count 26)
+      largest negative: v 0.4607-0.6128, angle 75-90: -4.04045 (count 28); v 0.2605-0.3464, angle 60-75: -3.23266 (count 22); v 0.8150-1.0840, angle 75-90: -2.76848 (count 30)
+
+done (1.1 min)
+checks: 87 of 87 PASS

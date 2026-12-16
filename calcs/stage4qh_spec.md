@@ -151,3 +151,93 @@ can be read at face value until the integrator is repaired; the scan is then a s
 artefact, and that is what would be reported. A PASS leaves the scan to be read as planned.
 
 My statement: PASS 0.75.
+
+## Addition, 2026-12-16 13:01 UTC: the outcome
+
+Twelve runs, started side by side between 10:02 and 10:15 UTC, ended between 11:24 and 12:54
+UTC, every check on record as PASS (weight as set; fixed arrays of population 101; identity at
+the wobble node 0.7 exact). Outputs: data/stage4qh_read.txt (65 of 66 checks: one internal check
+of the reader, the equality of two ways of forming the marginal over the weight, missed its own
+bar of 1e-12 by a rounding-level difference of 1.9e-12 in one family and is on record as failed;
+it is not a check of this plan), data/stage4qh_synth.txt (27 of 27), data/stage4qh_extra.txt (87
+of 87), data/stage4qh_kepler.txt (W7).
+
+### W7, the integrator: PASS
+
+120,217 orbits of eccentricity 0.95 to 0.995 at amplitude 0 against the analytic Kepler state
+at the same time: median relative error 9.0e-5 in separation and 2.9e-4 in speed; 0.05 per cent
+of orbits beyond 0.10; D 0.00017 (scaled speed) and 0.00021 (angle); none unbound. Worst range,
+0.99 to 0.995: 3.4e-4, 1.4e-3, 0.29 per cent, D 0.001. My statement: PASS 0.75. The scan is read.
+
+### W1, the weight: BRACKETED at 0.15, in both families
+
+| weight | 0.00 | 0.05 | 0.10 | 0.15 | 0.20 | 0.30 |
+|---|---|---|---|---|---|---|
+| log-evidence, simple | -230.9 | -102.8 | -27.8 | 0 | -9.3 | -116.5 |
+| log-evidence, occupation | -231.6 | -103.8 | -28.9 | 0 | -9.9 | -117.6 |
+| E, simple | 21.2 | 11.5 | 5.9 | 8.1 | 15.4 | 29.5 |
+| E, occupation | 12.2 | 9.0 | 4.7 | 4.8 | 9.9 | 19.0 |
+| share on zero, simple | 0.95 | 0.95 | 0.21 | 0.24 | 0.37 | 0.99 |
+| share on zero, occupation | 0.64 | 0.84 | 0.21 | 0.08 | 0.22 | 0.99 |
+
+Each separation bin by itself prefers 0.15 or 0.20 (the widest, with 173 pairs, is flat); the
+bin of 6 to 20 kAU alone has 0.30 lower by 10.4 and 10.7 units. So the preference is not set by
+the close pairs alone. The convention of the paper's stratified fits, 0.30, is 117 units below
+the best weight; no such component at all is 231 below. My statement: largest at 0.05 or 0.10
+0.55 (not met); at 0.15 or 0.20 0.25 (met); BRACKETED 0.55 (met).
+
+### W2, the amplitude with the weight marginalized
+
+Share on zero 0.238 (simple) and 0.080 (occupation): NOT PREFERRED. E 8.14 and 4.77: WEAKENED.
+D0 0.80 and 2.08: zero NOT DISFAVOURED. The marginal sits on the weight 0.15 (0.9999). The
+curve of the marginal likelihood over the amplitude nodes at that weight (simple), relative to
+zero: -1.9 at 0.1, -0.9 at 0.2, +0.8 at 0.3, -0.9 at 0.4, -8.1 at 0.5, -17.9 at 0.6, -11.6 at
+0.7, -5.4 at 0.8, -13.1 at 0.9, -21.5 at 1.0. It rises and falls between neighbouring nodes by
+up to 12 units, which a smooth likelihood does not do; the node 0.8 is disfavoured by less than
+the node 0.5. My statements: ZERO PREFERRED 0.05, WEAKENED 0.55, NOT DISFAVOURED 0.50: met.
+
+### W3, the second model population at 0.10: MIXED
+
+Share on zero 0.027 in both families, but the largest share is on 0.1 (0.93 in the simple
+family), where population
+31 has it on 0.3 and 0.4; E 8.6 and 9.3. The two populations agree that little is on zero and
+disagree on where the amplitude is. With the two populations combined cell by cell (W6 b): share
+on zero 0.47 and 0.50, A 0.14 and 0.15, E 7.8 in both, and the curve is smoother (roughness 3.1
+and 3.6 against 4.5 to 6.3 for the single populations). My statement: REPRODUCED 0.45 (not met),
+MIXED 0.35 (met).
+
+### W4, what a Newtonian sky gives at 0.10: NULL-COMPATIBLE
+
+Control: Newtonian skies read with the tables they were drawn from return a median share on zero
+of 0.987 and 0.975 (not VOID). Read with the tables of the other population: median share on
+zero 0.097 and 0.078, median amplitude 0.16 and 0.18, median E 10.0 and 4.3. The real sky read
+with population 101 has 0.027 on zero; 75 and 70 of 200 Newtonian skies have as little or less:
+p0 0.375 and 0.350. In the reverse direction 0.615 and 0.595. Printed without a line: skies that
+carry an amplitude of 0.3 are returned as such by their own tables (median A 0.30, largest share
+on 0.3 or 0.4 in 0.90 to 0.95 of skies) but across populations only in 0.40 to 0.50 of skies
+(median A 0.20 to 0.25, median E 3.0 to 8.4): read across populations, a sky with an amplitude of
+0.3 and a sky with none are hardly told apart. My statement: NULL-COMPATIBLE 0.50 (met).
+
+### W5, the wobble factor free at 0.10
+
+Share on zero 0.714 and 0.719 (PARTLY), E 6.35 and 6.25 (HOLDS by the threshold of 5); the wobble
+factor goes to 0.35 and 0.5 (0.92 and 0.81 of the posterior), the companion fraction stays on
+0.10. Freeing the companion motion moves most of the posterior back to zero. My statement: share
+on zero at least 0.50 in at least one family 0.50 (met).
+
+### What it means, by the plan's own section
+
+W1 is BRACKETED near 0.10 (at 0.15) and W2 is NOT PREFERRED and WEAKENED: the statement of
+Paper 1 that the cleanest strata prefer zero amplitude and exclude half the galactic strength
+was a property of the heavier eccentricity component and is to be withdrawn as a limit. W4 is
+NULL-COMPATIBLE: the amplitudes of 0.1 to 0.4 that single model populations return at the
+preferred weights are within what a Newtonian sky returns when read across model populations.
+So the clean strata neither exclude half strength (it is disfavoured by 4.7 to 9.3 units at the
+weights 0.10 and 0.15, across two populations and with the wobble factor free, below the 10 units
+that the signed plan asks for and within the unevenness of the curve) nor show an amplitude. What
+limits the method is the size of a model population (500,000 orbits over all separations) and
+the companion sector, not the measurement.
+
+Not run: a second population at 0.15; the wobble factor free at 0.15; larger model populations;
+a fit in which the weight varies with separation. Paper 1 is not edited by this stage; what it
+must now say is for the author. No credence moves: the signed map moves by its registered tests.

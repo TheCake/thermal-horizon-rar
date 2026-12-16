@@ -1,0 +1,88 @@
+2026-12-16T10:02:19Z id run: w00s tag c20j0se00 cell 31 simple weight 0.00 (calcs/stage4qh.sh, pid 12605)
+2026-12-16T10:02:19Z start 9i run w00s tag c20j0se00 cell 31 simple depth 0 weight 0.00 T3_ETAWR 1.05,0.00 wrapper calcs/stage4qg_run.py (console data/stage4qh_console_9i_c20j0se00_20261216T100219Z.txt)
+2026-12-16T10:02:34Z id run: w05s tag c20j0se05 cell 31 simple weight 0.05 (calcs/stage4qh.sh, pid 12634)
+2026-12-16T10:02:34Z start 9i run w05s tag c20j0se05 cell 31 simple depth 0 weight 0.05 T3_ETAWR 1.05,0.05 wrapper calcs/stage4qg_run.py (console data/stage4qh_console_9i_c20j0se05_20261216T100234Z.txt)
+2026-12-16T10:02:49Z id run: w15s tag c20j0se15 cell 31 simple weight 0.15 (calcs/stage4qh.sh, pid 12662)
+2026-12-16T10:02:49Z start 9i run w15s tag c20j0se15 cell 31 simple depth 0 weight 0.15 T3_ETAWR 1.05,0.15 wrapper calcs/stage4qg_run.py (console data/stage4qh_console_9i_c20j0se15_20261216T100249Z.txt)
+2026-12-16T10:03:04Z id run: w20s tag c20j0se20 cell 31 simple weight 0.20 (calcs/stage4qh.sh, pid 12889)
+2026-12-16T10:03:04Z start 9i run w20s tag c20j0se20 cell 31 simple depth 0 weight 0.20 T3_ETAWR 1.05,0.20 wrapper calcs/stage4qg_run.py (console data/stage4qh_console_9i_c20j0se20_20261216T100304Z.txt)
+2026-12-16T10:03:19Z id run: p101s tag c20j0s101e10 cell 101 simple weight 0.10 (calcs/stage4qh.sh, pid 12918)
+2026-12-16T10:03:19Z start 9i run p101s tag c20j0s101e10 cell 101 simple depth 0 weight 0.10 T3_ETAWR 1.05,0.10 wrapper calcs/stage4qg_run.py (console data/stage4qh_console_9i_c20j0s101e10_20261216T100319Z.txt)
+2026-12-16T10:03:34Z id run: p101b tag c20j0b101e10 cell 101 BE weight 0.10 (calcs/stage4qh.sh, pid 12940)
+2026-12-16T10:03:34Z start 9i run p101b tag c20j0b101e10 cell 101 BE depth 0 weight 0.10 T3_ETAWR 1.05,0.10 wrapper calcs/stage4qg_run.py (console data/stage4qh_console_9i_c20j0b101e10_20261216T100334Z.txt)
+2026-12-16T10:03:49Z id run: k10s tag c20j0ske10 cell 31 simple weight 0.10 (calcs/stage4qh.sh, pid 12975)
+2026-12-16T10:03:49Z start 9i run k10s tag c20j0ske10 cell 31 simple depth 0 weight 0.10 T3_ETAWR 1.05,0.10 wrapper calcs/stage4qg_runk.py (console data/stage4qh_console_9i_c20j0ske10_20261216T100349Z.txt)
+2026-12-16T10:04:04Z id run: k10b tag c20j0bke10 cell 31 BE weight 0.10 (calcs/stage4qh.sh, pid 12999)
+2026-12-16T10:04:05Z start 9i run k10b tag c20j0bke10 cell 31 BE depth 0 weight 0.10 T3_ETAWR 1.05,0.10 wrapper calcs/stage4qh_runk.py (console data/stage4qh_console_9i_c20j0bke10_20261216T100405Z.txt)
+2026-12-16T10:14:36Z id run: w00b tag c20j0be00 cell 31 BE weight 0.00 (calcs/stage4qh.sh, pid 13174)
+2026-12-16T10:14:36Z start 9i run w00b tag c20j0be00 cell 31 BE depth 0 weight 0.00 T3_ETAWR 1.05,0.00 wrapper calcs/stage4qg_run.py (console data/stage4qh_console_9i_c20j0be00_20261216T101436Z.txt)
+2026-12-16T10:14:51Z id run: w05b tag c20j0be05 cell 31 BE weight 0.05 (calcs/stage4qh.sh, pid 13202)
+2026-12-16T10:14:51Z start 9i run w05b tag c20j0be05 cell 31 BE depth 0 weight 0.05 T3_ETAWR 1.05,0.05 wrapper calcs/stage4qg_run.py (console data/stage4qh_console_9i_c20j0be05_20261216T101451Z.txt)
+2026-12-16T10:15:06Z id run: w15b tag c20j0be15 cell 31 BE weight 0.15 (calcs/stage4qh.sh, pid 13230)
+2026-12-16T10:15:06Z start 9i run w15b tag c20j0be15 cell 31 BE depth 0 weight 0.15 T3_ETAWR 1.05,0.15 wrapper calcs/stage4qg_run.py (console data/stage4qh_console_9i_c20j0be15_20261216T101506Z.txt)
+2026-12-16T10:15:21Z id run: w20b tag c20j0be20 cell 31 BE weight 0.20 (calcs/stage4qh.sh, pid 13257)
+2026-12-16T10:15:21Z start 9i run w20b tag c20j0be20 cell 31 BE depth 0 weight 0.20 T3_ETAWR 1.05,0.20 wrapper calcs/stage4qg_run.py (console data/stage4qh_console_9i_c20j0be20_20261216T101521Z.txt)
+2026-12-16T10:54:06Z end 9i run w00s tag c20j0se00 cell 31 simple depth 0 weight 0.00 exit 0; duration 51 min 47 s
+2026-12-16T10:54:06Z start 9j run w00s tag c20j0se00 cell 31 simple depth 0 weight 0.00 T3_ETAWR 1.05,0.00 wrapper calcs/stage4qg_run.py (console data/stage4qh_console_9j_c20j0se00_20261216T105406Z.txt)
+2026-12-16T11:09:20Z end 9i run w00b tag c20j0be00 cell 31 BE depth 0 weight 0.00 exit 0; duration 54 min 44 s
+2026-12-16T11:09:20Z start 9j run w00b tag c20j0be00 cell 31 BE depth 0 weight 0.00 T3_ETAWR 1.05,0.00 wrapper calcs/stage4qg_run.py (console data/stage4qh_console_9j_c20j0be00_20261216T110920Z.txt)
+2026-12-16T11:24:15Z end 9j run w00s tag c20j0se00 cell 31 simple depth 0 weight 0.00 exit 0; duration 30 min 7 s
+2026-12-16T11:24:16Z run w00s weight 0.00 W0 check c20j0se00 vs c20j0s cell 31 simple (eta 1.05, wr 0, KW rule std): PASS (9i eta 1.05 wr 0 (as set; reference 1.05, 0.3); 9i shapes as the reference; 9j eta 1.05 wr 0 (as set; reference 1.05, 0.3); 9j shapes as the reference)
+2026-12-16T11:24:17Z id done: w00s tag c20j0se00 (calcs/stage4qh.sh)
+2026-12-16T11:37:18Z end 9i run w05s tag c20j0se05 cell 31 simple depth 0 weight 0.05 exit 0; duration 94 min 44 s
+2026-12-16T11:37:18Z start 9j run w05s tag c20j0se05 cell 31 simple depth 0 weight 0.05 T3_ETAWR 1.05,0.05 wrapper calcs/stage4qg_run.py (console data/stage4qh_console_9j_c20j0se05_20261216T113718Z.txt)
+2026-12-16T11:40:30Z end 9j run w00b tag c20j0be00 cell 31 BE depth 0 weight 0.00 exit 0; duration 31 min 10 s
+2026-12-16T11:40:31Z run w00b weight 0.00 W0 check c20j0be00 vs c20j0b cell 31 BE (eta 1.05, wr 0, KW rule std): PASS (9i eta 1.05 wr 0 (as set; reference 1.05, 0.3); 9i shapes as the reference; 9j eta 1.05 wr 0 (as set; reference 1.05, 0.3); 9j shapes as the reference)
+2026-12-16T11:40:32Z id done: w00b tag c20j0be00 (calcs/stage4qh.sh)
+2026-12-16T11:41:50Z end 9i run p101s tag c20j0s101e10 cell 101 simple depth 0 weight 0.10 exit 0; duration 98 min 31 s
+2026-12-16T11:41:50Z start 9j run p101s tag c20j0s101e10 cell 101 simple depth 0 weight 0.10 T3_ETAWR 1.05,0.10 wrapper calcs/stage4qg_run.py (console data/stage4qh_console_9j_c20j0s101e10_20261216T114150Z.txt)
+2026-12-16T11:43:05Z end 9i run p101b tag c20j0b101e10 cell 101 BE depth 0 weight 0.10 exit 0; duration 99 min 31 s
+2026-12-16T11:43:05Z start 9j run p101b tag c20j0b101e10 cell 101 BE depth 0 weight 0.10 T3_ETAWR 1.05,0.10 wrapper calcs/stage4qg_run.py (console data/stage4qh_console_9j_c20j0b101e10_20261216T114305Z.txt)
+2026-12-16T11:43:43Z end 9i run w15s tag c20j0se15 cell 31 simple depth 0 weight 0.15 exit 0; duration 100 min 54 s
+2026-12-16T11:43:43Z start 9j run w15s tag c20j0se15 cell 31 simple depth 0 weight 0.15 T3_ETAWR 1.05,0.15 wrapper calcs/stage4qg_run.py (console data/stage4qh_console_9j_c20j0se15_20261216T114343Z.txt)
+2026-12-16T11:50:25Z end 9i run w20s tag c20j0se20 cell 31 simple depth 0 weight 0.20 exit 0; duration 107 min 21 s
+2026-12-16T11:50:26Z start 9j run w20s tag c20j0se20 cell 31 simple depth 0 weight 0.20 T3_ETAWR 1.05,0.20 wrapper calcs/stage4qg_run.py (console data/stage4qh_console_9j_c20j0se20_20261216T115025Z.txt)
+2026-12-16T11:50:54Z end 9i run w05b tag c20j0be05 cell 31 BE depth 0 weight 0.05 exit 0; duration 96 min 3 s
+2026-12-16T11:50:55Z start 9j run w05b tag c20j0be05 cell 31 BE depth 0 weight 0.05 T3_ETAWR 1.05,0.05 wrapper calcs/stage4qg_run.py (console data/stage4qh_console_9j_c20j0be05_20261216T115055Z.txt)
+2026-12-16T11:52:27Z end 9i run w15b tag c20j0be15 cell 31 BE depth 0 weight 0.15 exit 0; duration 97 min 21 s
+2026-12-16T11:52:27Z start 9j run w15b tag c20j0be15 cell 31 BE depth 0 weight 0.15 T3_ETAWR 1.05,0.15 wrapper calcs/stage4qg_run.py (console data/stage4qh_console_9j_c20j0be15_20261216T115227Z.txt)
+2026-12-16T11:56:58Z end 9i run w20b tag c20j0be20 cell 31 BE depth 0 weight 0.20 exit 0; duration 101 min 37 s
+2026-12-16T11:56:59Z start 9j run w20b tag c20j0be20 cell 31 BE depth 0 weight 0.20 T3_ETAWR 1.05,0.20 wrapper calcs/stage4qg_run.py (console data/stage4qh_console_9j_c20j0be20_20261216T115659Z.txt)
+2026-12-16T12:05:57Z end 9i run k10s tag c20j0ske10 cell 31 simple depth 0 weight 0.10 exit 0; duration 122 min 7 s
+2026-12-16T12:05:57Z start 9j run k10s tag c20j0ske10 cell 31 simple depth 0 weight 0.10 T3_ETAWR 1.05,0.10 wrapper calcs/stage4qg_runk.py (console data/stage4qh_console_9j_c20j0ske10_20261216T120557Z.txt)
+2026-12-16T12:06:06Z end 9i run k10b tag c20j0bke10 cell 31 BE depth 0 weight 0.10 exit 0; duration 122 min 1 s
+2026-12-16T12:06:06Z start 9j run k10b tag c20j0bke10 cell 31 BE depth 0 weight 0.10 T3_ETAWR 1.05,0.10 wrapper calcs/stage4qh_runk.py (console data/stage4qh_console_9j_c20j0bke10_20261216T120606Z.txt)
+2026-12-16T12:24:50Z end 9j run w05s tag c20j0se05 cell 31 simple depth 0 weight 0.05 exit 0; duration 47 min 32 s
+2026-12-16T12:24:50Z run w05s weight 0.05 W0 check c20j0se05 vs c20j0s cell 31 simple (eta 1.05, wr 0.05, KW rule std): PASS (9i eta 1.05 wr 0.05 (as set; reference 1.05, 0.3); 9i shapes as the reference; 9j eta 1.05 wr 0.05 (as set; reference 1.05, 0.3); 9j shapes as the reference)
+2026-12-16T12:24:51Z id done: w05s tag c20j0se05 (calcs/stage4qh.sh)
+2026-12-16T12:29:35Z end 9j run p101s tag c20j0s101e10 cell 101 simple depth 0 weight 0.10 exit 0; duration 47 min 45 s
+2026-12-16T12:29:35Z run p101s weight 0.10 W0 check c20j0s101e10 vs c20j0s cell 101 simple (eta 1.05, wr 0.1, KW rule std): PASS (9i eta 1.05 wr 0.1 (as set; reference 1.05, 0.3); 9i shapes as the reference; 9j eta 1.05 wr 0.1 (as set; reference 1.05, 0.3); 9j shapes as the reference)
+2026-12-16T12:29:36Z run p101s weight 0.10 P0 check c20j0s101e10 vs c20j0s101 cell 101 simple (arrays free of the weight): PASS (largest |difference| per array: 9i.A_FINE 0; 9i.D2 0; 9i.FPM 0; 9i.LNPI 0; 9i.SQ 0; 9j.A_EXT 0; 9j.D2 0; 9j.FPM 0; 9j.LNPI 0; 9j.SQ 0)
+2026-12-16T12:29:36Z id done: p101s tag c20j0s101e10 (calcs/stage4qh.sh)
+2026-12-16T12:32:03Z end 9j run p101b tag c20j0b101e10 cell 101 BE depth 0 weight 0.10 exit 0; duration 48 min 58 s
+2026-12-16T12:32:03Z run p101b weight 0.10 W0 check c20j0b101e10 vs c20j0b cell 101 BE (eta 1.05, wr 0.1, KW rule std): PASS (9i eta 1.05 wr 0.1 (as set; reference 1.05, 0.3); 9i shapes as the reference; 9j eta 1.05 wr 0.1 (as set; reference 1.05, 0.3); 9j shapes as the reference)
+2026-12-16T12:32:04Z run p101b weight 0.10 P0 check c20j0b101e10 vs c20j0b101 cell 101 BE (arrays free of the weight): PASS (largest |difference| per array: 9i.A_FINE 0; 9i.D2 0; 9i.FPM 0; 9i.LNPI 0; 9i.SQ 0; 9j.A_EXT 0; 9j.D2 0; 9j.FPM 0; 9j.LNPI 0; 9j.SQ 0)
+2026-12-16T12:32:04Z id done: p101b tag c20j0b101e10 (calcs/stage4qh.sh)
+2026-12-16T12:37:08Z end 9j run w15s tag c20j0se15 cell 31 simple depth 0 weight 0.15 exit 0; duration 53 min 25 s
+2026-12-16T12:37:09Z run w15s weight 0.15 W0 check c20j0se15 vs c20j0s cell 31 simple (eta 1.05, wr 0.15, KW rule std): PASS (9i eta 1.05 wr 0.15 (as set; reference 1.05, 0.3); 9i shapes as the reference; 9j eta 1.05 wr 0.15 (as set; reference 1.05, 0.3); 9j shapes as the reference)
+2026-12-16T12:37:09Z id done: w15s tag c20j0se15 (calcs/stage4qh.sh)
+2026-12-16T12:40:05Z end 9j run w05b tag c20j0be05 cell 31 BE depth 0 weight 0.05 exit 0; duration 49 min 10 s
+2026-12-16T12:40:06Z run w05b weight 0.05 W0 check c20j0be05 vs c20j0b cell 31 BE (eta 1.05, wr 0.05, KW rule std): PASS (9i eta 1.05 wr 0.05 (as set; reference 1.05, 0.3); 9i shapes as the reference; 9j eta 1.05 wr 0.05 (as set; reference 1.05, 0.3); 9j shapes as the reference)
+2026-12-16T12:40:06Z id done: w05b tag c20j0be05 (calcs/stage4qh.sh)
+2026-12-16T12:44:36Z end 9j run w15b tag c20j0be15 cell 31 BE depth 0 weight 0.15 exit 0; duration 52 min 9 s
+2026-12-16T12:44:37Z run w15b weight 0.15 W0 check c20j0be15 vs c20j0b cell 31 BE (eta 1.05, wr 0.15, KW rule std): PASS (9i eta 1.05 wr 0.15 (as set; reference 1.05, 0.3); 9i shapes as the reference; 9j eta 1.05 wr 0.15 (as set; reference 1.05, 0.3); 9j shapes as the reference)
+2026-12-16T12:44:37Z id done: w15b tag c20j0be15 (calcs/stage4qh.sh)
+2026-12-16T12:45:26Z end 9j run w20s tag c20j0se20 cell 31 simple depth 0 weight 0.20 exit 0; duration 55 min 0 s
+2026-12-16T12:45:26Z run w20s weight 0.20 W0 check c20j0se20 vs c20j0s cell 31 simple (eta 1.05, wr 0.2, KW rule std): PASS (9i eta 1.05 wr 0.2 (as set; reference 1.05, 0.3); 9i shapes as the reference; 9j eta 1.05 wr 0.2 (as set; reference 1.05, 0.3); 9j shapes as the reference)
+2026-12-16T12:45:26Z id done: w20s tag c20j0se20 (calcs/stage4qh.sh)
+2026-12-16T12:45:49Z end 9j run w20b tag c20j0be20 cell 31 BE depth 0 weight 0.20 exit 0; duration 48 min 50 s
+2026-12-16T12:45:50Z run w20b weight 0.20 W0 check c20j0be20 vs c20j0b cell 31 BE (eta 1.05, wr 0.2, KW rule std): PASS (9i eta 1.05 wr 0.2 (as set; reference 1.05, 0.3); 9i shapes as the reference; 9j eta 1.05 wr 0.2 (as set; reference 1.05, 0.3); 9j shapes as the reference)
+2026-12-16T12:45:50Z id done: w20b tag c20j0be20 (calcs/stage4qh.sh)
+2026-12-16T12:53:14Z end 9j run k10s tag c20j0ske10 cell 31 simple depth 0 weight 0.10 exit 0; duration 47 min 17 s
+2026-12-16T12:53:14Z run k10s weight 0.10 W0 check c20j0ske10 vs c20j0s cell 31 simple (eta 1.05, wr 0.1, KW rule k): PASS (9i eta 1.05 wr 0.1 (as set; reference 1.05, 0.3); 9i shapes as the reference, KW 4 nodes; 9j eta 1.05 wr 0.1 (as set; reference 1.05, 0.3); 9j shapes as the reference, KW 4 nodes)
+2026-12-16T12:53:15Z run k10s weight 0.10 K0 check c20j0ske10 (KW [0.25, 0.35, 0.5, 0.7], node 0.7 = index 3) vs c20j0se10 (KW [0.7, 1.0, 1.4], index 0) cell 31 simple: PASS (largest |difference| per array: 9i.A_FINE 0; 9i.D2 0; 9i.FPM 0; 9i.LNPI 0; 9i.SQ 0; 9i.STD[kw 0.7] 0; 9i.SYN[kw 0.7] 0; 9i.eta 0; 9i.synD2 0; 9i.wr 0; 9i.lpp[kw 0.7] 0; 9j.A_EXT 0; 9j.D2 0; 9j.FPM 0; 9j.LNPI 0; 9j.SQ 0; 9j.STDX[kw 0.7] 0; 9j.eta 0; 9j.wr 0; 9j.lpp[kw 0.7] 0)
+2026-12-16T12:53:15Z id done: k10s tag c20j0ske10 (calcs/stage4qh.sh)
+2026-12-16T12:54:11Z end 9j run k10b tag c20j0bke10 cell 31 BE depth 0 weight 0.10 exit 0; duration 48 min 5 s
+2026-12-16T12:54:11Z run k10b weight 0.10 W0 check c20j0bke10 vs c20j0b cell 31 BE (eta 1.05, wr 0.1, KW rule k): PASS (9i eta 1.05 wr 0.1 (as set; reference 1.05, 0.3); 9i shapes as the reference, KW 4 nodes; 9j eta 1.05 wr 0.1 (as set; reference 1.05, 0.3); 9j shapes as the reference, KW 4 nodes)
+2026-12-16T12:54:12Z run k10b weight 0.10 K0 check c20j0bke10 (KW [0.25, 0.35, 0.5, 0.7], node 0.7 = index 3) vs c20j0be10 (KW [0.7, 1.0, 1.4], index 0) cell 31 BE: PASS (largest |difference| per array: 9i.A_FINE 0; 9i.D2 0; 9i.FPM 0; 9i.LNPI 0; 9i.SQ 0; 9i.STD[kw 0.7] 0; 9i.SYN[kw 0.7] 0; 9i.eta 0; 9i.synD2 0; 9i.wr 0; 9i.lpp[kw 0.7] 0; 9j.A_EXT 0; 9j.D2 0; 9j.FPM 0; 9j.LNPI 0; 9j.SQ 0; 9j.STDX[kw 0.7] 0; 9j.eta 0; 9j.wr 0; 9j.lpp[kw 0.7] 0)
+2026-12-16T12:54:12Z id done: k10b tag c20j0bke10 (calcs/stage4qh.sh)

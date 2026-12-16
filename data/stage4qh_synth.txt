@@ -1,0 +1,114 @@
+STAGE 4QH, LINE W4: what a Newtonian sky gives at the weight 0.10 (plan calcs/stage4qh_spec.md; line applied mechanically). Run 2026-12-16 12:45:40 UTC. Script calcs/stage4qh_synth.py. Stored tables only; EDR3 only; no DR4 table; no GPU; moves no credence.
+Tables at w = 0.10: population 31 = R6 (tag c20j0se10, simple), R7 (tag c20j0be10, BE); population 101 = p101s (tag c20j0s101e10, simple), p101b (tag c20j0b101e10, BE); joint noise grid FPM 1.2, 1.5, 1.8, 2.1, 2.4, 3, 4.2, 6; WS 0, 0.045, 0.1, 0.2 km/s; KW 0.7, 1.0, 1.4.
+Read: the combiner of calcs/stage4qg_synth.py (= joint() of calcs/stage4qf_edges_read.py with a batch axis: Q1-Q3 jointly, FPM and SQ per stratum, FC FF KW WS shared, the measured companion prior of the table read, flat over the 13 amplitude nodes and every nuisance node); a sky's table = its counts x the stored log-probabilities. Per sky: p0 = share of the amplitude posterior on 0; A = marginal amplitude; E = -(lnZ(0.5) - lnZ(0)).
+Skies: 200 per family, direction and truth; multinomial per clean stratum and separation bin at the real numbers of pairs; seed 20264116 + 1000*d + 100*f + t (d 0 drawn from 31 / 1 from 101; f 0 simple / 1 BE; t 0 amplitude 0 / 1 amplitude 0.3). Each truth is drawn at the node that fits the real sky best among the nodes of its amplitude (rule of calcs/stage4qg_split.py item iii restricted to that amplitude node). The same skies are read with both populations' tables.
+
+pairs 14071 (corrected velocities, T3_ROT=1); real pairs per clean stratum and separation bin (0.2-2, 2-6, 6-20, 20-50 kAU): Q1 [2203, 835, 399, 81]; Q2 [2372, 736, 356, 54]; Q3 [2635, 602, 242, 38]
+
+[simple] tables R6 (tag c20j0se10, population 31) loaded, shape (13, 4, 6, 2, 8, 3, 4, 4) (14 s)
+ii-R6 PASS: R6: stored uncorrected counts D2 x log-probabilities -> E 10.073939564, A 0.095179558; stored table -> E 10.073939564, A 0.095179558; |dE| 0.00e+00, |dA| 5.87e-13 (bar 1e-09)
+ii-b-R6 PASS: R6: the batched combiner against joint(), amp_of(), post_shared() on the stored table: largest |difference| 0.00e+00 (bar 1e-09)
+ii-c-R6 PASS: R6, real sky on corrected velocities through this path: E 5.93781 (5.93781), A 0.266376 (0.266376), p0 0.2101 (0.2101), pws 0: 0.7762, 0.045: 0.2238, 0.1: 0.0000, 0.2: 0.0000 (0: 0.7762, 0.045: 0.2238, 0.1: 0.0000, 0.2: 0.0000) (in brackets: data/stage4qg_read2.txt)
+  R6 best node among the nodes of amplitude 0: amplitude 0, FC 0.1, FF index 0, KW index 0, WS 0.045; Q1 FPM 3 SQ index 0, Q2 FPM 1.8 SQ index 1, Q3 FPM 1.8 SQ index 2
+  R6 best node among the nodes of amplitude 0.3: amplitude 0.3, FC 0.1, FF index 0, KW index 0, WS 0; Q1 FPM 3 SQ index 0, Q2 FPM 1.5 SQ index 1, Q3 FPM 2.4 SQ index 2
+  R6 best node over every amplitude (calcs/stage4qg_synth.py best_node, description): amplitude 0.4, FC 0.1, FF index 0, KW index 0, WS 0; Q1 FPM 2.4 SQ index 0, Q2 FPM 1.8 SQ index 1, Q3 FPM 2.4 SQ index 2
+  R6: the unrestricted best node has amplitude 0.4; no comparison (description)
+[simple] tables p101s (tag c20j0s101e10, population 101) loaded, shape (13, 4, 6, 2, 8, 3, 4, 4) (15 s)
+ii-p101s PASS: p101s: stored uncorrected counts D2 x log-probabilities -> E 6.273435453, A 0.189913735; stored table -> E 6.273435453, A 0.189913735; |dE| 0.00e+00, |dA| 2.78e-17 (bar 1e-09)
+ii-b-p101s PASS: p101s: the batched combiner against joint(), amp_of(), post_shared() on the stored table: largest |difference| 2.78e-17 (bar 1e-09)
+  p101s, real sky on corrected velocities through this path (no output of calcs/stage4qh_read.py to compare with): E 8.61302, A 0.106300, share on 0 0.0272
+  p101s best node among the nodes of amplitude 0: amplitude 0, FC 0.1, FF index 0, KW index 0, WS 0.045; Q1 FPM 3 SQ index 0, Q2 FPM 1.8 SQ index 1, Q3 FPM 3 SQ index 2
+  p101s best node among the nodes of amplitude 0.3: amplitude 0.3, FC 0.1, FF index 0, KW index 0, WS 0; Q1 FPM 2.1 SQ index 1, Q2 FPM 2.4 SQ index 1, Q3 FPM 3 SQ index 2
+  p101s best node over every amplitude (calcs/stage4qg_synth.py best_node, description): amplitude 0.1, FC 0.1, FF index 0, KW index 0, WS 0; Q1 FPM 4.2 SQ index 0, Q2 FPM 2.4 SQ index 1, Q3 FPM 3 SQ index 2
+  p101s: the unrestricted best node has amplitude 0.1; no comparison (description)
+
+D PASS: draw_at at amplitude 0 returns the same counts as draw() of calcs/stage4qg_synth.py (seed 20264116, R6)
+iii-R6-a0 PASS: drawn cells of R6 (amplitude 0): largest |sum of probabilities per stratum and separation bin - 1| 4.44e-16 (bar 1e-09)
+iv-R6-a0 PASS: 200 skies of R6 (amplitude 0, seed 20264116): pairs per stratum and separation bin equal the real ones in every sky: yes; pairs lost to skipped bins per sky 0
+  [simple] drawn from R6 (amplitude 0, seed 20264116), read own (R6), cross (p101s) (4 s)
+iii-R6-a0.3 PASS: drawn cells of R6 (amplitude 0.3): largest |sum of probabilities per stratum and separation bin - 1| 3.33e-16 (bar 1e-09)
+iv-R6-a0.3 PASS: 200 skies of R6 (amplitude 0.3, seed 20264117): pairs per stratum and separation bin equal the real ones in every sky: yes; pairs lost to skipped bins per sky 0
+  [simple] drawn from R6 (amplitude 0.3, seed 20264117), read own (R6), cross (p101s) (3 s)
+iii-p101s-a0 PASS: drawn cells of p101s (amplitude 0): largest |sum of probabilities per stratum and separation bin - 1| 2.22e-16 (bar 1e-09)
+iv-p101s-a0 PASS: 200 skies of p101s (amplitude 0, seed 20265116): pairs per stratum and separation bin equal the real ones in every sky: yes; pairs lost to skipped bins per sky 0
+  [simple] drawn from p101s (amplitude 0, seed 20265116), read own (p101s), cross (R6) (3 s)
+iii-p101s-a0.3 PASS: drawn cells of p101s (amplitude 0.3): largest |sum of probabilities per stratum and separation bin - 1| 2.22e-16 (bar 1e-09)
+iv-p101s-a0.3 PASS: 200 skies of p101s (amplitude 0.3, seed 20265117): pairs per stratum and separation bin equal the real ones in every sky: yes; pairs lost to skipped bins per sky 0
+  [simple] drawn from p101s (amplitude 0.3, seed 20265117), read own (p101s), cross (R6) (3 s)
+
+[BE] tables R7 (tag c20j0be10, population 31) loaded, shape (13, 4, 6, 2, 8, 3, 4, 4) (29 s)
+ii-R7 PASS: R7: stored uncorrected counts D2 x log-probabilities -> E 5.754123836, A 0.044470372; stored table -> E 5.754123836, A 0.044470372; |dE| 0.00e+00, |dA| 3.97e-14 (bar 1e-09)
+ii-b-R7 PASS: R7: the batched combiner against joint(), amp_of(), post_shared() on the stored table: largest |difference| 0.00e+00 (bar 1e-09)
+ii-c-R7 PASS: R7, real sky on corrected velocities through this path: E 4.73136 (4.73136), A 0.299985 (0.299985), p0 0.2052 (0.2052), pws 0: 0.6016, 0.045: 0.3984, 0.1: 0.0000, 0.2: 0.0000 (0: 0.6016, 0.045: 0.3984, 0.1: 0.0000, 0.2: 0.0000) (in brackets: data/stage4qg_read2.txt)
+  R7 best node among the nodes of amplitude 0: amplitude 0, FC 0.1, FF index 0, KW index 0, WS 0.045; Q1 FPM 3 SQ index 0, Q2 FPM 1.8 SQ index 1, Q3 FPM 1.8 SQ index 2
+  R7 best node among the nodes of amplitude 0.3: amplitude 0.3, FC 0.1, FF index 0, KW index 0, WS 0; Q1 FPM 1.8 SQ index 0, Q2 FPM 1.8 SQ index 1, Q3 FPM 2.4 SQ index 2
+  R7 best node over every amplitude (calcs/stage4qg_synth.py best_node, description): amplitude 0.4, FC 0.1, FF index 0, KW index 0, WS 0; Q1 FPM 2.4 SQ index 0, Q2 FPM 3 SQ index 1, Q3 FPM 2.4 SQ index 2
+  R7: the unrestricted best node has amplitude 0.4; no comparison (description)
+[BE] tables p101b (tag c20j0b101e10, population 101) loaded, shape (13, 4, 6, 2, 8, 3, 4, 4) (30 s)
+ii-p101b PASS: p101b: stored uncorrected counts D2 x log-probabilities -> E 8.099469209, A 0.101556710; stored table -> E 8.099469209, A 0.101556710; |dE| 0.00e+00, |dA| 9.38e-15 (bar 1e-09)
+ii-b-p101b PASS: p101b: the batched combiner against joint(), amp_of(), post_shared() on the stored table: largest |difference| 0.00e+00 (bar 1e-09)
+  p101b, real sky on corrected velocities through this path (no output of calcs/stage4qh_read.py to compare with): E 9.30281, A 0.115985, share on 0 0.0274
+  p101b best node among the nodes of amplitude 0: amplitude 0, FC 0.1, FF index 0, KW index 0, WS 0.045; Q1 FPM 3 SQ index 0, Q2 FPM 1.8 SQ index 1, Q3 FPM 3 SQ index 2
+  p101b best node among the nodes of amplitude 0.3: amplitude 0.3, FC 0.1, FF index 0, KW index 0, WS 0; Q1 FPM 4.2 SQ index 0, Q2 FPM 2.4 SQ index 1, Q3 FPM 3 SQ index 2
+  p101b best node over every amplitude (calcs/stage4qg_synth.py best_node, description): amplitude 0.1, FC 0.1, FF index 0, KW index 0, WS 0.045; Q1 FPM 3 SQ index 0, Q2 FPM 1.2 SQ index 1, Q3 FPM 1.2 SQ index 2
+  p101b: the unrestricted best node has amplitude 0.1; no comparison (description)
+
+iii-R7-a0 PASS: drawn cells of R7 (amplitude 0): largest |sum of probabilities per stratum and separation bin - 1| 4.44e-16 (bar 1e-09)
+iv-R7-a0 PASS: 200 skies of R7 (amplitude 0, seed 20264216): pairs per stratum and separation bin equal the real ones in every sky: yes; pairs lost to skipped bins per sky 0
+  [BE] drawn from R7 (amplitude 0, seed 20264216), read own (R7), cross (p101b) (3 s)
+iii-R7-a0.3 PASS: drawn cells of R7 (amplitude 0.3): largest |sum of probabilities per stratum and separation bin - 1| 2.22e-16 (bar 1e-09)
+iv-R7-a0.3 PASS: 200 skies of R7 (amplitude 0.3, seed 20264217): pairs per stratum and separation bin equal the real ones in every sky: yes; pairs lost to skipped bins per sky 0
+  [BE] drawn from R7 (amplitude 0.3, seed 20264217), read own (R7), cross (p101b) (3 s)
+iii-p101b-a0 PASS: drawn cells of p101b (amplitude 0): largest |sum of probabilities per stratum and separation bin - 1| 2.22e-16 (bar 1e-09)
+iv-p101b-a0 PASS: 200 skies of p101b (amplitude 0, seed 20265216): pairs per stratum and separation bin equal the real ones in every sky: yes; pairs lost to skipped bins per sky 0
+  [BE] drawn from p101b (amplitude 0, seed 20265216), read own (p101b), cross (R7) (4 s)
+iii-p101b-a0.3 PASS: drawn cells of p101b (amplitude 0.3): largest |sum of probabilities per stratum and separation bin - 1| 2.22e-16 (bar 1e-09)
+iv-p101b-a0.3 PASS: 200 skies of p101b (amplitude 0.3, seed 20265217): pairs per stratum and separation bin equal the real ones in every sky: yes; pairs lost to skipped bins per sky 0
+  [BE] drawn from p101b (amplitude 0.3, seed 20265217), read own (p101b), cross (R7) (4 s)
+
+TABLE per family, direction, truth and read: medians over the skies of p0 (share on amplitude 0), A, E; for amplitude 0.3 also the share of skies whose largest posterior is on 0.3 or 0.4
+  simple drawn from R6 at amplitude 0, own   read (R6): p0 0.9869; A 0.0022; E +18.218
+           p0 percentiles: 5th 0.2297, 16th 0.7343, 50th 0.9869, 84th 0.9993, 95th 0.9999
+  simple drawn from R6 at amplitude 0, cross read (p101s): p0 0.0966; A 0.1627; E +10.034
+           p0 percentiles: 5th 0.0002, 16th 0.0027, 50th 0.0966, 84th 0.6705, 95th 0.9500
+  simple drawn from R6 at amplitude 0.3, own   read (R6): p0 0.0002; A 0.2987; E +7.884; largest on 0.3 or 0.4 in 0.9150 of skies
+           p0 percentiles: 5th 0.0000, 16th 0.0000, 50th 0.0002, 84th 0.0040, 95th 0.0926
+  simple drawn from R6 at amplitude 0.3, cross read (p101s): p0 0.0135; A 0.2047; E +8.439; largest on 0.3 or 0.4 in 0.4500 of skies
+           p0 percentiles: 5th 0.0000, 16th 0.0005, 50th 0.0135, 84th 0.2182, 95th 0.6761
+  simple drawn from p101s at amplitude 0, own   read (p101s): p0 0.9897; A 0.0018; E +18.608
+           p0 percentiles: 5th 0.2445, 16th 0.6383, 50th 0.9897, 84th 0.9996, 95th 1.0000
+  simple drawn from p101s at amplitude 0, cross read (R6): p0 0.0918; A 0.1227; E +13.757
+           p0 percentiles: 5th 0.0008, 16th 0.0066, 50th 0.0918, 84th 0.7754, 95th 0.9519
+  simple drawn from p101s at amplitude 0.3, own   read (p101s): p0 0.0001; A 0.2998; E +6.462; largest on 0.3 or 0.4 in 0.9450 of skies
+           p0 percentiles: 5th 0.0000, 16th 0.0000, 50th 0.0001, 84th 0.0046, 95th 0.0520
+  simple drawn from p101s at amplitude 0.3, cross read (R6): p0 0.0114; A 0.2411; E +6.893; largest on 0.3 or 0.4 in 0.4950 of skies
+           p0 percentiles: 5th 0.0000, 16th 0.0003, 50th 0.0114, 84th 0.3769, 95th 0.8511
+  BE     drawn from R7 at amplitude 0, own   read (R7): p0 0.9746; A 0.0054; E +12.897
+           p0 percentiles: 5th 0.2871, 16th 0.7259, 50th 0.9746, 84th 0.9989, 95th 0.9998
+  BE     drawn from R7 at amplitude 0, cross read (p101b): p0 0.0782; A 0.1790; E +4.273
+           p0 percentiles: 5th 0.0002, 16th 0.0042, 50th 0.0782, 84th 0.6989, 95th 0.9234
+  BE     drawn from R7 at amplitude 0.3, own   read (R7): p0 0.0004; A 0.2990; E +7.619; largest on 0.3 or 0.4 in 0.9250 of skies
+           p0 percentiles: 5th 0.0000, 16th 0.0000, 50th 0.0004, 84th 0.0226, 95th 0.1296
+  BE     drawn from R7 at amplitude 0.3, cross read (p101b): p0 0.0587; A 0.2081; E +7.085; largest on 0.3 or 0.4 in 0.4900 of skies
+           p0 percentiles: 5th 0.0003, 16th 0.0023, 50th 0.0587, 84th 0.5197, 95th 0.9501
+  BE     drawn from p101b at amplitude 0, own   read (p101b): p0 0.9884; A 0.0021; E +15.236
+           p0 percentiles: 5th 0.1606, 16th 0.6778, 50th 0.9884, 84th 0.9993, 95th 0.9999
+  BE     drawn from p101b at amplitude 0, cross read (R7): p0 0.0964; A 0.1449; E +7.346
+           p0 percentiles: 5th 0.0013, 16th 0.0056, 50th 0.0964, 84th 0.7232, 95th 0.9575
+  BE     drawn from p101b at amplitude 0.3, own   read (p101b): p0 0.0003; A 0.2994; E +1.356; largest on 0.3 or 0.4 in 0.9000 of skies
+           p0 percentiles: 5th 0.0000, 16th 0.0000, 50th 0.0003, 84th 0.0163, 95th 0.1262
+  BE     drawn from p101b at amplitude 0.3, cross read (R7): p0 0.0128; A 0.2454; E +2.954; largest on 0.3 or 0.4 in 0.3950 of skies
+           p0 percentiles: 5th 0.0001, 16th 0.0008, 50th 0.0128, 84th 0.2139, 95th 0.7974
+
+LINE W4 (drawn from population 31 at amplitude 0; applied mechanically)
+  control, own-read median share on zero (VOID if below 0.50): simple 0.9869, BE 0.9746 -> not VOID
+  [simple] real sky read with p101s's tables: share on zero 0.0272; cross-read skies at or below it: 75 of 200 -> p0 0.3750
+  [BE] real sky read with p101b's tables: share on zero 0.0274; cross-read skies at or below it: 70 of 200 -> p0 0.3500
+  W4 (NULL-COMPATIBLE if p0 at least 0.05 in at least one family; NOT NULL-COMPATIBLE if below 0.01 in both; BETWEEN otherwise): NULL-COMPATIBLE
+  printed without a line, the reverse direction (drawn from 101 at amplitude 0, read with 31; real value = the real sky read with 31's tables, R6 / R7):
+    [simple] real share on zero 0.2101; cross-read skies at or below it 123 of 200 (0.6150)
+    [BE] real share on zero 0.2052; cross-read skies at or below it 119 of 200 (0.5950)
+
+run time 0.7 min (CPU)
+Moves no credence; changes no wording by itself.
+checks: 27 of 27 PASS
