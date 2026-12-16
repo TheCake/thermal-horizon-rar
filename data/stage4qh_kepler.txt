@@ -1,0 +1,54 @@
+Stage 4QH W7: the fit's integrator (stage2b_population.py kernel, as called by
+stage9i_finealpha.py L880-882) on the near-parabolic component, against the analytic
+Kepler state at the same time. Amplitude 0. Mark (calcs/stage4qh_spec.md W7): PASS if
+median relative error of separation and of speed < 0.01, share with error > 0.10 in
+either < 0.01, and D < 0.01 for scaled speed and sky-plane angle; FAIL otherwise.
+pieces taken verbatim from calcs/stage9i_finealpha.py (line ranges): load_tab L137-140, build_pop L286-365, e_of_x L367-374, vp_c L376-386, project L388-400, L135, L141-143, L160-163, run via L131-134
+population: build_pop seed 20261216 (own), N 400000; eta 1.05, w_rad 0.3; run(..., 8, 2500, 5, a0=A0_CAN, tab=tab_a, lny0, dlny, vp=vp_c)
+
+  CHECK tab_a == 1 exactly at amplitude 0 (both families): PASS  (len 512; the two families give the same run at 0)
+GPU run of 400000 orbits: 642.1 s wall (incl. population)
+  CHECK near-parabolic component: >= 100,000 orbits, e in [0.95, 0.995]: PASS  (n 120217, e 0.950000 to 0.995000)
+power-law part: n 279783, e 0.0016 to 0.950000
+  CHECK kernel clock out[4]/om_rot = nsteps*P/spo: PASS  (max |diff|/P 8.67e-10)
+  CHECK Kepler solver residual < 1e-12: PASS  (max 8.88e-16)
+  CHECK analytic states: energy and angular momentum = the orbit's to 1e-10: PASS  (max rel 1.09e-12, 2.49e-14)
+  CHECK analytic state at M = 0 is the kernel start (rp, Newtonian vp): PASS  (max rel 1.89e-15)
+vp_c (32-node quadrature, amplitude 0) against Newtonian vp: max rel 8.26e-14, near-parabolic 1.55e-15
+
+== near-parabolic component (e 0.95 to 0.995), the mark ==
+near-parabolic, all: n 120217
+  median rel error: separation 9.000e-05, speed 2.907e-04; 90th pct 8.508e-04, 1.275e-03; max 2.650e+00, 5.131e-01
+  share with error > 0.10 in either: 0.00052  (> 0.01: 0.00928)
+  D scaled speed 0.00017, D sky-plane angle 0.00021  (both states projected with the fit's project; within the fit's 0.2-50 kAU, each by its own separation: 0.00018, 0.00019)
+  returned unbound: 0 (0.00e+00); median |rel energy error| 5.77e-06, max 3.79e-05
+
+== the same split in three eccentricity ranges ==
+near-parabolic, e 0.95-0.97: n 53471
+  median rel error: separation 4.912e-05, speed 1.550e-04; 90th pct 3.736e-04, 2.943e-04; max 2.600e-02, 1.354e-02
+  share with error > 0.10 in either: 0.00000  (> 0.01: 0.00209)
+  D scaled speed 0.00019, D sky-plane angle 0.00022  (both states projected with the fit's project; within the fit's 0.2-50 kAU, each by its own separation: 0.00020, 0.00020)
+  returned unbound: 0 (0.00e+00); median |rel energy error| 3.53e-06, max 6.00e-06
+near-parabolic, e 0.97-0.99: n 53329
+  median rel error: separation 1.221e-04, speed 4.318e-04; 90th pct 9.624e-04, 1.012e-03; max 2.853e-01, 1.815e-01
+  share with error > 0.10 in either: 0.00045  (> 0.01: 0.01153)
+  D scaled speed 0.00030, D sky-plane angle 0.00032  (both states projected with the fit's project; within the fit's 0.2-50 kAU, each by its own separation: 0.00035, 0.00031)
+  returned unbound: 0 (0.00e+00); median |rel energy error| 8.49e-06, max 1.89e-05
+near-parabolic, e 0.99-0.995: n 13417
+  median rel error: separation 3.374e-04, speed 1.391e-03; 90th pct 2.629e-03, 3.030e-03; max 2.650e+00, 5.131e-01
+  share with error > 0.10 in either: 0.00291  (> 0.01: 0.02899)
+  D scaled speed 0.00097, D sky-plane angle 0.00089  (both states projected with the fit's project; within the fit's 0.2-50 kAU, each by its own separation: 0.00097, 0.00077)
+  returned unbound: 0 (0.00e+00); median |rel energy error| 2.48e-05, max 3.79e-05
+
+== control: the power-law part (e < 0.95) ==
+power-law part: n 279783
+  median rel error: separation 2.676e-08, speed 4.107e-08; 90th pct 1.412e-05, 2.860e-05; max 5.540e-03, 2.889e-03
+  share with error > 0.10 in either: 0.00000  (> 0.01: 0.00000)
+  D scaled speed 0.00003, D sky-plane angle 0.00004  (both states projected with the fit's project; within the fit's 0.2-50 kAU, each by its own separation: 0.00003, 0.00004)
+  returned unbound: 0 (0.00e+00); median |rel energy error| 1.73e-09, max 3.48e-06
+
+extra: against the Kepler orbit of the kernel's actual start (vp from vp_c), near-parabolic:
+  median rel error separation 9.000e-05, speed 2.907e-04; share > 0.10 in either 0.00052
+
+mark inputs: median 9.000e-05 / 2.907e-04 (< 0.01), share 0.00052 (< 0.01), D 0.00017 / 0.00021 (< 0.01)
+W7 mark: PASS; internal checks 6 of 6 passed
