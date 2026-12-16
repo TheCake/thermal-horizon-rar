@@ -344,3 +344,27 @@ unevenly with the amplitude; and a control clause is to be tried on stand-ins be
 that carries it is committed.
 
 Paper 1 is not edited by this addition. No credence moves.
+
+## Addition, 2026-12-16 22:29 UTC: plan of a look at the uneven growth of the distance (description, no line)
+
+Written before the look; committed alone. Stored tables of the twelve runs only; no fit, no GPU;
+moves no credence. The outcome above found sqrt(S) at 1.64, 2.97, 7.54 for the amplitudes 0.1,
+0.3, 0.5 (simple law), not in proportion to the amplitude, with the cause not examined. Before
+any amplitude grid is used again the cause has to be known. Four questions, fixed now, answered
+as description with the cross products of the outcome above (ten splits):
+
+1. Where S comes from: its shares per separation bin, per velocity bin and per angle group at
+   0.1, 0.3 and 0.5, both laws.
+2. Whether the growth is continuous: S from zero to every node up to 1.2, and S between
+   neighbouring nodes.
+3. Whether a hard edge of the model moves across a histogram edge: the cut on scaled speed in
+   the fit scripts, read in the code, against the velocity bin edges; and the amplitude at which
+   probability first appears in cells that hold next to none at amplitude 0.
+4. Whether the unevenness lives in nearly empty cells, where the squared-difference form weighs
+   too much: S again with the cells below a probability of 1e-4 and of 1e-3 at the reference
+   left out, and the expected log-likelihood difference without the squared form beside it.
+
+No word is attached. If the answer to 3 or 4 is yes, the squared distance is not the right
+measure at 0.5 and the outcome above is to be read with that; if the growth is uneven in well
+filled cells as well, the amplitude nodes of the model differ by more than the amplitude, and
+that is a question about how the tables are built.
