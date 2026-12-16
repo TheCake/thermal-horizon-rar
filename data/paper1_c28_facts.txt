@@ -1,0 +1,42 @@
+Paper 1, facts for draft 0.23 (calcs/paper1_c28_facts.py); EDR3 through calcs/dr4_t3_loader.py; no DR4 table read
+row | quantity | value
+C28-01 | pairs | 14071
+C28-02 | CHECK PASS | exact formula against the loader turn, largest |difference| [mas/yr], mark 1e-9 | 2.27e-13
+C28-03 | CHECK PASS | scaled velocity from the printed equation against the loader (T3_ROT=1), largest |difference|, mark 1e-9 | 8.44e-14
+C28-04 | CHECK PASS | same with the turn term set to zero against the loader (T3_ROT unset), mark 1e-12 | 2.22e-16
+C28-05 | first-order form against the exact one: largest |difference| in the scaled velocity; largest share of the term | 1.73e-04; 0.0332
+C28-06.1 | removed term at 0.2-2 kAU (N 9950): km/s median, p90; over the velocity scale median, p90 | 0.0003, 0.0022; 0.0002, 0.0021
+C28-06.2 | removed term at 2-6 kAU (N 2684): km/s median, p90; over the velocity scale median, p90 | 0.0015, 0.0100; 0.0024, 0.0187
+C28-06.3 | removed term at 6-20 kAU (N 1223): km/s median, p90; over the velocity scale median, p90 | 0.0038, 0.0293; 0.0104, 0.0936
+C28-06.4 | removed term at 20-50 kAU (N 214): km/s median, p90; over the velocity scale median, p90 | 0.0135, 0.0643; 0.0597, 0.3388
+C28-07 | CHECK PASS | medians over the velocity scale reproduce the printed 0.0002 / 0.002 / 0.010 / 0.060 (one significant digit) | 0.0002 / 0.0024 / 0.0104 / 0.0597
+C28-08 | stored mask data/stage7l_cookmask.npy: selected; fill value 1e20 in both RV columns; two catalogue RVs | 1194; 589; 605
+C28-09 | CHECK PASS | the counts equal the stored line of data/stage4qe_modelfree.txt | stored (1194, 589, 605)
+C28-10 | CHECK PASS | re-run of calcs/stage7l_cookmask.py (save line removed, catalogue passed in): same rows as the stored mask | 1194 selected, 589 fill, 605 two RVs
+C28-11 | ratio 1421 / pairs with two RVs | 2.349
+C28-12 | CHECK PASS | pool sizes per bin (they set the draws of p[pick] and so the random stream) | [9950, 2684, 1223, 214]
+C28-13.31 | seed 31: share of drawn slots inside the validity limits (slot 1, slot 2) | 0.5627, 0.5625
+C28-14.31.10 | seed 31, f_c 0.10: pairs with >=1 drawn companion; >=1 inside the validity limits; both stars drawn | 0.1901; 0.1089; 0.0099
+C28-14.31.20 | seed 31, f_c 0.20: pairs with >=1 drawn companion; >=1 inside the validity limits; both stars drawn | 0.3603; 0.2124; 0.0400
+C28-14.31.35 | seed 31, f_c 0.35: pairs with >=1 drawn companion; >=1 inside the validity limits; both stars drawn | 0.5777; 0.3549; 0.1224
+C28-13.101 | seed 101: share of drawn slots inside the validity limits (slot 1, slot 2) | 0.5621, 0.5624
+C28-14.101.10 | seed 101, f_c 0.10: pairs with >=1 drawn companion; >=1 inside the validity limits; both stars drawn | 0.1905; 0.1094; 0.0099
+C28-14.101.20 | seed 101, f_c 0.20: pairs with >=1 drawn companion; >=1 inside the validity limits; both stars drawn | 0.3607; 0.2121; 0.0398
+C28-14.101.35 | seed 101, f_c 0.35: pairs with >=1 drawn companion; >=1 inside the validity limits; both stars drawn | 0.5777; 0.3541; 0.1226
+C28-15 | companion prior of the stratified fits, normalized weights on f_c nodes 0.00 / 0.10 / 0.20 / 0.35 / 0.50 / 0.70 | 0.0000 / 0.2140 / 0.3645 / 0.4176 / 0.0039 / 0.0000
+C28-16.1 | 0.2-2 kAU (N 9950), no radial-velocity term in either: above the edge with the plain difference; with the turn removed; inside->outside; outside->inside | 1; 1; 0; 0
+C28-16.2 | 2-6 kAU (N 2684), no radial-velocity term in either: above the edge with the plain difference; with the turn removed; inside->outside; outside->inside | 0; 0; 0; 0
+C28-16.3 | 6-20 kAU (N 1223), no radial-velocity term in either: above the edge with the plain difference; with the turn removed; inside->outside; outside->inside | 0; 2; 2; 0
+C28-16.4 | 20-50 kAU (N 214), no radial-velocity term in either: above the edge with the plain difference; with the turn removed; inside->outside; outside->inside | 0; 1; 1; 0
+C28-16.5 | 0.2-50 kAU (N 14071), no radial-velocity term in either: above the edge with the plain difference; with the turn removed; inside->outside; outside->inside | 1; 4; 3; 0
+C28-17 | CHECK PASS | the four lines found in data/stage3j_summary.txt (read, not recomputed) | 
+C28-18 | main-sequence width sigma(M_G | colour) [mag] | 0.275
+C28-19 | fractional mass error per star: median (16th, 84th percentile) | 0.056 (0.045, 0.081)
+C28-20 | fractional error of the pair total mass: median | 0.048
+C28-21 | fractional error of the velocity scale (half the above): median (16th, 84th percentile) | 0.024 (0.020, 0.031)
+C28-22 | pairs with pair-maximum RUWE > 1.4: number, share | 1658, 0.1178
+C28-23 | pairs with pair-maximum RUWE > 2: number, share; maximum | 463, 0.0329; 19.27
+C28-24 | quartile edges of pair-maximum RUWE | 1.0506 / 1.1179 / 1.2312
+C28-25 | CHECK PASS | these edges give the same four strata as the loader's t3_strata (the stratified fits' rule) | stratum sizes 3518 / 3518 / 3517 / 3518
+C28-26 | largest pair-maximum RUWE in the three cleaner quartiles | 1.2311
+checks: 9 of 9 PASS
