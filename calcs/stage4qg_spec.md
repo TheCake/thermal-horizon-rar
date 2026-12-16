@@ -181,3 +181,101 @@ plan the depth term belongs in the model (PARTLY), with the caution that its siz
 written and that its effect is smaller than the spread between realizations measured in stage 4QF
 (standard deviation 3.5 and 5.9 in E). Not run: the other realizations on this noise grid; where
 in separation the floor of 0.10 km/s comes from.
+
+## Addition, 2026-12-16 07:22 UTC: three further reads, fixed before any of them (the author: "Ok go for it")
+
+The author has read the outcome above, with the failed size check, and gave the go for the two
+steps I had asked for: a second realization on the open noise grid, and where the floor of about
+0.10 km/s comes from. He gave no word to void the two runs with the depth term; they stay on
+record with the failed check beside them. A third read is added here because it costs no GPU
+and can undo the floor as a finding. EDR3 only; no DR4 table is read; moves no credence.
+
+### Part H: realization 101 on the open noise grid (GPU, two runs of about 71 minutes)
+
+R4 = simple family, realization 101, no depth term; R5 = occupation family, realization 101, no
+depth term. Same joint noise grid as R0 and R2, same wrapper, corrected velocities, ceiling 2.0.
+
+Check H1, before any read of a run: its tables restricted to the old nodes of the noise factor
+and of the second width equal the tables of the same realization and family from stage 4QF
+(tags c20r101s and c20r101b) exactly (largest absolute difference 0). A run that fails H1 is not
+read.
+
+Lines, each on its own quantity, so that every outcome has a name:
+- Z, zero preferred. REPRODUCED if the share of the amplitude posterior on the node 0 is at least
+  0.90 in both runs; PARTLY if it is at least 0.50 in both and below 0.90 in at least one; NOT
+  REPRODUCED if it is below 0.50 in at least one.
+- X, the exclusion of an amplitude of 0.5. HOLDS if E is at least 5 in both runs; WEAKENED if E
+  is at least 0 in both and below 5 in at least one; FAILS if E is below 0 in at least one.
+- F, the floor. REPRODUCED if the second width is BRACKETED (line of stage 4QF part D) with its
+  largest share on 0.10 in both runs; MOVED otherwise, and the posterior is printed.
+The companion-fraction posterior and the noise factor are printed without a line.
+
+On the capped grid this realization gave E 30.74 (simple) and 25.90 (occupation), A 0.000 and
+0.008. My statements: Z REPRODUCED 0.70; X HOLDS 0.95; F REPRODUCED 0.75; E above the values of
+realization 31 (29.47 and 18.97) in both runs 0.60.
+
+### Part S: where the floor comes from (stored tables, no GPU)
+
+The stored tables keep the model log-probabilities of every separation bin apart (0.2 to 2, 2 to
+6, 6 to 20 and 20 to 50 kAU), and the likelihood is a product over the bins. So the fits can be
+read again with the second width taking its own value in each separation bin, every other axis
+shared and marginalized exactly as in the reader of this stage, with the reader's prior on the
+second width applied in each bin. Read for R0 and R2 (lines), and printed for R1, R3 and, when
+they exist, R4 and R5.
+
+Check S0, before any read: with the four values forced equal, the new reader returns E, A, the
+amplitude posterior and the posterior of the second width of data/stage4qg_read_all.txt to
+every printed digit. A reader that fails S0 is not used.
+
+Lines:
+- S1, where. A separation bin asks for the floor if its share of the posterior on a second width
+  of 0.10 km/s or more is at least 0.50. ALL SEPARATIONS if all four bins ask in both runs; CLOSE
+  ONLY if, in both runs, both bins below 6 kAU ask and neither bin above 6 kAU asks; WIDE ONLY if,
+  in both runs, both bins above 6 kAU ask and neither bin below asks; MIXED in every other case,
+  with the table printed.
+- S2, zero preferred when the floor is free in each bin: HOLDS, PARTLY, MOVES by the thresholds
+  of line Z (0.90 and 0.50) on R0 and R2.
+- S3, the exclusion when the floor is free in each bin: HOLDS, WEAKENED, FAILS by the thresholds
+  of line X on R0 and R2.
+Printed without a line: the same split for the noise factor with the second width shared, and
+for both together; the companion-fraction posterior in each read; and, at the best node of the
+shared fit, how much of the difference in log-likelihood between the amplitudes 0 and 0.5 comes
+from each separation bin.
+
+What each outcome means for Paper 1 (fixed now). I expect the amplitude to act mostly in the two
+bins above 6 kAU (the last printed quantity says whether it does; the words CLOSE and WIDE below
+are read with it). ALL SEPARATIONS with S2 HOLDS: the floor behaves as a term of every pair, and
+the paper may say that zero is preferred with the floor free. CLOSE ONLY: the demand comes from
+pairs in which the amplitude has no leverage; if S2 HOLDS, zero is preferred without the floor
+in the wide pairs, which is stronger than what R0 and R2 show; if S2 is PARTLY or MOVES, the paper
+must say that the preference for zero rests on giving wide pairs the floor found in close pairs.
+WIDE ONLY: the floor competes with the amplitude in the bins that carry the test, the paper says
+so, and what it may claim is what line S3 leaves. In every case the exclusion is quoted from S3
+beside the value of the shared fit.
+
+My statements: S1 ALL SEPARATIONS 0.35, MIXED 0.30, CLOSE ONLY 0.25, WIDE ONLY 0.10; S2 HOLDS
+0.55; S3 HOLDS 0.90.
+
+### Part T: can the difference between realizations make the floor? (stored tables, no GPU; after Part H)
+
+Stage 4QF part C found that a sky drawn from one realization and read with the tables of the
+other loses 5 to 10 units of E and returns an amplitude of 0.10 to 0.17. The same could happen
+on the axis of the second width: model histograms that differ in their fine structure from the
+sky are helped by broadening. Test, per family: draw 200 skies from the tables of realization
+31 (R0, R2) at amplitude 0 and at the best node of the real sky in the joint fit for every
+other axis (the shared axes at their joint best values, the two axes fitted per stratum at that
+stratum's best values), but with the second width set to 0.045 km/s (truth below the floor); read each sky with the tables of the same realization (own read) and with those of
+realization 101 (R4, R5; cross read), with the reader of this stage. Quantity: per sky, the
+share of the posterior of the second width on 0.10 km/s or more; its median over the 200 skies.
+
+Lines. The own read is the control: if its median exceeds 0.20 the test is VOID. Otherwise, by
+the median of the cross read in both families: MADE BY THE TEMPLATES if it is at least 0.50 in
+both; NOT MADE BY THE TEMPLATES if it is at most 0.20 in both; UNDECIDED in every other case.
+Printed without a line: the same with truth 0 for the second width; the amplitude and E of the
+cross reads; the reverse direction (drawn from 101, read with 31).
+
+What it means: MADE BY THE TEMPLATES withdraws the floor as a property of the sky (it is then a
+property of comparing a sky with a finite model population, and the paper says that); NOT MADE
+leaves the floor to the sky and to what parts H and S say about it.
+
+My statements: NOT MADE BY THE TEMPLATES 0.50; UNDECIDED 0.25; MADE 0.25.
