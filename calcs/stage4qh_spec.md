@@ -99,3 +99,55 @@ W1: largest evidence at 0.05 or 0.10: 0.55; at 0.00: 0.20; at 0.15 or 0.20: 0.25
 W2: ZERO PREFERRED 0.05; exclusion HOLDS 0.35, WEAKENED 0.55; ZERO DISFAVOURED 0.10, NOT
 DISFAVOURED 0.50. W3: REPRODUCED 0.45, MIXED 0.35, NOT REPRODUCED 0.20. W4: NULL-COMPATIBLE 0.50,
 NOT 0.20. W5: share on zero at least 0.50 in at least one family 0.50.
+
+## Addition, 2026-12-16 10:25 UTC: two further items, fixed before any of the stage's runs is read
+
+Two outside readers were given the numbers of stage 4QG part V and asked how they would read
+them (their texts are kept out of the repository). Both would withdraw the limit, both read the
+posterior at the weight 0.10 as unresolved and not as a preference (per amplitude node, 0.3 and
+0.4 are only 1.5 to 3 times as likely as zero; the posterior falls and rises between neighbouring
+nodes by 2 to 6 units, which no smooth likelihood does and which points to the finite size of a
+model population), and both asked for the items below. All twelve runs are in progress; none has
+been read.
+
+### W6: prints from the stored tables (no lines; no GPU)
+
+(a) Per run, the logarithm of the marginal likelihood at each amplitude node (zero at amplitude
+    0) with the best nuisance node at each, so that the shape of the curve can be seen.
+(b) The two model populations combined: at the weights 0.10 and 0.30 the model probability of
+    every histogram cell is averaged over populations 31 and 101 before the logarithm is taken
+    (one population of twice the size), and the real sky is read with the averaged tables: E, A,
+    the amplitude posterior, the curve of (a). If the unevenness of (a) is the finite population,
+    it should shrink.
+(c) Per separation bin and weight, the log-evidence of that bin alone (every nuisance and the
+    amplitude marginalized): whether the pairs above 6 kAU by themselves prefer the same weight
+    as the pairs below 2 kAU, which dominate the total. One reader's objection is that a single
+    weight set by the close pairs could starve the wide pairs of eccentric orbits and push the
+    amplitude up there.
+(d) In the bin of 6 to 20 kAU, at the weights 0.10 and 0.30: the change of log-likelihood between
+    the amplitudes 0 and 0.3 and between 0 and 0.5 by cell of scaled speed and angle (nuisances
+    at the best node of amplitude 0), summed over the clean strata: which cells carry the
+    amplitude.
+
+### W7: the integrator on the near-parabolic component (a check with a mark)
+
+Everything now turns on orbits of eccentricity 0.95 to 0.995, and what was checked for them in
+October is that the integrator keeps them bound, not that it gives each part of the orbit its
+share of time. Check: at amplitude 0, for at least 100,000 model orbits of that component drawn
+as the fit draws them, the state returned by the fit's own integrator is compared with the
+analytic Kepler state at the same time. Quantities: per orbit, the difference of separation and
+of speed relative to the analytic values; and the distributions of the scaled speed and of the
+angle between separation and velocity in the sky plane, model against analytic, as the largest
+difference between the two cumulative distributions (D).
+
+Mark, fixed now: PASS if the median relative error of separation and of speed is below 0.01, the
+share of orbits with an error above 0.10 in either is below 0.01, and D is below 0.01 for both
+distributions; FAIL otherwise. Printed too: the same for the power-law part of the eccentricity
+law (below 0.95), as a control, and the share of orbits the integrator returns as unbound.
+
+What it means: a FAIL means the weight of the component in the fits is not the weight of such
+orbits in the sky, and neither the old limit nor the preference of the data for a lighter weight
+can be read at face value until the integrator is repaired; the scan is then a scan of an
+artefact, and that is what would be reported. A PASS leaves the scan to be read as planned.
+
+My statement: PASS 0.75.
