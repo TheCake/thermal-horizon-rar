@@ -73,3 +73,78 @@ question of cost. In no case does a credence move: the signed map moves by its r
 I1: RESOLVING 0.25, BETWEEN 0.40, NOT RESOLVING 0.35; z0 above its single-population value in
 both families 0.85. I2, as description: share on zero with six populations at least 0.50 in both
 families 0.50; E at least 5 in both 0.60; D0 at least 10 in both 0.03. I3: AGREE 0.50.
+
+## Addition, 2026-12-16 17:24 UTC: the outcome
+
+Twelve runs, started side by side between 13:20 and 13:22 UTC, ended between 16:44 and 17:21 UTC
+(about three and a half to four hours each with twelve together, where I had said two). Every
+check on record as PASS. Output: data/stage4qi_read.txt (140 of 140 checks).
+
+### I1, the calibration by halves: VOID
+
+The control failed: skies drawn from the combined tables of a half and read with those same
+tables leave a median of 0.678 (simple) and 0.699 (occupation) of the posterior on zero (0.742
+and 0.740 in the reverse direction), below the 0.90 the plan asked for. The line therefore has no
+outcome word.
+
+The mark was mine and it was set wrongly. I took 0.90 from the own reads of single populations
+(0.97 and 0.92 in this configuration; 0.99 in stage 4QH). Those are high for a reason that does
+not carry over: a sky drawn from one population and read with the same population is recognised
+by the sampling pattern of each amplitude node, not only by the physics. With three populations
+averaged that pattern is diluted, and the own read shows what these data can do at best in this
+model: a Newtonian sky leaves a median of about 0.7 on zero, and a sky carrying an amplitude of
+0.3 is recognised as such in 0.71 to 0.83 of cases.
+
+The numbers, as description:
+
+| drawn from, read with | Newtonian skies, median share on zero | skies carrying 0.3, largest share on 0.3 or 0.4 |
+|---|---|---|
+| half A, half A (own) | 0.68 / 0.70 | 0.73 / 0.71 |
+| half A, half B | 0.28 / 0.32 | 0.43 / 0.53 |
+| half B, half A | 0.36 / 0.29 | 0.39 / 0.46 |
+| population 31, population 31 (own) | 0.97 / 0.92 | |
+| population 31, population 101 | 0.16 / 0.15 | 0.40 / 0.47 |
+
+(simple / occupation.) Had the control passed, the word would have been NOT RESOLVING (0.43 in
+the simple family is below 0.50). My statement that the share on zero across halves would exceed
+its single-population value in both families (0.85) is met: 0.28 against 0.16, 0.32 against 0.15.
+
+### I2, the real sky with six populations combined (description, since I1 is void)
+
+| | share on zero | largest shares | E | D0 |
+|---|---|---|---|---|
+| simple | 0.086 | 0.49 on 0.3, 0.36 on 0.1 | 9.37 | 1.74 |
+| occupation | 0.203 | 0.56 on 0.1 | 4.49 | 1.01 |
+
+Words of stage 4QH line W2: zero NOT PREFERRED, the exclusion WEAKENED, zero NOT DISFAVOURED.
+Single populations (simple family): share on zero 0.71, 0.004, 0.024, 0.004, 0.157, 0.140, the
+largest share on 0, 0.1, 0.4, 0.1, 0.3, 0.3, E from 4.1 to 13.5. The roughness of the curve does
+not fall with the number of populations combined (3.7 to 9.7 for single ones, 4.2 for six, simple
+family; 2.4 to 9.9 and 2.6, occupation).
+
+### I3, the halves on the real sky: DISAGREE
+
+Simple: the largest share on 0.3 (half A) and on 0.1 (half B), shares on zero 0.167 and 0.024.
+Occupation: on 0 and on 0.1, shares on zero 0.339 and 0.030.
+
+### What it means
+
+By the plan the calibration is void and nothing here is a statement about the sky. As
+description: three million model orbits do not resolve the amplitude. Reading across model
+populations comes closer to reading with the generating one as populations are added (0.15 to
+0.30 on zero for Newtonian skies, while the own read falls from 0.95 to 0.70), and the two would
+meet somewhere near one half to two thirds. So the larger part of what stage 4QH called the limit
+of the model population is a limit of the data in this model: with the eccentricity weight, the
+companion motion and the noise all free, about 1,170 clean pairs beyond 6 kAU carry little
+information on amplitudes below 0.4, whatever the size of the model. The real sky's share on
+zero (0.09 and 0.20 with six populations; 0.02 to 0.34 in the halves) lies inside what Newtonian
+skies give across halves (16th to 84th percentile 0.04 to 0.74, simple family) and inside what
+skies carrying 0.3 give (0.01 to 0.37). An amplitude of 0.5 is disfavoured by 9.4 and 4.5 units. This agrees
+with the notice placed on Paper 1 and adds to it that a larger model alone will not restore a
+limit or produce an amplitude from these pairs.
+
+My statements: I1 RESOLVING 0.25, BETWEEN 0.40, NOT RESOLVING 0.35: the outcome, VOID, was not
+among them. I2: share on zero at least 0.50 in both (0.50): no; E at least 5 in both (0.60): no
+(4.49); D0 at least 10 (0.03): no. I3 AGREE (0.50): no.
+
+Paper 1 is not edited by this stage. No credence moves.

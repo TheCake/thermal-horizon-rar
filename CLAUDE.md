@@ -25,12 +25,13 @@ are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
   against DR4 on the same pairs, 0.02 km/s beyond formal (x1.8-1.9). README notice, PAPER.md E10,
   LEDGER bin-c28-*. **THE REVISED DRAFT, THE TITLE AND THE README HEADLINE ARE THE AUTHOR'S (asked
   12-16).** Facts for the rewrite: private/t3_prep/draft023_facts_1216.md, data/paper1_c28_facts.txt.
-- **STAGE 4QI (calcs/stage4qi_spec.md): six model populations combined at weight 0.15, wobble factor
-  free: do 3 million orbits resolve 0.3 from zero? State and reads: private/t3_prep/STATE.md.**
+- **STAGE 4QI (calcs/stage4qi_spec.md), DONE: six model populations combined (3 million orbits) at
+  weight 0.15 do NOT resolve the amplitude (its calibration VOID by its own control; zero 0.09 / 0.20,
+  0.5 disfavoured by 9.4 / 4.5; the halves disagree): a limit of the data in this model, not only of size.**
 - **DR4: private/t3_prep/dr4_design_1216.md** (three outside critiques; companions cannot simply be
   carried from close to wide pairs; the reach forecast of 12-14 must be redone on mock skies read
   across populations; draft of the amendment). Road: dr4_road_1214.md. Fits run side by side.
-- **IDEA-INDEX.md** (707 rows): grep before any new test; one row per verdict (calcs/index_add.py).
+- **IDEA-INDEX.md** (708 rows): grep before any new test; one row per verdict (calcs/index_add.py).
 - **THE OBJECT TABLE**: 149 disks + 93 dwarfs halved by SHA-256 of the name; **2 of 6 locked tests
   spent; never rerun object_locked.py except with `check`**.
 
