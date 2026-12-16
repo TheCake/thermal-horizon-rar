@@ -43,3 +43,38 @@
 2026-12-16T01:19:50Z start 9j run r3 tag c20j1b cell 31 BE depth 1 (console data/stage4qg_console_9j_c20j1b_20261216T011950Z.txt)
 2026-12-16T01:44:41Z end 9j run r3 tag c20j1b cell 31 BE depth 1 exit 0; duration 24 min 51 s
 2026-12-16T01:44:41Z queue done (runs: r3)
+2026-12-16T07:37:49Z queue run: r4 r5
+2026-12-16T07:37:49Z start 9i run r4 tag c20j0s101 cell 101 simple depth 0 (console data/stage4qg_console_9i_c20j0s101_20261216T073749Z.txt)
+2026-12-16T07:55:26Z waitrun r6 r8 r7 (calcs/stage4qg_more.sh): waiting for the queue of calcs/stage4qg.sh (r4 r5) to end
+2026-12-16T08:10:14Z waitrun stopped by the main session: the fit uses one processor core and the GPU in short bursts, so r6, r8 and r7 are started now as three parallel queues beside r4 (order does not enter the results)
+2026-12-16T08:10:34Z queue run: r6 (calcs/stage4qg_more.sh)
+2026-12-16T08:10:34Z start 9i run r6 tag c20j0se10 cell 31 simple depth 0 T3_ETAWR 1.05,0.10 (console data/stage4qg_console_9i_c20j0se10_20261216T081034Z.txt)
+2026-12-16T08:10:54Z queue run: r8 (calcs/stage4qg_more.sh)
+2026-12-16T08:10:54Z start 9i run r8 tag c20j0sk cell 31 simple depth 0 T3_ETAWR 1.05,0.30 (console data/stage4qg_console_9i_c20j0sk_20261216T081054Z.txt)
+2026-12-16T08:11:14Z queue run: r7 (calcs/stage4qg_more.sh)
+2026-12-16T08:11:14Z start 9i run r7 tag c20j0be10 cell 31 BE depth 0 T3_ETAWR 1.05,0.10 (console data/stage4qg_console_9i_c20j0be10_20261216T081114Z.txt)
+2026-12-16T08:22:08Z end 9i run r4 tag c20j0s101 cell 101 simple depth 0 exit 0; duration 44 min 18 s
+2026-12-16T08:22:08Z start 9j run r4 tag c20j0s101 cell 101 simple depth 0 (console data/stage4qg_console_9j_c20j0s101_20261216T082208Z.txt)
+2026-12-16T08:52:46Z end 9j run r4 tag c20j0s101 cell 101 simple depth 0 exit 0; duration 30 min 38 s
+2026-12-16T08:52:47Z H1 identity c20j0s101 (old nodes of FPM and WS) vs c20 cell 101 simple: PASS (largest |difference| per array: 9i.A_FINE 0; 9i.D2 0; 9i.FPM 0; 9i.LNPI 0; 9i.SQ 0; 9i.STD 0; 9i.SYN 0; 9i.eta 0; 9i.synD2 0; 9i.wr 0; 9i.lpp 0; 9j.A_EXT 0; 9j.D2 0; 9j.FPM 0; 9j.LNPI 0; 9j.SQ 0; 9j.STDX 0; 9j.eta 0; 9j.wr 0; 9j.lpp 0)
+2026-12-16T08:52:48Z start 9i run r5 tag c20j0b101 cell 101 BE depth 0 (console data/stage4qg_console_9i_c20j0b101_20261216T085248Z.txt)
+2026-12-16T08:59:10Z end 9i run r6 tag c20j0se10 cell 31 simple depth 0 exit 0; duration 48 min 36 s
+2026-12-16T08:59:10Z start 9j run r6 tag c20j0se10 cell 31 simple depth 0 T3_ETAWR 1.05,0.10 (console data/stage4qg_console_9j_c20j0se10_20261216T085910Z.txt)
+2026-12-16T08:59:54Z end 9i run r7 tag c20j0be10 cell 31 BE depth 0 exit 0; duration 48 min 40 s
+2026-12-16T08:59:55Z start 9j run r7 tag c20j0be10 cell 31 BE depth 0 T3_ETAWR 1.05,0.10 (console data/stage4qg_console_9j_c20j0be10_20261216T085954Z.txt)
+2026-12-16T09:17:02Z end 9i run r8 tag c20j0sk cell 31 simple depth 0 exit 0; duration 66 min 8 s
+2026-12-16T09:17:02Z start 9j run r8 tag c20j0sk cell 31 simple depth 0 T3_ETAWR 1.05,0.30 (console data/stage4qg_console_9j_c20j0sk_20261216T091702Z.txt)
+2026-12-16T09:24:26Z end 9j run r6 tag c20j0se10 cell 31 simple depth 0 exit 0; duration 25 min 16 s
+2026-12-16T09:24:26Z V0 check c20j0se10 vs c20j0s cell 31 simple (eta 1.05, wr 0.1): PASS (9i eta 1.05 wr 0.1 (as set; reference 1.05, 0.3); 9i shapes and fixed arrays as the reference; 9j eta 1.05 wr 0.1 (as set; reference 1.05, 0.3); 9j shapes and fixed arrays as the reference)
+2026-12-16T09:24:26Z queue done (runs: r6; calcs/stage4qg_more.sh)
+2026-12-16T09:24:54Z end 9j run r7 tag c20j0be10 cell 31 BE depth 0 exit 0; duration 24 min 59 s
+2026-12-16T09:24:55Z V0 check c20j0be10 vs c20j0b cell 31 BE (eta 1.05, wr 0.1): PASS (9i eta 1.05 wr 0.1 (as set; reference 1.05, 0.3); 9i shapes and fixed arrays as the reference; 9j eta 1.05 wr 0.1 (as set; reference 1.05, 0.3); 9j shapes and fixed arrays as the reference)
+2026-12-16T09:24:55Z queue done (runs: r7; calcs/stage4qg_more.sh)
+2026-12-16T09:38:54Z end 9i run r5 tag c20j0b101 cell 101 BE depth 0 exit 0; duration 46 min 6 s
+2026-12-16T09:38:54Z start 9j run r5 tag c20j0b101 cell 101 BE depth 0 (console data/stage4qg_console_9j_c20j0b101_20261216T093854Z.txt)
+2026-12-16T09:51:02Z end 9j run r8 tag c20j0sk cell 31 simple depth 0 exit 0; duration 34 min 0 s
+2026-12-16T09:51:03Z K0 check c20j0sk (KW [0.25, 0.35, 0.5, 0.7], node 0.7 = index 3) vs c20j0s (KW [0.7, 1.0, 1.4], index 0) cell 31 simple: PASS (largest |difference| per array: 9i.A_FINE 0; 9i.D2 0; 9i.FPM 0; 9i.LNPI 0; 9i.SQ 0; 9i.STD[kw 0.7] 0; 9i.SYN[kw 0.7] 0; 9i.eta 0; 9i.synD2 0; 9i.wr 0; 9i.lpp[kw 0.7] 0; 9j.A_EXT 0; 9j.D2 0; 9j.FPM 0; 9j.LNPI 0; 9j.SQ 0; 9j.STDX[kw 0.7] 0; 9j.eta 0; 9j.wr 0; 9j.lpp[kw 0.7] 0)
+2026-12-16T09:51:03Z queue done (runs: r8; calcs/stage4qg_more.sh)
+2026-12-16T10:07:23Z end 9j run r5 tag c20j0b101 cell 101 BE depth 0 exit 0; duration 28 min 29 s
+2026-12-16T10:07:24Z H1 identity c20j0b101 (old nodes of FPM and WS) vs c20 cell 101 BE: PASS (largest |difference| per array: 9i.A_FINE 0; 9i.D2 0; 9i.FPM 0; 9i.LNPI 0; 9i.SQ 0; 9i.STD 0; 9i.SYN 0; 9i.eta 0; 9i.synD2 0; 9i.wr 0; 9i.lpp 0; 9j.A_EXT 0; 9j.D2 0; 9j.FPM 0; 9j.LNPI 0; 9j.SQ 0; 9j.STDX 0; 9j.eta 0; 9j.wr 0; 9j.lpp 0)
+2026-12-16T10:07:24Z queue done (runs: r4 r5)

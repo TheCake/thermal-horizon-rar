@@ -522,3 +522,75 @@ lines K1 to K3 uses it. Second: the difference of log-evidence between R8 and R0
 flat prior over four nodes against three (the logarithm of 4/3, 0.29), which is stated with the
 number when it is printed. The choice was made by the helper who prepared the run and is adopted
 here before the run.
+
+## Addition, 2026-12-16 10:13 UTC: the outcomes of Parts H, V, K and T
+
+All runs ended with their checks on record as PASS (H1 for R4 and R5: identity on the old nodes
+exact; V0 for R6 and R7; K0 for R8: identity at the wobble node 0.7 exact). The fit uses one
+processor core and the GPU in short bursts, so R6, R7 and R8 were run beside R4 and R5 instead of
+after them (noted in the log at 08:10 UTC; the order does not enter the results). Outputs:
+data/stage4qg_read_r45.txt (28 checks), data/stage4qg_read2.txt (20), data/stage4qg_split3.txt
+and data/stage4qg_split3_all.txt (34), data/stage4qg_synth.txt (28).
+
+### Part H: the second model population on the open noise grid (weight 0.30)
+
+| run | E | share on zero | second width | with the width free per bin: E, share on zero |
+|---|---|---|---|---|
+| R4 simple, population 101 | 33.11 | 0.992 | 0.96 on 0.10 | 34.08, 1.000 |
+| R5 occupation, population 101 | 20.86 | 0.996 | 0.96 on 0.10 | 25.23, 1.000 |
+
+Lines: Z REPRODUCED, X HOLDS, F REPRODUCED. The widths per separation bin are those of population
+31 (0.20, 0.10, 0.045, 0.045 km/s). My statements: Z 0.70, X 0.95, F 0.75, E above population 31
+in both 0.60: all met. At the weight 0.30 the two model populations agree.
+
+### Part T: can the difference between model populations make the floor? (weight 0.30)
+
+Control: own-read median share of the second width on 0.10 km/s or more 0.0001 and 0.0004 (not
+VOID). Cross read: 0.0031 in both families. Line: NOT MADE BY THE TEMPLATES (my statement: 0.50).
+Printed without a line, and it matters for what follows: a Newtonian sky drawn from population
+31 and read with the tables of population 101 returns a median amplitude of 0.15 (simple) and
+0.20 (occupation) with a median share of the posterior on zero of 0.07, and its median E falls
+from 15.3 to 7.6 and from 10.8 to 3.0; in the reverse direction 0.10 and 0.11, share on zero
+0.39 and 0.25, E 19.8 and 11.9. So on synthetic skies the read across model populations rarely
+leaves the posterior on zero, while the real sky at this weight has 0.99 on zero with both
+populations.
+
+### Part V: the weight of the near-parabolic component at 0.10 (population 31)
+
+| run | E | A | share on zero | on 0.3 and 0.4 | second width | log-evidence against 0.30 |
+|---|---|---|---|---|---|---|
+| R6 simple | 5.94 | 0.266 | 0.210 | 0.733 | 0.78 on 0, 0.22 on 0.045 | +88.75 |
+| R7 occupation | 4.73 | 0.300 | 0.205 | 0.756 | 0.60 on 0, 0.40 on 0.045 | +88.78 |
+
+With the width free per separation bin: E 7.49 and 5.48, share on zero 0.109 and 0.209, and the
+largest share of the width on 0 or 0.045 km/s in every bin. Companion fraction on 0.10; wobble
+factor 0.9999 on its lowest node 0.7; noise factor means 1.7 to 2.9.
+
+Lines: V1 zero NOT REPRODUCED, the exclusion WEAKENED (4.73 is below 5). V2 FOLLOWS THE
+ECCENTRICITY COMPONENT. My statements: zero REPRODUCED 0.70, not met; HOLDS 0.90, not met; V2
+FOLLOWS 0.30, met; the clean strata fit 0.10 better than 0.30: 0.55, met, by 88.8 units.
+
+By the plan's own section: the floor below 6 kAU was a property of the eccentricity convention of
+the stratified model, and the limit of Paper 1 depends on that convention, which is the
+sensitivity the paper had left unmeasured. The size of the dependence was not what I expected.
+
+### Part K: the wobble factor free below 0.7 (weight 0.30, simple family)
+
+K2 BRACKETED (0.51 on 0.35, 0.45 on 0.5, nothing on 0.25). K3: zero REPRODUCED (0.996), the
+exclusion HOLDS (E 32.80). K1 DOES NOT REPLACE the floor (0.20 and 0.10 km/s stay). The companion
+fraction returns to 0.20 (0.96). Log-evidence against R0 +3.04 (prior term included). My
+statements: K1 REPLACES 0.25, DOES NOT 0.35 (met); fraction back on 0.20 or above 0.50 (met);
+zero 0.80 (met); E at least 5: 0.95 (met). The power test of R8 is for information only, as noted
+before the run.
+
+### Where this leaves stage 4QG
+
+At the weight 0.30 every check of the limit held (two populations, open noise axes, width free
+per bin, wobble factor free, depth term). The limit does not hold when the weight is 0.10, which
+the same data prefer by 88.8 units and at which no added width is asked for. Whether an
+amplitude is told from zero at that weight is not settled by these runs: part T shows that
+Newtonian skies read across model populations return amplitudes of 0.10 to 0.20 with little of
+the posterior on zero. The next stage is planned in calcs/stage4qh_spec.md (public since
+09:57:44 UTC, before its first run): a scan of the weight, a second population and a free
+wobble factor at 0.10, and Newtonian synthetic skies at 0.10. Paper 1 is not edited; no
+credence moves.

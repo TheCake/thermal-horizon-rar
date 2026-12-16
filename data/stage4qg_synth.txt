@@ -1,0 +1,104 @@
+STAGE 4QG, PART T: can the difference between realizations make the floor? (plan calcs/stage4qg_spec.md, addition 2026-12-16 07:22 UTC, Part T; lines applied mechanically). Run 2026-12-16 10:11:08 UTC. Script calcs/stage4qg_synth.py. Stored tables only; EDR3 only; no DR4 table; no GPU; moves no credence.
+Tables: realization 31 = R0 (tag c20j0s, simple), R2 (tag c20j0b, BE); realization 101 = R4 (tag c20j0s101, simple), R5 (tag c20j0b101, BE); joint noise grid FPM 1.2, 1.5, 1.8, 2.1, 2.4, 3, 4.2, 6; WS 0, 0.045, 0.1, 0.2 km/s.
+Read: the combiner of calcs/stage4qg_read.py (Q1-Q3 jointly, FPM and SQ per stratum, FC FF KW WS shared, the measured companion prior of the table read, flat over the 13 amplitude nodes and every nuisance axis); a sky's table = its counts x the stored log-probabilities. Per sky: hi = share of the WS posterior on 0.10 km/s or more (nodes 0.10 and 0.20); A = marginal amplitude; p0 = share of the amplitude posterior on 0; E = -(lnZ(0.5) - lnZ(0)).
+Skies: 200 per family, direction and truth; multinomial per clean stratum (Q1-Q3) and separation bin at the real numbers of pairs (draw_mocks of calcs/dr4_t3_read.py; Q4 is not drawn, the reader does not read it). Seed (numpy default_rng) = 20261216 + 1000*d + 100*f + t, d = 0 drawn from 31 / 1 drawn from 101, f = 0 simple / 1 BE, t = 0 WS truth 0.045 / 1 WS truth 0. The same skies are read with both realizations' tables.
+Skipped separation bins (NaN in the stored log-probabilities): set to 0 in the read (they add nothing at that node, as in the stored tables); a bin skipped by the drawn cell gets no pairs and is counted as lost (calcs/stage4qf_synth.py).
+
+pairs 14071 (corrected velocities, T3_ROT=1); real pairs per clean stratum and separation bin (0.2-2, 2-6, 6-20, 20-50 kAU): Q1 [2203, 835, 399, 81]; Q2 [2372, 736, 356, 54]; Q3 [2635, 602, 242, 38]
+
+[simple] tables R0 (tag c20j0s, realization 31) loaded, shape (13, 4, 6, 2, 8, 3, 4, 4) (18 s)
+ii-R0 PASS: R0: stored uncorrected counts D2 x log-probabilities -> E 29.281417392, A 0.013724944; stored table -> E 29.281417392, A 0.013724944; |dE| 0.00e+00, |dA| 4.68e-16 (bar 1e-09); largest |table difference| Q1-Q3 1.09e-11
+ii-b-R0 PASS: R0: the batched combiner against joint(), amp_of(), post_shared() of calcs/stage4qf_edges_read.py on the stored table: largest |difference| in E, A, WS posterior 1.73e-18 (bar 1e-09)
+ii-c-R0 PASS: R0, real sky on corrected velocities through this path: E 29.46559 (committed 29.46559), A 0.001727 (committed 0.001727), WS 0: 0.0030, 0.045: 0.1850, 0.1: 0.8120, 0.2: 0.0000 (committed 0: 0.0030, 0.045: 0.1850, 0.1: 0.8120, 0.2: 0.0000; data/stage4qg_read_all.txt)
+i-R0 PASS: best node of the real sky (rule of calcs/stage4qg_split.py item iii) equals the line of data/stage4qg_split.txt: this script 'R0: best node amplitude 0, FC 0.1, FF index 0, KW index 0, WS 0.045; Q1 FPM 6 SQ index 0, Q2 FPM 4.2 SQ index 0, Q3 FPM 6 SQ index 1'; data/stage4qg_split.txt 'R0: best node amplitude 0, FC 0.1, FF index 0, KW index 0, WS 0.045; Q1 FPM 6 SQ index 0, Q2 FPM 4.2 SQ index 0, Q3 FPM 6 SQ index 1'
+  R0: the draw replaces at the best node only nothing for the truth WS 0.045 (the best node already has amplitude 0 and WS 0.045); WS -> 0 for the second truth
+[simple] tables R4 (tag c20j0s101, realization 101) loaded, shape (13, 4, 6, 2, 8, 3, 4, 4) (19 s)
+ii-R4 PASS: R4: stored uncorrected counts D2 x log-probabilities -> E 35.736866401, A 0.000054227; stored table -> E 35.736866401, A 0.000054227; |dE| 7.28e-12, |dA| 3.94e-16 (bar 1e-09); largest |table difference| Q1-Q3 1.09e-11
+ii-b-R4 PASS: R4: the batched combiner against joint(), amp_of(), post_shared() of calcs/stage4qf_edges_read.py on the stored table: largest |difference| in E, A, WS posterior 0.00e+00 (bar 1e-09)
+  R4, real sky on corrected velocities through this path (description; no committed read of R4 to compare with here): E 33.11010, A 0.000837, share on amplitude 0 0.9919, WS 0: 0.0000, 0.045: 0.0410, 0.1: 0.9590, 0.2: 0.0000
+  R4 best node (description; drawn at in the reverse direction): R4: best node amplitude 0, FC 0.1, FF index 0, KW index 0, WS 0.1; Q1 FPM 1.2 SQ index 0, Q2 FPM 1.5 SQ index 0, Q3 FPM 4.2 SQ index 1
+  R4: the draw replaces at the best node only WS 0.1 -> 0.045 (and 0)
+
+iii-R0-ws0.045 PASS: drawn cells of R0 (WS 0.045): largest |sum of probabilities per stratum and separation bin - 1| 3.33e-16 (bar 1e-09)
+iv-R0-ws0.045 PASS: 200 skies of R0 (WS 0.045, seed 20261216): pairs per stratum and separation bin equal the real ones in every sky: yes; pairs lost to skipped bins per sky 0
+  [simple] drawn from R0 (WS truth 0.045, seed 20261216), read own (R0), cross (R4) (6 s)
+iii-R0-ws0 PASS: drawn cells of R0 (WS 0): largest |sum of probabilities per stratum and separation bin - 1| 2.22e-16 (bar 1e-09)
+iv-R0-ws0 PASS: 200 skies of R0 (WS 0, seed 20261217): pairs per stratum and separation bin equal the real ones in every sky: yes; pairs lost to skipped bins per sky 0
+  [simple] drawn from R0 (WS truth 0, seed 20261217), read own (R0), cross (R4) (6 s)
+iii-R4-ws0.045 PASS: drawn cells of R4 (WS 0.045): largest |sum of probabilities per stratum and separation bin - 1| 1.11e-16 (bar 1e-09)
+iv-R4-ws0.045 PASS: 200 skies of R4 (WS 0.045, seed 20262216): pairs per stratum and separation bin equal the real ones in every sky: yes; pairs lost to skipped bins per sky 0
+  [simple] drawn from R4 (WS truth 0.045, seed 20262216), read own (R4), cross (R0) (6 s)
+iii-R4-ws0 PASS: drawn cells of R4 (WS 0): largest |sum of probabilities per stratum and separation bin - 1| 2.22e-16 (bar 1e-09)
+iv-R4-ws0 PASS: 200 skies of R4 (WS 0, seed 20262217): pairs per stratum and separation bin equal the real ones in every sky: yes; pairs lost to skipped bins per sky 0
+  [simple] drawn from R4 (WS truth 0, seed 20262217), read own (R4), cross (R0) (5 s)
+
+[BE] tables R2 (tag c20j0b, realization 31) loaded, shape (13, 4, 6, 2, 8, 3, 4, 4) (43 s)
+ii-R2 PASS: R2: stored uncorrected counts D2 x log-probabilities -> E 17.103650145, A 0.004057651; stored table -> E 17.103650145, A 0.004057651; |dE| 0.00e+00, |dA| 1.74e-14 (bar 1e-09); largest |table difference| Q1-Q3 1.09e-11
+ii-b-R2 PASS: R2: the batched combiner against joint(), amp_of(), post_shared() of calcs/stage4qf_edges_read.py on the stored table: largest |difference| in E, A, WS posterior 8.67e-19 (bar 1e-09)
+ii-c-R2 PASS: R2, real sky on corrected velocities through this path: E 18.96602 (committed 18.96602), A 0.001777 (committed 0.001777), WS 0: 0.0026, 0.045: 0.1852, 0.1: 0.8122, 0.2: 0.0000 (committed 0: 0.0026, 0.045: 0.1852, 0.1: 0.8122, 0.2: 0.0000; data/stage4qg_read_all.txt)
+i-R2 PASS: best node of the real sky (rule of calcs/stage4qg_split.py item iii) equals the line of data/stage4qg_split.txt: this script 'R2: best node amplitude 0, FC 0.1, FF index 0, KW index 0, WS 0.045; Q1 FPM 6 SQ index 0, Q2 FPM 4.2 SQ index 0, Q3 FPM 6 SQ index 1'; data/stage4qg_split.txt 'R2: best node amplitude 0, FC 0.1, FF index 0, KW index 0, WS 0.045; Q1 FPM 6 SQ index 0, Q2 FPM 4.2 SQ index 0, Q3 FPM 6 SQ index 1'
+  R2: the draw replaces at the best node only nothing for the truth WS 0.045 (the best node already has amplitude 0 and WS 0.045); WS -> 0 for the second truth
+[BE] tables R5 (tag c20j0b101, realization 101) loaded, shape (13, 4, 6, 2, 8, 3, 4, 4) (44 s)
+ii-R5 PASS: R5: stored uncorrected counts D2 x log-probabilities -> E 23.740802587, A 0.000120587; stored table -> E 23.740802587, A 0.000120587; |dE| 0.00e+00, |dA| 3.94e-16 (bar 1e-09); largest |table difference| Q1-Q3 9.09e-12
+ii-b-R5 PASS: R5: the batched combiner against joint(), amp_of(), post_shared() of calcs/stage4qf_edges_read.py on the stored table: largest |difference| in E, A, WS posterior 0.00e+00 (bar 1e-09)
+  R5, real sky on corrected velocities through this path (description; no committed read of R5 to compare with here): E 20.85923, A 0.000593, share on amplitude 0 0.9957, WS 0: 0.0000, 0.045: 0.0372, 0.1: 0.9628, 0.2: 0.0000
+  R5 best node (description; drawn at in the reverse direction): R5: best node amplitude 0, FC 0.1, FF index 0, KW index 0, WS 0.1; Q1 FPM 1.2 SQ index 0, Q2 FPM 1.5 SQ index 0, Q3 FPM 4.2 SQ index 1
+  R5: the draw replaces at the best node only WS 0.1 -> 0.045 (and 0)
+
+iii-R2-ws0.045 PASS: drawn cells of R2 (WS 0.045): largest |sum of probabilities per stratum and separation bin - 1| 3.33e-16 (bar 1e-09)
+iv-R2-ws0.045 PASS: 200 skies of R2 (WS 0.045, seed 20261316): pairs per stratum and separation bin equal the real ones in every sky: yes; pairs lost to skipped bins per sky 0
+  [BE] drawn from R2 (WS truth 0.045, seed 20261316), read own (R2), cross (R5) (6 s)
+iii-R2-ws0 PASS: drawn cells of R2 (WS 0): largest |sum of probabilities per stratum and separation bin - 1| 2.22e-16 (bar 1e-09)
+iv-R2-ws0 PASS: 200 skies of R2 (WS 0, seed 20261317): pairs per stratum and separation bin equal the real ones in every sky: yes; pairs lost to skipped bins per sky 0
+  [BE] drawn from R2 (WS truth 0, seed 20261317), read own (R2), cross (R5) (5 s)
+iii-R5-ws0.045 PASS: drawn cells of R5 (WS 0.045): largest |sum of probabilities per stratum and separation bin - 1| 1.11e-16 (bar 1e-09)
+iv-R5-ws0.045 PASS: 200 skies of R5 (WS 0.045, seed 20262316): pairs per stratum and separation bin equal the real ones in every sky: yes; pairs lost to skipped bins per sky 0
+  [BE] drawn from R5 (WS truth 0.045, seed 20262316), read own (R5), cross (R2) (5 s)
+iii-R5-ws0 PASS: drawn cells of R5 (WS 0): largest |sum of probabilities per stratum and separation bin - 1| 2.22e-16 (bar 1e-09)
+iv-R5-ws0 PASS: 200 skies of R5 (WS 0, seed 20262317): pairs per stratum and separation bin equal the real ones in every sky: yes; pairs lost to skipped bins per sky 0
+  [BE] drawn from R5 (WS truth 0, seed 20262317), read own (R5), cross (R2) (6 s)
+
+TABLE per family, direction, truth of WS and read: median [16th, 84th percentile] over the skies of hi (share of the WS posterior on 0.10 km/s or more); medians of A, p0 (share on amplitude 0), E
+  simple drawn from R0 WS 0.045 own   read (R0): hi 0.0001 [0.0000, 0.0498]; A 0.0011; p0 0.9931; E +15.269 [+9.753, +20.684]
+           mean WS posterior over the skies: 0: 0.0442, 0.045: 0.9046, 0.1: 0.0512, 0.2: 0.0000
+  simple drawn from R0 WS 0.045 cross read (R4): hi 0.0031 [0.0000, 0.1889]; A 0.1473; p0 0.0744; E +7.587 [+2.183, +13.616]
+           mean WS posterior over the skies: 0: 0.1117, 0.045: 0.7669, 0.1: 0.1214, 0.2: 0.0000
+  simple drawn from R0 WS 0     own   read (R0): hi 0.0000 [0.0000, 0.0000]; A 0.0019; p0 0.9890; E +15.675 [+8.849, +21.519]
+           mean WS posterior over the skies: 0: 0.6122, 0.045: 0.3878, 0.1: 0.0000, 0.2: 0.0000
+  simple drawn from R0 WS 0     cross read (R4): hi 0.0000 [0.0000, 0.0000]; A 0.1240; p0 0.1095; E +8.924 [+3.634, +14.316]
+           mean WS posterior over the skies: 0: 0.2052, 0.045: 0.7947, 0.1: 0.0001, 0.2: 0.0000
+  simple drawn from R4 WS 0.045 own   read (R4): hi 0.0000 [0.0000, 0.0000]; A 0.0003; p0 0.9980; E +27.292 [+19.365, +33.108]
+           mean WS posterior over the skies: 0: 0.0944, 0.045: 0.9056, 0.1: 0.0000, 0.2: 0.0000
+  simple drawn from R4 WS 0.045 cross read (R0): hi 0.0000 [0.0000, 0.0000]; A 0.0954; p0 0.3909; E +19.822 [+13.820, +26.061]
+           mean WS posterior over the skies: 0: 0.4017, 0.045: 0.5983, 0.1: 0.0000, 0.2: 0.0000
+  simple drawn from R4 WS 0     own   read (R4): hi 0.0000 [0.0000, 0.0000]; A 0.0001; p0 0.9989; E +35.967 [+29.809, +43.832]
+           mean WS posterior over the skies: 0: 0.9999, 0.045: 0.0001, 0.1: 0.0000, 0.2: 0.0000
+  simple drawn from R4 WS 0     cross read (R0): hi 0.0000 [0.0000, 0.0000]; A 0.0519; p0 0.5970; E +29.104 [+22.270, +37.537]
+           mean WS posterior over the skies: 0: 0.9991, 0.045: 0.0009, 0.1: 0.0000, 0.2: 0.0000
+  BE     drawn from R2 WS 0.045 own   read (R2): hi 0.0004 [0.0000, 0.0461]; A 0.0044; p0 0.9812; E +10.844 [+6.216, +15.588]
+           mean WS posterior over the skies: 0: 0.0325, 0.045: 0.8965, 0.1: 0.0709, 0.2: 0.0000
+  BE     drawn from R2 WS 0.045 cross read (R5): hi 0.0031 [0.0000, 0.2547]; A 0.2027; p0 0.0688; E +2.984 [-1.735, +7.701]
+           mean WS posterior over the skies: 0: 0.1329, 0.045: 0.7545, 0.1: 0.1125, 0.2: 0.0000
+  BE     drawn from R2 WS 0     own   read (R2): hi 0.0000 [0.0000, 0.0000]; A 0.0032; p0 0.9810; E +11.144 [+6.340, +16.210]
+           mean WS posterior over the skies: 0: 0.6856, 0.045: 0.3144, 0.1: 0.0000, 0.2: 0.0000
+  BE     drawn from R2 WS 0     cross read (R5): hi 0.0000 [0.0000, 0.0000]; A 0.1540; p0 0.0685; E +4.315 [-1.490, +8.811]
+           mean WS posterior over the skies: 0: 0.1911, 0.045: 0.8081, 0.1: 0.0008, 0.2: 0.0000
+  BE     drawn from R5 WS 0.045 own   read (R5): hi 0.0000 [0.0000, 0.0000]; A 0.0009; p0 0.9951; E +17.197 [+11.763, +23.761]
+           mean WS posterior over the skies: 0: 0.1025, 0.045: 0.8975, 0.1: 0.0000, 0.2: 0.0000
+  BE     drawn from R5 WS 0.045 cross read (R2): hi 0.0000 [0.0000, 0.0000]; A 0.1116; p0 0.2453; E +11.941 [+5.652, +18.323]
+           mean WS posterior over the skies: 0: 0.3852, 0.045: 0.6148, 0.1: 0.0000, 0.2: 0.0000
+  BE     drawn from R5 WS 0     own   read (R5): hi 0.0000 [0.0000, 0.0000]; A 0.0002; p0 0.9985; E +23.870 [+17.776, +29.729]
+           mean WS posterior over the skies: 0: 0.9995, 0.045: 0.0005, 0.1: 0.0000, 0.2: 0.0000
+  BE     drawn from R5 WS 0     cross read (R2): hi 0.0000 [0.0000, 0.0000]; A 0.0867; p0 0.3679; E +17.920 [+12.248, +23.191]
+           mean WS posterior over the skies: 0: 0.9951, 0.045: 0.0049, 0.1: 0.0000, 0.2: 0.0000
+
+LINES OF PART T (drawn from realization 31, WS truth 0.045; applied mechanically)
+  control, own-read median of hi (VOID if above 0.20): simple 0.0001, BE 0.0004 -> not VOID
+  cross-read median of hi (MADE if at least 0.50 in both families; NOT MADE if at most 0.20 in both; UNDECIDED otherwise): simple 0.0031, BE 0.0031
+  OUTCOME: NOT MADE BY THE TEMPLATES
+  My statements (plan): NOT MADE BY THE TEMPLATES 0.50; UNDECIDED 0.25; MADE 0.25 -> NOT MADE BY THE TEMPLATES
+  printed without a line: every other row of the table above (WS truth 0, the medians of A, p0 and E, the reverse direction drawn from 101)
+
+run time 1.1 min (CPU)
+Moves no credence; changes no wording by itself.
+checks: 28 of 28 PASS
