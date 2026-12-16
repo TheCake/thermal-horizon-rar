@@ -279,3 +279,113 @@ property of comparing a sky with a finite model population, and the paper says t
 leaves the floor to the sky and to what parts H and S say about it.
 
 My statements: NOT MADE BY THE TEMPLATES 0.50; UNDECIDED 0.25; MADE 0.25.
+
+## Addition, 2026-12-16 07:37 UTC: the outcome of Part S, and two further reads fixed before they are made
+
+### Correction to Part H, written before its runs
+
+The addition of 07:22 UTC names the reference of check H1 as "tags c20r101s and c20r101b" of
+stage 4QF. Those tags do not exist: realization 101 is one of the two realizations of the paper
+and was never run under a tag of its own; its tables on the capped grid are the cells 101 simple
+and 101 BE of tag c20 (stage 4QE), which stage 4QF read and printed (E 30.74 and 25.90). Check
+H1 compares against those cells. Nothing else of Part H changes. The mistake was mine and was
+found by the helper who prepared the runs, before any run.
+
+### Part S, outcome (calcs/stage4qg_split.py -> data/stage4qg_split.txt; 12 of 12 checks; no GPU)
+
+Checks S0 and S0b pass (the sum over the separation bins returns the reader's table to 1e-11;
+with the four values forced equal the split reader returns E, A and both posteriors of
+data/stage4qg_read_all.txt to every printed digit, for R0 to R3).
+
+With the second width free in each separation bin (R0 simple, R2 occupation; the two agree to
+the third digit), its posterior sits on:
+
+| separation | 0.2 to 2 kAU | 2 to 6 kAU | 6 to 20 kAU | 20 to 50 kAU |
+|---|---|---|---|---|
+| second width, km/s | 0.20 (1.000), the end of the grid | 0.10 (0.997) | 0.045 (0.95), 0 (0.05) | 0 (0.53), 0.045 (0.47) |
+
+Lines: S1 CLOSE ONLY. S2 HOLDS (share of the amplitude posterior on zero 0.994 and 0.988). S3
+HOLDS (E 29.60 and 16.72; in the shared fit 29.47 and 18.97). The companion fraction stays on
+0.10. Of the difference in log-likelihood between the amplitudes 0 and 0.5 at the best node,
+25.6 of 34.6 (R0) and 16.3 of 24.0 (R2) come from the bin of 6 to 20 kAU, 0.5 and 0.1 from the
+closest bin: the amplitude is tested above 6 kAU, as expected. Median formal error of a pair's
+velocity: 0.0135 to 0.0150 km/s in every stratum and bin.
+
+So, by the plan's own section: the demand for a floor comes from pairs in which the amplitude
+has no leverage, and zero amplitude is preferred without the floor in the wide pairs. The floor
+of "about 0.10 km/s on every pair" of the outcome above was the average of a demand that falls
+with separation. In the closest bin it sits on the end of its grid (and, when the noise factor
+is split instead, that factor sits on its end, 6.0), so its size there is not measured. Read
+against the orbital speed of each bin, the demanded width is a roughly constant share of it; a
+statement of that kind has no script yet and is printed by the read below before it is used.
+
+My statements: S1 CLOSE ONLY had 0.25 (ALL SEPARATIONS 0.35); S2 HOLDS 0.55, met; S3 HOLDS
+0.90, met.
+
+Three outside readers were asked, without my list or with it, what the floor could be (their
+texts are kept out of the repository). Two things they proposed are taken up here because they
+cost no GPU.
+
+### Part S2: further prints from the stored tables (no lines; no GPU)
+
+For R0 and R2 (and R1, R3 for comparison), printed without a line:
+(a) the joint posterior of the noise factor and the second width in the shared fit, per clean
+    stratum: one reader pointed out that 6.0 times the formal error with 0.045 km/s, and 1.5
+    times with 0.10 km/s, give the same total width of 0.10 km/s, so the second hump of the
+    noise factor on its last node may be the same demand written twice;
+(b) per separation bin, at the best node of the split read: the observed counts and the model's
+    expected counts per velocity bin (summed over the angle groups), once with the second width
+    at 0 and once at the bin's preferred value, and the gain in log-likelihood per velocity bin:
+    whether the floor is asked for by the slowest pairs of a bin (the model predicts more slow
+    pairs than are seen) or by its tail;
+(c) per separation bin, the median circular speed of the pairs and the ratio of the preferred
+    second width to it.
+
+### Part U: the same pairs in the two releases (no GPU; stored pulls; no new archive query)
+
+Why. If the floor is noise of the proper motions, a pair's velocity differs between EDR3 (34
+months) and DR4 (66 months) by about that much. If it is a property of the orbits in the model
+(too many slow pairs), or a motion that is constant over years, it does not: the two releases
+then agree to within their formal errors. This needs no model.
+
+This part reads the DR4 proper motions already pulled for the pairs of the descriptive read of
+this month (14,070 pairs; the pulls and their archive job identifiers are on record and are
+printed with the result). It reads no pair that has not been read, forms no statistic of the
+amplitude, fires no letter and moves no credence.
+
+Pairs: those of the three clean strata of the stage 4QG fits for which both stars have a DR4
+proper motion in the stored pulls (the pairs lost for that reason are counted). Per pair: the
+relative velocity from the EDR3 proper motions and from the DR4 proper motions, both with the
+turn of the axes removed, both converted with the same distance (the one the paper's velocities
+use), in km/s; d = the first minus the second, two components.
+
+Per separation bin, pooled over the clean strata:
+- S_d, the spread of d per component (1.4826 times the median absolute deviation, the two
+  components pooled);
+- S_f, the same statistic expected from the formal errors alone when the DR4 solution contains
+  the EDR3 data (variance per pair and component: EDR3 squared minus DR4 squared), from 1000
+  draws with the pairs' own errors; beside it the value for independent errors (the sum);
+- X = sqrt(S_d^2 - S_f^2), zero if negative, with the 16th to 84th percentile over 1000
+  resamplings of the pairs.
+
+Lines, on the two bins below 6 kAU, where the fits ask for a floor W of 0.20 (0.2 to 2 kAU) and
+0.10 km/s (2 to 6 kAU):
+- CHANGES BETWEEN THE RELEASES if X is at least 0.6 W in both bins;
+- THE SAME IN BOTH RELEASES if X is at most 0.3 W in both bins;
+- BETWEEN in every other case, with the table.
+Printed without a line: X in the two bins above 6 kAU; X in each bin by thirds of distance, by
+thirds of angular separation, and for pairs with a star brighter than G = 13 against the rest;
+the share of pairs with |d| above five times its formal error.
+
+What each outcome means (fixed now). CHANGES: the floor is in the measured proper motions:
+random error of the releases beyond the formal one, or companions with periods of years, whose
+pull on a proper motion differs between a 34-month and a 66-month baseline; the split by
+distance then says whether it is angular (X growing with distance) or a speed. THE SAME: the
+floor is not random error of either release and not companions with periods of a few years;
+what remains is the orbit population of the model (for instance too many pairs near the slow
+end of very eccentric orbits), a motion constant over years (companions with long periods), or
+an error common to both releases (two close images disturbing each other in the same way in
+both). The last is separated from the first two by the split in angular separation of part S2
+and here. Neither outcome changes lines S2 and S3.
+
+My statements: THE SAME 0.50; BETWEEN 0.25; CHANGES 0.25.
