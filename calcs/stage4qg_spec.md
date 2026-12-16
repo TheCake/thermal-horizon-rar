@@ -511,3 +511,14 @@ My statements: K1 REPLACES 0.25, PARTLY 0.40, DOES NOT REPLACE 0.35; companion f
 
 Order on the GPU after Part H: R6, R8, R7 (about four hours). Part T follows Part H as planned.
 EDR3 only for these runs; no credence moves.
+
+## Addition, 2026-12-16 07:55 UTC: two notes on run R8, written before it
+
+The fit scripts draw their internal synthetic sky (the power test) at the wobble factor of the
+second node of the grid, which is 1.0 on the old grid and would be 0.35 on the grid of R8. The
+wrapper of R8 keeps that truth at 1.0, so the synthetic sky of R8 is the one of R0; the truth then
+lies off the fitted grid of R8, and its power test is printed for information only. None of the
+lines K1 to K3 uses it. Second: the difference of log-evidence between R8 and R0 contains the
+flat prior over four nodes against three (the logarithm of 4/3, 0.29), which is stated with the
+number when it is printed. The choice was made by the helper who prepared the run and is adopted
+here before the run.
