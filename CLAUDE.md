@@ -9,33 +9,30 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-16 01:48 UTC = 02:48 CET)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-16 13:26 UTC = 14:26 CET)
 
 - Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8),
   §9B (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions (a3d2a43, 1a235e7).
-- **Test 3 STOPPED (lost pairs 5.27% > 5%): contributes 0, never restarted, Test 4 not run.**
-  DESCRIPTIVE READ (14,070 pairs): **no letter; 35 and 8 do not move.** On these pairs the signed
-  plan is spent: 35 moves only by a NEW test on unread pairs (own registration + dated amendment
-  of §9A; PREREG L534-537), 8 only by Test 5 or P10. A larger sample needs the author's explicit YES.
-- **PAPER 1 = DRAFT 0.22 (ef2645b), NOT YET RE-WORDED after 12-15/16 (ONE edit, on his word):**
-  OUTSIDE READS (Grok, Gemini; private/t3_prep/ext_reads_1215/): geometry confirmed; "upper limit"
-  over-worded; no equation for correction 27; L250. STAGE 4QF (calcs/stage4qf_spec.md): exclusion
-  of amplitude 0.5 held in every read (six realizations 25.8 sd 3.5 / 17.3 sd 5.9, smallest 11.6;
-  synthetic skies calibrated; grid ends lifted). STAGE 4QG (calcs/stage4qg_spec.md): with BOTH
-  noise axes open both families prefer zero (0.991) and exclude 0.5 by 29.5 / 19.0; companion
-  fraction 0.10; the clean strata ask for a FLOOR of about 0.10 km/s on every pair (origin
-  unknown); the 0.2 of 4QF part D was a grid artefact. Depth term in the model: removes neither
-  noise nor amplitude (PARTLY by its line; its size check FAILED against a misread mark, on
-  record). NOT RUN: other realizations on the open noise grid; where the floor lives.
-- **DR4 ROAD: private/t3_prep/dr4_road_1214.md (questions L166-175).** 27,026 unread pairs would
-  pass on DR4-size errors (8caf881). REACH FORECAST (364ff11): across the companion ladder no letter
-  at 2, 4, 8x pairs; with the fraction known, in reach at 2x. ASKED 12-15, OPEN: new sample (explicit
-  yes), amendment replacing the ladder by a measured fraction, full-sample DR4 fits (42-60+ GPU-h).
-- THE NINE (first half; OBJECT-TABLE.md additions, PAPER4-SEED.md notes 12 to 14): heavy disks may
-  stand in for an inner excess; halo fits do not take them. CAUSE UNKNOWN. No credence moves.
-- **IDEA-INDEX.md** (701 rows): grep before any new test; one row per verdict (calcs/index_add.py).
+- **Test 3 STOPPED: contributes 0, never restarted, Test 4 not run.** DESCRIPTIVE READ (14,070
+  pairs): **no letter; 35 and 8 do not move.** 35 moves only by a NEW test on unread pairs (own
+  registration + dated amendment of §9A), 8 only by Test 5 or P10. A larger sample needs his YES.
+- **PAPER 1 (draft 0.22) CARRIES A NOTICE OF CORRECTION 28 (2026-12-16): ITS LIMIT ON THE CLEAN
+  STRATA IS WITHDRAWN PENDING A REVISED DRAFT.** Stages 4QG parts H-U and 4QH (calcs/stage4qg_spec.md,
+  calcs/stage4qh_spec.md): the stratified fits fixed 0.30 of the orbits at eccentricity 0.95-0.995;
+  the clean strata prefer 0.15 (0.30 is 117 units lower); weight marginalized: zero amplitude 0.24 /
+  0.08, 0.5 disfavoured by 8.1 / 4.8; Newtonian synthetic skies read ACROSS model populations look
+  like the real sky in 35-62 per cent of cases: NEITHER A LIMIT NOR AN AMPLITUDE. Model-free: EDR3
+  against DR4 on the same pairs, 0.02 km/s beyond formal (x1.8-1.9). README notice, PAPER.md E10,
+  LEDGER bin-c28-*. **THE REVISED DRAFT, THE TITLE AND THE README HEADLINE ARE THE AUTHOR'S (asked
+  12-16).** Facts for the rewrite: private/t3_prep/draft023_facts_1216.md, data/paper1_c28_facts.txt.
+- **STAGE 4QI (calcs/stage4qi_spec.md): six model populations combined at weight 0.15, wobble factor
+  free: do 3 million orbits resolve 0.3 from zero? State and reads: private/t3_prep/STATE.md.**
+- **DR4: private/t3_prep/dr4_design_1216.md** (three outside critiques; companions cannot simply be
+  carried from close to wide pairs; the reach forecast of 12-14 must be redone on mock skies read
+  across populations; draft of the amendment). Road: dr4_road_1214.md. Fits run side by side.
+- **IDEA-INDEX.md** (707 rows): grep before any new test; one row per verdict (calcs/index_add.py).
 - **THE OBJECT TABLE**: 149 disks + 93 dwarfs halved by SHA-256 of the name; **2 of 6 locked tests
-  spent; never rerun object_locked.py except with `check`**. State: private/t3_prep/STATE.md.
+  spent; never rerun object_locked.py except with `check`**.
 
 ## What binds (quote DR4.md, never paraphrase it from memory)
 
@@ -95,9 +92,12 @@ are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
   every ID/number a scout reports is verified at its source page before use). Since
   2026-12-15 (author: usage is paid) helpers run on `opus` by default and every number an
   Opus helper derives is recomputed by script before use; the default model only for a
-  registration's rules or a new model term; outside reads (Grok, Gemini) for independent
-  derivations and before any paper edition is called checked. The physics/code stays in
-  the main loop, which stays short.
+  registration's rules or a new model term; outside reads (Grok, Gemini, and since
+  2026-12-16 Codex) for independent derivations, for ideas asked blind before GPU time is
+  spent on one's own hypothesis, and before any paper edition is called checked. Since
+  2026-12-16 (author) the main loop orchestrates: plans, briefs and verification; a helper
+  that needs temporary files makes its own directory and deletes only that. The stratified
+  fits use one processor core and the GPU in bursts: up to twelve run side by side.
 
 ## Discipline (this project's identity — keep it)
 - Every result gets a validation gate before trust; every claimed number has a script.

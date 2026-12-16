@@ -4564,3 +4564,18 @@ collided today and both were killed). Edge headless (156+) returns before the
 print finishes: poll for the file. A verifier that computes an upper tail as
 1 − lower sum fails at 1e-8 tails (trap #23, fifth appearance).
 
+## Outside reads, addition of 2026-12-16: a third reader (Codex) and what changed for the other two
+
+- Codex (OpenAI) is not on the PATH: its command line ships inside the desktop app. Find the
+  install location with PowerShell `Get-AppxPackage | ? Name -match codex` and call
+  `<InstallLocation>/app/resources/codex.exe exec -m gpt-6.3-astra -c model_reasoning_effort=high
+  --sandbox read-only --skip-git-repo-check --ephemeral --ignore-user-config --color never
+  -C <an empty directory> -o <output file> "<prompt>" < <one file holding the brief and the texts>`.
+  Pass the brief and the public texts on standard input: in the read-only sandbox it cannot open
+  files, and without a redirected standard input it waits forever.
+- Gemini: `agy --model gemini-4-neon-xhigh --sandbox --mode plan --print-timeout 2100s --log-file
+  <log> -p "Open brief.md ..."` from a directory that holds only the brief and the public texts.
+- Grok as before (`grok --cwd <such a directory> -p "..."`).
+- Same hygiene for all three: public texts only, told not to use the network, the output copied
+  into private/t3_prep/ext_reads_<date>/ by the same command that produces it. Ask at least one
+  of them blind (no list of our own candidates) and before GPU time is spent on a hypothesis.

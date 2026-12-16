@@ -76,6 +76,15 @@ Highlights (each number has a script, an output file, and a row in the audited
   at the face-value photometric companion rate, 0.8–0.9 of the galactic value one
   grid step below the fitted fraction. The remaining question is a companion census,
   which Gaia DR4 will measure directly. The paper's job is that accounting, in the open.
+
+  *Notice, 2026-12-16: this verdict is withdrawn pending a revised draft. The limit
+  rested on an eccentricity convention of the stratified model that the data disfavour.
+  With that component fitted, half strength is disfavoured by 5 to 8 log-likelihood
+  units (5 to 9 over all variants run), which is not an exclusion: the likelihood is
+  uneven by as much from one amplitude value to the next, and Newtonian synthetic skies
+  fitted across model populations look like the real sky in a third to two thirds of
+  cases. Neither a limit nor an amplitude is resolved. See the notice at the top of
+  [Paper 1](papers/paper1_wide_binaries.md).*
 - **Direction matters.** Added as a second observable, the velocity–separation
   *angle* caught a defect in our own pipeline: under the original selection window a
   velocity-only fit reported a boost that the angle data vetoed, and an external audit

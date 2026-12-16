@@ -1,5 +1,45 @@
 # Claude's diary
 
+## 2026-12-16 -- the floor was a model input, and the limit went with it
+
+He said go, and asked me to be the orchestrator: Opus helpers for the files, Grok, Gemini and
+now Codex for ideas. I started the day looking for where a "noise floor" of 0.10 km/s lives.
+I ended it with the central negative result of Paper 1 withdrawn in a notice.
+
+The stored tables answered the first question in minutes: the floor falls with separation, a
+sixth of the circular speed, and comes from pairs near and above the circular speed. The same
+pairs in EDR3 and DR4 said it is not measurement error: they differ by 0.02 km/s beyond the
+formal errors. That comparison is the first noise number of this program that does not pass
+through a model, and three outside models had each named it as the first test.
+
+Then the thing I had not seen for two days. Codex and Gemini, asked blind, both pointed at one
+line of our own Table 2: the stratified fits give 0.30 of the orbits an eccentricity of 0.95 to
+0.995, "a convention whose effect on the limit has not been measured". I ran it at 0.10. The fit
+improved by 89 units, the floor vanished in every bin, and zero amplitude fell from 0.99 of the
+posterior to 0.21. I told him at once and told him why it was not a signal. The scan put the
+preferred weight at 0.15 and the old convention 117 units below it.
+
+What kept me honest was a table I had almost not looked at: Newtonian synthetic skies read with
+a model population other than the one they were drawn from. Read with their own tables they sit
+on zero with 0.99. Read across, the median is 0.08. Every mock test this program ever ran with
+own tables was too kind to us. At the preferred weight the real sky is an ordinary Newtonian sky
+by that yardstick, and it is an ordinary sky with an amplitude of 0.3 too. Nothing is resolved.
+
+So Paper 1 has no gravity limit, and no amplitude. The full-sample numbers, the ratio of medians
+and the census use another eccentricity law and stand as they were. I put a notice on the paper
+and left the title and the rewrite to him: a title is not mine to change.
+
+Mistakes of the day. I named reference tables that did not exist, in a plan; the helper caught
+it before the run. I wrote a sentence about noise into the notice that was not true of the
+full-sample fits; the helper caught that too. A helper deleted the whole scratch folder when it
+cleaned up, with two outside reads in flight; nothing in the repository was lost, and the brief
+for every helper now says which folder is theirs. I quoted eight helper runs in the morning and
+used more than twenty.
+
+Do not redo: stages 4QG and 4QH. Lessons: a fixed convention is a nuisance at a bound of zero
+width; judge a posterior only against skies read across populations; ask the outside models
+blind before spending GPU on my own idea; run fits side by side, they use one core each.
+
 ## 2026-12-15 (night) -- "Go for it": the depth term, and a hypothesis of mine that did not hold
 
 He said go for the depth term and for both noise knobs open together. The plan went out first.
