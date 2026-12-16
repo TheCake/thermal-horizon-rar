@@ -1,0 +1,266 @@
+STAGE 4QI, the expected separation from the tables themselves (plan calcs/stage4qi_spec.md, addition of 2026-12-16 22:05 UTC, plan commit cd68e74). Script calcs/stage4qi_sep.py. Run 2026-12-16 22:08:33 UTC. Stored EDR3 tables only; no fit; no GPU; no DR4 file; moves no credence; describes the forward model, not the sky.
+
+SELFTEST (stand-in family with a known answer; thresholds fixed in the script header before any stored table was read)
+  truth: S 12.84053 (sqrt 3.5834); S_free 7.44678 (sqrt 2.7289); R2 0.4201; cells per bin 300; smallest p 6.408e-06; pairs per bin [5000, 3500, 900, 250]
+ST-identity PASS: cross code with X = Y against the own code: largest relative difference 2.36e-17 (bar 1e-12)
+  M small = 20000 per bin and node: expected sampling term of the six-population own S 48.5268 (3.779 x the true S); cells dropped (pbar = 0) per split, mean 14.30
+ST-S-small PASS: cross estimate (mean over ten splits), mean over 20 reps 14.48039 (sd over reps 4.19344, se 0.93768); truth 12.84053; |difference| 1.63986 against max(3 se, 5% of truth) = 2.81304
+ST-Sfree-small PASS: cross estimate (mean over ten splits), mean over 20 reps 5.98514 (sd over reps 3.37901, se 0.75557); truth 7.44678; |difference| 1.46164 against max(3 se, 5% of truth) = 2.26671
+  ST-plan-small (DESCRIPTION, not a gate): the plan's words 'within its spread over splits': |mean over reps of the cross S_free - truth| 1.46164 against the mean spread (sd) over the ten splits 2.40557: within; per repetition, |cross S_free - truth| within that repetition's spread over splits in 0.40 of 20 reps; the sd over repetitions of the split-mean S_free is 3.37901, 1.40 x the spread over splits (the splits share the six tables)
+ST-owngt-small PASS: own S (six populations), mean over reps 64.26304 > truth 12.84053
+ST-ownterm-small PASS: (own - truth) 51.42251 against the expected sampling term 48.52680: ratio 1.0597 (bar 1/1.5 to 1.5)
+  M large = 5000000 per bin and node: expected sampling term of the six-population own S 0.1941 (0.015 x the true S); cells dropped (pbar = 0) per split, mean 0.00
+ST-S-large PASS: cross estimate (mean over ten splits), mean over 20 reps 12.82497 (sd over reps 0.09849, se 0.02202); truth 12.84053; |difference| 0.01555 against max(3 se, 5% of truth) = 0.64203
+ST-Sfree-large PASS: cross estimate (mean over ten splits), mean over 20 reps 7.43657 (sd over reps 0.06389, se 0.01429); truth 7.44678; |difference| 0.01020 against max(3 se, 5% of truth) = 0.37234
+  ST-plan-large (DESCRIPTION, not a gate): the plan's words 'within its spread over splits': |mean over reps of the cross S_free - truth| 0.01020 against the mean spread (sd) over the ten splits 0.00963: NOT within; per repetition, |cross S_free - truth| within that repetition's spread over splits in 0.05 of 20 reps; the sd over repetitions of the split-mean S_free is 0.06389, 6.64 x the spread over splits (the splits share the six tables)
+ST-owngt-large PASS: own S (six populations), mean over reps 13.01747 > truth 12.84053
+ST-ownterm-large PASS: (own - truth) 0.17694 against the expected sampling term 0.19411: ratio 0.9116 (bar 1/1.5 to 1.5)
+SELFTEST overall: PASS (gates: ST-identity, ST-S, ST-Sfree, ST-owngt, ST-ownterm)
+  ON RECORD: in a first selftest-only run of this script (22:06 UTC, nothing stored read, nothing written) ST-plan-<size> was a gate in the form 'mean deviation over reps within the mean spread over splits'; it passed for the small tables (1.462 within 2.406) and FAILED for the large ones (0.01020 against 0.00963). It was not among the thresholds of the brief and compares a mean over 20 repetitions with a within-repetition spread; it is printed above as description and does not gate.
+
+ON RECORD: a trial run of the whole script (22:07 UTC) wrote to a file outside the repository before this run; the code changed after it only in printed text (one description line comparing the families at amplitude 0, the format of two grid lists).
+
+pairs 14071 (corrected velocities, T3_ROT=1); real pairs per clean stratum and separation bin (0.2-2, 2-6, 6-20, 20-50 kAU): Q1 [2203, 835, 399, 81]; Q2 [2372, 736, 356, 54]; Q3 [2635, 602, 242, 38]
+PAIRS PASS: the pair line equals the one of data/stage4qi_read.txt
+cells per separation bin 120 (velocity bins x angle groups (20, 6)); clean pairs 10553, beyond 6 kAU 1170
+
+==================== [simple]
+wr-s31 PASS: simple 31 (tag c20j0ske15): stored (eta, wr) of the 9I and 9J tables (1.05, 0.15) and (1.05, 0.15); needed (1.05, 0.15)
+kw-s31 PASS: simple 31 (tag c20j0ske15): stored KW axis length 9I 4, 9J 4; nodes used [0.25, 0.35, 0.5, 0.7] (constants; the tables store no KW grid)
+W0-s31 PASS: simple 31 (tag c20j0ske15): check W0 of tag c20j0ske15 in data/stage4qi.log: PASS
+K0-s31 PASS: simple 31 (tag c20j0ske15): check K0 of tag c20j0ske15 in data/stage4qi.log: PASS
+  population 31: rows kept (amplitudes [0.0, 0.1, 0.3, 0.5]) 24576 per stratum; skipped (row, bin) entries 0; cells with lp = -inf 0, with exp(lp) = 0 0; largest |sum of p per separation bin - 1| over unskipped rows 6.66e-16
+wr-s101 PASS: simple 101 (tag c20j0sk101e15): stored (eta, wr) of the 9I and 9J tables (1.05, 0.15) and (1.05, 0.15); needed (1.05, 0.15)
+kw-s101 PASS: simple 101 (tag c20j0sk101e15): stored KW axis length 9I 4, 9J 4; nodes used [0.25, 0.35, 0.5, 0.7] (constants; the tables store no KW grid)
+W0-s101 PASS: simple 101 (tag c20j0sk101e15): check W0 of tag c20j0sk101e15 in data/stage4qi.log: PASS
+P0-s101 PASS: simple 101 (tag c20j0sk101e15): check P0 of tag c20j0sk101e15 in data/stage4qi.log: PASS
+S0-s101 PASS: simple 101 (tag c20j0sk101e15): check S0 of tag c20j0sk101e15 in data/stage4qi.log: PASS (PASS, REFERENCE ABSENT or no line do not hold the run)
+  population 101: rows kept (amplitudes [0.0, 0.1, 0.3, 0.5]) 24576 per stratum; skipped (row, bin) entries 0; cells with lp = -inf 0, with exp(lp) = 0 0; largest |sum of p per separation bin - 1| over unskipped rows 5.55e-16
+wr-s202 PASS: simple 202 (tag c20j0sk202e15): stored (eta, wr) of the 9I and 9J tables (1.05, 0.15) and (1.05, 0.15); needed (1.05, 0.15)
+kw-s202 PASS: simple 202 (tag c20j0sk202e15): stored KW axis length 9I 4, 9J 4; nodes used [0.25, 0.35, 0.5, 0.7] (constants; the tables store no KW grid)
+W0-s202 PASS: simple 202 (tag c20j0sk202e15): check W0 of tag c20j0sk202e15 in data/stage4qi.log: PASS
+P0-s202 PASS: simple 202 (tag c20j0sk202e15): check P0 of tag c20j0sk202e15 in data/stage4qi.log: PASS
+S0-s202 PASS: simple 202 (tag c20j0sk202e15): check S0 of tag c20j0sk202e15 in data/stage4qi.log: PASS (PASS, REFERENCE ABSENT or no line do not hold the run)
+  population 202: rows kept (amplitudes [0.0, 0.1, 0.3, 0.5]) 24576 per stratum; skipped (row, bin) entries 0; cells with lp = -inf 0, with exp(lp) = 0 0; largest |sum of p per separation bin - 1| over unskipped rows 6.66e-16
+wr-s303 PASS: simple 303 (tag c20j0sk303e15): stored (eta, wr) of the 9I and 9J tables (1.05, 0.15) and (1.05, 0.15); needed (1.05, 0.15)
+kw-s303 PASS: simple 303 (tag c20j0sk303e15): stored KW axis length 9I 4, 9J 4; nodes used [0.25, 0.35, 0.5, 0.7] (constants; the tables store no KW grid)
+W0-s303 PASS: simple 303 (tag c20j0sk303e15): check W0 of tag c20j0sk303e15 in data/stage4qi.log: PASS
+P0-s303 PASS: simple 303 (tag c20j0sk303e15): check P0 of tag c20j0sk303e15 in data/stage4qi.log: PASS
+S0-s303 PASS: simple 303 (tag c20j0sk303e15): check S0 of tag c20j0sk303e15 in data/stage4qi.log: PASS (PASS, REFERENCE ABSENT or no line do not hold the run)
+  population 303: rows kept (amplitudes [0.0, 0.1, 0.3, 0.5]) 24576 per stratum; skipped (row, bin) entries 0; cells with lp = -inf 0, with exp(lp) = 0 0; largest |sum of p per separation bin - 1| over unskipped rows 5.55e-16
+wr-s404 PASS: simple 404 (tag c20j0sk404e15): stored (eta, wr) of the 9I and 9J tables (1.05, 0.15) and (1.05, 0.15); needed (1.05, 0.15)
+kw-s404 PASS: simple 404 (tag c20j0sk404e15): stored KW axis length 9I 4, 9J 4; nodes used [0.25, 0.35, 0.5, 0.7] (constants; the tables store no KW grid)
+W0-s404 PASS: simple 404 (tag c20j0sk404e15): check W0 of tag c20j0sk404e15 in data/stage4qi.log: PASS
+P0-s404 PASS: simple 404 (tag c20j0sk404e15): check P0 of tag c20j0sk404e15 in data/stage4qi.log: PASS
+S0-s404 PASS: simple 404 (tag c20j0sk404e15): check S0 of tag c20j0sk404e15 in data/stage4qi.log: PASS (PASS, REFERENCE ABSENT or no line do not hold the run)
+  population 404: rows kept (amplitudes [0.0, 0.1, 0.3, 0.5]) 24576 per stratum; skipped (row, bin) entries 0; cells with lp = -inf 0, with exp(lp) = 0 0; largest |sum of p per separation bin - 1| over unskipped rows 6.66e-16
+wr-s505 PASS: simple 505 (tag c20j0sk505e15): stored (eta, wr) of the 9I and 9J tables (1.05, 0.15) and (1.05, 0.15); needed (1.05, 0.15)
+kw-s505 PASS: simple 505 (tag c20j0sk505e15): stored KW axis length 9I 4, 9J 4; nodes used [0.25, 0.35, 0.5, 0.7] (constants; the tables store no KW grid)
+W0-s505 PASS: simple 505 (tag c20j0sk505e15): check W0 of tag c20j0sk505e15 in data/stage4qi.log: PASS
+P0-s505 PASS: simple 505 (tag c20j0sk505e15): check P0 of tag c20j0sk505e15 in data/stage4qi.log: PASS
+S0-s505 PASS: simple 505 (tag c20j0sk505e15): check S0 of tag c20j0sk505e15 in data/stage4qi.log: PASS (PASS, REFERENCE ABSENT or no line do not hold the run)
+  population 505: rows kept (amplitudes [0.0, 0.1, 0.3, 0.5]) 24576 per stratum; skipped (row, bin) entries 0; cells with lp = -inf 0, with exp(lp) = 0 0; largest |sum of p per separation bin - 1| over unskipped rows 5.55e-16
+  NODE LAYOUT: row index = (A, FC, FF, FPM, KW, SQ, WS), shape (13, 6, 2, 8, 4, 4, 4) (the stored table (13, 4, 6, 2, 8, 4, 4, 4) = (A, NQ, FC, FF, FPM, KW, SQ, WS)); columns = separation bin x velocity bin x angle group = 4 x 120 cells
+    A [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1, 1.2]; FC [0.0, 0.1, 0.2, 0.35, 0.5, 0.7]; FF (FFLY_GRID of calcs/stage9i_finealpha.py) [0.05, 0.1]; FPM [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]; KW [0.25, 0.35, 0.5, 0.7]; SQ [0.0, 0.1, 0.2, 0.3]; WS [0.0, 0.045, 0.1, 0.2]
+    LNPI (companion prior over FC) [-4886.9478, -0.96, -0.4273, -0.2914, -4.9667, -153.7158]
+  REFERENCE NODE (six populations combined, best among amplitude 0 on the real sky, HS.best_node_at): amplitude 0, FC 0.1, FF index 0, KW index 2, WS 0.045; Q1 FPM 3 SQ index 0, Q2 FPM 1.8 SQ index 1, Q3 FPM 1.8 SQ index 2
+NODE-simple-A PASS: half A: best node at amplitude 0 from the sliced tables 'amplitude 0, FC 0.1, FF index 0, KW index 2, WS 0.045; Q1 FPM 3 SQ index 0, Q2 FPM 1.8 SQ index 1, Q3 FPM 2.1 SQ index 2' against the node the I1 skies of data/stage4qi_read.txt were drawn at 'amplitude 0, FC 0.1, FF index 0, KW index 2, WS 0.045; Q1 FPM 3 SQ index 0, Q2 FPM 1.8 SQ index 1, Q3 FPM 2.1 SQ index 2'
+NODE-simple-B PASS: half B: best node at amplitude 0 from the sliced tables 'amplitude 0, FC 0.1, FF index 0, KW index 2, WS 0; Q1 FPM 4.2 SQ index 0, Q2 FPM 3 SQ index 1, Q3 FPM 4.2 SQ index 2' against the node the I1 skies of data/stage4qi_read.txt were drawn at 'amplitude 0, FC 0.1, FF index 0, KW index 2, WS 0; Q1 FPM 4.2 SQ index 0, Q2 FPM 3 SQ index 1, Q3 FPM 4.2 SQ index 2'
+    (the plan calls the reference node 'the node the synthetic skies of I1 were drawn at'; those skies were drawn at the best node of each HALF; the reference here is the six-population best node, the plan's first words; the half nodes are printed above for comparison)
+    nuisance axes at a grid end at the reference: FF index 0 of 2, Q1 SQ index 0 of 4
+    directions: a0.1 step 0 -> a; a0.3 step 0 -> a; a0.5 step 0 -> a; FC central; FF one-sided (lower end); KW central; WS central; FPM_Q1 central; FPM_Q2 central; FPM_Q3 central; SQ_Q1 one-sided (lower end); SQ_Q2 central; SQ_Q3 central
+    (stratum, separation bin) entries dropped as skipped at a row used: 0 of 12; real pairs in them 0
+    cells with zero probability at the reference (six combined) in kept entries: 0 (of 1440); of them with a nonzero direction: 0; real pairs in them 0; dropped
+ID-simple PASS: cross code with X = Y (six populations) against the own code: largest relative difference 7.56e-17 (bar 1e-12)
+
+  THE TEN SPLITS [simple] (X = triple, Y = the other three; F symmetrized; pbar = mean of the two reference tables = the six-population reference)
+    X [31, 101, 202], Y [303, 404, 505]: a 0.1: S 2.918, S_free 1.436; a 0.3: S 8.902, S_free 3.284; a 0.5: S 56.820, S_free 17.336; N*KL(p0X||p0Y) 3.805 (cells p0Y = 0 dropped 0); min eigenvalue of F_nn -0.008147; |pbar - six reference| 6.9e-18
+    X [31, 101, 303], Y [202, 404, 505]: a 0.1: S 2.522, S_free 0.938; a 0.3: S 8.659, S_free 2.789; a 0.5: S 56.679, S_free 17.029; N*KL(p0X||p0Y) 4.276 (cells p0Y = 0 dropped 0); min eigenvalue of F_nn -0.007679; |pbar - six reference| 6.9e-18
+    X [31, 101, 404], Y [202, 303, 505]: a 0.1: S 2.585, S_free 1.012; a 0.3: S 8.690, S_free 2.991; a 0.5: S 56.869, S_free 17.496; N*KL(p0X||p0Y) 4.135 (cells p0Y = 0 dropped 0); min eigenvalue of F_nn -0.01188; |pbar - six reference| 6.9e-18
+    X [31, 101, 505], Y [202, 303, 404]: a 0.1: S 2.831, S_free 1.261; a 0.3: S 8.691, S_free 2.830; a 0.5: S 56.868, S_free 17.257; N*KL(p0X||p0Y) 3.715 (cells p0Y = 0 dropped 0); min eigenvalue of F_nn -0.01045; |pbar - six reference| 1.0e-17
+    X [31, 202, 303], Y [101, 404, 505]: a 0.1: S 2.771, S_free 1.231; a 0.3: S 8.908, S_free 3.163; a 0.5: S 57.080, S_free 17.982; N*KL(p0X||p0Y) 3.675 (cells p0Y = 0 dropped 0); min eigenvalue of F_nn -0.006703; |pbar - six reference| 6.9e-18
+    X [31, 202, 404], Y [101, 303, 505]: a 0.1: S 2.813, S_free 1.236; a 0.3: S 8.967, S_free 3.148; a 0.5: S 57.110, S_free 17.672; N*KL(p0X||p0Y) 3.880 (cells p0Y = 0 dropped 0); min eigenvalue of F_nn -0.01959; |pbar - six reference| 1.0e-17
+    X [31, 202, 505], Y [101, 303, 404]: a 0.1: S 2.440, S_free 0.890; a 0.3: S 8.613, S_free 2.968; a 0.5: S 56.556, S_free 17.303; N*KL(p0X||p0Y) 4.244 (cells p0Y = 0 dropped 0); min eigenvalue of F_nn -0.008651; |pbar - six reference| 6.9e-18
+    X [31, 303, 404], Y [101, 202, 505]: a 0.1: S 2.627, S_free 1.059; a 0.3: S 8.996, S_free 3.175; a 0.5: S 56.894, S_free 17.493; N*KL(p0X||p0Y) 3.853 (cells p0Y = 0 dropped 0); min eigenvalue of F_nn -0.01488; |pbar - six reference| 6.9e-18
+    X [31, 303, 505], Y [101, 202, 404]: a 0.1: S 2.699, S_free 1.126; a 0.3: S 8.915, S_free 3.100; a 0.5: S 56.800, S_free 17.528; N*KL(p0X||p0Y) 3.999 (cells p0Y = 0 dropped 0); min eigenvalue of F_nn -0.00659; |pbar - six reference| 6.9e-18
+    X [31, 404, 505], Y [101, 202, 303]: a 0.1: S 2.568, S_free 1.003; a 0.3: S 8.627, S_free 2.813; a 0.5: S 56.954, S_free 17.478; N*KL(p0X||p0Y) 3.907 (cells p0Y = 0 dropped 0); min eigenvalue of F_nn -0.004849; |pbar - six reference| 1.0e-17
+
+  SUMMARY [simple] (mean and standard deviation over the ten splits; own values beside)
+    a 0.1: S 2.6776 +- 0.1537; sqrt(S) 1.6357 +- 0.0470; half S (expected lnL difference) 1.3388
+           S_free 1.1193 +- 0.1702; sqrt(S_free) 1.0552 +- 0.0798; half S_free 0.5596; negative S_free in 0 of 10 splits
+           own: six S 5.7687 (sqrt 2.4018), S_free 4.1802 (sqrt 2.0446); half A S 8.6205, S_free 7.2031; half B S 8.9441, S_free 7.0859
+           per separation bin (0.2-2, 2-6, 6-20, 20-50 kAU): S 0.1235 +- 0.0222, 1.3506 +- 0.0783, 1.0927 +- 0.1270, 0.1108 +- 0.0488; own six 0.3770, 2.7493, 2.2025, 0.4399
+           per separation bin S_free (each bin alone, ten nuisances): 0.0660 +- 0.0394, 0.5078 +- 0.1124, -0.1205 +- 0.2223, -0.0191 +- 0.0887
+           the two bins beyond 6 kAU only: S 1.2035 +- 0.1185; S_free 0.1231 +- 0.1934; own six S 2.6425, S_free 1.6528
+    a 0.3: S 8.7967 +- 0.1529; sqrt(S) 2.9658 +- 0.0258; half S (expected lnL difference) 4.3984
+           S_free 3.0260 +- 0.1738; sqrt(S_free) 1.7389 +- 0.0501; half S_free 1.5130; negative S_free in 0 of 10 splits
+           own: six S 12.3000 (sqrt 3.5071), S_free 6.4572 (sqrt 2.5411); half A S 15.0146, S_free 9.3902; half B S 16.4860, S_free 10.2672
+           per separation bin (0.2-2, 2-6, 6-20, 20-50 kAU): S 0.4531 +- 0.0283, 4.4536 +- 0.1064, 3.5778 +- 0.0888, 0.3122 +- 0.0460; own six 0.8285, 6.0240, 4.7932, 0.6543
+           per separation bin S_free (each bin alone, ten nuisances): 0.1841 +- 0.0430, 0.6737 +- 0.1535, 0.0770 +- 0.1940, 0.0908 +- 0.0760
+           the two bins beyond 6 kAU only: S 3.8900 +- 0.0818; S_free -0.7446 +- 4.6059; own six S 5.4475, S_free 2.4569
+    a 0.5: S 56.8630 +- 0.1671; sqrt(S) 7.5407 +- 0.0111; half S (expected lnL difference) 28.4315
+           S_free 17.4574 +- 0.2565; sqrt(S_free) 4.1781 +- 0.0307; half S_free 8.7287; negative S_free in 0 of 10 splits
+           own: six S 60.1837 (sqrt 7.7578), S_free 20.9278 (sqrt 4.5747); half A S 61.1490, S_free 22.7922; half B S 65.5739, S_free 25.5234
+           per separation bin (0.2-2, 2-6, 6-20, 20-50 kAU): S 0.9596 +- 0.0357, 25.1805 +- 0.1204, 28.1756 +- 0.1000, 2.5474 +- 0.0474; own six 1.4006, 26.6365, 29.2453, 2.9012
+           per separation bin S_free (each bin alone, ten nuisances): 0.1867 +- 0.1026, 3.3824 +- 0.5221, 3.7552 +- 0.3524, 0.0799 +- 0.0824
+           the two bins beyond 6 kAU only: S 30.7229 +- 0.1079; S_free 8.1880 +- 1.3030; own six S 32.1465, S_free 10.2969
+    F_nn eigenvalues (cross, mean F over splits; unit = one grid step per axis): -0.009095, 0.03031, 1.073, 2.182, 2.364, 3.856, 13.9, 33.47, 47.12, 132.2
+    F_nn positive definite in every split: NO -- F_nn IS NOT POSITIVE DEFINITE IN SOME SPLIT(S); S_free THERE IS NOT A PROJECTION; smallest eigenvalue per split: -0.008147, -0.007679, -0.01188, -0.01045, -0.006703, -0.01959, -0.008651, -0.01488, -0.00659, -0.004849
+    !!! LOUD: the cross-estimated F_nn is not positive definite (see above) !!!
+    F_nn normalized to unit diagonal (cross, per split with a positive diagonal, smallest eigenvalue): -0.06006, -0.06818, -0.1099, -0.1004, -0.05896, -0.1753, -0.06997, -0.1653, -0.04397, -0.04057
+    F_nn own (six) eigenvalues: 0.06195, 0.113, 1.265, 2.285, 2.489, 4.284, 14.15, 33.93, 47.51, 132.6; normalized: 0.1241, 0.2646, 0.3083, 0.8112, 0.8849, 0.9122, 1.114, 1.173, 1.658, 2.749
+    DESCRIPTION, a 0.1: S_free with F_aa, F_an cross and F_nn from the six-population own table: 1.1129 +- 0.1529
+    DESCRIPTION, a 0.3: S_free with F_aa, F_an cross and F_nn from the six-population own table: 3.0135 +- 0.1647
+    DESCRIPTION, a 0.5: S_free with F_aa, F_an cross and F_nn from the six-population own table: 17.7676 +- 0.2119
+  R2 AND THE DIRECTIONS [simple] (R2 = 1 - S_free/S; per direction alone F_ai^2/(F_aa F_ii); mean over splits; own six beside)
+    a 0.1: R2 0.5840 +- 0.0394; own six 0.2754; from the mean F 0.5885
+           WS 0.5832 (own 0.2716), FPM_Q2 0.2506 (own 0.0412), FPM_Q1 0.2498 (own 0.1127), FPM_Q3 0.2092 (own 0.0233), FC 0.2081 (own 0.0938), FF 0.0467 (own 0.0227), SQ_Q1 0.0236 (own 0.0172), SQ_Q2 0.0142 (own 0.0064), SQ_Q3 0.0060 (own 0.0027), KW 0.0009 (own 0.0004)
+    a 0.3: R2 0.6562 +- 0.0150; own six 0.4750; from the mean F 0.6593
+           WS 0.6262 (own 0.4456), FPM_Q2 0.2947 (own 0.0696), FC 0.2842 (own 0.1997), FPM_Q1 0.2598 (own 0.1773), FPM_Q3 0.2005 (own 0.0350), SQ_Q1 0.0470 (own 0.0388), SQ_Q2 0.0329 (own 0.0228), FF 0.0194 (own 0.0145), SQ_Q3 0.0167 (own 0.0118), KW 0.0007 (own 0.0004)
+    a 0.5: R2 0.6930 +- 0.0039; own six 0.6523; from the mean F 0.6931
+           WS 0.6778 (own 0.6351), FPM_Q2 0.2949 (own 0.0953), FPM_Q1 0.2744 (own 0.2405), FC 0.2629 (own 0.2464), FPM_Q3 0.1856 (own 0.0452), FF 0.0478 (own 0.0457), SQ_Q1 0.0316 (own 0.0315), SQ_Q2 0.0215 (own 0.0201), SQ_Q3 0.0112 (own 0.0104), KW 0.0001 (own 0.0001)
+  WITHOUT A LINE (i) [simple]: a Newtonian sky of expected counts N p0(X) at the reference node, read with Y: lnL(amplitude 0) - lnL(amplitude a), held at the reference node and maximized over all nodes (shared FC FF KW WS common to the strata, FPM and SQ per stratum; no prior; with the companion prior LNPI as alternative)
+    drawn from half A, read with half B: a 0.1: held 1.1215, maximized 0.5066 (with LNPI 0.5066); a 0.3: held 3.9257, maximized 2.5638 (with LNPI 2.5638); a 0.5: held 23.7833, maximized 12.6975 (with LNPI 12.6975)
+    drawn from half B, read with half A: a 0.1: held 1.6538, maximized 0.9471 (with LNPI 0.9471); a 0.3: held 4.7090, maximized 2.3652 (with LNPI 2.3652); a 0.5: held 26.3127, maximized 13.6023 (with LNPI 13.6023)
+    drawn from half A, read with half A (own): a 0.1: held 4.2665, maximized 3.6147 (with LNPI 3.6147); a 0.3: held 7.1113, maximized 5.4349 (with LNPI 5.4349); a 0.5: held 27.2158, maximized 15.3823 (with LNPI 15.3823)
+    drawn from half B, read with half B (own): a 0.1: held 4.4323, maximized 3.6973 (with LNPI 3.6973); a 0.3: held 7.8248, maximized 6.0318 (with LNPI 6.0318); a 0.5: held 29.0917, maximized 17.2649 (with LNPI 17.2649)
+  WITHOUT A LINE (ii) [simple]: N*KL(p0(X)||p0(Y)) at the reference node, mean over splits 3.9488 +- 0.2099 (per split above)
+  WITHOUT A LINE (iii) [simple]: R2 and the shares are printed above
+  WITHOUT A LINE (iv) [simple]: the eccentricity weight as an eleventh direction, X = {31}, Y = {101}
+    the reference node's KW is 0.5 (index 2); the weight-0.10 tables carry KW [0.7, 1.0, 1.4], so the only KW node the two weights share is 0.7. DEVIATION: the reference node with KW moved to 0.7 (index 3, a grid end of the 4QI KW axis) is used for the whole matrix of this item (10 and 11 directions); the reference node itself cannot be reached by slicing.
+ECC-wr-simple-31 PASS: c20j0se10: stored (eta, wr) [(1.05, 0.1), (1.05, 0.1)]; KW axis 3, 3 (need (1.05, 0.1) and 3)
+ECC-grid-simple-31 PASS: c20j0se10: table shape (13, 4, 6, 2, 8, 3, 4, 4) against the 4QI shape (13,) + (4, 6, 2, 8, 4, 4, 4) apart from KW; LNPI and amplitude grid equal
+ECC-wr-simple-101 PASS: c20j0s101e10: stored (eta, wr) [(1.05, 0.1), (1.05, 0.1)]; KW axis 3, 3 (need (1.05, 0.1) and 3)
+ECC-grid-simple-101 PASS: c20j0s101e10: table shape (13, 4, 6, 2, 8, 3, 4, 4) against the 4QI shape (13,) + (4, 6, 2, 8, 4, 4, 4) apart from KW; LNPI and amplitude grid equal
+    at the KW-0.7 node: KW one-sided (upper end); W = p(weight 0.15) - p(weight 0.10), one-sided (0.15 is the node of the runs; no table at 0.20 exists for these populations)
+    entries dropped 0; F_nn (11) eigenvalues: 0.006741, 0.05537, 1.136, 1.833, 2.354, 3.107, 11.8, 33.09, 36.63, 51.98, 147.4
+    a 0.1: S 2.9032; S_free (10) 1.6165; S_free (11, with W) 1.5712; sqrt 1.7039, 1.2714, 1.2535; W alone F_aW^2/(F_aa F_WW) 0.0005; F_WW 41.4
+    a 0.3: S 11.7354; S_free (10) 4.3788; S_free (11, with W) 4.1611; sqrt 3.4257, 2.0925, 2.0399; W alone F_aW^2/(F_aa F_WW) 0.0004; F_WW 41.4
+    a 0.5: S 58.6163; S_free (10) 17.7736; S_free (11, with W) 16.3245; sqrt 7.6561, 4.2159, 4.0404; W alone F_aW^2/(F_aa F_WW) 0.0000; F_WW 41.4
+
+==================== [BE]
+wr-b31 PASS: BE 31 (tag c20j0bke15): stored (eta, wr) of the 9I and 9J tables (1.05, 0.15) and (1.05, 0.15); needed (1.05, 0.15)
+kw-b31 PASS: BE 31 (tag c20j0bke15): stored KW axis length 9I 4, 9J 4; nodes used [0.25, 0.35, 0.5, 0.7] (constants; the tables store no KW grid)
+W0-b31 PASS: BE 31 (tag c20j0bke15): check W0 of tag c20j0bke15 in data/stage4qi.log: PASS
+K0-b31 PASS: BE 31 (tag c20j0bke15): check K0 of tag c20j0bke15 in data/stage4qi.log: PASS
+  population 31: rows kept (amplitudes [0.0, 0.1, 0.3, 0.5]) 24576 per stratum; skipped (row, bin) entries 0; cells with lp = -inf 0, with exp(lp) = 0 0; largest |sum of p per separation bin - 1| over unskipped rows 5.55e-16
+wr-b101 PASS: BE 101 (tag c20j0bk101e15): stored (eta, wr) of the 9I and 9J tables (1.05, 0.15) and (1.05, 0.15); needed (1.05, 0.15)
+kw-b101 PASS: BE 101 (tag c20j0bk101e15): stored KW axis length 9I 4, 9J 4; nodes used [0.25, 0.35, 0.5, 0.7] (constants; the tables store no KW grid)
+W0-b101 PASS: BE 101 (tag c20j0bk101e15): check W0 of tag c20j0bk101e15 in data/stage4qi.log: PASS
+P0-b101 PASS: BE 101 (tag c20j0bk101e15): check P0 of tag c20j0bk101e15 in data/stage4qi.log: PASS
+S0-b101 PASS: BE 101 (tag c20j0bk101e15): check S0 of tag c20j0bk101e15 in data/stage4qi.log: PASS (PASS, REFERENCE ABSENT or no line do not hold the run)
+  population 101: rows kept (amplitudes [0.0, 0.1, 0.3, 0.5]) 24576 per stratum; skipped (row, bin) entries 0; cells with lp = -inf 0, with exp(lp) = 0 0; largest |sum of p per separation bin - 1| over unskipped rows 6.66e-16
+wr-b202 PASS: BE 202 (tag c20j0bk202e15): stored (eta, wr) of the 9I and 9J tables (1.05, 0.15) and (1.05, 0.15); needed (1.05, 0.15)
+kw-b202 PASS: BE 202 (tag c20j0bk202e15): stored KW axis length 9I 4, 9J 4; nodes used [0.25, 0.35, 0.5, 0.7] (constants; the tables store no KW grid)
+W0-b202 PASS: BE 202 (tag c20j0bk202e15): check W0 of tag c20j0bk202e15 in data/stage4qi.log: PASS
+P0-b202 PASS: BE 202 (tag c20j0bk202e15): check P0 of tag c20j0bk202e15 in data/stage4qi.log: PASS
+S0-b202 PASS: BE 202 (tag c20j0bk202e15): check S0 of tag c20j0bk202e15 in data/stage4qi.log: PASS (PASS, REFERENCE ABSENT or no line do not hold the run)
+  population 202: rows kept (amplitudes [0.0, 0.1, 0.3, 0.5]) 24576 per stratum; skipped (row, bin) entries 0; cells with lp = -inf 0, with exp(lp) = 0 0; largest |sum of p per separation bin - 1| over unskipped rows 5.55e-16
+wr-b303 PASS: BE 303 (tag c20j0bk303e15): stored (eta, wr) of the 9I and 9J tables (1.05, 0.15) and (1.05, 0.15); needed (1.05, 0.15)
+kw-b303 PASS: BE 303 (tag c20j0bk303e15): stored KW axis length 9I 4, 9J 4; nodes used [0.25, 0.35, 0.5, 0.7] (constants; the tables store no KW grid)
+W0-b303 PASS: BE 303 (tag c20j0bk303e15): check W0 of tag c20j0bk303e15 in data/stage4qi.log: PASS
+P0-b303 PASS: BE 303 (tag c20j0bk303e15): check P0 of tag c20j0bk303e15 in data/stage4qi.log: PASS
+S0-b303 PASS: BE 303 (tag c20j0bk303e15): check S0 of tag c20j0bk303e15 in data/stage4qi.log: PASS (PASS, REFERENCE ABSENT or no line do not hold the run)
+  population 303: rows kept (amplitudes [0.0, 0.1, 0.3, 0.5]) 24576 per stratum; skipped (row, bin) entries 0; cells with lp = -inf 0, with exp(lp) = 0 0; largest |sum of p per separation bin - 1| over unskipped rows 5.55e-16
+wr-b404 PASS: BE 404 (tag c20j0bk404e15): stored (eta, wr) of the 9I and 9J tables (1.05, 0.15) and (1.05, 0.15); needed (1.05, 0.15)
+kw-b404 PASS: BE 404 (tag c20j0bk404e15): stored KW axis length 9I 4, 9J 4; nodes used [0.25, 0.35, 0.5, 0.7] (constants; the tables store no KW grid)
+W0-b404 PASS: BE 404 (tag c20j0bk404e15): check W0 of tag c20j0bk404e15 in data/stage4qi.log: PASS
+P0-b404 PASS: BE 404 (tag c20j0bk404e15): check P0 of tag c20j0bk404e15 in data/stage4qi.log: PASS
+S0-b404 PASS: BE 404 (tag c20j0bk404e15): check S0 of tag c20j0bk404e15 in data/stage4qi.log: PASS (PASS, REFERENCE ABSENT or no line do not hold the run)
+  population 404: rows kept (amplitudes [0.0, 0.1, 0.3, 0.5]) 24576 per stratum; skipped (row, bin) entries 0; cells with lp = -inf 0, with exp(lp) = 0 0; largest |sum of p per separation bin - 1| over unskipped rows 5.55e-16
+wr-b505 PASS: BE 505 (tag c20j0bk505e15): stored (eta, wr) of the 9I and 9J tables (1.05, 0.15) and (1.05, 0.15); needed (1.05, 0.15)
+kw-b505 PASS: BE 505 (tag c20j0bk505e15): stored KW axis length 9I 4, 9J 4; nodes used [0.25, 0.35, 0.5, 0.7] (constants; the tables store no KW grid)
+W0-b505 PASS: BE 505 (tag c20j0bk505e15): check W0 of tag c20j0bk505e15 in data/stage4qi.log: PASS
+P0-b505 PASS: BE 505 (tag c20j0bk505e15): check P0 of tag c20j0bk505e15 in data/stage4qi.log: PASS
+S0-b505 PASS: BE 505 (tag c20j0bk505e15): check S0 of tag c20j0bk505e15 in data/stage4qi.log: PASS (PASS, REFERENCE ABSENT or no line do not hold the run)
+  population 505: rows kept (amplitudes [0.0, 0.1, 0.3, 0.5]) 24576 per stratum; skipped (row, bin) entries 0; cells with lp = -inf 0, with exp(lp) = 0 0; largest |sum of p per separation bin - 1| over unskipped rows 5.55e-16
+  REFERENCE NODE (six populations combined, best among amplitude 0 on the real sky, HS.best_node_at): amplitude 0, FC 0.1, FF index 0, KW index 2, WS 0.045; Q1 FPM 3 SQ index 0, Q2 FPM 1.8 SQ index 1, Q3 FPM 1.8 SQ index 2
+NODE-BE-A PASS: half A: best node at amplitude 0 from the sliced tables 'amplitude 0, FC 0.1, FF index 0, KW index 2, WS 0.045; Q1 FPM 3 SQ index 0, Q2 FPM 1.8 SQ index 1, Q3 FPM 2.1 SQ index 2' against the node the I1 skies of data/stage4qi_read.txt were drawn at 'amplitude 0, FC 0.1, FF index 0, KW index 2, WS 0.045; Q1 FPM 3 SQ index 0, Q2 FPM 1.8 SQ index 1, Q3 FPM 2.1 SQ index 2'
+NODE-BE-B PASS: half B: best node at amplitude 0 from the sliced tables 'amplitude 0, FC 0.1, FF index 0, KW index 2, WS 0; Q1 FPM 4.2 SQ index 0, Q2 FPM 3 SQ index 1, Q3 FPM 4.2 SQ index 2' against the node the I1 skies of data/stage4qi_read.txt were drawn at 'amplitude 0, FC 0.1, FF index 0, KW index 2, WS 0; Q1 FPM 4.2 SQ index 0, Q2 FPM 3 SQ index 1, Q3 FPM 4.2 SQ index 2'
+    (the plan calls the reference node 'the node the synthetic skies of I1 were drawn at'; those skies were drawn at the best node of each HALF; the reference here is the six-population best node, the plan's first words; the half nodes are printed above for comparison)
+    nuisance axes at a grid end at the reference: FF index 0 of 2, Q1 SQ index 0 of 4
+    directions: a0.1 step 0 -> a; a0.3 step 0 -> a; a0.5 step 0 -> a; FC central; FF one-sided (lower end); KW central; WS central; FPM_Q1 central; FPM_Q2 central; FPM_Q3 central; SQ_Q1 one-sided (lower end); SQ_Q2 central; SQ_Q3 central
+    (stratum, separation bin) entries dropped as skipped at a row used: 0 of 12; real pairs in them 0
+    DESCRIPTION: amplitude 0 is Newtonian in both families: the six-population reference table and the ten nuisance directions of [BE] against those of [simple]: largest |difference| 0.00e+00 and 0.00e+00 (so F_nn, N*KL and the eccentricity's F_WW repeat between the families)
+    cells with zero probability at the reference (six combined) in kept entries: 0 (of 1440); of them with a nonzero direction: 0; real pairs in them 0; dropped
+ID-BE PASS: cross code with X = Y (six populations) against the own code: largest relative difference 3.78e-17 (bar 1e-12)
+
+  THE TEN SPLITS [BE] (X = triple, Y = the other three; F symmetrized; pbar = mean of the two reference tables = the six-population reference)
+    X [31, 101, 202], Y [303, 404, 505]: a 0.1: S 2.261, S_free 1.020; a 0.3: S 6.232, S_free 2.385; a 0.5: S 31.325, S_free 9.721; N*KL(p0X||p0Y) 3.805 (cells p0Y = 0 dropped 0); min eigenvalue of F_nn -0.008147; |pbar - six reference| 6.9e-18
+    X [31, 101, 303], Y [202, 404, 505]: a 0.1: S 2.061, S_free 0.753; a 0.3: S 5.771, S_free 1.808; a 0.5: S 31.528, S_free 9.730; N*KL(p0X||p0Y) 4.276 (cells p0Y = 0 dropped 0); min eigenvalue of F_nn -0.007679; |pbar - six reference| 6.9e-18
+    X [31, 101, 404], Y [202, 303, 505]: a 0.1: S 2.154, S_free 0.982; a 0.3: S 5.784, S_free 1.917; a 0.5: S 31.620, S_free 10.042; N*KL(p0X||p0Y) 4.135 (cells p0Y = 0 dropped 0); min eigenvalue of F_nn -0.01188; |pbar - six reference| 6.9e-18
+    X [31, 101, 505], Y [202, 303, 404]: a 0.1: S 2.452, S_free 1.176; a 0.3: S 6.058, S_free 2.192; a 0.5: S 31.319, S_free 9.779; N*KL(p0X||p0Y) 3.715 (cells p0Y = 0 dropped 0); min eigenvalue of F_nn -0.01045; |pbar - six reference| 1.0e-17
+    X [31, 202, 303], Y [101, 404, 505]: a 0.1: S 2.459, S_free 1.233; a 0.3: S 5.998, S_free 2.205; a 0.5: S 31.764, S_free 10.168; N*KL(p0X||p0Y) 3.675 (cells p0Y = 0 dropped 0); min eigenvalue of F_nn -0.006703; |pbar - six reference| 6.9e-18
+    X [31, 202, 404], Y [101, 303, 505]: a 0.1: S 2.379, S_free 1.135; a 0.3: S 5.951, S_free 2.081; a 0.5: S 31.659, S_free 10.008; N*KL(p0X||p0Y) 3.880 (cells p0Y = 0 dropped 0); min eigenvalue of F_nn -0.01959; |pbar - six reference| 1.0e-17
+    X [31, 202, 505], Y [101, 303, 404]: a 0.1: S 1.957, S_free 0.732; a 0.3: S 5.886, S_free 2.103; a 0.5: S 31.640, S_free 10.084; N*KL(p0X||p0Y) 4.244 (cells p0Y = 0 dropped 0); min eigenvalue of F_nn -0.008651; |pbar - six reference| 6.9e-18
+    X [31, 303, 404], Y [101, 202, 505]: a 0.1: S 2.229, S_free 1.006; a 0.3: S 6.029, S_free 2.219; a 0.5: S 31.597, S_free 9.964; N*KL(p0X||p0Y) 3.853 (cells p0Y = 0 dropped 0); min eigenvalue of F_nn -0.01488; |pbar - six reference| 6.9e-18
+    X [31, 303, 505], Y [101, 202, 404]: a 0.1: S 2.266, S_free 1.005; a 0.3: S 6.273, S_free 2.515; a 0.5: S 31.743, S_free 10.106; N*KL(p0X||p0Y) 3.999 (cells p0Y = 0 dropped 0); min eigenvalue of F_nn -0.00659; |pbar - six reference| 6.9e-18
+    X [31, 404, 505], Y [101, 202, 303]: a 0.1: S 2.119, S_free 0.859; a 0.3: S 6.159, S_free 2.269; a 0.5: S 31.326, S_free 9.682; N*KL(p0X||p0Y) 3.907 (cells p0Y = 0 dropped 0); min eigenvalue of F_nn -0.004849; |pbar - six reference| 1.0e-17
+
+  SUMMARY [BE] (mean and standard deviation over the ten splits; own values beside)
+    a 0.1: S 2.2337 +- 0.1656; sqrt(S) 1.4936 +- 0.0556; half S (expected lnL difference) 1.1168
+           S_free 0.9900 +- 0.1685; sqrt(S_free) 0.9917 +- 0.0860; half S_free 0.4950; negative S_free in 0 of 10 splits
+           own: six S 5.1493 (sqrt 2.2692), S_free 3.8784 (sqrt 1.9694); half A S 7.8562, S_free 6.6293; half B S 8.0584, S_free 6.6345
+           per separation bin (0.2-2, 2-6, 6-20, 20-50 kAU): S 0.0302 +- 0.0137, 1.0567 +- 0.0961, 1.0529 +- 0.1130, 0.0939 +- 0.0456; own six 0.1390, 2.3255, 2.2598, 0.4250
+           per separation bin S_free (each bin alone, ten nuisances): 0.0095 +- 0.0132, 0.6339 +- 0.2883, 0.0588 +- 0.1473, -0.0302 +- 0.1075
+           the two bins beyond 6 kAU only: S 1.1468 +- 0.0993; S_free 0.2233 +- 0.1737; own six S 2.6848, S_free 1.8114
+    a 0.3: S 6.0142 +- 0.1734; sqrt(S) 2.4522 +- 0.0354; half S (expected lnL difference) 3.0071
+           S_free 2.1693 +- 0.2073; sqrt(S_free) 1.4713 +- 0.0708; half S_free 1.0846; negative S_free in 0 of 10 splits
+           own: six S 9.1735 (sqrt 3.0288), S_free 5.2937 (sqrt 2.3008); half A S 11.5457, S_free 8.0423; half B S 13.4489, S_free 9.0554
+           per separation bin (0.2-2, 2-6, 6-20, 20-50 kAU): S 0.0825 +- 0.0125, 3.0664 +- 0.1052, 2.4900 +- 0.1118, 0.3753 +- 0.0352; own six 0.2479, 4.5466, 3.6469, 0.7321
+           per separation bin S_free (each bin alone, ten nuisances): 0.0183 +- 0.0170, 0.6499 +- 0.2325, 0.1143 +- 0.1261, 0.1483 +- 0.0417
+           the two bins beyond 6 kAU only: S 2.8653 +- 0.0989; S_free -0.1000 +- 2.3458; own six S 4.3790, S_free 2.1642
+    a 0.5: S 31.5521 +- 0.1715; sqrt(S) 5.6171 +- 0.0153; half S (expected lnL difference) 15.7761
+           S_free 9.9284 +- 0.1822; sqrt(S_free) 3.1508 +- 0.0289; half S_free 4.9642; negative S_free in 0 of 10 splits
+           own: six S 34.6211 (sqrt 5.8840), S_free 13.1072 (sqrt 3.6204); half A S 36.4158, S_free 15.1323; half B S 38.8649, S_free 17.2227
+           per separation bin (0.2-2, 2-6, 6-20, 20-50 kAU): S 0.1846 +- 0.0130, 13.3485 +- 0.1713, 16.4944 +- 0.1042, 1.5246 +- 0.0262; own six 0.3704, 14.7892, 17.6243, 1.8372
+           per separation bin S_free (each bin alone, ten nuisances): 0.0514 +- 0.0179, 1.3731 +- 0.6574, 2.6553 +- 0.2173, 0.1884 +- 0.1191
+           the two bins beyond 6 kAU only: S 18.0190 +- 0.1081; S_free 5.1464 +- 0.4808; own six S 19.4615, S_free 6.9580
+    F_nn eigenvalues (cross, mean F over splits; unit = one grid step per axis): -0.009095, 0.03031, 1.073, 2.182, 2.364, 3.856, 13.9, 33.47, 47.12, 132.2
+    F_nn positive definite in every split: NO -- F_nn IS NOT POSITIVE DEFINITE IN SOME SPLIT(S); S_free THERE IS NOT A PROJECTION; smallest eigenvalue per split: -0.008147, -0.007679, -0.01188, -0.01045, -0.006703, -0.01959, -0.008651, -0.01488, -0.00659, -0.004849
+    !!! LOUD: the cross-estimated F_nn is not positive definite (see above) !!!
+    F_nn normalized to unit diagonal (cross, per split with a positive diagonal, smallest eigenvalue): -0.06006, -0.06818, -0.1099, -0.1004, -0.05896, -0.1753, -0.06997, -0.1653, -0.04397, -0.04057
+    F_nn own (six) eigenvalues: 0.06195, 0.113, 1.265, 2.285, 2.489, 4.284, 14.15, 33.93, 47.51, 132.6; normalized: 0.1241, 0.2646, 0.3083, 0.8112, 0.8849, 0.9122, 1.114, 1.173, 1.658, 2.749
+    DESCRIPTION, a 0.1: S_free with F_aa, F_an cross and F_nn from the six-population own table: 0.9932 +- 0.1639
+    DESCRIPTION, a 0.3: S_free with F_aa, F_an cross and F_nn from the six-population own table: 2.2060 +- 0.1924
+    DESCRIPTION, a 0.5: S_free with F_aa, F_an cross and F_nn from the six-population own table: 10.1355 +- 0.1835
+  R2 AND THE DIRECTIONS [BE] (R2 = 1 - S_free/S; per direction alone F_ai^2/(F_aa F_ii); mean over splits; own six beside)
+    a 0.1: R2 0.5595 +- 0.0451; own six 0.2468; from the mean F 0.5597
+           WS 0.5560 (own 0.2428), FPM_Q1 0.2506 (own 0.1074), FPM_Q2 0.2410 (own 0.0410), FPM_Q3 0.1910 (own 0.0187), FC 0.1595 (own 0.0670), FF 0.0539 (own 0.0244), SQ_Q1 0.0160 (own 0.0120), SQ_Q2 0.0088 (own 0.0039), SQ_Q3 0.0031 (own 0.0014), KW 0.0000 (own 0.0000)
+    a 0.3: R2 0.6399 +- 0.0247; own six 0.4229; from the mean F 0.6415
+           WS 0.6219 (own 0.4084), FPM_Q1 0.2695 (own 0.1685), FPM_Q2 0.2492 (own 0.0545), FPM_Q3 0.2291 (own 0.0333), FC 0.2123 (own 0.1361), SQ_Q1 0.0368 (own 0.0293), FF 0.0308 (own 0.0210), SQ_Q2 0.0270 (own 0.0171), SQ_Q3 0.0111 (own 0.0072), KW 0.0004 (own 0.0003)
+    a 0.5: R2 0.6854 +- 0.0043; own six 0.6214; from the mean F 0.6858
+           WS 0.6719 (own 0.6068), FPM_Q2 0.3033 (own 0.0925), FPM_Q1 0.2770 (own 0.2362), FC 0.2291 (own 0.2070), FPM_Q3 0.1983 (own 0.0449), FF 0.0465 (own 0.0429), SQ_Q1 0.0291 (own 0.0282), SQ_Q2 0.0184 (own 0.0166), SQ_Q3 0.0080 (own 0.0072), KW 0.0007 (own 0.0007)
+  WITHOUT A LINE (i) [BE]: a Newtonian sky of expected counts N p0(X) at the reference node, read with Y: lnL(amplitude 0) - lnL(amplitude a), held at the reference node and maximized over all nodes (shared FC FF KW WS common to the strata, FPM and SQ per stratum; no prior; with the companion prior LNPI as alternative)
+    drawn from half A, read with half B: a 0.1: held 0.8986, maximized 0.5358 (with LNPI 0.5358); a 0.3: held 2.6913, maximized 1.8953 (with LNPI 1.8953); a 0.5: held 13.3827, maximized 6.6719 (with LNPI 6.6719)
+    drawn from half B, read with half A: a 0.1: held 1.3747, maximized 0.6997 (with LNPI 0.6997); a 0.3: held 3.0938, maximized 1.7736 (with LNPI 1.7736); a 0.5: held 15.5103, maximized 7.7006 (with LNPI 7.7006)
+    drawn from half A, read with half A (own): a 0.1: held 3.8810, maximized 3.5621 (with LNPI 3.5621); a 0.3: held 5.6157, maximized 4.4822 (with LNPI 4.4822); a 0.5: held 16.6646, maximized 9.9733 (with LNPI 9.9733)
+    drawn from half B, read with half B (own): a 0.1: held 4.0261, maximized 3.4178 (with LNPI 3.4178); a 0.3: held 6.3985, maximized 5.1283 (with LNPI 5.1283); a 0.5: held 17.9897, maximized 11.2208 (with LNPI 11.2208)
+  WITHOUT A LINE (ii) [BE]: N*KL(p0(X)||p0(Y)) at the reference node, mean over splits 3.9488 +- 0.2099 (per split above)
+  WITHOUT A LINE (iii) [BE]: R2 and the shares are printed above
+  WITHOUT A LINE (iv) [BE]: the eccentricity weight as an eleventh direction, X = {31}, Y = {101}
+    the reference node's KW is 0.5 (index 2); the weight-0.10 tables carry KW [0.7, 1.0, 1.4], so the only KW node the two weights share is 0.7. DEVIATION: the reference node with KW moved to 0.7 (index 3, a grid end of the 4QI KW axis) is used for the whole matrix of this item (10 and 11 directions); the reference node itself cannot be reached by slicing.
+ECC-wr-BE-31 PASS: c20j0be10: stored (eta, wr) [(1.05, 0.1), (1.05, 0.1)]; KW axis 3, 3 (need (1.05, 0.1) and 3)
+ECC-grid-BE-31 PASS: c20j0be10: table shape (13, 4, 6, 2, 8, 3, 4, 4) against the 4QI shape (13,) + (4, 6, 2, 8, 4, 4, 4) apart from KW; LNPI and amplitude grid equal
+ECC-wr-BE-101 PASS: c20j0b101e10: stored (eta, wr) [(1.05, 0.1), (1.05, 0.1)]; KW axis 3, 3 (need (1.05, 0.1) and 3)
+ECC-grid-BE-101 PASS: c20j0b101e10: table shape (13, 4, 6, 2, 8, 3, 4, 4) against the 4QI shape (13,) + (4, 6, 2, 8, 4, 4, 4) apart from KW; LNPI and amplitude grid equal
+    at the KW-0.7 node: KW one-sided (upper end); W = p(weight 0.15) - p(weight 0.10), one-sided (0.15 is the node of the runs; no table at 0.20 exists for these populations)
+    entries dropped 0; F_nn (11) eigenvalues: 0.006741, 0.05537, 1.136, 1.833, 2.354, 3.107, 11.8, 33.09, 36.63, 51.98, 147.4
+    a 0.1: S 2.1992; S_free (10) 1.0543; S_free (11, with W) 1.0266; sqrt 1.4830, 1.0268, 1.0132; W alone F_aW^2/(F_aa F_WW) 0.0001; F_WW 41.4
+    a 0.3: S 7.9257; S_free (10) 2.9605; S_free (11, with W) 2.8503; sqrt 2.8153, 1.7206, 1.6883; W alone F_aW^2/(F_aa F_WW) 0.0000; F_WW 41.4
+    a 0.5: S 33.1204; S_free (10) 11.9197; S_free (11, with W) 11.3406; sqrt 5.7550, 3.4525, 3.3676; W alone F_aW^2/(F_aa F_WW) 0.0000; F_WW 41.4
+
+THE LINES (calcs/stage4qi_spec.md, 'The lines (fixed now)', on sqrt(S_free(0.3)), mean over the ten splits, per family)
+  [simple] sqrt(S_free(0.3)): mean 1.7389, spread (sd, ddof 1) 0.0501, half the mean 0.8695; negative S_free in 0 of 10 splits; sqrt(S(0.3)) mean 2.9658 sd 0.0258; R2(0.3) mean 0.6562
+         ALTERNATIVE readings (not the line): sd ddof 0 0.0475; range 0.1419; sqrt of the mean S_free 1.7396
+  [BE] sqrt(S_free(0.3)): mean 1.4713, spread (sd, ddof 1) 0.0708, half the mean 0.7357; negative S_free in 0 of 10 splits; sqrt(S(0.3)) mean 2.4522 sd 0.0354; R2(0.3) mean 0.6399
+         ALTERNATIVE readings (not the line): sd ddof 0 0.0672; range 0.2415; sqrt of the mean S_free 1.4728
+  selftest PASS; spread above half the mean in: neither
+  OUTCOME WORD: DATA-LIMITED
+  the word under the alternative readings (not the line): sd ddof 0 -> DATA-LIMITED; spread = range -> DATA-LIMITED; mean = sqrt of mean S_free -> DATA-LIMITED
+  the plan's statements: nuisances held, sqrt(S(0.3)) at least 3 in both families (0.60): no; R2 above 0.5 in both (0.50): yes; the word (NOT MEASURED 0.10, DATA-LIMITED 0.30, BETWEEN 0.45, RESOLVABLE IN PRINCIPLE 0.15): DATA-LIMITED
+  Limits (the plan): first order in the nuisances on coarse grid steps; eccentricity weight held at 0.15 except item (iv); the companion prior LNPI is not in F (flat-prior Fisher); describes this forward model, not the sky.
+
+run time 0.5 min (CPU)
+Moves no credence; describes the forward model, not the sky.
+checks: 82 of 82 PASS

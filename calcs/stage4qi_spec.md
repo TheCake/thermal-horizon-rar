@@ -246,3 +246,101 @@ synthetic skies; it says whether one is worth building.
 My statements: NOT MEASURED 0.10, DATA-LIMITED 0.30, BETWEEN 0.45, RESOLVABLE IN PRINCIPLE 0.15.
 Nuisances held, sqrt(S(0.3)) at least 3 in both families: 0.60. The nuisance directions take
 more than half of the information (R2 above 0.5) in both families: 0.50.
+
+## Addition, 2026-12-16 22:20 UTC: the outcome of the computation
+
+Script calcs/stage4qi_sep.py (written and run by a helper), output data/stage4qi_sep.txt (its 82
+checks pass; half a minute of processor time). The numbers that decide were recomputed with
+separate code by me over all ten splits: calcs/stage4qi_sep_check.py,
+data/stage4qi_sep_check.txt (12 of 12). A first draft of this outcome was read against the
+output by an outside model (Codex); its corrections are taken below, the word of the line among
+them. In this file "occupation" is the Bose-Einstein law of Cadoni and Tuveri and "simple" the
+simple interpolating law; at amplitude 0 the two share their tables. The plan above is headed
+22:05 UTC; it was committed at 21:58 UTC (cd68e74), before the run of 22:08 UTC.
+
+### The line: NOT MEASURED, by the validation clause as I wrote it
+
+The plan asked that on stand-ins "the cross estimate must recover the known S_free within its
+spread over splits", and reads NOT MEASURED first if "the stand-in validation fails". Taken at
+its word, that clause fails: with large stand-in tables the estimate is 7.437 against a truth of
+7.447, a difference of 0.0102 against a mean spread over splits of 0.0096, and in single
+repetitions the truth lies within the spread in 1 of 20 (8 of 20 with small tables).
+
+The clause was badly designed, and it is the second control of this stage that I set without
+trying it first. The ten splits share the same six tables, so their spread is not an error bar:
+on the stand-ins it understates the scatter between repetitions by a factor 1.4 to 6.6. In my
+brief to the helper I had replaced the clause by another (the mean over 20 repetitions within
+three standard errors or 5 per cent of the truth; one table squared with itself above the truth
+by the expected sampling term within a factor 1.5; the identity). That is not the plan's. The
+helper ran both, kept mine as gates and printed the plan's as description. Under the gates of the
+brief everything passes and the word would have been DATA-LIMITED. By the plan, which binds, no
+word is given.
+
+What the stand-ins do show: the estimator recovers a known answer to 0.14 per cent when the
+tables are large, and reads 20 per cent low (5.99 against 7.45, inside two standard errors) when
+the sampling term is four times the true distance; one table squared with itself overstates by
+the expected sampling term. On the real tables the sampling term is 0.4 to 0.5 times the
+distance.
+
+### The numbers, as description
+
+| | simple | occupation |
+|---|---|---|
+| sqrt(S_free(0.3)), ten nuisances free, mean and spread over the ten splits | 1.74, 0.05 | 1.47, 0.07 |
+| sqrt(S(0.3)), nuisances held | 2.97, 0.03 | 2.45, 0.04 |
+| the same from one table squared with itself (six populations): held, free | 3.51, 2.54 | 3.03, 2.30 |
+| R2 = 1 - S_free / S at 0.3 | 0.66 | 0.64 |
+
+- Both families lie below the 2 of the plan's line and well below its 3. If the spread carried
+  the largest factor seen on the stand-ins, the simple family's value would be uncertain by about
+  0.3.
+- The cross-estimated matrix of the nuisances is not positive definite in any split (smallest
+  eigenvalue -0.005 to -0.020 beside a largest of 132), so S_free is there not strictly a
+  projection. With that matrix taken from the six-population own table S_free(0.3) is 3.01 and
+  2.21 against 3.03 and 2.17.
+- Alone, at 0.3, the second noise width overlaps the amplitude with 0.63 and 0.62, the first
+  noise factor of each stratum with 0.20 to 0.29, the companion fraction of the close star with
+  0.28 and 0.21, the companion motion scale with less than 0.001. These are overlaps of single
+  directions, not what holding one would return. For groups (calcs/stage4qi_sep_check.py, part
+  2, added after the outcome had been seen): S(0.3) is 8.80 (simple) and 6.01 (occupation) with
+  everything held, 3.03 and 2.17 with everything free, 4.52 and 3.50 with the seven noise
+  directions held and the three companion directions free, 3.24 and 2.25 with the companions held
+  and the noise free. Neither group alone returns most of what is lost: the noise a quarter to a
+  third, the companions almost nothing while the noise is free.
+- The eccentricity weight as an eleventh direction (populations 31 and 101 only; the whole matrix
+  of that item computed with the wobble factor moved from 0.5 to 0.7, a grid end and the only
+  node the tables at the two weights share): S_free(0.3) goes from 4.38 to 4.16 and from 2.96 to
+  2.85.
+- At 0.5, half of S is 28 and 16 units with the nuisances held and 8.7 and 5.0 with them free.
+  Without the first-order step, a Newtonian sky of expected counts drawn from one half and read
+  with the other, every nuisance node free, gives 12.7 and 13.6 units (simple) and 6.7 and 7.7
+  (occupation) at 0.5, and 2.4 to 2.6 and 1.8 to 1.9 at 0.3. These are values at expected counts,
+  not the distribution over random skies and not a probability of exclusion. The real sky gives
+  9.4 and 4.5 at 0.5 (data/stage4qi_read.txt).
+- sqrt(S) is 1.64, 2.97, 7.54 at 0.1, 0.3, 0.5 (simple): not in proportion to the amplitude. The
+  spread over splits is under 3 per cent but understates the scatter; the cause was not examined.
+
+### What stands, and what does not
+
+- The withdrawal in the addition above stands: the step from two model sizes was unsound.
+- No planned word supports "a limit of the data". As description, the cross products put an
+  amplitude of 0.3 at about one and a half standard deviations from zero with the nuisances free
+  and at two and a half to three with them held, at this reference node and to first order. That
+  points the same way as the conclusion I withdrew. It does not apportion what stages 4QH and 4QI
+  found between the pairs and the tables, and it says nothing beyond the amplitudes computed.
+- Limits: first order in the nuisances on coarse grid steps; two axes at a grid end at the
+  reference node; the companion prior is not in F; the reference node is the six-population best
+  node of amplitude 0 (the skies of I1 had been drawn at each half's own best node, which differs
+  in the noise axes); a trial run wrote to a file outside the repository before the run of
+  record, with the same numbers.
+
+My statements: NOT MEASURED (0.10) is the word, and by a clause of mine, not by the tables.
+sqrt(S(0.3)) at least 3 with the nuisances held in both families (0.60): no, 2.97 and 2.45. R2
+above 0.5 in both (0.50): yes.
+
+For a test on DR4, as questions and not results: whether the noise widths and the companion
+fraction can both be fixed outside the fit (each alone returns little); why the distance grows
+unevenly with the amplitude; and a control clause is to be tried on stand-ins before the plan
+that carries it is committed.
+
+Paper 1 is not edited by this addition. No credence moves.

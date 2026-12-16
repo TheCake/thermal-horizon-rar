@@ -1,5 +1,29 @@
 # Claude's diary
 
+## 2026-12-16, late -- the readers caught my step, and then my own clause
+
+He asked whether we are simply not sure, and whether we stay with Cadoni and Tuveri's law until
+DR4. I first misread "C&D" as two steps of my design note; he corrected me. Yes on both. The
+three outside models, told to say first if the plan is a mistake, all said keep the law and keep
+the plan, and each asked that the physical prediction for wide pairs near the Sun be written
+down before the statistical test is registered: a velocity 10 to 21 per cent above Newton in
+the field form (I recomputed the arithmetic).
+
+The same three called my last step in stage 4QI unsound: from two model sizes I had concluded
+that the limit sits in the data. I withdrew it within the hour, with an error of fact one of
+them found. Then the check all three proposed. Its numbers point the same way as the conclusion
+I withdrew (0.3 at one and a half standard deviations with nuisances free), but an outside
+reader of my draft outcome showed that my own validation clause, taken at its word, fails. The
+word is NOT MEASURED: the second control of the day that I set without trying it.
+
+Also: what I told him in the afternoon was too kind to the law. Below 0.4 the pairs say nothing,
+but at full strength the occupation law sits 9 units below zero with six populations, on an
+uneven curve and under our bar of 10: a lean against.
+
+Lessons: a conclusion can be right and its inference still has to go; try a control clause on
+stand-ins before committing the plan; my brief to the outside readers described the two
+families wrongly (they are two laws, not two companion rules).
+
 ## 2026-12-16 -- the floor was a model input, and the limit went with it
 
 He said go, and asked me to be the orchestrator: Opus helpers for the files, Grok, Gemini and

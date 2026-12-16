@@ -1,0 +1,29 @@
+STAGE 4QI, the expected separation: independent recomputation of the deciding numbers of data/stage4qi_sep.txt (calcs/stage4qi_sep_check.py; run 2026-12-16 22:18 UTC)
+EDR3 stored tables only; no fit; moves no credence. Part 2 is description added after the outcome had been seen (not in the plan).
+[simple] PART 1, the check
+  PASS S(0.3), split X/Y: recomputed 8.96707, printed 8.967, |difference| 7.1e-05 (bar 6e-04)
+  PASS S_free(0.3), split X/Y: recomputed 3.14793, printed 3.148, |difference| 7.0e-05 (bar 6e-04)
+  PASS held lnL difference, drawn from A read with B: recomputed 3.92574, printed 3.9257, |difference| 3.7e-05 (bar 6e-05)
+  PASS held lnL difference, drawn from B read with A: recomputed 4.70904, printed 4.709, |difference| 4.3e-05 (bar 6e-05)
+  PASS S(0.3), mean over the ten splits: recomputed 8.79672, printed 8.7967, |difference| 2.1e-05 (bar 6e-05)
+  PASS S_free(0.3), mean over the ten splits: recomputed 3.02605, printed 3.026, |difference| 4.6e-05 (bar 6e-05)
+  split X/Y: smallest eigenvalue of the nuisance matrix -0.01959
+[simple] PART 2, description (mean and standard deviation over the ten splits; the spread understates the scatter, see the stand-in test of data/stage4qi_sep.txt)
+  a 0.3: S all held 8.797 +- 0.153; all ten free 3.026 +- 0.174; the seven noise directions free, companions held 3.235 +- 0.188; the three companion directions free, noise held 4.518 +- 0.146
+         square roots 2.966, 1.740, 1.799, 2.126; halves (expected log-likelihood difference) 4.40, 1.51, 1.62, 2.26
+  a 0.5: S all held 56.863 +- 0.167; all ten free 17.457 +- 0.257; the seven noise directions free, companions held 18.456 +- 0.319; the three companion directions free, noise held 29.465 +- 0.196
+         square roots 7.541, 4.178, 4.296, 5.428; halves (expected log-likelihood difference) 28.43, 8.73, 9.23, 14.73
+[BE] PART 1, the check
+  PASS S(0.3), split X/Y: recomputed 5.95118, printed 5.951, |difference| 1.8e-04 (bar 6e-04)
+  PASS S_free(0.3), split X/Y: recomputed 2.08056, printed 2.081, |difference| 4.4e-04 (bar 6e-04)
+  PASS held lnL difference, drawn from A read with B: recomputed 2.69130, printed 2.6913, |difference| 2.8e-06 (bar 6e-05)
+  PASS held lnL difference, drawn from B read with A: recomputed 3.09382, printed 3.0938, |difference| 2.4e-05 (bar 6e-05)
+  PASS S(0.3), mean over the ten splits: recomputed 6.01421, printed 6.0142, |difference| 9.3e-06 (bar 6e-05)
+  PASS S_free(0.3), mean over the ten splits: recomputed 2.16927, printed 2.1693, |difference| 2.8e-05 (bar 6e-05)
+  split X/Y: smallest eigenvalue of the nuisance matrix -0.01959
+[BE] PART 2, description (mean and standard deviation over the ten splits; the spread understates the scatter, see the stand-in test of data/stage4qi_sep.txt)
+  a 0.3: S all held 6.014 +- 0.173; all ten free 2.169 +- 0.207; the seven noise directions free, companions held 2.248 +- 0.208; the three companion directions free, noise held 3.499 +- 0.192
+         square roots 2.452, 1.473, 1.499, 1.870; halves (expected log-likelihood difference) 3.01, 1.08, 1.12, 1.75
+  a 0.5: S all held 31.552 +- 0.172; all ten free 9.928 +- 0.182; the seven noise directions free, companions held 10.371 +- 0.199; the three companion directions free, noise held 16.845 +- 0.202
+         square roots 5.617, 3.151, 3.220, 4.104; halves (expected log-likelihood difference) 15.78, 4.96, 5.19, 8.42
+checks: 12 of 12 PASS
