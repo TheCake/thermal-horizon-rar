@@ -1,0 +1,107 @@
+STAGE 4QG, the read with the second width free per separation bin for R4, R5, R6, R7, R8 (plan calcs/stage4qg_spec.md, additions of 2026-12-16: Part S for the read, Part V line V2, Part K line K1). Script calcs/stage4qg_split3.py. Run 2026-12-16 09:54:09 UTC. Stored tables only; EDR3 only; no DR4 table; no GPU; moves no credence.
+The leg and combiner of calcs/stage4qg_split.py: per-quartile tables rebuilt on pair velocities with the axis turn removed (T3_ROT=1), one histogram-matrix product per separation bin (0.2-2, 2-6, 6-20, 20-50 kAU); Q1-Q3 jointly, FPM and SQ per stratum, FC FF KW shared, WS own value per separation bin (flat over its nodes 0, 0.045, 0.1, 0.2 km/s in each bin), measured companion prior, flat over the amplitude nodes. E = -(lnZ(0.5) - lnZ(0)); E10 = the same at companion node 0.10; A = marginal amplitude.
+S0 references: R6-R8 data/stage4qg_read2.txt (calcs/stage4qg_read2.py); R4, R5 data/stage4qg_read_r45.txt (calcs/stage4qg_read.py).
+iv-R4 PASS: R4: check H1 of tag c20j0s101 in the queue log data/stage4qg.log: PASS (last matching line: 2026-12-16T08:52:47Z H1 identity c20j0s101 (old nodes of FPM and WS) vs c20 cell 101 simple: PASS (largest |difference| per array: 9i.A_FINE 0; 9i.D2 0; 9i.FPM )
+ii-R6 PASS: R6 (tag c20j0se10): stored (eta, wr) of the 9I and 9J tables (1.05, 0.1) and (1.05, 0.1); needed eta 1.05 and wr 0.1
+kw-R6 PASS: R6 (tag c20j0se10): stored KW axis length 9I 3, 9J 3 against the 3 nodes [0.7, 1.0, 1.4]
+iv-R6 PASS: R6: check V0 of tag c20j0se10 in the queue log data/stage4qg.log: PASS (last matching line: 2026-12-16T09:24:26Z V0 check c20j0se10 vs c20j0s cell 31 simple (eta 1.05, wr 0.1): PASS (9i eta 1.05 wr 0.1 (as set; reference 1.05, 0.3); 9i shapes and fixed)
+ii-R7 PASS: R7 (tag c20j0be10): stored (eta, wr) of the 9I and 9J tables (1.05, 0.1) and (1.05, 0.1); needed eta 1.05 and wr 0.1
+kw-R7 PASS: R7 (tag c20j0be10): stored KW axis length 9I 3, 9J 3 against the 3 nodes [0.7, 1.0, 1.4]
+iv-R7 PASS: R7: check V0 of tag c20j0be10 in the queue log data/stage4qg.log: PASS (last matching line: 2026-12-16T09:24:55Z V0 check c20j0be10 vs c20j0b cell 31 BE (eta 1.05, wr 0.1): PASS (9i eta 1.05 wr 0.1 (as set; reference 1.05, 0.3); 9i shapes and fixed arr)
+ii-R8-extra PASS: (extra, not the brief's check) R8 (tag c20j0sk): stored (eta, wr) (1.05, 0.3) and (1.05, 0.3); needed eta 1.05 and wr 0.3
+iii-R8 PASS: R8 (tag c20j0sk): KW nodes used [0.25, 0.35, 0.5, 0.7] (constant of this script; the tables store no KW grid); needed [0.25, 0.35, 0.5, 0.7]; stored axis 5 length 9I 4, 9J 4; KW_NEW of calcs/stage4qg_runk.py [0.25, 0.35, 0.5, 0.7]
+iv-R8 PASS: R8: check K0 of tag c20j0sk in the queue log data/stage4qg.log: PASS (last matching line: 2026-12-16T09:51:03Z K0 check c20j0sk (KW [0.25, 0.35, 0.5, 0.7], node 0.7 = index 3) vs c20j0s (KW [0.7, 1.0, 1.4], index 0) cell 31 simple: PASS (largest |dif)
+runs read: R4 (simple 101, tag c20j0s101), R6 (simple 31, tag c20j0se10), R7 (BE 31, tag c20j0be10), R8 (simple 31, tag c20j0sk); files absent: R5; held by a failed gate: none; R0 (simple 31, tag c20j0s) read beside them as the reference.
+
+S0b-R4 PASS: R4: sum over the four separation bins against the full product in the same leg (the reader's leg reads realization 31 only): largest |difference| 1.09e-11; against the full product in the same leg 1.09e-11 (bar 1e-09)
+S0-R4 FAIL: R4: no shared-fit read of it found (looked in data/stage4qg_read_r45.txt)
+S0b-R6 PASS: R6: sum over the four separation bins against the table of the reader's leg (ER.run_leg('on')): largest |difference| 1.09e-11; against the full product in the same leg 1.09e-11 (bar 1e-09)
+S0-R6 PASS: R6, WS forced equal in the four bins: E 5.93781 (data/stage4qg_read2.txt: 5.93781), A 0.266376 (0.266376), amplitude posterior same in every printed digit, WS posterior 0: 0.7762, 0.045: 0.2238, 0.1: 0.0000, 0.2: 0.0000 (0: 0.7762, 0.045: 0.2238, 0.1: 0.0000, 0.2: 0.0000)
+S0x-R6 PASS: (extra) R6: E10 5.93781 (5.93781), companion-fraction posterior same
+S0b-R7 PASS: R7: sum over the four separation bins against the table of the reader's leg (ER.run_leg('on')): largest |difference| 9.09e-12; against the full product in the same leg 9.09e-12 (bar 1e-09)
+S0-R7 PASS: R7, WS forced equal in the four bins: E 4.73136 (data/stage4qg_read2.txt: 4.73136), A 0.299985 (0.299985), amplitude posterior same in every printed digit, WS posterior 0: 0.6016, 0.045: 0.3984, 0.1: 0.0000, 0.2: 0.0000 (0: 0.6016, 0.045: 0.3984, 0.1: 0.0000, 0.2: 0.0000)
+S0x-R7 PASS: (extra) R7: E10 4.73136 (4.73136), companion-fraction posterior same
+S0b-R8 PASS: R8: sum over the four separation bins against the table of the reader's leg (ER.run_leg('on')): largest |difference| 1.09e-11; against the full product in the same leg 1.09e-11 (bar 1e-09)
+S0-R8 PASS: R8, WS forced equal in the four bins: E 32.79568 (data/stage4qg_read2.txt: 32.79568), A 0.000646 (0.000646), amplitude posterior same in every printed digit, WS posterior 0: 0.0574, 0.045: 0.9135, 0.1: 0.0291, 0.2: 0.0000 (0: 0.0574, 0.045: 0.9135, 0.1: 0.0291, 0.2: 0.0000)
+S0x-R8 PASS: (extra) R8: E10 29.47089 (29.47089), companion-fraction posterior same
+S0b-R0 PASS: R0: sum over the four separation bins against the table of the reader's leg (ER.run_leg('on')): largest |difference| 1.09e-11; against the full product in the same leg 1.09e-11 (bar 1e-09)
+
+BC-R0 PASS: R0: median circular speed, preferred width, total gain, observed minus expected in the slowest seven velocity bins (observed, expected, sqrt) and the ratio, four separation bins (32 numbers), against data/stage4qg_split2.txt: every printed digit the same
+B-R6 PASS: R6: gains summed over velocity bins, angle groups and strata equal the split reader's per-bin lnL difference: largest |difference| 1.07e-14 (bar 1e-9)
+B-R7 PASS: R7: gains summed over velocity bins, angle groups and strata equal the split reader's per-bin lnL difference: largest |difference| 4.19e-13 (bar 1e-9)
+B-R8 PASS: R8: gains summed over velocity bins, angle groups and strata equal the split reader's per-bin lnL difference: largest |difference| 3.65e-12 (bar 1e-9)
+B-R0 PASS: R0: gains summed over velocity bins, angle groups and strata equal the split reader's per-bin lnL difference: largest |difference| 2.27e-12 (bar 1e-9)
+
+THE SPLIT READ: WS own value per separation bin (shared over Q1-Q3), FPM per stratum shared over the bins, all else as in the reader
+  R0 (simple 31, tag c20j0s) [no line; reference]: E 29.60385; E10 29.60385; A 0.000930; share on amplitude 0 0.9938
+    amplitude posterior: 0: 0.9938, 0.1: 0.0031, 0.2: 0.0030, 0.3: 0.0000, 0.4: 0.0000, 0.5: 0.0000, 0.6: 0.0000, 0.7: 0.0000, 0.8: 0.0000, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+    companion-fraction posterior: 0: 0.0000, 0.1: 1.0000, 0.2: 0.0000, 0.35: 0.0000, 0.5: 0.0000, 0.7: 0.0000
+    KW: 0.7: 0.9999, 1: 0.0001, 1.4: 0.0000
+    WS in bin 0.2-2 kAU: 0: 0.0000, 0.045: 0.0000, 0.1: 0.0000, 0.2: 1.0000; on 0.10 or more 1.0000; largest on 0.2
+    WS in bin 2-6 kAU: 0: 0.0000, 0.045: 0.0026, 0.1: 0.9974, 0.2: 0.0000; on 0.10 or more 0.9974; largest on 0.1
+    WS in bin 6-20 kAU: 0: 0.0544, 0.045: 0.9456, 0.1: 0.0000, 0.2: 0.0000; on 0.10 or more 0.0000; largest on 0.045
+    WS in bin 20-50 kAU: 0: 0.5314, 0.045: 0.4686, 0.1: 0.0000, 0.2: 0.0000; on 0.10 or more 0.0000; largest on 0
+    largest WS tuples (bins 0.2-2/2-6/6-20/20-50): 0.2/0.1/0.045/0 0.4868; 0.2/0.1/0.045/0.045 0.4578; 0.2/0.1/0/0 0.0426; 0.2/0.1/0/0.045 0.0101; 0.2/0.045/0/0 0.0013
+    (forced equal, = the shared fit: E 29.46559, A 0.001727, share on 0 0.9913)
+    Part S2 (b), (c) in summary, at the best node given the preferred tuple (amplitude 0, FC 0.1, FF index 0, KW index 0; Q1 FPM 4.2 SQ index 0, Q2 FPM 1.8 SQ index 0, Q3 FPM 6 SQ index 0):
+      0.2-2 kAU: preferred WS 0.2; total gain +70.3580 (split reader +70.3580); slowest seven velocity bins at WS=0: observed minus expected -111.46 (observed 392, expected 503.46, sqrt(expected) 22.44); median v_c 1.2742 km/s, preferred WS / median v_c 0.1570
+      2-6 kAU: preferred WS 0.1; total gain +18.7912 (split reader +18.7912); slowest seven velocity bins at WS=0: observed minus expected -32.66 (observed 111, expected 143.66, sqrt(expected) 11.99); median v_c 0.6192 km/s, preferred WS / median v_c 0.1615
+      6-20 kAU: preferred WS 0.045; total gain +3.3094 (split reader +3.3094); slowest seven velocity bins at WS=0: observed minus expected +3.27 (observed 64, expected 60.73, sqrt(expected) 7.79); median v_c 0.3545 km/s, preferred WS / median v_c 0.1269
+      20-50 kAU: preferred WS 0; total gain +0.0000 (split reader +0.0000); slowest seven velocity bins at WS=0: observed minus expected -5.74 (observed 8, expected 13.74, sqrt(expected) 3.71); median v_c 0.2179 km/s, preferred WS / median v_c 0.0000
+  R4: not read (S0 or S0b failed)
+  R6 (simple 31, tag c20j0se10) [line V2]: E 7.49149; E10 7.49149; A 0.283339; share on amplitude 0 0.1091
+    amplitude posterior: 0: 0.1091, 0.1: 0.0018, 0.2: 0.0101, 0.3: 0.7110, 0.4: 0.1664, 0.5: 0.0001, 0.6: 0.0000, 0.7: 0.0000, 0.8: 0.0016, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+    companion-fraction posterior: 0: 0.0000, 0.1: 1.0000, 0.2: 0.0000, 0.35: 0.0000, 0.5: 0.0000, 0.7: 0.0000
+    KW: 0.7: 0.9999, 1: 0.0001, 1.4: 0.0000
+    WS in bin 0.2-2 kAU: 0: 0.7507, 0.045: 0.2492, 0.1: 0.0001, 0.2: 0.0000; on 0.10 or more 0.0001; largest on 0
+    WS in bin 2-6 kAU: 0: 0.5564, 0.045: 0.4435, 0.1: 0.0001, 0.2: 0.0000; on 0.10 or more 0.0001; largest on 0
+    WS in bin 6-20 kAU: 0: 0.8904, 0.045: 0.1096, 0.1: 0.0000, 0.2: 0.0000; on 0.10 or more 0.0000; largest on 0
+    WS in bin 20-50 kAU: 0: 0.1843, 0.045: 0.8157, 0.1: 0.0000, 0.2: 0.0000; on 0.10 or more 0.0000; largest on 0.045
+    largest WS tuples (bins 0.2-2/2-6/6-20/20-50): 0/0/0/0.045 0.3426; 0/0.045/0/0.045 0.1769; 0.045/0/0/0.045 0.1403; 0/0.045/0/0 0.0930; 0/0.045/0.045/0.045 0.0783
+    (forced equal, = the shared fit: E 5.93781, A 0.266376, share on 0 0.2101)
+    Part S2 (b), (c) in summary, at the best node given the preferred tuple (amplitude 0.3, FC 0.1, FF index 0, KW index 0; Q1 FPM 1.5 SQ index 0, Q2 FPM 1.5 SQ index 1, Q3 FPM 2.4 SQ index 2):
+      0.2-2 kAU: preferred WS 0; total gain +0.0000 (split reader +0.0000); slowest seven velocity bins at WS=0: observed minus expected +47.43 (observed 392, expected 344.57, sqrt(expected) 18.56); median v_c 1.2742 km/s, preferred WS / median v_c 0.0000
+      2-6 kAU: preferred WS 0; total gain +0.0000 (split reader +0.0000); slowest seven velocity bins at WS=0: observed minus expected +10.12 (observed 111, expected 100.88, sqrt(expected) 10.04); median v_c 0.6192 km/s, preferred WS / median v_c 0.0000
+      6-20 kAU: preferred WS 0; total gain +0.0000 (split reader +0.0000); slowest seven velocity bins at WS=0: observed minus expected +10.38 (observed 64, expected 53.62, sqrt(expected) 7.32); median v_c 0.3545 km/s, preferred WS / median v_c 0.0000
+      20-50 kAU: preferred WS 0.045; total gain +5.6535 (split reader +5.6535); slowest seven velocity bins at WS=0: observed minus expected -6.87 (observed 8, expected 14.87, sqrt(expected) 3.86); median v_c 0.2179 km/s, preferred WS / median v_c 0.2065
+  R7 (BE 31, tag c20j0be10) [no line]: E 5.48394; E10 5.48394; A 0.283604; share on amplitude 0 0.2088
+    amplitude posterior: 0: 0.2088, 0.1: 0.0006, 0.2: 0.0095, 0.3: 0.3159, 0.4: 0.4630, 0.5: 0.0009, 0.6: 0.0000, 0.7: 0.0000, 0.8: 0.0000, 0.9: 0.0014, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+    companion-fraction posterior: 0: 0.0000, 0.1: 1.0000, 0.2: 0.0000, 0.35: 0.0000, 0.5: 0.0000, 0.7: 0.0000
+    KW: 0.7: 0.9999, 1: 0.0001, 1.4: 0.0000
+    WS in bin 0.2-2 kAU: 0: 0.7992, 0.045: 0.2008, 0.1: 0.0000, 0.2: 0.0000; on 0.10 or more 0.0000; largest on 0
+    WS in bin 2-6 kAU: 0: 0.4122, 0.045: 0.5876, 0.1: 0.0002, 0.2: 0.0000; on 0.10 or more 0.0002; largest on 0.045
+    WS in bin 6-20 kAU: 0: 0.6455, 0.045: 0.3545, 0.1: 0.0000, 0.2: 0.0000; on 0.10 or more 0.0000; largest on 0
+    WS in bin 20-50 kAU: 0: 0.2456, 0.045: 0.7544, 0.1: 0.0000, 0.2: 0.0000; on 0.10 or more 0.0000; largest on 0.045
+    largest WS tuples (bins 0.2-2/2-6/6-20/20-50): 0/0/0/0.045 0.2192; 0/0.045/0.045/0.045 0.1903; 0/0.045/0/0.045 0.1485; 0/0.045/0/0 0.0791; 0/0/0/0 0.0709
+    (forced equal, = the shared fit: E 4.73136, A 0.299985, share on 0 0.2052)
+    Part S2 (b), (c) in summary, at the best node given the preferred tuple (amplitude 0.4, FC 0.1, FF index 0, KW index 0; Q1 FPM 2.4 SQ index 0, Q2 FPM 1.2 SQ index 1, Q3 FPM 1.5 SQ index 2):
+      0.2-2 kAU: preferred WS 0; total gain +0.0000 (split reader +0.0000); slowest seven velocity bins at WS=0: observed minus expected +46.67 (observed 392, expected 345.33, sqrt(expected) 18.58); median v_c 1.2742 km/s, preferred WS / median v_c 0.0000
+      2-6 kAU: preferred WS 0.045; total gain +3.6935 (split reader +3.6935); slowest seven velocity bins at WS=0: observed minus expected +9.08 (observed 111, expected 101.92, sqrt(expected) 10.10); median v_c 0.6192 km/s, preferred WS / median v_c 0.0727
+      6-20 kAU: preferred WS 0; total gain +0.0000 (split reader +0.0000); slowest seven velocity bins at WS=0: observed minus expected +14.21 (observed 64, expected 49.79, sqrt(expected) 7.06); median v_c 0.3545 km/s, preferred WS / median v_c 0.0000
+      20-50 kAU: preferred WS 0.045; total gain +1.2108 (split reader +1.2108); slowest seven velocity bins at WS=0: observed minus expected -5.78 (observed 8, expected 13.78, sqrt(expected) 3.71); median v_c 0.2179 km/s, preferred WS / median v_c 0.2065
+  R8 (simple 31, tag c20j0sk) [line K1]: E 29.99470; E10 29.99470; A 0.001998; share on amplitude 0 0.9887
+    amplitude posterior: 0: 0.9887, 0.1: 0.0043, 0.2: 0.0054, 0.3: 0.0017, 0.4: 0.0000, 0.5: 0.0000, 0.6: 0.0000, 0.7: 0.0000, 0.8: 0.0000, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+    companion-fraction posterior: 0: 0.0000, 0.1: 1.0000, 0.2: 0.0000, 0.35: 0.0000, 0.5: 0.0000, 0.7: 0.0000
+    KW: 0.25: 0.0158, 0.35: 0.3704, 0.5: 0.5529, 0.7: 0.0609
+    WS in bin 0.2-2 kAU: 0: 0.0000, 0.045: 0.0000, 0.1: 0.0000, 0.2: 1.0000; on 0.10 or more 1.0000; largest on 0.2
+    WS in bin 2-6 kAU: 0: 0.0001, 0.045: 0.0014, 0.1: 0.9985, 0.2: 0.0000; on 0.10 or more 0.9985; largest on 0.1
+    WS in bin 6-20 kAU: 0: 0.0874, 0.045: 0.9126, 0.1: 0.0000, 0.2: 0.0000; on 0.10 or more 0.0000; largest on 0.045
+    WS in bin 20-50 kAU: 0: 0.3960, 0.045: 0.6040, 0.1: 0.0000, 0.2: 0.0000; on 0.10 or more 0.0000; largest on 0.045
+    largest WS tuples (bins 0.2-2/2-6/6-20/20-50): 0.2/0.1/0.045/0.045 0.5858; 0.2/0.1/0.045/0 0.3264; 0.2/0.1/0/0 0.0684; 0.2/0.1/0/0.045 0.0179; 0.2/0.045/0/0 0.0008
+    (forced equal, = the shared fit: E 32.79568, A 0.000646, share on 0 0.9960)
+    Part S2 (b), (c) in summary, at the best node given the preferred tuple (amplitude 0, FC 0.1, FF index 0, KW index 1; Q1 FPM 4.2 SQ index 0, Q2 FPM 1.8 SQ index 1, Q3 FPM 6 SQ index 1):
+      0.2-2 kAU: preferred WS 0.2; total gain +84.1189 (split reader +84.1189); slowest seven velocity bins at WS=0: observed minus expected -121.84 (observed 392, expected 513.84, sqrt(expected) 22.67); median v_c 1.2742 km/s, preferred WS / median v_c 0.1570
+      2-6 kAU: preferred WS 0.1; total gain +19.0386 (split reader +19.0386); slowest seven velocity bins at WS=0: observed minus expected -32.65 (observed 111, expected 143.65, sqrt(expected) 11.99); median v_c 0.6192 km/s, preferred WS / median v_c 0.1615
+      6-20 kAU: preferred WS 0.045; total gain +3.9824 (split reader +3.9824); slowest seven velocity bins at WS=0: observed minus expected +3.59 (observed 64, expected 60.41, sqrt(expected) 7.77); median v_c 0.3545 km/s, preferred WS / median v_c 0.1269
+      20-50 kAU: preferred WS 0.045; total gain +0.7359 (split reader +0.7359); slowest seven velocity bins at WS=0: observed minus expected -5.73 (observed 8, expected 13.73, sqrt(expected) 3.71); median v_c 0.2179 km/s, preferred WS / median v_c 0.2065
+
+LINES V2 and K1 (applied mechanically, as written in the plan; the largest share of the second width in the bins 0.2-2 and 2-6 kAU)
+  R0 (the 'now' of the lines): largest share on 0.2 (0.2-2 kAU) and 0.1 (2-6 kAU); the plan writes 0.20 and 0.10
+  V2 (R6): FOLLOWS THE ECCENTRICITY COMPONENT (largest share on 0 in 0.2-2 kAU, on 0 in 2-6 kAU; FOLLOWS THE ECCENTRICITY COMPONENT needs 0.10 or below and 0.045 or below; DOES NOT FOLLOW needs 0.20 and 0.10)
+    my statements (plan): V2 FOLLOWS 0.30, PARTLY 0.40, DOES NOT FOLLOW 0.30 -> FOLLOWS THE ECCENTRICITY COMPONENT
+  K1 (R8): DOES NOT REPLACE (largest share on 0.2 in 0.2-2 kAU, on 0.1 in 2-6 kAU; REPLACES THE FLOOR needs 0.10 or below and 0.045 or below; DOES NOT REPLACE needs 0.20 and 0.10)
+    my statements (plan): K1 REPLACES 0.25, PARTLY 0.40, DOES NOT REPLACE 0.35 -> DOES NOT REPLACE
+  R4, R5, R7: printed without a line (above).
+
+done (1.8 min)
+checks: 26 of 27 PASS; FAILED: S0-R4
