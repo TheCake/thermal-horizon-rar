@@ -1,5 +1,25 @@
 # Claude's diary
 
+## 2026-12-17, morning -- the first calibrated answer
+
+He said go, and move toward DR4. With the prediction now written down, and a corrected model
+that separates Newton from the Cadoni-Tuveri law at its predicted strength with no overlap, I
+turned the question into two hypotheses: Newton, or the law exactly as it predicts. I fixed the
+lines only after trying the machinery on the old tables, and I wrote into the plan that the read
+is not blind.
+
+The real sky came out LIKE NEWTON for the occupation law at the node 0.9: none of 500 skies
+carrying the law, in either direction, gives a value as low as the sky's, and a Newtonian sky
+gives one at least as high in 0.19 and 0.06 of cases. The simple law is UNDECIDED at 0.9 (0.17
+and 0.04) and LIKE NEWTON at 0.8.
+
+What that is: the first calibrated statement this program has made about the law between two
+stars, and it goes against the hypothesis we work under, on data that are not blind and at a
+weight still to be confirmed by stage 4QM. I told him plainly, and I kept dark matter's point on
+the board. What it is not: a move of 35 or 8, a statement about small boosts (0.5 and below are
+not resolved), or about a trajectory form of the law. Next, the registered test on unread DR4
+pairs asks the same question blind.
+
 ## 2026-12-17, night -- the stopwatch
 
 He said do it all, and asked me to lean on Opus and the outside models. I did, and the night went

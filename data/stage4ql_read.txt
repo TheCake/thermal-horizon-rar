@@ -1,0 +1,350 @@
+STAGE 4QL, the read (plan calcs/stage4ql_spec.md (draft design; the dated addition fixes it)). Script calcs/stage4ql_read.py, mode real. Run 2026-12-17 04:55:59 UTC. Stored EDR3 tables only; no fit; no GPU; no DR4 file; moves no credence.
+Populations [31, 101, 202, 303, 404, 505]; half A [31, 202, 404], half B [101, 303, 505]; tags: simple 31 = c20j0skp15; simple 101 = c20j0sk101p15; simple 202 = c20j0sk202p15; simple 303 = c20j0sk303p15; simple 404 = c20j0sk404p15; simple 505 = c20j0sk505p15; BE 31 = c20j0bkp15; BE 101 = c20j0bk101p15; BE 202 = c20j0bk202p15; BE 303 = c20j0bk303p15; BE 404 = c20j0bk404p15; BE 505 = c20j0bk505p15.
+NSKY 500 per law, direction and truth; SEED0 20261217 (seed = SEED0 + 1000*d + 100*f + t; d 0 A->B, 1 B->A; f 0 simple, 1 BE; t the index in the truths [0.0, 0.3, 0.5, 0.8, 0.9]). Constants: O_RESOLVE 0.1, O_NOT 0.5, P_HI 0.05, P_LO 0.01.
+
+QUEUE-LOG CHECKS (W0, I0, D0; the rule ck_result of calcs/stage4qk.sh)
+W0-c20j0skp15 PASS: simple 31: check W0 of tag c20j0skp15 in data\stage4qk.log: PASS
+I0-c20j0skp15 PASS: simple 31: check I0 of tag c20j0skp15 in data\stage4qk.log: PASS
+D0-c20j0skp15 PASS: simple 31: check D0 of tag c20j0skp15 in data\stage4qk.log: PASS
+W0-c20j0sk101p15 PASS: simple 101: check W0 of tag c20j0sk101p15 in data\stage4qk.log: PASS
+I0-c20j0sk101p15 PASS: simple 101: check I0 of tag c20j0sk101p15 in data\stage4qk.log: PASS
+D0-c20j0sk101p15 PASS: simple 101: check D0 of tag c20j0sk101p15 in data\stage4qk.log: PASS
+W0-c20j0sk202p15 PASS: simple 202: check W0 of tag c20j0sk202p15 in data\stage4ql.log: PASS
+I0-c20j0sk202p15 PASS: simple 202: check I0 of tag c20j0sk202p15 in data\stage4ql.log: PASS
+D0-c20j0sk202p15 PASS: simple 202: check D0 of tag c20j0sk202p15 in data\stage4ql.log: PASS
+W0-c20j0sk303p15 PASS: simple 303: check W0 of tag c20j0sk303p15 in data\stage4ql.log: PASS
+I0-c20j0sk303p15 PASS: simple 303: check I0 of tag c20j0sk303p15 in data\stage4ql.log: PASS
+D0-c20j0sk303p15 PASS: simple 303: check D0 of tag c20j0sk303p15 in data\stage4ql.log: PASS
+W0-c20j0sk404p15 PASS: simple 404: check W0 of tag c20j0sk404p15 in data\stage4ql.log: PASS
+I0-c20j0sk404p15 PASS: simple 404: check I0 of tag c20j0sk404p15 in data\stage4ql.log: PASS
+D0-c20j0sk404p15 PASS: simple 404: check D0 of tag c20j0sk404p15 in data\stage4ql.log: PASS
+W0-c20j0sk505p15 PASS: simple 505: check W0 of tag c20j0sk505p15 in data\stage4ql.log: PASS
+I0-c20j0sk505p15 PASS: simple 505: check I0 of tag c20j0sk505p15 in data\stage4ql.log: PASS
+D0-c20j0sk505p15 PASS: simple 505: check D0 of tag c20j0sk505p15 in data\stage4ql.log: PASS
+W0-c20j0bkp15 PASS: BE 31: check W0 of tag c20j0bkp15 in data\stage4qk.log: PASS
+I0-c20j0bkp15 PASS: BE 31: check I0 of tag c20j0bkp15 in data\stage4qk.log: PASS
+D0-c20j0bkp15 PASS: BE 31: check D0 of tag c20j0bkp15 in data\stage4qk.log: PASS
+W0-c20j0bk101p15 PASS: BE 101: check W0 of tag c20j0bk101p15 in data\stage4qk.log: PASS
+I0-c20j0bk101p15 PASS: BE 101: check I0 of tag c20j0bk101p15 in data\stage4qk.log: PASS
+D0-c20j0bk101p15 PASS: BE 101: check D0 of tag c20j0bk101p15 in data\stage4qk.log: PASS
+W0-c20j0bk202p15 PASS: BE 202: check W0 of tag c20j0bk202p15 in data\stage4ql.log: PASS
+I0-c20j0bk202p15 PASS: BE 202: check I0 of tag c20j0bk202p15 in data\stage4ql.log: PASS
+D0-c20j0bk202p15 PASS: BE 202: check D0 of tag c20j0bk202p15 in data\stage4ql.log: PASS
+W0-c20j0bk303p15 PASS: BE 303: check W0 of tag c20j0bk303p15 in data\stage4ql.log: PASS
+I0-c20j0bk303p15 PASS: BE 303: check I0 of tag c20j0bk303p15 in data\stage4ql.log: PASS
+D0-c20j0bk303p15 PASS: BE 303: check D0 of tag c20j0bk303p15 in data\stage4ql.log: PASS
+W0-c20j0bk404p15 PASS: BE 404: check W0 of tag c20j0bk404p15 in data\stage4ql.log: PASS
+I0-c20j0bk404p15 PASS: BE 404: check I0 of tag c20j0bk404p15 in data\stage4ql.log: PASS
+D0-c20j0bk404p15 PASS: BE 404: check D0 of tag c20j0bk404p15 in data\stage4ql.log: PASS
+W0-c20j0bk505p15 PASS: BE 505: check W0 of tag c20j0bk505p15 in data\stage4ql.log: PASS
+I0-c20j0bk505p15 PASS: BE 505: check I0 of tag c20j0bk505p15 in data\stage4ql.log: PASS
+D0-c20j0bk505p15 PASS: BE 505: check D0 of tag c20j0bk505p15 in data\stage4ql.log: PASS
+
+pairs 14071 (corrected velocities, T3_ROT=1); real pairs per clean stratum and separation bin: Q1 [2203, 835, 399, 81]; Q2 [2372, 736, 356, 54]; Q3 [2635, 602, 242, 38]
+
+==================== [simple]
+wr-simple-31 PASS: simple 31 (c20j0skp15): stored (eta, wr) of 9I and 9J (1.05, 0.15) and (1.05, 0.15); needed (1.05, 0.15)
+kw-simple-31 PASS: simple 31 (c20j0skp15): KW axis length 9I 4, 9J 4 (needed 4)
+wr-simple-101 PASS: simple 101 (c20j0sk101p15): stored (eta, wr) of 9I and 9J (1.05, 0.15) and (1.05, 0.15); needed (1.05, 0.15)
+kw-simple-101 PASS: simple 101 (c20j0sk101p15): KW axis length 9I 4, 9J 4 (needed 4)
+wr-simple-202 PASS: simple 202 (c20j0sk202p15): stored (eta, wr) of 9I and 9J (1.05, 0.15) and (1.05, 0.15); needed (1.05, 0.15)
+kw-simple-202 PASS: simple 202 (c20j0sk202p15): KW axis length 9I 4, 9J 4 (needed 4)
+wr-simple-303 PASS: simple 303 (c20j0sk303p15): stored (eta, wr) of 9I and 9J (1.05, 0.15) and (1.05, 0.15); needed (1.05, 0.15)
+kw-simple-303 PASS: simple 303 (c20j0sk303p15): KW axis length 9I 4, 9J 4 (needed 4)
+wr-simple-404 PASS: simple 404 (c20j0sk404p15): stored (eta, wr) of 9I and 9J (1.05, 0.15) and (1.05, 0.15); needed (1.05, 0.15)
+kw-simple-404 PASS: simple 404 (c20j0sk404p15): KW axis length 9I 4, 9J 4 (needed 4)
+wr-simple-505 PASS: simple 505 (c20j0sk505p15): stored (eta, wr) of 9I and 9J (1.05, 0.15) and (1.05, 0.15); needed (1.05, 0.15)
+kw-simple-505 PASS: simple 505 (c20j0sk505p15): KW axis length 9I 4, 9J 4 (needed 4)
+  A [31, 202, 404] combined: skipped entries in some but not all 0, in all 0 (of 958464)
+  B [101, 303, 505] combined: skipped entries in some but not all 0, in all 0 (of 958464)
+  all [31, 101, 202, 303, 404, 505] combined: skipped entries in some but not all 0, in all 0 (of 958464)
+  tables loaded and combined (20 s)
+THE REAL SKY [simple] (description)
+    half A combined: E 2.76185; E10 2.76020; A 0.211444; share on 0 0.0771; D0 1.59008 (on 0.2); largest posterior on 0.2; roughness 2.10082
+      amplitude posterior: 0: 0.0771, 0.1: 0.2354, 0.2: 0.3780, 0.3: 0.1203, 0.4: 0.1843, 0.5: 0.0049, 0.6: 0.0001, 0.7: 0.0000, 0.8: 0.0000, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+      curve c(a) relative to 0: 0: +0.00000, 0.1: +1.11631, 0.2: +1.59008, 0.3: +0.44485, 0.4: +0.87201, 0.5: -2.76185, 0.6: -6.65858, 0.7: -12.95704, 0.8: -16.58823, 0.9: -20.66976, 1: -25.69578, 1.1: -34.57459, 1.2: -41.56185
+      second differences over 0.1-0.5: -0.64253, -1.61901, +1.57238, -4.06101, -0.26287
+      companion fraction: 0: 0.0000, 0.1: 0.9996, 0.2: 0.0004, 0.35: 0.0000, 0.5: 0.0000, 0.7: 0.0000
+      wobble factor: 0.25: 0.0075, 0.35: 0.0430, 0.5: 0.8562, 0.7: 0.0933; largest on 0.5
+      WS: 0: 0.4525, 0.045: 0.5475, 0.1: 0.0000, 0.2: 0.0000
+    half B combined: E 5.69198; E10 5.66137; A 0.089380; share on 0 0.2785; D0 0.71260 (on 0.1); largest posterior on 0.1; roughness 1.34357
+      amplitude posterior: 0: 0.2785, 0.1: 0.5679, 0.2: 0.1398, 0.3: 0.0101, 0.4: 0.0027, 0.5: 0.0009, 0.6: 0.0001, 0.7: 0.0000, 0.8: 0.0000, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+      curve c(a) relative to 0: 0: +0.00000, 0.1: +0.71260, 0.2: -0.68923, 0.3: -3.31932, 0.4: -4.64175, 0.5: -5.69198, 0.6: -7.86578, 0.7: -12.56881, 0.8: -18.24549, 0.9: -22.80152, 1: -27.39276, 1.1: -36.07888, 1.2: -44.39583
+      second differences over 0.1-0.5: -2.11443, -1.22826, +1.30766, +0.27220, -1.12356
+      companion fraction: 0: 0.0000, 0.1: 0.9911, 0.2: 0.0089, 0.35: 0.0000, 0.5: 0.0000, 0.7: 0.0000
+      wobble factor: 0.25: 0.0032, 0.35: 0.0286, 0.5: 0.7747, 0.7: 0.1934; largest on 0.5
+      WS: 0: 0.1280, 0.045: 0.8720, 0.1: 0.0000, 0.2: 0.0000
+    all combined: E 4.51307; E10 4.50817; A 0.123263; share on 0 0.2023; D0 0.82894 (on 0.1); largest posterior on 0.1; roughness 1.16366
+      amplitude posterior: 0: 0.2023, 0.1: 0.4635, 0.2: 0.2608, 0.3: 0.0483, 0.4: 0.0227, 0.5: 0.0022, 0.6: 0.0001, 0.7: 0.0000, 0.8: 0.0000, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+      curve c(a) relative to 0: 0: +0.00000, 0.1: +0.82894, 0.2: +0.25388, 0.3: -1.43183, 0.4: -2.18974, 0.5: -4.51307, 0.6: -7.34084, 0.7: -12.85005, 0.8: -17.48487, 0.9: -21.97645, 1: -26.71406, 1.1: -35.34789, 1.2: -43.33096
+      second differences over 0.1-0.5: -1.40400, -1.11064, +0.92779, -1.56542, -0.50444
+      companion fraction: 0: 0.0000, 0.1: 0.9986, 0.2: 0.0014, 0.35: 0.0000, 0.5: 0.0000, 0.7: 0.0000
+      wobble factor: 0.25: 0.0042, 0.35: 0.0354, 0.5: 0.8008, 0.7: 0.1596; largest on 0.5
+      WS: 0: 0.1774, 0.045: 0.8226, 0.1: 0.0000, 0.2: 0.0000
+    (all six: E 4.51307, share on zero 0.2023)
+
+SYNTHETIC SKIES [simple]
+DR PASS: draw_n at 200 skies against HS.draw_at (seed 20261217): bit for bit
+iii-simple-A->B-a0 PASS: largest |sum of probabilities per stratum and separation bin - 1| 2.22e-16
+iv-simple-A->B-a0 PASS: 500 skies (seed 20261217): pairs per stratum and bin as the real ones: yes; lost 0
+  A->B truth 0 (seed 20261217): drawn at amplitude 0, FC 0.1, FF index 0, KW index 2, WS 0.045; Q1 FPM 3 SQ index 0, Q2 FPM 1.8 SQ index 1, Q3 FPM 2.1 SQ index 2
+BC-sky PASS: the first sky read by ER.joint (QI.read_table) against the batched read (curve, share on 0, E): largest |difference| 1.46e-11 (bar 1e-09)
+    (12.5 s, draw and two reads)
+iii-simple-A->B-a0.3 PASS: largest |sum of probabilities per stratum and separation bin - 1| 2.22e-16
+iv-simple-A->B-a0.3 PASS: 500 skies (seed 20261218): pairs per stratum and bin as the real ones: yes; lost 0
+  A->B truth 0.3 (seed 20261218): drawn at amplitude 0.3, FC 0.1, FF index 0, KW index 2, WS 0; Q1 FPM 3 SQ index 0, Q2 FPM 2.1 SQ index 1, Q3 FPM 3 SQ index 2
+    (12.9 s, draw and two reads)
+iii-simple-A->B-a0.5 PASS: largest |sum of probabilities per stratum and separation bin - 1| 2.22e-16
+iv-simple-A->B-a0.5 PASS: 500 skies (seed 20261219): pairs per stratum and bin as the real ones: yes; lost 0
+  A->B truth 0.5 (seed 20261219): drawn at amplitude 0.5, FC 0.1, FF index 0, KW index 2, WS 0; Q1 FPM 3 SQ index 0, Q2 FPM 1.2 SQ index 1, Q3 FPM 2.1 SQ index 2
+    (13.0 s, draw and two reads)
+iii-simple-A->B-a0.8 PASS: largest |sum of probabilities per stratum and separation bin - 1| 2.22e-16
+iv-simple-A->B-a0.8 PASS: 500 skies (seed 20261220): pairs per stratum and bin as the real ones: yes; lost 0
+  A->B truth 0.8 (seed 20261220): drawn at amplitude 0.8, FC 0.1, FF index 0, KW index 3, WS 0; Q1 FPM 1.5 SQ index 0, Q2 FPM 1.5 SQ index 1, Q3 FPM 3 SQ index 1
+    (13.3 s, draw and two reads)
+iii-simple-A->B-a0.9 PASS: largest |sum of probabilities per stratum and separation bin - 1| 2.22e-16
+iv-simple-A->B-a0.9 PASS: 500 skies (seed 20261221): pairs per stratum and bin as the real ones: yes; lost 0
+  A->B truth 0.9 (seed 20261221): drawn at amplitude 0.9, FC 0.1, FF index 0, KW index 2, WS 0; Q1 FPM 2.4 SQ index 0, Q2 FPM 1.2 SQ index 1, Q3 FPM 1.2 SQ index 2
+    (13.1 s, draw and two reads)
+iii-simple-B->A-a0 PASS: largest |sum of probabilities per stratum and separation bin - 1| 3.33e-16
+iv-simple-B->A-a0 PASS: 500 skies (seed 20262217): pairs per stratum and bin as the real ones: yes; lost 0
+  B->A truth 0 (seed 20262217): drawn at amplitude 0, FC 0.1, FF index 0, KW index 2, WS 0; Q1 FPM 4.2 SQ index 0, Q2 FPM 3 SQ index 1, Q3 FPM 4.2 SQ index 2
+    (13.0 s, draw and two reads)
+iii-simple-B->A-a0.3 PASS: largest |sum of probabilities per stratum and separation bin - 1| 2.22e-16
+iv-simple-B->A-a0.3 PASS: 500 skies (seed 20262218): pairs per stratum and bin as the real ones: yes; lost 0
+  B->A truth 0.3 (seed 20262218): drawn at amplitude 0.3, FC 0.1, FF index 0, KW index 2, WS 0; Q1 FPM 4.2 SQ index 0, Q2 FPM 1.8 SQ index 1, Q3 FPM 3 SQ index 2
+    (14.0 s, draw and two reads)
+iii-simple-B->A-a0.5 PASS: largest |sum of probabilities per stratum and separation bin - 1| 2.22e-16
+iv-simple-B->A-a0.5 PASS: 500 skies (seed 20262219): pairs per stratum and bin as the real ones: yes; lost 0
+  B->A truth 0.5 (seed 20262219): drawn at amplitude 0.5, FC 0.1, FF index 0, KW index 2, WS 0; Q1 FPM 2.1 SQ index 0, Q2 FPM 1.2 SQ index 1, Q3 FPM 3 SQ index 2
+    (16.3 s, draw and two reads)
+iii-simple-B->A-a0.8 PASS: largest |sum of probabilities per stratum and separation bin - 1| 2.22e-16
+iv-simple-B->A-a0.8 PASS: 500 skies (seed 20262220): pairs per stratum and bin as the real ones: yes; lost 0
+  B->A truth 0.8 (seed 20262220): drawn at amplitude 0.8, FC 0.1, FF index 0, KW index 2, WS 0; Q1 FPM 1.2 SQ index 0, Q2 FPM 1.5 SQ index 1, Q3 FPM 1.8 SQ index 2
+    (16.6 s, draw and two reads)
+iii-simple-B->A-a0.9 PASS: largest |sum of probabilities per stratum and separation bin - 1| 2.22e-16
+iv-simple-B->A-a0.9 PASS: 500 skies (seed 20262221): pairs per stratum and bin as the real ones: yes; lost 0
+  B->A truth 0.9 (seed 20262221): drawn at amplitude 0.9, FC 0.1, FF index 0, KW index 1, WS 0; Q1 FPM 2.1 SQ index 1, Q2 FPM 1.8 SQ index 1, Q3 FPM 2.4 SQ index 2
+    (15.5 s, draw and two reads)
+
+==================== [BE]
+wr-BE-31 PASS: BE 31 (c20j0bkp15): stored (eta, wr) of 9I and 9J (1.05, 0.15) and (1.05, 0.15); needed (1.05, 0.15)
+kw-BE-31 PASS: BE 31 (c20j0bkp15): KW axis length 9I 4, 9J 4 (needed 4)
+wr-BE-101 PASS: BE 101 (c20j0bk101p15): stored (eta, wr) of 9I and 9J (1.05, 0.15) and (1.05, 0.15); needed (1.05, 0.15)
+kw-BE-101 PASS: BE 101 (c20j0bk101p15): KW axis length 9I 4, 9J 4 (needed 4)
+wr-BE-202 PASS: BE 202 (c20j0bk202p15): stored (eta, wr) of 9I and 9J (1.05, 0.15) and (1.05, 0.15); needed (1.05, 0.15)
+kw-BE-202 PASS: BE 202 (c20j0bk202p15): KW axis length 9I 4, 9J 4 (needed 4)
+wr-BE-303 PASS: BE 303 (c20j0bk303p15): stored (eta, wr) of 9I and 9J (1.05, 0.15) and (1.05, 0.15); needed (1.05, 0.15)
+kw-BE-303 PASS: BE 303 (c20j0bk303p15): KW axis length 9I 4, 9J 4 (needed 4)
+wr-BE-404 PASS: BE 404 (c20j0bk404p15): stored (eta, wr) of 9I and 9J (1.05, 0.15) and (1.05, 0.15); needed (1.05, 0.15)
+kw-BE-404 PASS: BE 404 (c20j0bk404p15): KW axis length 9I 4, 9J 4 (needed 4)
+wr-BE-505 PASS: BE 505 (c20j0bk505p15): stored (eta, wr) of 9I and 9J (1.05, 0.15) and (1.05, 0.15); needed (1.05, 0.15)
+kw-BE-505 PASS: BE 505 (c20j0bk505p15): KW axis length 9I 4, 9J 4 (needed 4)
+  A [31, 202, 404] combined: skipped entries in some but not all 0, in all 0 (of 958464)
+  B [101, 303, 505] combined: skipped entries in some but not all 0, in all 0 (of 958464)
+  all [31, 101, 202, 303, 404, 505] combined: skipped entries in some but not all 0, in all 0 (of 958464)
+  tables loaded and combined (26 s)
+THE REAL SKY [BE] (description)
+    half A combined: E 2.75789; E10 2.75624; A 0.218086; share on 0 0.0693; D0 2.03887 (on 0.2); largest posterior on 0.2; roughness 2.93444
+      amplitude posterior: 0: 0.0693, 0.1: 0.1317, 0.2: 0.5323, 0.3: 0.0910, 0.4: 0.1692, 0.5: 0.0044, 0.6: 0.0021, 0.7: 0.0000, 0.8: 0.0000, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+      curve c(a) relative to 0: 0: +0.00000, 0.1: +0.64220, 0.2: +2.03887, 0.3: +0.27248, 0.4: +0.89265, 0.5: -2.75789, 0.6: -3.48511, 0.7: -8.19250, 0.8: -10.81175, 0.9: -14.16152, 1: -18.22968, 1.1: -21.99712, 1.2: -28.96544
+      second differences over 0.1-0.5: +0.75448, -3.16306, +2.38656, -4.27072, +2.92332
+      companion fraction: 0: 0.0000, 0.1: 0.9995, 0.2: 0.0005, 0.35: 0.0000, 0.5: 0.0000, 0.7: 0.0000
+      wobble factor: 0.25: 0.0081, 0.35: 0.0605, 0.5: 0.8137, 0.7: 0.1177; largest on 0.5
+      WS: 0: 0.4114, 0.045: 0.5886, 0.1: 0.0000, 0.2: 0.0000
+    half B combined: E 3.99169; E10 3.96108; A 0.154355; share on 0 0.2301; D0 0.38298 (on 0.1); largest posterior on 0.1; roughness 3.80997
+      amplitude posterior: 0: 0.2301, 0.1: 0.3374, 0.2: 0.1064, 0.3: 0.3180, 0.4: 0.0026, 0.5: 0.0042, 0.6: 0.0013, 0.7: 0.0000, 0.8: 0.0000, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+      curve c(a) relative to 0: 0: +0.00000, 0.1: +0.38298, 0.2: -0.77162, 0.3: +0.32352, 0.4: -4.46496, 0.5: -3.99169, 0.6: -5.20684, 0.7: -9.53573, 0.8: -12.51369, 0.9: -15.12146, 1: -20.52957, 1.1: -25.89152, 1.2: -29.87173
+      second differences over 0.1-0.5: -1.53758, +2.24974, -5.88363, +5.26176, -1.68843
+      companion fraction: 0: 0.0000, 0.1: 0.9906, 0.2: 0.0094, 0.35: 0.0000, 0.5: 0.0000, 0.7: 0.0000
+      wobble factor: 0.25: 0.0028, 0.35: 0.0309, 0.5: 0.7986, 0.7: 0.1677; largest on 0.5
+      WS: 0: 0.1626, 0.045: 0.8374, 0.1: 0.0000, 0.2: 0.0000
+    all combined: E 3.47328; E10 3.46839; A 0.161474; share on 0 0.1871; D0 0.54716 (on 0.2); largest posterior on 0.2; roughness 0.71935
+      amplitude posterior: 0: 0.1871, 0.1: 0.2746, 0.2: 0.3233, 0.3: 0.1772, 0.4: 0.0297, 0.5: 0.0058, 0.6: 0.0023, 0.7: 0.0000, 0.8: 0.0000, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+      curve c(a) relative to 0: 0: +0.00000, 0.1: +0.38365, 0.2: +0.54716, 0.3: -0.05407, 0.4: -1.84174, 0.5: -3.47328, 0.6: -4.38230, 0.7: -8.88570, 0.8: -11.97167, 0.9: -14.79971, 1: -19.46299, 1.1: -24.00887, 1.2: -29.67268
+      second differences over 0.1-0.5: -0.22013, -0.76475, -1.18644, +0.15613, +0.72252
+      companion fraction: 0: 0.0000, 0.1: 0.9982, 0.2: 0.0018, 0.35: 0.0000, 0.5: 0.0000, 0.7: 0.0000
+      wobble factor: 0.25: 0.0049, 0.35: 0.0474, 0.5: 0.7786, 0.7: 0.1691; largest on 0.5
+      WS: 0: 0.2254, 0.045: 0.7746, 0.1: 0.0000, 0.2: 0.0000
+    (all six: E 3.47328, share on zero 0.1871)
+
+SYNTHETIC SKIES [BE]
+iii-BE-A->B-a0 PASS: largest |sum of probabilities per stratum and separation bin - 1| 2.22e-16
+iv-BE-A->B-a0 PASS: 500 skies (seed 20261317): pairs per stratum and bin as the real ones: yes; lost 0
+  A->B truth 0 (seed 20261317): drawn at amplitude 0, FC 0.1, FF index 0, KW index 2, WS 0.045; Q1 FPM 3 SQ index 0, Q2 FPM 1.8 SQ index 1, Q3 FPM 2.1 SQ index 2
+    (14.3 s, draw and two reads)
+iii-BE-A->B-a0.3 PASS: largest |sum of probabilities per stratum and separation bin - 1| 3.33e-16
+iv-BE-A->B-a0.3 PASS: 500 skies (seed 20261318): pairs per stratum and bin as the real ones: yes; lost 0
+  A->B truth 0.3 (seed 20261318): drawn at amplitude 0.3, FC 0.1, FF index 0, KW index 2, WS 0; Q1 FPM 4.2 SQ index 0, Q2 FPM 1.2 SQ index 1, Q3 FPM 4.2 SQ index 2
+    (16.6 s, draw and two reads)
+iii-BE-A->B-a0.5 PASS: largest |sum of probabilities per stratum and separation bin - 1| 2.22e-16
+iv-BE-A->B-a0.5 PASS: 500 skies (seed 20261319): pairs per stratum and bin as the real ones: yes; lost 0
+  A->B truth 0.5 (seed 20261319): drawn at amplitude 0.5, FC 0.1, FF index 0, KW index 2, WS 0; Q1 FPM 3 SQ index 0, Q2 FPM 1.5 SQ index 1, Q3 FPM 4.2 SQ index 2
+    (16.8 s, draw and two reads)
+iii-BE-A->B-a0.8 PASS: largest |sum of probabilities per stratum and separation bin - 1| 2.22e-16
+iv-BE-A->B-a0.8 PASS: 500 skies (seed 20261320): pairs per stratum and bin as the real ones: yes; lost 0
+  A->B truth 0.8 (seed 20261320): drawn at amplitude 0.8, FC 0.1, FF index 0, KW index 2, WS 0; Q1 FPM 1.2 SQ index 0, Q2 FPM 1.2 SQ index 1, Q3 FPM 1.5 SQ index 2
+    (16.4 s, draw and two reads)
+iii-BE-A->B-a0.9 PASS: largest |sum of probabilities per stratum and separation bin - 1| 2.22e-16
+iv-BE-A->B-a0.9 PASS: 500 skies (seed 20261321): pairs per stratum and bin as the real ones: yes; lost 0
+  A->B truth 0.9 (seed 20261321): drawn at amplitude 0.9, FC 0.1, FF index 0, KW index 2, WS 0; Q1 FPM 1.5 SQ index 0, Q2 FPM 1.5 SQ index 1, Q3 FPM 1.2 SQ index 2
+    (16.3 s, draw and two reads)
+iii-BE-B->A-a0 PASS: largest |sum of probabilities per stratum and separation bin - 1| 3.33e-16
+iv-BE-B->A-a0 PASS: 500 skies (seed 20262317): pairs per stratum and bin as the real ones: yes; lost 0
+  B->A truth 0 (seed 20262317): drawn at amplitude 0, FC 0.1, FF index 0, KW index 2, WS 0; Q1 FPM 4.2 SQ index 0, Q2 FPM 3 SQ index 1, Q3 FPM 4.2 SQ index 2
+    (15.0 s, draw and two reads)
+iii-BE-B->A-a0.3 PASS: largest |sum of probabilities per stratum and separation bin - 1| 2.22e-16
+iv-BE-B->A-a0.3 PASS: 500 skies (seed 20262318): pairs per stratum and bin as the real ones: yes; lost 0
+  B->A truth 0.3 (seed 20262318): drawn at amplitude 0.3, FC 0.1, FF index 0, KW index 2, WS 0.045; Q1 FPM 3 SQ index 0, Q2 FPM 1.2 SQ index 1, Q3 FPM 1.2 SQ index 2
+    (14.8 s, draw and two reads)
+iii-BE-B->A-a0.5 PASS: largest |sum of probabilities per stratum and separation bin - 1| 2.22e-16
+iv-BE-B->A-a0.5 PASS: 500 skies (seed 20262319): pairs per stratum and bin as the real ones: yes; lost 0
+  B->A truth 0.5 (seed 20262319): drawn at amplitude 0.5, FC 0.1, FF index 0, KW index 2, WS 0; Q1 FPM 3 SQ index 0, Q2 FPM 2.4 SQ index 1, Q3 FPM 3 SQ index 2
+    (15.7 s, draw and two reads)
+iii-BE-B->A-a0.8 PASS: largest |sum of probabilities per stratum and separation bin - 1| 2.22e-16
+iv-BE-B->A-a0.8 PASS: 500 skies (seed 20262320): pairs per stratum and bin as the real ones: yes; lost 0
+  B->A truth 0.8 (seed 20262320): drawn at amplitude 0.8, FC 0.1, FF index 0, KW index 2, WS 0; Q1 FPM 2.4 SQ index 0, Q2 FPM 1.5 SQ index 1, Q3 FPM 1.2 SQ index 2
+    (15.4 s, draw and two reads)
+iii-BE-B->A-a0.9 PASS: largest |sum of probabilities per stratum and separation bin - 1| 4.44e-16
+iv-BE-B->A-a0.9 PASS: 500 skies (seed 20262321): pairs per stratum and bin as the real ones: yes; lost 0
+  B->A truth 0.9 (seed 20262321): drawn at amplitude 0.9, FC 0.1, FF index 0, KW index 2, WS 0; Q1 FPM 2.4 SQ index 0, Q2 FPM 1.5 SQ index 1, Q3 FPM 1.8 SQ index 2
+    (15.1 s, draw and two reads)
+
+TIME: 10000 skies drawn and read twice in 297 s; 29.7 ms per sky; NSKY 500.
+
+THE STATISTIC T = c(a) per sky (median, percentiles), cross and own reads
+  [simple] A->B c(0.9) (primary) truth 0: cross median -29.969 (5th -43.351, 50th -29.969, 95th -17.741); own median -32.853 (5th -45.693, 50th -32.853, 95th -20.252)
+  [simple] A->B c(0.9) (primary) truth 0.3: cross median -14.062 (5th -27.114, 50th -14.062, 95th -2.058); own median -15.462 (5th -28.513, 50th -15.462, 95th -3.373)
+  [simple] A->B c(0.9) (primary) truth 0.5: cross median -1.866 (5th -13.895, 50th -1.866, 95th +8.621); own median -2.778 (5th -15.020, 50th -2.778, 95th +8.203)
+  [simple] A->B c(0.9) (primary) truth 0.8: cross median +17.462 (5th +4.600, 50th +17.462, 95th +28.459); own median +17.673 (5th +5.991, 50th +17.673, 95th +28.903)
+  [simple] A->B c(0.9) (primary) truth 0.9: cross median +17.014 (5th +6.027, 50th +17.014, 95th +27.365); own median +18.402 (5th +8.010, 50th +18.402, 95th +28.830)
+  [simple] A->B c(0.8) (second) truth 0: cross median -23.348 (5th -35.024, 50th -23.348, 95th -12.174); own median -26.759 (5th -37.559, 50th -26.759, 95th -15.488)
+  [simple] A->B c(0.8) (second) truth 0.3: cross median -8.519 (5th -20.311, 50th -8.519, 95th +2.007); own median -10.341 (5th -22.168, 50th -10.341, 95th -0.053)
+  [simple] A->B c(0.8) (second) truth 0.5: cross median +1.534 (5th -9.763, 50th +1.534, 95th +11.042); own median +0.854 (5th -10.393, 50th +0.854, 95th +10.551)
+  [simple] A->B c(0.8) (second) truth 0.8: cross median +18.357 (5th +6.632, 50th +18.357, 95th +28.597); own median +19.286 (5th +8.605, 50th +19.286, 95th +30.366)
+  [simple] A->B c(0.8) (second) truth 0.9: cross median +17.086 (5th +7.530, 50th +17.086, 95th +26.836); own median +17.545 (5th +8.160, 50th +17.545, 95th +27.412)
+  [simple] A->B c(0.5) (description) truth 0: cross median -8.236 (5th -15.223, 50th -8.236, 95th -0.859); own median -9.989 (5th -16.373, 50th -9.989, 95th -2.696)
+  [simple] A->B c(0.5) (description) truth 0.3: cross median +1.255 (5th -5.956, 50th +1.255, 95th +8.094); own median +1.159 (5th -5.666, 50th +1.159, 95th +7.640)
+  [simple] A->B c(0.5) (description) truth 0.5: cross median +6.180 (5th -0.680, 50th +6.180, 95th +12.797); own median +7.767 (5th +0.686, 50th +7.767, 95th +13.938)
+  [simple] A->B c(0.5) (description) truth 0.8: cross median +15.714 (5th +8.014, 50th +15.714, 95th +22.407); own median +15.190 (5th +8.195, 50th +15.190, 95th +22.477)
+  [simple] A->B c(0.5) (description) truth 0.9: cross median +14.249 (5th +7.320, 50th +14.249, 95th +20.916); own median +13.882 (5th +7.738, 50th +13.882, 95th +19.757)
+  [simple] B->A c(0.9) (primary) truth 0: cross median -33.204 (5th -46.686, 50th -33.204, 95th -21.245); own median -34.152 (5th -47.615, 50th -34.152, 95th -21.524)
+  [simple] B->A c(0.9) (primary) truth 0.3: cross median -14.377 (5th -26.417, 50th -14.377, 95th -2.884); own median -12.793 (5th -24.799, 50th -12.793, 95th -1.137)
+  [simple] B->A c(0.9) (primary) truth 0.5: cross median -4.856 (5th -16.059, 50th -4.856, 95th +7.139); own median -3.463 (5th -15.480, 50th -3.463, 95th +8.405)
+  [simple] B->A c(0.9) (primary) truth 0.8: cross median +11.907 (5th +1.482, 50th +11.907, 95th +22.370); own median +13.689 (5th +3.979, 50th +13.689, 95th +24.684)
+  [simple] B->A c(0.9) (primary) truth 0.9: cross median +15.452 (5th +5.660, 50th +15.452, 95th +24.445); own median +17.717 (5th +7.537, 50th +17.717, 95th +26.768)
+  [simple] B->A c(0.8) (second) truth 0: cross median -26.922 (5th -39.059, 50th -26.922, 95th -15.629); own median -27.123 (5th -39.755, 50th -27.123, 95th -16.220)
+  [simple] B->A c(0.8) (second) truth 0.3: cross median -9.479 (5th -21.208, 50th -9.479, 95th +0.744); own median -8.455 (5th -19.929, 50th -8.455, 95th +1.791)
+  [simple] B->A c(0.8) (second) truth 0.5: cross median -0.987 (5th -11.511, 50th -0.987, 95th +9.481); own median +0.737 (5th -10.086, 50th +0.737, 95th +11.176)
+  [simple] B->A c(0.8) (second) truth 0.8: cross median +13.599 (5th +4.070, 50th +13.599, 95th +22.842); own median +16.242 (5th +7.558, 50th +16.242, 95th +26.258)
+  [simple] B->A c(0.8) (second) truth 0.9: cross median +15.685 (5th +6.414, 50th +15.685, 95th +23.853); own median +16.345 (5th +7.040, 50th +16.345, 95th +25.062)
+  [simple] B->A c(0.5) (description) truth 0: cross median -9.293 (5th -16.631, 50th -9.293, 95th -2.211); own median -10.274 (5th -18.117, 50th -10.274, 95th -3.602)
+  [simple] B->A c(0.5) (description) truth 0.3: cross median +0.075 (5th -6.470, 50th +0.075, 95th +6.940); own median +1.094 (5th -6.017, 50th +1.094, 95th +7.320)
+  [simple] B->A c(0.5) (description) truth 0.5: cross median +5.851 (5th -0.737, 50th +5.851, 95th +12.292); own median +8.019 (5th +1.353, 50th +8.019, 95th +14.804)
+  [simple] B->A c(0.5) (description) truth 0.8: cross median +12.053 (5th +6.031, 50th +12.053, 95th +18.846); own median +12.962 (5th +6.983, 50th +12.962, 95th +19.881)
+  [simple] B->A c(0.5) (description) truth 0.9: cross median +12.638 (5th +6.830, 50th +12.638, 95th +18.294); own median +13.574 (5th +7.470, 50th +13.574, 95th +19.496)
+  [BE] A->B c(0.9) (primary) truth 0: cross median -20.612 (5th -30.305, 50th -20.612, 95th -10.192); own median -23.668 (5th -33.308, 50th -23.668, 95th -12.793)
+  [BE] A->B c(0.9) (primary) truth 0.3: cross median -8.471 (5th -19.408, 50th -8.471, 95th +0.198); own median -9.587 (5th -20.177, 50th -9.587, 95th -0.841)
+  [BE] A->B c(0.9) (primary) truth 0.5: cross median -0.014 (5th -10.890, 50th -0.014, 95th +8.762); own median -0.865 (5th -12.003, 50th -0.865, 95th +8.140)
+  [BE] A->B c(0.9) (primary) truth 0.8: cross median +11.572 (5th +1.778, 50th +11.572, 95th +21.739); own median +11.813 (5th +2.559, 50th +11.813, 95th +21.831)
+  [BE] A->B c(0.9) (primary) truth 0.9: cross median +15.088 (5th +4.359, 50th +15.088, 95th +24.561); own median +15.828 (5th +6.750, 50th +15.828, 95th +25.175)
+  [BE] A->B c(0.8) (second) truth 0: cross median -15.558 (5th -24.274, 50th -15.558, 95th -6.436); own median -18.672 (5th -27.773, 50th -18.672, 95th -8.949)
+  [BE] A->B c(0.8) (second) truth 0.3: cross median -4.944 (5th -14.627, 50th -4.944, 95th +2.944); own median -6.188 (5th -15.635, 50th -6.188, 95th +1.712)
+  [BE] A->B c(0.8) (second) truth 0.5: cross median +2.364 (5th -7.187, 50th +2.364, 95th +10.350); own median +1.296 (5th -8.524, 50th +1.296, 95th +10.156)
+  [BE] A->B c(0.8) (second) truth 0.8: cross median +12.466 (5th +4.416, 50th +12.466, 95th +21.462); own median +13.905 (5th +4.993, 50th +13.905, 95th +22.765)
+  [BE] A->B c(0.8) (second) truth 0.9: cross median +15.090 (5th +5.549, 50th +15.090, 95th +23.170); own median +15.129 (5th +6.600, 50th +15.129, 95th +23.978)
+  [BE] A->B c(0.5) (description) truth 0: cross median -5.363 (5th -11.408, 50th -5.363, 95th +0.835); own median -7.290 (5th -12.997, 50th -7.290, 95th -1.004)
+  [BE] A->B c(0.5) (description) truth 0.3: cross median +0.841 (5th -5.348, 50th +0.841, 95th +5.698); own median +0.564 (5th -5.424, 50th +0.564, 95th +5.826)
+  [BE] A->B c(0.5) (description) truth 0.5: cross median +5.087 (5th -1.638, 50th +5.087, 95th +10.231); own median +5.818 (5th +0.126, 50th +5.818, 95th +11.329)
+  [BE] A->B c(0.5) (description) truth 0.8: cross median +10.830 (5th +4.772, 50th +10.830, 95th +16.781); own median +11.092 (5th +5.218, 50th +11.092, 95th +15.846)
+  [BE] A->B c(0.5) (description) truth 0.9: cross median +12.202 (5th +5.913, 50th +12.202, 95th +17.579); own median +11.881 (5th +6.051, 50th +11.881, 95th +17.149)
+  [BE] B->A c(0.9) (primary) truth 0: cross median -24.262 (5th -35.045, 50th -24.262, 95th -13.823); own median -24.165 (5th -35.014, 50th -24.165, 95th -14.127)
+  [BE] B->A c(0.9) (primary) truth 0.3: cross median -7.199 (5th -17.077, 50th -7.199, 95th +2.018); own median -6.712 (5th -16.576, 50th -6.712, 95th +3.480)
+  [BE] B->A c(0.9) (primary) truth 0.5: cross median -1.058 (5th -11.464, 50th -1.058, 95th +8.602); own median -0.117 (5th -10.690, 50th -0.117, 95th +9.643)
+  [BE] B->A c(0.9) (primary) truth 0.8: cross median +9.966 (5th +0.557, 50th +9.966, 95th +19.058); own median +11.436 (5th +2.629, 50th +11.436, 95th +20.970)
+  [BE] B->A c(0.9) (primary) truth 0.9: cross median +13.892 (5th +4.648, 50th +13.892, 95th +22.168); own median +16.292 (5th +6.959, 50th +16.292, 95th +25.007)
+  [BE] B->A c(0.8) (second) truth 0: cross median -18.917 (5th -28.301, 50th -18.917, 95th -9.237); own median -18.573 (5th -27.761, 50th -18.573, 95th -9.351)
+  [BE] B->A c(0.8) (second) truth 0.3: cross median -4.497 (5th -13.664, 50th -4.497, 95th +4.284); own median -3.339 (5th -12.205, 50th -3.339, 95th +5.243)
+  [BE] B->A c(0.8) (second) truth 0.5: cross median +1.241 (5th -7.628, 50th +1.241, 95th +10.639); own median +2.385 (5th -7.066, 50th +2.385, 95th +10.892)
+  [BE] B->A c(0.8) (second) truth 0.8: cross median +10.820 (5th +2.312, 50th +10.820, 95th +19.038); own median +13.279 (5th +5.027, 50th +13.279, 95th +21.680)
+  [BE] B->A c(0.8) (second) truth 0.9: cross median +13.917 (5th +5.601, 50th +13.917, 95th +21.999); own median +15.266 (5th +6.929, 50th +15.266, 95th +23.314)
+  [BE] B->A c(0.5) (description) truth 0: cross median -6.706 (5th -12.615, 50th -6.706, 95th -0.720); own median -7.685 (5th -13.412, 50th -7.685, 95th -1.490)
+  [BE] B->A c(0.5) (description) truth 0.3: cross median +0.790 (5th -4.964, 50th +0.790, 95th +6.552); own median +1.605 (5th -3.948, 50th +1.605, 95th +7.647)
+  [BE] B->A c(0.5) (description) truth 0.5: cross median +4.560 (5th -0.893, 50th +4.560, 95th +10.498); own median +6.247 (5th +0.291, 50th +6.247, 95th +12.079)
+  [BE] B->A c(0.5) (description) truth 0.8: cross median +9.936 (5th +4.100, 50th +9.936, 95th +15.122); own median +10.478 (5th +5.231, 50th +10.478, 95th +16.185)
+  [BE] B->A c(0.5) (description) truth 0.9: cross median +11.362 (5th +6.203, 50th +11.362, 95th +17.058); own median +12.284 (5th +6.291, 50th +12.284, 95th +17.502)
+
+LINE L1 with T = c(0.9), truths 0 and 0.9 (cross reads) [THE LINE]
+  [simple] A->B: median T truth 0 -29.969, truth 0.9 +17.014; t* -6.477; o 0.0000  | own reads: -32.853, +18.402, o 0.0000 (description)
+  [simple] B->A: median T truth 0 -33.204, truth 0.9 +15.452; t* -8.876; o 0.0000  | own reads: -34.152, +17.717, o 0.0000 (description)
+  [BE] A->B: median T truth 0 -20.612, truth 0.9 +15.088; t* -2.762; o 0.0000  | own reads: -23.668, +15.828, o 0.0000 (description)
+  [BE] B->A: median T truth 0 -24.262, truth 0.9 +13.892; t* -5.185; o 0.0000  | own reads: -24.165, +16.292, o 0.0000 (description)
+  L1 c(0.9): RESOLVING (WRONG WAY if a median under the truth is not above the median under 0 in any law or direction; RESOLVING if o <= 0.1 everywhere; NOT RESOLVING if o >= 0.5 anywhere; BETWEEN otherwise)
+
+LINE L1 with T = c(0.8), truths 0 and 0.8 (cross reads) [second]
+  [simple] A->B: median T truth 0 -23.348, truth 0.8 +18.357; t* -2.495; o 0.0000  | own reads: -26.759, +19.286, o 0.0000 (description)
+  [simple] B->A: median T truth 0 -26.922, truth 0.8 +13.599; t* -6.661; o 0.0000  | own reads: -27.123, +16.242, o 0.0000 (description)
+  [BE] A->B: median T truth 0 -15.558, truth 0.8 +12.466; t* -1.546; o 0.0080  | own reads: -18.672, +13.905, o 0.0020 (description)
+  [BE] B->A: median T truth 0 -18.917, truth 0.8 +10.820; t* -4.048; o 0.0000  | own reads: -18.573, +13.279, o 0.0000 (description)
+  L1 c(0.8): RESOLVING (WRONG WAY if a median under the truth is not above the median under 0 in any law or direction; RESOLVING if o <= 0.1 everywhere; NOT RESOLVING if o >= 0.5 anywhere; BETWEEN otherwise)
+
+LINE L1 with T = c(0.5), truths 0 and 0.5 (cross reads) [description]
+  [simple] A->B: median T truth 0 -8.236, truth 0.5 +6.180; t* -1.028; o 0.0900  | own reads: -9.989, +7.767, o 0.0500 (description)
+  [simple] B->A: median T truth 0 -9.293, truth 0.5 +5.851; t* -1.721; o 0.0600  | own reads: -10.274, +8.019, o 0.0300 (description)
+  [BE] A->B: median T truth 0 -5.363, truth 0.5 +5.087; t* -0.138; o 0.1700  | own reads: -7.290, +5.818, o 0.0840 (description)
+  [BE] B->A: median T truth 0 -6.706, truth 0.5 +4.560; t* -1.073; o 0.1060  | own reads: -7.685, +6.247, o 0.0580 (description)
+  L1 c(0.5): BETWEEN (WRONG WAY if a median under the truth is not above the median under 0 in any law or direction; RESOLVING if o <= 0.1 everywhere; NOT RESOLVING if o >= 0.5 anywhere; BETWEEN otherwise)
+
+DESCRIPTION: per truth, share of skies whose largest posterior sits on each node (cross reads), and the median share on zero
+  [simple] A->B truth 0: median share on 0 0.3681; top node: 0: 0.464, 0.1: 0.294, 0.2: 0.164, 0.3: 0.062, 0.4: 0.014, 0.6: 0.002
+  [simple] A->B truth 0.3: median share on 0 0.0119; top node: 0: 0.062, 0.1: 0.120, 0.2: 0.208, 0.3: 0.250, 0.4: 0.214, 0.5: 0.120, 0.6: 0.018, 0.7: 0.008
+  [simple] A->B truth 0.5: median share on 0 0.0003; top node: 0: 0.002, 0.1: 0.020, 0.2: 0.080, 0.3: 0.172, 0.4: 0.214, 0.5: 0.256, 0.6: 0.178, 0.7: 0.062, 0.8: 0.014, 0.9: 0.002
+  [simple] A->B truth 0.8: median share on 0 0.0000; top node: 0.3: 0.004, 0.4: 0.018, 0.5: 0.070, 0.6: 0.108, 0.7: 0.190, 0.8: 0.346, 0.9: 0.196, 1: 0.056, 1.1: 0.008, 1.2: 0.004
+  [simple] A->B truth 0.9: median share on 0 0.0000; top node: 0.3: 0.004, 0.4: 0.010, 0.5: 0.036, 0.6: 0.072, 0.7: 0.124, 0.8: 0.280, 0.9: 0.264, 1: 0.138, 1.1: 0.064, 1.2: 0.008
+  [simple] real sky read with B: share on 0 0.2785; top node 0.1
+  [simple] B->A truth 0: median share on 0 0.5141; top node: 0: 0.606, 0.1: 0.254, 0.2: 0.100, 0.3: 0.036, 0.4: 0.004
+  [simple] B->A truth 0.3: median share on 0 0.0271; top node: 0: 0.092, 0.1: 0.150, 0.2: 0.258, 0.3: 0.232, 0.4: 0.154, 0.5: 0.072, 0.6: 0.042
+  [simple] B->A truth 0.5: median share on 0 0.0006; top node: 0: 0.006, 0.1: 0.036, 0.2: 0.102, 0.3: 0.152, 0.4: 0.196, 0.5: 0.278, 0.6: 0.190, 0.7: 0.036, 0.8: 0.004
+  [simple] B->A truth 0.8: median share on 0 0.0000; top node: 0.1: 0.002, 0.2: 0.002, 0.3: 0.006, 0.4: 0.030, 0.5: 0.078, 0.6: 0.198, 0.7: 0.364, 0.8: 0.230, 0.9: 0.074, 1: 0.016
+  [simple] B->A truth 0.9: median share on 0 0.0000; top node: 0.3: 0.008, 0.4: 0.006, 0.5: 0.050, 0.6: 0.100, 0.7: 0.180, 0.8: 0.232, 0.9: 0.228, 1: 0.134, 1.1: 0.048, 1.2: 0.014
+  [simple] real sky read with A: share on 0 0.0771; top node 0.2
+  [BE] A->B truth 0: median share on 0 0.3239; top node: 0: 0.444, 0.1: 0.282, 0.2: 0.156, 0.3: 0.070, 0.4: 0.040, 0.5: 0.004, 0.6: 0.004
+  [BE] A->B truth 0.3: median share on 0 0.0309; top node: 0: 0.080, 0.1: 0.146, 0.2: 0.234, 0.3: 0.208, 0.4: 0.164, 0.5: 0.120, 0.6: 0.028, 0.7: 0.010, 0.8: 0.010
+  [BE] A->B truth 0.5: median share on 0 0.0010; top node: 0: 0.016, 0.1: 0.044, 0.2: 0.088, 0.3: 0.144, 0.4: 0.152, 0.5: 0.190, 0.6: 0.208, 0.7: 0.108, 0.8: 0.040, 0.9: 0.010
+  [BE] A->B truth 0.8: median share on 0 0.0000; top node: 0.2: 0.006, 0.3: 0.018, 0.4: 0.024, 0.5: 0.076, 0.6: 0.162, 0.7: 0.234, 0.8: 0.268, 0.9: 0.154, 1: 0.052, 1.1: 0.004, 1.2: 0.002
+  [BE] A->B truth 0.9: median share on 0 0.0000; top node: 0.4: 0.024, 0.5: 0.040, 0.6: 0.082, 0.7: 0.162, 0.8: 0.230, 0.9: 0.252, 1: 0.138, 1.1: 0.072
+  [BE] real sky read with B: share on 0 0.2301; top node 0.1
+  [BE] B->A truth 0: median share on 0 0.4230; top node: 0: 0.536, 0.1: 0.272, 0.2: 0.116, 0.3: 0.050, 0.4: 0.020, 0.5: 0.006
+  [BE] B->A truth 0.3: median share on 0 0.0253; top node: 0: 0.076, 0.1: 0.136, 0.2: 0.220, 0.3: 0.188, 0.4: 0.188, 0.5: 0.106, 0.6: 0.068, 0.7: 0.014, 0.8: 0.004
+  [BE] B->A truth 0.5: median share on 0 0.0016; top node: 0: 0.014, 0.1: 0.038, 0.2: 0.090, 0.3: 0.170, 0.4: 0.156, 0.5: 0.212, 0.6: 0.194, 0.7: 0.090, 0.8: 0.032, 0.9: 0.004
+  [BE] B->A truth 0.8: median share on 0 0.0000; top node: 0.1: 0.002, 0.2: 0.008, 0.3: 0.006, 0.4: 0.030, 0.5: 0.118, 0.6: 0.202, 0.7: 0.264, 0.8: 0.206, 0.9: 0.110, 1: 0.038, 1.1: 0.014, 1.2: 0.002
+  [BE] B->A truth 0.9: median share on 0 0.0000; top node: 0.2: 0.002, 0.3: 0.004, 0.4: 0.014, 0.5: 0.042, 0.6: 0.082, 0.7: 0.196, 0.8: 0.220, 0.9: 0.202, 1: 0.146, 1.1: 0.070, 1.2: 0.022
+  [BE] real sky read with A: share on 0 0.0693; top node 0.2
+
+LINE L2 with T = c(0.9), truth 0.9 (primary; read as statement: L1 c(0.9) is RESOLVING)
+  [simple] real sky read with B T -22.802 against A->B skies: p_N 0.1680, p_L 0.0000
+  [simple] real sky read with A T -20.670 against B->A skies: p_N 0.0400, p_L 0.0000
+  [simple] L2 c(0.9): UNDECIDED [statement]
+  [BE] real sky read with B T -15.121 against A->B skies: p_N 0.1860, p_L 0.0000
+  [BE] real sky read with A T -14.162 against B->A skies: p_N 0.0580, p_L 0.0000
+  [BE] L2 c(0.9): LIKE NEWTON [statement]
+
+LINE L2 with T = c(0.8), truth 0.8 (second; read as statement: L1 c(0.8) is RESOLVING)
+  [simple] real sky read with B T -18.245 against A->B skies: p_N 0.2180, p_L 0.0000
+  [simple] real sky read with A T -16.588 against B->A skies: p_N 0.0700, p_L 0.0000
+  [simple] L2 c(0.8): LIKE NEWTON [statement]
+  [BE] real sky read with B T -12.514 against A->B skies: p_N 0.3000, p_L 0.0000
+  [BE] real sky read with A T -10.812 against B->A skies: p_N 0.0760, p_L 0.0000
+  [BE] L2 c(0.8): LIKE NEWTON [statement]
+
+LINE L2 with T = c(0.5), truth 0.5 (description; read as description: L1 c(0.5) is BETWEEN)
+  [simple] real sky read with B T -5.692 against A->B skies: p_N 0.2600, p_L 0.0000
+  [simple] real sky read with A T -2.762 against B->A skies: p_N 0.0680, p_L 0.0220
+  [simple] L2 c(0.5): UNDECIDED [description]
+  [BE] real sky read with B T -3.992 against A->B skies: p_N 0.3620, p_L 0.0060
+  [BE] real sky read with A T -2.758 against B->A skies: p_N 0.1420, p_L 0.0160
+  [BE] L2 c(0.5): UNDECIDED [description]
+
+checks: 102 of 102 PASS
+run time 357 s
+Moves no credence.

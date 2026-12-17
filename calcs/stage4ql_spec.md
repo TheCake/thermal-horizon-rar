@@ -126,3 +126,64 @@ pairs remains the one that can move the signed numbers.
 L1 at 0.9 RESOLVING: 0.95. L2, occupation law: LIKE NEWTON 0.55, UNDECIDED 0.30, LIKE NEITHER
 0.10, LIKE THE LAW 0.05. L2, simple law: LIKE NEWTON 0.45, UNDECIDED 0.40, LIKE NEITHER 0.10,
 LIKE THE LAW 0.05.
+
+## Addition, 2026-12-17 05:05 UTC: the outcome of the read
+
+Times. Lines committed in 24482aa at 04:55:54 UTC, the reader in 3bc17ab at 04:55:56 UTC; the read
+started at 04:55:59 UTC, data/stage4ql_read.txt written at 05:01:55 UTC (102 of 102 checks PASS).
+The eight runs: 01:01:56 to 03:59:48 UTC, every W0, I0 and D0 check PASS (data/stage4ql.log).
+
+L1: RESOLVING at 0.9 and 0.8, BETWEEN at 0.5 (median T, truth 0 and the truth; o; own reads beside).
+     law     direction  node   T, truth 0   T, truth   o      | own: truth 0   truth    o
+     simple  A->B       0.9    -29.97       +17.01     0.000  |      -32.85    +18.40   0.000
+     simple  B->A       0.9    -33.20       +15.45     0.000  |      -34.15    +17.72   0.000
+     occup.  A->B       0.9    -20.61       +15.09     0.000  |      -23.67    +15.83   0.000
+     occup.  B->A       0.9    -24.26       +13.89     0.000  |      -24.17    +16.29   0.000
+     simple  A->B       0.8    -23.35       +18.36     0.000  |      -26.76    +19.29   0.000
+     simple  B->A       0.8    -26.92       +13.60     0.000  |      -27.12    +16.24   0.000
+     occup.  A->B       0.8    -15.56       +12.47     0.008  |      -18.67    +13.91   0.002
+     occup.  B->A       0.8    -18.92       +10.82     0.000  |      -18.57    +13.28   0.000
+     simple  A->B       0.5     -8.24        +6.18     0.090  |       -9.99     +7.77   0.050
+     simple  B->A       0.5     -9.29        +5.85     0.060  |      -10.27     +8.02   0.030
+     occup.  A->B       0.5     -5.36        +5.09     0.170  |       -7.29     +5.82   0.084
+     occup.  B->A       0.5     -6.71        +4.56     0.106  |       -7.69     +6.25   0.058
+
+L2, the real sky. Real sky read with B against skies A->B | read with A against skies B->A.
+     law     node   T        p_N     p_L    |  T        p_N     p_L     word
+     simple  0.9    -22.80   0.168   0.000  |  -20.67   0.040   0.000   UNDECIDED (statement)
+     occup.  0.9    -15.12   0.186   0.000  |  -14.16   0.058   0.000   LIKE NEWTON (statement)
+     simple  0.8    -18.25   0.218   0.000  |  -16.59   0.070   0.000   LIKE NEWTON (statement)
+     occup.  0.8    -12.51   0.300   0.000  |  -10.81   0.076   0.000   LIKE NEWTON (statement)
+     simple  0.5     -5.69   0.260   0.000  |   -2.76   0.068   0.022   UNDECIDED (description)
+     occup.  0.5     -3.99   0.362   0.006  |   -2.76   0.142   0.016   UNDECIDED (description)
+The word of the stage is that of the primary reading (0.9): occupation law LIKE NEWTON, simple
+law UNDECIDED (its p_N in one direction is 0.040, below 0.05).
+
+The statement, in the words of "What each outcome means": on the EDR3 clean strata, in this
+forward model with the corrected read time and the weight 0.15, none of the 500 skies per
+direction carrying the Cadoni-Tuveri law at the node 0.9 (field form, angle-averaged) gives a
+value as low as the real sky's (p_L below 0.002 in each direction), and a Newtonian sky gives a
+value at least as high in 0.186 and 0.058 of cases (occupation law). That is a point for
+Newtonian gravity between two stars, where dark matter does not act, on a sample that is not blind.
+
+Conditions.
+- Not blind: the lines were fixed after stage 4QK had printed the real sky's curve and after the
+  trials had shown where synthetic skies fall (addition of 04:55 UTC).
+- The eccentricity weight is held at 0.15; stage 4QM measures it again on corrected tables.
+- Field formulation, angle-averaged, at the tables' a0 and external field (the prediction, 0.84 to
+  0.93, is read at the nodes 0.8 and 0.9); a trajectory formulation of the law is not tested.
+- Amplitudes of 0.5 and below are not resolved by this test (at 0.5: p_N 0.260 and 0.068, p_L
+  0.000 and 0.022, simple; p_N 0.362 and 0.142, p_L 0.006 and 0.016, occupation).
+- In one direction (read with A) the real sky is also uncommon for a Newtonian sky: p_N 0.058
+  (occupation) and 0.040 (simple) at 0.9.
+
+Description. The real sky with all six corrected populations: simple, share on zero 0.202,
+largest posterior on 0.1, E 4.51, D0 0.83 (on 0.1); occupation, 0.187, on 0.2, E 3.47, D0 0.55
+(on 0.2). Synthetic skies: under truth 0 the largest posterior sits on 0 in 0.46 / 0.61 (simple)
+and 0.44 / 0.54 (occupation) of skies; under truth 0.9 on 0.8 or 0.9 in 0.54 / 0.46 and 0.48 / 0.42.
+
+My statements. L1 at 0.9 RESOLVING 0.95: yes. Occupation law LIKE NEWTON 0.55: came. Simple law
+LIKE NEWTON 0.45: no; UNDECIDED 0.40: came.
+
+No paper is edited by this addition. No credence moves: the signed map moves by its registered
+tests on unread pairs.
