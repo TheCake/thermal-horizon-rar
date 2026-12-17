@@ -112,7 +112,7 @@ DEV_IDS_SHA = ('1d06e423bdb6e121e442bb53fd36d18db19c8cb8f5579b71bbdce46a9af97a'
                'c5')                              # PREREG-DR4-T3T4.md Sec. 1
 DEV_CP = 'data/dr4_t3_pull/t3cp.csv'              # Test 3 counterparts (ids)
 NROW = 3000
-NROW_AS = 500     # parts of ADQL_AS1 (joined statement at 3,000 and 500 rows: aborted at the 60 s limit, 2026-12-17)
+NROW_AS = 20      # parts of ADQL_AS1 (aborted at the 60 s limit at 3,000 and 500 rows, 2026-12-17)
 EP_EDR3 = 2016.0
 EP_DR4 = B.REF_EPOCH
 R_CONE = B.R_MATCH_MAS + 0.01                     # Test 3's tolerance
