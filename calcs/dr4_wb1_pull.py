@@ -112,7 +112,7 @@ DEV_IDS_SHA = ('1d06e423bdb6e121e442bb53fd36d18db19c8cb8f5579b71bbdce46a9af97a'
                'c5')                              # PREREG-DR4-T3T4.md Sec. 1
 DEV_CP = 'data/dr4_t3_pull/t3cp.csv'              # Test 3 counterparts (ids)
 NROW = 3000
-NROW_AS = 500     # parts of ADQL_AS (3,000 rows: aborted at the 60 s limit, 2026-12-17)
+NROW_AS = 500     # parts of ADQL_AS1 (joined statement at 3,000 and 500 rows: aborted at the 60 s limit, 2026-12-17)
 EP_EDR3 = 2016.0
 EP_DR4 = B.REF_EPOCH
 R_CONE = B.R_MATCH_MAS + 0.01                     # Test 3's tolerance
@@ -133,23 +133,38 @@ A_COLS = ('pair', 'star', 'edr3_source_id', 'source_id', 'ref_epoch',
 B_COLS = ('star', 'source_id', 'pmra', 'pmdec', 'parallax',
           'radial_velocity', 'radial_velocity_error')
 
-ADQL_AS = f"""SELECT u.pair, u.star, u.source_id AS edr3_source_id, a.source_id,
+# The server-side match in two statements (correction after attempts 1 and
+# 2 of 2026-12-17: the single joined statement was aborted at the anonymous
+# 60 s limit with 3,000 and with 500 rows, as Test 3's joined pull A was;
+# Test 3 split it the same way, calcs/dr4_t3_build.py L91-122). The rule is
+# unchanged: statement 1 is the cone around the propagated EDR3 position
+# (no WHERE on astro_pipeline, as Test 3's ADQL_A1: with it the job is
+# cancelled; rows with astro_pipeline other than 3 are dropped here and
+# counted); statement 2 keeps, for the AGIS rows of statement 1, those whose
+# identifier is in gaiadr4.gaia_source and whose G passes the window against
+# the EDR3 G, inside the archive, and returns their G and astrometry_origin.
+ADQL_AS1 = f"""SELECT u.pair, u.star, u.source_id AS edr3_source_id, a.source_id,
   a.ref_epoch, a.astro_pipeline, a.astrometric_params, a.quality_flag,
   a.pmra_error, a.pmdec_error, a.pmra_pmdec_corr, a.ruwe,
   a.astrometric_gof_al, a.visibility_periods_used,
-  a.unreliable_astrometry, a.blended,
-  s.phot_g_mean_mag, s.astrometry_origin
+  a.unreliable_astrometry, a.blended
 FROM TAP_UPLOAD.wb1up AS u
 JOIN gaiadr3.gaia_source AS e ON e.source_id = u.source_id
 JOIN {B.T_AGIS} AS a
   ON 1 = CONTAINS(IVO_EPOCH_PROP_POS(e.ra, e.dec, e.parallax, e.pmra, e.pmdec,
                                      0, {EP_EDR3}, {EP_DR4}),
-                  CIRCLE('ICRS', a.ra, a.dec, {R_CONE}/3600000.0))
-JOIN {B.T_SRC} AS s ON s.source_id = a.source_id
-WHERE a.astro_pipeline = 3
-  AND (s.phot_g_mean_mag IS NULL
+                  CIRCLE('ICRS', a.ra, a.dec, {R_CONE}/3600000.0))"""
+ADQL_AS2 = f"""SELECT u.star, s.source_id, s.phot_g_mean_mag, s.astrometry_origin
+FROM TAP_UPLOAD.wb1cand AS u
+JOIN gaiadr3.gaia_source AS e ON e.source_id = u.edr3_source_id
+JOIN {B.T_SRC} AS s ON s.source_id = u.source_id
+WHERE (s.phot_g_mean_mag IS NULL
        OR (s.phot_g_mean_mag - e.phot_g_mean_mag >= {B.DG_LO}
            AND s.phot_g_mean_mag - e.phot_g_mean_mag <= {B.DG_HI}))"""
+ADQL_AS = ADQL_AS1 + '\n\n' + ADQL_AS2          # the text whose SHA-256 is named
+A1_COLS = tuple(c for c in A_COLS if c not in ('phot_g_mean_mag',
+                                                'astrometry_origin'))
+A2_COLS = ('star', 'source_id', 'phot_g_mean_mag', 'astrometry_origin')
 
 ADQL_BW = f"""SELECT u.star, a.source_id, a.pmra, a.pmdec, a.parallax,
   s.radial_velocity, s.radial_velocity_error
@@ -404,7 +419,7 @@ def run_parts(net, jobs, d, name, query, table, cols, keep_files=True):
     """the upload cut into NROW rows per job (NROW_AS for ADQL_AS);
     results stacked in upload order, column names in lower case; None
     (with a message) if a part did not complete"""
-    nrow = NROW_AS if query == ADQL_AS else NROW
+    nrow = NROW_AS if query == ADQL_AS1 else NROW
     from astropy.table import Table, vstack
     n = len(next(iter(cols.values())))
     pdir = os.path.join(d, 'parts')
@@ -440,6 +455,74 @@ def take_cols(t, want, what):
 def write_table(t, path):
     t.write(path, format='votable')
     return sha_file(path)
+
+
+def merge_AS(t1, t2):
+    """statement 1 rows (cone) and statement 2 rows (gaia_source and the G
+    window) -> the rows of A_COLS; returns (table, rows dropped for
+    astro_pipeline other than 3)"""
+    from astropy.table import MaskedColumn
+    p3 = np.ma.filled(np.ma.asarray(t1['astro_pipeline']) == 3, False)
+    n_other = int(np.sum(~p3))
+    t1 = t1[p3]
+    k1 = list(zip(np.asarray(t1['star'], dtype=np.int64).tolist(),
+                  np.asarray(t1['source_id'], dtype=np.int64).tolist()))
+    k2 = list(zip(np.asarray(t2['star'], dtype=np.int64).tolist(),
+                  np.asarray(t2['source_id'], dtype=np.int64).tolist()))
+    need(len(set(k2)) == len(k2), "statement 2: a row returned twice")
+    s1 = set(k1)
+    need(all(k in s1 for k in k2), "statement 2: a row not asked for")
+    pos = {k: i for i, k in enumerate(k2)}
+    keep = np.array([k in pos for k in k1], dtype=bool)
+    idx = np.array([pos[k] for k, m in zip(k1, keep) if m], dtype=np.int64)
+    t = t1[keep]
+    for c in ('phot_g_mean_mag', 'astrometry_origin'):
+        col = np.ma.asarray(t2[c])
+        t[c] = MaskedColumn(np.asarray(col.data)[idx],
+                            mask=np.ma.getmaskarray(col)[idx])
+    return t[list(A_COLS)], n_other
+
+
+def server_rows(net, jobs, d, name, up):
+    """the server-side match: statement 1 on the upload, statement 2 on
+    the AGIS rows it returned; None if a part did not complete"""
+    t1 = run_parts(net, jobs, d, name + '1', ADQL_AS1, 'wb1up', up)
+    if t1 is None:
+        return None
+    t1 = take_cols(t1, A1_COLS, 'server-side statement 1')
+    p3 = np.ma.filled(np.ma.asarray(t1['astro_pipeline']) == 3, False)
+    need(p3.any(), "server-side statement 1: no AGIS row")
+    cand = dict(star=np.asarray(t1['star'], dtype=np.int64)[p3],
+                edr3_source_id=np.asarray(t1['edr3_source_id'],
+                                          dtype=np.int64)[p3],
+                source_id=np.asarray(t1['source_id'], dtype=np.int64)[p3])
+    t2 = run_parts(net, jobs, d, name + '2', ADQL_AS2, 'wb1cand', cand)
+    if t2 is None:
+        return None
+    t2 = take_cols(t2, A2_COLS, 'server-side statement 2')
+    t, n_other = merge_AS(t1, t2)
+    print(f"{name}: statement 1 rows {len(t1)}, of them astro_pipeline "
+          f"other than 3: {n_other}; statement 2 rows {len(t2)}")
+    return t
+
+
+def _merge_test():
+    from astropy.table import Table
+    t1 = Table({c: np.zeros(4, dtype=np.int64) for c in A1_COLS})
+    t1['star'] = [0, 0, 1, 2]
+    t1['source_id'] = [10, 11, 12, 13]
+    t1['astro_pipeline'] = [3, 3, 3, 1]
+    t2 = Table(dict(star=[0, 1], source_id=[11, 12], phot_g_mean_mag=[5.0, 6.0],
+                    astrometry_origin=['x', 'y']))
+    t, n_other = merge_AS(t1, t2)
+    ok = (n_other == 1 and list(t['source_id']) == [11, 12]
+          and list(t['phot_g_mean_mag']) == [5.0, 6.0]
+          and list(t.colnames) == list(A_COLS))
+    bad = Table(dict(star=[0], source_id=[99], phot_g_mean_mag=[5.0],
+                     astrometry_origin=['x']))
+    dup = Table(dict(star=[0, 0], source_id=[11, 11],
+                     phot_g_mean_mag=[5.0, 5.0], astrometry_origin=['x', 'x']))
+    return ok and _refuses(lambda: merge_AS(t1, bad))         and _refuses(lambda: merge_AS(t1, dup))
 
 
 # ------------------------------------------------------ reconciliation
@@ -870,11 +953,19 @@ def code_tests():
                     "stars of one component) and nothing written to disk",
                     calls == [2, 2] and os.listdir(td) == []
                     and len(upl['ra_t']) == 4))
-    ca = cols_of(ADQL_AS)
+    c1, c2 = cols_of(ADQL_AS1), cols_of(ADQL_AS2)
     out.append((f"server-side pull A returns no position, offset, proper "
-                f"motion, parallax or radial velocity value: its columns are "
-                f"A_COLS ({len(ca)}), none in the value list",
-                ca == list(A_COLS) and not set(ca) & set(VALUE_COLS)))
+                f"motion, parallax or radial velocity value: its two "
+                f"statements return A1_COLS ({len(c1)}) and A2_COLS "
+                f"({len(c2)}), together A_COLS, none in the value list",
+                c1 == list(A1_COLS) and c2 == list(A2_COLS)
+                and set(c1) | set(c2) == set(A_COLS)
+                and not (set(c1) | set(c2)) & set(VALUE_COLS)))
+    out.append(("server-side merge: rows with astro_pipeline other than 3 "
+                "dropped and counted; only rows that statement 2 returned "
+                "kept, with its G and astrometry_origin; a statement-2 row "
+                "absent from statement 1, or repeated, exits",
+                _merge_test()))
     cb = cols_of(ADQL_BW)
     out.append(("pulls B take proper motions and parallax from "
                 "all_source_astrometry with astro_pipeline = 3 and the radial "
@@ -934,7 +1025,8 @@ def dry(mode, tests):
           " -- a blind by procedure, not by information"))
         P("  server-side statement (upload wb1up):")
         _q(ADQL_AS)
-        P(f"  columns asked: {', '.join(cols_of(ADQL_AS))}")
+        P(f"  columns asked: statement 1 {', '.join(cols_of(ADQL_AS1))}; "
+          f"statement 2 {', '.join(cols_of(ADQL_AS2))}")
         P(f"  upload wb1up: {2*n:,} rows x pair, star, source_id (star 2p, "
           f"2p+1 = components 1, 2 of pair p in list order); "
           f"{-(-2*n//NROW_AS)} jobs of {NROW_AS} rows (server-side)")
@@ -1041,9 +1133,8 @@ def real_devtest(tests):
     cpd = {int(x['star']): int(x['source_id']) for x in r}
     up = ids_upload(ids[:, 0], ids[:, 1])
     try:
-        t = run_parts(RealNet(), JOBS, d, 'wb1devtest', ADQL_AS, 'wb1up', up)
+        t = server_rows(RealNet(), JOBS, d, 'wb1devtest', up)
         need(t is not None, "devtest: a part did not complete")
-        t = take_cols(t, A_COLS, 'devtest')
         A = {c: (np.ma.asarray(t[c]) if hasattr(t[c], 'mask')
                  else np.asarray(t[c])) for c in t.colnames}
         cp, reason, cnt = match_server(A, up)
@@ -1091,9 +1182,8 @@ def real(mode, tests, adir=None, b1dir=None):
                        [f"list: {name}", f"list_sha256: {e['sha']}",
                         f"match: {match}"])
             if match == 'server':
-                t = run_parts(net, JOBS, d, 'wb1A', ADQL_AS, 'wb1up', up)
+                t = server_rows(net, JOBS, d, 'wb1A', up)
                 need(t is not None, "A: a part did not complete")
-                t = take_cols(t, A_COLS, 'pull A')
                 A = {c: (np.ma.asarray(t[c]) if hasattr(t[c], 'mask')
                          else np.asarray(t[c])) for c in t.colnames}
                 cp, reason, cnt = match_server(A, up)
