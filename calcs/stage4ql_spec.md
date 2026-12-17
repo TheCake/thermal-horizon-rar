@@ -187,3 +187,12 @@ LIKE NEWTON 0.45: no; UNDECIDED 0.40: came.
 
 No paper is edited by this addition. No credence moves: the signed map moves by its registered
 tests on unread pairs.
+
+## Addition, 2026-12-17 07:38 UTC: the condition on the weight
+
+The outcome of this stage was stated conditional on the eccentricity weight 0.15, pending stage
+4QM. Stage 4QM (calcs/stage4qm_spec.md, outcome) read BRACKETED AT 0.15 on corrected tables: for
+the pair of populations 31 and 101, 0.10 lower by 29.0 (simple) and 27.9 (occupation), 0.20 lower
+by 10.9 and 10.4. The condition is met at the level of a three-point scan for two populations.
+The other conditions of the outcome stand unchanged: not blind; field formulation; amplitudes of
+0.5 and below not resolved.

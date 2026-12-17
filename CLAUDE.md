@@ -9,7 +9,7 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-17 05:05 UTC = 06:05 CET)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-17 07:38 UTC = 08:38 CET)
 
 - Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8),
   §9B (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions (a3d2a43, 1a235e7).
@@ -20,18 +20,18 @@ are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
   notice 28 + dated addition (bbd7334); limit still withdrawn; revised draft the author's; count 27.**
 - **MODEL DEFECT (5b2c6b0): orbits read after (8 + u) NEWTONIAN periods; STAGE 4QK corrected it
   (SMOOTH). Every amplitude read from the old tables (4QE-4QI, Paper 1's fits) is superseded.**
-- **STAGE 4QL (calcs/stage4ql_spec.md), six corrected populations, calibrated two-hypothesis read of
-  the EDR3 clean strata: the method RESOLVES Newton from the law at 0.9 (no overlap, 500 skies per
-  case); the real sky reads LIKE NEWTON for the occupation law (p_L below 0.002, p_N 0.19 / 0.06),
-  simple law UNDECIDED at 0.9, LIKE NEWTON at 0.8. NOT BLIND; weight 0.15 pending 4QM; 0.5 and
-  below not resolved; no credence moves.**
-- **STAGE 4QM (calcs/stage4qm_spec.md): weights 0.10 and 0.20 on corrected tables, eight runs
-  started 04:49 UTC, about 3 h; reader not yet written (from calcs/stage4qh_read.py); nothing read.**
-- **DR4 drafts:** private/t3_prep/dr4_prereg_draft_1217.md, dr4_inventory_1217.md,
-  dr4_amendment_draft_1217.md; three outside critiques in private/t3_prep/ext_reads_1217/. No file
-  of unread pairs yet. The author decides the open points; also credence_note_1216.md (sign/decline).
-- Prediction note PUBLIC: calcs/dr4_prediction_note.md (08a7236): amplitude 0.84 / 0.93 of the tables.
-- **IDEA-INDEX.md** (715 rows): grep before any new test; one row per verdict (calcs/index_add.py).
+- **STAGE 4QL (calcs/stage4ql_spec.md): calibrated two-hypothesis read, six corrected populations:
+  RESOLVES Newton from the law at 0.9; real sky LIKE NEWTON for the occupation law (p_L below
+  0.002, p_N 0.19 / 0.06), simple UNDECIDED at 0.9, LIKE NEWTON at 0.8. NOT BLIND; 0.5 and below
+  not resolved; no credence moves.**
+- **STAGE 4QM (calcs/stage4qm_spec.md): weight BRACKETED AT 0.15 on corrected tables (0.10 lower by
+  29 / 28, 0.20 by 11 / 10): the condition of stage 4QL on the weight is met.**
+- **DR4:** drafts private/t3_prep/dr4_prereg_draft_1217.md, dr4_inventory_1217.md,
+  dr4_amendment_draft_1217.md; critiques in ext_reads_1217/. Boost tables for a0 = c H0 / 2 pi public
+  (7f5a7c9). Candidate list of 27,007 unread pairs built (calcs/dr4_t3b_sample.py, not committed,
+  not frozen). Decision sheet private/t3_prep/dr4_decisions_1217.md awaits the author (also
+  credence_note_1216.md). Earliest read 12-23. Prediction note public (08a7236).
+- **IDEA-INDEX.md** (716 rows): grep before any new test; one row per verdict (calcs/index_add.py).
 - **THE OBJECT TABLE**: 149 disks + 93 dwarfs halved by SHA-256 of the name; **2 of 6 locked tests
   spent; never rerun object_locked.py except with `check`**.
 

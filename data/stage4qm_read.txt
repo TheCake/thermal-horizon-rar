@@ -1,0 +1,150 @@
+STAGE 4QM, the read (plan calcs/stage4qm_spec.md (commit 258004d), "What is read, and the line (fixed now)"). Script calcs/stage4qm_read.py. Machine clock 2026-12-17 07:36:01 UTC (08:36:01 Central Europe Standard Time local).
+Stored EDR3 tables only; no fit; no GPU; no DR4 file; moves no credence. No amplitude posterior of the real sky is formed or printed (the plan): only evidences.
+lnZ = logsumexp of the joint of the clean strata over every axis, the amplitude flat over its 13 nodes, minus ln n_KW (n_KW = 4); lnZ0 = the same at amplitude node 0 alone (the Newtonian model); lnZ_b = each separation bin alone (G2.lnz_bins, every nuisance and the amplitude marginalized), minus ln n_KW. Constants common to all runs are left out: only differences between weights within one law and one population (or combination) mean anything.
+Runs: w 0.10: c20j0skp10, c20j0sk101p10, c20j0bkp10, c20j0bk101p10; w 0.15: c20j0skp15, c20j0sk101p15, c20j0bkp15, c20j0bk101p15; w 0.20: c20j0skp20, c20j0sk101p20, c20j0bkp20, c20j0bk101p20.
+
+GATES
+files-c20j0skp10 PASS: simple 31 w 0.10 (tag c20j0skp10): files present
+wr-c20j0skp10 PASS: simple 31 w 0.10 (tag c20j0skp10): stored (eta, wr) of 9I and 9J (1.05, 0.1) and (1.05, 0.1); needed (1.05, 0.1)
+kw-c20j0skp10 PASS: simple 31 w 0.10 (tag c20j0skp10): wobble axis length 9I 4, 9J 4; needed 4 ([0.25, 0.35, 0.5, 0.7])
+W0-c20j0skp10 PASS: simple 31 w 0.10 (tag c20j0skp10): check W0 in data\stage4qm.log: PASS
+I0-c20j0skp10 PASS: simple 31 w 0.10 (tag c20j0skp10): check I0 in data\stage4qm.log: PASS
+files-c20j0sk101p10 PASS: simple 101 w 0.10 (tag c20j0sk101p10): files present
+wr-c20j0sk101p10 PASS: simple 101 w 0.10 (tag c20j0sk101p10): stored (eta, wr) of 9I and 9J (1.05, 0.1) and (1.05, 0.1); needed (1.05, 0.1)
+kw-c20j0sk101p10 PASS: simple 101 w 0.10 (tag c20j0sk101p10): wobble axis length 9I 4, 9J 4; needed 4 ([0.25, 0.35, 0.5, 0.7])
+W0-c20j0sk101p10 PASS: simple 101 w 0.10 (tag c20j0sk101p10): check W0 in data\stage4qm.log: PASS
+I0-c20j0sk101p10 PASS: simple 101 w 0.10 (tag c20j0sk101p10): check I0 in data\stage4qm.log: NOREF (I0 NO REFERENCE: read, by the plan)
+files-c20j0bkp10 PASS: BE 31 w 0.10 (tag c20j0bkp10): files present
+wr-c20j0bkp10 PASS: BE 31 w 0.10 (tag c20j0bkp10): stored (eta, wr) of 9I and 9J (1.05, 0.1) and (1.05, 0.1); needed (1.05, 0.1)
+kw-c20j0bkp10 PASS: BE 31 w 0.10 (tag c20j0bkp10): wobble axis length 9I 4, 9J 4; needed 4 ([0.25, 0.35, 0.5, 0.7])
+W0-c20j0bkp10 PASS: BE 31 w 0.10 (tag c20j0bkp10): check W0 in data\stage4qm.log: PASS
+I0-c20j0bkp10 PASS: BE 31 w 0.10 (tag c20j0bkp10): check I0 in data\stage4qm.log: PASS
+files-c20j0bk101p10 PASS: BE 101 w 0.10 (tag c20j0bk101p10): files present
+wr-c20j0bk101p10 PASS: BE 101 w 0.10 (tag c20j0bk101p10): stored (eta, wr) of 9I and 9J (1.05, 0.1) and (1.05, 0.1); needed (1.05, 0.1)
+kw-c20j0bk101p10 PASS: BE 101 w 0.10 (tag c20j0bk101p10): wobble axis length 9I 4, 9J 4; needed 4 ([0.25, 0.35, 0.5, 0.7])
+W0-c20j0bk101p10 PASS: BE 101 w 0.10 (tag c20j0bk101p10): check W0 in data\stage4qm.log: PASS
+I0-c20j0bk101p10 PASS: BE 101 w 0.10 (tag c20j0bk101p10): check I0 in data\stage4qm.log: NOREF (I0 NO REFERENCE: read, by the plan)
+files-c20j0skp15 PASS: simple 31 w 0.15 (tag c20j0skp15): files present
+wr-c20j0skp15 PASS: simple 31 w 0.15 (tag c20j0skp15): stored (eta, wr) of 9I and 9J (1.05, 0.15) and (1.05, 0.15); needed (1.05, 0.15)
+kw-c20j0skp15 PASS: simple 31 w 0.15 (tag c20j0skp15): wobble axis length 9I 4, 9J 4; needed 4 ([0.25, 0.35, 0.5, 0.7])
+W0-c20j0skp15 PASS: simple 31 w 0.15 (tag c20j0skp15): check W0 in data\stage4qk.log: PASS
+I0-c20j0skp15 PASS: simple 31 w 0.15 (tag c20j0skp15): check I0 in data\stage4qk.log: PASS
+files-c20j0sk101p15 PASS: simple 101 w 0.15 (tag c20j0sk101p15): files present
+wr-c20j0sk101p15 PASS: simple 101 w 0.15 (tag c20j0sk101p15): stored (eta, wr) of 9I and 9J (1.05, 0.15) and (1.05, 0.15); needed (1.05, 0.15)
+kw-c20j0sk101p15 PASS: simple 101 w 0.15 (tag c20j0sk101p15): wobble axis length 9I 4, 9J 4; needed 4 ([0.25, 0.35, 0.5, 0.7])
+W0-c20j0sk101p15 PASS: simple 101 w 0.15 (tag c20j0sk101p15): check W0 in data\stage4qk.log: PASS
+I0-c20j0sk101p15 PASS: simple 101 w 0.15 (tag c20j0sk101p15): check I0 in data\stage4qk.log: PASS
+files-c20j0bkp15 PASS: BE 31 w 0.15 (tag c20j0bkp15): files present
+wr-c20j0bkp15 PASS: BE 31 w 0.15 (tag c20j0bkp15): stored (eta, wr) of 9I and 9J (1.05, 0.15) and (1.05, 0.15); needed (1.05, 0.15)
+kw-c20j0bkp15 PASS: BE 31 w 0.15 (tag c20j0bkp15): wobble axis length 9I 4, 9J 4; needed 4 ([0.25, 0.35, 0.5, 0.7])
+W0-c20j0bkp15 PASS: BE 31 w 0.15 (tag c20j0bkp15): check W0 in data\stage4qk.log: PASS
+I0-c20j0bkp15 PASS: BE 31 w 0.15 (tag c20j0bkp15): check I0 in data\stage4qk.log: PASS
+files-c20j0bk101p15 PASS: BE 101 w 0.15 (tag c20j0bk101p15): files present
+wr-c20j0bk101p15 PASS: BE 101 w 0.15 (tag c20j0bk101p15): stored (eta, wr) of 9I and 9J (1.05, 0.15) and (1.05, 0.15); needed (1.05, 0.15)
+kw-c20j0bk101p15 PASS: BE 101 w 0.15 (tag c20j0bk101p15): wobble axis length 9I 4, 9J 4; needed 4 ([0.25, 0.35, 0.5, 0.7])
+W0-c20j0bk101p15 PASS: BE 101 w 0.15 (tag c20j0bk101p15): check W0 in data\stage4qk.log: PASS
+I0-c20j0bk101p15 PASS: BE 101 w 0.15 (tag c20j0bk101p15): check I0 in data\stage4qk.log: PASS
+files-c20j0skp20 PASS: simple 31 w 0.20 (tag c20j0skp20): files present
+wr-c20j0skp20 PASS: simple 31 w 0.20 (tag c20j0skp20): stored (eta, wr) of 9I and 9J (1.05, 0.2) and (1.05, 0.2); needed (1.05, 0.2)
+kw-c20j0skp20 PASS: simple 31 w 0.20 (tag c20j0skp20): wobble axis length 9I 4, 9J 4; needed 4 ([0.25, 0.35, 0.5, 0.7])
+W0-c20j0skp20 PASS: simple 31 w 0.20 (tag c20j0skp20): check W0 in data\stage4qm.log: PASS
+I0-c20j0skp20 PASS: simple 31 w 0.20 (tag c20j0skp20): check I0 in data\stage4qm.log: NOREF (I0 NO REFERENCE: read, by the plan)
+files-c20j0sk101p20 PASS: simple 101 w 0.20 (tag c20j0sk101p20): files present
+wr-c20j0sk101p20 PASS: simple 101 w 0.20 (tag c20j0sk101p20): stored (eta, wr) of 9I and 9J (1.05, 0.2) and (1.05, 0.2); needed (1.05, 0.2)
+kw-c20j0sk101p20 PASS: simple 101 w 0.20 (tag c20j0sk101p20): wobble axis length 9I 4, 9J 4; needed 4 ([0.25, 0.35, 0.5, 0.7])
+W0-c20j0sk101p20 PASS: simple 101 w 0.20 (tag c20j0sk101p20): check W0 in data\stage4qm.log: PASS
+I0-c20j0sk101p20 PASS: simple 101 w 0.20 (tag c20j0sk101p20): check I0 in data\stage4qm.log: NOREF (I0 NO REFERENCE: read, by the plan)
+files-c20j0bkp20 PASS: BE 31 w 0.20 (tag c20j0bkp20): files present
+wr-c20j0bkp20 PASS: BE 31 w 0.20 (tag c20j0bkp20): stored (eta, wr) of 9I and 9J (1.05, 0.2) and (1.05, 0.2); needed (1.05, 0.2)
+kw-c20j0bkp20 PASS: BE 31 w 0.20 (tag c20j0bkp20): wobble axis length 9I 4, 9J 4; needed 4 ([0.25, 0.35, 0.5, 0.7])
+W0-c20j0bkp20 PASS: BE 31 w 0.20 (tag c20j0bkp20): check W0 in data\stage4qm.log: PASS
+I0-c20j0bkp20 PASS: BE 31 w 0.20 (tag c20j0bkp20): check I0 in data\stage4qm.log: NOREF (I0 NO REFERENCE: read, by the plan)
+files-c20j0bk101p20 PASS: BE 101 w 0.20 (tag c20j0bk101p20): files present
+wr-c20j0bk101p20 PASS: BE 101 w 0.20 (tag c20j0bk101p20): stored (eta, wr) of 9I and 9J (1.05, 0.2) and (1.05, 0.2); needed (1.05, 0.2)
+kw-c20j0bk101p20 PASS: BE 101 w 0.20 (tag c20j0bk101p20): wobble axis length 9I 4, 9J 4; needed 4 ([0.25, 0.35, 0.5, 0.7])
+W0-c20j0bk101p20 PASS: BE 101 w 0.20 (tag c20j0bk101p20): check W0 in data\stage4qm.log: PASS
+I0-c20j0bk101p20 PASS: BE 101 w 0.20 (tag c20j0bk101p20): check I0 in data\stage4qm.log: NOREF (I0 NO REFERENCE: read, by the plan)
+
+pairs 14071 (corrected velocities, T3_ROT=1)
+
+SB-simple-31-w0.10 PASS: simple-31-w0.10: the per-bin tables sum over the bins to the full table: largest |difference| 9.09e-12 (bar 1e-09)
+SB-simple-101-w0.10 PASS: simple-101-w0.10: the per-bin tables sum over the bins to the full table: largest |difference| 1.09e-11 (bar 1e-09)
+SB-simple-pair-w0.10 PASS: simple-pair-w0.10: the per-bin tables sum over the bins to the full table: largest |difference| 9.09e-12 (bar 1e-09)
+  simple w 0.10 read (4 s); pair {31, 101}: (row, stratum, bin) entries 958464, skipped in some but not all 0, in all 0
+SB-simple-31-w0.15 PASS: simple-31-w0.15: the per-bin tables sum over the bins to the full table: largest |difference| 1.09e-11 (bar 1e-09)
+SB-simple-101-w0.15 PASS: simple-101-w0.15: the per-bin tables sum over the bins to the full table: largest |difference| 9.09e-12 (bar 1e-09)
+SB-simple-pair-w0.15 PASS: simple-pair-w0.15: the per-bin tables sum over the bins to the full table: largest |difference| 9.09e-12 (bar 1e-09)
+  simple w 0.15 read (4 s); pair {31, 101}: (row, stratum, bin) entries 958464, skipped in some but not all 0, in all 0
+SB-simple-31-w0.20 PASS: simple-31-w0.20: the per-bin tables sum over the bins to the full table: largest |difference| 1.09e-11 (bar 1e-09)
+SB-simple-101-w0.20 PASS: simple-101-w0.20: the per-bin tables sum over the bins to the full table: largest |difference| 9.09e-12 (bar 1e-09)
+SB-simple-pair-w0.20 PASS: simple-pair-w0.20: the per-bin tables sum over the bins to the full table: largest |difference| 9.09e-12 (bar 1e-09)
+  simple w 0.20 read (4 s); pair {31, 101}: (row, stratum, bin) entries 958464, skipped in some but not all 0, in all 0
+SB-BE-31-w0.10 PASS: BE-31-w0.10: the per-bin tables sum over the bins to the full table: largest |difference| 9.09e-12 (bar 1e-09)
+SB-BE-101-w0.10 PASS: BE-101-w0.10: the per-bin tables sum over the bins to the full table: largest |difference| 9.09e-12 (bar 1e-09)
+SB-BE-pair-w0.10 PASS: BE-pair-w0.10: the per-bin tables sum over the bins to the full table: largest |difference| 9.09e-12 (bar 1e-09)
+  BE w 0.10 read (4 s); pair {31, 101}: (row, stratum, bin) entries 958464, skipped in some but not all 0, in all 0
+SB-BE-31-w0.15 PASS: BE-31-w0.15: the per-bin tables sum over the bins to the full table: largest |difference| 9.09e-12 (bar 1e-09)
+SB-BE-101-w0.15 PASS: BE-101-w0.15: the per-bin tables sum over the bins to the full table: largest |difference| 1.09e-11 (bar 1e-09)
+SB-BE-pair-w0.15 PASS: BE-pair-w0.15: the per-bin tables sum over the bins to the full table: largest |difference| 9.09e-12 (bar 1e-09)
+  BE w 0.15 read (4 s); pair {31, 101}: (row, stratum, bin) entries 958464, skipped in some but not all 0, in all 0
+SB-BE-31-w0.20 PASS: BE-31-w0.20: the per-bin tables sum over the bins to the full table: largest |difference| 9.09e-12 (bar 1e-09)
+SB-BE-101-w0.20 PASS: BE-101-w0.20: the per-bin tables sum over the bins to the full table: largest |difference| 1.09e-11 (bar 1e-09)
+SB-BE-pair-w0.20 PASS: BE-pair-w0.20: the per-bin tables sum over the bins to the full table: largest |difference| 1.09e-11 (bar 1e-09)
+  BE w 0.20 read (4 s); pair {31, 101}: (row, stratum, bin) entries 958464, skipped in some but not all 0, in all 0
+
+THE LINE (plan): per law, lnZ of the combination of populations 31 and 101 (cell by cell) at each weight
+  [simple] w 0.10: lnZ -41776.28198 (-29.03514); w 0.15: lnZ -41747.24685 (+0.00000); w 0.20: lnZ -41758.10397 (-10.85712)
+    highest: w 0.15; 0.15 minus 0.10 +29.03514, 0.15 minus 0.20 +10.85712
+  [BE] w 0.10: lnZ -41776.04562 (-27.92955); w 0.15: lnZ -41748.11607 (+0.00000); w 0.20: lnZ -41758.53802 (-10.42195)
+    highest: w 0.15; 0.15 minus 0.10 +27.92955, 0.15 minus 0.20 +10.42195
+THE LINE: BRACKETED AT 0.15
+
+PRINTED WITHOUT A LINE
+  (a) lnZ per population and combination, relative to w 0.15; the Newtonian model alone (lnZ0, amplitude node 0) beside it
+    [simple] population 31: lnZ w 0.10 -41775.69800 (-27.65752); w 0.15 -41748.04048 (+0.00000); w 0.20 -41760.85069 (-12.81021) | lnZ0 w 0.10 -41778.70942 (-26.65076); w 0.15 -41752.05867 (+0.00000); w 0.20 -41762.89048 (-10.83181)
+    [simple] population 101: lnZ w 0.10 -41780.50333 (-30.10809); w 0.15 -41750.39524 (+0.00000); w 0.20 -41758.89295 (-8.49771) | lnZ0 w 0.10 -41782.38658 (-30.22867); w 0.15 -41752.15791 (+0.00000); w 0.20 -41759.44360 (-7.28568)
+    [simple] pair {31, 101}: lnZ w 0.10 -41776.28198 (-29.03514); w 0.15 -41747.24685 (+0.00000); w 0.20 -41758.10397 (-10.85712) | lnZ0 w 0.10 -41778.46208 (-28.68791); w 0.15 -41749.77416 (+0.00000); w 0.20 -41759.12699 (-9.35283)
+    [simple] stage 4QH on the OLD tables (population 31, wobble nodes 0.7/1/1.4, data/stage4qh_read.txt line W1): 0.10 lower than 0.15 by 27.79160, 0.20 lower by 9.31497
+    [BE] population 31: lnZ w 0.10 -41775.00009 (-26.96919); w 0.15 -41748.03090 (+0.00000); w 0.20 -41761.06193 (-13.03102) | lnZ0 w 0.10 -41778.70942 (-26.65076); w 0.15 -41752.05867 (+0.00000); w 0.20 -41762.89048 (-10.83181)
+    [BE] population 101: lnZ w 0.10 -41780.38103 (-29.62549); w 0.15 -41750.75554 (+0.00000); w 0.20 -41759.22960 (-8.47406) | lnZ0 w 0.10 -41782.38658 (-30.22867); w 0.15 -41752.15791 (+0.00000); w 0.20 -41759.44360 (-7.28568)
+    [BE] pair {31, 101}: lnZ w 0.10 -41776.04562 (-27.92955); w 0.15 -41748.11607 (+0.00000); w 0.20 -41758.53802 (-10.42195) | lnZ0 w 0.10 -41778.46208 (-28.68791); w 0.15 -41749.77416 (+0.00000); w 0.20 -41759.12699 (-9.35283)
+    [BE] stage 4QH on the OLD tables (population 31, wobble nodes 0.7/1/1.4, data/stage4qh_read.txt line W1): 0.10 lower than 0.15 by 28.86422, 0.20 lower by 9.89332
+
+  (b) per separation bin: lnZ_b relative to w 0.15 (the preferred weight of the bin in brackets)
+    [simple] population 31
+       0.2-2 kAU: w 0.10 -18.84664; w 0.15 +0.00000; w 0.20 -4.16695  (largest at 0.15; lnZ_b at 0.15 -28426.16192)
+         2-6 kAU: w 0.10 -7.49924; w 0.15 +0.00000; w 0.20 +0.67258  (largest at 0.20; lnZ_b at 0.15 -8612.56054)
+        6-20 kAU: w 0.10 -0.04862; w 0.15 +0.00000; w 0.20 -1.54757  (largest at 0.15; lnZ_b at 0.15 -4000.65550)
+       20-50 kAU: w 0.10 +0.52284; w 0.15 +0.00000; w 0.20 -0.98535  (largest at 0.10; lnZ_b at 0.15 -672.87882)
+    [simple] population 101
+       0.2-2 kAU: w 0.10 -21.19054; w 0.15 +0.00000; w 0.20 -2.13380  (largest at 0.15; lnZ_b at 0.15 -28428.88279)
+         2-6 kAU: w 0.10 -8.29641; w 0.15 +0.00000; w 0.20 +0.38976  (largest at 0.20; lnZ_b at 0.15 -8611.79318)
+        6-20 kAU: w 0.10 -0.06363; w 0.15 +0.00000; w 0.20 -1.39060  (largest at 0.15; lnZ_b at 0.15 -4000.57544)
+       20-50 kAU: w 0.10 +0.90045; w 0.15 +0.00000; w 0.20 -1.18406  (largest at 0.10; lnZ_b at 0.15 -672.38375)
+    [simple] pair {31, 101}
+       0.2-2 kAU: w 0.10 -20.09151; w 0.15 +0.00000; w 0.20 -3.11977  (largest at 0.15; lnZ_b at 0.15 -28427.24379)
+         2-6 kAU: w 0.10 -8.05898; w 0.15 +0.00000; w 0.20 +0.66868  (largest at 0.20; lnZ_b at 0.15 -8611.89178)
+        6-20 kAU: w 0.10 -0.11983; w 0.15 +0.00000; w 0.20 -1.47662  (largest at 0.15; lnZ_b at 0.15 -4000.37547)
+       20-50 kAU: w 0.10 +0.70135; w 0.15 +0.00000; w 0.20 -1.06239  (largest at 0.10; lnZ_b at 0.15 -672.56726)
+    [BE] population 31
+       0.2-2 kAU: w 0.10 -18.90488; w 0.15 +0.00000; w 0.20 -4.18471  (largest at 0.15; lnZ_b at 0.15 -28426.29683)
+         2-6 kAU: w 0.10 -7.53875; w 0.15 +0.00000; w 0.20 +0.77307  (largest at 0.20; lnZ_b at 0.15 -8612.61976)
+        6-20 kAU: w 0.10 -0.34704; w 0.15 +0.00000; w 0.20 -1.67111  (largest at 0.15; lnZ_b at 0.15 -4000.32751)
+       20-50 kAU: w 0.10 +0.56257; w 0.15 +0.00000; w 0.20 -1.00285  (largest at 0.10; lnZ_b at 0.15 -672.91853)
+    [BE] population 101
+       0.2-2 kAU: w 0.10 -20.97950; w 0.15 +0.00000; w 0.20 -1.85566  (largest at 0.15; lnZ_b at 0.15 -28428.84656)
+         2-6 kAU: w 0.10 -8.13140; w 0.15 +0.00000; w 0.20 +0.42187  (largest at 0.20; lnZ_b at 0.15 -8611.41421)
+        6-20 kAU: w 0.10 -0.04368; w 0.15 +0.00000; w 0.20 -1.56109  (largest at 0.15; lnZ_b at 0.15 -4000.46801)
+       20-50 kAU: w 0.10 +0.88757; w 0.15 +0.00000; w 0.20 -1.14546  (largest at 0.10; lnZ_b at 0.15 -672.54500)
+    [BE] pair {31, 101}
+       0.2-2 kAU: w 0.10 -20.02197; w 0.15 +0.00000; w 0.20 -2.98628  (largest at 0.15; lnZ_b at 0.15 -28427.22483)
+         2-6 kAU: w 0.10 -7.97192; w 0.15 +0.00000; w 0.20 +0.65306  (largest at 0.20; lnZ_b at 0.15 -8611.69993)
+        6-20 kAU: w 0.10 -0.16311; w 0.15 +0.00000; w 0.20 -1.60996  (largest at 0.15; lnZ_b at 0.15 -4000.31537)
+       20-50 kAU: w 0.10 +0.72324; w 0.15 +0.00000; w 0.20 -1.05711  (largest at 0.10; lnZ_b at 0.15 -672.66283)
+
+THE PLAN'S STATEMENTS (calcs/stage4qm_spec.md, "My statements, before the runs"):
+  "BRACKETED AT 0.15: 0.75. LOWER 0.10, HIGHER 0.10, MIXED 0.05": came out BRACKETED AT 0.15
+  "The evidence differences between the weights within 30 per cent of those of stage 4QH: 0.60" (read here on population 31, as stage 4QH; all four within): no (simple: 0.10 lower by 27.65752 (4QH 27.79160, off by 0.5 per cent), 0.20 lower by 12.81021 (4QH 9.31497, off by 37.5 per cent); BE: 0.10 lower by 26.96919 (4QH 28.86422, off by 6.6 per cent), 0.20 lower by 13.03102 (4QH 9.89332, off by 31.7 per cent))
+
+run time 38 s
+checks: 78 of 78 PASS

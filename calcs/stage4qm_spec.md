@@ -60,3 +60,33 @@ becomes a fitted axis in every read.
 
 BRACKETED AT 0.15: 0.75. LOWER 0.10, HIGHER 0.10, MIXED 0.05. The evidence differences between
 the weights within 30 per cent of those of stage 4QH: 0.60.
+
+## Addition, 2026-12-17 07:38 UTC: the outcome
+
+Times. Plan committed in 258004d at 04:49:02 UTC; the eight runs 04:49:05 to 07:35:22 UTC; the
+reader committed in 743e8e6 at 05:13:39 UTC; the read run at 07:36:01 UTC (data/stage4qm_read.txt,
+written 07:36:39 UTC), 78 of 78 checks PASS. W0 PASS in all eight runs. I0, amplitude 0 bit for
+bit: PASS for population 31 at 0.10 in both laws (c20j0skp10, c20j0bkp10); the other six runs
+have no uncorrected reference ("I0 NO REFERENCE" in data/stage4qm.log) and are read, by the plan.
+
+THE LINE: BRACKETED AT 0.15.
+Evidence at 0.10 and 0.20 relative to 0.15 (lnZ, amplitude marginalized) | Newtonian model alone:
+     law     set     0.10      0.20     | Newton 0.10   0.20
+     simple  31     -27.66    -12.81    |   -26.65    -10.83
+     simple  101    -30.11     -8.50    |   -30.23     -7.29
+     simple  pair   -29.04    -10.86    |   -28.69     -9.35
+     occup.  31     -26.97    -13.03    |   -26.65    -10.83
+     occup.  101    -29.63     -8.47    |   -30.23     -7.29
+     occup.  pair   -27.93    -10.42    |   -28.69     -9.35
+Stage 4QH on the old tables (population 31): 0.10 lower by 27.8 and 28.9, 0.20 lower by 9.3 and
+9.9 (simple, occupation).
+Per separation bin (pair): 0.2-2 kAU prefers 0.15 (0.10 lower by 20.1 / 20.0, 0.20 by 3.1 / 3.0);
+2-6 kAU leans to 0.20 (+0.67 / +0.65), 6-20 kAU to 0.15, 20-50 kAU to 0.10 (+0.70 / +0.72).
+
+My statements. BRACKETED AT 0.15, 0.75: came. Differences within 30 per cent of stage 4QH, 0.60:
+no (population 31: at 0.10 off by 0.5 and 6.6 per cent, at 0.20 by 37.5 and 31.7 per cent).
+
+What it means, by the plan: the calibration at 0.15 of stage 4QL stands as planned, and a DR4
+test takes the three weights 0.10, 0.15 and 0.20 as its grid.
+
+No paper is edited. No credence moves.
