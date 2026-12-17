@@ -161,3 +161,54 @@ Not included (the plan's list): the fine companion grid (only corners at a close
 EDR3; the noise grid ends at 6.0.
 
 Forecast on mock skies; no data read; moves no credence.
+
+## Addition, 2026-12-17 11:21 UTC: the forecast repeated on a wider candidate list (plan of the runs and of the read)
+
+Committed alone and pushed before the first run. Mock skies only; no DR4 table and no velocity of
+a candidate pair is read; moves no credence.
+
+### Why
+
+The forecast above: the test resolves and its limit letter is reached, but the detection letter
+at the signed grade of 25 units is reached in 0.23 to 0.49 of the skies that carry the law, so
+that under the signed rules the test could lower the number and could not raise it. Two ways
+out are being weighed, and both are the author's to decide: a wider sample, and a second,
+smaller tier stated in the statistic of this test (the word LIKE THE LAW with T of at least 10,
+the mirror of the limit letter), which three outside readers proposed independently. This
+addition supplies the numbers for both.
+
+### The wider list
+
+data/dr4_t3b_sample_candidates_v4.csv (calcs/dr4_t3b_sample_v4.py): the cuts of the first list
+with the parallax limit moved from 5 to 4 mas (250 pc) and the precision cut on forecast errors
+unchanged at 0.03 km/s; 38,772 pairs, 3,999 beyond 6 thousand AU; SHA-256 of the sorted
+identifier pairs df46c118e218d09a6bccd09747f1599ba088d0be91a8a65f7baef3a1acb1eae7; every pair
+of the first list is in it; no pair or star in common with the pairs already read. The counts of
+this and six other variants are in data/dr4_t3b_sample_options.txt; relaxing the precision cut
+alone gives less. The price of this list is distance: fainter stars, whose hidden companions
+are harder to see. It is a candidate for the forecast, not the registered sample.
+
+### The runs and the read
+
+The thirty-six fits of the first forecast, unchanged in every setting, on the wider list
+(calcs/dr4_wb1.sh startv4; tags wb1g...; about two hours). The wrapper takes the list by a
+switch whose default leaves the first list's runs bit for bit as they were
+(data/dr4_wb1_checks_compare.txt). The read is the one fixed in the addition above, lines F1 and
+F2 with their words, by the same reader pointed at the new tables. Added, for both lists, as
+description and under no line of the signed rules: the share of central law skies that return
+the word LIKE THE LAW with T of at least 10, and the share of central Newtonian skies that
+return LIKE NEWTON with -T of at least 10 (the limit letter), per boost table, direction and
+noise setting. The reader's change is committed before the read.
+
+### What each outcome means
+
+The detection letter REACHED on the wider list: a sample exists on which the signed rules are
+two-sided as they stand, at the price named above. NOT REACHED: widening by distance does not
+do it, and the choice is between the smaller tier and a test that can only lower the number.
+Either way the author decides the sample and any change of the rules, and signs both.
+
+### My statements, before the runs
+
+F1 RESOLVING on the wider list, as EDR3: 0.95. The detection letter REACHED there, as EDR3, for
+both boost tables: 0.50; for the table of H0 = 73.0 alone: 0.80. The share with LIKE THE LAW and
+T of at least 10 on the first list, as EDR3, at least 0.80 everywhere: 0.75.
