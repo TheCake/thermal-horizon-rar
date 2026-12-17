@@ -9,7 +9,7 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-17 18:55 UTC = 19:55 CET)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-17 22:31 UTC = 23:31 CET)
 
 - Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8),
   §9B (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions (a3d2a43, 1a235e7).
@@ -22,15 +22,14 @@ are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
   STAGE 4QL: calibrated read, LIKE NEWTON for the occupation law at 0.9 (p_L below 0.002, p_N 0.19 /
   0.06), simple UNDECIDED at 0.9, LIKE NEWTON at 0.8; NOT BLIND; 0.5 and below not resolved.
   STAGE 4QM: weight BRACKETED AT 0.15 (0.10 lower by 29 / 28, 0.20 by 11 / 10): condition met.**
-- **DR4:** FORECAST (calcs/dr4_wb1_forecast_spec.md): the first list (27,007 pairs) reaches only the
-  limit letter; the WIDER list (38,772, to 250 pc) reaches limit and detection in all three noise
-  settings (as DR4 0.66-0.91). The author, about 18:15 UTC: "Whatever you think is good" (wider list,
-  the smaller upward letter, the test query) and asked for speed; his one-word signature is to come.
-  Test query (af269d2, 4c92077): aborted at the anonymous 60 s limit, no rows; route = local match of
-  Test 3 (c4de304, 94b5b72). Final texts v2: private/t3_prep/dr4_prereg_final2_1217.md,
-  dr4_amendment_final2_1217.md. In build: dr4_wb1_decide.py, the real-error builder, dr4_wb1_test4.py.
-  Forecast fits end about 08:30 UTC 12-18, then the fixed read (cb29a1b) and rehearsals; signature
-  12-18 evening at the earliest; real-sky read about 12-20.
+- **DR4:** FORECAST (calcs/dr4_wb1_forecast_spec.md): the first list reaches only the limit letter; the
+  WIDER list (38,772 pairs) reaches limit and detection in all three noise settings. The author chose
+  by "Whatever you think is good" (wider list, smaller upward letter) and asked for speed; his one-word
+  signature is to come. Archive test query failed at the anonymous limit: local match of Test 3 (pull
+  script final 2d4599b). Texts private/t3_prep/dr4_prereg_final2_1217.md, dr4_amendment_final2_1217.md
+  (rulings A to I). Code uncommitted, in cold reads: builder, dr4_wb1_decide.py, dr4_wb1_test4.py,
+  chain rehearsal. Next: queue ends about 09:00 UTC 12-18, fixed read (cb29a1b), rehearsals; freeze and
+  signature 12-19 (maybe 12-20). Start with private/t3_prep/wb1_freeze_checklist_1217.md.
 - **IDEA-INDEX.md** (720 rows): grep before any new test; one row per verdict (calcs/index_add.py).
 - **THE OBJECT TABLE**: 149 disks + 93 dwarfs halved by SHA-256 of the name; **2 of 6 locked tests
   spent; never rerun object_locked.py except with `check`**.
