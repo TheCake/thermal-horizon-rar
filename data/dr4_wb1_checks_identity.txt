@@ -1,0 +1,7 @@
+dr4_wb1_checks identity wb1id0n31, 2026-12-17T07:59:31Z; no DR4 file, no velocity of a candidate pair
+I1 PASS: nodes of wb1id0n31: [0.0]; 9J reference node 1.0 at index 3
+I2[0.0] PASS: per-bin model log-probabilities at node 0.0 equal those of c20j0bkp15 bit for bit (shape (4, 6, 2, 8, 4, 4, 4, 4, 20, 6))
+I3[0.0] PASS: summed table STD at node 0.0 equal
+I5 PASS: data histograms, noise grid and weight equal
+
+4 checks, 4 PASS, 0 FAIL

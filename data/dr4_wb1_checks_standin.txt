@@ -1,0 +1,5 @@
+dr4_wb1_checks standin wb1sa1n31 wb1sb1n31, 2026-12-17T08:25:13Z; no DR4 file, no velocity of a candidate pair
+T1 PASS: per-bin model log-probabilities of wb1sa1n31 and wb1sb1n31 equal bit for bit: the model tables do not depend on the data side
+T2 PASS: the data histograms and the summed tables differ (the stand-in acted)
+
+2 checks, 2 PASS, 0 FAIL

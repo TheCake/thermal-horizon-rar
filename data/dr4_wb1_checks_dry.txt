@@ -1,0 +1,16 @@
+dr4_wb1_checks dry, 2026-12-17T05:19:14Z; no DR4 file, no velocity of a candidate pair
+  dry run of 9I (stand-in a): 14 s
+  dry run of 9I (stand-in b): 13 s
+D1 PASS: candidates 27007 (27,007 listed), disjoint from Paper 1's 14071 pairs
+  candidates per separation bin [19947, 4643, 2052, 365]
+D2 PASS: the script's catalogue is the blind view: proper motions 0, radial velocities NaN, every row
+D3 PASS: the data side is the stand-in (a: 1.0, 45 deg; b: 0.5, 15 deg)
+D4 PASS: sqrt(2) sigma_O vs the list's forecast statistic: largest relative difference 6.74e-05; sqrt(2) sigma_S vs its EDR3 statistic 1.65e-05 (bar 1e-4, the list's printed digits)
+  sigma_O / sigma_S: median 0.353; sigma_O median 0.0131 km/s
+D5 PASS: strata from EDR3 ruwe (pair maximum), all finite; quartile sizes [6752, 6752, 6751, 6752]; edges [1.0478, 1.1124, 1.3392]
+D6 PASS: sigma_O pools per stratum and bin are the forecast errors of the same pairs, same order; rho nested (rho_one False); off the identity point
+D7 PASS: depth dev: 5 pool sets registered (4 strata + all), q finite for every candidate; q median 1.300e-03
+D8 PASS: stand-ins a and b: mask, separations, masses, sigma_S, ruwe, every pool (S, O), both acceptance templates and the depth stand-in equal; the data histograms differ
+D9 PASS: node list [0.0, 1.0], synthetic truth index 0 in the transformed source
+
+9 checks, 9 PASS, 0 FAIL
