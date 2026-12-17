@@ -36,6 +36,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 os.chdir(ROOT)
 sys.path.insert(0, HERE)
+# mode dump only: env WB1_OLDDIR = a directory holding older copies of
+# dr4_wb1_model.py and dr4_wb1_run.py, found before calcs/
+if os.environ.get('WB1_OLDDIR'):
+    sys.path.insert(0, os.environ['WB1_OLDDIR'])
+LIST_ENV = os.environ.get('WB1_LIST', '')
 
 L_ = []
 RES = []
@@ -87,6 +92,7 @@ DRY_ENV = dict(T3MODE='two', T3_TOBS='5.28', T3_DT='1.43', T3_RHO='nested',
 INTEGRATOR = ("exec(src.split('# ---------- validation')[0], ns)\n"
               "run = ns['run']\n")
 STOP_AT = "def lse_cells(T, axes, ncells):\n"
+EXTRA_ENV = {}
 
 
 def dry_globals(standin):
@@ -97,6 +103,9 @@ def dry_globals(standin):
             del os.environ[k]
     os.environ.update(DRY_ENV)
     os.environ['WB1_STANDIN'] = standin
+    if LIST_ENV:
+        os.environ['WB1_LIST'] = LIST_ENV
+    os.environ.update(EXTRA_ENV)
     for m in ('dr4_wb1_model', 'dr4_wb1_run', 'stage4qg_depth'):
         sys.modules.pop(m, None)
     import dr4_wb1_run as R
@@ -127,9 +136,10 @@ def mode_dry():
     qd = np.array(dqa.STATE.get('q'))
     gb = dry_globals('b')
     ok = ga['ok']
-    chk('D1', int(ok.sum()) == 27007 and not np.any(ok & st_a['ok_paper1'])
+    NL = M.CAND_N
+    chk('D1', int(ok.sum()) == NL and not np.any(ok & st_a['ok_paper1'])
         and int(st_a['ok_paper1'].sum()) == 14071,
-        f"candidates {int(ok.sum())} (27,007 listed), disjoint from Paper "
+        f"candidates {int(ok.sum())} ({NL:,} listed), disjoint from Paper "
         f"1's {int(st_a['ok_paper1'].sum())} pairs")
     nb = [int(np.sum((ga['s_d'] >= b[0]) & (ga['s_d'] < b[1])))
           for b in ga['SBINS']]
@@ -165,7 +175,7 @@ def mode_dry():
       f"sigma_O median {np.median(sig_O):.4f} km/s")
     ru = ga['ruwe']
     qn = [int(m.sum()) for m in ga['QMASKS']]
-    chk('D5', np.all(np.isfinite(ru)) and sum(qn) == 27007,
+    chk('D5', np.all(np.isfinite(ru)) and sum(qn) == NL,
         f"strata from EDR3 ruwe (pair maximum), all finite; quartile sizes "
         f"{qn}; edges {np.round(ga['qs_'], 4).tolist()}")
     S, SO = ga['STRATA'], ga['STRATA_O']
@@ -181,7 +191,7 @@ def mode_dry():
         f"same pairs, same order; rho nested (rho_one "
         f"{ga['T3']['rho_one']}); off the identity point")
     chk('D7', n_pools == 5 and qd is not None and np.all(np.isfinite(qd))
-        and qd.size == 27007,
+        and qd.size == NL,
         f"depth dev: {n_pools} pool sets registered (4 strata + all), "
         f"q finite for every candidate; q median {np.median(qd):.3e}")
     same = []
@@ -257,6 +267,75 @@ def mode_standin(ta, tb):
         'acted)')
 
 
+def _sha(a):
+    import hashlib
+    a = np.ascontiguousarray(a)
+    return hashlib.sha256(a.dtype.str.encode() + str(a.shape).encode()
+                          + a.tobytes()).hexdigest()
+
+
+def mode_dump(out):
+    """the forecast configuration of id f674w15p31 (dr4_wb1.sh), dry: every
+    array the kernel receives for population 31 at both nodes, and every
+    data-side array of the tables, as SHA-256 per name (JSON)"""
+    import json
+    EXTRA_ENV['WB1_TABLE'] = 'data/efe_boost_be_h674.npy'
+    g = dry_globals('a')
+    R = sys.modules['dr4_wb1_run']
+    src = R.build(R.S9I, False)[0]
+    H = {'source of 9I as transformed': _sha(np.frombuffer(
+        src.encode('utf-8'), dtype=np.uint8))}
+    for nm in ('ok', 's_d', 'Mtot_d', 'sig_ok', 'vt_d', 'gam_d', 'ruwe',
+               'LNY_U', 'TAB_B', 'A_FINE', 'LNPI'):
+        H[nm] = _sha(np.asarray(g[nm]))
+    for q in range(4):
+        for b in range(4):
+            for k, nm in ((1, 'PLs'), (2, 'UB'), (3, 'FB')):
+                H[f'STRATA[{q}].{nm}[{b}]'] = _sha(g['STRATA'][q][k][b])
+            H[f'STRATA_O[{q}][{b}]'] = _sha(g['STRATA_O'][q][b])
+    dq = sys.modules['stage4qg_depth']
+    for nm in ('q', 'cpsi', 'spsi', 's_d', 'sig_ok'):
+        H[f'depth.{nm}'] = _sha(dq.STATE[nm])
+    pf = g['build_pop'](31)
+    for k, v in pf.items():
+        if k == 'comp':
+            for c in (1, 2):
+                for kk, vv in v[c].items():
+                    H[f'pop.comp{c}.{kk}'] = _sha(vv)
+        elif k == 'pick':
+            for b, vv in enumerate(v):
+                H[f'pop.pick[{b}]'] = _sha(vv)
+        else:
+            H[f'pop.{k}'] = _sha(v)
+    e_f = g['e_of_x'](pf, 1.05, 0.15)
+    H['kernel e'] = _sha(e_f)
+    for al in g['A_FINE']:
+        tab_a = 1.0 + al*(g['TAB_B'] - 1.0)
+        vp = g['vp_c'](pf, e_f, tab_a)
+        uph = g['_s4qk_uph'](pf, e_f, tab_a, al, vp, 'BE', 31)
+        H[f'kernel tab a={al}'] = _sha(tab_a)
+        H[f'kernel vp a={al}'] = _sha(vp)
+        H[f'kernel uph a={al}'] = _sha(uph)
+    io.open(out, 'w', encoding='utf-8').write(json.dumps(H, indent=0))
+    P(f"  {len(H)} arrays hashed -> {out}")
+
+
+def mode_compare(fa, fb):
+    import json
+    A = json.load(io.open(fa, encoding='utf-8'))
+    B = json.load(io.open(fb, encoding='utf-8'))
+    diff = [k for k in A if A.get(k) != B.get(k)] + \
+        [k for k in B if k not in A]
+    for k in sorted(A):
+        P(f"  {'same' if A[k] == B.get(k) else 'DIFFERS'}  {k}")
+    chk('B1', not diff and len(A) == len(B),
+        f"{len(A)} arrays of the baseline forecast configuration (id "
+        f"f674w15p31: population 31, both nodes, the kernel's inputs, the "
+        f"pools, templates, strata and depth stand-in) bit for bit equal "
+        f"between the code at 07a01e8 ({fa}) and the working tree ({fb})"
+        + (f"; differ: {diff}" if diff else ''))
+
+
 def main():
     a = sys.argv[1:]
     P(f"dr4_wb1_checks {' '.join(a)}, "
@@ -268,11 +347,17 @@ def main():
         mode_dry()
     elif len(a) == 2 and a[0] == 'identity':
         mode_identity(a[1])
+    elif len(a) == 2 and a[0] == 'dump':
+        mode_dump(a[1])
+        return
+    elif len(a) == 3 and a[0] == 'compare':
+        mode_compare(a[1], a[2])
     elif len(a) == 3 and a[0] == 'standin':
         mode_standin(a[1], a[2])
     else:
         raise SystemExit(__doc__)
-    write(a[0])
+    write(a[0] + (f'_{LIST_ENV}' if LIST_ENV not in ('', 'baseline')
+                  else ''))
     if any(not c for _, c in RES):
         sys.exit(1)
 

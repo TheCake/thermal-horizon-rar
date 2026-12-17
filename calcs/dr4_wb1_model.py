@@ -46,8 +46,25 @@ assert not (CAND and DEPTH == 'own'), \
 assert not (DEPTH == 'dev' and not CAND), \
     'WB1_DEPTH=dev is the stand-in for the candidates; on the EDR3 sample use own'
 
-CAND_CSV = 'data/dr4_t3b_sample_candidates.csv'
-CAND_N = 27007
+# WB1_LIST: the candidate lists this module knows; anything else is refused.
+#   path, pair count, SHA-256 of the sorted lines 'source_id1,source_id2'
+#   each ending in a newline (as the list's own header prints it), the distance limit in pc of its
+#   selection rule (dr4_road_counts.loader_mask(far=...): 200 pc = both
+#   parallaxes above 5 mas, 250 pc = above 4 mas)
+LISTS = {
+    'baseline': dict(path='data/dr4_t3b_sample_candidates.csv', n=27007,
+                     sha='9f6b2fccf9fbb8c2d7bcbce64d6603a0a43eeb445ac41489219693b89e70057c',
+                     far=200.0),
+    'v4': dict(path='data/dr4_t3b_sample_candidates_v4.csv', n=38772,
+               sha='df46c118e218d09a6bccd09747f1599ba088d0be91a8a65f7baef3a1acb1eae7',
+               far=250.0),
+}
+LIST = os.environ.get('WB1_LIST', '') or 'baseline'
+assert LIST in LISTS, f'WB1_LIST={LIST!r}: one of {sorted(LISTS)}'
+CAND_CSV = LISTS[LIST]['path']
+CAND_N = LISTS[LIST]['n']
+CAND_SHA = LISTS[LIST]['sha']
+CAND_FAR = LISTS[LIST]['far']
 STANDIN_VAL = {'a': (1.0, 45.0), 'b': (0.5, 15.0)}
 DEV_SEED = 20261217
 PM_COLS = ('pmra1', 'pmra2', 'pmdec1', 'pmdec2', 'pm1', 'pm2')
@@ -144,6 +161,11 @@ def sample_ok(d, ok_paper1):
     import dr4_road_counts as RC
     rows, i1, i2 = read_candidates()
     assert rows.size == CAND_N, rows.size
+    import hashlib
+    srt = sorted(zip(i1.tolist(), i2.tolist()))
+    sha = hashlib.sha256(''.join(f"{a},{b}" + chr(10) for a, b in srt)
+                         .encode('ascii')).hexdigest()
+    assert sha == CAND_SHA, f'WB1: {CAND_CSV} identifier SHA-256 {sha}'
     n = len(d)
     ok = np.zeros(n, dtype=bool)
     ok[rows] = True
@@ -154,7 +176,7 @@ def sample_ok(d, ok_paper1):
         'WB1: candidate identifiers differ from the catalogue rows'
     assert not np.any(ok & ok_paper1), 'WB1: candidates overlap Paper 1'
     with np.errstate(all='ignore'):
-        noprec = RC.loader_mask(d, zero=True)
+        noprec = RC.loader_mask(d, far=CAND_FAR, zero=True)
         fac = forecast_factors(d)
         sp = RC.sigv_of(d, fac=fac)
     rule = noprec & ~ok_paper1 & (sp < RC.CUT)
@@ -250,7 +272,7 @@ def depth_setup(dq, d, ok, s_d, Mtot_d, sig_ok, sbins):
 def notes(nodes, ai_true, table):
     out = ["WB1 (calcs/dr4_wb1_run.py): "
            f"sample {SAMPLE}"
-           + (f" (data/dr4_t3b_sample_candidates.csv, {CAND_N} pairs, "
+           + (f" ({CAND_CSV}, {CAND_N} pairs, "
               "sigma_O = forecast DR4 errors, proper motions and radial "
               "velocities of every catalogue row blinded)" if CAND else "")
            + f"; amplitude nodes {nodes}; synthetic truth at node index "
