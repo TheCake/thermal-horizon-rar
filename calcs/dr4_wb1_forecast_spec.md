@@ -212,3 +212,74 @@ Either way the author decides the sample and any change of the rules, and signs 
 F1 RESOLVING on the wider list, as EDR3: 0.95. The detection letter REACHED there, as EDR3, for
 both boost tables: 0.50; for the table of H0 = 73.0 alone: 0.80. The share with LIKE THE LAW and
 T of at least 10 on the first list, as EDR3, at least 0.80 everywhere: 0.75.
+
+## Addition, 2026-12-17 12:55 UTC: the assumed noise checked against DR4 on the pairs already read, and a third noise setting (written before it is computed)
+
+Committed alone and pushed before the third setting is computed on any table. Mock skies only; no
+DR4 table and no velocity of a candidate pair is read; moves no credence.
+
+### What was checked, and what it shows
+
+calcs/dr4_wb1_noise_check.py, data/dr4_wb1_noise_check.txt (8 checks, all pass). The forecast
+above took its noise truths from the nodes the EDR3 fits prefer. The 14,070 pairs already read
+have DR4 fits (the round of the descriptive read whose noise grid ends at 23.1), and those say
+what noise DR4 actually showed. In km/s per axis, as sqrt((factor x formal error)^2 + second
+width^2), for the three cleaner strata:
+
+- DR4 on the pairs already read, at the companion fraction those fits prefer (0.10, in 12 of 12
+  table sets): 0.048, 0.047, 0.074. The formal DR4 errors there are 0.0043, 0.0042, 0.0039; the
+  second width takes 0.95 of the posterior at 0.045. The noise is a floor near 0.045 and not the
+  formal error.
+- Forecast truths "as EDR3": Newton 0.060, 0.051, 0.051; the law 0.028, 0.016, 0.016.
+- Forecast truths "pessimistic": Newton 0.114, 0.104, 0.104; the law 0.055, 0.049, 0.049.
+
+So the Newtonian truth "as EDR3" was close to what DR4 showed in the two cleanest strata (DR4
+over forecast 0.80 and 0.93; 1.46 in the third), and the law's truth "as EDR3" was 1.7 to 4.7
+times quieter than that. The law's truth of that setting is the law's own best account of the
+EDR3 sky, in which the boost stands in for the floor. In the registered test the noise will be
+fitted on the close pairs, where the law predicts almost no boost, and will therefore be the
+same under both hypotheses. For the law, the column called pessimistic (DR4 over forecast 0.87,
+0.96, 1.51) is the one near what DR4 showed, and the reach of the detection letter given above
+for "as EDR3" (0.23 to 0.49) is too favourable.
+
+Cautions, as in the header of the script: in those DR4 fits the second width had two nodes and
+sits on the upper one, so the floor may be higher; they were made with the model before the
+correction of the read time (stage 4QK) and without the axis-turn correction; the strata of the
+two samples are cut on different releases; the candidates' forecast errors are 3.04 times the
+DR4 errors of the pairs already read (they are the pairs that failed the older precision cut;
+the forecast formula itself reproduces the real DR4 errors of the pairs already read, ratio
+1.00 to 1.03), so the candidates sit lower on the factor axis, at and below its first node.
+
+### The third setting, "as DR4" (fixed before it was computed; the rule is printed in the output)
+
+Per clean stratum the noise factor is the grid node nearest in logarithm to [the factor of the
+DR4 fits of the pairs already read at companion fraction 0.20, the forecast's central fraction]
+x [their median DR4 error] / [the candidates' median forecast error]: 1.2, 1.2, 3.0 (unrounded
+1.26, 0.89, 3.28; the first two are the lowest node of the grid). Second width 0.045. The same
+noise nodes for Newton and for the law; every other nuisance of a truth as in the Newtonian
+truth "as EDR3", for both hypotheses, for the reason given above. Total noise 0.048, 0.048,
+0.060. At fraction 0.20 the DR4 fits put 0.42 of the posterior on the second width 0.045, so
+this setting is, if anything, slightly noisier than those fits at that fraction.
+
+### The read
+
+The reader of the forecast with this third setting added and nothing else changed, on the
+tables of both lists: lines F1 and F2 with their words, and the description of the tier at 10
+units, as for the two other settings. The reader's change is committed before the read. The
+read of the wider list fixed in the addition above is made first, with the reader as committed
+at 3cfc86e.
+
+### What each outcome means
+
+The limit letter NOT REACHED under "as DR4": the test as designed fires no letter under the
+noise DR4 showed, and is not registered in this form. The detection letter NOT REACHED under
+"as DR4" on both lists: the grade of 25 units is out of reach on the samples at hand, and the
+choice left to the author is between the smaller tier and a test that can only lower the number.
+REACHED on the wider list: that list makes the signed rules two-sided as they stand.
+
+### My statements, before the read
+
+Under "as DR4": F1 RESOLVING on both lists 0.90. The limit letter REACHED on both lists 0.90.
+The detection letter NOT REACHED on the first list 0.92, NOT REACHED on the wider list 0.75.
+The share of law skies with LIKE THE LAW and T of at least 10 at least 0.80 everywhere on the
+first list 0.75.
