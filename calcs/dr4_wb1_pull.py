@@ -363,6 +363,7 @@ def run_job(net, jobs, name, query, cols, table, out_path=None, d=None,
                    cols.values())))), upload_votable_sha256=sha_bytes(vb),
                submitted_utc=time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime()))
     res = None
+    t_sub = time.time()
     try:
         url, info = net.submit(query, vb, table)
         rec.update(job_url=url, job_id=info.get('jobId'),
@@ -376,6 +377,9 @@ def run_job(net, jobs, name, query, cols, table, out_path=None, d=None,
             time.sleep(poll_s)
             info = net.poll(url)
         rec['phase'] = info.get('phase')
+        rec.update(start_time=info.get('startTime'),
+                   end_time=info.get('endTime'),
+                   run_s=round(time.time() - t_sub, 1))
         if rec['phase'] == 'COMPLETED':
             res = net.fetch(url)
             rec['result_sha256'] = sha_bytes(res)
@@ -389,6 +393,8 @@ def run_job(net, jobs, name, query, cols, table, out_path=None, d=None,
         raise
     finally:
         rec['stage'] = 'end'
+        rec['end_utc'] = time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime())
+        rec.setdefault('run_s', round(time.time() - t_sub, 1))
         append_job(jobs, rec)
     return rec, res
 
@@ -1051,8 +1057,15 @@ def real_devtest(tests):
                  f"directory: {d}",
                  f"pairs with both stars in the Test 3 match: {len(pairs)}; "
                  f"same DR4 identifiers for both stars: {same}; share "
-                 f"{share:.5f}; pass mark DEVTEST_MIN {DEVTEST_MIN}",
-                 'PASS' if share >= DEVTEST_MIN else 'FAIL']
+                 f"{share:.5f}; pass mark DEVTEST_MIN {DEVTEST_MIN}"]
+        for j in (json.loads(s) for s in io.open(JOBS, encoding='utf-8')):
+            if j.get('dir') == d and j.get('stage') == 'end':
+                lines.append(f"job {j.get('name')}: id {j.get('job_id')}, "
+                             f"created {j.get('creation_time')}, archive "
+                             f"start {j.get('start_time')}, end "
+                             f"{j.get('end_time')}, run time {j.get('run_s')}"
+                             f" s, phase {j.get('phase')}")
+        lines.append('PASS' if share >= DEVTEST_MIN else 'FAIL')
         write_text(os.path.join(d, 'devtest.txt'), lines)
         write_text(DEVTEST_FILE, lines)
         print('\n'.join(lines))
