@@ -55,12 +55,22 @@ and dr3_neighbourhood (the match-table trap).
     devtest of 2026-12-17 was aborted at the anonymous 60 s limit in all
     four attempts (3,000, 500, 500 and 20 rows; data/dr4_wb1_jobs.jsonl).
   matchlocal (the route; default): Test 3's match, its pull A texts and
-    part size (ADQL_A1, ADQL_A2, 3,000 rows). EDR3 positions and proper motions
-    of the candidate stars are read into memory, positions moved one
-    component at a time, uploaded from memory and never written; the DR4
-    positions returned are used in memory and dropped before pull A is
-    written. A BLIND BY PROCEDURE, NOT BY INFORMATION: the data needed to
-    form EDR3 motions are in memory during the run.
+    part size (ADQL_A1, ADQL_A2, 3,000 rows). NOT BLIND BY INFORMATION
+    (ruling A7): during the match the catalogue's EDR3 columns ra, dec,
+    pmra, pmdec and G of both stars are in memory (the whole columns); the
+    positions moved to the DR4 epoch and the EDR3 G are uploaded; the
+    archive returns identifiers, DR4 positions, epoch, errors and quality
+    columns; the moved positions and the DR4 positions are dropped before
+    pull A is written; nothing is printed but counts. The archive keeps an
+    anonymous job's result for 24 hours at the job address the record
+    names; it is not fetched again. A logged-in user would have a limit of
+    120 minutes instead of 1 and could run the archive-side match; not used
+    (no account in this program).
+  Pull A writes the manifest of ruling A6 (kept_pairs.csv); pulls B1 and
+  B2 upload its pairs of their bins and must return every one complete
+  (both stars, the manifest's DR4 identifiers, motions not missing), else
+  they exit with a failure; a second attempt is allowed once (R6, counted
+  from the job record). B2 also needs GATE_MARK3 (ruling A2).
 
 Acceleration solutions: gaia_source holds no proper motion for sources whose
 adopted solution is not AGIS; every DR4 proper motion and parallax comes
@@ -105,6 +115,9 @@ JOBS = 'data/dr4_wb1_jobs.jsonl'
 DRY_OUT = 'data/dr4_wb1_pull_dry.txt'
 GATE_A = 'data/dr4_wb1_gate_A.txt'
 GATE_B1 = 'data/dr4_wb1_gate_B1.txt'
+GATE_MARK3 = 'data/dr4_wb1_gate_mark3.txt'  # after power mark 3 (ruling A2)
+KEPT = 'kept_pairs.csv'                     # the manifest of ruling A6
+MAX_B_ATTEMPTS = 2                          # a failed B pull: repeated once
 DEVTEST_FILE = 'data/dr4_wb1_devtest.txt'
 DEVTEST_MIN = 0.995
 DEV_IDS = B.IDS                                   # data/dr4_t0_ids.csv
@@ -612,6 +625,14 @@ def bad_B(rc):
     return bool(rc['unknown'] or rc['twice'] or rc['differ'])
 
 
+def motions_missing(tm):
+    """stars and pairs whose pmra or pmdec is null or the 1e20 fill"""
+    st = np.asarray(tm['star'], dtype=np.int64)
+    bad = ~np.isfinite(null_count(np.ma.asarray(tm['pmra']))[0]) \
+        | ~np.isfinite(null_count(np.ma.asarray(tm['pmdec']))[0])
+    return int(bad.sum()), len({int(s)//2 for s in st[bad]})
+
+
 def merge_B(tm, tr):
     """the radial velocities onto the motion rows by star (masked where
     gaia_source returned no row or a null); columns B_COLS"""
@@ -768,7 +789,83 @@ def conditions(mode, list_path=None, list_sha=None, adir=None, b1dir=None):
                   + (f" ({why})" if why else ''), man is not None))
         ok, why = gate_ok(GATE_B1, list_sha, man)
         c.append((f"R4 {GATE_B1}" + (f" ({why})" if why else ''), ok))
+        ok, why = gate_ok(GATE_MARK3, list_sha, man)
+        c.append((f"R4 {GATE_MARK3} (power mark 3; names the list and the "
+                  f"pull B1 manifest)" + (f" ({why})" if why else ''), ok))
+    if mode in ('B1', 'B2'):
+        n = prior_attempts(mode)
+        c.append((f"R6 earlier {mode} attempts on record in {JOBS}: {n}; at "
+                  f"most {MAX_B_ATTEMPTS} in all", n < MAX_B_ATTEMPTS))
     return c
+
+
+def prior_attempts(mode, jobs=JOBS):
+    """distinct pull directories in which a B pull of this mode submitted
+    its first job (the job record is the attempt count)"""
+    if not os.path.exists(jobs):
+        return 0
+    dirs = set()
+    for s in io.open(jobs, encoding='utf-8'):
+        j = json.loads(s)
+        if str(j.get('name', '')).startswith(f'wb1{mode}m_part_000') \
+                and j.get('stage') == 'submitted':
+            dirs.add(j.get('dir'))
+    return len(dirs)
+
+
+def kept_pairs(t, cp, up, s_kau):
+    """ruling A6: a pair is kept when both stars have a single counterpart
+    by the rule of Test 3 (cp >= 0) and ruwe, pmra_error and pmdec_error
+    of both counterparts are not missing (null or the 1e20 fill). Returns
+    the rows of the manifest and the stratum edges: the 25th, 50th, 75th
+    percentiles (linear interpolation) of the larger ruwe of the pair over
+    the kept pairs; a value equal to an edge goes to the cleaner stratum.
+    Bins [0.2, 2), [2, 6), [6, 20), [20, 50] kAU on the EDR3 separation."""
+    npair = len(cp)//2
+    ok = (cp[0::2] >= 0) & (cp[1::2] >= 0)
+    vals = {}
+    for c in ('ruwe', 'pmra_error', 'pmdec_error'):
+        v = null_count(np.ma.asarray(t[c]))[0]
+        per = np.full(len(cp), np.nan)
+        per[cp >= 0] = v[cp[cp >= 0]]
+        vals[c] = per
+        ok &= np.isfinite(per[0::2]) & np.isfinite(per[1::2])
+    sid = np.asarray(t['source_id'], dtype=np.int64)
+    rmax = np.fmax(vals['ruwe'][0::2], vals['ruwe'][1::2])
+    edges = np.percentile(rmax[ok], [25, 50, 75]) if ok.any() \
+        else np.full(3, np.nan)
+    stratum = np.sum(rmax[:, None] > edges[None, :], axis=1)
+    sbin = np.full(npair, -1)
+    for k, (a, b) in enumerate(SBINS):
+        top = (s_kau <= b) if k == len(SBINS) - 1 else (s_kau < b)
+        sbin[(s_kau >= a) & top] = k
+    rows = []
+    for p in np.nonzero(ok)[0]:
+        rows.append((int(p), int(up['source_id'][2*p]),
+                     int(up['source_id'][2*p + 1]), int(sid[cp[2*p]]),
+                     int(sid[cp[2*p + 1]]), int(sbin[p]),
+                     float(rmax[p]), int(stratum[p])))
+    lost = dict(no_single_counterpart=int(np.sum((cp[0::2] < 0)
+                                                 | (cp[1::2] < 0))),
+                missing_ruwe_or_error=int(np.sum(((cp[0::2] >= 0)
+                                                  & (cp[1::2] >= 0)) & ~ok)))
+    return rows, edges, lost
+
+
+KEPT_HEAD = ('pair,edr3_source_id1,edr3_source_id2,source_id1,source_id2,'
+             'sep_bin,ruwe_max,stratum')
+
+
+def read_kept(adir):
+    with io.open(os.path.join(adir, KEPT), encoding='utf-8') as f:
+        lines = [s for s in f.read().splitlines() if not s.startswith('#')]
+    need(lines and lines[0] == KEPT_HEAD, f"{adir}/{KEPT}: header")
+    out = []
+    for s in lines[1:]:
+        f = s.split(',')
+        out.append((int(f[0]), int(f[1]), int(f[2]), int(f[3]), int(f[4]),
+                    int(f[5])))
+    return out
 
 
 # ------------------------------------------ matchlocal (fallback)
@@ -1040,6 +1137,42 @@ def code_tests():
                 and not any(f's.{c}' in q for q in (ADQL_AS, ADQL_BW,
                                                      B.ADQL_A1, B.ADQL_A2)
                             for c in ('pmra', 'pmdec', 'parallax'))))
+    # ruling A6: the kept-pair manifest and the completeness of pulls B
+    from astropy.table import Table as _T
+    up4 = ids_upload(np.array([11, 21, 31, 41], np.int64),
+                     np.array([12, 22, 32, 42], np.int64))
+    ta = _T(dict(source_id=np.array([101, 102, 103, 104, 105, 106, 107]),
+                 ruwe=np.ma.MaskedArray([1.0, 1.2, 1.1, 1.0, 1.3, 1.0, 1.5],
+                                        mask=[0, 0, 0, 0, 0, 0, 0]),
+                 pmra_error=np.array([.1, .1, .1, .1, 1e20, .1, .1]),
+                 pmdec_error=np.array([.1, .1, .1, .1, .1, .1, .1])))
+    cp4 = np.array([0, 1, 2, 3, 4, 5, 6, -1])
+    rows, edges, lostk = kept_pairs(ta, cp4, up4,
+                                    np.array([1.0, 3.0, 50.0, 10.0]))
+    ok6 = ([r[0] for r in rows] == [0, 1] and lostk ==
+           dict(no_single_counterpart=1, missing_ruwe_or_error=1)
+           and [r[3] for r in rows] == [101, 103] and rows[0][5] == 0
+           and rows[1][5] == 1 and [r[7] for r in rows] == [3, 0])
+    out.append(("ruling A6 manifest: a pair is kept only with a single "
+                "counterpart for both stars and ruwe and proper-motion "
+                "errors not missing (a 1e20 fill counts as missing); "
+                "identifiers, bin and stratum written", ok6))
+    tmm = _T(dict(star=[0, 1, 2], pmra=np.array([1.0, 1e20, 2.0]),
+                  pmdec=np.ma.MaskedArray([1.0, 1.0, 2.0],
+                                          mask=[0, 0, 1])))
+    with tempfile.TemporaryDirectory(prefix='wb1pulltest_') as td:
+        jf = os.path.join(td, 'j.jsonl')
+        for dd in ('x', 'x', 'y'):
+            append_job(jf, dict(name='wb1B1m_part_000', stage='submitted',
+                                dir=dd))
+        append_job(jf, dict(name='wb1B2m_part_000', stage='submitted',
+                            dir='z'))
+        na = prior_attempts('B1', jf)
+    out.append(("pulls B: motions that are null or 1e20 are counted and stop "
+                "the pull; earlier attempts are counted from the job record "
+                "(a third attempt is refused)",
+                motions_missing(tmm) == (2, 2) and na == 2
+                and not na < MAX_B_ATTEMPTS))
     return out
 
 
@@ -1097,10 +1230,22 @@ def dry(mode, tests):
           "statement-1 rows with astro_pipeline 3; jobs of "
           f"{NROW} rows):")
         _q(B.ADQL_A2)
-        P("  the match in memory (dr4_t3_build.match, rule src); the DR4 ra "
-          "and dec of statement 1 and the uploaded positions are dropped "
-          "before anything is written; statement-1 results are never "
-          "written to disk")
+        P("  the match in memory (dr4_t3_build.match, rule src). NOT BLIND "
+          "BY INFORMATION (ruling A7): in memory during the match are the "
+          "catalogue's EDR3 columns ra, dec, pmra, pmdec and G of both stars "
+          "(the whole columns); uploaded are the positions moved to the DR4 "
+          "epoch and the EDR3 G; the archive returns identifiers, DR4 "
+          "positions, epoch, errors and quality columns; the moved positions "
+          "and the DR4 positions are dropped before pull A is written, and "
+          "statement-1 results are never written to disk; nothing is "
+          "printed but counts. The archive keeps an anonymous job's result "
+          "for 24 hours at the job address the record names; it is not "
+          "fetched again.")
+        P(f"  written also: {KEPT}, the manifest of ruling A6 (pair, EDR3 "
+          f"and DR4 identifiers of both stars, separation bin, larger DR4 "
+          f"ruwe, stratum; the stratum edges in its first line): kept = "
+          f"both stars with a single counterpart and ruwe and proper-motion "
+          f"errors not missing (null or 1e20)")
         P("  server route (kept in the code, refused in real pulls; its "
           "devtest was aborted at the 60 s limit):")
         _q(ADQL_AS)
@@ -1123,9 +1268,18 @@ def dry(mode, tests):
           f"from identifiers): {int(shared.sum())}; pairs of {mode}: "
           f"{int(sel.sum()):,}; upload at most {2*int(sel.sum()):,} rows "
           f"(both stars matched), at most {-(-2*int(sel.sum())//NROW)} jobs")
-        P("  written: t3cp.csv, pullB.vot, reconcile.txt (uploaded, "
-          "returned, missing), nulls.txt (with radial_velocity and its "
-          "error), counterparts by astrometry_origin")
+        P(f"  uploaded: the kept pairs of {KEPT} (ruling A6) in the bins of "
+          f"{mode}; every one must come back with both stars, the "
+          f"manifest's DR4 identifiers and pmra, pmdec not missing (null or "
+          f"1e20), else the counts are written and the pull exits with a "
+          f"failure; at most {MAX_B_ATTEMPTS} attempts, counted from the "
+          f"job record (R6)"
+          + (f"; needs also {GATE_MARK3} (ruling A2)" if mode == 'B2'
+             else ''))
+        P("  written: t3cp.csv, pullB.vot, reconcile.txt (attempt number, "
+          "uploaded, returned, unknown, twice, other identifier, missing "
+          "stars and pairs, motions missing; last line COMPLETE or "
+          "INCOMPLETE), nulls.txt (with radial_velocity and its error)")
     P(f"  a real pull would create data/dr4_wb1_pull_{mode}_<UTC stamp>/ "
       f"(now data/dr4_wb1_pull_{mode}_{stamp}/; refused if it exists), "
       f"parts/, MANIFEST.sha256 last; every job appended to {JOBS} when "
@@ -1176,6 +1330,22 @@ def finish_A(d, t, cp, reason, cnt, up, s_kau=None):
         lines.append("lost pairs per bin: " + ', '.join(
             f"{a:g}-{b:g} {int(np.sum(lost & (s_kau >= a) & (s_kau < b)))}"
             for a, b in SBINS))
+    if s_kau is not None:
+        rows, edges, lostk = kept_pairs(t, cp, up, s_kau)
+        with io.open(os.path.join(d, KEPT), 'x', encoding='utf-8',
+                     newline='\n') as f:
+            f.write(f"# ruling A6 manifest: kept pairs; stratum edges (larger "
+                    f"DR4 ruwe, 25/50/75th percentiles, linear) "
+                    f"{', '.join(repr(float(x)) for x in edges)}\n")
+            f.write(KEPT_HEAD + '\n')
+            for r in rows:
+                f.write(f"{r[0]},{r[1]},{r[2]},{r[3]},{r[4]},{r[5]},"
+                        f"{r[6]!r},{r[7]}\n")
+        lines.append(f"kept pairs (ruling A6): {len(rows)}; lost "
+                     f"{lostk}; per bin "
+                     + ', '.join(f"{a:g}-{b:g} "
+                                 f"{sum(1 for r in rows if r[5] == k)}"
+                                 for k, (a, b) in enumerate(SBINS)))
     write_text(os.path.join(d, 'reconcile.txt'), lines)
     nul = []
     for c in t.colnames:
@@ -1272,7 +1442,16 @@ def real(mode, tests, adir=None, b1dir=None):
         else:
             cp = counterparts_of(adir, s1, s2, e['sha'])
             sel, shared, _, _ = b_pairs(mode, s1, s2, s_kau)
-            okp = (cp[0::2] >= 0) & (cp[1::2] >= 0) & sel
+            kept = read_kept(adir)
+            kp = {r[0]: r for r in kept}
+            for p, r in kp.items():
+                need(r[1] == s1[p] and r[2] == s2[p] and cp[2*p] == r[3]
+                     and cp[2*p + 1] == r[4],
+                     f"{adir}/{KEPT}: pair {p} differs from the list or the "
+                     f"counterparts")
+            okp = np.zeros(len(s1), dtype=bool)
+            okp[[p for p in kp]] = True
+            okp &= sel
             star = np.sort(np.concatenate([2*np.nonzero(okp)[0],
                                            2*np.nonzero(okp)[0] + 1]))
             need(len(star) > 0, f"{mode}: no pair to pull")
@@ -1291,18 +1470,27 @@ def real(mode, tests, adir=None, b1dir=None):
             tr = take_cols(tr, BR_COLS, f'pull {mode} radial velocities')
             rm = reconcile_B(tm, star, cp[star])
             rr = reconcile_B(tr, star, cp[star])
+            mm = motions_missing(tm)
             write_text(os.path.join(d, 'reconcile.txt'),
-                       [f"motions {k}: {v}" for k, v in rm.items()]
+                       [f"attempt {prior_attempts(mode)} of "
+                        f"{MAX_B_ATTEMPTS} (job record {JOBS})",
+                        f"kept pairs of the bins of {mode} (manifest "
+                        f"{KEPT}): {int(okp.sum())}"]
+                       + [f"motions {k}: {v}" for k, v in rm.items()]
+                       + [f"motions missing (pmra or pmdec null or 1e20): "
+                          f"stars {mm[0]}, pairs {mm[1]}"]
                        + [f"radial velocities {k}: {v}"
                           for k, v in rr.items()]
                        + [f"close pairs set aside for B2 (shared star): "
-                          f"{int(shared.sum())}"])
-            need(not bad_B(rm) and not bad_B(rr),
-                 f"{mode}: rows differ from the counterparts of pull A (see "
-                 f"reconcile.txt)")
-            if rm['missing']:
-                print(f"{mode}: {rm['missing']} stars of {rm['pairs_missing']}"
-                      f" pairs have no row (reconcile.txt)")
+                          f"{int(shared.sum())}"]
+                       + ['COMPLETE' if not (bad_B(rm) or bad_B(rr)
+                                             or rm['missing'] or mm[0])
+                          else 'INCOMPLETE'])
+            need(not bad_B(rm) and not bad_B(rr) and not rm['missing']
+                 and not mm[0],
+                 f"{mode}: not every kept pair came back with both stars, "
+                 f"the manifest's identifiers and motions (reconcile.txt); "
+                 f"ruling A6: repeated once, then STOP")
             t = merge_B(tm, tr)
             write_table(t, os.path.join(d, 'pullB.vot'))
             nul = []

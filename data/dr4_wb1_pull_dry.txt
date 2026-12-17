@@ -1,4 +1,4 @@
-dr4_wb1_pull.py dry-all, 2026-12-17 18:36:22 UTC: dry modes for both lists and dry devtest. No network, no archive, no proper motion, parallax or radial velocity of any star read.
+dr4_wb1_pull.py dry-all, 2026-12-17 18:45:59 UTC: dry modes for both lists and dry devtest. No network, no archive, no proper motion, parallax or radial velocity of any star read.
 constants: GATE_A data/dr4_wb1_gate_A.txt, GATE_B1 data/dr4_wb1_gate_B1.txt, DEVTEST_FILE data/dr4_wb1_devtest.txt, DEVTEST_MIN 0.995, cone 60.01 mas, jobs data/dr4_wb1_jobs.jsonl
 STILL OPEN:
   S1 IVO_EPOCH_PROP_POS: argument order, units and a POINT as the first argument of CONTAINS, and whether ADQL_AS finishes within the anonymous 60 s per job: untested until devtest.
@@ -30,7 +30,7 @@ STILL OPEN:
            OR (s.phot_g_mean_mag - e.phot_g_mean_mag >= -0.25
                AND s.phot_g_mean_mag - e.phot_g_mean_mag <= 0.35))
   query SHA-256 (named in data/dr4_wb1_devtest.txt): 1ed19feed3053a3f057c373aa096be0d51bae62425e0ca1368a348cc3244a0cd
-  upload: 28,142 rows x pair, star, source_id; 1408 jobs of 20 rows; compared with data/dr4_t3_pull/t3cp.csv (28,141 stars by data/dr4_t3_jobs.json, the 14,070 pairs Test 3 kept): the share of these pairs whose two DR4 identifiers equal the server-side counterparts; pass mark DEVTEST_MIN = 0.995; result -> data/dr4_wb1_devtest.txt (and a directory data/dr4_wb1_devtest_20261217T183622Z/)
+  upload: 28,142 rows x pair, star, source_id; 1408 jobs of 20 rows; compared with data/dr4_t3_pull/t3cp.csv (28,141 stars by data/dr4_t3_jobs.json, the 14,070 pairs Test 3 kept): the share of these pairs whose two DR4 identifiers equal the server-side counterparts; pass mark DEVTEST_MIN = 0.995; result -> data/dr4_wb1_devtest.txt (and a directory data/dr4_wb1_devtest_20261217T184559Z/)
   real-mode conditions now:
     False  R1 WB1_DEVTEST_GO=1
     False  R3 calcs/dr4_wb1_pull.py: regular, tracked, equal to HEAD
@@ -60,7 +60,8 @@ STILL OPEN:
     SELECT s.source_id, s.phot_g_mean_mag, s.astrometry_origin
     FROM TAP_UPLOAD.t3id AS u
     JOIN gaiadr4.gaia_source AS s ON s.source_id = u.source_id
-  the match in memory (dr4_t3_build.match, rule src); the DR4 ra and dec of statement 1 and the uploaded positions are dropped before anything is written; statement-1 results are never written to disk
+  the match in memory (dr4_t3_build.match, rule src). NOT BLIND BY INFORMATION (ruling A7): in memory during the match are the catalogue's EDR3 columns ra, dec, pmra, pmdec and G of both stars (the whole columns); uploaded are the positions moved to the DR4 epoch and the EDR3 G; the archive returns identifiers, DR4 positions, epoch, errors and quality columns; the moved positions and the DR4 positions are dropped before pull A is written, and statement-1 results are never written to disk; nothing is printed but counts. The archive keeps an anonymous job's result for 24 hours at the job address the record names; it is not fetched again.
+  written also: kept_pairs.csv, the manifest of ruling A6 (pair, EDR3 and DR4 identifiers of both stars, separation bin, larger DR4 ruwe, stratum; the stratum edges in its first line): kept = both stars with a single counterpart and ruwe and proper-motion errors not missing (null or 1e20)
   server route (kept in the code, refused in real pulls; its devtest was aborted at the 60 s limit):
     SELECT u.pair, u.star, u.source_id AS edr3_source_id, a.source_id,
       a.ref_epoch, a.astro_pipeline, a.astrometric_params, a.quality_flag,
@@ -82,7 +83,7 @@ STILL OPEN:
            OR (s.phot_g_mean_mag - e.phot_g_mean_mag >= -0.25
                AND s.phot_g_mean_mag - e.phot_g_mean_mag <= 0.35))
   written: pullA.vot, counterparts.csv (pair, star, edr3_source_id, source_id, reason), list.txt (list name and SHA-256, match), reconcile.txt (uploaded, no row, several candidates, not six-parameter, matched; lost pairs per bin), nulls.txt
-  a real pull would create data/dr4_wb1_pull_A_<UTC stamp>/ (now data/dr4_wb1_pull_A_20261217T183623Z/; refused if it exists), parts/, MANIFEST.sha256 last; every job appended to data/dr4_wb1_jobs.jsonl when submitted and at its end
+  a real pull would create data/dr4_wb1_pull_A_<UTC stamp>/ (now data/dr4_wb1_pull_A_20261217T184601Z/; refused if it exists), parts/, MANIFEST.sha256 last; every job appended to data/dr4_wb1_jobs.jsonl when submitted and at its end
   guards (each line from running its test):
     HOLDS  records first: a job whose download fails is on record with its id and creation time before the download, and again with the error (try/finally)
     HOLDS  the SHA-256 of a written table is taken right after it is written
@@ -96,6 +97,8 @@ STILL OPEN:
     HOLDS  server-side pull A returns no position, offset, proper motion, parallax or radial velocity value: its two statements return A1_COLS (16) and A2_COLS (4), together A_COLS, none in the value list
     HOLDS  server-side merge: rows with astro_pipeline other than 3 dropped and counted; only rows that statement 2 returned kept, with its G and astrometry_origin; a statement-2 row absent from statement 1, or repeated, exits
     HOLDS  pulls B take proper motions and parallax from all_source_astrometry with astro_pipeline = 3 (Test 3's pull B text, unchanged) and the radial velocity of the same identifiers from gaia_source; no proper motion or parallax from gaia_source in any text
+    HOLDS  ruling A6 manifest: a pair is kept only with a single counterpart for both stars and ruwe and proper-motion errors not missing (a 1e20 fill counts as missing); identifiers, bin and stratum written
+    HOLDS  pulls B: motions that are null or 1e20 are counted and stop the pull; earlier attempts are counted from the job record (a third attempt is refused)
   real-mode conditions now (a real run refuses on any False):
     False  R1 WB1_PULL_GO=1
     False  R2 PREREG-DR4-WB1.md regular, in the tree of origin/main and equal to it (local remote-tracking ref)
@@ -120,8 +123,9 @@ STILL OPEN:
     JOIN gaiadr4.gaia_source AS s ON s.source_id = u.source_id
   columns asked: star, source_id, pmra, pmdec, parallax; then star, source_id, radial_velocity, radial_velocity_error; merged by star into star, source_id, pmra, pmdec, parallax, radial_velocity, radial_velocity_error
   pairs: close 19,947, wide 7,060; close pairs with a star also in a wide pair (pulled at B2 only, from identifiers): 0; pairs of B1: 19,947; upload at most 39,894 rows (both stars matched), at most 14 jobs
-  written: t3cp.csv, pullB.vot, reconcile.txt (uploaded, returned, missing), nulls.txt (with radial_velocity and its error), counterparts by astrometry_origin
-  a real pull would create data/dr4_wb1_pull_B1_<UTC stamp>/ (now data/dr4_wb1_pull_B1_20261217T183623Z/; refused if it exists), parts/, MANIFEST.sha256 last; every job appended to data/dr4_wb1_jobs.jsonl when submitted and at its end
+  uploaded: the kept pairs of kept_pairs.csv (ruling A6) in the bins of B1; every one must come back with both stars, the manifest's DR4 identifiers and pmra, pmdec not missing (null or 1e20), else the counts are written and the pull exits with a failure; at most 2 attempts, counted from the job record (R6)
+  written: t3cp.csv, pullB.vot, reconcile.txt (attempt number, uploaded, returned, unknown, twice, other identifier, missing stars and pairs, motions missing; last line COMPLETE or INCOMPLETE), nulls.txt (with radial_velocity and its error)
+  a real pull would create data/dr4_wb1_pull_B1_<UTC stamp>/ (now data/dr4_wb1_pull_B1_20261217T184602Z/; refused if it exists), parts/, MANIFEST.sha256 last; every job appended to data/dr4_wb1_jobs.jsonl when submitted and at its end
   guards (each line from running its test):
     HOLDS  records first: a job whose download fails is on record with its id and creation time before the download, and again with the error (try/finally)
     HOLDS  the SHA-256 of a written table is taken right after it is written
@@ -135,6 +139,8 @@ STILL OPEN:
     HOLDS  server-side pull A returns no position, offset, proper motion, parallax or radial velocity value: its two statements return A1_COLS (16) and A2_COLS (4), together A_COLS, none in the value list
     HOLDS  server-side merge: rows with astro_pipeline other than 3 dropped and counted; only rows that statement 2 returned kept, with its G and astrometry_origin; a statement-2 row absent from statement 1, or repeated, exits
     HOLDS  pulls B take proper motions and parallax from all_source_astrometry with astro_pipeline = 3 (Test 3's pull B text, unchanged) and the radial velocity of the same identifiers from gaia_source; no proper motion or parallax from gaia_source in any text
+    HOLDS  ruling A6 manifest: a pair is kept only with a single counterpart for both stars and ruwe and proper-motion errors not missing (a 1e20 fill counts as missing); identifiers, bin and stratum written
+    HOLDS  pulls B: motions that are null or 1e20 are counted and stop the pull; earlier attempts are counted from the job record (a third attempt is refused)
     HOLDS  pull B1 holds only pairs of its bins (edges from dr4_t3_loader.SBINS)
   real-mode conditions now (a real run refuses on any False):
     False  R1 WB1_PULL_GO=1
@@ -147,6 +153,7 @@ STILL OPEN:
     True  R3 data/dr4_t3b_sample_candidates.csv: regular, tracked, equal to HEAD
     False  R5 pull A directory verifies against its manifest ((none given in dry mode): no regular MANIFEST.sha256)
     False  R4 data/dr4_wb1_gate_A.txt (data/dr4_wb1_gate_A.txt: not a regular file)
+    True  R6 earlier B1 attempts on record in data/dr4_wb1_jobs.jsonl: 0; at most 2 in all
 
 === DRY B2, list baseline: data/dr4_t3b_sample_candidates.csv (27,007 pairs, identifier SHA-256 9f6b2fccf9fbb8c2..., checked; file SHA-256 5f07b2b6c3ca013e...); no network, no archive
   environment (read once at the start): WB1_LIST='baseline', WB1_MATCH='', WB1_PULL_GO='', WB1_DEVTEST_GO=''
@@ -161,8 +168,9 @@ STILL OPEN:
     JOIN gaiadr4.gaia_source AS s ON s.source_id = u.source_id
   columns asked: star, source_id, pmra, pmdec, parallax; then star, source_id, radial_velocity, radial_velocity_error; merged by star into star, source_id, pmra, pmdec, parallax, radial_velocity, radial_velocity_error
   pairs: close 19,947, wide 7,060; close pairs with a star also in a wide pair (pulled at B2 only, from identifiers): 0; pairs of B2: 7,060; upload at most 14,120 rows (both stars matched), at most 5 jobs
-  written: t3cp.csv, pullB.vot, reconcile.txt (uploaded, returned, missing), nulls.txt (with radial_velocity and its error), counterparts by astrometry_origin
-  a real pull would create data/dr4_wb1_pull_B2_<UTC stamp>/ (now data/dr4_wb1_pull_B2_20261217T183624Z/; refused if it exists), parts/, MANIFEST.sha256 last; every job appended to data/dr4_wb1_jobs.jsonl when submitted and at its end
+  uploaded: the kept pairs of kept_pairs.csv (ruling A6) in the bins of B2; every one must come back with both stars, the manifest's DR4 identifiers and pmra, pmdec not missing (null or 1e20), else the counts are written and the pull exits with a failure; at most 2 attempts, counted from the job record (R6); needs also data/dr4_wb1_gate_mark3.txt (ruling A2)
+  written: t3cp.csv, pullB.vot, reconcile.txt (attempt number, uploaded, returned, unknown, twice, other identifier, missing stars and pairs, motions missing; last line COMPLETE or INCOMPLETE), nulls.txt (with radial_velocity and its error)
+  a real pull would create data/dr4_wb1_pull_B2_<UTC stamp>/ (now data/dr4_wb1_pull_B2_20261217T184603Z/; refused if it exists), parts/, MANIFEST.sha256 last; every job appended to data/dr4_wb1_jobs.jsonl when submitted and at its end
   guards (each line from running its test):
     HOLDS  records first: a job whose download fails is on record with its id and creation time before the download, and again with the error (try/finally)
     HOLDS  the SHA-256 of a written table is taken right after it is written
@@ -176,6 +184,8 @@ STILL OPEN:
     HOLDS  server-side pull A returns no position, offset, proper motion, parallax or radial velocity value: its two statements return A1_COLS (16) and A2_COLS (4), together A_COLS, none in the value list
     HOLDS  server-side merge: rows with astro_pipeline other than 3 dropped and counted; only rows that statement 2 returned kept, with its G and astrometry_origin; a statement-2 row absent from statement 1, or repeated, exits
     HOLDS  pulls B take proper motions and parallax from all_source_astrometry with astro_pipeline = 3 (Test 3's pull B text, unchanged) and the radial velocity of the same identifiers from gaia_source; no proper motion or parallax from gaia_source in any text
+    HOLDS  ruling A6 manifest: a pair is kept only with a single counterpart for both stars and ruwe and proper-motion errors not missing (a 1e20 fill counts as missing); identifiers, bin and stratum written
+    HOLDS  pulls B: motions that are null or 1e20 are counted and stop the pull; earlier attempts are counted from the job record (a third attempt is refused)
     HOLDS  pull B2 holds only pairs of its bins (edges from dr4_t3_loader.SBINS)
   real-mode conditions now (a real run refuses on any False):
     False  R1 WB1_PULL_GO=1
@@ -190,6 +200,8 @@ STILL OPEN:
     False  R4 data/dr4_wb1_gate_A.txt (data/dr4_wb1_gate_A.txt: not a regular file)
     False  R5 pull B1 directory verifies against its manifest ((none given in dry mode): no regular MANIFEST.sha256)
     False  R4 data/dr4_wb1_gate_B1.txt (data/dr4_wb1_gate_B1.txt: not a regular file)
+    False  R4 data/dr4_wb1_gate_mark3.txt (power mark 3; names the list and the pull B1 manifest) (data/dr4_wb1_gate_mark3.txt: not a regular file)
+    True  R6 earlier B2 attempts on record in data/dr4_wb1_jobs.jsonl: 0; at most 2 in all
 
 === DRY A, list v4: data/dr4_t3b_sample_candidates_v4.csv (38,772 pairs, identifier SHA-256 df46c118e218d09a..., checked; file SHA-256 4e715f43767f81b1...); no network, no archive
   environment (read once at the start): WB1_LIST='v4', WB1_MATCH='', WB1_PULL_GO='', WB1_DEVTEST_GO=''
@@ -210,7 +222,8 @@ STILL OPEN:
     SELECT s.source_id, s.phot_g_mean_mag, s.astrometry_origin
     FROM TAP_UPLOAD.t3id AS u
     JOIN gaiadr4.gaia_source AS s ON s.source_id = u.source_id
-  the match in memory (dr4_t3_build.match, rule src); the DR4 ra and dec of statement 1 and the uploaded positions are dropped before anything is written; statement-1 results are never written to disk
+  the match in memory (dr4_t3_build.match, rule src). NOT BLIND BY INFORMATION (ruling A7): in memory during the match are the catalogue's EDR3 columns ra, dec, pmra, pmdec and G of both stars (the whole columns); uploaded are the positions moved to the DR4 epoch and the EDR3 G; the archive returns identifiers, DR4 positions, epoch, errors and quality columns; the moved positions and the DR4 positions are dropped before pull A is written, and statement-1 results are never written to disk; nothing is printed but counts. The archive keeps an anonymous job's result for 24 hours at the job address the record names; it is not fetched again.
+  written also: kept_pairs.csv, the manifest of ruling A6 (pair, EDR3 and DR4 identifiers of both stars, separation bin, larger DR4 ruwe, stratum; the stratum edges in its first line): kept = both stars with a single counterpart and ruwe and proper-motion errors not missing (null or 1e20)
   server route (kept in the code, refused in real pulls; its devtest was aborted at the 60 s limit):
     SELECT u.pair, u.star, u.source_id AS edr3_source_id, a.source_id,
       a.ref_epoch, a.astro_pipeline, a.astrometric_params, a.quality_flag,
@@ -232,7 +245,7 @@ STILL OPEN:
            OR (s.phot_g_mean_mag - e.phot_g_mean_mag >= -0.25
                AND s.phot_g_mean_mag - e.phot_g_mean_mag <= 0.35))
   written: pullA.vot, counterparts.csv (pair, star, edr3_source_id, source_id, reason), list.txt (list name and SHA-256, match), reconcile.txt (uploaded, no row, several candidates, not six-parameter, matched; lost pairs per bin), nulls.txt
-  a real pull would create data/dr4_wb1_pull_A_<UTC stamp>/ (now data/dr4_wb1_pull_A_20261217T183625Z/; refused if it exists), parts/, MANIFEST.sha256 last; every job appended to data/dr4_wb1_jobs.jsonl when submitted and at its end
+  a real pull would create data/dr4_wb1_pull_A_<UTC stamp>/ (now data/dr4_wb1_pull_A_20261217T184605Z/; refused if it exists), parts/, MANIFEST.sha256 last; every job appended to data/dr4_wb1_jobs.jsonl when submitted and at its end
   guards (each line from running its test):
     HOLDS  records first: a job whose download fails is on record with its id and creation time before the download, and again with the error (try/finally)
     HOLDS  the SHA-256 of a written table is taken right after it is written
@@ -246,6 +259,8 @@ STILL OPEN:
     HOLDS  server-side pull A returns no position, offset, proper motion, parallax or radial velocity value: its two statements return A1_COLS (16) and A2_COLS (4), together A_COLS, none in the value list
     HOLDS  server-side merge: rows with astro_pipeline other than 3 dropped and counted; only rows that statement 2 returned kept, with its G and astrometry_origin; a statement-2 row absent from statement 1, or repeated, exits
     HOLDS  pulls B take proper motions and parallax from all_source_astrometry with astro_pipeline = 3 (Test 3's pull B text, unchanged) and the radial velocity of the same identifiers from gaia_source; no proper motion or parallax from gaia_source in any text
+    HOLDS  ruling A6 manifest: a pair is kept only with a single counterpart for both stars and ruwe and proper-motion errors not missing (a 1e20 fill counts as missing); identifiers, bin and stratum written
+    HOLDS  pulls B: motions that are null or 1e20 are counted and stop the pull; earlier attempts are counted from the job record (a third attempt is refused)
   real-mode conditions now (a real run refuses on any False):
     False  R1 WB1_PULL_GO=1
     False  R2 PREREG-DR4-WB1.md regular, in the tree of origin/main and equal to it (local remote-tracking ref)
@@ -270,8 +285,9 @@ STILL OPEN:
     JOIN gaiadr4.gaia_source AS s ON s.source_id = u.source_id
   columns asked: star, source_id, pmra, pmdec, parallax; then star, source_id, radial_velocity, radial_velocity_error; merged by star into star, source_id, pmra, pmdec, parallax, radial_velocity, radial_velocity_error
   pairs: close 27,418, wide 11,354; close pairs with a star also in a wide pair (pulled at B2 only, from identifiers): 0; pairs of B1: 27,418; upload at most 54,836 rows (both stars matched), at most 19 jobs
-  written: t3cp.csv, pullB.vot, reconcile.txt (uploaded, returned, missing), nulls.txt (with radial_velocity and its error), counterparts by astrometry_origin
-  a real pull would create data/dr4_wb1_pull_B1_<UTC stamp>/ (now data/dr4_wb1_pull_B1_20261217T183626Z/; refused if it exists), parts/, MANIFEST.sha256 last; every job appended to data/dr4_wb1_jobs.jsonl when submitted and at its end
+  uploaded: the kept pairs of kept_pairs.csv (ruling A6) in the bins of B1; every one must come back with both stars, the manifest's DR4 identifiers and pmra, pmdec not missing (null or 1e20), else the counts are written and the pull exits with a failure; at most 2 attempts, counted from the job record (R6)
+  written: t3cp.csv, pullB.vot, reconcile.txt (attempt number, uploaded, returned, unknown, twice, other identifier, missing stars and pairs, motions missing; last line COMPLETE or INCOMPLETE), nulls.txt (with radial_velocity and its error)
+  a real pull would create data/dr4_wb1_pull_B1_<UTC stamp>/ (now data/dr4_wb1_pull_B1_20261217T184606Z/; refused if it exists), parts/, MANIFEST.sha256 last; every job appended to data/dr4_wb1_jobs.jsonl when submitted and at its end
   guards (each line from running its test):
     HOLDS  records first: a job whose download fails is on record with its id and creation time before the download, and again with the error (try/finally)
     HOLDS  the SHA-256 of a written table is taken right after it is written
@@ -285,6 +301,8 @@ STILL OPEN:
     HOLDS  server-side pull A returns no position, offset, proper motion, parallax or radial velocity value: its two statements return A1_COLS (16) and A2_COLS (4), together A_COLS, none in the value list
     HOLDS  server-side merge: rows with astro_pipeline other than 3 dropped and counted; only rows that statement 2 returned kept, with its G and astrometry_origin; a statement-2 row absent from statement 1, or repeated, exits
     HOLDS  pulls B take proper motions and parallax from all_source_astrometry with astro_pipeline = 3 (Test 3's pull B text, unchanged) and the radial velocity of the same identifiers from gaia_source; no proper motion or parallax from gaia_source in any text
+    HOLDS  ruling A6 manifest: a pair is kept only with a single counterpart for both stars and ruwe and proper-motion errors not missing (a 1e20 fill counts as missing); identifiers, bin and stratum written
+    HOLDS  pulls B: motions that are null or 1e20 are counted and stop the pull; earlier attempts are counted from the job record (a third attempt is refused)
     HOLDS  pull B1 holds only pairs of its bins (edges from dr4_t3_loader.SBINS)
   real-mode conditions now (a real run refuses on any False):
     False  R1 WB1_PULL_GO=1
@@ -297,6 +315,7 @@ STILL OPEN:
     True  R3 data/dr4_t3b_sample_candidates_v4.csv: regular, tracked, equal to HEAD
     False  R5 pull A directory verifies against its manifest ((none given in dry mode): no regular MANIFEST.sha256)
     False  R4 data/dr4_wb1_gate_A.txt (data/dr4_wb1_gate_A.txt: not a regular file)
+    True  R6 earlier B1 attempts on record in data/dr4_wb1_jobs.jsonl: 0; at most 2 in all
 
 === DRY B2, list v4: data/dr4_t3b_sample_candidates_v4.csv (38,772 pairs, identifier SHA-256 df46c118e218d09a..., checked; file SHA-256 4e715f43767f81b1...); no network, no archive
   environment (read once at the start): WB1_LIST='v4', WB1_MATCH='', WB1_PULL_GO='', WB1_DEVTEST_GO=''
@@ -311,8 +330,9 @@ STILL OPEN:
     JOIN gaiadr4.gaia_source AS s ON s.source_id = u.source_id
   columns asked: star, source_id, pmra, pmdec, parallax; then star, source_id, radial_velocity, radial_velocity_error; merged by star into star, source_id, pmra, pmdec, parallax, radial_velocity, radial_velocity_error
   pairs: close 27,418, wide 11,354; close pairs with a star also in a wide pair (pulled at B2 only, from identifiers): 0; pairs of B2: 11,354; upload at most 22,708 rows (both stars matched), at most 8 jobs
-  written: t3cp.csv, pullB.vot, reconcile.txt (uploaded, returned, missing), nulls.txt (with radial_velocity and its error), counterparts by astrometry_origin
-  a real pull would create data/dr4_wb1_pull_B2_<UTC stamp>/ (now data/dr4_wb1_pull_B2_20261217T183627Z/; refused if it exists), parts/, MANIFEST.sha256 last; every job appended to data/dr4_wb1_jobs.jsonl when submitted and at its end
+  uploaded: the kept pairs of kept_pairs.csv (ruling A6) in the bins of B2; every one must come back with both stars, the manifest's DR4 identifiers and pmra, pmdec not missing (null or 1e20), else the counts are written and the pull exits with a failure; at most 2 attempts, counted from the job record (R6); needs also data/dr4_wb1_gate_mark3.txt (ruling A2)
+  written: t3cp.csv, pullB.vot, reconcile.txt (attempt number, uploaded, returned, unknown, twice, other identifier, missing stars and pairs, motions missing; last line COMPLETE or INCOMPLETE), nulls.txt (with radial_velocity and its error)
+  a real pull would create data/dr4_wb1_pull_B2_<UTC stamp>/ (now data/dr4_wb1_pull_B2_20261217T184607Z/; refused if it exists), parts/, MANIFEST.sha256 last; every job appended to data/dr4_wb1_jobs.jsonl when submitted and at its end
   guards (each line from running its test):
     HOLDS  records first: a job whose download fails is on record with its id and creation time before the download, and again with the error (try/finally)
     HOLDS  the SHA-256 of a written table is taken right after it is written
@@ -326,6 +346,8 @@ STILL OPEN:
     HOLDS  server-side pull A returns no position, offset, proper motion, parallax or radial velocity value: its two statements return A1_COLS (16) and A2_COLS (4), together A_COLS, none in the value list
     HOLDS  server-side merge: rows with astro_pipeline other than 3 dropped and counted; only rows that statement 2 returned kept, with its G and astrometry_origin; a statement-2 row absent from statement 1, or repeated, exits
     HOLDS  pulls B take proper motions and parallax from all_source_astrometry with astro_pipeline = 3 (Test 3's pull B text, unchanged) and the radial velocity of the same identifiers from gaia_source; no proper motion or parallax from gaia_source in any text
+    HOLDS  ruling A6 manifest: a pair is kept only with a single counterpart for both stars and ruwe and proper-motion errors not missing (a 1e20 fill counts as missing); identifiers, bin and stratum written
+    HOLDS  pulls B: motions that are null or 1e20 are counted and stop the pull; earlier attempts are counted from the job record (a third attempt is refused)
     HOLDS  pull B2 holds only pairs of its bins (edges from dr4_t3_loader.SBINS)
   real-mode conditions now (a real run refuses on any False):
     False  R1 WB1_PULL_GO=1
@@ -340,3 +362,5 @@ STILL OPEN:
     False  R4 data/dr4_wb1_gate_A.txt (data/dr4_wb1_gate_A.txt: not a regular file)
     False  R5 pull B1 directory verifies against its manifest ((none given in dry mode): no regular MANIFEST.sha256)
     False  R4 data/dr4_wb1_gate_B1.txt (data/dr4_wb1_gate_B1.txt: not a regular file)
+    False  R4 data/dr4_wb1_gate_mark3.txt (power mark 3; names the list and the pull B1 manifest) (data/dr4_wb1_gate_mark3.txt: not a regular file)
+    True  R6 earlier B2 attempts on record in data/dr4_wb1_jobs.jsonl: 0; at most 2 in all
