@@ -1,0 +1,68 @@
+WB1 forecast: the assumed velocity noise against the noise of the DR4 fits of the development set
+Mock-sky forecast bookkeeping; no letter, moves no credence. Units: km/s per axis. Cautions: see the header of calcs/dr4_wb1_noise_check.py.
+
+CHECK dev-count: PASS -- development pairs kept by the DR4 build: 14070 (expected 14070); quality statistic ruwe
+FORECAST ERROR OF THE CANDIDATES = THE sigma_O OF THE FORECAST TABLES
+  The forecast tables take sigma_O = _sig_c(pair parallax, EDR3 errors x G-bin ratios) (dr4_wb1_model.forecast_sig_O); the candidate list writes sigv_of(fac) (dr4_road_counts.sigv_of with the same factors). The two expressions are compared on the development pairs (whose data are free to use); on the candidates only error columns are compared.
+CHECK sigO-expression: PASS -- on the 14070 development pairs sigv_of(fac)/sqrt(2) equals _sig_c(forecast errors): largest relative difference 4.98e-16 (mark 1e-12)
+CHECK cand-errors: PASS -- 27007 candidates (expected 27007); the four EDR3 proper-motion error columns of the list equal the catalogue rows the forecast uses: largest difference 5.00e-07 mas/yr (mark 1e-5, the list prints 5 decimals)
+CHECK cand-ids: PASS -- candidate identifiers equal the catalogue rows named in the list
+
+FORECAST TRUTH NODES (data/dr4_wb1_power.txt)
+CHECK fcast-grid: PASS -- f_pm nodes stored in data/stage9i_tables_t3wb1f674w15p31_31_BE.npz: [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]; second-width axis length 4 (grid [0.0, 0.045, 0.1, 0.2])
+CHECK truth-nodes: PASS -- 8 setting lines against the two 'nodes as EDR3' lines (pessimistic = one node higher in WS and every FPM, top kept)
+  as EDR3     Newton: ws 0.045; Q1 f_pm 3.0, Q2 f_pm 1.8, Q3 f_pm 1.8, Q4 f_pm 6.0
+  as EDR3     law   : ws 0.0; Q1 f_pm 2.1, Q2 f_pm 1.2, Q3 f_pm 1.2, Q4 f_pm 6.0
+  pessimistic Newton: ws 0.1; Q1 f_pm 4.2, Q2 f_pm 2.1, Q3 f_pm 2.1, Q4 f_pm 6.0
+  pessimistic law   : ws 0.045; Q1 f_pm 2.4, Q2 f_pm 1.5, Q3 f_pm 1.5, Q4 f_pm 6.0
+
+FORMAL ERRORS (medians): development pairs by DR4 quality quartile, candidates by separation bin (all strata)
+  stratum  bin           N   DR4 error  forecast formula  formula/DR4 (median per pair, 16-84%) | candidates N  forecast error  cand/dev-DR4
+  Q1     0.2-2 kAU   2035  0.00414  0.00424  1.017 (0.88-1.15) |  19947  0.01325  3.20
+  Q1       2-6 kAU    949  0.00440  0.00447  1.013 (0.89-1.14) |   4643  0.01286  2.92
+  Q1      6-20 kAU    450  0.00443  0.00455  1.007 (0.89-1.14) |   2052  0.01272  2.87
+  Q1     20-50 kAU     84  0.00454  0.00457  1.016 (0.90-1.12) |    365  0.01246  2.75
+  Q1           all   3518  0.00426  0.00438  1.014 (0.88-1.14) |  27007  0.01314  3.08
+  Q2     0.2-2 kAU   2312  0.00413  0.00432  1.011 (0.89-1.17) |  19947  0.01325  3.21
+  Q2       2-6 kAU    771  0.00438  0.00453  1.002 (0.87-1.14) |   4643  0.01286  2.93
+  Q2      6-20 kAU    360  0.00427  0.00448  1.028 (0.90-1.17) |   2052  0.01272  2.98
+  Q2     20-50 kAU     74  0.00404  0.00415  1.028 (0.91-1.17) |    365  0.01246  3.08
+  Q2           all   3517  0.00421  0.00440  1.011 (0.89-1.16) |  27007  0.01314  3.12
+  Q3     0.2-2 kAU   2711  0.00384  0.00392  1.022 (0.89-1.18) |  19947  0.01325  3.45
+  Q3       2-6 kAU    513  0.00391  0.00405  1.023 (0.89-1.19) |   4643  0.01286  3.29
+  Q3      6-20 kAU    254  0.00428  0.00430  1.023 (0.88-1.15) |   2052  0.01272  2.98
+  Q3     20-50 kAU     39  0.00389  0.00439  1.005 (0.86-1.11) |    365  0.01246  3.20
+  Q3           all   3517  0.00388  0.00398  1.022 (0.89-1.18) |  27007  0.01314  3.39
+  Q4     0.2-2 kAU   2891  0.00503  0.00447  0.904 (0.59-1.16) |  19947  0.01325  2.64
+  Q4       2-6 kAU    451  0.00535  0.00452  0.875 (0.60-1.10) |   4643  0.01286  2.40
+  Q4      6-20 kAU    159  0.00507  0.00440  0.892 (0.72-1.09) |   2052  0.01272  2.51
+  Q4     20-50 kAU     17  0.00550  0.00546  0.971 (0.78-1.08) |    365  0.01246  2.27
+  Q4           all   3518  0.00505  0.00448  0.899 (0.60-1.14) |  27007  0.01314  2.60
+CHECK formula-vs-DR4: PASS -- forecast formula over the real DR4 error on the development pairs of the clean quartiles, median per stratum and bin: 1.002 to 1.028 (mark 0.95-1.05)
+  all development pairs: formula/DR4 0.999; candidates' forecast error over the development DR4 error (medians) 3.04
+
+CHECK fpm-identity: PASS -- posterior mean f_pm from the (f_pm, ws) posterior equals dr4_t3_read.fpm_mean_strata on 12 table sets x 6 fractions x 3 quartiles: largest difference 1.2e-10
+
+DR4 FITS OF THE DEVELOPMENT SET, noise grid ending at 23.1 (calcs/dr4_t3_cfg_read_dw.json); joint fit of the clean quartiles, companion fraction pinned at each grid value; over the 12 table sets: posterior mean f_pm per quartile, mean [smallest, largest]; share of the posterior on ws = 0.045 (shared by the quartiles); lnZ minus the set's best fraction, median [smallest, largest]; sets preferring the fraction
+  fraction 0.00: Q1 9.90 [5.81, 15.83]  Q2 5.83 [2.55, 11.43]  Q3 17.43 [15.84, 22.46] | ws=0.045 share 0.847 [0.077, 0.992] | lnZ -19.93 [-22.87, -16.19] | preferred in 0 of 12
+  fraction 0.10: Q1 3.75 [2.32, 6.68]  Q2 3.49 [1.88, 5.02]  Q3 15.17 [13.80, 17.37] | ws=0.045 share 0.951 [0.711, 0.997] | lnZ +0.00 [+0.00, +0.00] | preferred in 12 of 12
+  fraction 0.20: Q1 3.88 [2.37, 6.22]  Q2 2.77 [1.98, 3.76]  Q3 11.11 [7.08, 13.84] | ws=0.045 share 0.418 [0.048, 0.997] | lnZ -44.90 [-46.69, -43.68] | preferred in 0 of 12
+  fraction 0.35: Q1 3.76 [2.41, 4.80]  Q2 2.13 [1.71, 2.57]  Q3 3.64 [2.95, 4.87] | ws=0.045 share 0.001 [0.000, 0.009] | lnZ -184.42 [-189.23, -180.57] | preferred in 0 of 12
+  fraction 0.50: Q1 2.23 [1.51, 3.88]  Q2 2.05 [1.54, 2.45]  Q3 2.67 [2.11, 3.76] | ws=0.045 share 0.000 [0.000, 0.000] | lnZ -394.77 [-397.99, -387.14] | preferred in 0 of 12
+  fraction 0.70: Q1 1.92 [1.27, 3.40]  Q2 1.93 [1.36, 2.30]  Q3 2.23 [1.91, 2.58] | ws=0.045 share 0.000 [0.000, 0.000] | lnZ -747.19 [-753.45, -739.59] | preferred in 0 of 12
+  preferred fraction: 0.1 in 12 of 12
+
+THE NOISE SETTING "AS DR4" (rule fixed before the run): per clean quartile, x = [DR4 posterior mean f_pm at companion fraction 0.20, joint clean fit, mean over the table sets] x [median DR4 error of the development pairs of the quartile] / [median forecast error of all candidates]; node = the grid node nearest to x in logarithm; ws = 0.045; the same nodes for Newton and the law
+  Q1: f_pm 3.8816 x DR4 error 0.004261 / forecast error 0.013140 = 1.2586 | forecast grid: 1.2 BOTTOM NODE | grid with 8.4: 1.2 BOTTOM NODE
+  Q2: f_pm 2.7662 x DR4 error 0.004209 / forecast error 0.013140 = 0.8861 | forecast grid: 1.2 BOTTOM NODE | grid with 8.4: 1.2 BOTTOM NODE
+  Q3: f_pm 11.1112 x DR4 error 0.003877 / forecast error 0.013140 = 3.2781 | forecast grid: 3.0 | grid with 8.4: 3.0
+  ws = 0.045 (DR4 posterior share on 0.045 at fraction 0.20: 0.418)
+
+TOTAL NOISE PER AXIS, sqrt((f_pm x error)^2 + ws^2), km/s (median errors: the development pairs' DR4 error of the quartile for the DR4 columns, the candidates' forecast error for the forecast columns)
+  quartile | DR4@0.10 ws.045 | DR4@0.20 ws.045 | DR4@0.20 ws0 | asEDR3 N | asEDR3 law | pess N | pess law | AS DR4 || DR4@0.10 over: asEDR3 N, asEDR3 law, pess N, pess law, AS DR4
+  Q1 | 0.04775 | 0.04794 | 0.01654 | 0.05982 | 0.02759 | 0.11422 | 0.05495 | 0.04768 || 0.80, 1.73, 0.42, 0.87, 1.00
+  Q2 | 0.04734 | 0.04648 | 0.01164 | 0.05084 | 0.01577 | 0.10374 | 0.04913 | 0.04768 || 0.93, 3.00, 0.46, 0.96, 0.99
+  Q3 | 0.07404 | 0.06229 | 0.04308 | 0.05084 | 0.01577 | 0.10374 | 0.04913 | 0.05982 || 1.46, 4.70, 0.71, 1.51, 1.24
+  The DR4 totals take ws = 0.045 although that node is the top of a two-node grid (0, 0.045) in the DR4 fits.
+
+checks: 8 PASS, 0 FAIL (none)
