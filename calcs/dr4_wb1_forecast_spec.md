@@ -54,3 +54,65 @@ line L1 of stage 4QL, at the least favourable corner of the registered ranges of
 sector and the eccentricity weight), with every clause tried beforehand on tables that already
 exist. No DR4 pull is made. The registration, the amendment of the signed map and the freeze of
 the sample are the author's and come after the forecast.
+
+## Addition, 2026-12-17 09:16 UTC: what is read from the forecast tables, and its lines (written before any read)
+
+Committed alone and pushed before the read. Reader calcs/dr4_wb1_power.py, tried beforehand on
+existing tables only (the corrected EDR3 tables of stages 4QK, 4QL and 4QM in the place of the
+forecast tables; output data/dr4_wb1_power_trial_standin.txt). On that trial, which is the EDR3
+sample with the stored boost table and says nothing of the candidate sample, every line gave a
+word.
+
+### What is computed
+
+The statistic of the test in preparation: per synthetic sky, T = ln Z(1) - ln Z(0) on the three
+cleaner strata, Z summed over every nuisance node with its prior: the noise axes, the companion
+motion scale, the far-star fraction, the eccentricity weight (0.10, 0.15, 0.20, flat), and the
+companion fraction with an offset between the close bin (0.2 to 2 thousand AU) and the wide
+bins (the three others): the wide bins at the close bin's fraction plus -0.10, 0 or +0.10 where
+that lands on a grid node. Halves A = {31, 202, 404} and B = {101, 303, 505}; skies of the
+candidate sample's size drawn from one half and read with the other; both boost tables (H0 67.4
+and 73.0). Truths: Newton (amplitude 0) and the law (amplitude 1) at the centre (close fraction
+0.20, no offset, weight 0.15) and at the corners that exist on the grid of these tables. The
+remaining nuisances of a truth are an assumption of a forecast and are run in two settings: "as
+EDR3" (the nodes the EDR3 clean strata prefer in data/stage4ql_read.txt) and "pessimistic" (the
+first noise factor one node higher in every stratum and the second noise width one node higher).
+
+### The lines (fixed now)
+
+- F1, the power mark in its forecast form, per setting: t* is the midpoint of the medians of T
+  under the two central truths; o the share of Newtonian skies at or above t* plus the share of
+  law skies below it, taken at the least favourable pair of corners; RESOLVING if o is at most
+  0.10 in both directions and for both boost tables and the law's median is above Newton's
+  everywhere; NOT RESOLVING otherwise.
+- F2, the reach of the two letters, per setting: the share of central law skies that return the
+  word LIKE THE LAW with T at least 25, and the share of central Newtonian skies that return
+  the word LIKE NEWTON with -T at least 10 (the words as in line L2 of stage 4QL, the shares
+  p_N and p_L taken as the largest over the truths of each hypothesis). A letter is REACHED if
+  its share is at least 0.50 in both directions and for both boost tables; NOT REACHED
+  otherwise. By construction a sky is compared with a set that contains its own truth, which
+  caps these shares near 0.95.
+
+### What the forecast cannot give, stated beforehand
+
+The tables hold the fit scripts' coarse companion grid, so only the corners at a close fraction
+of 0.10 exist; one treatment of the error correlation; no truth at 0.8 of the law; the noise
+truths are assumed, not fitted to DR4; strata are quartiles of the EDR3 astrometric excess; the
+noise grid ends at 6.0. Each of these is closed in the tables built on real errors after a
+registration, where the mark is read again. The forecast decides only whether the test is worth
+registering in this form.
+
+### What each outcome means
+
+F1 RESOLVING and both letters REACHED in the setting "as EDR3": the registration goes to the
+author as drafted. The detection letter NOT REACHED: the signed grade of 25 units is out of
+reach for this sample, and the test is registered as what it can do (the limit letter only) or
+the sample is widened, which is the author's decision. F1 NOT RESOLVING in the setting "as EDR3":
+the test is not registered in this form. An outcome that holds "as EDR3" and fails
+"pessimistic" is reported as depending on the noise DR4 actually has, which the first pull
+(errors only) will show.
+
+### My statements, before the read
+
+F1 RESOLVING as EDR3: 0.85; pessimistic: 0.55. The limit letter REACHED as EDR3: 0.85. The
+detection letter REACHED as EDR3: 0.45.
