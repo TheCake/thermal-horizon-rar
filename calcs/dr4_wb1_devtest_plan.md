@@ -17,3 +17,13 @@ Written and pushed before the query. Script: calcs/dr4_wb1_pull.py as committed 
 7. Scope. The test reads nothing of any candidate pair of the new test. It is not a test of gravity and moves no credence.
 
 8. Statement of the main session before the query: PASS 0.70; the first attempt accepted by the archive without a correction 0.35.
+
+## Addition, 2026-12-17 18:34 UTC: the outcome
+
+Four attempts between 18:24 and 18:31 UTC on 2026-12-17. The archive aborted each of them at its anonymous limit of 60 s, on the first part, and returned no rows: with 3,000 uploaded rows (the joined statement), with 500 rows, with 500 rows and the cone statement alone, and with 20 rows. Job ids, creation times and run times are in data/dr4_wb1_jobs.jsonl (the run times there are measured on this machine and include the polling: 63 to 74 s). The run time did not fall with the number of rows, so smaller parts do not help. The call form of IVO_EPOCH_PROP_POS raised no syntax error; whether it gives the right positions was not tested. The corrections between the attempts are the commits 4b21c3c, 9925f6e and 60cdd2e (after e68d907, which added the run times to the record); none of them changes the pass mark, the uploaded rows, the returned columns, the cone, the G window or the one-candidate rule. Two further attempts would have been allowed and were not used.
+
+This is neither a PASS nor a measured FAIL in the sense of item 3: nothing came back to compare. It is taken as the second branch of item 6, the cautious one: the archive-side match is not available to an anonymous user, and the registration of the new test uses the local match of Test 3, with the blind on the candidates declared a blind by procedure. Not tried: the longer limits of a logged-in user.
+
+Statements against the outcome. PASS, 0.70: did not come. The first attempt accepted without a correction, 0.35: did not come.
+
+No row of any kind came down; nothing of a candidate pair of the new test was read; moves no credence.
