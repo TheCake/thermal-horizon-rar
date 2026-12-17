@@ -27,7 +27,10 @@
 #                (private/t3_prep/dr4_prereg_draft2_1217.md Section 4), NOT
 #                to be started by a helper: v4 list, nodes 0, 0.8 and 1, the
 #                companion grid 0.05 apart from 0 to 0.50 (WB1_FCOMP=fine,
-#                0.70 kept), rho R in n (nested), 0, 1; 108 ids; tags wb1h...
+#                0.70 kept), rho R in n (nested), 0, 1; noise factor grid
+#                0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4 in units of
+#                the candidates' own errors (WB1_FPMLOW=0.9,
+#                WB1_FPMX=4.2,6.0,8.4); 108 ids; tags wb1h...
 #
 #   bash calcs/dr4_wb1.sh list              state of every id
 #   bash calcs/dr4_wb1.sh dry [ids]         environment, commands, the count
@@ -115,6 +118,7 @@ set_env() {
       export T3_TOBS=5.28 T3_DT=1.43 T3_RHO=$rho T3_FPMSEL=3.0 T3_SIGO=table
       export T3_ETAWR=1.05,0.$w T3_CELLS=$p:BE WB1_NODES=0,0.8,1
       export WB1_SAMPLE=cand WB1_STANDIN=a WB1_DEPTH=dev WB1_FCOMP=fine
+      export WB1_FPMX=4.2,6.0,8.4 WB1_FPMLOW=0.9
       export WB1_TABLE=data/efe_boost_be_h$h.npy WB1_LIST=v4
       if [ "$p" != "31" ] && [ "$p" != "101" ]; then export T3_SEEDX=$p; fi
       TAG=wb1h${h}w${w}r${r}p${p}; POP=$p;;
@@ -182,7 +186,7 @@ case "$MODE" in
     if [ "$MODE" = "dryv4" ]; then set_ids=$V4; else set_ids=$FULL; fi
     for id in $set_ids; do
       set_env "$id"
-      echo "$id tag $TAG: T3_RHO=$T3_RHO T3_ETAWR=$T3_ETAWR T3_CELLS=$T3_CELLS ${T3_SEEDX:+T3_SEEDX=$T3_SEEDX }WB1_TABLE=$WB1_TABLE WB1_NODES=$WB1_NODES WB1_LIST=$WB1_LIST ${WB1_FCOMP:+WB1_FCOMP=$WB1_FCOMP} [$(state_of "$TAG")]"
+      echo "$id tag $TAG: T3_RHO=$T3_RHO T3_ETAWR=$T3_ETAWR T3_CELLS=$T3_CELLS ${T3_SEEDX:+T3_SEEDX=$T3_SEEDX }WB1_TABLE=$WB1_TABLE WB1_NODES=$WB1_NODES WB1_LIST=$WB1_LIST ${WB1_FCOMP:+WB1_FCOMP=$WB1_FCOMP} ${WB1_FPMX:+WB1_FPMX=$WB1_FPMX }${WB1_FPMLOW:+WB1_FPMLOW=$WB1_FPMLOW }[$(state_of "$TAG")]"
     done
     n=$(echo $set_ids | wc -w)
     echo
@@ -193,7 +197,10 @@ case "$MODE" in
       echo "estimate: about 2 h; disk about 0.19 GB per run, 6.8 GB in all"
     else
       echo "full configuration: $n runs (2 H0 x 3 weights x 3 rho x 6 populations), nodes 0, 0.8, 1, fine companion grid"
-      echo "timed: see data/dr4_wb1.log (id h674w15rnp31, node 0.8 alone) and the helper's report for the estimate"
+      echo "noise factor grid: 10 nodes (0.9 to 8.4) against 8 in the timed run; time and disk of the evaluation scale with the nodes"
+      echo "timed (data/dr4_wb1.log, tag wb1h674w15rnp31n08, 8 noise nodes): one node alone 15.1 min, 189 MB"
+      echo "estimate with 10 noise nodes: one node alone about 18.6 min, a run of three nodes about 54 min alone, about 107 min at 12 side by side"
+      echo "  (x2 from the f set); 108 runs in 9 waves: about 16 h (13 to 23 h); disk about 236 MB per node, 0.71 GB per run, about 76 GB in all"
     fi;;
   startv4|startfull)
     [ "${WB1_QUEUE_GO:-}" = "1" ] || { echo "$MODE needs WB1_QUEUE_GO=1 (not to be started by a helper)"; exit 2; }

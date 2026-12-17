@@ -1,0 +1,18 @@
+dr4_wb1_checks source, 2026-12-17T12:54:06Z; no DR4 file, no velocity of a candidate pair
+  dr4_wb1_run --check: every WB1 switch at its default: the source and T3_FPMX equal calcs/stage4qk_run.py build() for both scripts, read-time fix on and off
+  dr4_wb1_run --check {'WB1_NODES': '0,1'}: compiles; differs from the 4QK source only by its own replacements (undone: equal); T3_FPMX='4.2,6.0'
+  dr4_wb1_run --check {'WB1_NODES': '0,0.3,1'}: compiles; differs from the 4QK source only by its own replacements (undone: equal); T3_FPMX='4.2,6.0'
+  dr4_wb1_run --check {'WB1_NODES': '0,1', 'WB1_TABLE': 'data/efe_boost_be_h674.npy'}: compiles; differs from the 4QK source only by its own replacements (undone: equal); T3_FPMX='4.2,6.0'
+  dr4_wb1_run --check {'WB1_NODES': '0,1', 'WB1_FCOMP': 'fine'}: compiles; differs from the 4QK source only by its own replacements (undone: equal); T3_FPMX='4.2,6.0'
+  dr4_wb1_run --check {'WB1_NODES': '0,1', 'WB1_FPMX': '4.2,6.0,8.4,11.8'}: compiles; differs from the 4QK source only by its own replacements (undone: equal); T3_FPMX='4.2,6.0,8.4,11.8'
+  dr4_wb1_run --check {'WB1_NODES': '0,0.8,1', 'WB1_SAMPLE': 'cand', 'WB1_DEPTH': 'dev', 'WB1_TABLE': 'data/efe_boost_be_h674.npy', 'WB1_FCOMP': 'fine', 'WB1_FPMX': '4.2,6.0,8.4', 'WB1_FPMLOW': '0.9'}: compiles; differs from the 4QK source only by its own replacements (undone: equal); T3_FPMX='4.2,6.0,8.4'
+  dr4_wb1_run --check {'WB1_NODES': '0,1', 'WB1_DEPTH': 'own'}: compiles; differs from the 4QK source only by its own replacements (undone: equal); T3_FPMX='4.2,6.0'
+  dr4_wb1_run --check {'WB1_NODES': '0,1', 'WB1_SAMPLE': 'cand'}: compiles; differs from the 4QK source only by its own replacements (undone: equal); T3_FPMX='4.2,6.0'
+  dr4_wb1_run --check {'WB1_NODES': '0,1', 'WB1_SAMPLE': 'cand', 'WB1_STANDIN': 'b'}: compiles; differs from the 4QK source only by its own replacements (undone: equal); T3_FPMX='4.2,6.0'
+  dr4_wb1_run --check {'WB1_NODES': '0,1', 'WB1_SAMPLE': 'cand', 'WB1_DEPTH': 'dev', 'WB1_TABLE': 'data/efe_boost_be_h730.npy', 'WB1_FCOMP': 'fine', 'WB1_FPMX': '4.2,6.0,8.4'}: compiles; differs from the 4QK source only by its own replacements (undone: equal); T3_FPMX='4.2,6.0,8.4'
+  dr4_wb1_run --check {'WB1_SAMPLE': 'cand'}: refused, as it must be
+  dr4_wb1_run --check {'WB1_NODES': '1,0'}: refused, as it must be
+  dr4_wb1_run --check: 9J with a WB1 switch refused, as it must be
+S1+S2 PASS: dr4_wb1_run.check(): defaults equal stage 4QK; every switch compiles and undoes to the 4QK source; refusals hold
+
+1 checks, 1 PASS, 0 FAIL

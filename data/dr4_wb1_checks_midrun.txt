@@ -1,0 +1,85 @@
+dr4_wb1_checks_midrun, 2026-12-17T13:00:40Z
+What happened: the queue of the g ids (calcs/dr4_wb1.sh startv4, started from commit a558c36) was still starting runs when calcs/dr4_wb1_run.py was edited for the next configuration (a new switch WB1_FPMLOW, default empty). Two runs, g730w20p404 and g730w20p505, started after that edit and loaded the edited wrapper; g730w20p303 started before it (control).
+What is compared, per id: the source of calcs/stage9i_finealpha.py as the wrapper transforms it, the T3_FPMX it sets, the WB1 values it reads and the environment it passes, once with the wrapper and model module of a558c36 (a scratch copy of a558c36) and once with the working tree. The environment of each id is that of the dry listing of calcs/dr4_wb1.sh at a558c36. Nothing is run on the GPU; no table and no log of the queue is read.
+calcs/dr4_wb1_model.py byte for byte as at a558c36: True
+calcs/dr4_wb1_run.py last modified 2026-12-17 12:52:21 UTC; the two runs started at 12:52:52 and 12:53:07 UTC: after it True
+
+id g730w20p404
+  environment passed (T3 and WB1 variables of the queue): 17 values
+    T3MODE=two
+    T3_CELLS=404:BE
+    T3_DT=1.43
+    T3_ETAWR=1.05,0.20
+    T3_FPMSEL=3.0
+    T3_PHASE=1
+    T3_RHO=nested
+    T3_SEEDX=404
+    T3_SIGO=table
+    T3_TAG=wb1g730w20p404
+    T3_TOBS=5.28
+    WB1_DEPTH=dev
+    WB1_LIST=v4
+    WB1_NODES=0,1
+    WB1_SAMPLE=cand
+    WB1_STANDIN=a
+    WB1_TABLE=data/efe_boost_be_h730.npy
+  transformed source SHA-256  a558c36 371576f55d0cb93a96c5f1ef74665ffc3383b8a96c0e180a4b7242c361bc971a
+                              now     371576f55d0cb93a96c5f1ef74665ffc3383b8a96c0e180a4b7242c361bc971a   equal: True
+  T3_FPMX                     a558c36 '4.2,6.0'  now '4.2,6.0'   equal: True
+  environment passed          equal: True
+  WB1 values read             common keys equal: True; only in the present wrapper: {'WB1_FPMLOW': ''} (printed in the run's console, not passed to the fit script)
+  KERNEL INPUTS EQUAL: True
+
+id g730w20p505
+  environment passed (T3 and WB1 variables of the queue): 17 values
+    T3MODE=two
+    T3_CELLS=505:BE
+    T3_DT=1.43
+    T3_ETAWR=1.05,0.20
+    T3_FPMSEL=3.0
+    T3_PHASE=1
+    T3_RHO=nested
+    T3_SEEDX=505
+    T3_SIGO=table
+    T3_TAG=wb1g730w20p505
+    T3_TOBS=5.28
+    WB1_DEPTH=dev
+    WB1_LIST=v4
+    WB1_NODES=0,1
+    WB1_SAMPLE=cand
+    WB1_STANDIN=a
+    WB1_TABLE=data/efe_boost_be_h730.npy
+  transformed source SHA-256  a558c36 371576f55d0cb93a96c5f1ef74665ffc3383b8a96c0e180a4b7242c361bc971a
+                              now     371576f55d0cb93a96c5f1ef74665ffc3383b8a96c0e180a4b7242c361bc971a   equal: True
+  T3_FPMX                     a558c36 '4.2,6.0'  now '4.2,6.0'   equal: True
+  environment passed          equal: True
+  WB1 values read             common keys equal: True; only in the present wrapper: {'WB1_FPMLOW': ''} (printed in the run's console, not passed to the fit script)
+  KERNEL INPUTS EQUAL: True
+
+id g730w20p303
+  environment passed (T3 and WB1 variables of the queue): 17 values
+    T3MODE=two
+    T3_CELLS=303:BE
+    T3_DT=1.43
+    T3_ETAWR=1.05,0.20
+    T3_FPMSEL=3.0
+    T3_PHASE=1
+    T3_RHO=nested
+    T3_SEEDX=303
+    T3_SIGO=table
+    T3_TAG=wb1g730w20p303
+    T3_TOBS=5.28
+    WB1_DEPTH=dev
+    WB1_LIST=v4
+    WB1_NODES=0,1
+    WB1_SAMPLE=cand
+    WB1_STANDIN=a
+    WB1_TABLE=data/efe_boost_be_h730.npy
+  transformed source SHA-256  a558c36 371576f55d0cb93a96c5f1ef74665ffc3383b8a96c0e180a4b7242c361bc971a
+                              now     371576f55d0cb93a96c5f1ef74665ffc3383b8a96c0e180a4b7242c361bc971a   equal: True
+  T3_FPMX                     a558c36 '4.2,6.0'  now '4.2,6.0'   equal: True
+  environment passed          equal: True
+  WB1 values read             common keys equal: True; only in the present wrapper: {'WB1_FPMLOW': ''} (printed in the run's console, not passed to the fit script)
+  KERNEL INPUTS EQUAL: True
+
+all three ids: kernel inputs equal: True

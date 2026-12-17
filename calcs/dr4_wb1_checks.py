@@ -8,6 +8,14 @@ Modes (repository root):
          those of calcs/stage4qk_run.py build() (both scripts, read-time fix
          on and off); S2 every switch: compiles, and undoing its own
          replacements gives the 4QK source back; refusals. No GPU.
+  py -X utf8 calcs/dr4_wb1_checks.py dryh      (the same for the h ids of
+      calcs/dr4_wb1.sh: nodes 0, 0.8, 1, fine companion grid, noise grid
+      0.9 to 8.4; with WB1_LIST=v4 as those ids; adds D10, D11)
+  py -X utf8 calcs/dr4_wb1_checks.py dump OUT.json  /  compare A B [REF NAME]
+      SHA-256 of every kernel input and data-side array of the forecast id
+      f674w15p31 (g674w15p31 with WB1_LIST=v4), and their comparison; with
+      env WB1_OLDDIR the older dr4_wb1_model.py / dr4_wb1_run.py of that
+      directory are used (the reference)
   py -X utf8 calcs/dr4_wb1_checks.py dry
       the transformed 9I, candidate mode, depth dev, run on the CPU up to
       the first model function (the integrator is NOT loaded: its exec is
@@ -126,8 +134,19 @@ def dry_globals(standin):
     return g
 
 
-def mode_dry():
+H_ENV = dict(WB1_NODES='0,0.8,1', WB1_FCOMP='fine', WB1_FPMX='4.2,6.0,8.4',
+             WB1_FPMLOW='0.9', WB1_TABLE='data/efe_boost_be_h674.npy')
+H_FPM = [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4]
+H_FC = [0.0, 0.10, 0.20, 0.35, 0.50, 0.70, 0.05, 0.15, 0.25, 0.30, 0.40,
+        0.45]
+
+
+def mode_dry(h=False):
+    """h: the full configuration of the h ids (calcs/dr4_wb1.sh) in place
+    of the forecast configuration"""
     import csv
+    if h:
+        EXTRA_ENV.update(H_ENV)
     ga = dry_globals('a')
     M = sys.modules['dr4_wb1_model']
     st_a = dict(M.STATE)
@@ -217,11 +236,23 @@ def mode_dry():
         'equal; the data histograms differ')
     src = sys.modules['dr4_wb1_run'].build(
         sys.modules['dr4_wb1_run'].S9I, False)[0]
+    nodes = [0.0, 0.8, 1.0] if h else [0.0, 1.0]
     chk('D9', np.array_equal(ga['LNY_U'], gb['LNY_U'])
-        and ga['A_FINE'].tolist() == [0.0, 1.0]
+        and ga['A_FINE'].tolist() == nodes
         and src.count("AI_TRUE = 0" + chr(10)) == 1,
         f"node list {ga['A_FINE'].tolist()}, synthetic truth index 0 in "
         f"the transformed source")
+    if h:
+        fpm = [float(x) for x in ga['FPM_G9']]
+        fc = [float(x) for x in ga['FCOMP_GRID']]
+        chk('D10', fpm == H_FPM and fc == H_FC
+            and ga['LNPI'].shape == (12,) and gb['FPM_G9'].tolist() == fpm,
+            f"noise factor grid {fpm}; companion grid {fc}; prior over the "
+            f"companion grid has {ga['LNPI'].shape[0]} nodes")
+        tmax = float(np.max(ga['TAB_B']))
+        chk('D11', H_ENV['WB1_TABLE'] in src and abs(tmax - 1.3100) < 5e-4,
+            f"boost table {H_ENV['WB1_TABLE']} in the transformed source; "
+            f"largest boost read {tmax:.4f} (that table's plateau, 1.3100)")
 
 
 def _lpp(stage, tag, seed=31, law='BE'):
@@ -317,10 +348,10 @@ def mode_dump(out):
         H[f'kernel vp a={al}'] = _sha(vp)
         H[f'kernel uph a={al}'] = _sha(uph)
     io.open(out, 'w', encoding='utf-8').write(json.dumps(H, indent=0))
-    P(f"  {len(H)} arrays hashed -> {out}")
+    P(f"  {len(H)} arrays hashed -> {os.path.basename(out)}")
 
 
-def mode_compare(fa, fb):
+def mode_compare(fa, fb, ref='07a01e8'):
     import json
     A = json.load(io.open(fa, encoding='utf-8'))
     B = json.load(io.open(fb, encoding='utf-8'))
@@ -329,22 +360,26 @@ def mode_compare(fa, fb):
     for k in sorted(A):
         P(f"  {'same' if A[k] == B.get(k) else 'DIFFERS'}  {k}")
     chk('B1', not diff and len(A) == len(B),
-        f"{len(A)} arrays of the baseline forecast configuration (id "
-        f"f674w15p31: population 31, both nodes, the kernel's inputs, the "
-        f"pools, templates, strata and depth stand-in) bit for bit equal "
-        f"between the code at 07a01e8 ({fa}) and the working tree ({fb})"
+        f"{len(A)} arrays of the forecast configuration (id "
+        f"{'g' if LIST_ENV == 'v4' else 'f'}674w15p31, list "
+        f"{LIST_ENV or 'baseline'}: population 31, both nodes, the kernel's "
+        f"inputs, the pools, templates, strata and depth stand-in) bit for "
+        f"bit equal between the code at {ref} (a scratch copy of {ref}) and "
+        f"the working tree"
         + (f"; differ: {diff}" if diff else ''))
 
 
 def main():
     a = sys.argv[1:]
-    P(f"dr4_wb1_checks {' '.join(a)}, "
+    P(f"dr4_wb1_checks {' '.join(os.path.basename(x) for x in a)}, "
       f"{time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}; no DR4 file, "
       f"no velocity of a candidate pair")
     if a == ['source']:
         mode_source()
     elif a == ['dry']:
         mode_dry()
+    elif a == ['dryh']:
+        mode_dry(h=True)
     elif len(a) == 2 and a[0] == 'identity':
         mode_identity(a[1])
     elif len(a) == 2 and a[0] == 'dump':
@@ -352,6 +387,13 @@ def main():
         return
     elif len(a) == 3 and a[0] == 'compare':
         mode_compare(a[1], a[2])
+    elif len(a) == 5 and a[0] == 'compare':
+        # compare A B REF NAME -> data/dr4_wb1_checks_compare_NAME.txt
+        mode_compare(a[1], a[2], a[3])
+        write(f'compare_{a[4]}')
+        if any(not c for _, c in RES):
+            sys.exit(1)
+        return
     elif len(a) == 3 and a[0] == 'standin':
         mode_standin(a[1], a[2])
     else:

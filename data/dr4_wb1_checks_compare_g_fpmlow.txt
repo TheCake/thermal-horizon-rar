@@ -1,0 +1,125 @@
+dr4_wb1_checks compare g_old.json g_new.json a558c36 g_fpmlow, 2026-12-17T13:03:17Z; no DR4 file, no velocity of a candidate pair
+  same  A_FINE
+  same  LNPI
+  same  LNY_U
+  same  Mtot_d
+  same  STRATA[0].FB[0]
+  same  STRATA[0].FB[1]
+  same  STRATA[0].FB[2]
+  same  STRATA[0].FB[3]
+  same  STRATA[0].PLs[0]
+  same  STRATA[0].PLs[1]
+  same  STRATA[0].PLs[2]
+  same  STRATA[0].PLs[3]
+  same  STRATA[0].UB[0]
+  same  STRATA[0].UB[1]
+  same  STRATA[0].UB[2]
+  same  STRATA[0].UB[3]
+  same  STRATA[1].FB[0]
+  same  STRATA[1].FB[1]
+  same  STRATA[1].FB[2]
+  same  STRATA[1].FB[3]
+  same  STRATA[1].PLs[0]
+  same  STRATA[1].PLs[1]
+  same  STRATA[1].PLs[2]
+  same  STRATA[1].PLs[3]
+  same  STRATA[1].UB[0]
+  same  STRATA[1].UB[1]
+  same  STRATA[1].UB[2]
+  same  STRATA[1].UB[3]
+  same  STRATA[2].FB[0]
+  same  STRATA[2].FB[1]
+  same  STRATA[2].FB[2]
+  same  STRATA[2].FB[3]
+  same  STRATA[2].PLs[0]
+  same  STRATA[2].PLs[1]
+  same  STRATA[2].PLs[2]
+  same  STRATA[2].PLs[3]
+  same  STRATA[2].UB[0]
+  same  STRATA[2].UB[1]
+  same  STRATA[2].UB[2]
+  same  STRATA[2].UB[3]
+  same  STRATA[3].FB[0]
+  same  STRATA[3].FB[1]
+  same  STRATA[3].FB[2]
+  same  STRATA[3].FB[3]
+  same  STRATA[3].PLs[0]
+  same  STRATA[3].PLs[1]
+  same  STRATA[3].PLs[2]
+  same  STRATA[3].PLs[3]
+  same  STRATA[3].UB[0]
+  same  STRATA[3].UB[1]
+  same  STRATA[3].UB[2]
+  same  STRATA[3].UB[3]
+  same  STRATA_O[0][0]
+  same  STRATA_O[0][1]
+  same  STRATA_O[0][2]
+  same  STRATA_O[0][3]
+  same  STRATA_O[1][0]
+  same  STRATA_O[1][1]
+  same  STRATA_O[1][2]
+  same  STRATA_O[1][3]
+  same  STRATA_O[2][0]
+  same  STRATA_O[2][1]
+  same  STRATA_O[2][2]
+  same  STRATA_O[2][3]
+  same  STRATA_O[3][0]
+  same  STRATA_O[3][1]
+  same  STRATA_O[3][2]
+  same  STRATA_O[3][3]
+  same  TAB_B
+  same  depth.cpsi
+  same  depth.q
+  same  depth.s_d
+  same  depth.sig_ok
+  same  depth.spsi
+  same  gam_d
+  same  kernel e
+  same  kernel tab a=0.0
+  same  kernel tab a=1.0
+  same  kernel uph a=0.0
+  same  kernel uph a=1.0
+  same  kernel vp a=0.0
+  same  kernel vp a=1.0
+  same  ok
+  same  pop.M_s
+  same  pop.a_s
+  same  pop.comp1.P
+  same  pop.comp1.mh
+  same  pop.comp1.uc
+  same  pop.comp1.w
+  same  pop.comp1.wO
+  same  pop.comp1.wd
+  same  pop.comp1.wdO
+  same  pop.comp2.P
+  same  pop.comp2.mh
+  same  pop.comp2.uc
+  same  pop.comp2.w
+  same  pop.comp2.wO
+  same  pop.comp2.wd
+  same  pop.comp2.wdO
+  same  pop.e2
+  same  pop.ef
+  same  pop.f_ip
+  same  pop.gn1
+  same  pop.gn2
+  same  pop.gs
+  same  pop.h1
+  same  pop.h2
+  same  pop.los
+  same  pop.pick[0]
+  same  pop.pick[1]
+  same  pop.pick[2]
+  same  pop.pick[3]
+  same  pop.psi0
+  same  pop.u_e
+  same  pop.u_mix
+  same  pop.uph
+  same  ruwe
+  same  s_d
+  same  sig_ok
+  same  source of 9I as transformed
+  same  vt_d
+B1 PASS: 121 arrays of the forecast configuration (id g674w15p31, list v4: population 31, both nodes, the kernel's inputs, the pools, templates, strata and depth stand-in) bit for bit equal between the code at a558c36 (a scratch copy of a558c36) and the working tree
+
+1 checks, 1 PASS, 0 FAIL

@@ -49,10 +49,18 @@ TAB_DEFAULT = 'data/efe_boost_be_g1p2.npy'
 FPMX_DEFAULT = '4.2,6.0'
 TAG_PREFIX = 'wb1'
 WB1_KEYS = ('WB1_NODES', 'WB1_TABLE', 'WB1_DEPTH', 'WB1_FPMX', 'WB1_FCOMP',
-            'WB1_SAMPLE', 'WB1_STANDIN')
+            'WB1_SAMPLE', 'WB1_STANDIN', 'WB1_FPMLOW')
 DEFAULTS = {'WB1_NODES': '', 'WB1_TABLE': '', 'WB1_DEPTH': 'off',
             'WB1_FPMX': '', 'WB1_FCOMP': '', 'WB1_SAMPLE': 'edr3',
-            'WB1_STANDIN': 'a'}
+            'WB1_STANDIN': 'a', 'WB1_FPMLOW': ''}
+# WB1_FPMLOW: '' (default) or one noise-factor node below the first node of
+# the fit scripts' FPM_GRID (1.2), put FIRST in that grid (the grid stays
+# ascending; the extra nodes of T3_FPMX follow it as before). In the
+# two-epoch mode FPM_GRID enters only through FPM_G9 (9I L544, L562); its
+# other uses (L892, L928, L931, L957) are the legacy and identity-point
+# paths, which a WB1 run does not take (T3_LG is False off the identity
+# point).
+A_FPM = "FPM_GRID = np.array([1.2, 1.5, 1.8, 2.1, 2.4, 3.0])\n"
 
 # ---------------------------------------------------------------- anchors
 A_IMPORT = "T3MODE = os.environ.get('T3MODE', '')\n"
@@ -130,6 +138,12 @@ def wb1_reps(path, e):
                      "assert np.array_equal(_wb1_lny, LNY_U), "
                      "'WB1: the BE table is not on the ln y grid of the "
                      "stored tables'\n", 1, 'WB1: BE boost table'))
+    if e['WB1_FPMLOW']:
+        lo = float(e['WB1_FPMLOW'])
+        assert 0.0 < lo < 1.2, f'WB1_FPMLOW={lo}: one node between 0 and 1.2'
+        reps.append((A_FPM, f"FPM_GRID = np.array([{lo!r}, 1.2, 1.5, 1.8, "
+                     f"2.1, 2.4, 3.0])\n", 1,
+                     'WB1: one noise-factor node below the grid'))
     if e['WB1_FCOMP'] == 'fine':
         reps += [
             (A_FC, FC_FINE, 1, 'WB1: companion fraction nodes appended'),
@@ -203,6 +217,9 @@ def check():
         dict(WB1_NODES='0,1', WB1_TABLE='data/efe_boost_be_h674.npy'),
         dict(WB1_NODES='0,1', WB1_FCOMP='fine'),
         dict(WB1_NODES='0,1', WB1_FPMX='4.2,6.0,8.4,11.8'),
+        dict(WB1_NODES='0,0.8,1', WB1_SAMPLE='cand', WB1_DEPTH='dev',
+             WB1_TABLE='data/efe_boost_be_h674.npy', WB1_FCOMP='fine',
+             WB1_FPMX='4.2,6.0,8.4', WB1_FPMLOW='0.9'),
         dict(WB1_NODES='0,1', WB1_DEPTH='own'),
         dict(WB1_NODES='0,1', WB1_SAMPLE='cand'),
         dict(WB1_NODES='0,1', WB1_SAMPLE='cand', WB1_STANDIN='b'),

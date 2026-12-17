@@ -1,4 +1,4 @@
-dr4_wb1_checks compare C:/Users/hfili/AppData/Local/Temp/claude/c--Users-hfili-Projects-PhysicsResearch/27577bf4-8ef1-4efa-884e-e3fc58302793/scratchpad/h1217c/old.json C:/Users/hfili/AppData/Local/Temp/claude/c--Users-hfili-Projects-PhysicsResearch/27577bf4-8ef1-4efa-884e-e3fc58302793/scratchpad/h1217c/new.json, 2026-12-17T11:04:16Z; no DR4 file, no velocity of a candidate pair
+dr4_wb1_checks compare f_old.json f_new.json, 2026-12-17T13:03:17Z; no DR4 file, no velocity of a candidate pair
   same  A_FINE
   same  LNPI
   same  LNY_U
@@ -120,6 +120,6 @@ dr4_wb1_checks compare C:/Users/hfili/AppData/Local/Temp/claude/c--Users-hfili-P
   same  sig_ok
   same  source of 9I as transformed
   same  vt_d
-B1 PASS: 121 arrays of the baseline forecast configuration (id f674w15p31: population 31, both nodes, the kernel's inputs, the pools, templates, strata and depth stand-in) bit for bit equal between the code at 07a01e8 (C:/Users/hfili/AppData/Local/Temp/claude/c--Users-hfili-Projects-PhysicsResearch/27577bf4-8ef1-4efa-884e-e3fc58302793/scratchpad/h1217c/old.json) and the working tree (C:/Users/hfili/AppData/Local/Temp/claude/c--Users-hfili-Projects-PhysicsResearch/27577bf4-8ef1-4efa-884e-e3fc58302793/scratchpad/h1217c/new.json)
+B1 PASS: 121 arrays of the forecast configuration (id f674w15p31, list baseline: population 31, both nodes, the kernel's inputs, the pools, templates, strata and depth stand-in) bit for bit equal between the code at 07a01e8 (a scratch copy of 07a01e8) and the working tree
 
 1 checks, 1 PASS, 0 FAIL

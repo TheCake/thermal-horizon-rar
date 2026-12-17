@@ -1,0 +1,18 @@
+dr4_wb1_checks dryh, 2026-12-17T12:54:06Z; no DR4 file, no velocity of a candidate pair
+  dry run of 9I (stand-in a): 20 s
+  dry run of 9I (stand-in b): 18 s
+D1 PASS: candidates 38772 (38,772 listed), disjoint from Paper 1's 14071 pairs
+  candidates per separation bin [27418, 7355, 3338, 661]
+D2 PASS: the script's catalogue is the blind view: proper motions 0, radial velocities NaN, every row
+D3 PASS: the data side is the stand-in (a: 1.0, 45 deg; b: 0.5, 15 deg)
+D4 PASS: sqrt(2) sigma_O vs the list's forecast statistic: largest relative difference 9.60e-05; sqrt(2) sigma_S vs its EDR3 statistic 2.30e-05 (bar 1e-4, the list's printed digits)
+  sigma_O / sigma_S: median 0.351; sigma_O median 0.0130 km/s
+D5 PASS: strata from EDR3 ruwe (pair maximum), all finite; quartile sizes [9693, 9693, 9693, 9693]; edges [1.0429, 1.1053, 1.3184]
+D6 PASS: sigma_O pools per stratum and bin are the forecast errors of the same pairs, same order; rho nested (rho_one False); off the identity point
+D7 PASS: depth dev: 5 pool sets registered (4 strata + all), q finite for every candidate; q median 1.300e-03
+D8 PASS: stand-ins a and b: mask, separations, masses, sigma_S, ruwe, every pool (S, O), both acceptance templates and the depth stand-in equal; the data histograms differ
+D9 PASS: node list [0.0, 0.8, 1.0], synthetic truth index 0 in the transformed source
+D10 PASS: noise factor grid [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4]; companion grid [0.0, 0.1, 0.2, 0.35, 0.5, 0.7, 0.05, 0.15, 0.25, 0.3, 0.4, 0.45]; prior over the companion grid has 12 nodes
+D11 PASS: boost table data/efe_boost_be_h674.npy in the transformed source; largest boost read 1.3100 (that table's plateau, 1.3100)
+
+11 checks, 11 PASS, 0 FAIL
