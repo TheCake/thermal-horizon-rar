@@ -112,6 +112,7 @@ DEV_IDS_SHA = ('1d06e423bdb6e121e442bb53fd36d18db19c8cb8f5579b71bbdce46a9af97a'
                'c5')                              # PREREG-DR4-T3T4.md Sec. 1
 DEV_CP = 'data/dr4_t3_pull/t3cp.csv'              # Test 3 counterparts (ids)
 NROW = 3000
+NROW_AS = 500     # parts of ADQL_AS (3,000 rows: aborted at the 60 s limit, 2026-12-17)
 EP_EDR3 = 2016.0
 EP_DR4 = B.REF_EPOCH
 R_CONE = B.R_MATCH_MAS + 0.01                     # Test 3's tolerance
@@ -400,16 +401,17 @@ def run_job(net, jobs, name, query, cols, table, out_path=None, d=None,
 
 
 def run_parts(net, jobs, d, name, query, table, cols, keep_files=True):
-    """the upload cut into NROW rows per job; results stacked in upload
-    order, column names in lower case; None (with a message) if a part
-    did not complete"""
+    """the upload cut into NROW rows per job (NROW_AS for ADQL_AS);
+    results stacked in upload order, column names in lower case; None
+    (with a message) if a part did not complete"""
+    nrow = NROW_AS if query == ADQL_AS else NROW
     from astropy.table import Table, vstack
     n = len(next(iter(cols.values())))
     pdir = os.path.join(d, 'parts')
     os.makedirs(pdir, exist_ok=True)
     got = []
-    for i in range(-(-n//NROW)):
-        sl = slice(i*NROW, (i + 1)*NROW)
+    for i in range(-(-n//nrow)):
+        sl = slice(i*nrow, (i + 1)*nrow)
         out = os.path.join(pdir, f'{name}_{i:03d}.vot') if keep_files else None
         rec, res = run_job(net, jobs, f'{name}_part_{i:03d}', query,
                            {k: v[sl] for k, v in cols.items()}, table,
@@ -907,7 +909,7 @@ def dry(mode, tests):
         _q(ADQL_AS)
         P(f"  query SHA-256 (named in {DEVTEST_FILE}): {sha_text(ADQL_AS)}")
         P(f"  upload: 28,142 rows x pair, star, source_id; "
-          f"{-(-28142//NROW)} jobs of {NROW} rows; compared with {DEV_CP} "
+          f"{-(-28142//NROW_AS)} jobs of {NROW_AS} rows; compared with {DEV_CP} "
           f"(28,141 stars by data/dr4_t3_jobs.json, the 14,070 pairs Test 3 "
           f"kept): the share of these pairs whose two DR4 identifiers equal "
           f"the server-side counterparts; pass mark DEVTEST_MIN = "
@@ -935,7 +937,7 @@ def dry(mode, tests):
         P(f"  columns asked: {', '.join(cols_of(ADQL_AS))}")
         P(f"  upload wb1up: {2*n:,} rows x pair, star, source_id (star 2p, "
           f"2p+1 = components 1, 2 of pair p in list order); "
-          f"{-(-2*n//NROW)} jobs of {NROW} rows")
+          f"{-(-2*n//NROW_AS)} jobs of {NROW_AS} rows (server-side)")
         P("  matchlocal (fallback, a blind by procedure, not by "
           "information): ADQL_A1 with the moved positions uploaded from "
           "memory, then ADQL_A2 by identifier; ra and dec dropped before "
