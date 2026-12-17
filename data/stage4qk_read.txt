@@ -1,0 +1,199 @@
+STAGE 4QK, the read (plan calcs/stage4qk_spec.md (commit 605f8e7), "What is read, and the line (fixed now)", items 1 to 3). Script calcs/stage4qk_read.py. Run 2026-12-17 00:58:09 UTC.
+Stored EDR3 tables only; no fit; no GPU; no DR4 file. Describes the forward model; the real sky's read is description without calibration; moves no credence.
+New runs: simple 31 = c20j0skp15; simple 101 = c20j0sk101p15; BE 31 = c20j0bkp15; BE 101 = c20j0bk101p15. Old runs: simple 31 = c20j0ske15; simple 101 = c20j0sk101e15; BE 31 = c20j0bke15; BE 101 = c20j0bk101e15.
+
+CHECKS OF THE NEW RUNS (data/stage4qk.log; the rule ck_result of calcs/stage4qk.sh)
+W0-c20j0skp15 PASS: simple 31: check W0 of tag c20j0skp15 in data/stage4qk.log: PASS
+I0-c20j0skp15 PASS: simple 31: check I0 of tag c20j0skp15 in data/stage4qk.log: PASS
+D0-c20j0skp15 PASS: simple 31: check D0 of tag c20j0skp15 in data/stage4qk.log: PASS
+W0-c20j0sk101p15 PASS: simple 101: check W0 of tag c20j0sk101p15 in data/stage4qk.log: PASS
+I0-c20j0sk101p15 PASS: simple 101: check I0 of tag c20j0sk101p15 in data/stage4qk.log: PASS
+D0-c20j0sk101p15 PASS: simple 101: check D0 of tag c20j0sk101p15 in data/stage4qk.log: PASS
+W0-c20j0bkp15 PASS: BE 31: check W0 of tag c20j0bkp15 in data/stage4qk.log: PASS
+I0-c20j0bkp15 PASS: BE 31: check I0 of tag c20j0bkp15 in data/stage4qk.log: PASS
+D0-c20j0bkp15 PASS: BE 31: check D0 of tag c20j0bkp15 in data/stage4qk.log: PASS
+W0-c20j0bk101p15 PASS: BE 101: check W0 of tag c20j0bk101p15 in data/stage4qk.log: PASS
+I0-c20j0bk101p15 PASS: BE 101: check I0 of tag c20j0bk101p15 in data/stage4qk.log: PASS
+D0-c20j0bk101p15 PASS: BE 101: check D0 of tag c20j0bk101p15 in data/stage4qk.log: PASS
+
+pairs 14071 (corrected velocities, T3_ROT=1)
+
+==================== [simple]
+  old tables of simple read (4 s)
+  new tables of simple read (4 s)
+
+ITEM 1 [simple], THE LINE on the pair (31, 101), pair reference (pbar = mean of 31 and 101 at amplitude 0), reference node of data/stage4qi_sep.txt
+  NEW pair
+    S(0,a): 0.3   14.168  0.4   25.693  0.5   38.226  0.6   56.925  0.7   77.534  0.8  101.505  0.9  125.980  1.0  150.130
+    q(a):   0.3   12.547  0.4   12.672  0.5   12.366  0.6   12.575  0.7   12.579  0.8   12.594  0.9   12.471  1.0   12.253
+    steps:  0.3->0.4 rises  0.4->0.5 rises  0.5->0.6 rises  0.6->0.7 rises  0.7->0.8 rises  0.8->0.9 rises  0.9->1.0 rises
+    rises at every step: yes; max q / min q = 1.034 (bar 1.5); power of S over 0.3-1.0 (least squares in logs) 1.976; SMOOTH (this law)
+    all nodes 0.1-1.2, S(0,a): 0.1 1.800  0.2 6.793  0.3 14.168  0.4 25.693  0.5 38.226  0.6 56.925  0.7 77.534  0.8 101.505  0.9 125.980  1.0 150.130  1.1 175.308  1.2 209.212
+  OLD pair (4QI tables; must equal data/stage4qk_control.txt)
+    S(0,a): 0.3   10.781  0.4   21.737  0.5   57.499  0.6  104.481  0.7   78.865  0.8   73.567  0.9   87.925  1.0  131.237
+    q(a):   0.3   10.945  0.4   11.656  0.5   15.166  0.6   17.036  0.7   12.687  0.8   10.721  0.9   10.419  1.0   11.456
+    steps:  0.3->0.4 rises  0.4->0.5 rises  0.5->0.6 rises  0.6->0.7 DOES NOT RISE  0.7->0.8 DOES NOT RISE  0.8->0.9 rises  0.9->1.0 rises
+    rises at every step: no; max q / min q = 1.635 (bar 1.5); power of S over 0.3-1.0 (least squares in logs) 1.878; NOT SMOOTH (this law)
+    all nodes 0.1-1.2, S(0,a): 0.1 2.878  0.2 6.502  0.3 10.781  0.4 21.737  0.5 57.499  0.6 104.481  0.7 78.865  0.8 73.567  0.9 87.925  1.0 131.237  1.1 199.995  1.2 295.843
+ID-line-simple PASS: old pair (31, 101), simple: S(0,a) and q(a) over 0.3-1.0, S(0,a) over 0.1-1.2 and max q / min q, as printed here, against the numbers printed in data/stage4qk_control.txt: largest |difference| 0.00e+00 over 29 numbers (bar 0.0005)
+
+ITEM 2 [simple], description: S(0, a), S(a-0.1, a), C2(a) = sum N d2_31 d2_101 / pbar (d2 = p(a) - (p(a-0.1)+p(a+0.1))/2), pair reference; new | old
+    a 0.1   S(0,a)     1.800 |     2.878   S(0.0,0.1)     1.800 |     2.878   C2    -0.226 |     0.931
+    a 0.2   S(0,a)     6.793 |     6.502   S(0.1,0.2)     1.144 |     2.234   C2    -0.154 |     1.117
+    a 0.3   S(0,a)    14.168 |    10.781   S(0.2,0.3)     1.722 |     2.169   C2     0.358 |     0.930
+    a 0.4   S(0,a)    25.693 |    21.737   S(0.3,0.4)     1.863 |     3.181   C2    -0.022 |     0.745
+    a 0.5   S(0,a)    38.226 |    57.499   S(0.4,0.5)     1.105 |     9.715   C2    -0.449 |     2.853
+    a 0.6   S(0,a)    56.925 |   104.481   S(0.5,0.6)     1.149 |    11.635   C2    -0.265 |     6.492
+    a 0.7   S(0,a)    77.534 |    78.865   S(0.6,0.7)     1.729 |     3.253   C2     0.135 |     1.431
+    a 0.8   S(0,a)   101.505 |    73.567   S(0.7,0.8)     1.788 |     2.376   C2    -0.174 |     0.914
+    a 0.9   S(0,a)   125.980 |    87.925   S(0.8,0.9)     1.090 |     2.092   C2    -0.139 |     0.412
+    a 1.0   S(0,a)   150.130 |   131.237   S(0.9,1.0)     1.161 |     4.345   C2    -0.191 |     0.102
+    a 1.1   S(0,a)   175.308 |   199.995   S(1.0,1.1)     0.585 |     8.746   C2     0.098 |     1.285
+    a 1.2   S(0,a)   209.212 |   295.843   S(1.1,1.2)     2.437 |    13.777   C2        -- |        --
+
+ITEM 3 [simple], description (numbers only): the real sky read on the shared fit
+  NEW tables
+    population 31 (c20j0skp15): E 4.00812; E10 4.00803; A 0.196957; share on 0 0.0180; D0 3.52985 (on 0.2); largest posterior on 0.2; roughness 2.78897
+      amplitude posterior: 0: 0.0180, 0.1: 0.2143, 0.2: 0.6136, 0.3: 0.0887, 0.4: 0.0650, 0.5: 0.0003, 0.6: 0.0000, 0.7: 0.0000, 0.8: 0.0000, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+      curve c(a) relative to 0: 0: +0.00000, 0.1: +2.47768, 0.2: +3.52985, 0.3: +1.59593, 0.4: +1.28558, 0.5: -4.00812, 0.6: -8.61381, 0.7: -12.92038, 0.8: -19.76793, 0.9: -21.24738, 1: -25.66980, 1.1: -35.50182, 1.2: -40.09855
+      second differences over 0.1-0.5: -1.42550, -2.98608, +1.62355, -4.98334, +0.68800
+      companion fraction: 0: 0.0000, 0.1: 1.0000, 0.2: 0.0000, 0.35: 0.0000, 0.5: 0.0000, 0.7: 0.0000
+      wobble factor: 0.25: 0.0009, 0.35: 0.0221, 0.5: 0.9576, 0.7: 0.0193; largest on 0.5
+      WS: 0: 0.2187, 0.045: 0.7813, 0.1: 0.0000, 0.2: 0.0000
+    population 101 (c20j0sk101p15): E 5.56679; E10 5.56592; A 0.155929; share on 0 0.1716; D0 1.42605 (on 0.2); largest posterior on 0.2; roughness 4.16765
+      amplitude posterior: 0: 0.1716, 0.1: 0.1079, 0.2: 0.7142, 0.3: 0.0031, 0.4: 0.0024, 0.5: 0.0007, 0.6: 0.0001, 0.7: 0.0000, 0.8: 0.0000, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+      curve c(a) relative to 0: 0: +0.00000, 0.1: -0.46364, 0.2: +1.42605, 0.3: -4.00168, 0.4: -4.27345, 0.5: -5.56679, 0.6: -7.22931, 0.7: -14.27474, 0.8: -16.25076, 0.9: -22.12736, 1: -27.38579, 1.1: -36.69832, 1.2: -40.23421
+      second differences over 0.1-0.5: +2.35334, -7.31742, +5.15596, -1.02158, -0.36917
+      companion fraction: 0: 0.0000, 0.1: 0.9997, 0.2: 0.0003, 0.35: 0.0000, 0.5: 0.0000, 0.7: 0.0000
+      wobble factor: 0.25: 0.0007, 0.35: 0.0123, 0.5: 0.5317, 0.7: 0.4554; largest on 0.5
+      WS: 0: 0.2603, 0.045: 0.7397, 0.1: 0.0000, 0.2: 0.0000
+    pair {31, 101}: (row, stratum, bin) entries 958464: skipped in some but not all 0, in all 0
+    pair {31, 101} combined: E 5.53766; E10 5.53742; A 0.168014; share on 0 0.0799; D0 2.16915 (on 0.2); largest posterior on 0.2; roughness 2.96586
+      amplitude posterior: 0: 0.0799, 0.1: 0.1956, 0.2: 0.6990, 0.3: 0.0161, 0.4: 0.0092, 0.5: 0.0003, 0.6: 0.0000, 0.7: 0.0000, 0.8: 0.0000, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+      curve c(a) relative to 0: 0: +0.00000, 0.1: +0.89551, 0.2: +2.16915, 0.3: -1.60290, 0.4: -2.16270, 0.5: -5.53766, 0.6: -8.54378, 0.7: -13.76520, 0.8: -18.21595, 0.9: -21.55207, 1: -27.05394, 1.1: -36.02658, 1.2: -40.63230
+      second differences over 0.1-0.5: +0.37814, -5.04570, +3.21225, -2.81515, +0.36883
+      companion fraction: 0: 0.0000, 0.1: 0.9999, 0.2: 0.0001, 0.35: 0.0000, 0.5: 0.0000, 0.7: 0.0000
+      wobble factor: 0.25: 0.0007, 0.35: 0.0091, 0.5: 0.8722, 0.7: 0.1179; largest on 0.5
+      WS: 0: 0.2136, 0.045: 0.7864, 0.1: 0.0000, 0.2: 0.0000
+  OLD tables
+    population 31 (c20j0ske15): E 10.33565; E10 10.33556; A 0.070145; share on 0 0.7076; D0 -1.50411 (on 0.3); largest posterior on 0; roughness 3.78115
+      amplitude posterior: 0: 0.7076, 0.1: 0.0950, 0.2: 0.0139, 0.3: 0.1572, 0.4: 0.0257, 0.5: 0.0000, 0.6: 0.0000, 0.7: 0.0000, 0.8: 0.0005, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+      curve c(a) relative to 0: 0: +0.00000, 0.1: -2.00821, 0.2: -3.92810, 0.3: -1.50411, 0.4: -3.31674, 0.5: -10.33565, 0.6: -20.10302, 0.7: -13.71200, 0.8: -7.23499, 0.9: -15.11184, 1: -23.72562, 1.1: -39.77297, 1.2: -63.95366
+      second differences over 0.1-0.5: +0.08832, +4.34389, -4.23662, -5.20628, -2.74845
+      companion fraction: 0: 0.0000, 0.1: 0.9984, 0.2: 0.0016, 0.35: 0.0000, 0.5: 0.0000, 0.7: 0.0000
+      wobble factor: 0.25: 0.0036, 0.35: 0.0411, 0.5: 0.8256, 0.7: 0.1297; largest on 0.5
+      WS: 0: 0.4165, 0.045: 0.5835, 0.1: 0.0000, 0.2: 0.0000
+    population 101 (c20j0sk101e15): E 11.27000; E10 11.26913; A 0.102320; share on 0 0.0036; D0 5.61261 (on 0.1); largest posterior on 0.1; roughness 9.72109
+      amplitude posterior: 0: 0.0036, 0.1: 0.9844, 0.2: 0.0005, 0.3: 0.0083, 0.4: 0.0032, 0.5: 0.0000, 0.6: 0.0000, 0.7: 0.0000, 0.8: 0.0000, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+      curve c(a) relative to 0: 0: +0.00000, 0.1: +5.61261, 0.2: -2.01254, 0.3: +0.83569, 0.4: -0.10327, 0.5: -11.27000, 0.6: -14.15316, 0.7: -9.76034, 0.8: -9.30016, 0.9: -11.83976, 1: -23.84064, 1.1: -44.78204, 1.2: -67.94749
+      second differences over 0.1-0.5: -13.23776, +10.47338, -3.78720, -10.22777, +8.28357
+      companion fraction: 0: 0.0000, 0.1: 1.0000, 0.2: 0.0000, 0.35: 0.0000, 0.5: 0.0000, 0.7: 0.0000
+      wobble factor: 0.25: 0.0005, 0.35: 0.0042, 0.5: 0.9589, 0.7: 0.0364; largest on 0.5
+      WS: 0: 0.3251, 0.045: 0.6749, 0.1: 0.0000, 0.2: 0.0000
+    pair {31, 101}: (row, stratum, bin) entries 958464: skipped in some but not all 0, in all 0
+    pair {31, 101} combined: E 10.95244; E10 10.95221; A 0.102698; share on 0 0.1458; D0 1.66723 (on 0.1); largest posterior on 0.1; roughness 5.89814
+      amplitude posterior: 0: 0.1458, 0.1: 0.7721, 0.2: 0.0051, 0.3: 0.0636, 0.4: 0.0134, 0.5: 0.0000, 0.6: 0.0000, 0.7: 0.0000, 0.8: 0.0000, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+      curve c(a) relative to 0: 0: +0.00000, 0.1: +1.66723, 0.2: -3.35768, 0.3: -0.82929, 0.4: -2.38831, 0.5: -10.95244, 0.6: -17.00156, 0.7: -11.99118, 0.8: -8.09697, 0.9: -13.75333, 1: -23.82007, 1.1: -42.84732, 1.2: -66.56644
+      second differences over 0.1-0.5: -6.69213, +7.55329, -4.08741, -7.00511, +2.51501
+      companion fraction: 0: 0.0000, 0.1: 0.9998, 0.2: 0.0002, 0.35: 0.0000, 0.5: 0.0000, 0.7: 0.0000
+      wobble factor: 0.25: 0.0009, 0.35: 0.0154, 0.5: 0.9285, 0.7: 0.0552; largest on 0.5
+      WS: 0: 0.1582, 0.045: 0.8418, 0.1: 0.0000, 0.2: 0.0000
+ID-read-simple-31 PASS: simple-31: the seven printed lines (E, E10, A, share on 0, D0, largest, roughness; amplitude posterior; curve; second differences; companion fraction; wobble factor; WS) against data/stage4qi_read.txt ("population 31 (c20j0ske15,"): identical
+ID-read-simple-101 PASS: simple-101: the seven printed lines (E, E10, A, share on 0, D0, largest, roughness; amplitude posterior; curve; second differences; companion fraction; wobble factor; WS) against data/stage4qi_read.txt ("population 101 (c20j0sk101e15,"): identical
+  (beyond the brief, marked: the old pair combined against data/stage4qi_read.txt)
+ID-read-simple-pair PASS: simple-pair: the seven printed lines (E, E10, A, share on 0, D0, largest, roughness; amplitude posterior; curve; second differences; companion fraction; wobble factor; WS) against data/stage4qi_read.txt ("pair {31, 101} combined:"): identical
+
+==================== [BE]
+  old tables of BE read (4 s)
+  new tables of BE read (4 s)
+
+ITEM 1 [BE], THE LINE on the pair (31, 101), pair reference (pbar = mean of 31 and 101 at amplitude 0), reference node of data/stage4qi_sep.txt
+  NEW pair
+    S(0,a): 0.3    9.193  0.4   17.887  0.5   27.154  0.6   39.491  0.7   55.484  0.8   72.182  0.9   90.883  1.0  110.116
+    q(a):   0.3   10.107  0.4   10.573  0.5   10.422  0.6   10.474  0.7   10.641  0.8   10.620  0.9   10.593  1.0   10.494
+    steps:  0.3->0.4 rises  0.4->0.5 rises  0.5->0.6 rises  0.6->0.7 rises  0.7->0.8 rises  0.8->0.9 rises  0.9->1.0 rises
+    rises at every step: yes; max q / min q = 1.053 (bar 1.5); power of S over 0.3-1.0 (least squares in logs) 2.056; SMOOTH (this law)
+    all nodes 0.1-1.2, S(0,a): 0.1 1.758  0.2 6.027  0.3 9.193  0.4 17.887  0.5 27.154  0.6 39.491  0.7 55.484  0.8 72.182  0.9 90.883  1.0 110.116  1.1 128.972  1.2 153.418
+  OLD pair (4QI tables; must equal data/stage4qk_control.txt)
+    S(0,a): 0.3    7.485  0.4   15.943  0.5   32.478  0.6   67.564  0.7   92.303  0.8   66.825  0.9   66.231  1.0   79.766
+    q(a):   0.3    9.120  0.4    9.982  0.5   11.398  0.6   13.700  0.7   13.725  0.8   10.218  0.9    9.042  1.0    8.931
+    steps:  0.3->0.4 rises  0.4->0.5 rises  0.5->0.6 rises  0.6->0.7 rises  0.7->0.8 DOES NOT RISE  0.8->0.9 DOES NOT RISE  0.9->1.0 rises
+    rises at every step: no; max q / min q = 1.537 (bar 1.5); power of S over 0.3-1.0 (least squares in logs) 1.988; NOT SMOOTH (this law)
+    all nodes 0.1-1.2, S(0,a): 0.1 2.230  0.2 4.569  0.3 7.485  0.4 15.943  0.5 32.478  0.6 67.564  0.7 92.303  0.8 66.825  0.9 66.231  1.0 79.766  1.1 112.471  1.2 159.633
+ID-line-BE PASS: old pair (31, 101), BE: S(0,a) and q(a) over 0.3-1.0, S(0,a) over 0.1-1.2 and max q / min q, as printed here, against the numbers printed in data/stage4qk_control.txt: largest |difference| 0.00e+00 over 29 numbers (bar 0.0005)
+
+ITEM 2 [BE], description: S(0, a), S(a-0.1, a), C2(a) = sum N d2_31 d2_101 / pbar (d2 = p(a) - (p(a-0.1)+p(a+0.1))/2), pair reference; new | old
+    a 0.1   S(0,a)     1.758 |     2.230   S(0.0,0.1)     1.758 |     2.230   C2     0.196 |    -0.031
+    a 0.2   S(0,a)     6.027 |     4.569   S(0.1,0.2)     1.647 |    -0.007   C2     0.509 |    -0.635
+    a 0.3   S(0,a)     9.193 |     7.485   S(0.2,0.3)     1.666 |     0.070   C2    -0.081 |     0.356
+    a 0.4   S(0,a)    17.887 |    15.943   S(0.3,0.4)     0.296 |     2.704   C2    -0.339 |     1.243
+    a 0.5   S(0,a)    27.154 |    32.478   S(0.4,0.5)     0.434 |     5.981   C2    -0.560 |     1.750
+    a 0.6   S(0,a)    39.491 |    67.564   S(0.5,0.6)     0.529 |     8.133   C2    -0.384 |     0.816
+    a 0.7   S(0,a)    55.484 |    92.303   S(0.6,0.7)     0.963 |     4.113   C2     0.296 |     3.880
+    a 0.8   S(0,a)    72.182 |    66.825   S(0.7,0.8)     1.887 |     4.117   C2     0.400 |     1.206
+    a 0.9   S(0,a)    90.883 |    66.231   S(0.8,0.9)     1.505 |     0.965   C2     0.459 |    -0.605
+    a 1.0   S(0,a)   110.116 |    79.766   S(0.9,1.0)     1.522 |     0.931   C2     0.266 |    -0.005
+    a 1.1   S(0,a)   128.972 |   112.471   S(1.0,1.1)     0.812 |     3.093   C2    -0.239 |     0.650
+    a 1.2   S(0,a)   153.418 |   159.633   S(1.1,1.2)     0.376 |     5.680   C2        -- |        --
+
+ITEM 3 [BE], description (numbers only): the real sky read on the shared fit
+  NEW tables
+    population 31 (c20j0bkp15): E 2.07598; E10 2.07589; A 0.188775; share on 0 0.0178; D0 3.87160 (on 0.2); largest posterior on 0.2; roughness 5.55258
+      amplitude posterior: 0: 0.0178, 0.1: 0.1109, 0.2: 0.8554, 0.3: 0.0015, 0.4: 0.0112, 0.5: 0.0022, 0.6: 0.0009, 0.7: 0.0000, 0.8: 0.0000, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+      curve c(a) relative to 0: 0: +0.00000, 0.1: +1.82891, 0.2: +3.87160, 0.3: -2.48036, 0.4: -0.46567, 0.5: -2.07598, 0.6: -2.97997, 0.7: -6.55953, 0.8: -12.18659, 0.9: -14.67005, 1: -20.56360, 1.1: -21.88558, 1.2: -32.70738
+      second differences over 0.1-0.5: +0.21377, -8.39464, +8.36665, -3.62500, +0.70632
+      companion fraction: 0: 0.0000, 0.1: 0.9999, 0.2: 0.0001, 0.35: 0.0000, 0.5: 0.0000, 0.7: 0.0000
+      wobble factor: 0.25: 0.0014, 0.35: 0.0271, 0.5: 0.9327, 0.7: 0.0388; largest on 0.5
+      WS: 0: 0.1154, 0.045: 0.8846, 0.1: 0.0000, 0.2: 0.0000
+    population 101 (c20j0bk101p15): E 4.77392; E10 4.77305; A 0.159937; share on 0 0.2460; D0 0.44248 (on 0.3); largest posterior on 0.3; roughness 3.78039
+      amplitude posterior: 0: 0.2460, 0.1: 0.3120, 0.2: 0.0510, 0.3: 0.3829, 0.4: 0.0050, 0.5: 0.0021, 0.6: 0.0010, 0.7: 0.0000, 0.8: 0.0000, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+      curve c(a) relative to 0: 0: +0.00000, 0.1: +0.23757, 0.2: -1.57421, 0.3: +0.44248, 0.4: -3.90394, 0.5: -4.77392, 0.6: -5.48581, 0.7: -8.65910, 0.8: -13.57754, 0.9: -15.67311, 1: -19.23767, 1.1: -25.49308, 1.2: -29.67161
+      second differences over 0.1-0.5: -2.04935, +3.82846, -6.36310, +3.47644, +0.15809
+      companion fraction: 0: 0.0000, 0.1: 0.9990, 0.2: 0.0010, 0.35: 0.0000, 0.5: 0.0000, 0.7: 0.0000
+      wobble factor: 0.25: 0.0011, 0.35: 0.0107, 0.5: 0.7560, 0.7: 0.2322; largest on 0.5
+      WS: 0: 0.4172, 0.045: 0.5828, 0.1: 0.0000, 0.2: 0.0000
+    pair {31, 101}: (row, stratum, bin) entries 958464: skipped in some but not all 0, in all 0
+    pair {31, 101} combined: E 4.02693; E10 4.02669; A 0.135537; share on 0 0.1905; D0 0.70429 (on 0.2); largest posterior on 0.2; roughness 1.17315
+      amplitude posterior: 0: 0.1905, 0.1: 0.3573, 0.2: 0.3853, 0.3: 0.0459, 0.4: 0.0164, 0.5: 0.0034, 0.6: 0.0011, 0.7: 0.0001, 0.8: 0.0000, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+      curve c(a) relative to 0: 0: +0.00000, 0.1: +0.62899, 0.2: +0.70429, 0.3: -1.42288, 0.4: -2.45222, 0.5: -4.02693, 0.6: -5.13116, 0.7: -8.09513, 0.8: -13.75524, 0.9: -15.70504, 1: -20.10892, 1.1: -24.09782, 1.2: -31.41518
+      second differences over 0.1-0.5: -0.55370, -2.20246, +1.09783, -0.54537, +0.47047
+      companion fraction: 0: 0.0000, 0.1: 0.9995, 0.2: 0.0005, 0.35: 0.0000, 0.5: 0.0000, 0.7: 0.0000
+      wobble factor: 0.25: 0.0019, 0.35: 0.0362, 0.5: 0.7906, 0.7: 0.1713; largest on 0.5
+      WS: 0: 0.3131, 0.045: 0.6869, 0.1: 0.0000, 0.2: 0.0000
+  OLD tables
+    population 31 (c20j0bke15): E 7.31826; E10 7.31817; A 0.150272; share on 0 0.5566; D0 -0.97232 (on 0.4); largest posterior on 0; roughness 4.07303
+      amplitude posterior: 0: 0.5566, 0.1: 0.0164, 0.2: 0.0061, 0.3: 0.2099, 0.4: 0.2105, 0.5: 0.0004, 0.6: 0.0000, 0.7: 0.0000, 0.8: 0.0000, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+      curve c(a) relative to 0: 0: +0.00000, 0.1: -3.52596, 0.2: -4.50924, 0.3: -0.97509, 0.4: -0.97232, 0.5: -7.31826, 0.6: -11.84796, 0.7: -19.15363, 0.8: -12.22692, 0.9: -9.70623, 1: -14.39330, 1.1: -22.70667, 1.2: -32.10274
+      second differences over 0.1-0.5: +2.54267, +4.51744, -3.53138, -6.34871, +1.81624
+      companion fraction: 0: 0.0000, 0.1: 0.9998, 0.2: 0.0002, 0.35: 0.0000, 0.5: 0.0000, 0.7: 0.0000
+      wobble factor: 0.25: 0.0040, 0.35: 0.0215, 0.5: 0.6694, 0.7: 0.3052; largest on 0.5
+      WS: 0: 0.3394, 0.045: 0.6606, 0.1: 0.0000, 0.2: 0.0000
+    population 101 (c20j0bk101e15): E 8.35837; E10 8.35750; A 0.100060; share on 0 0.0003; D0 8.16624 (on 0.1); largest posterior on 0.1; roughness 9.87577
+      amplitude posterior: 0: 0.0003, 0.1: 0.9992, 0.2: 0.0001, 0.3: 0.0004, 0.4: 0.0000, 0.5: 0.0000, 0.6: 0.0000, 0.7: 0.0000, 0.8: 0.0000, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+      curve c(a) relative to 0: 0: +0.00000, 0.1: +8.16624, 0.2: -1.48635, 0.3: +0.33861, 0.4: -3.81487, 0.5: -8.35837, 0.6: -14.48778, 0.7: -18.49703, 0.8: -14.43883, 0.9: -13.42267, 1: -10.69351, 1.1: -18.96287, 1.2: -36.80169
+      second differences over 0.1-0.5: -17.81884, +11.47755, -5.97844, -0.39002, -1.58591
+      companion fraction: 0: 0.0000, 0.1: 1.0000, 0.2: 0.0000, 0.35: 0.0000, 0.5: 0.0000, 0.7: 0.0000
+      wobble factor: 0.25: 0.0000, 0.35: 0.0007, 0.5: 0.9854, 0.7: 0.0139; largest on 0.5
+      WS: 0: 0.0169, 0.045: 0.9831, 0.1: 0.0000, 0.2: 0.0000
+    pair {31, 101}: (row, stratum, bin) entries 958464: skipped in some but not all 0, in all 0
+    pair {31, 101} combined: E 8.74885; E10 8.74862; A 0.106105; share on 0 0.1239; D0 1.84631 (on 0.1); largest posterior on 0.1; roughness 6.34911
+      amplitude posterior: 0: 0.1239, 0.1: 0.7848, 0.2: 0.0022, 0.3: 0.0848, 0.4: 0.0044, 0.5: 0.0000, 0.6: 0.0000, 0.7: 0.0000, 0.8: 0.0000, 0.9: 0.0000, 1: 0.0000, 1.1: 0.0000, 1.2: 0.0000
+      curve c(a) relative to 0: 0: +0.00000, 0.1: +1.84631, 0.2: -4.04888, 0.3: -0.37909, 0.4: -3.34514, 0.5: -8.74885, 0.6: -13.75320, 0.7: -19.18874, 0.8: -13.79589, 0.9: -12.07963, 1: -13.51406, 1.1: -21.50911, 1.2: -34.54555
+      second differences over 0.1-0.5: -7.74151, +9.56498, -6.63584, -2.43766, +0.39937
+      companion fraction: 0: 0.0000, 0.1: 0.9999, 0.2: 0.0001, 0.35: 0.0000, 0.5: 0.0000, 0.7: 0.0000
+      wobble factor: 0.25: 0.0004, 0.35: 0.0055, 0.5: 0.9196, 0.7: 0.0745; largest on 0.5
+      WS: 0: 0.1274, 0.045: 0.8726, 0.1: 0.0000, 0.2: 0.0000
+ID-read-BE-31 PASS: BE-31: the seven printed lines (E, E10, A, share on 0, D0, largest, roughness; amplitude posterior; curve; second differences; companion fraction; wobble factor; WS) against data/stage4qi_read.txt ("population 31 (c20j0bke15,"): identical
+ID-read-BE-101 PASS: BE-101: the seven printed lines (E, E10, A, share on 0, D0, largest, roughness; amplitude posterior; curve; second differences; companion fraction; wobble factor; WS) against data/stage4qi_read.txt ("population 101 (c20j0bk101e15,"): identical
+  (beyond the brief, marked: the old pair combined against data/stage4qi_read.txt)
+ID-read-BE-pair PASS: BE-pair: the seven printed lines (E, E10, A, share on 0, D0, largest, roughness; amplitude posterior; curve; second differences; companion fraction; wobble factor; WS) against data/stage4qi_read.txt ("pair {31, 101} combined:"): identical
+
+THE LINE (item 1, new pair): simple SMOOTH, BE SMOOTH -> SMOOTH (simple: rises yes, ratio 1.034; BE: rises yes, ratio 1.053)
+
+THE PLAN'S STATEMENTS (calcs/stage4qk_spec.md, "My statements, before the runs"):
+  "SMOOTH 0.70, NOT SMOOTH 0.30": came out SMOOTH
+  "I0 passes in all four runs: 0.90": yes (data/stage4qk.log)
+  "sqrt(S(0, 0.3)) of the new pair above that of the old pair in both laws: 0.75": yes (simple new 3.7640, old 3.2835 (above); BE new 3.0320, old 2.7359 (above))
+
+checks: 20 of 20 PASS
+run time 30 s

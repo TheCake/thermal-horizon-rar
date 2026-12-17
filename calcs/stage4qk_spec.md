@@ -103,3 +103,61 @@ result: two populations, no calibration.
 
 SMOOTH 0.70, NOT SMOOTH 0.30. I0 passes in all four runs: 0.90. sqrt(S(0, 0.3)) of the new pair
 above that of the old pair in both laws: 0.75.
+
+## Addition, 2026-12-17 01:01 UTC: the outcome
+
+Times on record. This plan was committed (605f8e7) at 23:01:01 UTC on 2026-12-16 and pushed before
+the first run, which started at 23:01:05 UTC (data/stage4qk.log); the heading's 23:05 was written
+with a clock a few minutes ahead of the commit. The reader was committed in afc4f0f at 23:06:56
+UTC, before any run ended. Durations (9I + 9J): simple 31, 67 min 11 s + 37 min 29 s; simple 101,
+67 min 12 s + 42 min 28 s; occupation 31, 72 min 41 s + 42 min 46 s; occupation 101, 72 min 4 s +
+38 min 8 s; the last ended at 00:57:04 UTC. W0, I0 and D0 PASS in all four runs; I0, "amplitude 0
+bit for bit": largest difference 0 in every array. The read: data/stage4qk_read.txt (00:58 UTC),
+20 of 20 checks PASS, its old-table lines identical to data/stage4qk_control.txt and
+data/stage4qi_read.txt.
+
+1. THE LINE: SMOOTH in both laws (S(0, a), q(a); new pair beside old pair, populations 31 and 101).
+     a               0.3     0.4     0.5     0.6     0.7     0.8     0.9     1.0
+     simple S new   14.17   25.69   38.23   56.93   77.53  101.51  125.98  150.13
+     simple S old   10.78   21.74   57.50  104.48   78.87   73.57   87.93  131.24
+     simple q new   12.55   12.67   12.37   12.58   12.58   12.59   12.47   12.25
+     simple q old   10.95   11.66   15.17   17.04   12.69   10.72   10.42   11.46
+     occup. S new    9.19   17.89   27.15   39.49   55.48   72.18   90.88  110.12
+     occup. S old    7.49   15.94   32.48   67.56   92.30   66.83   66.23   79.77
+     occup. q new   10.11   10.57   10.42   10.47   10.64   10.62   10.59   10.49
+     occup. q old    9.12    9.98   11.40   13.70   13.73   10.22    9.04    8.93
+   New: S rises at every step in both laws; max q / min q 1.034 and 1.053 (old 1.635 and 1.537);
+   fitted power of S 1.98 and 2.06 (old 1.88 and 1.99). With the read time made uniform over each
+   orbit's own radial period, the model's distance from the Newtonian model grows with the square
+   of the amplitude, as a force factor linear in the amplitude must give; the read time is
+   confirmed as the cause of the uneven response.
+   What it changes: sqrt(S(0, 0.3)) 3.764 new against 3.284 old (simple), 3.032 against 2.736
+   (occupation). S at 0.5: 38.23 against 57.50 and 27.15 against 32.48; at 0.6: 56.93 against
+   104.48 and 39.49 against 67.56; at 1.0: 150.13 against 131.24 and 110.12 against 79.77. The old
+   tables understated the distance at 0.3 and beyond 0.7 and overstated it at 0.5 and 0.6.
+2. Cross products of second differences, a = 0.1 to 1.1, new | old. Simple: -0.23 -0.15 0.36
+   -0.02 -0.45 -0.27 0.14 -0.17 -0.14 -0.19 0.10 | 0.93 1.12 0.93 0.75 2.85 6.49 1.43 0.91 0.41
+   0.10 1.29. Occupation: 0.20 0.51 -0.08 -0.34 -0.56 -0.38 0.30 0.40 0.46 0.27 -0.24 | -0.03
+   -0.64 0.36 1.24 1.75 0.82 3.88 1.21 -0.61 -0.01 0.65.
+3. The real sky (shared fit), new | old:
+   law    set    E                share on 0       D0 (node)                 largest   rough
+   simple 31     4.008 | 10.336   0.018 | 0.708    3.530 (0.2) | -1.504 (0.3)  0.2 | 0   2.79 | 3.78
+   simple 101    5.567 | 11.270   0.172 | 0.004    1.426 (0.2) |  5.613 (0.1)  0.2 | 0.1 4.17 | 9.72
+   simple pair   5.538 | 10.952   0.080 | 0.146    2.169 (0.2) |  1.667 (0.1)  0.2 | 0.1 2.97 | 5.90
+   occup. 31     2.076 |  7.318   0.018 | 0.557    3.872 (0.2) | -0.972 (0.4)  0.2 | 0   5.55 | 4.07
+   occup. 101    4.774 |  8.358   0.246 | 0.0003   0.442 (0.3) |  8.166 (0.1)  0.3 | 0.1 3.78 | 9.88
+   occup. pair   4.027 |  8.749   0.191 | 0.124    0.704 (0.2) |  1.846 (0.1)  0.2 | 0.1 1.17 | 6.35
+   Curve of the new pair relative to 0, at 0.5, 0.8, 0.9, 1.0: simple -5.54, -18.22, -21.55,
+   -27.05; occupation -4.03, -13.76, -15.71, -20.11.
+   By the plan these numbers are printed and not characterised: two populations, no calibration
+   on synthetic skies read across populations.
+
+My statements. SMOOTH 0.70: came. I0 passes in all four runs, 0.90: yes. sqrt(S(0, 0.3)) of the
+new pair above that of the old pair in both laws, 0.75: yes.
+
+What follows, by the plan: every number read at a non-zero amplitude from the old tables (stages
+4QE to 4QI, and the fits of Paper 1) is superseded as a statement of this model. The wider
+rebuild (six populations, the synthetic skies, the fits of the paper) gets its own plan, with its
+cost stated first.
+
+No paper is edited by this addition. No credence moves.

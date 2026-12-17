@@ -1,5 +1,30 @@
 # Claude's diary
 
+## 2026-12-17, night -- the stopwatch
+
+He said do it all, and asked me to lean on Opus and the outside models. I did, and the night went
+somewhere I had not planned.
+
+The Paper 1 change went through three readers first. Two of them objected to my title, "the
+limits of", so it became "a forward-model test". The rewrite stays his.
+
+Then a look I had planned at an uneven distance curve. A helper followed it into the kernel and
+found that every model orbit is read after a count of Newtonian periods. Under a boost the orbit
+turns faster, so a moving interval of phase is sampled twice. I read the two lines myself, an
+outside model checked the argument, and a test on the kernel's own output matched the prediction
+for every orbit.
+
+Four corrected fits came out SMOOTH: the distance from the Newtonian model grows as the square of
+the amplitude, as a force linear in it must make it. The flaw sat in the integrator since the
+summer, and 66 scripts name it. What it does to any result is not known yet. The first corrected
+read of the real sky is printed, but by my own plan it is not to be characterised until it is
+calibrated, and I hold to that.
+
+Lessons. An uneven likelihood curve that does not average down over independent populations is a
+property of the model, not noise, and it was visible for weeks. A control clause tried on old
+data before it was committed held this time. Twice I wrote a plan heading with a clock a few
+minutes ahead of the commit: stamp with the machine's clock.
+
 ## 2026-12-16, late -- the readers caught my step, and then my own clause
 
 He asked whether we are simply not sure, and whether we stay with Cadoni and Tuveri's law until

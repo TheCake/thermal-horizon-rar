@@ -1,0 +1,21 @@
+9J THE FINE-STD EXTENSION (pre-reg committed BEFORE any run; measurement round; NO credence movement)
+
+G9J-1 combiner analytic unit check: lse = 0.916290731874 vs ln(2.5) = 0.916290731874 -> PASS
+
+T3 [simple 101] log-prob table data/stage9j_lpp_t3c20j0sk101p15_101_simple.npy float64 shape (6, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (566 MB); kept model draws outside the histogram range: 8.478e-04 of 27676184776
+[simple 101] G9J-0 9I reload + new round-trip -> PASS  (42.2 min)
+[simple 101] G9J-2 subset regression: STD 0.124 vs 9I 0.124, DROP 0.180 vs 0.180 -> PASS
+[simple 101] M-STD  full: w(a) = 0.32/0.13/0.55/0.00/0.00/0.00/0.00/0.00/0.00/0.00/0.00/0.00/0.00; a_marg = 0.124, peak a = 0.2, P(top) = 0.000, dN = -1.7
+[simple 101] M-DROP full: a_marg = 0.180, P(a=0) = 0.036, P(a<=0.1) = 0.166, peak a = 0.2
+    Q1-alone full: a_marg = 0.264, peak = 0.2, P(top) = 0.000
+    Q2-alone full: a_marg = 0.065, peak = 0.1, P(top) = 0.000
+    Q3-alone full: a_marg = 0.268, peak = 0.2, P(top) = 0.001
+    Q4-alone full: a_marg = 0.718, peak = 0.7, P(top) = 0.007
+
+GATES: G9J-0 4/4, G9J-1, G9J-2 4/4 - ALL PASS
+
+J-bars: INTERIOR-rows 1/4; STILL-EDGE-rows 0/4
+==> 9J VERDICT (locked grammar): J-GRAY-CARRIED - rows stand as measurements.
+    NO credence movement (pre-stated; measurement round).
+
+done (42.2 min)

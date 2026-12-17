@@ -9,30 +9,29 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-16 22:21 UTC = 23:21 CET)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-17 01:03 UTC = 02:03 CET)
 
 - Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8),
   §9B (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions (a3d2a43, 1a235e7).
 - **Test 3 STOPPED: contributes 0, never restarted, Test 4 not run.** DESCRIPTIVE READ (14,070
   pairs): **no letter; 35 and 8 do not move.** 35 moves only by a NEW test on unread pairs (own
   registration + dated amendment of §9A), 8 only by Test 5 or P10. A larger sample needs his YES.
-- **PAPER 1 (draft 0.22) CARRIES A NOTICE OF CORRECTION 28 (2026-12-16): ITS LIMIT ON THE CLEAN
-  STRATA IS WITHDRAWN PENDING A REVISED DRAFT.** Stages 4QG parts H-U and 4QH (calcs/stage4qg_spec.md,
-  calcs/stage4qh_spec.md): the stratified fits fixed 0.30 of the orbits at eccentricity 0.95-0.995;
-  the clean strata prefer 0.15 (0.30 is 117 units lower); weight marginalized: zero amplitude 0.24 /
-  0.08, 0.5 disfavoured by 8.1 / 4.8; Newtonian synthetic skies read ACROSS model populations look
-  like the real sky in 35-62 per cent of cases: NEITHER A LIMIT NOR AN AMPLITUDE. Model-free: EDR3
-  against DR4 on the same pairs, 0.02 km/s beyond formal (x1.8-1.9). README notice, PAPER.md E10,
-  LEDGER bin-c28-*. **THE REVISED DRAFT, THE TITLE AND THE README HEADLINE ARE THE AUTHOR'S (asked
-  12-16).** Facts for the rewrite: private/t3_prep/draft023_facts_1216.md, data/paper1_c28_facts.txt.
-- **STAGE 4QI (calcs/stage4qi_spec.md + two late additions), DONE: 3 million orbits at weight 0.15 do
-  NOT resolve the amplitude (calibration VOID; zero 0.09 / 0.20; 0.5 disfavoured by 9.4 / 4.5). My "a
-  limit of the data" WITHDRAWN (three outside readers); the check from the tables NOT MEASURED by my own
-  badly worded clause; as description 0.3 at 1.7 / 1.5 sd, nuisances free. Paper 1 notice: HELD.**
-- **DR4: private/t3_prep/dr4_design_1216.md** (three outside critiques; companions cannot simply be
-  carried from close to wide pairs; the reach forecast of 12-14 must be redone on mock skies read
-  across populations; draft of the amendment). Road: dr4_road_1214.md. Fits run side by side.
-- **IDEA-INDEX.md** (708 rows): grep before any new test; one row per verdict (calcs/index_add.py).
+- **PAPER 1 (0.22): NEW TITLE ("... and a forward-model test of the low-acceleration velocity boost"),
+  notice 28 + dated addition (bbd7334); limit still withdrawn; revised draft the author's; count 27.**
+- **A DEFECT OF THE FORWARD MODEL (2026-12-16; calcs/stage4qi_spec.md last addition, 5b2c6b0):
+  orbits were read after (8 + u) NEWTONIAN periods, so under a boost an interval of phase was sampled
+  at twice the density. Reach: every table at non-zero amplitude from calcs/stage2b_population.py
+  (66 scripts name it; Paper 1's full-sample fits included). Amplitude 0 untouched.**
+- **STAGE 4QK (calcs/stage4qk_spec.md): read time corrected, SMOOTH (ratio 1.03 / 1.05 against 1.64 /
+  1.54; power 2.0). Every amplitude read from the old tables is superseded. The real sky with two
+  corrected populations is printed WITHOUT calibration: do not characterise it. Next: the wider
+  rebuild in its own plan (stage 4QL; state in private/t3_prep/STATE.md).**
+- Cadoni-Tuveri law, wide pairs near the Sun: v/v_N 1.144 / 1.158 beyond 10 kAU (H0 67.4 / 73.0) =
+  amplitude 0.84 / 0.93 of present tables; private/t3_prep/prediction_note_draft_1216.md, not public.
+- **For the author:** sign or decline private/t3_prep/credence_note_1216.md. DR4 design
+  private/t3_prep/dr4_design_1216.md stands, with "register the physical prediction first" (three
+  outside readers). Road: dr4_road_1214.md.
+- **IDEA-INDEX.md** (713 rows): grep before any new test; one row per verdict (calcs/index_add.py).
 - **THE OBJECT TABLE**: 149 disks + 93 dwarfs halved by SHA-256 of the name; **2 of 6 locked tests
   spent; never rerun object_locked.py except with `check`**.
 
