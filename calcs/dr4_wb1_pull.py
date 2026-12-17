@@ -118,6 +118,7 @@ GATE_B1 = 'data/dr4_wb1_gate_B1.txt'
 GATE_MARK3 = 'data/dr4_wb1_gate_mark3.txt'  # after power mark 3 (ruling A2)
 KEPT = 'kept_pairs.csv'                     # the manifest of ruling A6
 MAX_B_ATTEMPTS = 2                          # a failed B pull: repeated once
+GATE_KIND = {GATE_A: 'A', GATE_B1: 'B1', GATE_MARK3: 'mark3'}  # first line
 DEVTEST_FILE = 'data/dr4_wb1_devtest.txt'
 DEVTEST_MIN = 0.995
 DEV_IDS = B.IDS                                   # data/dr4_t0_ids.csv
@@ -693,14 +694,21 @@ def verify_manifest(d):
     return sha_file(m), ''
 
 
-def gate_ok(path, list_sha, man_sha):
-    """regular file; lines 'list_sha256: <hex>' and 'manifest_sha256:
-    <hex>' equal to the expected; the file ends in a newline and its last
-    line is exactly PASS (no trailing blank line)"""
+def gate_ok(path, list_sha, man_sha, kind=None):
+    """regular file; first line exactly 'kind: <K>' with K the kind that
+    belongs to the gate asked for (GATE_KIND: A, B1, mark3), so that a copy
+    of one gate cannot pass as another; lines 'list_sha256: <hex>' and
+    'manifest_sha256: <hex>' equal to the expected; the file ends in a
+    newline and its last line is exactly PASS (no trailing blank line)"""
+    kind = kind or GATE_KIND.get(path)
+    if kind not in GATE_KIND.values():
+        return False, f"{path}: no gate kind belongs to this name"
     if not regular(path):
         return False, f"{path}: not a regular file"
     raw = io.open(path, encoding='utf-8', newline='').read()
     lines = raw.split('\n')
+    if lines[0] != f"kind: {kind}":
+        return False, f"{path}: first line is not 'kind: {kind}'"
     if not raw.endswith('\n') or lines[-1] != '' or lines[-2] != 'PASS':
         return False, f"{path}: last line is not exactly PASS"
     if f"list_sha256: {list_sha}" not in lines:
@@ -997,19 +1005,41 @@ def code_tests():
         # gate files
         g = os.path.join(td, 'gate.txt')
         io.open(g, 'w', newline='\n').write(
-            "list_sha256: aa\nmanifest_sha256: bb\nPASS\n")
-        good = gate_ok(g, 'aa', 'bb')[0]
-        bad1 = gate_ok(g, 'aa', 'cc')[0] or gate_ok(g, 'zz', 'bb')[0]
+            "kind: B1\nlist_sha256: aa\nmanifest_sha256: bb\nPASS\n")
+        good = gate_ok(g, 'aa', 'bb', kind='B1')[0]
+        bad1 = gate_ok(g, 'aa', 'cc', kind='B1')[0] \
+            or gate_ok(g, 'zz', 'bb', kind='B1')[0]
         io.open(g, 'w', newline='\n').write(
-            "list_sha256: aa\nmanifest_sha256: bb\nPASS\n\n")
-        bad2 = gate_ok(g, 'aa', 'bb')[0]
+            "kind: B1\nlist_sha256: aa\nmanifest_sha256: bb\nPASS\n\n")
+        bad2 = gate_ok(g, 'aa', 'bb', kind='B1')[0]
         io.open(g, 'w', newline='\n').write(
-            "list_sha256: aa\nmanifest_sha256: bb\nPASS \n")
-        bad3 = gate_ok(g, 'aa', 'bb')[0]
+            "kind: B1\nlist_sha256: aa\nmanifest_sha256: bb\nPASS \n")
+        bad3 = gate_ok(g, 'aa', 'bb', kind='B1')[0]
         out.append(("gate files: accepted only with the list and manifest "
                     "SHA-256 named and a last line exactly PASS (wrong hash, "
                     "trailing blank line, 'PASS ' refused)",
                     good and not (bad1 or bad2 or bad3)))
+        io.open(g, 'w', newline='\n').write(
+            "kind: B1\nlist_sha256: aa\nmanifest_sha256: bb\nPASS\n")
+        as_m3 = gate_ok(g, 'aa', 'bb', kind='mark3')[0]
+        as_a = gate_ok(g, 'aa', 'bb', kind='A')[0]
+        unknown = gate_ok(g, 'aa', 'bb')[1]
+        io.open(g, 'w', newline='\n').write(
+            "list_sha256: aa\nmanifest_sha256: bb\nPASS\n")
+        nokind = gate_ok(g, 'aa', 'bb', kind='B1')[0]
+        io.open(g, 'w', newline='\n').write(
+            "x\nkind: mark3\nlist_sha256: aa\nmanifest_sha256: bb\nPASS\n")
+        late = gate_ok(g, 'aa', 'bb', kind='mark3')[0]
+        out.append(("gate kinds: a gate whose first line is 'kind: B1' is "
+                    "refused when asked for as mark3 or as A; a gate without "
+                    "the kind line, or with it below the first line, is "
+                    "refused; a file name with no gate kind is refused",
+                    not (as_m3 or as_a or nokind or late)
+                    and unknown.endswith('no gate kind belongs to this name')))
+        out.append((f"gate kinds by name: {GATE_A} -> A, {GATE_B1} -> B1, "
+                    f"{GATE_MARK3} -> mark3 (first line 'kind: <K>')",
+                    GATE_KIND == {GATE_A: 'A', GATE_B1: 'B1',
+                                  GATE_MARK3: 'mark3'}))
         # manifests
         md = os.path.join(td, 'pull')
         os.makedirs(md)

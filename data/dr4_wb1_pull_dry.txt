@@ -1,4 +1,4 @@
-dr4_wb1_pull.py dry-all, 2026-12-17 18:45:59 UTC: dry modes for both lists and dry devtest. No network, no archive, no proper motion, parallax or radial velocity of any star read.
+dr4_wb1_pull.py dry-all, 2026-12-17 19:16:20 UTC: dry modes for both lists and dry devtest. No network, no archive, no proper motion, parallax or radial velocity of any star read.
 constants: GATE_A data/dr4_wb1_gate_A.txt, GATE_B1 data/dr4_wb1_gate_B1.txt, DEVTEST_FILE data/dr4_wb1_devtest.txt, DEVTEST_MIN 0.995, cone 60.01 mas, jobs data/dr4_wb1_jobs.jsonl
 STILL OPEN:
   S1 IVO_EPOCH_PROP_POS: argument order, units and a POINT as the first argument of CONTAINS, and whether ADQL_AS finishes within the anonymous 60 s per job: untested until devtest.
@@ -30,7 +30,7 @@ STILL OPEN:
            OR (s.phot_g_mean_mag - e.phot_g_mean_mag >= -0.25
                AND s.phot_g_mean_mag - e.phot_g_mean_mag <= 0.35))
   query SHA-256 (named in data/dr4_wb1_devtest.txt): 1ed19feed3053a3f057c373aa096be0d51bae62425e0ca1368a348cc3244a0cd
-  upload: 28,142 rows x pair, star, source_id; 1408 jobs of 20 rows; compared with data/dr4_t3_pull/t3cp.csv (28,141 stars by data/dr4_t3_jobs.json, the 14,070 pairs Test 3 kept): the share of these pairs whose two DR4 identifiers equal the server-side counterparts; pass mark DEVTEST_MIN = 0.995; result -> data/dr4_wb1_devtest.txt (and a directory data/dr4_wb1_devtest_20261217T184559Z/)
+  upload: 28,142 rows x pair, star, source_id; 1408 jobs of 20 rows; compared with data/dr4_t3_pull/t3cp.csv (28,141 stars by data/dr4_t3_jobs.json, the 14,070 pairs Test 3 kept): the share of these pairs whose two DR4 identifiers equal the server-side counterparts; pass mark DEVTEST_MIN = 0.995; result -> data/dr4_wb1_devtest.txt (and a directory data/dr4_wb1_devtest_20261217T191620Z/)
   real-mode conditions now:
     False  R1 WB1_DEVTEST_GO=1
     False  R3 calcs/dr4_wb1_pull.py: regular, tracked, equal to HEAD
@@ -83,11 +83,13 @@ STILL OPEN:
            OR (s.phot_g_mean_mag - e.phot_g_mean_mag >= -0.25
                AND s.phot_g_mean_mag - e.phot_g_mean_mag <= 0.35))
   written: pullA.vot, counterparts.csv (pair, star, edr3_source_id, source_id, reason), list.txt (list name and SHA-256, match), reconcile.txt (uploaded, no row, several candidates, not six-parameter, matched; lost pairs per bin), nulls.txt
-  a real pull would create data/dr4_wb1_pull_A_<UTC stamp>/ (now data/dr4_wb1_pull_A_20261217T184601Z/; refused if it exists), parts/, MANIFEST.sha256 last; every job appended to data/dr4_wb1_jobs.jsonl when submitted and at its end
+  a real pull would create data/dr4_wb1_pull_A_<UTC stamp>/ (now data/dr4_wb1_pull_A_20261217T191623Z/; refused if it exists), parts/, MANIFEST.sha256 last; every job appended to data/dr4_wb1_jobs.jsonl when submitted and at its end
   guards (each line from running its test):
     HOLDS  records first: a job whose download fails is on record with its id and creation time before the download, and again with the error (try/finally)
     HOLDS  the SHA-256 of a written table is taken right after it is written
     HOLDS  gate files: accepted only with the list and manifest SHA-256 named and a last line exactly PASS (wrong hash, trailing blank line, 'PASS ' refused)
+    HOLDS  gate kinds: a gate whose first line is 'kind: B1' is refused when asked for as mark3 or as A; a gate without the kind line, or with it below the first line, is refused; a file name with no gate kind is refused
+    HOLDS  gate kinds by name: data/dr4_wb1_gate_A.txt -> A, data/dr4_wb1_gate_B1.txt -> B1, data/dr4_wb1_gate_mark3.txt -> mark3 (first line 'kind: <K>')
     HOLDS  manifest check: a changed file and an unlisted file are both refused
     HOLDS  pull A reconciled against the upload: a missing star and a star with two candidates are counted; a repeated row, an unknown star, another EDR3 identifier and an empty result exit
     HOLDS  pull B reconciled against pull A's counterparts: a missing star and its pair counted (reported); a star twice, another DR4 identifier or a star not uploaded is counted and stops the pull after the counts are written
@@ -125,11 +127,13 @@ STILL OPEN:
   pairs: close 19,947, wide 7,060; close pairs with a star also in a wide pair (pulled at B2 only, from identifiers): 0; pairs of B1: 19,947; upload at most 39,894 rows (both stars matched), at most 14 jobs
   uploaded: the kept pairs of kept_pairs.csv (ruling A6) in the bins of B1; every one must come back with both stars, the manifest's DR4 identifiers and pmra, pmdec not missing (null or 1e20), else the counts are written and the pull exits with a failure; at most 2 attempts, counted from the job record (R6)
   written: t3cp.csv, pullB.vot, reconcile.txt (attempt number, uploaded, returned, unknown, twice, other identifier, missing stars and pairs, motions missing; last line COMPLETE or INCOMPLETE), nulls.txt (with radial_velocity and its error)
-  a real pull would create data/dr4_wb1_pull_B1_<UTC stamp>/ (now data/dr4_wb1_pull_B1_20261217T184602Z/; refused if it exists), parts/, MANIFEST.sha256 last; every job appended to data/dr4_wb1_jobs.jsonl when submitted and at its end
+  a real pull would create data/dr4_wb1_pull_B1_<UTC stamp>/ (now data/dr4_wb1_pull_B1_20261217T191624Z/; refused if it exists), parts/, MANIFEST.sha256 last; every job appended to data/dr4_wb1_jobs.jsonl when submitted and at its end
   guards (each line from running its test):
     HOLDS  records first: a job whose download fails is on record with its id and creation time before the download, and again with the error (try/finally)
     HOLDS  the SHA-256 of a written table is taken right after it is written
     HOLDS  gate files: accepted only with the list and manifest SHA-256 named and a last line exactly PASS (wrong hash, trailing blank line, 'PASS ' refused)
+    HOLDS  gate kinds: a gate whose first line is 'kind: B1' is refused when asked for as mark3 or as A; a gate without the kind line, or with it below the first line, is refused; a file name with no gate kind is refused
+    HOLDS  gate kinds by name: data/dr4_wb1_gate_A.txt -> A, data/dr4_wb1_gate_B1.txt -> B1, data/dr4_wb1_gate_mark3.txt -> mark3 (first line 'kind: <K>')
     HOLDS  manifest check: a changed file and an unlisted file are both refused
     HOLDS  pull A reconciled against the upload: a missing star and a star with two candidates are counted; a repeated row, an unknown star, another EDR3 identifier and an empty result exit
     HOLDS  pull B reconciled against pull A's counterparts: a missing star and its pair counted (reported); a star twice, another DR4 identifier or a star not uploaded is counted and stops the pull after the counts are written
@@ -170,11 +174,13 @@ STILL OPEN:
   pairs: close 19,947, wide 7,060; close pairs with a star also in a wide pair (pulled at B2 only, from identifiers): 0; pairs of B2: 7,060; upload at most 14,120 rows (both stars matched), at most 5 jobs
   uploaded: the kept pairs of kept_pairs.csv (ruling A6) in the bins of B2; every one must come back with both stars, the manifest's DR4 identifiers and pmra, pmdec not missing (null or 1e20), else the counts are written and the pull exits with a failure; at most 2 attempts, counted from the job record (R6); needs also data/dr4_wb1_gate_mark3.txt (ruling A2)
   written: t3cp.csv, pullB.vot, reconcile.txt (attempt number, uploaded, returned, unknown, twice, other identifier, missing stars and pairs, motions missing; last line COMPLETE or INCOMPLETE), nulls.txt (with radial_velocity and its error)
-  a real pull would create data/dr4_wb1_pull_B2_<UTC stamp>/ (now data/dr4_wb1_pull_B2_20261217T184603Z/; refused if it exists), parts/, MANIFEST.sha256 last; every job appended to data/dr4_wb1_jobs.jsonl when submitted and at its end
+  a real pull would create data/dr4_wb1_pull_B2_<UTC stamp>/ (now data/dr4_wb1_pull_B2_20261217T191625Z/; refused if it exists), parts/, MANIFEST.sha256 last; every job appended to data/dr4_wb1_jobs.jsonl when submitted and at its end
   guards (each line from running its test):
     HOLDS  records first: a job whose download fails is on record with its id and creation time before the download, and again with the error (try/finally)
     HOLDS  the SHA-256 of a written table is taken right after it is written
     HOLDS  gate files: accepted only with the list and manifest SHA-256 named and a last line exactly PASS (wrong hash, trailing blank line, 'PASS ' refused)
+    HOLDS  gate kinds: a gate whose first line is 'kind: B1' is refused when asked for as mark3 or as A; a gate without the kind line, or with it below the first line, is refused; a file name with no gate kind is refused
+    HOLDS  gate kinds by name: data/dr4_wb1_gate_A.txt -> A, data/dr4_wb1_gate_B1.txt -> B1, data/dr4_wb1_gate_mark3.txt -> mark3 (first line 'kind: <K>')
     HOLDS  manifest check: a changed file and an unlisted file are both refused
     HOLDS  pull A reconciled against the upload: a missing star and a star with two candidates are counted; a repeated row, an unknown star, another EDR3 identifier and an empty result exit
     HOLDS  pull B reconciled against pull A's counterparts: a missing star and its pair counted (reported); a star twice, another DR4 identifier or a star not uploaded is counted and stops the pull after the counts are written
@@ -245,11 +251,13 @@ STILL OPEN:
            OR (s.phot_g_mean_mag - e.phot_g_mean_mag >= -0.25
                AND s.phot_g_mean_mag - e.phot_g_mean_mag <= 0.35))
   written: pullA.vot, counterparts.csv (pair, star, edr3_source_id, source_id, reason), list.txt (list name and SHA-256, match), reconcile.txt (uploaded, no row, several candidates, not six-parameter, matched; lost pairs per bin), nulls.txt
-  a real pull would create data/dr4_wb1_pull_A_<UTC stamp>/ (now data/dr4_wb1_pull_A_20261217T184605Z/; refused if it exists), parts/, MANIFEST.sha256 last; every job appended to data/dr4_wb1_jobs.jsonl when submitted and at its end
+  a real pull would create data/dr4_wb1_pull_A_<UTC stamp>/ (now data/dr4_wb1_pull_A_20261217T191628Z/; refused if it exists), parts/, MANIFEST.sha256 last; every job appended to data/dr4_wb1_jobs.jsonl when submitted and at its end
   guards (each line from running its test):
     HOLDS  records first: a job whose download fails is on record with its id and creation time before the download, and again with the error (try/finally)
     HOLDS  the SHA-256 of a written table is taken right after it is written
     HOLDS  gate files: accepted only with the list and manifest SHA-256 named and a last line exactly PASS (wrong hash, trailing blank line, 'PASS ' refused)
+    HOLDS  gate kinds: a gate whose first line is 'kind: B1' is refused when asked for as mark3 or as A; a gate without the kind line, or with it below the first line, is refused; a file name with no gate kind is refused
+    HOLDS  gate kinds by name: data/dr4_wb1_gate_A.txt -> A, data/dr4_wb1_gate_B1.txt -> B1, data/dr4_wb1_gate_mark3.txt -> mark3 (first line 'kind: <K>')
     HOLDS  manifest check: a changed file and an unlisted file are both refused
     HOLDS  pull A reconciled against the upload: a missing star and a star with two candidates are counted; a repeated row, an unknown star, another EDR3 identifier and an empty result exit
     HOLDS  pull B reconciled against pull A's counterparts: a missing star and its pair counted (reported); a star twice, another DR4 identifier or a star not uploaded is counted and stops the pull after the counts are written
@@ -287,11 +295,13 @@ STILL OPEN:
   pairs: close 27,418, wide 11,354; close pairs with a star also in a wide pair (pulled at B2 only, from identifiers): 0; pairs of B1: 27,418; upload at most 54,836 rows (both stars matched), at most 19 jobs
   uploaded: the kept pairs of kept_pairs.csv (ruling A6) in the bins of B1; every one must come back with both stars, the manifest's DR4 identifiers and pmra, pmdec not missing (null or 1e20), else the counts are written and the pull exits with a failure; at most 2 attempts, counted from the job record (R6)
   written: t3cp.csv, pullB.vot, reconcile.txt (attempt number, uploaded, returned, unknown, twice, other identifier, missing stars and pairs, motions missing; last line COMPLETE or INCOMPLETE), nulls.txt (with radial_velocity and its error)
-  a real pull would create data/dr4_wb1_pull_B1_<UTC stamp>/ (now data/dr4_wb1_pull_B1_20261217T184606Z/; refused if it exists), parts/, MANIFEST.sha256 last; every job appended to data/dr4_wb1_jobs.jsonl when submitted and at its end
+  a real pull would create data/dr4_wb1_pull_B1_<UTC stamp>/ (now data/dr4_wb1_pull_B1_20261217T191629Z/; refused if it exists), parts/, MANIFEST.sha256 last; every job appended to data/dr4_wb1_jobs.jsonl when submitted and at its end
   guards (each line from running its test):
     HOLDS  records first: a job whose download fails is on record with its id and creation time before the download, and again with the error (try/finally)
     HOLDS  the SHA-256 of a written table is taken right after it is written
     HOLDS  gate files: accepted only with the list and manifest SHA-256 named and a last line exactly PASS (wrong hash, trailing blank line, 'PASS ' refused)
+    HOLDS  gate kinds: a gate whose first line is 'kind: B1' is refused when asked for as mark3 or as A; a gate without the kind line, or with it below the first line, is refused; a file name with no gate kind is refused
+    HOLDS  gate kinds by name: data/dr4_wb1_gate_A.txt -> A, data/dr4_wb1_gate_B1.txt -> B1, data/dr4_wb1_gate_mark3.txt -> mark3 (first line 'kind: <K>')
     HOLDS  manifest check: a changed file and an unlisted file are both refused
     HOLDS  pull A reconciled against the upload: a missing star and a star with two candidates are counted; a repeated row, an unknown star, another EDR3 identifier and an empty result exit
     HOLDS  pull B reconciled against pull A's counterparts: a missing star and its pair counted (reported); a star twice, another DR4 identifier or a star not uploaded is counted and stops the pull after the counts are written
@@ -332,11 +342,13 @@ STILL OPEN:
   pairs: close 27,418, wide 11,354; close pairs with a star also in a wide pair (pulled at B2 only, from identifiers): 0; pairs of B2: 11,354; upload at most 22,708 rows (both stars matched), at most 8 jobs
   uploaded: the kept pairs of kept_pairs.csv (ruling A6) in the bins of B2; every one must come back with both stars, the manifest's DR4 identifiers and pmra, pmdec not missing (null or 1e20), else the counts are written and the pull exits with a failure; at most 2 attempts, counted from the job record (R6); needs also data/dr4_wb1_gate_mark3.txt (ruling A2)
   written: t3cp.csv, pullB.vot, reconcile.txt (attempt number, uploaded, returned, unknown, twice, other identifier, missing stars and pairs, motions missing; last line COMPLETE or INCOMPLETE), nulls.txt (with radial_velocity and its error)
-  a real pull would create data/dr4_wb1_pull_B2_<UTC stamp>/ (now data/dr4_wb1_pull_B2_20261217T184607Z/; refused if it exists), parts/, MANIFEST.sha256 last; every job appended to data/dr4_wb1_jobs.jsonl when submitted and at its end
+  a real pull would create data/dr4_wb1_pull_B2_<UTC stamp>/ (now data/dr4_wb1_pull_B2_20261217T191630Z/; refused if it exists), parts/, MANIFEST.sha256 last; every job appended to data/dr4_wb1_jobs.jsonl when submitted and at its end
   guards (each line from running its test):
     HOLDS  records first: a job whose download fails is on record with its id and creation time before the download, and again with the error (try/finally)
     HOLDS  the SHA-256 of a written table is taken right after it is written
     HOLDS  gate files: accepted only with the list and manifest SHA-256 named and a last line exactly PASS (wrong hash, trailing blank line, 'PASS ' refused)
+    HOLDS  gate kinds: a gate whose first line is 'kind: B1' is refused when asked for as mark3 or as A; a gate without the kind line, or with it below the first line, is refused; a file name with no gate kind is refused
+    HOLDS  gate kinds by name: data/dr4_wb1_gate_A.txt -> A, data/dr4_wb1_gate_B1.txt -> B1, data/dr4_wb1_gate_mark3.txt -> mark3 (first line 'kind: <K>')
     HOLDS  manifest check: a changed file and an unlisted file are both refused
     HOLDS  pull A reconciled against the upload: a missing star and a star with two candidates are counted; a repeated row, an unknown star, another EDR3 identifier and an empty result exit
     HOLDS  pull B reconciled against pull A's counterparts: a missing star and its pair counted (reported); a star twice, another DR4 identifier or a star not uploaded is counted and stops the pull after the counts are written
