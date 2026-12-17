@@ -1,0 +1,51 @@
+dr4_boost_tables.py -- boost tables with amplitude 1 = the Cadoni-Tuveri
+prediction; no data read, no fit, no GPU; moves no credence.
+solver: calcs/qumond_efe_solver.py, NR, NMU, LMAX = 512, 96, 16 (r grid logspace(-2,3,NR)
+  times s = sqrt(a0/A0_CAN)); boost = angle-averaged radial force / (GM/r^2)
+fit-script a0: A0_CAN = 7.99e-07 AU/yr^2 = 1.200184e-10 m/s^2 (Gaussian year 31558196.0 s)
+Sun field V^2/R = 2.145593e-10 m/s^2, read as TOTAL; Newtonian e_N from y nu(y) = g/a0
+
+1. REBUILD of data/efe_boost_be_g1p2.npy (a0 = A0_CAN, e_N = 1.2 a0, s = 1):
+   y row bit-identical: True; boost bit-identical: True; max |rel diff| 0.00e+00
+   (the original pinned it at "0.00%": data/stage4k_quadrupole.txt L9)
+
+2. NEW TABLES
+   H0 = 67.4: a0 = 1.042198e-10 m/s^2 = 0.868365 A0_CAN; g/a0 = 2.05872; e_N = 1.43817 a0 = 1.49886e-10 m/s^2; s = 0.931861
+     node map y_phys*a0/A0_CAN vs stored y row: max rel 6.7e-16
+     doubled NR, NMU, LMAX (1024, 192, 32): max |boost change| 0.114% over the whole table, 0.054% for y_code in 3e-3..4e3 (pairs 0.2-50 kAU, 0.2-3.2 Msun); at y_code 1e-06
+   H0 = 73.0: a0 = 1.128790e-10 m/s^2 = 0.940514 A0_CAN; g/a0 = 1.90079; e_N = 1.29043 a0 = 1.45662e-10 m/s^2; s = 0.969801
+     node map y_phys*a0/A0_CAN vs stored y row: max rel 5.6e-16
+     doubled NR, NMU, LMAX (1024, 192, 32): max |boost change| 0.118% over the whole table, 0.056% for y_code in 3e-3..4e3 (pairs 0.2-50 kAU, 0.2-3.2 Msun); at y_code 1e-06
+
+3. CHECK through the scripts' path: LNY_U from load_tab(simple g1p2) (the
+   grid the scripts use), TAB from load_tab(new file), bst = np.interp(
+   np.log(gN/A0_CAN), LNY_U, TAB, right=1.0), gN = GM M / r^2 (AU, yr);
+   v/v_N = sqrt(bst) against data/dr4_prediction_table_v2.json (BE, total,
+   same H0) at r = 2..20 kAU and the analytic plateau sqrt(nu_e(1+K_e/3))
+   at 50 kAU; pass at 0.002.
+   H0 = 67.4: new file ln-y grid identical to the simple table's: True
+     M=1.0  2k 1.0117/1.0117  6k 1.1354/1.1354  10k 1.1431/1.1431  20k 1.1439/1.1439  50k 1.1440/1.1437
+     M=1.5  2k 1.0050/1.0050  6k 1.1116/1.1116  10k 1.1421/1.1421  20k 1.1438/1.1438  50k 1.1440/1.1437
+     M=2.0  2k 1.0024/1.0024  6k 1.0893/1.0893  10k 1.1406/1.1406  20k 1.1437/1.1437  50k 1.1440/1.1437
+     plateau: table at the lowest node sqrt(B) = 1.1446, analytic 1.1437
+   H0 = 73.0: new file ln-y grid identical to the simple table's: True
+     M=1.0  2k 1.0136/1.0136  6k 1.1479/1.1480  10k 1.1574/1.1574  20k 1.1582/1.1582  50k 1.1584/1.1581
+     M=1.5  2k 1.0060/1.0060  6k 1.1214/1.1214  10k 1.1562/1.1562  20k 1.1581/1.1581  50k 1.1584/1.1581
+     M=2.0  2k 1.0030/1.0030  6k 1.0974/1.0974  10k 1.1544/1.1544  20k 1.1580/1.1580  50k 1.1583/1.1581
+     plateau: table at the lowest node sqrt(B) = 1.1590, analytic 1.1581
+   largest |difference| 0.00033 -> PASS
+
+self-checks: rebuild PASS; doubled resolution (< 0.3% in the window) PASS (whole table: 0.114%, 0.118%); lookup check PASS
+
+SHA-256
+   5460b819f42e234936f86574dcf6d3ceacd9c45643361ceb454d9df468b86d2e  data/efe_boost_be_h674.npy
+   f82e768ff68e3b1765292141842216507bc668183c9a732fc6e3166b6a1d3ed2  data/efe_boost_be_h730.npy
+
+To point a fit run at a new table without editing the fit scripts, a
+wrapper replaces ONE source line (stage9i_finealpha.py L142, identical in
+stage9j_stdext.py L125):
+   _,     TAB_B = load_tab('data/efe_boost_be_g1p2.npy')
+-> _,     TAB_B = load_tab('data/efe_boost_be_h674.npy')   (or _h730)
+The simple-law line (L141) must stay: it supplies LNY_U, the grid that the
+new files share bit for bit. Note: the law is then still labelled "BE" in
+the outputs.
