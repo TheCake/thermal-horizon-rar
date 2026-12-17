@@ -9,7 +9,7 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-17 10:58 UTC = 11:58 CET)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-17 14:00 UTC = 15:00 CET)
 
 - Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8),
   §9B (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions (a3d2a43, 1a235e7).
@@ -22,16 +22,15 @@ are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
   STAGE 4QL: calibrated read, LIKE NEWTON for the occupation law at 0.9 (p_L below 0.002, p_N 0.19 /
   0.06), simple UNDECIDED at 0.9, LIKE NEWTON at 0.8; NOT BLIND; 0.5 and below not resolved.
   STAGE 4QM: weight BRACKETED AT 0.15 (0.10 lower by 29 / 28, 0.20 by 11 / 10): condition met.**
-- **DR4:** drafts private/t3_prep/dr4_prereg_draft_1217.md, dr4_inventory_1217.md,
-  dr4_amendment_draft_1217.md; boost tables for a0 = c H0 / 2 pi public (7f5a7c9); 27,007 candidates
-  (calcs/dr4_t3b_sample.py, not frozen); earliest read 12-23. FORECAST on the candidates
-  (calcs/dr4_wb1_forecast_spec.md): the two-hypothesis test RESOLVES; limit letter reached (0.95 to
-  0.98; 0.64 to 0.78 pessimistic), detection at the signed 25 units NOT reached (0.23 to 0.49): as
-  it stands the test could only lower 35. Options (widen the sample; amend the grade; register as
-  is): the author's decision; three outside opinions asked (ext_reads_1217/out_grade_*.txt). He
-  answered "do whatever you need" to dr4_decisions_1217.md (taken as the defaults); his signature
-  is still needed on the registration and the amendment.
-- **IDEA-INDEX.md** (717 rows): grep before any new test; one row per verdict (calcs/index_add.py).
+- **DR4:** boost tables for a0 = c H0 / 2 pi public (7f5a7c9). FORECAST
+  (calcs/dr4_wb1_forecast_spec.md): on the first list (27,007 pairs) the test resolves and reaches only
+  the limit letter; on the WIDER list (38,772 pairs, to 250 pc) it reaches the limit (0.92 to 0.98) AND
+  the detection letter at 25 units (0.71 to 0.93 as EDR3; 0.65 to 0.88 pessimistic, the setting near
+  DR4's noise per the noise check); third setting "as DR4" still to be read. Full configuration (108
+  fits) running since 13:23 UTC, about 16 h, plan 8aa3d41; pull script in dry form b0e9ca8. Drafts in
+  private/t3_prep/: dr4_prereg_draft3_1217.md, dr4_amendment_draft2_1217.md. His signature is still
+  needed on the registration and the amendment, and the sample is his to choose.
+- **IDEA-INDEX.md** (718 rows): grep before any new test; one row per verdict (calcs/index_add.py).
 - **THE OBJECT TABLE**: 149 disks + 93 dwarfs halved by SHA-256 of the name; **2 of 6 locked tests
   spent; never rerun object_locked.py except with `check`**.
 

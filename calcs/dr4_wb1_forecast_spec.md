@@ -332,3 +332,68 @@ the earlier timed run).
 ### My statements, before the runs
 
 All 108 end without error: 0.85. Wall-clock below 20 hours: 0.75.
+
+## Addition, 2026-12-17 14:00 UTC: the outcome on the wider list
+
+Times. Plan of the runs and of the read c1464ec (11:21 UTC); the 36 fits (tags wb1g...) from
+11:22:13 to 13:21:22 UTC, 36 of 36 with exit 0 (data/dr4_wb1.log, lines " end g"); reader 3cfc86e
+12:37:11 UTC; read started 13:22:01 UTC, data/dr4_wb1_power_v4.txt written 13:56:44 UTC; 102 of
+102 checks PASS; 500 skies per case (by the reader's own rule, see (c)).
+
+F1: RESOLVING for both boost tables in both settings. Central medians of T (Newton, law), o worst:
+     table  setting      dir    H_N      H_CT     o worst   | first list: H_N    H_CT
+     h674   as EDR3      A->B   -36.92   +38.29   0.002     |   -23.37   +21.95
+     h674   as EDR3      B->A   -46.85   +31.36   0.000     |   -26.54   +20.05
+     h674   pessimistic  A->B   -20.08   +32.92   0.004     |   -12.01   +19.15
+     h674   pessimistic  B->A   -23.57   +28.59   0.002     |   -12.76   +18.09
+     h730   as EDR3      A->B   -46.58   +43.35   0.000     |   -28.46   +25.42
+     h730   as EDR3      B->A   -56.16   +37.82   0.000     |   -30.64   +23.67
+     h730   pessimistic  A->B   -23.16   +37.02   0.004     |   -13.69   +21.74
+     h730   pessimistic  B->A   -26.77   +32.66   0.000     |   -14.77   +19.91
+
+F2 (A->B / B->A). The line names the word LIKE THE LAW with T of at least 25 ("T >= 25"); the
+reader also prints the stricter whole conjunction (and T_q > 0 in Q1-Q3 and T_4 > 0, "DETECTION"),
+on which its printed verdict rests. On each list the verdict is the same by either share:
+REACHED on the wider list, NOT REACHED on the first (there h730 as EDR3 has 0.524 by T >= 25 in
+one direction, 0.423 in the other).
+     wider  setting      limit          T >= 25        DETECTION
+     h674   as EDR3      0.950 / 0.962  0.950 / 0.772  0.912 / 0.714
+     h674   pessimistic  0.916 / 0.968  0.842 / 0.676  0.794 / 0.652
+     h730   as EDR3      0.966 / 0.968  0.966 / 0.912  0.930 / 0.874
+     h730   pessimistic  0.952 / 0.982  0.924 / 0.800  0.878 / 0.780
+     first  setting      limit          T >= 25        DETECTION
+     h674   as EDR3      0.969 / 0.976  0.324 / 0.241  0.307 / 0.233
+     h674   pessimistic  0.643 / 0.692  0.153 / 0.113  0.150 / 0.112
+     h730   as EDR3      0.950 / 0.957  0.524 / 0.423  0.485 / 0.400
+     h730   pessimistic  0.737 / 0.783  0.301 / 0.202  0.289 / 0.193
+Tier at 10 units (LIKE THE LAW and T of at least 10, central law skies; description, under no
+line of the signed rules): wider list 0.966 to 0.978 as EDR3, 0.964 to 0.990 pessimistic; first
+list 0.932 to 0.964 and 0.895 to 0.959 (data/dr4_wb1_power_tier10.txt; that repeat of the first
+read has one check on record as FAIL, made before its closing line was printed; the comparison of
+the finished files reads IDENTICAL, data/dr4_wb1_power_tier10_cmp.txt).
+
+(a) By the line as fixed the detection letter is REACHED on the wider list in both settings, so
+on that list the signed rules are two-sided as they stand.
+(b) The noise check (addition of 12:55 UTC) says the law's column "as EDR3" is too quiet and the
+column "pessimistic" is the one near what DR4 showed: for the law the pessimistic shares are the
+ones to quote (T >= 25 0.676 to 0.924; DETECTION 0.652 to 0.878).
+The third setting "as DR4" is still to be read.
+(c) 500 skies per case against 1,000 for the first list, by the reader's own rule: its pilot ran
+at 41 to 44 ms per sky (23.7 on the first list) because other processes ran.
+(d) Two of the 36 fits (g730w20p404, g730w20p505) loaded a wrapper edited while the queue ran;
+their inputs are shown equal to those of the committed wrapper (7ba80de;
+data/dr4_wb1_checks_midrun.txt, g730w20p303 as control). The queue script, edited while it ran,
+ended with a syntax error after all 36 fits had ended, 36 of 36 with exit 0 (the error was
+printed on the console of the session and is in no file of the repository; it started nothing).
+(e) What this forecast cannot give is unchanged from the list of the addition of 09:16 UTC: the
+coarse companion grid, one treatment of the error correlation, no truth at 0.8. The full
+configuration is running (plan: addition of 13:22 UTC).
+(f) The price of the wider list (distance to 250 pc, fainter stars) is not in the forecast.
+(g) The sample and any change of the rules remain the author's.
+
+My statements. F1 RESOLVING on the wider list, 0.95: came. Detection REACHED for both tables as
+EDR3, 0.50: came (DETECTION 0.714 to 0.930). For H0 73.0, 0.80: came (0.874 and 0.930), and
+not for it alone. Tier 10 on the first list at least 0.80 everywhere as EDR3, 0.75: came
+(0.932 to 0.964).
+
+Mock skies only; no data read; moves no credence.
