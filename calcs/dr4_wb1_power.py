@@ -138,9 +138,20 @@ FIRST_READ = OUT_REAL            # the read of the first list (reference of rere
 T_TIER = 10.0                    # description, under no line of the signed rules
 DESC_TAG = '    description, under no line of the signed rules'
 HS_DEFAULT = (674, 730)
+# the third noise setting, "as DR4" (calcs/dr4_wb1_forecast_spec.md, addition of
+# 2026-12-17 12:55 UTC, commit 67ac846): noise factor per clean stratum, second width
+ASDR4_NAME = 'as DR4'
+ASDR4_FPM = (1.2, 1.2, 3.0)
+ASDR4_WS = 0.045
+NOISE_CHECK = os.path.join(ROOT, 'data', 'dr4_wb1_noise_check.txt')
+OUT_ASDR4 = os.path.join(ROOT, 'data', 'dr4_wb1_power_asdr4.txt')
+OUT_V4_ASDR4 = os.path.join(ROOT, 'data', 'dr4_wb1_power_v4_asdr4.txt')
+SUM_TAG = 'SUMMARY F1 F2'
 
 LINES = []
 CHECKS = []
+FPM_SEEN = []        # (tag, FPM grid) of every run loaded
+ASDR4_IDX = {}       # 'fpm': per clean stratum the node index, 'ws': the WS index
 
 
 def out(s=''):
@@ -160,7 +171,28 @@ def _outside(p):
 args = sys.argv[1:]
 LIST = 'f'           # f = the first candidate list (wb1f*), g = the wider list (wb1g*)
 FIXED_NSKY = False   # True: NSKY and SEED0 of the first read, no pilot, no queue log
-if not args:
+ASDR4 = False        # True: the third noise setting "as DR4" is computed beside the two
+if args == ['asdr4']:
+    MODE, LIST, FIXED_NSKY, ASDR4 = 'asdr4', 'f', True, True
+    OUTP = OUT_ASDR4
+elif args == ['v4', 'asdr4']:
+    MODE, LIST, FIXED_NSKY, ASDR4 = 'v4 asdr4', 'g', True, True
+    OUTP = OUT_V4_ASDR4
+    FIRST_READ = OUT_V4
+    if not os.path.exists(FIRST_READ):
+        sys.exit('dr4_wb1_power: v4 asdr4 needs data/dr4_wb1_power_v4.txt (the first read of '
+                 'the wider list); nothing written')
+elif len(args) == 4 and args[:2] == ['standin', 'asdr4']:
+    # TEST of the third setting on the stand-in tables: NSKY and SEED0 of a stand-in
+    # output of the two old settings (args[3]), whose lines it must reproduce
+    MODE, FIXED_NSKY, ASDR4 = 'standin asdr4', True, True
+    OUTP = os.path.abspath(args[2])
+    FIRST_READ = os.path.abspath(args[3])
+    if not _outside(OUTP):
+        sys.exit('dr4_wb1_power: standin asdr4 writes outside the repository only')
+    if not os.path.exists(FIRST_READ):
+        sys.exit('dr4_wb1_power: standin asdr4 needs an existing stand-in output as reference')
+elif not args:
     MODE = 'forecast'
     OUTP = OUT_REAL
 elif args == ['v4']:
@@ -186,9 +218,12 @@ elif len(args) == 2 and args[0] == 'standin':
 else:
     sys.exit('usage: py -X utf8 calcs/dr4_wb1_power.py  |  ... v4  |  ... v4 testf <output '
              'outside the repository>  |  ... rereadbase <data/dr4_wb1_power_tier10.txt or '
-             'output outside the repository>  |  ... standin <output outside the repository>')
+             'output outside the repository>  |  ... standin <output outside the repository>'
+             '  |  ... asdr4  |  ... v4 asdr4  |  ... standin asdr4 <output outside the '
+             'repository> <stand-in output of the two old settings>')
 if os.path.exists(OUTP):
     sys.exit('dr4_wb1_power: the output exists and is not overwritten: ' + OUTP)
+STANDIN = MODE in ('standin', 'standin asdr4')
 
 import numpy as np                       # noqa: E402
 from scipy.special import logsumexp      # noqa: E402
@@ -234,7 +269,7 @@ def gate_forecast(fid, tag):
                if l.startswith(f'done-{tag} ')]
         ok = len(ref) == 1 and ref[0].startswith(f'done-{tag} PASS:')
         check(f'first-done-{tag}', ok, 'the queue log is not opened; the line done-'
-              f'{tag} of data/dr4_wb1_power.txt: {"PASS" if ok else "ABSENT OR FAIL"}')
+              f'{tag} of {ref_txt()}: {"PASS" if ok else "ABSENT OR FAIL"}')
         return ok
     l = last_line(QLOG_W, f'id done: {fid} tag {tag}')
     check(f'done-{tag}', l is not None, f'data/dr4_wb1.log line "id done: {fid} '
@@ -253,6 +288,7 @@ def load_run(tag, pop, w, nine_j=True):
         sys.exit(f'dr4_wb1_power: files of {tag} absent: {miss}; nothing written')
     with np.load(f['t9i'], allow_pickle=True) as z:
         ag_i = [float(x) for x in z['A_FINE']]
+        FPM_SEEN.append((tag, tuple(float(x) for x in z['FPM'])))
         LNPI = np.asarray(z['LNPI'], float)
         D2 = np.asarray(z['D2'])
         ew = [(float(z['eta']), float(z['wr']))]
@@ -523,10 +559,15 @@ VOLATILE_START = ('PILOT ', 'NSKY ', 'TIME:', 'run time', 'checks:', 'done-', 'f
                   'Forecast on mock skies; no data read; moves no credence.')
 
 
+def _third(l):
+    """a line of the third setting or of its summary (absent from the plain modes)"""
+    return ASDR4_NAME in l or l.startswith(('asDR4-', SUM_TAG))
+
+
 def _kept(lines):
     return [l for l in lines[1:]
             if not l.startswith(VOLATILE_START) and ' s elapsed)' not in l
-            and 'description, under no line of the signed rules' not in l]
+            and 'description, under no line of the signed rules' not in l and not _third(l)]
 
 
 def _block(lines):
@@ -534,7 +575,16 @@ def _block(lines):
     if i is None:
         return []
     j = next((k for k in range(i, len(lines)) if lines[k].startswith('checks:')), len(lines))
-    return [l for l in lines[i:j] if 'description, under no line of the signed rules' not in l]
+    return [l for l in lines[i:j] if 'description, under no line of the signed rules' not in l
+            and not _third(l)]
+
+
+def ref_txt():
+    """the reference read as printed: its path in the repository, never a path
+    outside it"""
+    if _outside(FIRST_READ):
+        return 'the reference stand-in output named on the command line'
+    return os.path.relpath(FIRST_READ, ROOT).replace(os.sep, '/')
 
 
 def compare_first():
@@ -547,13 +597,13 @@ def compare_first():
     a, b = _block(ref), _block(LINES)
     bad = [k for k in range(max(len(a), len(b))) if k >= len(a) or k >= len(b) or a[k] != b[k]]
     check('ID-first-L1-reach', not bad and len(a) > 0,
-          f'the L1 and reach block of data/dr4_wb1_power.txt ({len(a)} lines) against this '
+          f'the L1 and reach block of {ref_txt()} ({len(a)} lines) against this '
           f'run ({len(b)} lines, the description lines of the tier 10 left out): '
           + ('every line identical' if not bad else f'{len(bad)} lines differ, first {bad[:5]}'))
     a, b = _kept(ref), _kept(LINES)
     bad = [k for k in range(max(len(a), len(b))) if k >= len(a) or k >= len(b) or a[k] != b[k]]
     check('ID-first-all', not bad,
-          f'every line of data/dr4_wb1_power.txt ({len(a)} kept of {len(ref)}; left out: the '
+          f'every line of {ref_txt()} ({len(a)} kept of {len(ref)}; left out: the '
           'header, pilot, NSKY, timing, queue-log gate and check-count lines) against this run '
           f'({len(b)} kept): ' + ('identical' if not bad else
                                   f'{len(bad)} lines differ, first {bad[:5]}: '
@@ -602,7 +652,7 @@ def main():
     out(f'WB1, THE POWER MARK ({DRAFT}; plan of the tables {PLAN}). Script '
         f'calcs/dr4_wb1_power.py, mode {MODE}. Machine clock {stamp}. Forecast on mock '
         'skies; no data read; no DR4 file; no GPU; moves no credence.')
-    if MODE != 'standin':
+    if not STANDIN:
         out(f'LIST: tags wb1{LIST}<H>w<W>p<P> ('
             + ('the first candidate list' if LIST == 'f' else 'the wider candidate list, v4; '
                'plan: the last addition of calcs/dr4_wb1_forecast_spec.md, commit c1464ec')
@@ -610,7 +660,7 @@ def main():
                else '')
             + ('; rerun of the first read with its seed and NSKY, adding the description of '
                'the tier 10' if MODE == 'rereadbase' else '') + ')')
-    if MODE == 'standin':
+    if STANDIN:
         out('STAND-IN: TEST OF THE MACHINERY ONLY. The corrected EDR3 tables (stages 4QK '
             '/ 4QL, BE = the occupation law with the stored table, weight 0.15; stage '
             '4QM for weights 0.10 and 0.20, populations 31 and 101 only) in the place of '
@@ -707,6 +757,14 @@ def main():
 
     def setting_nodes(a, setting):
         bn = NODES[a]
+        if setting == ASDR4_NAME:
+            # the noise nodes of the addition for both hypotheses; every other
+            # nuisance (FF, KW, each stratum's SQ, the fourth stratum's FPM) as
+            # in the Newtonian truth 'as EDR3'
+            b0 = NODES[0]
+            node = {q: ((ASDR4_IDX['fpm'][q] if q in CLEAN else b0['node'][q][0]),
+                        b0['node'][q][1]) for q in ALLQ}
+            return dict(ff=b0['ff'], kw=b0['kw'], ws=ASDR4_IDX['ws'], node=node), []
         if setting == 'as EDR3':
             return dict(ff=bn['ff'], kw=bn['kw'], ws=bn['ws'], node=dict(bn['node'])), []
         notes = []
@@ -725,7 +783,7 @@ def main():
     out('')
 
     # ---------------------------------------- the parts
-    if MODE == 'standin':
+    if STANDIN:
         parts = [dict(name='S (stand-in table; six populations; weight 0.15)',
                       halves={'A': {0.15: E['A']}, 'B': {0.15: E['B']}}, cq=cq_edr3,
                       half_n=True, ha=HALF_A6, hb=HALF_B6)]
@@ -781,8 +839,55 @@ def main():
         + ', '.join(f'({grid[i]:g}, {grid[j]:g}) {np.exp(l):.4f}' for (i, j), l in zip(pairs, lp)))
     out('')
 
-    SETTINGS = ('as EDR3', 'pessimistic')
+    SETTINGS = ('as EDR3', 'pessimistic') + ((ASDR4_NAME,) if ASDR4 else ())
     DIRS = ((0, 'A->B', 'A', 'B'), (1, 'B->A', 'B', 'A'))
+    if ASDR4:
+        # the third setting: its rule, its nodes, and the checks of its constants
+        nc_txt = io.open(NOISE_CHECK, encoding='utf-8').read()
+        i = nc_txt.find('THE NOISE SETTING "AS DR4"')
+        blk = nc_txt[i:].split('\n')[:8] if i >= 0 else []
+        got = {}
+        for l in blk:
+            m = re.match(r'^  Q([123]): .*\| forecast grid: ([\d.]+)', l)
+            if m:
+                got[int(m.group(1)) - 1] = float(m.group(2))
+        mw = next((re.match(r'^  ws = ([\d.]+)', l) for l in blk
+                   if re.match(r'^  ws = ([\d.]+)', l)), None)
+        okc = (sorted(got) == list(CLEAN) and all(abs(got[q] - ASDR4_FPM[q]) < 1e-12
+                                                  for q in CLEAN)
+               and mw is not None and abs(float(mw.group(1)) - ASDR4_WS) < 1e-12)
+        check('asDR4-constants', okc,
+              f'setting as DR4: the factors and the second width of data/dr4_wb1_noise_check.txt '
+              f'(block THE NOISE SETTING "AS DR4", column forecast grid) '
+              f'{[got.get(q) for q in CLEAN]}, ws {mw.group(1) if mw else None}; the constants '
+              f'here {list(ASDR4_FPM)}, ws {ASDR4_WS}')
+        grids = sorted(set(g for _, g in FPM_SEEN))
+        okg = len(grids) == 1
+        check('asDR4-grid', okg,
+              f'setting as DR4: the noise factor grid of every table read ({len(FPM_SEEN)} '
+              f'runs): ' + ('one grid ' + str(list(grids[0])) if okg else
+                            f'{len(grids)} different grids'))
+        idx = {}
+        for q in CLEAN:
+            hit = [k for k, x in enumerate(grids[0]) if abs(x - ASDR4_FPM[q]) < 1e-9] if okg else []
+            if len(hit) == 1:
+                idx[q] = hit[0]
+        hw = [k for k, x in enumerate(G2.WS_J) if abs(x - ASDR4_WS) < 1e-12]
+        okn = (okc and okg and sorted(idx) == list(CLEAN) and len(hw) == 1
+               and len(G2.WS_J) == nws)
+        check('asDR4-nodes', okn,
+              f'setting as DR4: every factor a node of the tables (indices '
+              f'{[idx.get(q) for q in CLEAN]}) and the second width a node of '
+              f'{list(G2.WS_J)} (index {hw[0] if hw else None})')
+        if not okn:
+            sys.exit('dr4_wb1_power: setting as DR4: a constant is not a node of the tables or '
+                     'does not match data/dr4_wb1_noise_check.txt; nothing written')
+        ASDR4_IDX['fpm'], ASDR4_IDX['ws'] = idx, hw[0]
+        out('SETTING as DR4 (calcs/dr4_wb1_forecast_spec.md, addition of 2026-12-17 12:55 UTC): '
+            f'noise factor {ASDR4_FPM[0]:g}, {ASDR4_FPM[1]:g}, {ASDR4_FPM[2]:g} in the three '
+            f'cleaner strata, second width {ASDR4_WS:g}, for Newton and for the law alike; the '
+            "fourth stratum's factor, each stratum's SQ node, FF and KW as in the Newtonian "
+            "truth 'as EDR3' (the rule of that addition; the setting is named as DR4)")
 
     # ---------------------------------------- pilot (time per sky)
     plan_n = 0
@@ -815,9 +920,9 @@ def main():
         ms = re.search(r'SEED0 (\d+);', ref)
         NSKY = int(m.group(1))
         check('first-seed', ms is not None and int(ms.group(1)) == SEED0,
-              f'SEED0 of data/dr4_wb1_power.txt {ms.group(1) if ms else None}; here {SEED0}')
+              f'SEED0 of {ref_txt()} {ms.group(1) if ms else None}; here {SEED0}')
         out(f'NSKY {NSKY} per truth, direction and setting (fixed: the NSKY of '
-            'data/dr4_wb1_power.txt; no pilot)')
+            f'{ref_txt()}; no pilot)')
     else:
         NSKY = None
         for n in NSKY_CHOICES:
@@ -907,6 +1012,7 @@ def main():
 
     # ---------------------------------------- L1 and reach
     TIER = []
+    SUM = {}
     for ip, pt in enumerate(parts):
         tl = pt['truths']
         out(f"LINE L1 (the power mark) and REACH, part {pt['name']}")
@@ -925,7 +1031,8 @@ def main():
                         if o > worst:
                             worst, wpair = o, (tl[i]['name'], tl[j]['name'])
                 above = m1 > m0
-                res_l1.append(above and worst <= O_MARK)
+                res_l1.append((st, above and worst <= O_MARK))
+                tg = f' [{ASDR4_NAME}]' if st == ASDR4_NAME else ''
                 out(f'  {st:<11} {dn}: central medians H_N {m0:+.2f}, H_CT {m1:+.2f} '
                     f'({"above" if above else "NOT ABOVE"}); t* {ts:+.2f}; o centre {oc:.4f}; '
                     f'o worst {worst:.4f} (H_N {wpair[0]} / H_CT {wpair[1]})')
@@ -944,26 +1051,36 @@ def main():
                 out(f'    reach H_CT central: LIKE THE LAW {law.mean():.3f}; and T >= {T_DET:g} '
                     f'{(law & t25).mean():.3f}; and T_q > 0 in Q1-Q3 {(law & t25 & tq).mean():.3f}; '
                     f'and T_4 > 0 = DETECTION {det.mean():.3f} -> '
-                    f'{"meets" if det.mean() >= REACH_MARK else "FAILS"} {REACH_MARK}')
+                    f'{"meets" if det.mean() >= REACH_MARK else "FAILS"} {REACH_MARK}' + tg)
                 out(f'    reach H_N central: LIKE NEWTON {newt.mean():.3f}; and -T >= {T_LIM:g} = '
                     f'LIMIT {lim.mean():.3f} -> {"meets" if lim.mean() >= REACH_MARK else "FAILS"} '
                     f'{REACH_MARK}; words of the H_N central skies: ' + ', '.join(
                         f'{k} {np.mean(w2 == k):.3f}' for k in ('LIKE NEWTON', 'LIKE THE LAW',
-                                                               'LIKE NEITHER', 'UNDECIDED')))
+                                                               'LIKE NEITHER', 'UNDECIDED')) + tg)
                 out('    words of the H_CT central skies: ' + ', '.join(
                     f'{k} {np.mean(w == k):.3f}' for k in ('LIKE NEWTON', 'LIKE THE LAW',
-                                                          'LIKE NEITHER', 'UNDECIDED')))
+                                                          'LIKE NEITHER', 'UNDECIDED')) + tg)
                 t10 = law & (xc['T'] >= T_TIER)
                 TIER.append((pt['name'], st, dn, float(t10.mean()), float(lim.mean())))
                 out(f'{DESC_TAG}: H_CT central LIKE THE LAW and T >= {T_TIER:g} '
                     f'{t10.mean():.3f}; H_N central LIKE NEWTON and -T >= {T_LIM:g} '
                     f'{lim.mean():.3f} (the limit letter, beside for symmetry); 5th percentile '
                     f'of T under the law (central) {np.percentile(xc["T"], 5):+.2f}; 95th '
-                    f'percentile of T under Newton (central) {np.percentile(xn["T"], 95):+.2f}')
-        word = 'RESOLVING' if all(res_l1) else 'NOT RESOLVING'
+                    f'percentile of T under Newton (central) {np.percentile(xn["T"], 95):+.2f}'
+                    + tg)
+                SUM[(ip, st, d)] = dict(above=above, worst=worst, det=float(det.mean()),
+                                        lt25=float((law & t25).mean()), lim=float(lim.mean()),
+                                        t10=float(t10.mean()))
+        word = ('RESOLVING' if all(ok for s_, ok in res_l1 if s_ != ASDR4_NAME)
+                else 'NOT RESOLVING')
         out(f"  L1 part {pt['name']}: {word} (RESOLVING if o worst <= {O_MARK} and the H_CT "
             'median above the H_N median in every direction and setting)'
-            + (' [STAND-IN: counts for nothing]' if MODE == 'standin' else ''))
+            + (' [STAND-IN: counts for nothing]' if STANDIN else ''))
+        if ASDR4:
+            word3 = ('RESOLVING' if all(ok for s_, ok in res_l1 if s_ == ASDR4_NAME)
+                     else 'NOT RESOLVING')
+            out(f"  L1 part {pt['name']}, setting {ASDR4_NAME}: {word3} (the same rule, in both "
+                'directions)' + (' [STAND-IN: counts for nothing]' if STANDIN else ''))
         if pt['half_n']:
             out('  HALF THE PAIRS (central truths, counts per stratum and bin halved), '
                 'description:')
@@ -976,15 +1093,45 @@ def main():
                         f'{np.median(c):+.2f}; o centre {np.mean(n >= ts) + np.mean(c < ts):.4f}')
         out('')
 
-    if TIER and MODE != 'standin':
+    if TIER and not STANDIN:
         out(f'{DESC_TAG.strip()}, the range over tables and directions: ' + '; '.join(
             f'{st}: LIKE THE LAW and T >= {T_TIER:g} '
             f'{min(t[3] for t in TIER if t[1] == st):.3f} to '
             f'{max(t[3] for t in TIER if t[1] == st):.3f}, LIKE NEWTON and -T >= {T_LIM:g} '
             f'{min(t[4] for t in TIER if t[1] == st):.3f} to '
-            f'{max(t[4] for t in TIER if t[1] == st):.3f}' for st in SETTINGS))
+            f'{max(t[4] for t in TIER if t[1] == st):.3f}' for st in SETTINGS
+            if st != ASDR4_NAME))
+        if ASDR4:
+            st = ASDR4_NAME
+            out(f'{DESC_TAG.strip()}, the range over tables and directions, setting {st}: '
+                f'LIKE THE LAW and T >= {T_TIER:g} '
+                f'{min(t[3] for t in TIER if t[1] == st):.3f} to '
+                f'{max(t[3] for t in TIER if t[1] == st):.3f}, LIKE NEWTON and -T >= {T_LIM:g} '
+                f'{min(t[4] for t in TIER if t[1] == st):.3f} to '
+                f'{max(t[4] for t in TIER if t[1] == st):.3f}')
 
-    if FIXED_NSKY:
+    if ASDR4:
+        # lines F1 and F2 of the addition of 09:16 UTC, per setting, over both directions
+        # and every part (boost table); F2's detection share is the DETECTION column
+        # (with T_q > 0 and T_4 > 0), as read in the outcome of 10:58 UTC
+        out(f'{SUM_TAG}: per setting, over both directions and every part '
+            f'({", ".join(pt["name"] for pt in parts)})')
+        for st in SETTINGS:
+            ks = [(ip, st, d) for ip in range(len(parts)) for d, _, _, _ in DIRS]
+            f1 = all(SUM[k]['above'] and SUM[k]['worst'] <= O_MARK for k in ks)
+            lim_ok = all(SUM[k]['lim'] >= REACH_MARK for k in ks)
+            det_ok = all(SUM[k]['det'] >= REACH_MARK for k in ks)
+            out(f'{SUM_TAG}: {st}: F1 {"RESOLVING" if f1 else "NOT RESOLVING"} (o worst '
+                f'{min(SUM[k]["worst"] for k in ks):.4f} to {max(SUM[k]["worst"] for k in ks):.4f}'
+                f'{"" if all(SUM[k]["above"] for k in ks) else "; a median NOT ABOVE"}); F2 limit '
+                f'{"REACHED" if lim_ok else "NOT REACHED"} ({min(SUM[k]["lim"] for k in ks):.3f} to '
+                f'{max(SUM[k]["lim"] for k in ks):.3f}); F2 detection '
+                f'{"REACHED" if det_ok else "NOT REACHED"} ({min(SUM[k]["det"] for k in ks):.3f} to '
+                f'{max(SUM[k]["det"] for k in ks):.3f}; LIKE THE LAW and T >= {T_DET:g} alone '
+                f'{min(SUM[k]["lt25"] for k in ks):.3f} to {max(SUM[k]["lt25"] for k in ks):.3f})'
+                + (' [STAND-IN: counts for nothing]' if STANDIN else ''))
+
+    if FIXED_NSKY and not ASDR4:
         compare_first()
 
     npass = sum(ok for _, ok in CHECKS)
@@ -993,6 +1140,14 @@ def main():
                                                         n for n, ok in CHECKS if not ok) + ')'))
     out(f'run time {time.time() - T0:.0f} s')
     out('Forecast on mock skies; no data read; moves no credence.')
+    if ASDR4:
+        # the identity, made after the last line is printed; the lines of the third
+        # setting and of the summary left out
+        compare_first()
+        npass = sum(ok for _, ok in CHECKS)
+        out(f'checks with the identity: {npass} of {len(CHECKS)} PASS'
+            + ('' if npass == len(CHECKS) else ' (failed: ' + ', '.join(
+                n for n, ok in CHECKS if not ok) + ')'))
     with io.open(OUTP, 'x', encoding='utf-8', newline='\n') as fo:
         fo.write('\n'.join(LINES) + '\n')
 
