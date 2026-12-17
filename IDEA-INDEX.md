@@ -22,7 +22,7 @@ Verdict words. HOLDS, FAILS, UNDECIDED, POWER-LIMITED (the data could not decide
 power check said so), RETRACTED, CORRECTED, OPEN, NOT RUN, STOPPED, MEASURED (a number
 with no pass mark), DO NOT REDO (with the reason).
 
-Rows: 719 in 23 groups. Sources: LOG.md lines 1 to 295, the do-not-redo lists of
+Rows: 720 in 23 groups. Sources: LOG.md lines 1 to 295, the do-not-redo lists of
 DIARY.md, PREDICTIONS.md, PAPER4-SEED.md Part B, TODO.md items 27 to 32.
 
 How far to trust it. On the day it was built, 36 rows drawn at random (6 from each of
@@ -362,7 +362,7 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | Does the disk factor the gas-dominated class asks for differ between flow and measured distances? | distance, mass-to-light, gas, rotation speed | SPARC gas-dominated: 22 flow, 16 measured | UNDECIDED: 3.98 (every draw above 1.5) against 1.65 (draws 0.57 to 9.72); share 0.357, not by the mark; tangled with speed (middle half 15 flow of 19, slow half 7) | 2026-12-13 | PAPER4-SEED.md tenth note; data/seed_dist.txt |
 | Does the kind of distance matter inside the gas-dominated middle band (the lean toward flow distances of the tenth note)? | distance, expansion rate, rotation speed | SPARC, first half of the object table (10 gas-dominated disks of 66-163 km/s) | MEASURED: no; the three disks whose distances do not come from the flow model ask as the six with flow distances; the lean is the speed band (7 of 11 flow-distance disks in the middle band, 3 of 9 others) | 2026-12-13 | OBJECT-TABLE.md dated additions; data/object_own.txt part III |
 
-## DATA-QUALITY (45)
+## DATA-QUALITY (46)
 
 | idea | property | data | verdict | date | where |
 |---|---|---|---|---|---|
@@ -411,6 +411,7 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | Would the gas-dominated disks of 66 to 163 km/s in the first half still ask for a heavy stellar disk if their curves had only the locked half's median five points and reach? | data quality, gas, mass-to-light, rotation speed | SPARC, the 10 first-half gas-dominated disks of the band, curves thinned (2,000 draws) | UNDECIDED: with five points 0.58 (inside 5.5 scale lengths) and 0.77 (whole curve) of the thinned curves still ask, the line wanted 0.60 in both; depth and reach lower the count from nine of ten to six or eight of ten, not near one of nine | 2026-12-14 | OBJECT-TABLE.md (dated addition of 2026-12-14 and its outcome); calcs/object_thin.py; data/object_thin.txt |
 | Do published kinematic remarks (warp, asymmetry, doubt about the curve) single out the disks that take a heavy disk? Graded by a reader not told which ask | kinematics, warp, asymmetry, curve shape | first half, 41 disks of 66 to 163 km/s; Swaters et al. 2009 notes, Verheijen and Sancisi 2001 Table 6 marks | FAILS: by its line the remarks do not single the askers out, weakly (4 of 6 askers against 12 of 14 others), but the line had no room to read otherwise and the second source grades nearly every galaxy alike; on the notes of the first source alone 2 of 3 against 3 of 5, too few; DO NOT REDO with these two sources; no candidate on published kinematic remarks for the locked half (names of locked galaxies were seen) | 2026-12-14 | OBJECT-TABLE.md dated additions of 2026-12-14 (plan, outcome); calcs/object_kin_read.py; data/object_kin_grades.csv |
 | How much do the velocities of the same pairs differ between EDR3 and DR4 beyond their formal errors? | proper-motion error, releases, noise factor, bright stars | 10,553 clean-strata pairs of the DR4 comparison sample (pulls already read; job identifiers in the output header) | MEASURED: 0.018 to 0.020 km/s per component in every separation bin beyond the formal errors, a factor 1.77 to 1.92 on the formal error of the difference; rises with distance, carried by pairs with a star brighter than G = 13 (0.021 to 0.024 against 0.000 to 0.011); bounds error that differs between the releases only; a tenth to a fifth of the width the fits asked for below 6 kAU | 2026-12-16 | calcs/stage4qg_spec.md part U; calcs/stage4qg_releases.py; data/stage4qg_releases.txt |
+| Can the Gaia archive match EDR3 to DR4 itself for the pairs, so that the candidates stay blind by construction? | archive cross-match, blinding procedure | one test query on the 14,071 pairs already read (28,142 EDR3 identifiers uploaded) | FAILS: the archive-side match of the two releases is not available to an anonymous user: four attempts, each aborted at the anonymous limit of 60 s (also with 20 rows), no row came down; the test uses the local match of Test 3, a blind by procedure; a logged-in user (120-min limit) was not tried | 2026-12-17 | calcs/dr4_wb1_devtest_plan.md |
 
 ## SELECTION (17)
 
