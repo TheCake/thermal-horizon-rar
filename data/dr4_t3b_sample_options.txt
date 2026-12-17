@@ -1,0 +1,107 @@
+dr4_t3b_sample_options.py: counts and an information proxy for wider candidate samples. EDR3 only; no DR4 file read; no list written.
+
+V0  0.03 km/s, 5 mas (baseline): 27,007 pairs; touches: none (Table 1 cuts as in Paper 1, errors forecast)
+  per bin [kAU] 0.2-2: 19,947, 2-6: 4,643, 6-20: 2,052, 20-50: 365
+    0.2-2 kAU: sigma_v 16/50/84 = 0.0124 / 0.0187 / 0.0261 km/s; sigma_v/v_c = 0.009 / 0.015 / 0.025
+    2-6 kAU: sigma_v 16/50/84 = 0.0122 / 0.0182 / 0.0257 km/s; sigma_v/v_c = 0.021 / 0.034 / 0.053
+    6-20 kAU: sigma_v 16/50/84 = 0.0122 / 0.0180 / 0.0258 km/s; sigma_v/v_c = 0.037 / 0.059 / 0.092
+    20-50 kAU: sigma_v 16/50/84 = 0.0123 / 0.0176 / 0.0253 km/s; sigma_v/v_c = 0.062 / 0.097 / 0.150
+  median sigma_v beyond 6 kAU: 0.0179 km/s
+  proxy beyond 2 kAU 6318.0 (x1.000 of V0); beyond 6 kAU 1970.5 (x1.000 of V0)
+  pairs with a star in a G bin not measured (G > 17): 3,380
+  PASS  overlap with the pairs already read: 0 pairs, 0 stars; candidate stars in the upload lists of the DR4 jobs: 0
+  stars shared between pairs of the variant: 0 stars in 0 pairs
+
+V1  0.035 km/s, 5 mas: 31,598 pairs; touches: precision cut of Table 1 (0.03 km/s)
+  per bin [kAU] 0.2-2: 23,380, 2-6: 5,417, 6-20: 2,385, 20-50: 416
+    0.2-2 kAU: sigma_v 16/50/84 = 0.0129 / 0.0205 / 0.0296 km/s; sigma_v/v_c = 0.009 / 0.017 / 0.029
+    2-6 kAU: sigma_v 16/50/84 = 0.0127 / 0.0198 / 0.0294 km/s; sigma_v/v_c = 0.022 / 0.038 / 0.061
+    6-20 kAU: sigma_v 16/50/84 = 0.0126 / 0.0195 / 0.0292 km/s; sigma_v/v_c = 0.038 / 0.065 / 0.106
+    20-50 kAU: sigma_v 16/50/84 = 0.0127 / 0.0191 / 0.0287 km/s; sigma_v/v_c = 0.064 / 0.104 / 0.175
+  median sigma_v beyond 6 kAU: 0.0194 km/s
+  proxy beyond 2 kAU 7187.7 (x1.138 of V0); beyond 6 kAU 2198.5 (x1.116 of V0)
+  pairs with a star in a G bin not measured (G > 17): 5,375
+  PASS  overlap with the pairs already read: 0 pairs, 0 stars; candidate stars in the upload lists of the DR4 jobs: 0
+  stars shared between pairs of the variant: 0 stars in 0 pairs
+
+V2  0.04 km/s, 5 mas: 35,504 pairs; touches: precision cut of Table 1 (0.03 km/s)
+  per bin [kAU] 0.2-2: 26,383, 2-6: 6,039, 6-20: 2,639, 20-50: 443
+    0.2-2 kAU: sigma_v 16/50/84 = 0.0133 / 0.0221 / 0.0331 km/s; sigma_v/v_c = 0.010 / 0.018 / 0.032
+    2-6 kAU: sigma_v 16/50/84 = 0.0131 / 0.0213 / 0.0326 km/s; sigma_v/v_c = 0.023 / 0.041 / 0.068
+    6-20 kAU: sigma_v 16/50/84 = 0.0129 / 0.0208 / 0.0327 km/s; sigma_v/v_c = 0.039 / 0.070 / 0.117
+    20-50 kAU: sigma_v 16/50/84 = 0.0129 / 0.0196 / 0.0306 km/s; sigma_v/v_c = 0.065 / 0.110 / 0.185
+  median sigma_v beyond 6 kAU: 0.0206 km/s
+  proxy beyond 2 kAU 7820.5 (x1.238 of V0); beyond 6 kAU 2347.1 (x1.191 of V0)
+  pairs with a star in a G bin not measured (G > 17): 7,512
+  PASS  overlap with the pairs already read: 0 pairs, 0 stars; candidate stars in the upload lists of the DR4 jobs: 0
+  stars shared between pairs of the variant: 0 stars in 0 pairs
+
+V3  0.05 km/s, 5 mas: 42,016 pairs; touches: precision cut of Table 1 (0.03 km/s)
+  per bin [kAU] 0.2-2: 31,515, 2-6: 6,999, 6-20: 3,004, 20-50: 498
+    0.2-2 kAU: sigma_v 16/50/84 = 0.0141 / 0.0250 / 0.0401 km/s; sigma_v/v_c = 0.011 / 0.021 / 0.038
+    2-6 kAU: sigma_v 16/50/84 = 0.0136 / 0.0236 / 0.0386 km/s; sigma_v/v_c = 0.024 / 0.046 / 0.082
+    6-20 kAU: sigma_v 16/50/84 = 0.0135 / 0.0231 / 0.0375 km/s; sigma_v/v_c = 0.041 / 0.078 / 0.141
+    20-50 kAU: sigma_v 16/50/84 = 0.0132 / 0.0212 / 0.0353 km/s; sigma_v/v_c = 0.068 / 0.124 / 0.214
+  median sigma_v beyond 6 kAU: 0.0229 km/s
+  proxy beyond 2 kAU 8668.8 (x1.372 of V0); beyond 6 kAU 2522.9 (x1.280 of V0)
+  pairs with a star in a G bin not measured (G > 17): 11,975
+  PASS  overlap with the pairs already read: 0 pairs, 0 stars; candidate stars in the upload lists of the DR4 jobs: 0
+  stars shared between pairs of the variant: 0 stars in 0 pairs
+
+V4  0.03 km/s, 4 mas: 38,772 pairs; touches: distance cut of Table 1 (200 pc)
+  per bin [kAU] 0.2-2: 27,418, 2-6: 7,355, 6-20: 3,338, 20-50: 661
+    0.2-2 kAU: sigma_v 16/50/84 = 0.0119 / 0.0186 / 0.0262 km/s; sigma_v/v_c = 0.008 / 0.015 / 0.025
+    2-6 kAU: sigma_v 16/50/84 = 0.0114 / 0.0178 / 0.0257 km/s; sigma_v/v_c = 0.018 / 0.032 / 0.050
+    6-20 kAU: sigma_v 16/50/84 = 0.0114 / 0.0179 / 0.0259 km/s; sigma_v/v_c = 0.031 / 0.055 / 0.087
+    20-50 kAU: sigma_v 16/50/84 = 0.0108 / 0.0170 / 0.0255 km/s; sigma_v/v_c = 0.050 / 0.089 / 0.141
+  median sigma_v beyond 6 kAU: 0.0178 km/s
+  proxy beyond 2 kAU 10279.7 (x1.627 of V0); beyond 6 kAU 3337.4 (x1.694 of V0)
+  pairs with a star in a G bin not measured (G > 17): 3,463
+  PASS  overlap with the pairs already read: 0 pairs, 0 stars; candidate stars in the upload lists of the DR4 jobs: 0
+  stars shared between pairs of the variant: 0 stars in 0 pairs
+
+V5  0.04 km/s, 4 mas: 52,502 pairs; touches: precision cut (0.03 km/s) and distance cut (200 pc)
+  per bin [kAU] 0.2-2: 37,477, 2-6: 9,801, 6-20: 4,379, 20-50: 845
+    0.2-2 kAU: sigma_v 16/50/84 = 0.0130 / 0.0226 / 0.0339 km/s; sigma_v/v_c = 0.009 / 0.018 / 0.032
+    2-6 kAU: sigma_v 16/50/84 = 0.0123 / 0.0215 / 0.0333 km/s; sigma_v/v_c = 0.020 / 0.039 / 0.066
+    6-20 kAU: sigma_v 16/50/84 = 0.0123 / 0.0210 / 0.0331 km/s; sigma_v/v_c = 0.035 / 0.067 / 0.113
+    20-50 kAU: sigma_v 16/50/84 = 0.0116 / 0.0199 / 0.0323 km/s; sigma_v/v_c = 0.054 / 0.106 / 0.185
+  median sigma_v beyond 6 kAU: 0.0208 km/s
+  proxy beyond 2 kAU 12997.2 (x2.057 of V0); beyond 6 kAU 4047.6 (x2.054 of V0)
+  pairs with a star in a G bin not measured (G > 17): 8,551
+  PASS  overlap with the pairs already read: 0 pairs, 0 stars; candidate stars in the upload lists of the DR4 jobs: 0
+  stars shared between pairs of the variant: 0 stars in 0 pairs
+
+V6  no precision cut, 5 mas (ceiling): 60,431 pairs; touches: precision cut dropped
+  per bin [kAU] 0.2-2: 46,112, 2-6: 9,732, 6-20: 3,974, 20-50: 613
+    0.2-2 kAU: sigma_v 16/50/84 = 0.0162 / 0.0345 / 0.0735 km/s; sigma_v/v_c = 0.013 / 0.030 / 0.073
+    2-6 kAU: sigma_v 16/50/84 = 0.0152 / 0.0312 / 0.0688 km/s; sigma_v/v_c = 0.028 / 0.063 / 0.158
+    6-20 kAU: sigma_v 16/50/84 = 0.0147 / 0.0290 / 0.0638 km/s; sigma_v/v_c = 0.046 / 0.101 / 0.253
+    20-50 kAU: sigma_v 16/50/84 = 0.0139 / 0.0254 / 0.0530 km/s; sigma_v/v_c = 0.073 / 0.147 / 0.351
+  median sigma_v beyond 6 kAU: 0.0285 km/s
+  proxy beyond 2 kAU 10125.1 (x1.603 of V0); beyond 6 kAU 2761.2 (x1.401 of V0)
+  pairs with a star in a G bin not measured (G > 17): 27,468
+  PASS  overlap with the pairs already read: 0 pairs, 0 stars; candidate stars in the upload lists of the DR4 jobs: 0
+  stars shared between pairs of the variant: 0 stars in 0 pairs
+
+V6b  no precision cut, 4 mas (ceiling): 106,280 pairs; touches: precision cut dropped and distance cut (200 pc)
+  per bin [kAU] 0.2-2: 78,978, 2-6: 18,424, 6-20: 7,619, 20-50: 1,259
+    0.2-2 kAU: sigma_v 16/50/84 = 0.0178 / 0.0421 / 0.0865 km/s; sigma_v/v_c = 0.014 / 0.036 / 0.084
+    2-6 kAU: sigma_v 16/50/84 = 0.0158 / 0.0373 / 0.0790 km/s; sigma_v/v_c = 0.028 / 0.073 / 0.174
+    6-20 kAU: sigma_v 16/50/84 = 0.0152 / 0.0342 / 0.0737 km/s; sigma_v/v_c = 0.045 / 0.115 / 0.278
+    20-50 kAU: sigma_v 16/50/84 = 0.0133 / 0.0286 / 0.0595 km/s; sigma_v/v_c = 0.066 / 0.158 / 0.363
+  median sigma_v beyond 6 kAU: 0.0333 km/s
+  proxy beyond 2 kAU 18467.9 (x2.923 of V0); beyond 6 kAU 5096.9 (x2.587 of V0)
+  pairs with a star in a G bin not measured (G > 17): 50,281
+  PASS  overlap with the pairs already read: 0 pairs, 0 stars; candidate stars in the upload lists of the DR4 jobs: 0
+  stars shared between pairs of the variant: 0 stars in 0 pairs
+
+SUMMARY  variant, total, 2-6 / 6-20 / 20-50 kAU, median sigma_v beyond 6 kAU, proxy ratio beyond 2 / beyond 6 kAU
+  V0    27,007   4,643  2,052   365  0.0179  1.000  1.000
+  V1    31,598   5,417  2,385   416  0.0194  1.138  1.116
+  V2    35,504   6,039  2,639   443  0.0206  1.238  1.191
+  V3    42,016   6,999  3,004   498  0.0229  1.372  1.280
+  V4    38,772   7,355  3,338   661  0.0178  1.627  1.694
+  V5    52,502   9,801  4,379   845  0.0208  2.057  2.054
+  V6    60,431   9,732  3,974   613  0.0285  1.603  1.401
+  V6b  106,280  18,424  7,619 1,259  0.0333  2.923  2.587

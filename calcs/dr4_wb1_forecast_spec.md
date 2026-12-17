@@ -116,3 +116,48 @@ the test is not registered in this form. An outcome that holds "as EDR3" and fai
 
 F1 RESOLVING as EDR3: 0.85; pessimistic: 0.55. The limit letter REACHED as EDR3: 0.85. The
 detection letter REACHED as EDR3: 0.45.
+
+## Addition, 2026-12-17 10:58 UTC: the outcome of the forecast
+
+Times. Plan f54dc34 08:26:30 UTC, pushed first; the first forecast run started at 08:26:49 and
+the code commit 07a01e8 followed at 08:27:04 (a first attempt failed on an ignored path; 07a01e8
+says so). Lines 808dd31 09:16:44; reader 0a02350 09:16:46, its header freed of a pointer to a
+local draft file in fb9c91f 09:17:03. 36 runs, all exit 0, 24 to 46 min each; the last ended at
+10:20:08. Read started 10:20:25, data/dr4_wb1_power.txt written 10:55:47; 102 of 102 checks
+PASS, NSKY 1000.
+
+F1: RESOLVING for both boost tables in both settings. Central medians of T (Newton, law); o at
+the centre and at the least favourable corners:
+     table  setting      dir    H_N      H_CT     o centre  o worst
+     h674   as EDR3      A->B   -23.37   +21.95   0.003     0.004
+     h674   as EDR3      B->A   -26.54   +20.05   0.002     0.003
+     h674   pessimistic  A->B   -12.01   +19.15   0.009     0.014
+     h674   pessimistic  B->A   -12.76   +18.09   0.008     0.012
+     h730   as EDR3      A->B   -28.46   +25.42   0.000     0.001
+     h730   as EDR3      B->A   -30.64   +23.67   0.001     0.002
+     h730   pessimistic  A->B   -13.69   +21.74   0.004     0.005
+     h730   pessimistic  B->A   -14.77   +19.91   0.006     0.009
+
+F2: the limit letter REACHED, the detection letter NOT REACHED (A->B / B->A):
+     table  setting      limit          detection      LIKE THE LAW   and T >= 25
+     h674   as EDR3      0.969 / 0.976  0.307 / 0.233  0.970 / 0.953  0.324 / 0.241
+     h674   pessimistic  0.643 / 0.692  0.150 / 0.112  0.955 / 0.970  0.153 / 0.113
+     h730   as EDR3      0.950 / 0.957  0.485 / 0.400  0.964 / 0.963  0.524 / 0.423
+     h730   pessimistic  0.737 / 0.783  0.289 / 0.193  0.959 / 0.953  0.301 / 0.202
+The detection fails on its threshold, not on the word: LIKE THE LAW is returned in 0.95 to 0.97
+of the law skies, T at least 25 in 0.11 to 0.52. Words: the right word in 0.95 to 0.98 of central
+skies of either hypothesis, the wrong word in at most 0.001. Half the pairs (h674, description):
+medians -11.58 / +9.98 and -12.85 / +9.38 as EDR3, -5.42 / +8.84 and -5.79 / +8.67 pessimistic.
+
+My statements. F1 as EDR3 0.85: yes. Pessimistic 0.55: yes. Limit REACHED 0.85: yes. Detection
+REACHED 0.45: no.
+
+By the plan: the signed grade of 25 units is out of reach for this sample at the mark of one
+half; the test is registered as what it can do (the limit letter only) or the sample is widened,
+which is the author's decision. As it stands the test could lower the signed number and could
+not raise it.
+Not included (the plan's list): the fine companion grid (only corners at a close fraction of
+0.10); one error correlation; no truth at 0.8 of the law; assumed noise truths; RUWE quartiles of
+EDR3; the noise grid ends at 6.0.
+
+Forecast on mock skies; no data read; moves no credence.
