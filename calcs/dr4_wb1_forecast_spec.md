@@ -428,3 +428,184 @@ corners and the six reads, which are in the full configuration still running; fo
 not real ones.
 
 Mock skies only; moves no credence; the sample is the author's to sign.
+
+## Addition, 2026-12-17 17:55 UTC: the read of the full configuration, fixed before any table of the set is opened
+
+The 108 fits of the addition of 13:22 UTC are still running. No table, console or output of that
+set has been opened; the queue log has been read for counts of start and end lines only. The
+reader is calcs/dr4_wb1_power_full.py, committed before this addition (a7dd1d8). It has been
+tried on stand-ins only: the tables of the first candidate list, one table of a single
+amplitude node written during the dry trials of the wrapper (before the noise switch, not one
+of the 108), and synthetic tables of the full shape. Everything below is fixed now. Mock skies
+only; the read moves no credence and does not choose the sample.
+
+### Tables and the gate
+
+The 108 ids: per boost table (H0 67.4, 73.0), eccentricity weight (0.10, 0.15, 0.20), treatment
+of the error correlation r (nested, 0, 1) and population (31, 101, 202, 303, 404, 505).
+Amplitude nodes 0, 0.8, 1. Companion fractions 0, 0.05, ..., 0.50 and 0.70. Noise factors 0.9,
+1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, in units of the candidates' forecast errors. Second
+width 0, 0.045, 0.10, 0.20 km/s. Halves A = {31, 202, 404} and B = {101, 303, 505}; a sky drawn
+from one half is read with the other, never with its own. A unit is one boost table with one r:
+six units.
+
+The reader refuses to start unless, in the queue log, the last end line of each of the 108 ids
+has exit 0 and no id has a line of failed gates. An id that ended with an error is run again by
+the queue, which skips finished ids. An id with failed gates is not run again by the queue and
+keeps the read shut: what is done about it is written in a dated addition before any read.
+Nothing below changes in either case.
+
+### The statistic
+
+Per sky and per unit: T = ln Z(1) - ln Z(0) on the three cleaner strata. Z is the likelihood
+summed with flat weights over every nuisance node: per stratum the noise factor and the width
+of the per-pair spread of the velocity scale (the axis SQ of the tables: 0, 0.1, 0.2, 0.3); the
+second width, the companion motion scale, the far-star fraction, the three eccentricity weights, and
+the 18 pairs of close-bin companion fraction f_c in {0.10, 0.15, ..., 0.35} and offset delta in
+{-0.10, 0, +0.10}, with the wide bins at f_w = f_c + delta (every pair lands on a node; the
+measured prior stored in the tables is not used). T_q per clean stratum and T_4 on the four
+strata as in the reduced reader. The amplitude node 0.8 is never a hypothesis of the read; it
+only supplies truths. The separate statistics of the close and the wide bins, which the reduced
+reader printed as description, are not computed here.
+
+### Truths and noise settings
+
+Truths: the centre (f_c 0.20, delta 0, weight 0.15) and the 8 corners f_c in {0.10, 0.35} x
+delta in {-0.10, +0.10} x weight in {0.10, 0.20}. H_N: amplitude 0 at these 9. H_CT: the same 9
+at amplitude 1 and the same 9 at amplitude 0.8 (18 truths).
+
+The lines use the noise setting "as DR4", by the rule of the addition of 12:55 UTC applied to
+this grid: per clean stratum the node nearest in logarithm to 1.26, 0.89, 3.28, that is 1.2,
+0.9, 3.0 (the node 0.9 exists here, so the second stratum differs from the 1.2 of the reduced
+read); second width 0.045; the same for Newton and for the law at both amplitudes; every other
+nuisance, the fourth stratum's factor (6.0) included, as the Newtonian truth "as EDR3".
+
+Two further settings, as description and for the central truths only. "As EDR3": per hypothesis
+the best node of the corrected EDR3 fit at that amplitude (0, 1, and 0.8 for the law at 0.8),
+carried over by value. "Pessimistic": one node higher in the second width and in every noise
+factor on this grid (the fourth stratum then moves to 8.4, where the reduced read kept 6.0; a
+node already at the top of its axis stays there, with a printed note).
+Their reference sets hold the central truths only, so their p values are largest values over 1
+truth (H_N) and 2 truths (H_CT) and not over 9 and 18: less strict than the lines, and printed
+with that remark.
+
+### Reference skies and mock real skies
+
+Reference skies: per unit, direction, setting and truth, 500 skies drawn from that unit's tables
+at the truth (the per-cell average of the three populations of one half; counts per cell drawn
+from the model probabilities) and read with the same unit and the other half. Seed per case:
+20261218 + 1e6 x boost table (0, 1) + 3e6 x r (0, 1, 2 for nested, 0, 1) + 1e5 x setting (0, 1,
+2 for as DR4, as EDR3, pessimistic) + 1e4 x direction + 1000 x amplitude (0, 1, 2 for 0, 1, 0.8)
++ 10 x truth. The skies of the edge trial below have seeds of their own: 20261218 + 1e7 + 1e6 x
+boost table + 1e4 x direction + 10 x edge (0, 1, 2). In the degenerate configuration of the
+identity check the formula is that of the reduced reader. Medians are the ordinary sample
+median.
+
+Mock real skies: the reference skies of the three central truths (H_N; H_CT at amplitude 1;
+H_CT at amplitude 0.8) of the two units with r = nested. Each is read in all six units. In its
+own unit it is judged against the reference sets of that unit with itself left out, as in the
+reduced reader; in the five other units against that unit's reference sets of the same
+direction and setting. For each of the six reads, p_N is the largest, over the 9 H_N truths, of
+the share of reference skies with T at or above the sky's T, and p_L the largest, over the 18
+H_CT truths, of the share with T at or below it. Words per read: LIKE NEWTON (p_N >= 0.05 and
+p_L <= 0.01), LIKE THE LAW (p_L >= 0.05 and p_N <= 0.01), LIKE NEITHER (both <= 0.01),
+UNDECIDED otherwise. Two limits of this construction, stated and not corrected: the shares are
+plain shares, over 499 skies in the sky's own unit and 500 in the others (kept so that the
+reader stays identical to the reduced one); and the largest value is taken over the listed
+truths only, so nuisance values between and beyond them are not covered.
+
+### Lines (setting "as DR4")
+
+- G1, the power mark. Per unit and direction: t* the midpoint of the medians of T of the
+  reference skies under the two central truths (H_N; H_CT at amplitude 1); o the largest, over
+  the 9 H_N truths, of the share of skies at or above t*, plus the largest, over the 9 H_CT
+  truths at amplitude 1, of the share below it. RESOLVING if o <= 0.10 and the central H_CT
+  median is above the central H_N median in every unit and direction; NOT RESOLVING otherwise.
+  G1 says that the two hypotheses separate; it is not the chance of a letter, which is G2.
+- G2, the reach. DETECTION for a mock real sky: in each of the six reads the word LIKE THE LAW,
+  T >= 25, T_q > 0 in each clean stratum and T_4 > 0. LIMIT: in each of the six reads the word
+  LIKE NEWTON and -T >= 10. A letter is REACHED if its share (DETECTION among the mock real
+  H_CT skies at amplitude 1, LIMIT among the mock real H_N skies) is at least 0.50 for both
+  boost tables as truth and both directions; NOT REACHED otherwise.
+- Near the mark. Each share is printed with its binomial standard error for the number of skies
+  of its case (which leaves out the error of the reference sets, shared by all skies of a
+  case). If the share that decides a word of G2 (the smallest of its four) lies between 0.45
+  and 0.55, or the o that decides G1 (the largest over units and directions) between 0.08 and
+  0.12, the word is printed with the remark NEAR THE MARK and the
+  whole read is repeated once with the seed 20261219 (output
+  data/dr4_wb1_power_full_s20261219.txt); the word stands if the repeat gives the same word and
+  is UNDECIDED if it does not.
+
+### Description, under no line
+
+- G1 with the 9 H_CT truths at amplitude 0.8 in place of those at 1 (t* then the midpoint of
+  the central medians of H_N and of the law at 0.8).
+- G2 with T >= 10 in place of 25; G2 with one read only, the sky's own unit (what the reduced
+  forecast printed); G2 under the two other noise settings; G2 for mock real skies taken from
+  the units with r = 0 and with r = 1.
+- The law at 0.8 as the sky: the words and the DETECTION share of its mock real skies.
+- Wrong words: the share of mock real H_N skies with LIKE THE LAW in any of the six reads, and
+  of mock real H_CT skies (amplitude 1) with LIKE NEWTON in any.
+- A trial of a rule of the draft registration, on the mock real skies of the lines (all three
+  central truths), in the sky's own unit: the posterior of the noise nodes from the close bins
+  alone (normalized under each of the two read amplitudes, then averaged with equal weight);
+  the share of skies in which, for any clean stratum, more than 0.10 falls on the highest noise factor, or on the
+  highest second width (one axis shared by the strata), or on the corner of least noise (the
+  lowest factor together with second width 0). With the truth inside the grid this is the
+  share of false alarms of the rule. For the other side, the same share for central H_N skies
+  of the units with r = nested whose noise truth is moved to an edge, one edge at a time: the
+  three clean strata at the highest factor (8.4, second width 0.045); the second width at its
+  highest node (0.20, factors as in "as DR4"); the three clean strata at the lowest factor with second width 0. There
+  the rule ought to fire. A truth beyond the grid cannot be drawn from the tables, so this
+  bounds the rule's sensitivity and does not measure it.
+
+### Checks inside the read
+
+The gate above. Each table stores the amplitude nodes and the noise factors named above, four
+strata, and the lengths of the other axes. The tables do not store the values of the companion
+nodes: their order is read from the wrapper (calcs/dr4_wb1_run.py), which is checked to be the
+file committed at 7ba80de, and each table is checked for their number. Probabilities are
+finite, not negative, and sum to 1 per stratum and bin. For each weight, r and population the amplitude-0 rows of the two boost tables are equal bit
+for bit. Every mock real sky is read exactly six times, and its own unit's reference set
+leaves out that sky and no other (recomputed for every 25th sky).
+
+The read stops, and prints no line, if a table cannot be read as described (a wrong axis length, a missing amplitude node, a missing bin, pair counts or
+stored priors that differ between populations or weights), if the nodes of the setting "as
+DR4" are not those named above, or if the record of the corrected EDR3 fit that supplies "as
+EDR3" is incomplete. Any other failed check is printed as failed and counted; the lines are
+printed all the same with the remark CHECK FAILED, and their words are not used until the
+failure is explained in a dated addition.
+
+Before the read, in a degenerate configuration (amplitude nodes 0 and 1, the coarse companion
+grid, one r, one read per sky) on the tables of the first candidate list, the
+reader reproduces every central line of the first forecast (data/dr4_wb1_power.txt) exactly,
+with the same seeds and number of skies: data/dr4_wb1_power_full_trial.txt, committed with the
+reader.
+
+### Size
+
+500 skies per case, fixed: 198,000 reference reads and 270,000 further reads of the mock real
+skies, about 90 ms each, and 6,000 skies of the edge trial. Six processes, one per unit, in
+three steps (reference skies, mock real skies, the combination); no graphics card; about 12 hours of processor time in all, 2 to 3
+hours by the clock, about 7 GB of memory per process, started after the last fit has ended.
+Work files in a directory that is not committed. Output: data/dr4_wb1_power_full.txt.
+
+### What the read does not contain
+
+A sky that the model does not describe: the mock skies are drawn from the same tables that read
+them (from the other half of the simulated populations), so the forecast holds only as far as
+the model of orbits, companions, selection and noise holds; the reads across units (the other
+boost table, another r) and the law at 0.8 as the sky are the only mismatches in it. The price
+of the larger distance of the wider list. The real DR4 errors of the candidates (forecast
+errors here). Any DR4 table or any velocity of a candidate pair.
+
+### My statements, before the read
+
+Under "as DR4" on the wider list, with six reads per sky and the corners at f_c 0.35: G1
+RESOLVING 0.85. G1 with the law at 0.8 (description) within o <= 0.10 everywhere 0.55. The limit
+letter REACHED 0.75. The detection letter NOT REACHED 0.55 (the single read of the reduced
+forecast gave 0.66 to 0.91; six reads and nine Newtonian truths lower it, the law truths at 0.8
+and the lower noise node of the second stratum can raise it). The detection share with one read
+only at least 0.50 everywhere 0.80. The rule of the edge firing in at most 0.05 of the skies of
+the lines 0.60, and in at least 0.80 of the skies at each of the three edges 0.60. No word NEAR
+THE MARK 0.60. Every check passing and the gate opening at the first attempt 0.75.
