@@ -1,0 +1,7 @@
+Comparison of data/dr4_wb1_power.txt with data/dr4_wb1_power_tier10.txt (calcs/dr4_wb1_power_cmp.py)
+lines: 283 and 294; compared after leaving out the lines allowed to differ: 232 and 232
+differing: 0
+check lines of the repeat that read FAIL: 1
+  ID-first-all FAIL: every line of data/dr4_wb1_power.txt (232 kept of 283; left out: the header, pilot, NSKY, timing, queue-log gate and check-count lines) against this run (231 kept): 1 lines differ, first [231]: 'Forecast on mock skies; no data read; moves no credence.' vs None
+tier 10, as printed by the repeat: description, under no line of the signed rules, the range over tables and directions: as EDR3: LIKE THE LAW and T >= 10 0.932 to 0.964, LIKE NEWTON and -T >= 10 0.950 to 0.976; pessimistic: LIKE THE LAW and T >= 10 0.895 to 0.959, LIKE NEWTON and -T >= 10 0.643 to 0.783
+RESULT: IDENTICAL

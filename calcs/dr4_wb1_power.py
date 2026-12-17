@@ -59,6 +59,24 @@ MODES
       writes data/dr4_wb1_power.txt (never overwritten). A run is read only if
       data/dr4_wb1.log has its line "id done: <id> tag <tag>". NOT TO BE RUN
       before a dated addition fixes the power mark.
+  py -X utf8 calcs/dr4_wb1_power.py v4
+      the same on the wider candidate list (tags wb1g<H>w<W>p<P>; plan: the
+      last addition of calcs/dr4_wb1_forecast_spec.md, commit c1464ec); pair
+      counts from the tables' own stored counts; writes
+      data/dr4_wb1_power_v4.txt (never overwritten).
+  py -X utf8 calcs/dr4_wb1_power.py v4 testf <output outside the repository>
+      TEST of the v4 switch: its path pointed at the wb1f* tables, with the
+      NSKY and seed of data/dr4_wb1_power.txt; the queue log is not opened
+      (the gate lines of the first read stand); every line of the first read
+      but header, timing, pilot and gate lines must be reproduced.
+  py -X utf8 calcs/dr4_wb1_power.py rereadbase <data/dr4_wb1_power_tier10.txt
+      or an output outside the repository>
+      the first list again with the seed and NSKY of data/dr4_wb1_power.txt,
+      adding the description of the tier 10 (below); the same identity.
+  Every mode prints in the reach block, as description, under no line of the
+  signed rules: the share of central law skies with LIKE THE LAW and T >= 10,
+  the share of central Newtonian skies with LIKE NEWTON and -T >= 10, the 5th
+  percentile of T under the law and the 95th under Newton.
   py -X utf8 calcs/dr4_wb1_power.py standin <output outside the repository>
       TEST OF THE MACHINERY: the corrected EDR3 tables (stages 4QK, 4QL; BE,
       weight 0.15; amplitude nodes 0 and 1.0 of the stored tables) in the
@@ -114,6 +132,11 @@ QLOG_M = os.path.join(ROOT, 'data', 'stage4qm.log')
 QLOG_W = os.path.join(ROOT, 'data', 'dr4_wb1.log')
 QLREAD = os.path.join(ROOT, 'data', 'stage4ql_read.txt')
 OUT_REAL = os.path.join(ROOT, 'data', 'dr4_wb1_power.txt')
+OUT_V4 = os.path.join(ROOT, 'data', 'dr4_wb1_power_v4.txt')
+OUT_TIER10 = os.path.join(ROOT, 'data', 'dr4_wb1_power_tier10.txt')
+FIRST_READ = OUT_REAL            # the read of the first list (reference of rereadbase / v4 testf)
+T_TIER = 10.0                    # description, under no line of the signed rules
+DESC_TAG = '    description, under no line of the signed rules'
 HS_DEFAULT = (674, 730)
 
 LINES = []
@@ -130,17 +153,40 @@ def check(name, ok, txt):
     out(f"{name} {'PASS' if ok else 'FAIL'}: {txt}")
 
 
+def _outside(p):
+    return not os.path.abspath(p).lower().startswith(ROOT.lower() + os.sep)
+
+
 args = sys.argv[1:]
+LIST = 'f'           # f = the first candidate list (wb1f*), g = the wider list (wb1g*)
+FIXED_NSKY = False   # True: NSKY and SEED0 of the first read, no pilot, no queue log
 if not args:
     MODE = 'forecast'
     OUTP = OUT_REAL
+elif args == ['v4']:
+    MODE, LIST = 'v4', 'g'
+    OUTP = OUT_V4
+elif len(args) == 3 and args[:2] == ['v4', 'testf']:
+    # TEST of the v4 switch: the v4 path pointed at the wb1f* tables
+    MODE, LIST, FIXED_NSKY = 'v4 testf', 'f', True
+    OUTP = os.path.abspath(args[2])
+    if not _outside(OUTP):
+        sys.exit('dr4_wb1_power: v4 testf writes outside the repository only')
+elif len(args) == 2 and args[0] == 'rereadbase':
+    MODE, LIST, FIXED_NSKY = 'rereadbase', 'f', True
+    OUTP = os.path.abspath(args[1])
+    if _outside(OUTP) is False and OUTP.lower() != os.path.abspath(OUT_TIER10).lower():
+        sys.exit('dr4_wb1_power: rereadbase writes data/dr4_wb1_power_tier10.txt or '
+                 'outside the repository only')
 elif len(args) == 2 and args[0] == 'standin':
     MODE = 'standin'
     OUTP = os.path.abspath(args[1])
-    if OUTP.lower().startswith(ROOT.lower() + os.sep):
+    if not _outside(OUTP):
         sys.exit('dr4_wb1_power: the stand-in mode writes outside the repository only')
 else:
-    sys.exit('usage: py -X utf8 calcs/dr4_wb1_power.py  |  ... standin <output path>')
+    sys.exit('usage: py -X utf8 calcs/dr4_wb1_power.py  |  ... v4  |  ... v4 testf <output '
+             'outside the repository>  |  ... rereadbase <data/dr4_wb1_power_tier10.txt or '
+             'output outside the repository>  |  ... standin <output outside the repository>')
 if os.path.exists(OUTP):
     sys.exit('dr4_wb1_power: the output exists and is not overwritten: ' + OUTP)
 
@@ -181,6 +227,15 @@ def gate_edr3(tag, pop, w):
 
 
 def gate_forecast(fid, tag):
+    if FIXED_NSKY:
+        # rereadbase / v4 testf: the queue log is not opened; the gate of the
+        # first read stands (its line done-<tag> PASS in data/dr4_wb1_power.txt)
+        ref = [l for l in io.open(FIRST_READ, encoding='utf-8').read().split('\n')
+               if l.startswith(f'done-{tag} ')]
+        ok = len(ref) == 1 and ref[0].startswith(f'done-{tag} PASS:')
+        check(f'first-done-{tag}', ok, 'the queue log is not opened; the line done-'
+              f'{tag} of data/dr4_wb1_power.txt: {"PASS" if ok else "ABSENT OR FAIL"}')
+        return ok
     l = last_line(QLOG_W, f'id done: {fid} tag {tag}')
     check(f'done-{tag}', l is not None, f'data/dr4_wb1.log line "id done: {fid} '
           f'tag {tag}": {"present" if l else "ABSENT"}')
@@ -461,6 +516,52 @@ def pct(x):
             f'{np.percentile(x, 95):+8.2f})')
 
 
+# ------------------------------------------------------------ identity with the first read
+VOLATILE_START = ('PILOT ', 'NSKY ', 'TIME:', 'run time', 'checks:', 'done-', 'first-',
+                  'ID-first', 'LIST:',
+                  # the closing line is written after the comparison is made
+                  'Forecast on mock skies; no data read; moves no credence.')
+
+
+def _kept(lines):
+    return [l for l in lines[1:]
+            if not l.startswith(VOLATILE_START) and ' s elapsed)' not in l
+            and 'description, under no line of the signed rules' not in l]
+
+
+def _block(lines):
+    i = next((k for k, l in enumerate(lines) if l.startswith('LINE L1')), None)
+    if i is None:
+        return []
+    j = next((k for k in range(i, len(lines)) if lines[k].startswith('checks:')), len(lines))
+    return [l for l in lines[i:j] if 'description, under no line of the signed rules' not in l]
+
+
+def compare_first():
+    """rereadbase / v4 testf: every line of data/dr4_wb1_power.txt but the
+    header, the timing lines, the pilot, the NSKY line and the queue-log
+    gate lines, reproduced exactly; the L1 and reach block on its own"""
+    ref = io.open(FIRST_READ, encoding='utf-8').read().split('\n')
+    if ref and ref[-1] == '':
+        ref = ref[:-1]
+    a, b = _block(ref), _block(LINES)
+    bad = [k for k in range(max(len(a), len(b))) if k >= len(a) or k >= len(b) or a[k] != b[k]]
+    check('ID-first-L1-reach', not bad and len(a) > 0,
+          f'the L1 and reach block of data/dr4_wb1_power.txt ({len(a)} lines) against this '
+          f'run ({len(b)} lines, the description lines of the tier 10 left out): '
+          + ('every line identical' if not bad else f'{len(bad)} lines differ, first {bad[:5]}'))
+    a, b = _kept(ref), _kept(LINES)
+    bad = [k for k in range(max(len(a), len(b))) if k >= len(a) or k >= len(b) or a[k] != b[k]]
+    check('ID-first-all', not bad,
+          f'every line of data/dr4_wb1_power.txt ({len(a)} kept of {len(ref)}; left out: the '
+          'header, pilot, NSKY, timing, queue-log gate and check-count lines) against this run '
+          f'({len(b)} kept): ' + ('identical' if not bad else
+                                  f'{len(bad)} lines differ, first {bad[:5]}: '
+                                  + ' | '.join(f'{a[k] if k < len(a) else None!r} vs '
+                                               f'{b[k] if k < len(b) else None!r}'
+                                               for k in bad[:2])))
+
+
 # ------------------------------------------------------------ parts
 def edr3_tag(pop, w):
     sw = {0.10: 'p10', 0.15: 'p15', 0.20: 'p20'}[w]
@@ -468,7 +569,8 @@ def edr3_tag(pop, w):
 
 
 def forecast_tag(h, w, pop):
-    return f'wb1f{h}w{int(round(w*100)):02d}p{pop}', f'f{h}w{int(round(w*100)):02d}p{pop}'
+    return (f'wb1{LIST}{h}w{int(round(w*100)):02d}p{pop}',
+            f'{LIST}{h}w{int(round(w*100)):02d}p{pop}')
 
 
 def truths_of(weights, grid):
@@ -500,6 +602,14 @@ def main():
     out(f'WB1, THE POWER MARK ({DRAFT}; plan of the tables {PLAN}). Script '
         f'calcs/dr4_wb1_power.py, mode {MODE}. Machine clock {stamp}. Forecast on mock '
         'skies; no data read; no DR4 file; no GPU; moves no credence.')
+    if MODE != 'standin':
+        out(f'LIST: tags wb1{LIST}<H>w<W>p<P> ('
+            + ('the first candidate list' if LIST == 'f' else 'the wider candidate list, v4; '
+               'plan: the last addition of calcs/dr4_wb1_forecast_spec.md, commit c1464ec')
+            + ('; TEST of the v4 switch on the tables of the first list' if MODE == 'v4 testf'
+               else '')
+            + ('; rerun of the first read with its seed and NSKY, adding the description of '
+               'the tier 10' if MODE == 'rereadbase' else '') + ')')
     if MODE == 'standin':
         out('STAND-IN: TEST OF THE MACHINERY ONLY. The corrected EDR3 tables (stages 4QK '
             '/ 4QL, BE = the occupation law with the stored table, weight 0.15; stage '
@@ -681,6 +791,8 @@ def main():
         ws = sorted(pt['halves']['A'])
         tl, _ = truths_of(ws, grid)
         pt['truths'] = tl
+        if FIXED_NSKY:
+            continue
         ncases = len(SETTINGS)*len(DIRS)*2*len(tl)
         tr = dict(a=0, ic=tl[0]['ic'], iw=tl[0]['iw'], **setting_nodes(0, 'as EDR3')[0])
         t1 = time.time()
@@ -697,17 +809,27 @@ def main():
             f"reads; {len(ws)} weight(s)); {ncases} cases + {extra} half-sample cases")
         del H
     elapsed = time.time() - T0
-    NSKY = None
-    for n in NSKY_CHOICES:
-        est = elapsed + sum(per*n*c for per, c in per_part)
-        if est <= BUDGET_S:
-            NSKY = n
-            break
-    if NSKY is None:
-        NSKY = NSKY_CHOICES[-1]
-    est = elapsed + sum(per*NSKY*c for per, c in per_part)
-    out(f'NSKY {NSKY} per truth, direction and setting (estimated whole run {est/60:.1f} '
-        f'min, budget {BUDGET_S/60:.0f} min)')
+    if FIXED_NSKY:
+        ref = io.open(FIRST_READ, encoding='utf-8').read()
+        m = re.search(r'^NSKY (\d+) per truth', ref, re.M)
+        ms = re.search(r'SEED0 (\d+);', ref)
+        NSKY = int(m.group(1))
+        check('first-seed', ms is not None and int(ms.group(1)) == SEED0,
+              f'SEED0 of data/dr4_wb1_power.txt {ms.group(1) if ms else None}; here {SEED0}')
+        out(f'NSKY {NSKY} per truth, direction and setting (fixed: the NSKY of '
+            'data/dr4_wb1_power.txt; no pilot)')
+    else:
+        NSKY = None
+        for n in NSKY_CHOICES:
+            est = elapsed + sum(per*n*c for per, c in per_part)
+            if est <= BUDGET_S:
+                NSKY = n
+                break
+        if NSKY is None:
+            NSKY = NSKY_CHOICES[-1]
+        est = elapsed + sum(per*NSKY*c for per, c in per_part)
+        out(f'NSKY {NSKY} per truth, direction and setting (estimated whole run {est/60:.1f} '
+            f'min, budget {BUDGET_S/60:.0f} min)')
     out('')
 
     # ---------------------------------------- skies
@@ -784,6 +906,7 @@ def main():
     out('')
 
     # ---------------------------------------- L1 and reach
+    TIER = []
     for ip, pt in enumerate(parts):
         tl = pt['truths']
         out(f"LINE L1 (the power mark) and REACH, part {pt['name']}")
@@ -830,6 +953,13 @@ def main():
                 out('    words of the H_CT central skies: ' + ', '.join(
                     f'{k} {np.mean(w == k):.3f}' for k in ('LIKE NEWTON', 'LIKE THE LAW',
                                                           'LIKE NEITHER', 'UNDECIDED')))
+                t10 = law & (xc['T'] >= T_TIER)
+                TIER.append((pt['name'], st, dn, float(t10.mean()), float(lim.mean())))
+                out(f'{DESC_TAG}: H_CT central LIKE THE LAW and T >= {T_TIER:g} '
+                    f'{t10.mean():.3f}; H_N central LIKE NEWTON and -T >= {T_LIM:g} '
+                    f'{lim.mean():.3f} (the limit letter, beside for symmetry); 5th percentile '
+                    f'of T under the law (central) {np.percentile(xc["T"], 5):+.2f}; 95th '
+                    f'percentile of T under Newton (central) {np.percentile(xn["T"], 95):+.2f}')
         word = 'RESOLVING' if all(res_l1) else 'NOT RESOLVING'
         out(f"  L1 part {pt['name']}: {word} (RESOLVING if o worst <= {O_MARK} and the H_CT "
             'median above the H_N median in every direction and setting)'
@@ -845,6 +975,17 @@ def main():
                     out(f'    {st:<11} {dn}: medians H_N {np.median(n):+.2f}, H_CT '
                         f'{np.median(c):+.2f}; o centre {np.mean(n >= ts) + np.mean(c < ts):.4f}')
         out('')
+
+    if TIER and MODE != 'standin':
+        out(f'{DESC_TAG.strip()}, the range over tables and directions: ' + '; '.join(
+            f'{st}: LIKE THE LAW and T >= {T_TIER:g} '
+            f'{min(t[3] for t in TIER if t[1] == st):.3f} to '
+            f'{max(t[3] for t in TIER if t[1] == st):.3f}, LIKE NEWTON and -T >= {T_LIM:g} '
+            f'{min(t[4] for t in TIER if t[1] == st):.3f} to '
+            f'{max(t[4] for t in TIER if t[1] == st):.3f}' for st in SETTINGS))
+
+    if FIXED_NSKY:
+        compare_first()
 
     npass = sum(ok for _, ok in CHECKS)
     out(f'checks: {npass} of {len(CHECKS)} PASS' + ('' if npass == len(CHECKS) else
