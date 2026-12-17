@@ -397,3 +397,34 @@ not for it alone. Tier 10 on the first list at least 0.80 everywhere as EDR3, 0.
 (0.932 to 0.964).
 
 Mock skies only; no data read; moves no credence.
+
+## Addition, 2026-12-17 16:16 UTC: the outcome of the third noise setting
+
+Run: the reader as committed at d7df247 (before the setting was computed on any forecast table),
+on both lists, with the seed (20261218) and number of skies of each list's first read: first list
+1,000 per case (data/dr4_wb1_power_asdr4.txt), wider list 500 (data/dr4_wb1_power_v4_asdr4.txt).
+Both started 13:59 UTC. Checks 106 of 106 in each; the two earlier settings reproduce each list's
+first read line for line (ID-first-all PASS, 231 lines; with the identity 108 of 108).
+
+Under "as DR4" (over both boost tables and directions):
+     list   F1 (o worst)             limit        detection    T >= 25 alone  T >= 10
+     first  RESOLVING (0.002-0.003)  0.960-0.980  0.131-0.344  0.133-0.348    0.894-0.965
+     wider  RESOLVING (0.000)        0.950-0.976  0.664-0.908  0.698-0.956    0.950-0.980
+Limit REACHED on both lists; detection NOT REACHED on the first list, REACHED on the wider.
+Detection (whole conjunction), A->B / B->A: first list h674 0.192 / 0.131, h730 0.344 / 0.220;
+wider list h674 0.828 / 0.664, h730 0.908 / 0.770.
+
+My statements. F1 RESOLVING on both lists, 0.90: came. Limit REACHED on both, 0.90: came.
+Detection NOT REACHED on the first list, 0.92: came. Detection NOT REACHED on the wider list,
+0.75: wrong; it is REACHED. LIKE THE LAW with T of at least 10 at least 0.80 everywhere on the
+first list, 0.75: came (lowest 0.894).
+
+What it means: with the noise set near what DR4 showed on the pairs already read, the first list
+still reaches only the limit letter and the wider list reaches both. The tier at 10 units is
+within reach on both lists.
+
+Not in it: the price of the larger distance (fainter stars, harder-to-see companions); the harder
+corners and the six reads, which are in the full configuration still running; forecast errors,
+not real ones.
+
+Mock skies only; moves no credence; the sample is the author's to sign.

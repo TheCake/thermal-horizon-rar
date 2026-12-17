@@ -1,0 +1,376 @@
+WB1, THE POWER MARK (the draft registration of the test, not yet public, Sections 5 and 6; plan of the tables calcs/dr4_wb1_forecast_spec.md (commit f54dc34)). Script calcs/dr4_wb1_power.py, mode v4 asdr4. Machine clock 2026-12-17 13:59:13 UTC. Forecast on mock skies; no data read; no DR4 file; no GPU; moves no credence.
+LIST: tags wb1g<H>w<W>p<P> (the wider candidate list, v4; plan: the last addition of calcs/dr4_wb1_forecast_spec.md, commit c1464ec)
+APPROXIMATIONS OF THE FORECAST AGAINST THE DRAFT (each a departure):
+  - companion grid: the fit scripts' coarse grid (0, .10, .20, .35, .50, .70), not nodes 0.05 apart; f_c prior support [0.10, 0.35] holds only 0.10, 0.20, 0.35
+  - m = 0.10 (the draft leaves m to the author); deltas landing off the grid dropped
+  - close bin read as 0.2-2 kAU and wide bins as 2-6, 6-20, 20-50 kAU (the draft names "close-bin fraction" without listing the bins)
+  - amplitude nodes 0 and 1 only: no truths at 0.8
+  - one noise correlation option (rho nested) in the tables, not three
+  - noise factor grid of the tables (1.2 ... 6.0), not 1.2 ... 23.1
+  - eccentricity weights 0.10, 0.15, 0.20 (the draft example 0.05, 0.15, 0.30)
+  - nuisances of the truths: the EDR3 best node (two settings), not pull B1 / the development set's best node on the forecast tables
+  - the word of a mock sky per direction (drawn from one half, read with the other), not in every direction for the same sky
+  - flat prior over f_c (the fit scripts carry a measured prior LNPI; used only in the identity check and in choosing the EDR3 nodes)
+  - quality strata of the forecast tables: quartiles of EDR3 RUWE, not DR4 ruwe
+  - reach includes T_q > 0 and T_4 > 0 per sky; the 95% bootstrap condition of 9A.4 is not forecast
+Constants: M_DELTA 0.1; f_c support [0.1, 0.35]; centre f_c 0.2, weight 0.15; O_MARK 0.1; REACH_MARK 0.5; T >= 25.0 (DETECTION), -T >= 10.0 (LIMIT); P_HI 0.05, P_LO 0.01; SEED0 20261218; NSKY from (1000, 500, 300) by a pilot of 100 skies per part, budget 3600 s.
+
+EDR3 CORRECTED TABLES (BE, weight 0.15; stages 4QK and 4QL)
+W0-c20j0bkp15 PASS: data\stage4qk.log: PASS (needed PASS)
+I0-c20j0bkp15 PASS: data\stage4qk.log: PASS (needed PASS)
+D0-c20j0bkp15 PASS: data\stage4qk.log: PASS (needed PASS)
+wr-kw-c20j0bkp15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], KW axis lengths [4, 4]; needed (1.05, 0.15) and 4
+W0-c20j0bk101p15 PASS: data\stage4qk.log: PASS (needed PASS)
+I0-c20j0bk101p15 PASS: data\stage4qk.log: PASS (needed PASS)
+D0-c20j0bk101p15 PASS: data\stage4qk.log: PASS (needed PASS)
+wr-kw-c20j0bk101p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], KW axis lengths [4, 4]; needed (1.05, 0.15) and 4
+W0-c20j0bk202p15 PASS: data\stage4ql.log: PASS (needed PASS)
+I0-c20j0bk202p15 PASS: data\stage4ql.log: PASS (needed PASS)
+D0-c20j0bk202p15 PASS: data\stage4ql.log: PASS (needed PASS)
+wr-kw-c20j0bk202p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], KW axis lengths [4, 4]; needed (1.05, 0.15) and 4
+W0-c20j0bk303p15 PASS: data\stage4ql.log: PASS (needed PASS)
+I0-c20j0bk303p15 PASS: data\stage4ql.log: PASS (needed PASS)
+D0-c20j0bk303p15 PASS: data\stage4ql.log: PASS (needed PASS)
+wr-kw-c20j0bk303p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], KW axis lengths [4, 4]; needed (1.05, 0.15) and 4
+W0-c20j0bk404p15 PASS: data\stage4ql.log: PASS (needed PASS)
+I0-c20j0bk404p15 PASS: data\stage4ql.log: PASS (needed PASS)
+D0-c20j0bk404p15 PASS: data\stage4ql.log: PASS (needed PASS)
+wr-kw-c20j0bk404p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], KW axis lengths [4, 4]; needed (1.05, 0.15) and 4
+W0-c20j0bk505p15 PASS: data\stage4ql.log: PASS (needed PASS)
+I0-c20j0bk505p15 PASS: data\stage4ql.log: PASS (needed PASS)
+D0-c20j0bk505p15 PASS: data\stage4ql.log: PASS (needed PASS)
+wr-kw-c20j0bk505p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], KW axis lengths [4, 4]; needed (1.05, 0.15) and 4
+  table dims (A, FC, FF, FPM, KW, SQ, WS) (2, 6, 2, 8, 4, 4, 4); separation bins 4 x cells 120; skipped (row, bin) entries in the six-population combination: 0
+ID-c1-A PASS: the real EDR3 sky, half A of the corrected BE tables, old companion sector (f_w = f_c, six nodes, measured prior) through this per-bin reader: c(1) -18.22968; data/stage4ql_read.txt -18.22968
+ID-c1-B PASS: the real EDR3 sky, half B of the corrected BE tables, old companion sector (f_w = f_c, six nodes, measured prior) through this per-bin reader: c(1) -20.52957; data/stage4ql_read.txt -20.52957
+ID-c1-all PASS: the real EDR3 sky, all of the corrected BE tables, old companion sector (f_w = f_c, six nodes, measured prior) through this per-bin reader: c(1) -19.46299; data/stage4ql_read.txt -19.46299
+ID-node-A->B PASS: best node of half A at amplitude 0 on the real EDR3 sky: "amplitude 0, FC 0.1, FF index 0, KW index 2, WS 0.045; Q1 FPM 3 SQ index 0, Q2 FPM 1.8 SQ index 1, Q3 FPM 2.1 SQ index 2"; data/stage4ql_read.txt "amplitude 0, FC 0.1, FF index 0, KW index 2, WS 0.045; Q1 FPM 3 SQ index 0, Q2 FPM 1.8 SQ index 1, Q3 FPM 2.1 SQ index 2"
+ID-node-B->A PASS: best node of half B at amplitude 0 on the real EDR3 sky: "amplitude 0, FC 0.1, FF index 0, KW index 2, WS 0; Q1 FPM 4.2 SQ index 0, Q2 FPM 3 SQ index 1, Q3 FPM 4.2 SQ index 2"; data/stage4ql_read.txt "amplitude 0, FC 0.1, FF index 0, KW index 2, WS 0; Q1 FPM 4.2 SQ index 0, Q2 FPM 3 SQ index 1, Q3 FPM 4.2 SQ index 2"
+  nodes 'as EDR3', amplitude 0: FC 0.1 (not used: the truth sets the sector), FF index 0, KW index 2, WS index 1; Q1 FPM index 5 SQ index 0, Q2 FPM index 2 SQ index 1, Q3 FPM index 2 SQ index 2, Q4 FPM index 7 SQ index 3
+  nodes 'as EDR3', amplitude 1: FC 0.1 (not used: the truth sets the sector), FF index 0, KW index 2, WS index 0; Q1 FPM index 3 SQ index 0, Q2 FPM index 0 SQ index 1, Q3 FPM index 0 SQ index 2, Q4 FPM index 7 SQ index 3
+
+first-done-wb1g674w10p31 PASS: the queue log is not opened; the line done-wb1g674w10p31 of data/dr4_wb1_power_v4.txt: PASS
+wr-kw-wb1g674w10p31 PASS: stored (eta, wr) [(1.05, 0.1)], KW axis lengths [4]; needed (1.05, 0.1) and 4
+first-done-wb1g674w10p202 PASS: the queue log is not opened; the line done-wb1g674w10p202 of data/dr4_wb1_power_v4.txt: PASS
+wr-kw-wb1g674w10p202 PASS: stored (eta, wr) [(1.05, 0.1)], KW axis lengths [4]; needed (1.05, 0.1) and 4
+first-done-wb1g674w10p404 PASS: the queue log is not opened; the line done-wb1g674w10p404 of data/dr4_wb1_power_v4.txt: PASS
+wr-kw-wb1g674w10p404 PASS: stored (eta, wr) [(1.05, 0.1)], KW axis lengths [4]; needed (1.05, 0.1) and 4
+first-done-wb1g674w10p101 PASS: the queue log is not opened; the line done-wb1g674w10p101 of data/dr4_wb1_power_v4.txt: PASS
+wr-kw-wb1g674w10p101 PASS: stored (eta, wr) [(1.05, 0.1)], KW axis lengths [4]; needed (1.05, 0.1) and 4
+first-done-wb1g674w10p303 PASS: the queue log is not opened; the line done-wb1g674w10p303 of data/dr4_wb1_power_v4.txt: PASS
+wr-kw-wb1g674w10p303 PASS: stored (eta, wr) [(1.05, 0.1)], KW axis lengths [4]; needed (1.05, 0.1) and 4
+first-done-wb1g674w10p505 PASS: the queue log is not opened; the line done-wb1g674w10p505 of data/dr4_wb1_power_v4.txt: PASS
+wr-kw-wb1g674w10p505 PASS: stored (eta, wr) [(1.05, 0.1)], KW axis lengths [4]; needed (1.05, 0.1) and 4
+first-done-wb1g674w15p31 PASS: the queue log is not opened; the line done-wb1g674w15p31 of data/dr4_wb1_power_v4.txt: PASS
+wr-kw-wb1g674w15p31 PASS: stored (eta, wr) [(1.05, 0.15)], KW axis lengths [4]; needed (1.05, 0.15) and 4
+first-done-wb1g674w15p202 PASS: the queue log is not opened; the line done-wb1g674w15p202 of data/dr4_wb1_power_v4.txt: PASS
+wr-kw-wb1g674w15p202 PASS: stored (eta, wr) [(1.05, 0.15)], KW axis lengths [4]; needed (1.05, 0.15) and 4
+first-done-wb1g674w15p404 PASS: the queue log is not opened; the line done-wb1g674w15p404 of data/dr4_wb1_power_v4.txt: PASS
+wr-kw-wb1g674w15p404 PASS: stored (eta, wr) [(1.05, 0.15)], KW axis lengths [4]; needed (1.05, 0.15) and 4
+first-done-wb1g674w15p101 PASS: the queue log is not opened; the line done-wb1g674w15p101 of data/dr4_wb1_power_v4.txt: PASS
+wr-kw-wb1g674w15p101 PASS: stored (eta, wr) [(1.05, 0.15)], KW axis lengths [4]; needed (1.05, 0.15) and 4
+first-done-wb1g674w15p303 PASS: the queue log is not opened; the line done-wb1g674w15p303 of data/dr4_wb1_power_v4.txt: PASS
+wr-kw-wb1g674w15p303 PASS: stored (eta, wr) [(1.05, 0.15)], KW axis lengths [4]; needed (1.05, 0.15) and 4
+first-done-wb1g674w15p505 PASS: the queue log is not opened; the line done-wb1g674w15p505 of data/dr4_wb1_power_v4.txt: PASS
+wr-kw-wb1g674w15p505 PASS: stored (eta, wr) [(1.05, 0.15)], KW axis lengths [4]; needed (1.05, 0.15) and 4
+first-done-wb1g674w20p31 PASS: the queue log is not opened; the line done-wb1g674w20p31 of data/dr4_wb1_power_v4.txt: PASS
+wr-kw-wb1g674w20p31 PASS: stored (eta, wr) [(1.05, 0.2)], KW axis lengths [4]; needed (1.05, 0.2) and 4
+first-done-wb1g674w20p202 PASS: the queue log is not opened; the line done-wb1g674w20p202 of data/dr4_wb1_power_v4.txt: PASS
+wr-kw-wb1g674w20p202 PASS: stored (eta, wr) [(1.05, 0.2)], KW axis lengths [4]; needed (1.05, 0.2) and 4
+first-done-wb1g674w20p404 PASS: the queue log is not opened; the line done-wb1g674w20p404 of data/dr4_wb1_power_v4.txt: PASS
+wr-kw-wb1g674w20p404 PASS: stored (eta, wr) [(1.05, 0.2)], KW axis lengths [4]; needed (1.05, 0.2) and 4
+first-done-wb1g674w20p101 PASS: the queue log is not opened; the line done-wb1g674w20p101 of data/dr4_wb1_power_v4.txt: PASS
+wr-kw-wb1g674w20p101 PASS: stored (eta, wr) [(1.05, 0.2)], KW axis lengths [4]; needed (1.05, 0.2) and 4
+first-done-wb1g674w20p303 PASS: the queue log is not opened; the line done-wb1g674w20p303 of data/dr4_wb1_power_v4.txt: PASS
+wr-kw-wb1g674w20p303 PASS: stored (eta, wr) [(1.05, 0.2)], KW axis lengths [4]; needed (1.05, 0.2) and 4
+first-done-wb1g674w20p505 PASS: the queue log is not opened; the line done-wb1g674w20p505 of data/dr4_wb1_power_v4.txt: PASS
+wr-kw-wb1g674w20p505 PASS: stored (eta, wr) [(1.05, 0.2)], KW axis lengths [4]; needed (1.05, 0.2) and 4
+first-done-wb1g730w10p31 PASS: the queue log is not opened; the line done-wb1g730w10p31 of data/dr4_wb1_power_v4.txt: PASS
+wr-kw-wb1g730w10p31 PASS: stored (eta, wr) [(1.05, 0.1)], KW axis lengths [4]; needed (1.05, 0.1) and 4
+first-done-wb1g730w10p202 PASS: the queue log is not opened; the line done-wb1g730w10p202 of data/dr4_wb1_power_v4.txt: PASS
+wr-kw-wb1g730w10p202 PASS: stored (eta, wr) [(1.05, 0.1)], KW axis lengths [4]; needed (1.05, 0.1) and 4
+first-done-wb1g730w10p404 PASS: the queue log is not opened; the line done-wb1g730w10p404 of data/dr4_wb1_power_v4.txt: PASS
+wr-kw-wb1g730w10p404 PASS: stored (eta, wr) [(1.05, 0.1)], KW axis lengths [4]; needed (1.05, 0.1) and 4
+first-done-wb1g730w10p101 PASS: the queue log is not opened; the line done-wb1g730w10p101 of data/dr4_wb1_power_v4.txt: PASS
+wr-kw-wb1g730w10p101 PASS: stored (eta, wr) [(1.05, 0.1)], KW axis lengths [4]; needed (1.05, 0.1) and 4
+first-done-wb1g730w10p303 PASS: the queue log is not opened; the line done-wb1g730w10p303 of data/dr4_wb1_power_v4.txt: PASS
+wr-kw-wb1g730w10p303 PASS: stored (eta, wr) [(1.05, 0.1)], KW axis lengths [4]; needed (1.05, 0.1) and 4
+first-done-wb1g730w10p505 PASS: the queue log is not opened; the line done-wb1g730w10p505 of data/dr4_wb1_power_v4.txt: PASS
+wr-kw-wb1g730w10p505 PASS: stored (eta, wr) [(1.05, 0.1)], KW axis lengths [4]; needed (1.05, 0.1) and 4
+first-done-wb1g730w15p31 PASS: the queue log is not opened; the line done-wb1g730w15p31 of data/dr4_wb1_power_v4.txt: PASS
+wr-kw-wb1g730w15p31 PASS: stored (eta, wr) [(1.05, 0.15)], KW axis lengths [4]; needed (1.05, 0.15) and 4
+first-done-wb1g730w15p202 PASS: the queue log is not opened; the line done-wb1g730w15p202 of data/dr4_wb1_power_v4.txt: PASS
+wr-kw-wb1g730w15p202 PASS: stored (eta, wr) [(1.05, 0.15)], KW axis lengths [4]; needed (1.05, 0.15) and 4
+first-done-wb1g730w15p404 PASS: the queue log is not opened; the line done-wb1g730w15p404 of data/dr4_wb1_power_v4.txt: PASS
+wr-kw-wb1g730w15p404 PASS: stored (eta, wr) [(1.05, 0.15)], KW axis lengths [4]; needed (1.05, 0.15) and 4
+first-done-wb1g730w15p101 PASS: the queue log is not opened; the line done-wb1g730w15p101 of data/dr4_wb1_power_v4.txt: PASS
+wr-kw-wb1g730w15p101 PASS: stored (eta, wr) [(1.05, 0.15)], KW axis lengths [4]; needed (1.05, 0.15) and 4
+first-done-wb1g730w15p303 PASS: the queue log is not opened; the line done-wb1g730w15p303 of data/dr4_wb1_power_v4.txt: PASS
+wr-kw-wb1g730w15p303 PASS: stored (eta, wr) [(1.05, 0.15)], KW axis lengths [4]; needed (1.05, 0.15) and 4
+first-done-wb1g730w15p505 PASS: the queue log is not opened; the line done-wb1g730w15p505 of data/dr4_wb1_power_v4.txt: PASS
+wr-kw-wb1g730w15p505 PASS: stored (eta, wr) [(1.05, 0.15)], KW axis lengths [4]; needed (1.05, 0.15) and 4
+first-done-wb1g730w20p31 PASS: the queue log is not opened; the line done-wb1g730w20p31 of data/dr4_wb1_power_v4.txt: PASS
+wr-kw-wb1g730w20p31 PASS: stored (eta, wr) [(1.05, 0.2)], KW axis lengths [4]; needed (1.05, 0.2) and 4
+first-done-wb1g730w20p202 PASS: the queue log is not opened; the line done-wb1g730w20p202 of data/dr4_wb1_power_v4.txt: PASS
+wr-kw-wb1g730w20p202 PASS: stored (eta, wr) [(1.05, 0.2)], KW axis lengths [4]; needed (1.05, 0.2) and 4
+first-done-wb1g730w20p404 PASS: the queue log is not opened; the line done-wb1g730w20p404 of data/dr4_wb1_power_v4.txt: PASS
+wr-kw-wb1g730w20p404 PASS: stored (eta, wr) [(1.05, 0.2)], KW axis lengths [4]; needed (1.05, 0.2) and 4
+first-done-wb1g730w20p101 PASS: the queue log is not opened; the line done-wb1g730w20p101 of data/dr4_wb1_power_v4.txt: PASS
+wr-kw-wb1g730w20p101 PASS: stored (eta, wr) [(1.05, 0.2)], KW axis lengths [4]; needed (1.05, 0.2) and 4
+first-done-wb1g730w20p303 PASS: the queue log is not opened; the line done-wb1g730w20p303 of data/dr4_wb1_power_v4.txt: PASS
+wr-kw-wb1g730w20p303 PASS: stored (eta, wr) [(1.05, 0.2)], KW axis lengths [4]; needed (1.05, 0.2) and 4
+first-done-wb1g730w20p505 PASS: the queue log is not opened; the line done-wb1g730w20p505 of data/dr4_wb1_power_v4.txt: PASS
+wr-kw-wb1g730w20p505 PASS: stored (eta, wr) [(1.05, 0.2)], KW axis lengths [4]; needed (1.05, 0.2) and 4
+PART boost table h674: pairs per stratum and separation bin Q1 [5744, 2492, 1190, 267]; Q2 [6499, 2021, 984, 189]; Q3 [7352, 1533, 664, 144]; Q4 [7823, 1309, 500, 61]
+PART boost table h730: pairs per stratum and separation bin Q1 [5744, 2492, 1190, 267]; Q2 [6499, 2021, 984, 189]; Q3 [7352, 1533, 664, 144]; Q4 [7823, 1309, 500, 61]
+COMPANION SECTOR of the read: pairs (f_c, f_w) on the grid with their prior: (0.1, 0) 0.1111, (0.1, 0.1) 0.1111, (0.1, 0.2) 0.1111, (0.2, 0.1) 0.1667, (0.2, 0.2) 0.1667, (0.35, 0.35) 0.3333
+
+asDR4-constants PASS: setting as DR4: the factors and the second width of data/dr4_wb1_noise_check.txt (block THE NOISE SETTING "AS DR4", column forecast grid) [1.2, 1.2, 3.0], ws 0.045; the constants here [1.2, 1.2, 3.0], ws 0.045
+asDR4-grid PASS: setting as DR4: the noise factor grid of every table read (42 runs): one grid [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]
+asDR4-nodes PASS: setting as DR4: every factor a node of the tables (indices [0, 0, 5]) and the second width a node of [0.0, 0.045, 0.1, 0.2] (index 1)
+SETTING as DR4 (calcs/dr4_wb1_forecast_spec.md, addition of 2026-12-17 12:55 UTC): noise factor 1.2, 1.2, 3 in the three cleaner strata, second width 0.045, for Newton and for the law alike; the fourth stratum's factor, each stratum's SQ node, FF and KW as in the Newtonian truth 'as EDR3' (the rule of that addition; the setting is named as DR4)
+first-seed PASS: SEED0 of data/dr4_wb1_power_v4.txt 20261218; here 20261218
+NSKY 500 per truth, direction and setting (fixed: the NSKY of data/dr4_wb1_power_v4.txt; no pilot)
+
+==================== PART boost table h674
+TRUTHS: centre; f_c 0.1 f_w 0 w 0.1; f_c 0.1 f_w 0 w 0.2; f_c 0.1 f_w 0.2 w 0.1; f_c 0.1 f_w 0.2 w 0.2 (corner f_c 0.35, delta -0.1: f_w 0.25 not a grid node, absent; corner f_c 0.35, delta +0.1: f_w 0.45 not a grid node, absent)
+  setting as EDR3, amplitude 0: FF 0, KW 2, WS 1; Q1 FPM 5 SQ 0, Q2 FPM 2 SQ 1, Q3 FPM 2 SQ 2, Q4 FPM 7 SQ 3
+  setting as EDR3, amplitude 1: FF 0, KW 2, WS 0; Q1 FPM 3 SQ 0, Q2 FPM 0 SQ 1, Q3 FPM 0 SQ 2, Q4 FPM 7 SQ 3
+  setting as EDR3, A->B: 5 truths x 2 hypotheses drawn and read (269 s elapsed)
+  setting as EDR3, B->A: 5 truths x 2 hypotheses drawn and read (593 s elapsed)
+  setting pessimistic, amplitude 0: FF 0, KW 2, WS 2; Q1 FPM 6 SQ 0, Q2 FPM 3 SQ 1, Q3 FPM 3 SQ 2, Q4 FPM 7 SQ 3 [Q4 FPM at its top node, kept]
+  setting pessimistic, amplitude 1: FF 0, KW 2, WS 1; Q1 FPM 4 SQ 0, Q2 FPM 1 SQ 1, Q3 FPM 1 SQ 2, Q4 FPM 7 SQ 3 [Q4 FPM at its top node, kept]
+  setting pessimistic, A->B: 5 truths x 2 hypotheses drawn and read (981 s elapsed)
+  setting pessimistic, B->A: 5 truths x 2 hypotheses drawn and read (1377 s elapsed)
+  setting as DR4, amplitude 0: FF 0, KW 2, WS 1; Q1 FPM 0 SQ 0, Q2 FPM 0 SQ 1, Q3 FPM 5 SQ 2, Q4 FPM 7 SQ 3
+  setting as DR4, amplitude 1: FF 0, KW 2, WS 1; Q1 FPM 0 SQ 0, Q2 FPM 0 SQ 1, Q3 FPM 5 SQ 2, Q4 FPM 7 SQ 3
+  setting as DR4, A->B: 5 truths x 2 hypotheses drawn and read (1763 s elapsed)
+  setting as DR4, B->A: 5 truths x 2 hypotheses drawn and read (2061 s elapsed)
+
+==================== PART boost table h730
+TRUTHS: centre; f_c 0.1 f_w 0 w 0.1; f_c 0.1 f_w 0 w 0.2; f_c 0.1 f_w 0.2 w 0.1; f_c 0.1 f_w 0.2 w 0.2 (corner f_c 0.35, delta -0.1: f_w 0.25 not a grid node, absent; corner f_c 0.35, delta +0.1: f_w 0.45 not a grid node, absent)
+  setting as EDR3, amplitude 0: FF 0, KW 2, WS 1; Q1 FPM 5 SQ 0, Q2 FPM 2 SQ 1, Q3 FPM 2 SQ 2, Q4 FPM 7 SQ 3
+  setting as EDR3, amplitude 1: FF 0, KW 2, WS 0; Q1 FPM 3 SQ 0, Q2 FPM 0 SQ 1, Q3 FPM 0 SQ 2, Q4 FPM 7 SQ 3
+  setting as EDR3, A->B: 5 truths x 2 hypotheses drawn and read (2411 s elapsed)
+  setting as EDR3, B->A: 5 truths x 2 hypotheses drawn and read (2767 s elapsed)
+  setting pessimistic, amplitude 0: FF 0, KW 2, WS 2; Q1 FPM 6 SQ 0, Q2 FPM 3 SQ 1, Q3 FPM 3 SQ 2, Q4 FPM 7 SQ 3 [Q4 FPM at its top node, kept]
+  setting pessimistic, amplitude 1: FF 0, KW 2, WS 1; Q1 FPM 4 SQ 0, Q2 FPM 1 SQ 1, Q3 FPM 1 SQ 2, Q4 FPM 7 SQ 3 [Q4 FPM at its top node, kept]
+  setting pessimistic, A->B: 5 truths x 2 hypotheses drawn and read (3123 s elapsed)
+  setting pessimistic, B->A: 5 truths x 2 hypotheses drawn and read (3480 s elapsed)
+  setting as DR4, amplitude 0: FF 0, KW 2, WS 1; Q1 FPM 0 SQ 0, Q2 FPM 0 SQ 1, Q3 FPM 5 SQ 2, Q4 FPM 7 SQ 3
+  setting as DR4, amplitude 1: FF 0, KW 2, WS 1; Q1 FPM 0 SQ 0, Q2 FPM 0 SQ 1, Q3 FPM 5 SQ 2, Q4 FPM 7 SQ 3
+  setting as DR4, A->B: 5 truths x 2 hypotheses drawn and read (3835 s elapsed)
+  setting as DR4, B->A: 5 truths x 2 hypotheses drawn and read (4192 s elapsed)
+
+draws PASS: every drawn cell: probabilities per stratum and bin sum to 1 (1e-9), pairs per stratum and bin as the counts, none lost
+TIME: 66000 skies drawn and read (cross and own) in 4149 s; 62.9 ms per sky; NSKY 500
+
+DESCRIPTION: T per truth (cross reads; own read median beside); T_close and T_wide medians; shares with T_q > 0 (Q1, Q2, Q3) and T_4 > 0
+  [0] as EDR3     A->B H_N  centre                 T median   -36.92 (5th   -52.65, 95th   -20.70); own   -49.59; T_close    -0.04, T_wide   -23.11; T_q>0 0.008/0.020/0.032; T_4>0 0.002
+  [0] as EDR3     A->B H_N  f_c 0.1 f_w 0 w 0.1    T median   -58.60 (5th   -78.52, 95th   -39.96); own   -70.19; T_close    -0.28, T_wide   -54.71; T_q>0 0.002/0.000/0.000; T_4>0 0.000
+  [0] as EDR3     A->B H_N  f_c 0.1 f_w 0 w 0.2    T median   -64.95 (5th   -83.54, 95th   -45.22); own   -76.23; T_close    -0.25, T_wide   -54.71; T_q>0 0.000/0.000/0.000; T_4>0 0.000
+  [0] as EDR3     A->B H_N  f_c 0.1 f_w 0.2 w 0.1  T median   -36.47 (5th   -52.88, 95th   -22.40); own   -47.36; T_close    -0.26, T_wide   -29.76; T_q>0 0.016/0.010/0.020; T_4>0 0.000
+  [0] as EDR3     A->B H_N  f_c 0.1 f_w 0.2 w 0.2  T median   -40.80 (5th   -58.69, 95th   -23.72); own   -53.80; T_close    -0.35, T_wide   -21.73; T_q>0 0.010/0.016/0.018; T_4>0 0.000
+  [0] as EDR3     A->B H_CT centre                 T median   +38.29 (5th   +25.39, 95th   +52.50); own   +43.76; T_close    +0.11, T_wide   +21.75; T_q>0 0.998/0.994/0.950; T_4>0 1.000
+  [0] as EDR3     A->B H_CT f_c 0.1 f_w 0 w 0.1    T median   +49.92 (5th   +32.93, 95th   +64.96); own   +52.60; T_close    -0.07, T_wide   +44.54; T_q>0 0.998/1.000/0.966; T_4>0 1.000
+  [0] as EDR3     A->B H_CT f_c 0.1 f_w 0 w 0.2    T median   +63.74 (5th   +45.11, 95th   +81.03); own   +65.33; T_close    +0.07, T_wide   +58.64; T_q>0 1.000/1.000/0.982; T_4>0 1.000
+  [0] as EDR3     A->B H_CT f_c 0.1 f_w 0.2 w 0.1  T median   +34.58 (5th   +21.98, 95th   +47.19); own   +39.34; T_close    +0.04, T_wide   +23.15; T_q>0 0.994/0.998/0.970; T_4>0 1.000
+  [0] as EDR3     A->B H_CT f_c 0.1 f_w 0.2 w 0.2  T median   +48.54 (5th   +32.95, 95th   +65.13); own   +51.95; T_close    +0.19, T_wide   +31.81; T_q>0 1.000/0.998/0.992; T_4>0 1.000
+  [0] as EDR3     B->A H_N  centre                 T median   -46.85 (5th   -62.36, 95th   -29.22); own   -48.81; T_close    -0.19, T_wide   -30.35; T_q>0 0.000/0.002/0.018; T_4>0 0.000
+  [0] as EDR3     B->A H_N  f_c 0.1 f_w 0 w 0.1    T median   -68.32 (5th   -86.79, 95th   -51.11); own   -70.26; T_close    -0.46, T_wide   -65.44; T_q>0 0.000/0.000/0.000; T_4>0 0.000
+  [0] as EDR3     B->A H_N  f_c 0.1 f_w 0 w 0.2    T median   -75.82 (5th   -95.02, 95th   -57.72); own   -76.30; T_close    -0.43, T_wide   -68.71; T_q>0 0.000/0.000/0.000; T_4>0 0.000
+  [0] as EDR3     B->A H_N  f_c 0.1 f_w 0.2 w 0.1  T median   -44.74 (5th   -60.41, 95th   -28.31); own   -47.67; T_close    -0.49, T_wide   -34.93; T_q>0 0.002/0.000/0.026; T_4>0 0.000
+  [0] as EDR3     B->A H_N  f_c 0.1 f_w 0.2 w 0.2  T median   -50.99 (5th   -67.61, 95th   -36.67); own   -52.70; T_close    -0.43, T_wide   -30.19; T_q>0 0.000/0.000/0.010; T_4>0 0.000
+  [0] as EDR3     B->A H_CT centre                 T median   +31.36 (5th   +17.69, 95th   +46.48); own   +42.15; T_close    -0.15, T_wide   +17.79; T_q>0 0.994/0.968/0.906; T_4>0 1.000
+  [0] as EDR3     B->A H_CT f_c 0.1 f_w 0 w 0.1    T median   +43.89 (5th   +28.36, 95th   +58.76); own   +53.03; T_close    -0.20, T_wide   +36.02; T_q>0 1.000/0.990/0.950; T_4>0 1.000
+  [0] as EDR3     B->A H_CT f_c 0.1 f_w 0 w 0.2    T median   +56.37 (5th   +38.61, 95th   +73.99); own   +65.67; T_close    +0.01, T_wide   +49.65; T_q>0 1.000/0.996/0.968; T_4>0 1.000
+  [0] as EDR3     B->A H_CT f_c 0.1 f_w 0.2 w 0.1  T median   +29.46 (5th   +15.55, 95th   +44.10); own   +39.45; T_close    -0.16, T_wide   +20.12; T_q>0 0.992/0.958/0.956; T_4>0 1.000
+  [0] as EDR3     B->A H_CT f_c 0.1 f_w 0.2 w 0.2  T median   +40.45 (5th   +23.20, 95th   +55.95); own   +51.71; T_close    -0.08, T_wide   +30.16; T_q>0 0.998/0.984/0.976; T_4>0 1.000
+  [0] pessimistic A->B H_N  centre                 T median   -20.08 (5th   -32.31, 95th    -7.88); own   -30.56; T_close    -0.03, T_wide   -12.19; T_q>0 0.108/0.050/0.114; T_4>0 0.006
+  [0] pessimistic A->B H_N  f_c 0.1 f_w 0 w 0.1    T median   -25.11 (5th   -37.88, 95th   -11.10); own   -34.51; T_close    -0.12, T_wide   -23.99; T_q>0 0.042/0.024/0.050; T_4>0 0.000
+  [0] pessimistic A->B H_N  f_c 0.1 f_w 0 w 0.2    T median   -31.42 (5th   -45.19, 95th   -18.34); own   -41.71; T_close    -0.28, T_wide   -19.53; T_q>0 0.022/0.008/0.038; T_4>0 0.000
+  [0] pessimistic A->B H_N  f_c 0.1 f_w 0.2 w 0.1  T median   -19.20 (5th   -30.19, 95th    -7.53); own   -28.02; T_close    -0.17, T_wide   -16.34; T_q>0 0.128/0.058/0.138; T_4>0 0.000
+  [0] pessimistic A->B H_N  f_c 0.1 f_w 0.2 w 0.2  T median   -21.87 (5th   -32.84, 95th    -9.95); own   -32.21; T_close    -0.32, T_wide   -10.88; T_q>0 0.098/0.062/0.110; T_4>0 0.000
+  [0] pessimistic A->B H_CT centre                 T median   +32.92 (5th   +19.03, 95th   +46.34); own   +37.85; T_close    +0.28, T_wide   +19.57; T_q>0 0.996/0.978/0.946; T_4>0 1.000
+  [0] pessimistic A->B H_CT f_c 0.1 f_w 0 w 0.1    T median   +41.46 (5th   +27.25, 95th   +56.34); own   +45.26; T_close    +0.16, T_wide   +36.24; T_q>0 1.000/0.994/0.976; T_4>0 1.000
+  [0] pessimistic A->B H_CT f_c 0.1 f_w 0 w 0.2    T median   +50.38 (5th   +32.89, 95th   +65.69); own   +52.64; T_close    +0.24, T_wide   +46.59; T_q>0 0.996/1.000/0.978; T_4>0 1.000
+  [0] pessimistic A->B H_CT f_c 0.1 f_w 0.2 w 0.1  T median   +31.25 (5th   +17.79, 95th   +42.94); own   +36.20; T_close    +0.14, T_wide   +20.33; T_q>0 0.994/0.998/0.960; T_4>0 1.000
+  [0] pessimistic A->B H_CT f_c 0.1 f_w 0.2 w 0.2  T median   +39.52 (5th   +25.19, 95th   +53.57); own   +42.84; T_close    +0.18, T_wide   +26.62; T_q>0 1.000/0.998/0.992; T_4>0 1.000
+  [0] pessimistic B->A H_N  centre                 T median   -23.57 (5th   -35.58, 95th   -11.06); own   -29.20; T_close    -0.10, T_wide   -14.26; T_q>0 0.062/0.034/0.072; T_4>0 0.002
+  [0] pessimistic B->A H_N  f_c 0.1 f_w 0 w 0.1    T median   -29.92 (5th   -43.52, 95th   -15.54); own   -35.87; T_close    -0.15, T_wide   -29.90; T_q>0 0.010/0.022/0.056; T_4>0 0.000
+  [0] pessimistic B->A H_N  f_c 0.1 f_w 0 w 0.2    T median   -37.26 (5th   -50.30, 95th   -23.99); own   -42.39; T_close    -0.26, T_wide   -27.56; T_q>0 0.002/0.006/0.022; T_4>0 0.000
+  [0] pessimistic B->A H_N  f_c 0.1 f_w 0.2 w 0.1  T median   -20.82 (5th   -31.43, 95th    -9.51); own   -28.10; T_close    -0.15, T_wide   -18.22; T_q>0 0.056/0.064/0.126; T_4>0 0.002
+  [0] pessimistic B->A H_N  f_c 0.1 f_w 0.2 w 0.2  T median   -27.09 (5th   -40.21, 95th   -14.82); own   -32.67; T_close    -0.22, T_wide   -14.79; T_q>0 0.034/0.024/0.076; T_4>0 0.000
+  [0] pessimistic B->A H_CT centre                 T median   +28.59 (5th   +14.12, 95th   +42.47); own   +37.27; T_close    +0.08, T_wide   +16.61; T_q>0 0.980/0.942/0.954; T_4>0 1.000
+  [0] pessimistic B->A H_CT f_c 0.1 f_w 0 w 0.1    T median   +37.82 (5th   +24.59, 95th   +54.41); own   +46.19; T_close    +0.04, T_wide   +30.60; T_q>0 0.998/0.994/0.970; T_4>0 1.000
+  [0] pessimistic B->A H_CT f_c 0.1 f_w 0 w 0.2    T median   +43.68 (5th   +28.24, 95th   +60.29); own   +51.83; T_close    +0.22, T_wide   +39.01; T_q>0 1.000/0.994/0.976; T_4>0 1.000
+  [0] pessimistic B->A H_CT f_c 0.1 f_w 0.2 w 0.1  T median   +28.01 (5th   +12.31, 95th   +41.35); own   +35.82; T_close    +0.08, T_wide   +18.13; T_q>0 0.978/0.970/0.960; T_4>0 1.000
+  [0] pessimistic B->A H_CT f_c 0.1 f_w 0.2 w 0.2  T median   +33.18 (5th   +18.82, 95th   +48.17); own   +41.70; T_close    +0.20, T_wide   +24.84; T_q>0 0.992/0.990/0.976; T_4>0 1.000
+  [0] as DR4      A->B H_N  centre                 T median   -43.23 (5th   -59.61, 95th   -28.71); own   -54.50; T_close    -0.07, T_wide   -28.19; T_q>0 0.000/0.014/0.058; T_4>0 0.000
+  [0] as DR4      A->B H_N  f_c 0.1 f_w 0 w 0.1    T median   -70.62 (5th   -89.92, 95th   -51.88); own   -80.87; T_close    -0.34, T_wide   -68.05; T_q>0 0.000/0.000/0.008; T_4>0 0.000
+  [0] as DR4      A->B H_N  f_c 0.1 f_w 0 w 0.2    T median   -75.17 (5th   -96.60, 95th   -55.44); own   -86.52; T_close    -0.29, T_wide   -67.73; T_q>0 0.000/0.000/0.006; T_4>0 0.000
+  [0] as DR4      A->B H_N  f_c 0.1 f_w 0.2 w 0.1  T median   -43.29 (5th   -58.70, 95th   -26.34); own   -54.24; T_close    -0.24, T_wide   -34.04; T_q>0 0.000/0.006/0.098; T_4>0 0.000
+  [0] as DR4      A->B H_N  f_c 0.1 f_w 0.2 w 0.2  T median   -46.39 (5th   -61.56, 95th   -30.40); own   -59.08; T_close    -0.27, T_wide   -26.16; T_q>0 0.002/0.008/0.056; T_4>0 0.000
+  [0] as DR4      A->B H_CT centre                 T median   +34.08 (5th   +21.43, 95th   +47.94); own   +38.74; T_close    +0.32, T_wide   +20.24; T_q>0 0.990/0.986/0.940; T_4>0 1.000
+  [0] as DR4      A->B H_CT f_c 0.1 f_w 0 w 0.1    T median   +43.45 (5th   +28.94, 95th   +57.68); own   +47.29; T_close    +0.13, T_wide   +38.31; T_q>0 1.000/0.992/0.936; T_4>0 1.000
+  [0] as DR4      A->B H_CT f_c 0.1 f_w 0 w 0.2    T median   +51.34 (5th   +35.76, 95th   +66.97); own   +53.83; T_close    +0.12, T_wide   +47.14; T_q>0 1.000/0.998/0.968; T_4>0 1.000
+  [0] as DR4      A->B H_CT f_c 0.1 f_w 0.2 w 0.1  T median   +31.95 (5th   +19.05, 95th   +45.08); own   +37.48; T_close    +0.05, T_wide   +21.41; T_q>0 0.996/0.988/0.930; T_4>0 1.000
+  [0] as DR4      A->B H_CT f_c 0.1 f_w 0.2 w 0.2  T median   +41.17 (5th   +27.95, 95th   +54.33); own   +43.03; T_close    +0.19, T_wide   +27.81; T_q>0 1.000/1.000/0.980; T_4>0 1.000
+  [0] as DR4      B->A H_N  centre                 T median   -53.10 (5th   -69.03, 95th   -36.97); own   -55.47; T_close    -0.21, T_wide   -37.47; T_q>0 0.000/0.002/0.022; T_4>0 0.000
+  [0] as DR4      B->A H_N  f_c 0.1 f_w 0 w 0.1    T median   -81.09 (5th   -97.61, 95th   -60.93); own   -81.89; T_close    -0.38, T_wide   -77.40; T_q>0 0.000/0.000/0.006; T_4>0 0.000
+  [0] as DR4      B->A H_N  f_c 0.1 f_w 0 w 0.2    T median   -85.57 (5th  -107.59, 95th   -64.75); own   -86.49; T_close    -0.42, T_wide   -79.59; T_q>0 0.000/0.000/0.002; T_4>0 0.000
+  [0] as DR4      B->A H_N  f_c 0.1 f_w 0.2 w 0.1  T median   -48.76 (5th   -66.84, 95th   -33.68); own   -52.77; T_close    -0.34, T_wide   -38.47; T_q>0 0.000/0.000/0.036; T_4>0 0.000
+  [0] as DR4      B->A H_N  f_c 0.1 f_w 0.2 w 0.2  T median   -56.29 (5th   -73.39, 95th   -38.39); own   -58.57; T_close    -0.34, T_wide   -35.56; T_q>0 0.000/0.000/0.020; T_4>0 0.000
+  [0] as DR4      B->A H_CT centre                 T median   +29.22 (5th   +14.61, 95th   +42.25); own   +37.76; T_close    +0.16, T_wide   +17.74; T_q>0 0.984/0.950/0.932; T_4>0 1.000
+  [0] as DR4      B->A H_CT f_c 0.1 f_w 0 w 0.1    T median   +40.05 (5th   +25.78, 95th   +53.79); own   +48.00; T_close    +0.16, T_wide   +31.64; T_q>0 0.998/0.986/0.956; T_4>0 1.000
+  [0] as DR4      B->A H_CT f_c 0.1 f_w 0 w 0.2    T median   +44.38 (5th   +28.37, 95th   +60.86); own   +53.90; T_close    +0.24, T_wide   +39.49; T_q>0 0.994/0.992/0.950; T_4>0 1.000
+  [0] as DR4      B->A H_CT f_c 0.1 f_w 0.2 w 0.1  T median   +28.53 (5th   +14.90, 95th   +41.92); own   +36.59; T_close    +0.08, T_wide   +19.09; T_q>0 0.996/0.984/0.950; T_4>0 1.000
+  [0] as DR4      B->A H_CT f_c 0.1 f_w 0.2 w 0.2  T median   +32.77 (5th   +16.21, 95th   +47.58); own   +42.46; T_close    +0.20, T_wide   +24.53; T_q>0 0.988/0.988/0.946; T_4>0 1.000
+  [1] as EDR3     A->B H_N  centre                 T median   -46.58 (5th   -62.49, 95th   -28.91); own   -58.10; T_close    -0.16, T_wide   -29.49; T_q>0 0.002/0.000/0.018; T_4>0 0.000
+  [1] as EDR3     A->B H_N  f_c 0.1 f_w 0 w 0.1    T median   -75.62 (5th   -96.36, 95th   -56.03); own   -84.00; T_close    -0.35, T_wide   -70.34; T_q>0 0.000/0.000/0.000; T_4>0 0.000
+  [1] as EDR3     A->B H_N  f_c 0.1 f_w 0 w 0.2    T median   -80.70 (5th  -100.64, 95th   -58.25); own   -90.60; T_close    -0.33, T_wide   -69.11; T_q>0 0.000/0.000/0.006; T_4>0 0.000
+  [1] as EDR3     A->B H_N  f_c 0.1 f_w 0.2 w 0.1  T median   -44.74 (5th   -61.68, 95th   -27.99); own   -56.36; T_close    -0.27, T_wide   -35.76; T_q>0 0.004/0.002/0.014; T_4>0 0.000
+  [1] as EDR3     A->B H_N  f_c 0.1 f_w 0.2 w 0.2  T median   -49.44 (5th   -66.72, 95th   -30.70); own   -61.77; T_close    -0.30, T_wide   -27.74; T_q>0 0.000/0.002/0.022; T_4>0 0.000
+  [1] as EDR3     A->B H_CT centre                 T median   +43.35 (5th   +27.35, 95th   +57.86); own   +47.82; T_close    +0.21, T_wide   +23.98; T_q>0 0.998/1.000/0.962; T_4>0 1.000
+  [1] as EDR3     A->B H_CT f_c 0.1 f_w 0 w 0.1    T median   +55.42 (5th   +37.29, 95th   +74.22); own   +58.43; T_close    +0.10, T_wide   +48.18; T_q>0 1.000/0.996/0.978; T_4>0 1.000
+  [1] as EDR3     A->B H_CT f_c 0.1 f_w 0 w 0.2    T median   +73.02 (5th   +55.18, 95th   +91.54); own   +75.58; T_close    +0.29, T_wide   +65.78; T_q>0 1.000/1.000/0.990; T_4>0 1.000
+  [1] as EDR3     A->B H_CT f_c 0.1 f_w 0.2 w 0.1  T median   +39.56 (5th   +26.21, 95th   +54.29); own   +43.57; T_close    +0.19, T_wide   +24.58; T_q>0 1.000/1.000/0.980; T_4>0 1.000
+  [1] as EDR3     A->B H_CT f_c 0.1 f_w 0.2 w 0.2  T median   +55.45 (5th   +37.40, 95th   +72.06); own   +58.14; T_close    +0.20, T_wide   +36.47; T_q>0 0.998/1.000/0.996; T_4>0 1.000
+  [1] as EDR3     B->A H_N  centre                 T median   -56.16 (5th   -73.02, 95th   -38.03); own   -57.97; T_close    -0.27, T_wide   -37.88; T_q>0 0.000/0.000/0.012; T_4>0 0.000
+  [1] as EDR3     B->A H_N  f_c 0.1 f_w 0 w 0.1    T median   -84.04 (5th  -104.25, 95th   -63.19); own   -86.78; T_close    -0.55, T_wide   -79.99; T_q>0 0.000/0.000/0.000; T_4>0 0.000
+  [1] as EDR3     B->A H_N  f_c 0.1 f_w 0 w 0.2    T median   -92.65 (5th  -113.34, 95th   -72.11); own   -93.49; T_close    -0.48, T_wide   -84.09; T_q>0 0.000/0.000/0.000; T_4>0 0.000
+  [1] as EDR3     B->A H_N  f_c 0.1 f_w 0.2 w 0.1  T median   -52.79 (5th   -70.67, 95th   -36.14); own   -55.08; T_close    -0.52, T_wide   -41.09; T_q>0 0.002/0.000/0.020; T_4>0 0.000
+  [1] as EDR3     B->A H_N  f_c 0.1 f_w 0.2 w 0.2  T median   -60.41 (5th   -77.40, 95th   -42.96); own   -62.93; T_close    -0.42, T_wide   -37.18; T_q>0 0.000/0.000/0.008; T_4>0 0.000
+  [1] as EDR3     B->A H_CT centre                 T median   +37.82 (5th   +21.16, 95th   +53.56); own   +48.54; T_close    +0.04, T_wide   +20.89; T_q>0 0.998/0.982/0.946; T_4>0 1.000
+  [1] as EDR3     B->A H_CT f_c 0.1 f_w 0 w 0.1    T median   +51.27 (5th   +33.33, 95th   +68.01); own   +60.64; T_close    -0.15, T_wide   +41.80; T_q>0 0.996/0.996/0.952; T_4>0 1.000
+  [1] as EDR3     B->A H_CT f_c 0.1 f_w 0 w 0.2    T median   +65.04 (5th   +45.14, 95th   +86.09); own   +74.34; T_close    -0.10, T_wide   +57.26; T_q>0 0.998/1.000/0.984; T_4>0 1.000
+  [1] as EDR3     B->A H_CT f_c 0.1 f_w 0.2 w 0.1  T median   +32.64 (5th   +19.07, 95th   +47.68); own   +43.34; T_close    -0.23, T_wide   +22.05; T_q>0 0.996/0.982/0.968; T_4>0 1.000
+  [1] as EDR3     B->A H_CT f_c 0.1 f_w 0.2 w 0.2  T median   +45.31 (5th   +29.80, 95th   +65.58); own   +57.37; T_close    +0.02, T_wide   +33.64; T_q>0 1.000/0.994/0.980; T_4>0 1.000
+  [1] pessimistic A->B H_N  centre                 T median   -23.16 (5th   -35.92, 95th   -10.56); own   -32.44; T_close    +0.02, T_wide   -14.11; T_q>0 0.066/0.034/0.092; T_4>0 0.000
+  [1] pessimistic A->B H_N  f_c 0.1 f_w 0 w 0.1    T median   -30.53 (5th   -42.94, 95th   -16.22); own   -39.45; T_close    -0.16, T_wide   -28.85; T_q>0 0.020/0.014/0.044; T_4>0 0.000
+  [1] pessimistic A->B H_N  f_c 0.1 f_w 0 w 0.2    T median   -35.78 (5th   -50.65, 95th   -20.97); own   -46.78; T_close    -0.29, T_wide   -23.71; T_q>0 0.006/0.010/0.020; T_4>0 0.000
+  [1] pessimistic A->B H_N  f_c 0.1 f_w 0.2 w 0.1  T median   -21.85 (5th   -33.85, 95th    -9.08); own   -30.80; T_close    -0.17, T_wide   -19.36; T_q>0 0.068/0.058/0.116; T_4>0 0.002
+  [1] pessimistic A->B H_N  f_c 0.1 f_w 0.2 w 0.2  T median   -25.65 (5th   -39.56, 95th   -10.08); own   -35.98; T_close    -0.24, T_wide   -13.60; T_q>0 0.086/0.038/0.088; T_4>0 0.002
+  [1] pessimistic A->B H_CT centre                 T median   +37.02 (5th   +23.12, 95th   +51.02); own   +41.99; T_close    +0.32, T_wide   +22.82; T_q>0 0.998/0.984/0.952; T_4>0 1.000
+  [1] pessimistic A->B H_CT f_c 0.1 f_w 0 w 0.1    T median   +44.95 (5th   +30.43, 95th   +59.75); own   +49.73; T_close    +0.30, T_wide   +38.75; T_q>0 1.000/0.998/0.974; T_4>0 1.000
+  [1] pessimistic A->B H_CT f_c 0.1 f_w 0 w 0.2    T median   +55.75 (5th   +41.38, 95th   +72.08); own   +58.28; T_close    +0.18, T_wide   +50.92; T_q>0 1.000/1.000/0.988; T_4>0 1.000
+  [1] pessimistic A->B H_CT f_c 0.1 f_w 0.2 w 0.1  T median   +32.64 (5th   +18.96, 95th   +46.35); own   +37.65; T_close    +0.09, T_wide   +22.62; T_q>0 0.996/0.982/0.974; T_4>0 1.000
+  [1] pessimistic A->B H_CT f_c 0.1 f_w 0.2 w 0.2  T median   +44.07 (5th   +28.19, 95th   +58.89); own   +46.91; T_close    +0.32, T_wide   +29.47; T_q>0 1.000/0.994/0.990; T_4>0 1.000
+  [1] pessimistic B->A H_N  centre                 T median   -26.77 (5th   -39.29, 95th   -13.30); own   -33.11; T_close    -0.22, T_wide   -16.55; T_q>0 0.030/0.030/0.068; T_4>0 0.000
+  [1] pessimistic B->A H_N  f_c 0.1 f_w 0 w 0.1    T median   -33.48 (5th   -49.24, 95th   -19.41); own   -40.83; T_close    -0.20, T_wide   -32.93; T_q>0 0.010/0.010/0.032; T_4>0 0.000
+  [1] pessimistic B->A H_N  f_c 0.1 f_w 0 w 0.2    T median   -41.37 (5th   -55.32, 95th   -26.91); own   -45.65; T_close    -0.37, T_wide   -31.03; T_q>0 0.000/0.004/0.020; T_4>0 0.000
+  [1] pessimistic B->A H_N  f_c 0.1 f_w 0.2 w 0.1  T median   -23.52 (5th   -37.30, 95th   -10.72); own   -31.05; T_close    -0.20, T_wide   -20.93; T_q>0 0.042/0.040/0.124; T_4>0 0.000
+  [1] pessimistic B->A H_N  f_c 0.1 f_w 0.2 w 0.2  T median   -29.19 (5th   -41.78, 95th   -16.48); own   -35.13; T_close    -0.34, T_wide   -16.02; T_q>0 0.024/0.010/0.070; T_4>0 0.000
+  [1] pessimistic B->A H_CT centre                 T median   +32.66 (5th   +17.81, 95th   +45.80); own   +41.42; T_close    +0.11, T_wide   +19.91; T_q>0 0.982/0.974/0.962; T_4>0 1.000
+  [1] pessimistic B->A H_CT f_c 0.1 f_w 0 w 0.1    T median   +41.25 (5th   +26.70, 95th   +55.55); own   +49.19; T_close    +0.04, T_wide   +32.64; T_q>0 0.996/0.992/0.976; T_4>0 1.000
+  [1] pessimistic B->A H_CT f_c 0.1 f_w 0 w 0.2    T median   +49.84 (5th   +32.91, 95th   +66.67); own   +58.93; T_close    +0.16, T_wide   +44.26; T_q>0 0.998/0.996/0.966; T_4>0 1.000
+  [1] pessimistic B->A H_CT f_c 0.1 f_w 0.2 w 0.1  T median   +30.34 (5th   +16.69, 95th   +43.93); own   +38.76; T_close    -0.04, T_wide   +20.02; T_q>0 0.996/0.980/0.962; T_4>0 1.000
+  [1] pessimistic B->A H_CT f_c 0.1 f_w 0.2 w 0.2  T median   +37.00 (5th   +22.15, 95th   +52.95); own   +47.47; T_close    +0.15, T_wide   +27.24; T_q>0 0.998/0.984/0.978; T_4>0 1.000
+  [1] as DR4      A->B H_N  centre                 T median   -51.53 (5th   -68.92, 95th   -33.67); own   -63.96; T_close    -0.14, T_wide   -35.41; T_q>0 0.000/0.002/0.042; T_4>0 0.000
+  [1] as DR4      A->B H_N  f_c 0.1 f_w 0 w 0.1    T median   -89.17 (5th  -111.30, 95th   -70.45); own   -99.78; T_close    -0.24, T_wide   -86.23; T_q>0 0.000/0.000/0.002; T_4>0 0.000
+  [1] as DR4      A->B H_N  f_c 0.1 f_w 0 w 0.2    T median   -92.42 (5th  -112.24, 95th   -70.56); own  -103.52; T_close    -0.44, T_wide   -84.06; T_q>0 0.000/0.000/0.002; T_4>0 0.000
+  [1] as DR4      A->B H_N  f_c 0.1 f_w 0.2 w 0.1  T median   -50.86 (5th   -67.03, 95th   -32.84); own   -62.27; T_close    -0.31, T_wide   -40.42; T_q>0 0.000/0.000/0.054; T_4>0 0.000
+  [1] as DR4      A->B H_N  f_c 0.1 f_w 0.2 w 0.2  T median   -54.44 (5th   -72.89, 95th   -37.33); own   -66.80; T_close    -0.21, T_wide   -32.66; T_q>0 0.000/0.000/0.044; T_4>0 0.000
+  [1] as DR4      A->B H_CT centre                 T median   +37.73 (5th   +25.62, 95th   +50.74); own   +43.11; T_close    +0.24, T_wide   +22.99; T_q>0 0.996/0.988/0.954; T_4>0 1.000
+  [1] as DR4      A->B H_CT f_c 0.1 f_w 0 w 0.1    T median   +48.02 (5th   +31.70, 95th   +63.04); own   +51.97; T_close    +0.12, T_wide   +41.94; T_q>0 0.998/0.994/0.946; T_4>0 1.000
+  [1] as DR4      A->B H_CT f_c 0.1 f_w 0 w 0.2    T median   +58.04 (5th   +41.49, 95th   +73.30); own   +60.49; T_close    +0.15, T_wide   +52.99; T_q>0 0.998/1.000/0.982; T_4>0 1.000
+  [1] as DR4      A->B H_CT f_c 0.1 f_w 0.2 w 0.1  T median   +34.49 (5th   +21.81, 95th   +48.04); own   +40.02; T_close    +0.12, T_wide   +23.44; T_q>0 1.000/0.990/0.938; T_4>0 1.000
+  [1] as DR4      A->B H_CT f_c 0.1 f_w 0.2 w 0.2  T median   +45.03 (5th   +32.18, 95th   +60.23); own   +49.09; T_close    +0.15, T_wide   +29.37; T_q>0 0.998/1.000/0.978; T_4>0 1.000
+  [1] as DR4      B->A H_N  centre                 T median   -59.41 (5th   -76.71, 95th   -41.91); own   -61.68; T_close    -0.22, T_wide   -43.76; T_q>0 0.000/0.000/0.032; T_4>0 0.000
+  [1] as DR4      B->A H_N  f_c 0.1 f_w 0 w 0.1    T median   -96.35 (5th  -118.26, 95th   -74.52); own   -99.62; T_close    -0.61, T_wide   -93.17; T_q>0 0.000/0.000/0.000; T_4>0 0.000
+  [1] as DR4      B->A H_N  f_c 0.1 f_w 0 w 0.2    T median  -104.09 (5th  -127.55, 95th   -82.40); own  -105.07; T_close    -0.46, T_wide   -96.99; T_q>0 0.000/0.000/0.000; T_4>0 0.000
+  [1] as DR4      B->A H_N  f_c 0.1 f_w 0.2 w 0.1  T median   -58.43 (5th   -77.10, 95th   -41.83); own   -61.33; T_close    -0.52, T_wide   -47.53; T_q>0 0.000/0.004/0.030; T_4>0 0.000
+  [1] as DR4      B->A H_N  f_c 0.1 f_w 0.2 w 0.2  T median   -62.81 (5th   -80.07, 95th   -45.14); own   -65.36; T_close    -0.39, T_wide   -41.81; T_q>0 0.000/0.000/0.010; T_4>0 0.000
+  [1] as DR4      B->A H_CT centre                 T median   +32.56 (5th   +17.63, 95th   +46.24); own   +41.04; T_close    +0.20, T_wide   +18.74; T_q>0 0.996/0.966/0.940; T_4>0 1.000
+  [1] as DR4      B->A H_CT f_c 0.1 f_w 0 w 0.1    T median   +44.03 (5th   +28.60, 95th   +60.04); own   +52.88; T_close    +0.17, T_wide   +35.18; T_q>0 0.998/0.990/0.954; T_4>0 1.000
+  [1] as DR4      B->A H_CT f_c 0.1 f_w 0 w 0.2    T median   +51.30 (5th   +34.80, 95th   +68.27); own   +59.86; T_close    +0.20, T_wide   +45.58; T_q>0 1.000/0.994/0.964; T_4>0 1.000
+  [1] as DR4      B->A H_CT f_c 0.1 f_w 0.2 w 0.1  T median   +30.68 (5th   +16.96, 95th   +44.52); own   +39.17; T_close    +0.12, T_wide   +19.86; T_q>0 0.992/0.982/0.956; T_4>0 0.998
+  [1] as DR4      B->A H_CT f_c 0.1 f_w 0.2 w 0.2  T median   +37.87 (5th   +23.43, 95th   +54.97); own   +48.32; T_close    +0.31, T_wide   +27.15; T_q>0 0.990/0.994/0.968; T_4>0 1.000
+
+LINE L1 (the power mark) and REACH, part boost table h674
+  as EDR3     A->B: central medians H_N -36.92, H_CT +38.29 (above); t* +0.69; o centre 0.0020; o worst 0.0020 (H_N centre / H_CT centre)
+    reach H_CT central: LIKE THE LAW 0.968; and T >= 25 0.950; and T_q > 0 in Q1-Q3 0.912; and T_4 > 0 = DETECTION 0.912 -> meets 0.5
+    reach H_N central: LIKE NEWTON 0.950; and -T >= 10 = LIMIT 0.950 -> meets 0.5; words of the H_N central skies: LIKE NEWTON 0.950, LIKE THE LAW 0.000, LIKE NEITHER 0.010, UNDECIDED 0.040
+    words of the H_CT central skies: LIKE NEWTON 0.000, LIKE THE LAW 0.968, LIKE NEITHER 0.004, UNDECIDED 0.028
+    description, under no line of the signed rules: H_CT central LIKE THE LAW and T >= 10 0.968; H_N central LIKE NEWTON and -T >= 10 0.950 (the limit letter, beside for symmetry); 5th percentile of T under the law (central) +25.39; 95th percentile of T under Newton (central) -20.70
+  as EDR3     B->A: central medians H_N -46.85, H_CT +31.36 (above); t* -7.74; o centre 0.0000; o worst 0.0000 (H_N centre / H_CT centre)
+    reach H_CT central: LIKE THE LAW 0.978; and T >= 25 0.772; and T_q > 0 in Q1-Q3 0.714; and T_4 > 0 = DETECTION 0.714 -> meets 0.5
+    reach H_N central: LIKE NEWTON 0.962; and -T >= 10 = LIMIT 0.962 -> meets 0.5; words of the H_N central skies: LIKE NEWTON 0.962, LIKE THE LAW 0.000, LIKE NEITHER 0.000, UNDECIDED 0.038
+    words of the H_CT central skies: LIKE NEWTON 0.000, LIKE THE LAW 0.978, LIKE NEITHER 0.006, UNDECIDED 0.016
+    description, under no line of the signed rules: H_CT central LIKE THE LAW and T >= 10 0.978; H_N central LIKE NEWTON and -T >= 10 0.962 (the limit letter, beside for symmetry); 5th percentile of T under the law (central) +17.69; 95th percentile of T under Newton (central) -29.22
+  pessimistic A->B: central medians H_N -20.08, H_CT +32.92 (above); t* +6.42; o centre 0.0040; o worst 0.0040 (H_N centre / H_CT centre)
+    reach H_CT central: LIKE THE LAW 0.970; and T >= 25 0.842; and T_q > 0 in Q1-Q3 0.794; and T_4 > 0 = DETECTION 0.794 -> meets 0.5
+    reach H_N central: LIKE NEWTON 0.956; and -T >= 10 = LIMIT 0.916 -> meets 0.5; words of the H_N central skies: LIKE NEWTON 0.956, LIKE THE LAW 0.000, LIKE NEITHER 0.010, UNDECIDED 0.034
+    words of the H_CT central skies: LIKE NEWTON 0.000, LIKE THE LAW 0.970, LIKE NEITHER 0.004, UNDECIDED 0.026
+    description, under no line of the signed rules: H_CT central LIKE THE LAW and T >= 10 0.970; H_N central LIKE NEWTON and -T >= 10 0.916 (the limit letter, beside for symmetry); 5th percentile of T under the law (central) +19.03; 95th percentile of T under Newton (central) -7.88
+  pessimistic B->A: central medians H_N -23.57, H_CT +28.59 (above); t* +2.51; o centre 0.0000; o worst 0.0020 (H_N centre / H_CT f_c 0.1 f_w 0.2 w 0.1)
+    reach H_CT central: LIKE THE LAW 0.976; and T >= 25 0.676; and T_q > 0 in Q1-Q3 0.652; and T_4 > 0 = DETECTION 0.652 -> meets 0.5
+    reach H_N central: LIKE NEWTON 0.974; and -T >= 10 = LIMIT 0.968 -> meets 0.5; words of the H_N central skies: LIKE NEWTON 0.974, LIKE THE LAW 0.000, LIKE NEITHER 0.006, UNDECIDED 0.020
+    words of the H_CT central skies: LIKE NEWTON 0.000, LIKE THE LAW 0.976, LIKE NEITHER 0.002, UNDECIDED 0.022
+    description, under no line of the signed rules: H_CT central LIKE THE LAW and T >= 10 0.976; H_N central LIKE NEWTON and -T >= 10 0.968 (the limit letter, beside for symmetry); 5th percentile of T under the law (central) +14.12; 95th percentile of T under Newton (central) -11.06
+  as DR4      A->B: central medians H_N -43.23, H_CT +34.08 (above); t* -4.58; o centre 0.0000; o worst 0.0000 (H_N centre / H_CT centre)
+    reach H_CT central: LIKE THE LAW 0.968; and T >= 25 0.874; and T_q > 0 in Q1-Q3 0.828; and T_4 > 0 = DETECTION 0.828 -> meets 0.5 [as DR4]
+    reach H_N central: LIKE NEWTON 0.968; and -T >= 10 = LIMIT 0.968 -> meets 0.5; words of the H_N central skies: LIKE NEWTON 0.968, LIKE THE LAW 0.000, LIKE NEITHER 0.000, UNDECIDED 0.032 [as DR4]
+    words of the H_CT central skies: LIKE NEWTON 0.000, LIKE THE LAW 0.968, LIKE NEITHER 0.006, UNDECIDED 0.026 [as DR4]
+    description, under no line of the signed rules: H_CT central LIKE THE LAW and T >= 10 0.968; H_N central LIKE NEWTON and -T >= 10 0.968 (the limit letter, beside for symmetry); 5th percentile of T under the law (central) +21.43; 95th percentile of T under Newton (central) -28.71 [as DR4]
+  as DR4      B->A: central medians H_N -53.10, H_CT +29.22 (above); t* -11.94; o centre 0.0000; o worst 0.0000 (H_N centre / H_CT centre)
+    reach H_CT central: LIKE THE LAW 0.950; and T >= 25 0.698; and T_q > 0 in Q1-Q3 0.664; and T_4 > 0 = DETECTION 0.664 -> meets 0.5 [as DR4]
+    reach H_N central: LIKE NEWTON 0.976; and -T >= 10 = LIMIT 0.976 -> meets 0.5; words of the H_N central skies: LIKE NEWTON 0.976, LIKE THE LAW 0.000, LIKE NEITHER 0.010, UNDECIDED 0.014 [as DR4]
+    words of the H_CT central skies: LIKE NEWTON 0.000, LIKE THE LAW 0.950, LIKE NEITHER 0.010, UNDECIDED 0.040 [as DR4]
+    description, under no line of the signed rules: H_CT central LIKE THE LAW and T >= 10 0.950; H_N central LIKE NEWTON and -T >= 10 0.976 (the limit letter, beside for symmetry); 5th percentile of T under the law (central) +14.61; 95th percentile of T under Newton (central) -36.97 [as DR4]
+  L1 part boost table h674: RESOLVING (RESOLVING if o worst <= 0.1 and the H_CT median above the H_N median in every direction and setting)
+  L1 part boost table h674, setting as DR4: RESOLVING (the same rule, in both directions)
+  HALF THE PAIRS (central truths, counts per stratum and bin halved), description:
+    as EDR3     A->B: medians H_N -17.93, H_CT +17.41; o centre 0.0080
+    as EDR3     B->A: medians H_N -22.67, H_CT +15.23; o centre 0.0040
+    pessimistic A->B: medians H_N -9.64, H_CT +16.59; o centre 0.0200
+    pessimistic B->A: medians H_N -11.08, H_CT +14.79; o centre 0.0160
+    as DR4      A->B: medians H_N -21.35, H_CT +16.97; o centre 0.0060
+    as DR4      B->A: medians H_N -26.14, H_CT +15.33; o centre 0.0000
+
+LINE L1 (the power mark) and REACH, part boost table h730
+  as EDR3     A->B: central medians H_N -46.58, H_CT +43.35 (above); t* -1.62; o centre 0.0000; o worst 0.0000 (H_N centre / H_CT centre)
+    reach H_CT central: LIKE THE LAW 0.966; and T >= 25 0.966; and T_q > 0 in Q1-Q3 0.930; and T_4 > 0 = DETECTION 0.930 -> meets 0.5
+    reach H_N central: LIKE NEWTON 0.966; and -T >= 10 = LIMIT 0.966 -> meets 0.5; words of the H_N central skies: LIKE NEWTON 0.966, LIKE THE LAW 0.000, LIKE NEITHER 0.004, UNDECIDED 0.030
+    words of the H_CT central skies: LIKE NEWTON 0.000, LIKE THE LAW 0.966, LIKE NEITHER 0.004, UNDECIDED 0.030
+    description, under no line of the signed rules: H_CT central LIKE THE LAW and T >= 10 0.966; H_N central LIKE NEWTON and -T >= 10 0.966 (the limit letter, beside for symmetry); 5th percentile of T under the law (central) +27.35; 95th percentile of T under Newton (central) -28.91
+  as EDR3     B->A: central medians H_N -56.16, H_CT +37.82 (above); t* -9.17; o centre 0.0000; o worst 0.0000 (H_N centre / H_CT centre)
+    reach H_CT central: LIKE THE LAW 0.968; and T >= 25 0.912; and T_q > 0 in Q1-Q3 0.874; and T_4 > 0 = DETECTION 0.874 -> meets 0.5
+    reach H_N central: LIKE NEWTON 0.968; and -T >= 10 = LIMIT 0.968 -> meets 0.5; words of the H_N central skies: LIKE NEWTON 0.968, LIKE THE LAW 0.000, LIKE NEITHER 0.006, UNDECIDED 0.026
+    words of the H_CT central skies: LIKE NEWTON 0.000, LIKE THE LAW 0.968, LIKE NEITHER 0.002, UNDECIDED 0.030
+    description, under no line of the signed rules: H_CT central LIKE THE LAW and T >= 10 0.968; H_N central LIKE NEWTON and -T >= 10 0.968 (the limit letter, beside for symmetry); 5th percentile of T under the law (central) +21.16; 95th percentile of T under Newton (central) -38.03
+  pessimistic A->B: central medians H_N -23.16, H_CT +37.02 (above); t* +6.93; o centre 0.0000; o worst 0.0040 (H_N centre / H_CT f_c 0.1 f_w 0.2 w 0.1)
+    reach H_CT central: LIKE THE LAW 0.990; and T >= 25 0.924; and T_q > 0 in Q1-Q3 0.878; and T_4 > 0 = DETECTION 0.878 -> meets 0.5
+    reach H_N central: LIKE NEWTON 0.962; and -T >= 10 = LIMIT 0.952 -> meets 0.5; words of the H_N central skies: LIKE NEWTON 0.962, LIKE THE LAW 0.000, LIKE NEITHER 0.002, UNDECIDED 0.036
+    words of the H_CT central skies: LIKE NEWTON 0.000, LIKE THE LAW 0.990, LIKE NEITHER 0.006, UNDECIDED 0.004
+    description, under no line of the signed rules: H_CT central LIKE THE LAW and T >= 10 0.990; H_N central LIKE NEWTON and -T >= 10 0.952 (the limit letter, beside for symmetry); 5th percentile of T under the law (central) +23.12; 95th percentile of T under Newton (central) -10.56
+  pessimistic B->A: central medians H_N -26.77, H_CT +32.66 (above); t* +2.94; o centre 0.0000; o worst 0.0000 (H_N centre / H_CT centre)
+    reach H_CT central: LIKE THE LAW 0.964; and T >= 25 0.800; and T_q > 0 in Q1-Q3 0.780; and T_4 > 0 = DETECTION 0.780 -> meets 0.5
+    reach H_N central: LIKE NEWTON 0.982; and -T >= 10 = LIMIT 0.982 -> meets 0.5; words of the H_N central skies: LIKE NEWTON 0.982, LIKE THE LAW 0.000, LIKE NEITHER 0.002, UNDECIDED 0.016
+    words of the H_CT central skies: LIKE NEWTON 0.000, LIKE THE LAW 0.964, LIKE NEITHER 0.010, UNDECIDED 0.026
+    description, under no line of the signed rules: H_CT central LIKE THE LAW and T >= 10 0.964; H_N central LIKE NEWTON and -T >= 10 0.982 (the limit letter, beside for symmetry); 5th percentile of T under the law (central) +17.81; 95th percentile of T under Newton (central) -13.30
+  as DR4      A->B: central medians H_N -51.53, H_CT +37.73 (above); t* -6.90; o centre 0.0000; o worst 0.0000 (H_N centre / H_CT centre)
+    reach H_CT central: LIKE THE LAW 0.980; and T >= 25 0.956; and T_q > 0 in Q1-Q3 0.908; and T_4 > 0 = DETECTION 0.908 -> meets 0.5 [as DR4]
+    reach H_N central: LIKE NEWTON 0.958; and -T >= 10 = LIMIT 0.958 -> meets 0.5; words of the H_N central skies: LIKE NEWTON 0.958, LIKE THE LAW 0.000, LIKE NEITHER 0.010, UNDECIDED 0.032 [as DR4]
+    words of the H_CT central skies: LIKE NEWTON 0.000, LIKE THE LAW 0.980, LIKE NEITHER 0.008, UNDECIDED 0.012 [as DR4]
+    description, under no line of the signed rules: H_CT central LIKE THE LAW and T >= 10 0.980; H_N central LIKE NEWTON and -T >= 10 0.958 (the limit letter, beside for symmetry); 5th percentile of T under the law (central) +25.62; 95th percentile of T under Newton (central) -33.67 [as DR4]
+  as DR4      B->A: central medians H_N -59.41, H_CT +32.56 (above); t* -13.42; o centre 0.0000; o worst 0.0000 (H_N centre / H_CT centre)
+    reach H_CT central: LIKE THE LAW 0.960; and T >= 25 0.812; and T_q > 0 in Q1-Q3 0.770; and T_4 > 0 = DETECTION 0.770 -> meets 0.5 [as DR4]
+    reach H_N central: LIKE NEWTON 0.950; and -T >= 10 = LIMIT 0.950 -> meets 0.5; words of the H_N central skies: LIKE NEWTON 0.950, LIKE THE LAW 0.000, LIKE NEITHER 0.004, UNDECIDED 0.046 [as DR4]
+    words of the H_CT central skies: LIKE NEWTON 0.000, LIKE THE LAW 0.960, LIKE NEITHER 0.004, UNDECIDED 0.036 [as DR4]
+    description, under no line of the signed rules: H_CT central LIKE THE LAW and T >= 10 0.960; H_N central LIKE NEWTON and -T >= 10 0.950 (the limit letter, beside for symmetry); 5th percentile of T under the law (central) +17.63; 95th percentile of T under Newton (central) -41.91 [as DR4]
+  L1 part boost table h730: RESOLVING (RESOLVING if o worst <= 0.1 and the H_CT median above the H_N median in every direction and setting)
+  L1 part boost table h730, setting as DR4: RESOLVING (the same rule, in both directions)
+
+description, under no line of the signed rules, the range over tables and directions: as EDR3: LIKE THE LAW and T >= 10 0.966 to 0.978, LIKE NEWTON and -T >= 10 0.950 to 0.968; pessimistic: LIKE THE LAW and T >= 10 0.964 to 0.990, LIKE NEWTON and -T >= 10 0.916 to 0.982
+description, under no line of the signed rules, the range over tables and directions, setting as DR4: LIKE THE LAW and T >= 10 0.950 to 0.980, LIKE NEWTON and -T >= 10 0.950 to 0.976
+SUMMARY F1 F2: per setting, over both directions and every part (boost table h674, boost table h730)
+SUMMARY F1 F2: as EDR3: F1 RESOLVING (o worst 0.0000 to 0.0020); F2 limit REACHED (0.950 to 0.968); F2 detection REACHED (0.714 to 0.930; LIKE THE LAW and T >= 25 alone 0.772 to 0.966)
+SUMMARY F1 F2: pessimistic: F1 RESOLVING (o worst 0.0000 to 0.0040); F2 limit REACHED (0.916 to 0.982); F2 detection REACHED (0.652 to 0.878; LIKE THE LAW and T >= 25 alone 0.676 to 0.924)
+SUMMARY F1 F2: as DR4: F1 RESOLVING (o worst 0.0000 to 0.0000); F2 limit REACHED (0.950 to 0.976); F2 detection REACHED (0.664 to 0.908; LIKE THE LAW and T >= 25 alone 0.698 to 0.956)
+checks: 106 of 106 PASS
+run time 4192 s
+Forecast on mock skies; no data read; moves no credence.
+ID-first-L1-reach PASS: the L1 and reach block of data/dr4_wb1_power_v4.txt (43 lines) against this run (43 lines, the description lines of the tier 10 left out): every line identical
+ID-first-all PASS: every line of data/dr4_wb1_power_v4.txt (231 kept of 293; left out: the header, pilot, NSKY, timing, queue-log gate and check-count lines) against this run (231 kept): identical
+checks with the identity: 108 of 108 PASS

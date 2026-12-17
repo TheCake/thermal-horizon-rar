@@ -9,7 +9,7 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-17 14:00 UTC = 15:00 CET)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-17 16:16 UTC = 17:16 CET)
 
 - Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8),
   §9B (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions (a3d2a43, 1a235e7).
@@ -23,14 +23,15 @@ are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
   0.06), simple UNDECIDED at 0.9, LIKE NEWTON at 0.8; NOT BLIND; 0.5 and below not resolved.
   STAGE 4QM: weight BRACKETED AT 0.15 (0.10 lower by 29 / 28, 0.20 by 11 / 10): condition met.**
 - **DR4:** boost tables for a0 = c H0 / 2 pi public (7f5a7c9). FORECAST
-  (calcs/dr4_wb1_forecast_spec.md): on the first list (27,007 pairs) the test resolves and reaches only
-  the limit letter; on the WIDER list (38,772 pairs, to 250 pc) it reaches the limit (0.92 to 0.98) AND
-  the detection letter at 25 units (0.71 to 0.93 as EDR3; 0.65 to 0.88 pessimistic, the setting near
-  DR4's noise per the noise check); third setting "as DR4" still to be read. Full configuration (108
-  fits) running since 13:23 UTC, about 16 h, plan 8aa3d41; pull script in dry form b0e9ca8. Drafts in
-  private/t3_prep/: dr4_prereg_draft3_1217.md, dr4_amendment_draft2_1217.md. His signature is still
-  needed on the registration and the amendment, and the sample is his to choose.
-- **IDEA-INDEX.md** (718 rows): grep before any new test; one row per verdict (calcs/index_add.py).
+  (calcs/dr4_wb1_forecast_spec.md): the first list (27,007 pairs) reaches only the limit letter; the
+  WIDER list (38,772 pairs, to 250 pc) reaches the limit and the detection letter at 25 units, in all
+  three noise settings (detection 0.71-0.93 as EDR3, 0.65-0.88 pessimistic, 0.66-0.91 as DR4; first
+  list 0.13-0.34 as DR4). Full configuration (108 fits) running since 13:23 UTC, first fit 1 h 58 min,
+  so about 18 h, ending near 07:30 UTC on 12-18 (plan 8aa3d41); its read is being fixed in a dated
+  addition before any table is opened (reader calcs/dr4_wb1_power_full.py, not committed). Pull script
+  dry b0e9ca8. Drafts in private/t3_prep/: dr4_prereg_draft3_1217.md, dr4_amendment_draft2_1217.md. His
+  signature is still needed on the registration and the amendment, and the sample is his to choose.
+- **IDEA-INDEX.md** (719 rows): grep before any new test; one row per verdict (calcs/index_add.py).
 - **THE OBJECT TABLE**: 149 disks + 93 dwarfs halved by SHA-256 of the name; **2 of 6 locked tests
   spent; never rerun object_locked.py except with `check`**.
 
