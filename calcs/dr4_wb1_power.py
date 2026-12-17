@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-WB1, the power mark (draft registration private/t3_prep/dr4_prereg_draft2_1217.md,
+WB1, the power mark (draft registration the draft registration of the test, not yet public,
 Sections 5 and 6, as far as the forecast tables allow; plan of the tables
 calcs/dr4_wb1_forecast_spec.md, commit f54dc34). Forecast on mock skies: no
 data read; no DR4 file; no GPU; moves no credence.
@@ -87,7 +87,7 @@ T0 = time.time()
 
 # ------------------------------------------------------------ constants
 PLAN = 'calcs/dr4_wb1_forecast_spec.md (commit f54dc34)'
-DRAFT = 'private/t3_prep/dr4_prereg_draft2_1217.md, Sections 5 and 6'
+DRAFT = 'the draft registration of the test, not yet public, Sections 5 and 6'
 NSKY_CHOICES = (1000, 500, 300)   # the largest whose run fits BUDGET_S
 BUDGET_S = 3600.0
 NPILOT = 100
