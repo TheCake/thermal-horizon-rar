@@ -8,7 +8,9 @@ Environment, read ONCE at the start of the process (before any project
 module is imported) and printed by every mode:
   WB1_LIST        baseline (default) | v4: the candidate list (table LISTS
                   of calcs/dr4_wb1_model.py)
-  WB1_MATCH       server (default) | matchlocal: the match of pull A
+  WB1_MATCH       matchlocal (default) | server: the match of pull A; the
+                  server route refuses in real pulls (its devtest never
+                  passed: aborted at the anonymous 60 s limit, 2026-12-17)
   WB1_PULL_GO     1 = real pulls allowed (with every other condition)
   WB1_DEVTEST_GO  1 = the real devtest allowed (with the working-tree check)
 
@@ -32,8 +34,7 @@ Modes (repository root):
            network; origin/main is as fresh as the last fetch);
         R3 this script, its helper modules and the chosen list are regular
            files, tracked, and equal to HEAD (devtest: the same);
-        R4 A with WB1_MATCH=server: DEVTEST_FILE is a regular file naming
-           the SHA-256 of ADQL_AS and ending in a line PASS;
+        R4 A: WB1_MATCH is matchlocal;
            B1: GATE_A ends in PASS and names the list SHA-256 and the
            MANIFEST SHA-256 of the pull A directory given;
            B2: the same for GATE_A, and GATE_B1 for the B1 directory given;
@@ -48,14 +49,13 @@ minus EDR3 G lies in [-0.25, +0.35] or whose G is null, and whose identifier
 is in gaiadr4.gaia_source; exactly one candidate; six-parameter solution.
 Not used: equal identifiers between releases (DR4-T0-READING.md Section 4)
 and dr3_neighbourhood (the match-table trap).
-  server (default): upload pair, star, EDR3 source_id. The archive joins
-    gaiadr3.gaia_source, moves the position with IVO_EPOCH_PROP_POS (named
-    in the release's archive paper DR4-DPACP-209, p. 3, which points to the
-    archive's /tap-server/tap/functions page; the call form below is
-    UNTESTED until devtest), cone-matches all_source_astrometry, applies the
-    G window and the gaia_source condition, and returns no position, offset
-    or motion. Allowed only after devtest PASS (R4).
-  matchlocal (fallback): Test 3's match. EDR3 positions and proper motions
+  server (NOT USED; refused in real pulls): upload pair, star, EDR3
+    source_id; the archive joins gaiadr3.gaia_source, moves the position
+    with IVO_EPOCH_PROP_POS (DR4-DPACP-209, p. 3) and cone-matches. Its
+    devtest of 2026-12-17 was aborted at the anonymous 60 s limit in all
+    four attempts (3,000, 500, 500 and 20 rows; data/dr4_wb1_jobs.jsonl).
+  matchlocal (the route; default): Test 3's match, its pull A texts and
+    part size (ADQL_A1, ADQL_A2, 3,000 rows). EDR3 positions and proper motions
     of the candidate stars are read into memory, positions moved one
     component at a time, uploaded from memory and never written; the DR4
     positions returned are used in memory and dropped before pull A is
@@ -166,12 +166,19 @@ A1_COLS = tuple(c for c in A_COLS if c not in ('phot_g_mean_mag',
                                                 'astrometry_origin'))
 A2_COLS = ('star', 'source_id', 'phot_g_mean_mag', 'astrometry_origin')
 
-ADQL_BW = f"""SELECT u.star, a.source_id, a.pmra, a.pmdec, a.parallax,
-  s.radial_velocity, s.radial_velocity_error
+# Pulls B1 and B2 as two statements on the same upload (2026-12-17, after
+# the joined statements of the devtest were aborted at the 60 s limit):
+# ADQL_BM is Test 3's pull B text itself (calcs/dr4_t3_build.py ADQL_B, run
+# in parts of 3,000 rows in 4.8-13.2 s, data/dr4_t3_jobs.json); ADQL_BR is
+# the radial velocity of the same identifiers from gaia_source by
+# identifier, the form of Test 3's pull C (3,000 rows in 22.7-35.8 s).
+ADQL_BM = B.ADQL_B
+ADQL_BR = f"""SELECT u.star, s.source_id, s.radial_velocity, s.radial_velocity_error
 FROM TAP_UPLOAD.t3cp AS u
-JOIN {B.T_AGIS} AS a ON a.source_id = u.source_id
-LEFT OUTER JOIN {B.T_SRC} AS s ON s.source_id = a.source_id
-WHERE a.astro_pipeline = 3"""
+JOIN {B.T_SRC} AS s ON s.source_id = u.source_id"""
+ADQL_BW = ADQL_BM + '\n\n' + ADQL_BR        # both texts, for printing
+BM_COLS = tuple(B.COLS_B)
+BR_COLS = ('star', 'source_id', 'radial_velocity', 'radial_velocity_error')
 
 OPEN = [
     "S1 IVO_EPOCH_PROP_POS: argument order, units and a POINT as the first "
@@ -431,6 +438,11 @@ def run_parts(net, jobs, d, name, query, table, cols, keep_files=True):
         rec, res = run_job(net, jobs, f'{name}_part_{i:03d}', query,
                            {k: v[sl] for k, v in cols.items()}, table,
                            out_path=out, d=d)
+        if rec.get('phase') == 'ABORTED':     # once, as Test 3's first part
+            print(f"{name}: part {i} ABORTED; asked once more")
+            rec, res = run_job(net, jobs, f'{name}_part_{i:03d}_retry', query,
+                               {k: v[sl] for k, v in cols.items()}, table,
+                               out_path=out, d=d)
         if rec.get('phase') != 'COMPLETED':
             print(f"{name}: part {i} ended {rec.get('phase')}: "
                   f"{rec.get('error', '')}")
@@ -577,19 +589,47 @@ def match_server(A, up):
 
 
 def reconcile_B(t, up_star, up_sid):
-    """B rows against the upload: unknown star, a star twice, or another
-    identifier exits; stars without a row are counted"""
+    """B rows against the upload (the counterparts kept at pull A): counts
+    of rows naming a star not uploaded, stars returned twice, rows whose
+    DR4 identifier differs from pull A's, uploaded stars without a row and
+    pairs with such a star. The caller writes all of them, then exits if
+    any of the first three is not zero (bad_B)."""
     star = np.asarray(t['star'], dtype=np.int64)
     sid = np.asarray(t['source_id'], dtype=np.int64)
     pos = {int(s): i for i, s in enumerate(up_star)}
-    need(all(int(s) in pos for s in star),
-         "pull B: a row names a star that was not uploaded")
-    need(len(np.unique(star)) == len(star),
-         f"pull B: {len(star) - len(np.unique(star))} stars returned twice")
-    need(all(up_sid[pos[int(s)]] == i for s, i in zip(star, sid)),
-         "pull B: a row's identifier differs from the uploaded one")
-    return dict(uploaded=len(up_star), returned=len(star),
-                missing=len(up_star) - len(star))
+    unknown = sum(1 for s in star if int(s) not in pos)
+    twice = len(star) - len(np.unique(star))
+    differ = sum(1 for s, i in zip(star, sid)
+                 if int(s) in pos and up_sid[pos[int(s)]] != i)
+    got = set(star.tolist())
+    miss = [int(s) for s in up_star if int(s) not in got]
+    return dict(uploaded=len(up_star), returned=len(star), unknown=unknown,
+                twice=twice, differ=differ, missing=len(miss),
+                pairs_missing=len({s//2 for s in miss}))
+
+
+def bad_B(rc):
+    return bool(rc['unknown'] or rc['twice'] or rc['differ'])
+
+
+def merge_B(tm, tr):
+    """the radial velocities onto the motion rows by star (masked where
+    gaia_source returned no row or a null); columns B_COLS"""
+    from astropy.table import MaskedColumn
+    pos = {int(s): i for i, s in enumerate(np.asarray(tr['star']))}
+    st = np.asarray(tm['star'], dtype=np.int64)
+    has = np.array([int(s) in pos for s in st], dtype=bool)
+    idx = np.array([pos.get(int(s), 0) for s in st], dtype=np.int64)
+    t = tm.copy()
+    for c in ('radial_velocity', 'radial_velocity_error'):
+        col = np.ma.asarray(tr[c], dtype=np.float64)
+        if len(col):
+            v = np.asarray(col.data)[idx]
+            m = np.ma.getmaskarray(col)[idx] | ~has
+        else:
+            v, m = np.zeros(len(st)), np.ones(len(st), dtype=bool)
+        t[c] = MaskedColumn(v, mask=m)
+    return t[list(B_COLS)]
 
 
 # --------------------------------------------------------- directories
@@ -712,11 +752,10 @@ def conditions(mode, list_path=None, list_sha=None, adir=None, b1dir=None):
               and _git('cat-file', '-e', f'origin/main:{PREREG}') == 0
               and _git('diff', '--quiet', 'origin/main', '--', PREREG) == 0))
     c += tree_ok((SCRIPT,) + HELPERS + (list_path,))
-    match = ENV['WB1_MATCH'] or 'server'
-    if mode == 'A' and match == 'server':
-        ok, why = devtest_ok(DEVTEST_FILE)
-        c.append((f"R4 {DEVTEST_FILE} PASS naming the SHA-256 of ADQL_AS"
-                  + (f" ({why})" if why else ''), ok))
+    match = ENV['WB1_MATCH'] or 'matchlocal'
+    if mode == 'A':
+        c.append((f"R4 WB1_MATCH is matchlocal (the server route never passed "
+                  f"its devtest; now {match!r})", match == 'matchlocal'))
     if mode in ('B1', 'B2'):
         man, why = verify_manifest(adir) if adir else (None, 'no directory')
         c.append((f"R5 pull A directory verifies against its manifest"
@@ -916,14 +955,36 @@ def code_tests():
                 "exit", ok1 and dup and unk and oth and emp))
     t = dict(star=np.array([0, 2]), source_id=np.array([100, 102]))
     c = reconcile_B(t, np.array([0, 1, 2]), np.array([100, 101, 102]))
-    d2 = _refuses(lambda: reconcile_B(dict(star=np.array([0, 0]),
-                                           source_id=np.array([100, 100])),
-                                      np.array([0]), np.array([100])))
-    w2 = _refuses(lambda: reconcile_B(dict(star=np.array([0]),
-                                           source_id=np.array([555])),
-                                      np.array([0]), np.array([100])))
-    out.append(("pull B reconciled: a missing star counted, a star twice or "
-                "another identifier exits", c['missing'] == 1 and d2 and w2))
+    d2 = reconcile_B(dict(star=np.array([0, 0]),
+                          source_id=np.array([100, 100])),
+                     np.array([0]), np.array([100]))
+    w2 = reconcile_B(dict(star=np.array([0]), source_id=np.array([555])),
+                     np.array([0]), np.array([100]))
+    u2 = reconcile_B(dict(star=np.array([9]), source_id=np.array([100])),
+                     np.array([0]), np.array([100]))
+    out.append(("pull B reconciled against pull A's counterparts: a missing "
+                "star and its pair counted (reported); a star twice, another "
+                "DR4 identifier or a star not uploaded is counted and stops "
+                "the pull after the counts are written",
+                c['missing'] == 1 and c['pairs_missing'] == 1
+                and not bad_B(c) and d2['twice'] == 1 and bad_B(d2)
+                and w2['differ'] == 1 and bad_B(w2)
+                and u2['unknown'] == 1 and bad_B(u2)))
+    from astropy.table import Table
+    tm = Table(dict(star=[0, 1, 2], source_id=[10, 11, 12],
+                    pmra=[1.0, 2.0, 3.0], pmdec=[1.0, 2.0, 3.0],
+                    parallax=[5.0, 5.0, 5.0]))
+    tr = Table(dict(star=[2, 0], source_id=[12, 10],
+                    radial_velocity=[7.0, 8.0],
+                    radial_velocity_error=[0.5, 0.6]))
+    tb = merge_B(tm, tr)
+    mk = np.ma.getmaskarray(np.ma.asarray(tb['radial_velocity']))
+    out.append(("pull B merge: radial velocities attached by star, masked "
+                "where gaia_source returned no row; columns B_COLS",
+                list(tb.colnames) == list(B_COLS)
+                and list(mk) == [False, True, False]
+                and float(tb['radial_velocity'][0]) == 8.0
+                and float(tb['radial_velocity'][2]) == 7.0))
     v, nm, nf = null_count(np.ma.MaskedArray(
         [1.0, 1e20, 2.0, -1e20, 3.0], mask=[False, False, True, False, False]))
     out.append((f"nulls: on [1, 1e20, masked, -1e20, 3] masked {nm}, fill "
@@ -966,13 +1027,16 @@ def code_tests():
                 "kept, with its G and astrometry_origin; a statement-2 row "
                 "absent from statement 1, or repeated, exits",
                 _merge_test()))
-    cb = cols_of(ADQL_BW)
+    cm, cr = cols_of(ADQL_BM), cols_of(ADQL_BR)
     out.append(("pulls B take proper motions and parallax from "
-                "all_source_astrometry with astro_pipeline = 3 and the radial "
-                "velocity of the same rows from gaia_source; no proper motion "
-                "or parallax from gaia_source in any text",
-                cb == list(B_COLS) and 'a.pmra' in ADQL_BW
-                and 'astro_pipeline = 3' in ADQL_BW
+                "all_source_astrometry with astro_pipeline = 3 (Test 3's "
+                "pull B text, unchanged) and the radial velocity of the same "
+                "identifiers from gaia_source; no proper motion or parallax "
+                "from gaia_source in any text",
+                cm == list(BM_COLS) and cr == list(BR_COLS)
+                and set(cm) | set(cr) == set(B_COLS)
+                and ADQL_BM == B.ADQL_B and 'a.pmra' in ADQL_BM
+                and 'astro_pipeline = 3' in ADQL_BM
                 and not any(f's.{c}' in q for q in (ADQL_AS, ADQL_BW,
                                                      B.ADQL_A1, B.ADQL_A2)
                             for c in ('pmra', 'pmdec', 'parallax'))))
@@ -1012,7 +1076,7 @@ def dry(mode, tests):
         return
     name, e, path, head, s1, s2, s_kau = read_list()
     n = len(s1)
-    match = ENV['WB1_MATCH'] or 'server'
+    match = ENV['WB1_MATCH'] or 'matchlocal'
     P(f"=== DRY {mode}, list {name}: {path} ({n:,} pairs, identifier "
       f"SHA-256 {e['sha'][:16]}..., checked; file SHA-256 "
       f"{sha_file(path)[:16]}...); no network, no archive")
@@ -1021,21 +1085,25 @@ def dry(mode, tests):
       f"{', '.join(LIST_COLS)}; value columns in the header: "
       f"{header_ok(head) or 'none'}")
     if mode == 'A':
-        P(f"  match: {match}" + ("" if match == 'server' else
-          " -- a blind by procedure, not by information"))
-        P("  server-side statement (upload wb1up):")
-        _q(ADQL_AS)
-        P(f"  columns asked: statement 1 {', '.join(cols_of(ADQL_AS1))}; "
-          f"statement 2 {', '.join(cols_of(ADQL_AS2))}")
-        P(f"  upload wb1up: {2*n:,} rows x pair, star, source_id (star 2p, "
-          f"2p+1 = components 1, 2 of pair p in list order); "
-          f"{-(-2*n//NROW_AS)} jobs of {NROW_AS} rows (server-side)")
-        P("  matchlocal (fallback, a blind by procedure, not by "
-          "information): ADQL_A1 with the moved positions uploaded from "
-          "memory, then ADQL_A2 by identifier; ra and dec dropped before "
-          "pullA.vot is written:")
+        P(f"  match: {match}" + (" -- a blind by procedure, not by "
+                                  "information" if match == 'matchlocal'
+                                  else " -- REFUSED in real pulls"))
+        P("  route matchlocal (Test 3's pull A, calcs/dr4_t3_build.py "
+          "ADQL_A1 then ADQL_A2, texts imported):")
+        P(f"  statement 1 (upload t3up from memory: star, ra_t, dec_t, "
+          f"g_edr3; {2*n:,} rows; {-(-2*n//NROW)} jobs of {NROW} rows):")
         _q(B.ADQL_A1)
+        P("  statement 2 (upload t3id: the unique identifiers of the "
+          "statement-1 rows with astro_pipeline 3; jobs of "
+          f"{NROW} rows):")
         _q(B.ADQL_A2)
+        P("  the match in memory (dr4_t3_build.match, rule src); the DR4 ra "
+          "and dec of statement 1 and the uploaded positions are dropped "
+          "before anything is written; statement-1 results are never "
+          "written to disk")
+        P("  server route (kept in the code, refused in real pulls; its "
+          "devtest was aborted at the 60 s limit):")
+        _q(ADQL_AS)
         P("  written: pullA.vot, counterparts.csv (pair, star, "
           "edr3_source_id, source_id, reason), list.txt (list name and "
           "SHA-256, match), reconcile.txt (uploaded, no row, several "
@@ -1043,9 +1111,13 @@ def dry(mode, tests):
           "nulls.txt")
     else:
         sel, shared, close, wide = b_pairs(mode, s1, s2, s_kau)
-        P("  statement (upload t3cp):")
-        _q(ADQL_BW)
-        P(f"  columns asked: {', '.join(cols_of(ADQL_BW))}")
+        P(f"  two statements on the same upload t3cp (star, DR4 source_id "
+          f"of pull A's counterparts), jobs of {NROW} rows each:")
+        _q(ADQL_BM)
+        _q(ADQL_BR)
+        P(f"  columns asked: {', '.join(cols_of(ADQL_BM))}; then "
+          f"{', '.join(cols_of(ADQL_BR))}; merged by star into "
+          f"{', '.join(B_COLS)}")
         P(f"  pairs: close {int(close.sum()):,}, wide {int(wide.sum()):,}; "
           f"close pairs with a star also in a wide pair (pulled at B2 only, "
           f"from identifiers): {int(shared.sum())}; pairs of {mode}: "
@@ -1170,8 +1242,9 @@ def real(mode, tests, adir=None, b1dir=None):
     name, e, path, head, s1, s2, s_kau = read_list()
     refuse_unless(conditions(mode, path, e['sha'], adir, b1dir))
     need(all(ok for _, ok in tests), "a code test fails")
-    match = ENV['WB1_MATCH'] or 'server'
-    need(match in ('server', 'matchlocal'), f"WB1_MATCH={match!r}")
+    match = ENV['WB1_MATCH'] or 'matchlocal'
+    need(match == 'matchlocal', f"WB1_MATCH={match!r}: only matchlocal runs "
+         f"(the server route never passed its devtest)")
     d = f"data/dr4_wb1_pull_{mode}_{time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())}"
     os.makedirs(d, exist_ok=False)
     net = RealNet()
@@ -1208,15 +1281,30 @@ def real(mode, tests, adir=None, b1dir=None):
                          newline='\n') as f:
                 f.write('star,source_id\n' + ''.join(
                     f"{a},{b}\n" for a, b in zip(star, cp[star])))
-            t = run_parts(net, JOBS, d, f'wb1{mode}', ADQL_BW, 't3cp', cols)
-            need(t is not None, f"{mode}: a part did not complete")
-            t = take_cols(t, B_COLS, f'pull {mode}')
-            rc = reconcile_B(t, star, cp[star])
-            write_table(t, os.path.join(d, 'pullB.vot'))
+            tm = run_parts(net, JOBS, d, f'wb1{mode}m', ADQL_BM, 't3cp',
+                           cols)
+            need(tm is not None, f"{mode}: a part did not complete")
+            tm = take_cols(tm, BM_COLS, f'pull {mode} motions')
+            tr = run_parts(net, JOBS, d, f'wb1{mode}r', ADQL_BR, 't3cp',
+                           cols)
+            need(tr is not None, f"{mode}: a part did not complete")
+            tr = take_cols(tr, BR_COLS, f'pull {mode} radial velocities')
+            rm = reconcile_B(tm, star, cp[star])
+            rr = reconcile_B(tr, star, cp[star])
             write_text(os.path.join(d, 'reconcile.txt'),
-                       [f"{k}: {v}" for k, v in rc.items()]
+                       [f"motions {k}: {v}" for k, v in rm.items()]
+                       + [f"radial velocities {k}: {v}"
+                          for k, v in rr.items()]
                        + [f"close pairs set aside for B2 (shared star): "
                           f"{int(shared.sum())}"])
+            need(not bad_B(rm) and not bad_B(rr),
+                 f"{mode}: rows differ from the counterparts of pull A (see "
+                 f"reconcile.txt)")
+            if rm['missing']:
+                print(f"{mode}: {rm['missing']} stars of {rm['pairs_missing']}"
+                      f" pairs have no row (reconcile.txt)")
+            t = merge_B(tm, tr)
+            write_table(t, os.path.join(d, 'pullB.vot'))
             nul = []
             for c in t.colnames:
                 a = np.ma.asarray(t[c])
