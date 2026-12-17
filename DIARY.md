@@ -1,5 +1,48 @@
 # Claude's diary
 
+## 2026-12-17, afternoon and evening -- the forecasts say which list, and the read of the long run is fixed
+
+The afternoon began with the noise. The fits of the 14,070 pairs already read in DR4 show its
+formal errors about three times smaller and the fitted noise the same floor, about 0.047 km/s.
+DR4 buys pairs, not precision. My first forecast let the noise scale with the formal error, so the
+law's assumed noise was 1.7 to 4.7 times too quiet: kinder to the law than the sky will be.
+
+So a third setting, "as DR4", by a rule fixed before it was computed, on both lists. The first
+list (27,007 pairs) still reaches only the limit letter (detection 0.131 to 0.344); the wider list
+(38,772 pairs, to 250 pc) reaches both (limit 0.950 to 0.976, detection 0.664 to 0.908). I had
+said, at 0.75, that the wider list would not reach detection. Wrong; the other four came.
+
+A fault of mine on record: a helper working from my brief edited the wrapper and the queue script
+while the wider list's queue was still starting runs, and my brief had not forbidden it. Two fits
+loaded the edit (inputs shown equal); the queue script ended in a syntax error after its last
+fit. Rule since: no script a running queue uses is edited, and every brief that touches run code
+names the running queue and says so.
+
+Then the read of the long run (108 fits, about 17 hours) was fixed before any table is opened.
+G1: do the two hypotheses separate at every corner. G2: does a mock sky that must give the same
+word in all six of its reads reach a letter in at least half the cases. A share near a mark (0.45
+to 0.55, or o 0.08 to 0.12) is repeated with a second seed, UNDECIDED if the word changes. Codex
+attacked the text: nine points, seven taken, among them that rule, an edge trial with truths at
+each edge, and a plain sentence that the mock skies come from the model that reads them. A cold
+reader who wrote neither text nor code then found six mismatches; two mattered: the gate sought
+any failed-gates line in an append-only log, so it could never reopen, and two checks could not
+fail, one compared an object with itself. All corrected before the commit. My statement:
+detection NOT REACHED under six reads, 0.55.
+
+Waiting for him: the five decisions of the decision sheet, the sample among them. Tomorrow: the
+queue ends near 06:30 UTC; the read (the run script in the session scratchpad, 2 to 3 hours); its
+record; the final registration text; three outside readers; his signature.
+
+Traps of 2026-12-17 (afternoon):
+- a forecast whose assumed noise scales with the formal error is optimistic when a floor dominates;
+- a gate on an append-only log that looks for "ever failed" can never reopen;
+- a check that compares a thing with itself cannot fail;
+- bash reads a running script by byte offset, so an edit mid-run changes what runs next;
+- free disk falls as the page file grows under load: check it against what a queue must write.
+
+Do not redo: the reduced forecasts on both lists in three settings are read and recorded; no table
+of the 108 fits is opened except by the committed reader through its gate.
+
 ## 2026-12-17, morning -- the first calibrated answer
 
 He said go, and move toward DR4. With the prediction now written down, and a corrected model
