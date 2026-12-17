@@ -283,3 +283,52 @@ Under "as DR4": F1 RESOLVING on both lists 0.90. The limit letter REACHED on bot
 The detection letter NOT REACHED on the first list 0.92, NOT REACHED on the wider list 0.75.
 The share of law skies with LIKE THE LAW and T of at least 10 at least 0.80 everywhere on the
 first list 0.75.
+
+## Addition, 2026-12-17 13:22 UTC: the forecast in the full configuration of the draft registration (plan of the runs; the read is fixed later, before any table of the set is opened)
+
+Committed alone and pushed before the first run. Mock skies only; no DR4 table and no velocity of
+a candidate pair is read; moves no credence.
+
+### Why
+
+The forecasts above use a reduced configuration: two amplitude nodes, the fit scripts' coarse
+companion grid, one treatment of the correlation between the errors of the two releases, a noise
+grid from 1.2 to 6.0. The test in preparation has more, and the reduced tables cannot hold the
+truths it needs: a close-pair companion fraction of 0.35, a law at 0.8 of its predicted strength
+(standing for the unmodelled reduction when both stars carry mass), and three treatments of the
+error correlation. This set is the rehearsal of that configuration on forecast errors. It shows
+whether the code and the reader work from end to end, and what the power mark is at those corners.
+The same set is built again on the real errors after a registration and the first pull.
+
+### The runs
+
+108 fits (calcs/dr4_wb1.sh startfull, tags wb1h...): six populations, two boost tables (H0 67.4
+and 73.0), three eccentricity weights (0.10, 0.15, 0.20), three treatments of the error
+correlation (nested, 0, 1). Amplitude nodes 0, 0.8 and 1. Companion fractions 0.05 apart from 0
+to 0.50, and 0.70. Noise factors 0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, in units of the
+candidates' own forecast errors: the noise check above places the candidates at and below the
+old grid's first node, and 8.4 corresponds to about 25 on the grid of the descriptive read, whose
+errors were three times smaller. Everything else as in the reduced forecast. Checks made before
+the start: data/dr4_wb1_checks_dryh_v4.txt (11 of 11), and the comparisons that show the inputs
+of the reduced runs unchanged by the new switches.
+
+The sample is the wider candidate list (38,772 pairs). The set is started before the reduced
+forecast on that list has been read, because the graphics card would otherwise stand idle. This
+does not choose the sample: the sample is the author's to sign; the rehearsal serves the code and
+the reader on either list; the reduced forecast exists for both lists; and the tables on real
+errors are built on the signed list in any case.
+
+Cost, stated before the start: about 16 hours with twelve fits side by side (13 to 23), about 76
+GB of disk of 96 free. The estimate is scaled from a timed run of the earlier grid by the number
+of noise nodes (ten for eight); this exact grid has not been timed. The first wave is watched.
+
+### What is not fixed yet
+
+The read of these tables. Its lines, truths and noise settings are fixed in a later addition,
+committed before any table of this set is opened, after the reader has been tried on stand-ins
+(the reduced tables of both lists and, for the handling of shapes only, the single-node table of
+the earlier timed run).
+
+### My statements, before the runs
+
+All 108 end without error: 0.85. Wall-clock below 20 hours: 0.75.
