@@ -808,3 +808,34 @@ My statements of 08:01 UTC against them:
 - The line 0.15 crossed again under the steep density, 0.90: held (0.164, 0.168).
 
 Mock skies only; moves no credence; does not choose the sample.
+
+## Addition, 2026-12-18 11:45 UTC: three rules on the running trials, fixed before any of their output is opened
+
+The trials of the addition of 10:51 UTC have been running since 10:52 UTC; no output of theirs has
+been opened (the scheduler's log has been read for start lines, end lines and exit codes only). A
+last outside reading of the registration text came in meanwhile and asked for the following. All
+three make the rules stricter; none can be chosen after the output is seen.
+
+1. The rule on the second reading (part 2 of the addition of 10:51 UTC) keeps its form and gets
+   one more condition for the second reading NOT to bind, because 5 of 50 leaves a true rate of up
+   to a fifth open. Besides the two conditions stated there, the truth or truths outside the model
+   that belong to that direction ((a) for the upward letters; (b) and (c) for the limit) are
+   extended to 200 skies each, and the wrong letter must fire in at most 2 of the 200. The
+   extension is run only if the two earlier conditions hold. In every other case the second
+   reading binds.
+
+2. What binding must achieve: with the second reading binding, the wrong letter of a direction
+   fires in at most 2 of the 50 skies of each truth outside the model that belongs to that
+   direction. If it fires more often, the second reading as built is not enough and the
+   registration is not signed as it stands.
+
+3. The sign clauses of a letter (T of each clean stratum and of the fourth stratum on the letter's
+   side). Power mark 3 prints the reach of each letter in three forms: the signs read on the sky
+   itself; the signs holding in at least half of the resamples; the signs holding in at least 95
+   per cent of them. If the reach of every letter in the second form is not lower than in the
+   first by more than 0.02, the second form becomes the registered one (the signs must hold in at
+   least half of the resamples); otherwise the first form stays and the three are quoted.
+
+Stated before the output is opened: the second reading binds for the upward letters 0.75, for the
+limit 0.80; line 2 holds for the upward letters 0.60, for the limit 0.65; the stricter form of the
+sign clauses becomes the registered one 0.70. Mock skies only; moves no credence.
