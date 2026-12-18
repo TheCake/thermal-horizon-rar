@@ -1,0 +1,180 @@
+list: h
+list_sha256: 96bbd5de61f36b0e10c5771d180998d066192e8986aa34a8cb7c453f62959274
+status: OK
+class: rehearsal
+gate-A PASS: <a file outside the repository>: PASS, kind A, the candidate list, the manifest of pull A
+WB1 DECISION PROGRAM, POWER MARK 2. Machine clock 2026-12-18 11:42:37 UTC. Units H0 [674, 730] x r nested; list h; N 500; seed base 20261220. Reach WITHOUT the bootstrap (PREREG-DR4-WB1.md, Section 6). Class rehearsal.
+queue-gate PASS: data/dr4_wb1.log: after each id's last recover line an end line with exit 0, and no line of failed gates, for 36 of 36 ids
+EDR3 CORRECTED TABLES (BE, weight 0.15; stages 4QK and 4QL): the nodes "as EDR3"
+W0-c20j0bkp15 PASS: data\stage4qk.log: PASS
+I0-c20j0bkp15 PASS: data\stage4qk.log: PASS
+D0-c20j0bkp15 PASS: data\stage4qk.log: PASS
+grid-c20j0bkp15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk101p15 PASS: data\stage4qk.log: PASS
+I0-c20j0bk101p15 PASS: data\stage4qk.log: PASS
+D0-c20j0bk101p15 PASS: data\stage4qk.log: PASS
+grid-c20j0bk101p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk202p15 PASS: data\stage4ql.log: PASS
+I0-c20j0bk202p15 PASS: data\stage4ql.log: PASS
+D0-c20j0bk202p15 PASS: data\stage4ql.log: PASS
+grid-c20j0bk202p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk303p15 PASS: data\stage4ql.log: PASS
+I0-c20j0bk303p15 PASS: data\stage4ql.log: PASS
+D0-c20j0bk303p15 PASS: data\stage4ql.log: PASS
+grid-c20j0bk303p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk404p15 PASS: data\stage4ql.log: PASS
+I0-c20j0bk404p15 PASS: data\stage4ql.log: PASS
+D0-c20j0bk404p15 PASS: data\stage4ql.log: PASS
+grid-c20j0bk404p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk505p15 PASS: data\stage4ql.log: PASS
+I0-c20j0bk505p15 PASS: data\stage4ql.log: PASS
+D0-c20j0bk505p15 PASS: data\stage4ql.log: PASS
+grid-c20j0bk505p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+probs-EDR3 PASS: 6 tables, every row: probabilities finite and not negative, sums per stratum and bin within 1e-9 of 1 (largest |sum - 1| 6.66e-16)
+  amplitude 0: FF 0, KW 2, WS 0.045; Q1 FPM 3 SQ 0, Q2 FPM 1.8 SQ 1, Q3 FPM 1.8 SQ 2, Q4 FPM 6 SQ 3
+  amplitude 1: FF 0, KW 2, WS 0; Q1 FPM 2.1 SQ 0, Q2 FPM 1.2 SQ 1, Q3 FPM 1.2 SQ 2, Q4 FPM 6 SQ 3
+  amplitude 0.8: FF 0, KW 2, WS 0; Q1 FPM 2.4 SQ 0, Q2 FPM 1.2 SQ 1, Q3 FPM 1.5 SQ 2, Q4 FPM 6 SQ 3
+asDR4-rule PASS: unrounded factors of data/dr4_wb1_noise_check.txt [1.2586, 0.8861, 3.2781]; nearest node in logarithm on [np.float64(0.9), np.float64(1.2), np.float64(1.5), np.float64(1.8), np.float64(2.1), np.float64(2.4), np.float64(3.0), np.float64(4.2), np.float64(6.0), np.float64(8.4)]: (1.2, 0.9, 3.0); constants [1.2, 0.9, 3.0]
+wrapper-7ba80de PASS: calcs/dr4_wb1_run.py is the file committed at 7ba80de: git hash-object 48c54083227a2043a67fd7ea68fd5042d36b09a9; 7ba80de 48c54083227a2043a67fd7ea68fd5042d36b09a9
+fc-order PASS: companion nodes in the order of calcs/dr4_wb1_run.py (0.0, 0.1, 0.2, 0.35, 0.5, 0.7, 0.05, 0.15, 0.25, 0.3, 0.4, 0.45); here [0.0, 0.1, 0.2, 0.35, 0.5, 0.7, 0.05, 0.15, 0.25, 0.3, 0.4, 0.45]
+COMPANION SECTOR of the read: (0.1, 0) 0.0556, (0.1, 0.1) 0.0556, (0.1, 0.2) 0.0556, (0.2, 0.1) 0.0556, (0.2, 0.2) 0.0556, (0.2, 0.3) 0.0556, (0.35, 0.35) 0.0556, (0.35, 0.25) 0.0556, (0.35, 0.45) 0.0556, (0.15, 0.05) 0.0556, (0.15, 0.15) 0.0556, (0.15, 0.25) 0.0556, (0.25, 0.35) 0.0556, (0.25, 0.15) 0.0556, (0.25, 0.25) 0.0556, (0.3, 0.2) 0.0556, (0.3, 0.3) 0.0556, (0.3, 0.4) 0.0556
+TRUTHS: centre; f_c 0.1 f_w 0 w 0.1; f_c 0.1 f_w 0 w 0.2; f_c 0.1 f_w 0.2 w 0.1; f_c 0.1 f_w 0.2 w 0.2; f_c 0.35 f_w 0.25 w 0.1; f_c 0.35 f_w 0.25 w 0.2; f_c 0.35 f_w 0.45 w 0.1; f_c 0.35 f_w 0.45 w 0.2
+  setting as DR4, amplitude 0: FF 0, KW 2, WS 0.045; Q1 FPM 1.2 SQ 0, Q2 FPM 0.9 SQ 1, Q3 FPM 3 SQ 2, Q4 FPM 6 SQ 3
+  setting as DR4, amplitude 1: FF 0, KW 2, WS 0.045; Q1 FPM 1.2 SQ 0, Q2 FPM 0.9 SQ 1, Q3 FPM 3 SQ 2, Q4 FPM 6 SQ 3
+  setting as DR4, amplitude 0.8: FF 0, KW 2, WS 0.045; Q1 FPM 1.2 SQ 0, Q2 FPM 0.9 SQ 1, Q3 FPM 3 SQ 2, Q4 FPM 6 SQ 3
+
+COMPANION BOX in use: f_c 0.1, 0.2, 0.35, 0.15, 0.25, 0.3; 18 pairs (f_c, f_w), flat prior
+TRUTHS: centre; f_c 0.1 f_w 0 w 0.1; f_c 0.1 f_w 0 w 0.2; f_c 0.1 f_w 0.2 w 0.1; f_c 0.1 f_w 0.2 w 0.2; f_c 0.35 f_w 0.25 w 0.1; f_c 0.35 f_w 0.25 w 0.2; f_c 0.35 f_w 0.45 w 0.1; f_c 0.35 f_w 0.45 w 0.2
+grid-wb1h674w10rnp31 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], spreads [0.0, 0.1, 0.2, 0.3], (eta, wr) (1.05, 0.1), axis lengths (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], [0.0, 0.1, 0.2, 0.3], (1.05, 0.1), (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6)
+probs-wb1h674w10rnp31 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1h674w10rnp202 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], spreads [0.0, 0.1, 0.2, 0.3], (eta, wr) (1.05, 0.1), axis lengths (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], [0.0, 0.1, 0.2, 0.3], (1.05, 0.1), (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6)
+probs-wb1h674w10rnp202 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1h674w10rnp404 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], spreads [0.0, 0.1, 0.2, 0.3], (eta, wr) (1.05, 0.1), axis lengths (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], [0.0, 0.1, 0.2, 0.3], (1.05, 0.1), (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6)
+probs-wb1h674w10rnp404 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1h674w10rnp101 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], spreads [0.0, 0.1, 0.2, 0.3], (eta, wr) (1.05, 0.1), axis lengths (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], [0.0, 0.1, 0.2, 0.3], (1.05, 0.1), (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6)
+probs-wb1h674w10rnp101 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1h674w10rnp303 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], spreads [0.0, 0.1, 0.2, 0.3], (eta, wr) (1.05, 0.1), axis lengths (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], [0.0, 0.1, 0.2, 0.3], (1.05, 0.1), (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6)
+probs-wb1h674w10rnp303 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1h674w10rnp505 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], spreads [0.0, 0.1, 0.2, 0.3], (eta, wr) (1.05, 0.1), axis lengths (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], [0.0, 0.1, 0.2, 0.3], (1.05, 0.1), (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6)
+probs-wb1h674w10rnp505 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1h674w15rnp31 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], spreads [0.0, 0.1, 0.2, 0.3], (eta, wr) (1.05, 0.15), axis lengths (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], [0.0, 0.1, 0.2, 0.3], (1.05, 0.15), (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6)
+probs-wb1h674w15rnp31 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1h674w15rnp202 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], spreads [0.0, 0.1, 0.2, 0.3], (eta, wr) (1.05, 0.15), axis lengths (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], [0.0, 0.1, 0.2, 0.3], (1.05, 0.15), (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6)
+probs-wb1h674w15rnp202 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1h674w15rnp404 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], spreads [0.0, 0.1, 0.2, 0.3], (eta, wr) (1.05, 0.15), axis lengths (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], [0.0, 0.1, 0.2, 0.3], (1.05, 0.15), (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6)
+probs-wb1h674w15rnp404 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1h674w15rnp101 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], spreads [0.0, 0.1, 0.2, 0.3], (eta, wr) (1.05, 0.15), axis lengths (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], [0.0, 0.1, 0.2, 0.3], (1.05, 0.15), (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6)
+probs-wb1h674w15rnp101 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1h674w15rnp303 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], spreads [0.0, 0.1, 0.2, 0.3], (eta, wr) (1.05, 0.15), axis lengths (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], [0.0, 0.1, 0.2, 0.3], (1.05, 0.15), (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6)
+probs-wb1h674w15rnp303 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1h674w15rnp505 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], spreads [0.0, 0.1, 0.2, 0.3], (eta, wr) (1.05, 0.15), axis lengths (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], [0.0, 0.1, 0.2, 0.3], (1.05, 0.15), (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6)
+probs-wb1h674w15rnp505 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1h674w20rnp31 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], spreads [0.0, 0.1, 0.2, 0.3], (eta, wr) (1.05, 0.2), axis lengths (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], [0.0, 0.1, 0.2, 0.3], (1.05, 0.2), (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6)
+probs-wb1h674w20rnp31 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1h674w20rnp202 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], spreads [0.0, 0.1, 0.2, 0.3], (eta, wr) (1.05, 0.2), axis lengths (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], [0.0, 0.1, 0.2, 0.3], (1.05, 0.2), (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6)
+probs-wb1h674w20rnp202 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1h674w20rnp404 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], spreads [0.0, 0.1, 0.2, 0.3], (eta, wr) (1.05, 0.2), axis lengths (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], [0.0, 0.1, 0.2, 0.3], (1.05, 0.2), (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6)
+probs-wb1h674w20rnp404 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1h674w20rnp101 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], spreads [0.0, 0.1, 0.2, 0.3], (eta, wr) (1.05, 0.2), axis lengths (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], [0.0, 0.1, 0.2, 0.3], (1.05, 0.2), (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6)
+probs-wb1h674w20rnp101 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1h674w20rnp303 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], spreads [0.0, 0.1, 0.2, 0.3], (eta, wr) (1.05, 0.2), axis lengths (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], [0.0, 0.1, 0.2, 0.3], (1.05, 0.2), (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6)
+probs-wb1h674w20rnp303 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1h674w20rnp505 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], spreads [0.0, 0.1, 0.2, 0.3], (eta, wr) (1.05, 0.2), axis lengths (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], [0.0, 0.1, 0.2, 0.3], (1.05, 0.2), (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6)
+probs-wb1h674w20rnp505 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+  unit H0 674 r n A->B: 16500 reference skies in 1191 s
+  unit H0 674 r n B->A: 16500 reference skies in 1062 s
+grid-wb1h730w10rnp31 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], spreads [0.0, 0.1, 0.2, 0.3], (eta, wr) (1.05, 0.1), axis lengths (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], [0.0, 0.1, 0.2, 0.3], (1.05, 0.1), (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6)
+probs-wb1h730w10rnp31 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1h730w10rnp202 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], spreads [0.0, 0.1, 0.2, 0.3], (eta, wr) (1.05, 0.1), axis lengths (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], [0.0, 0.1, 0.2, 0.3], (1.05, 0.1), (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6)
+probs-wb1h730w10rnp202 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1h730w10rnp404 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], spreads [0.0, 0.1, 0.2, 0.3], (eta, wr) (1.05, 0.1), axis lengths (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], [0.0, 0.1, 0.2, 0.3], (1.05, 0.1), (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6)
+probs-wb1h730w10rnp404 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1h730w10rnp101 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], spreads [0.0, 0.1, 0.2, 0.3], (eta, wr) (1.05, 0.1), axis lengths (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], [0.0, 0.1, 0.2, 0.3], (1.05, 0.1), (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6)
+probs-wb1h730w10rnp101 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1h730w10rnp303 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], spreads [0.0, 0.1, 0.2, 0.3], (eta, wr) (1.05, 0.1), axis lengths (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], [0.0, 0.1, 0.2, 0.3], (1.05, 0.1), (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6)
+probs-wb1h730w10rnp303 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1h730w10rnp505 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], spreads [0.0, 0.1, 0.2, 0.3], (eta, wr) (1.05, 0.1), axis lengths (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], [0.0, 0.1, 0.2, 0.3], (1.05, 0.1), (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6)
+probs-wb1h730w10rnp505 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1h730w15rnp31 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], spreads [0.0, 0.1, 0.2, 0.3], (eta, wr) (1.05, 0.15), axis lengths (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], [0.0, 0.1, 0.2, 0.3], (1.05, 0.15), (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6)
+probs-wb1h730w15rnp31 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1h730w15rnp202 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], spreads [0.0, 0.1, 0.2, 0.3], (eta, wr) (1.05, 0.15), axis lengths (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], [0.0, 0.1, 0.2, 0.3], (1.05, 0.15), (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6)
+probs-wb1h730w15rnp202 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1h730w15rnp404 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], spreads [0.0, 0.1, 0.2, 0.3], (eta, wr) (1.05, 0.15), axis lengths (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], [0.0, 0.1, 0.2, 0.3], (1.05, 0.15), (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6)
+probs-wb1h730w15rnp404 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1h730w15rnp101 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], spreads [0.0, 0.1, 0.2, 0.3], (eta, wr) (1.05, 0.15), axis lengths (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], [0.0, 0.1, 0.2, 0.3], (1.05, 0.15), (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6)
+probs-wb1h730w15rnp101 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1h730w15rnp303 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], spreads [0.0, 0.1, 0.2, 0.3], (eta, wr) (1.05, 0.15), axis lengths (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], [0.0, 0.1, 0.2, 0.3], (1.05, 0.15), (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6)
+probs-wb1h730w15rnp303 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1h730w15rnp505 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], spreads [0.0, 0.1, 0.2, 0.3], (eta, wr) (1.05, 0.15), axis lengths (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], [0.0, 0.1, 0.2, 0.3], (1.05, 0.15), (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6)
+probs-wb1h730w15rnp505 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1h730w20rnp31 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], spreads [0.0, 0.1, 0.2, 0.3], (eta, wr) (1.05, 0.2), axis lengths (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], [0.0, 0.1, 0.2, 0.3], (1.05, 0.2), (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6)
+probs-wb1h730w20rnp31 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1h730w20rnp202 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], spreads [0.0, 0.1, 0.2, 0.3], (eta, wr) (1.05, 0.2), axis lengths (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], [0.0, 0.1, 0.2, 0.3], (1.05, 0.2), (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6)
+probs-wb1h730w20rnp202 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1h730w20rnp404 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], spreads [0.0, 0.1, 0.2, 0.3], (eta, wr) (1.05, 0.2), axis lengths (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], [0.0, 0.1, 0.2, 0.3], (1.05, 0.2), (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6)
+probs-wb1h730w20rnp404 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1h730w20rnp101 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], spreads [0.0, 0.1, 0.2, 0.3], (eta, wr) (1.05, 0.2), axis lengths (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], [0.0, 0.1, 0.2, 0.3], (1.05, 0.2), (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6)
+probs-wb1h730w20rnp101 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1h730w20rnp303 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], spreads [0.0, 0.1, 0.2, 0.3], (eta, wr) (1.05, 0.2), axis lengths (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], [0.0, 0.1, 0.2, 0.3], (1.05, 0.2), (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6)
+probs-wb1h730w20rnp303 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1h730w20rnp505 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], spreads [0.0, 0.1, 0.2, 0.3], (eta, wr) (1.05, 0.2), axis lengths (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], [0.0, 0.1, 0.2, 0.3], (1.05, 0.2), (3, 4, 12, 2, 10, 4, 4, 4, 4, 20, 6)
+probs-wb1h730w20rnp505 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+  unit H0 730 r n A->B: 16500 reference skies in 1079 s
+  unit H0 730 r n B->A: 16500 reference skies in 1035 s
+  L1 H0 674 r n A->B: medians H_N -39.78, H_CT +29.79 (above); t* -4.99; o 0.0080 (H_N f_c 0.35 f_w 0.45 w 0.1 0.0080 / H_CT centre 0.0000)
+  L1 H0 674 r n B->A: medians H_N -46.03, H_CT +26.04 (above); t* -10.00; o 0.0320 (H_N f_c 0.35 f_w 0.45 w 0.1 0.0320 / H_CT centre 0.0000)
+  L1 H0 730 r n A->B: medians H_N -47.80, H_CT +31.78 (above); t* -8.01; o 0.0100 (H_N f_c 0.35 f_w 0.45 w 0.1 0.0100 / H_CT centre 0.0000)
+  L1 H0 730 r n B->A: medians H_N -55.84, H_CT +30.09 (above); t* -12.87; o 0.0340 (H_N f_c 0.35 f_w 0.45 w 0.1 0.0340 / H_CT centre 0.0000)
+  L1 (as DR4): RESOLVING (largest o 0.0340)
+  mark 2 H0 674 A->B truth 0: words (same in every read) LIKE THE LAW 0.000, LIKE NEWTON 0.998, LIKE NEITHER 0.000, UNDECIDED 0.000; DETECTION 0.000; SUPPORT 0.000; LIMIT 0.938; posterior STOP (one direction) 0.010
+  mark 2 H0 674 A->B truth 1: words (same in every read) LIKE THE LAW 0.998, LIKE NEWTON 0.000, LIKE NEITHER 0.000, UNDECIDED 0.000; DETECTION 0.630; SUPPORT 0.872; LIMIT 0.000; posterior STOP (one direction) 0.006
+  mark 2 H0 674 A->B truth 0.8: words (same in every read) LIKE THE LAW 0.898, LIKE NEWTON 0.000, LIKE NEITHER 0.002, UNDECIDED 0.014; DETECTION 0.186; SUPPORT 0.518; LIMIT 0.000 [law at 0.8: beside, without the bootstrap]
+  mark 2 H0 674 B->A truth 0: words (same in every read) LIKE THE LAW 0.000, LIKE NEWTON 0.998, LIKE NEITHER 0.000, UNDECIDED 0.000; DETECTION 0.000; SUPPORT 0.000; LIMIT 0.964; posterior STOP (one direction) 0.030
+  mark 2 H0 674 B->A truth 1: words (same in every read) LIKE THE LAW 0.996, LIKE NEWTON 0.000, LIKE NEITHER 0.000, UNDECIDED 0.000; DETECTION 0.444; SUPPORT 0.736; LIMIT 0.000; posterior STOP (one direction) 0.036
+  mark 2 H0 674 B->A truth 0.8: words (same in every read) LIKE THE LAW 0.942, LIKE NEWTON 0.000, LIKE NEITHER 0.000, UNDECIDED 0.010; DETECTION 0.084; SUPPORT 0.416; LIMIT 0.000 [law at 0.8: beside, without the bootstrap]
+  mark 2 H0 730 A->B truth 0: words (same in every read) LIKE THE LAW 0.000, LIKE NEWTON 1.000, LIKE NEITHER 0.000, UNDECIDED 0.000; DETECTION 0.000; SUPPORT 0.000; LIMIT 0.952; posterior STOP (one direction) 0.008
+  mark 2 H0 730 A->B truth 1: words (same in every read) LIKE THE LAW 0.998, LIKE NEWTON 0.000, LIKE NEITHER 0.000, UNDECIDED 0.000; DETECTION 0.724; SUPPORT 0.904; LIMIT 0.000; posterior STOP (one direction) 0.002
+  mark 2 H0 730 A->B truth 0.8: words (same in every read) LIKE THE LAW 0.986, LIKE NEWTON 0.000, LIKE NEITHER 0.000, UNDECIDED 0.002; DETECTION 0.314; SUPPORT 0.718; LIMIT 0.000 [law at 0.8: beside, without the bootstrap]
+  mark 2 H0 730 B->A truth 0: words (same in every read) LIKE THE LAW 0.000, LIKE NEWTON 1.000, LIKE NEITHER 0.000, UNDECIDED 0.000; DETECTION 0.000; SUPPORT 0.000; LIMIT 0.974; posterior STOP (one direction) 0.018
+  mark 2 H0 730 B->A truth 1: words (same in every read) LIKE THE LAW 0.998, LIKE NEWTON 0.000, LIKE NEITHER 0.000, UNDECIDED 0.002; DETECTION 0.672; SUPPORT 0.886; LIMIT 0.000; posterior STOP (one direction) 0.032
+  mark 2 H0 730 B->A truth 0.8: words (same in every read) LIKE THE LAW 0.976, LIKE NEWTON 0.000, LIKE NEITHER 0.000, UNDECIDED 0.000; DETECTION 0.208; SUPPORT 0.576; LIMIT 0.000 [law at 0.8: beside, without the bootstrap]
+  reach DETECTION: NOT within reach (0.444 to 0.724; clauses outside the bootstrap)
+  reach SUPPORT: within reach (0.736 to 0.904; clauses outside the bootstrap)
+  reach LIMIT: within reach (0.938 to 0.974; clauses outside the bootstrap)
+  description, setting as EDR3 (central truths only; p values over 1 and 2 truths):
+  mark 2 as EDR3 H0 674 A->B truth 0: words (same in every read) LIKE THE LAW 0.000, LIKE NEWTON 0.914, LIKE NEITHER 0.016, UNDECIDED 0.012; DETECTION 0.000; SUPPORT 0.000; LIMIT 0.874
+  mark 2 as EDR3 H0 674 A->B truth 1: words (same in every read) LIKE THE LAW 0.982, LIKE NEWTON 0.000, LIKE NEITHER 0.000, UNDECIDED 0.000; DETECTION 0.666; SUPPORT 0.820; LIMIT 0.000
+  mark 2 as EDR3 H0 674 A->B truth 0.8: words (same in every read) LIKE THE LAW 0.790, LIKE NEWTON 0.000, LIKE NEITHER 0.010, UNDECIDED 0.004; DETECTION 0.136; SUPPORT 0.426; LIMIT 0.000 [law at 0.8: beside, without the bootstrap]
+  mark 2 as EDR3 H0 674 B->A truth 0: words (same in every read) LIKE THE LAW 0.000, LIKE NEWTON 0.912, LIKE NEITHER 0.018, UNDECIDED 0.034; DETECTION 0.000; SUPPORT 0.000; LIMIT 0.902
+  mark 2 as EDR3 H0 674 B->A truth 1: words (same in every read) LIKE THE LAW 0.984, LIKE NEWTON 0.000, LIKE NEITHER 0.004, UNDECIDED 0.000; DETECTION 0.532; SUPPORT 0.750; LIMIT 0.000
+  mark 2 as EDR3 H0 674 B->A truth 0.8: words (same in every read) LIKE THE LAW 0.792, LIKE NEWTON 0.000, LIKE NEITHER 0.010, UNDECIDED 0.010; DETECTION 0.094; SUPPORT 0.326; LIMIT 0.000 [law at 0.8: beside, without the bootstrap]
+  mark 2 as EDR3 H0 730 A->B truth 0: words (same in every read) LIKE THE LAW 0.000, LIKE NEWTON 0.902, LIKE NEITHER 0.010, UNDECIDED 0.026; DETECTION 0.000; SUPPORT 0.000; LIMIT 0.866
+  mark 2 as EDR3 H0 730 A->B truth 1: words (same in every read) LIKE THE LAW 0.980, LIKE NEWTON 0.000, LIKE NEITHER 0.008, UNDECIDED 0.000; DETECTION 0.788; SUPPORT 0.874; LIMIT 0.000
+  mark 2 as EDR3 H0 730 A->B truth 0.8: words (same in every read) LIKE THE LAW 0.950, LIKE NEWTON 0.000, LIKE NEITHER 0.000, UNDECIDED 0.002; DETECTION 0.378; SUPPORT 0.648; LIMIT 0.000 [law at 0.8: beside, without the bootstrap]
+  mark 2 as EDR3 H0 730 B->A truth 0: words (same in every read) LIKE THE LAW 0.000, LIKE NEWTON 0.928, LIKE NEITHER 0.006, UNDECIDED 0.026; DETECTION 0.000; SUPPORT 0.000; LIMIT 0.914
+  mark 2 as EDR3 H0 730 B->A truth 1: words (same in every read) LIKE THE LAW 0.984, LIKE NEWTON 0.000, LIKE NEITHER 0.006, UNDECIDED 0.000; DETECTION 0.724; SUPPORT 0.854; LIMIT 0.000
+  mark 2 as EDR3 H0 730 B->A truth 0.8: words (same in every read) LIKE THE LAW 0.950, LIKE NEWTON 0.000, LIKE NEITHER 0.000, UNDECIDED 0.000; DETECTION 0.236; SUPPORT 0.524; LIMIT 0.000 [law at 0.8: beside, without the bootstrap]
+  reach DETECTION: within reach (0.532 to 0.788; clauses outside the bootstrap) NEAR THE MARK
+  reach SUPPORT: within reach (0.750 to 0.874; clauses outside the bootstrap)
+  reach LIMIT: within reach (0.866 to 0.914; clauses outside the bootstrap)
+  description, setting pessimistic (central truths only; p values over 1 and 2 truths):
+  mark 2 pessimistic H0 674 A->B truth 0: words (same in every read) LIKE THE LAW 0.000, LIKE NEWTON 0.920, LIKE NEITHER 0.006, UNDECIDED 0.024; DETECTION 0.000; SUPPORT 0.000; LIMIT 0.732
+  mark 2 pessimistic H0 674 A->B truth 1: words (same in every read) LIKE THE LAW 0.978, LIKE NEWTON 0.000, LIKE NEITHER 0.000, UNDECIDED 0.000; DETECTION 0.594; SUPPORT 0.878; LIMIT 0.000
+  mark 2 pessimistic H0 674 A->B truth 0.8: words (same in every read) LIKE THE LAW 0.858, LIKE NEWTON 0.000, LIKE NEITHER 0.000, UNDECIDED 0.012; DETECTION 0.134; SUPPORT 0.570; LIMIT 0.000 [law at 0.8: beside, without the bootstrap]
+  mark 2 pessimistic H0 674 B->A truth 0: words (same in every read) LIKE THE LAW 0.000, LIKE NEWTON 0.934, LIKE NEITHER 0.008, UNDECIDED 0.014; DETECTION 0.000; SUPPORT 0.000; LIMIT 0.838
+  mark 2 pessimistic H0 674 B->A truth 1: words (same in every read) LIKE THE LAW 0.984, LIKE NEWTON 0.000, LIKE NEITHER 0.004, UNDECIDED 0.002; DETECTION 0.458; SUPPORT 0.790; LIMIT 0.000
+  mark 2 pessimistic H0 674 B->A truth 0.8: words (same in every read) LIKE THE LAW 0.888, LIKE NEWTON 0.000, LIKE NEITHER 0.008, UNDECIDED 0.018; DETECTION 0.100; SUPPORT 0.502; LIMIT 0.000 [law at 0.8: beside, without the bootstrap]
+  mark 2 pessimistic H0 730 A->B truth 0: words (same in every read) LIKE THE LAW 0.000, LIKE NEWTON 0.916, LIKE NEITHER 0.010, UNDECIDED 0.016; DETECTION 0.000; SUPPORT 0.000; LIMIT 0.762
+  mark 2 pessimistic H0 730 A->B truth 1: words (same in every read) LIKE THE LAW 0.964, LIKE NEWTON 0.000, LIKE NEITHER 0.010, UNDECIDED 0.002; DETECTION 0.614; SUPPORT 0.848; LIMIT 0.000
+  mark 2 pessimistic H0 730 A->B truth 0.8: words (same in every read) LIKE THE LAW 0.946, LIKE NEWTON 0.000, LIKE NEITHER 0.000, UNDECIDED 0.002; DETECTION 0.298; SUPPORT 0.694; LIMIT 0.000 [law at 0.8: beside, without the bootstrap]
+  mark 2 pessimistic H0 730 B->A truth 0: words (same in every read) LIKE THE LAW 0.000, LIKE NEWTON 0.922, LIKE NEITHER 0.014, UNDECIDED 0.018; DETECTION 0.000; SUPPORT 0.000; LIMIT 0.794
+  mark 2 pessimistic H0 730 B->A truth 1: words (same in every read) LIKE THE LAW 0.976, LIKE NEWTON 0.000, LIKE NEITHER 0.008, UNDECIDED 0.000; DETECTION 0.612; SUPPORT 0.844; LIMIT 0.000
+  mark 2 pessimistic H0 730 B->A truth 0.8: words (same in every read) LIKE THE LAW 0.948, LIKE NEWTON 0.000, LIKE NEITHER 0.000, UNDECIDED 0.008; DETECTION 0.214; SUPPORT 0.630; LIMIT 0.000 [law at 0.8: beside, without the bootstrap]
+  reach DETECTION: NOT within reach (0.458 to 0.614; clauses outside the bootstrap) NEAR THE MARK
+  reach SUPPORT: within reach (0.790 to 0.878; clauses outside the bootstrap)
+  reach LIMIT: within reach (0.732 to 0.838; clauses outside the bootstrap)
+VERDICT OF POWER MARK 2 (PREREG-DR4-WB1.md, Section 6): PASS; words {'L1': True, 'DETECTION': False, 'SUPPORT': True, 'LIMIT': True}
+checks: 102 of 102 PASS
+run time 6403 s; program SHA-256 de8852945e111d45fe956756a30f92695da95412283b6e3305f7bf90d5eaa0a2; class rehearsal
+result <a file outside the repository>; status OK; its SHA-256 in dr4_wb1_decide_rehearsal_mark2.pkl.sha256; the gate comes last
+gate to be written after this record: kind mark2, list h, list_sha256 96bbd5de61f36b0e10c5771d180998d066192e8986aa34a8cb7c453f62959274, manifest_sha256 ac31242ef1c8a4d41065f2419fa705118c9f4e77597fb661e88eeef0c59264b8, result_sha256 = the sidecar's; mark2: words {'L1': True, 'DETECTION': False, 'SUPPORT': True, 'LIMIT': True}

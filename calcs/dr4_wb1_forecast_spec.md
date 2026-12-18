@@ -893,3 +893,125 @@ Stated before the run: no wrong letter in the upper count in any of the 500 skie
 right letter lost in more than half of the skies of (i) and (j): 0.80; of (f), (g): 0.35; the
 wide-bin comparison answering LIKE NEITHER in more than a tenth of the skies of (k) to (m): 0.50;
 the first job's comparison equal at the first attempt: 0.85.
+
+## Addition, 2026-12-18 16:53 UTC: the outcome of the trials on the tables of the full configuration
+
+The trials fixed in the additions of 10:51 and 11:45 UTC ran from 10:52 to 16:46 UTC: 65 jobs, all
+with exit 0 (data/dr4_wb1_decide_fullsize_times.txt, the scheduler's end lines). Program SHA-256
+de8852945e111d45fe956756a30f92695da95412283b6e3305f7bf90d5eaa0a2 in every output. Outputs:
+data/dr4_wb1_decide_trial_rates_combine.txt (parts 1 and 2; checks 2 of 2) and, for part 3,
+data/dr4_wb1_decide_fullsize_mark2.txt (checks 102 of 102), _b1_n.txt (110 of 110), _b1_all.txt
+(254 of 254), _mark3.txt (1902 of 1902). These four were written by the program into a temporary
+directory and copied here by a script that replaces local paths by <T> or <repo>; it found none to
+replace (the program already prints such paths as "a file outside the repository"), so the copies
+are byte for byte the outputs. Mock skies only; moves no credence; does not choose the sample.
+
+### 1. Error rates (one unit, H0 67.4, r nested; each sky in one direction; no bootstrap)
+
+     truth  skies  completed  stopped (clause)            words LAW / NEWTON / NEITHER / UND.  wrong
+     N       200     164       36 (kw_stop 36)            0 / 162 / 2 / 0                      0
+     CT1     200     184       16 (kw_stop 15, ws_stop 1) 183 / 0 / 1 / 0                      0
+     CT08    200     185       15 (kw_stop 15)            181 / 0 / 2 / 2                      0
+Letters: N: DETECTION 0, SUPPORT 0, LIMIT 157; CT1: DETECTION 113, SUPPORT 159, LIMIT 0; CT08:
+DETECTION 44, SUPPORT 123, LIMIT 0. Close-bin goodness of fit, would stop: N 1 of 50 (run on 38),
+CT1 0 of 50 (run on 44), CT08 1 of 50 (run on 46). As printed: "VERDICT OF RATES (...): PASS". By
+the pass line of 10:51 UTC (the wrong word in at most 2 of 200, at least 160 of 200 not stopped):
+N 0 and 164, CT1 0 and 184, CT08 0 and 185: each truth passes. Not in the trial, as the output and
+the program state it: the bootstrap ("no bootstrap in rates"); and the trial reads each sky in one
+direction only. Its letters are therefore upper counts of the letters of the test.
+
+### 2. Skies outside what the test assumes (50 each)
+
+     truth     words LAW / NEWTON / NEITHER / UND.   letters DET / SUP / LIM   side reading binding
+     N+20      2 / 21 / 10 / 9                       0 / 0 / 14                0 / 0 / 14
+     CT1-20    44 / 0 / 2 / 0                        34 / 38 / 0               18 / 22 / 0
+     CT08-20   40 / 0 / 1 / 2                        17 / 22 / 0               16 / 21 / 0
+     N-pess    0 / 38 / 1 / 5                        0 / 0 / 33                0 / 0 / 31
+     CT1-pess  47 / 0 / 0 / 0                        27 / 45 / 0               26 / 43 / 0
+N-pess: the right letter lost on 17 of 50, a wrong letter on 0; CT1-pess: lost on 5, wrong on 0.
+The program prints for the rule on the second reading:
+- upward letters: wrong letter without it on N+20 0 of 50 (at most 5 of 50: yes); binding would
+  cost CT1 DETECTION 4, SUPPORT 6, CT08 DETECTION 2, SUPPORT 13 of 50 (largest share 0.260; more
+  than 0.05: yes) -> "the side reading is not binding (the switch upward of ruling N23: False)";
+- limit: wrong letter without it on CT1-20 0 of 50, CT08-20 0 of 50 (yes); binding would cost N
+  LIMIT 6 of 50 (largest 0.120; yes) -> "not binding (the switch limit of ruling N23: False)".
+The rule as published, applied literally. The two conditions of 10:51 UTC hold for both directions
+(0 of 50 against at most 5; costs 0.260 and 0.120 against more than 0.05). Item 1 of 11:45 UTC then
+requires, before the second reading may stay unbinding, the extension of (a) to 200 skies for the
+upward letters and of (b) and (c) to 200 skies each for the limit, with the wrong letter in at most
+2 of 200. That extension is now due for both directions. It has not been run. Until it is run and
+passes, the printed "not binding" rests on the rule of 10:51 UTC alone. Item 2 of 11:45 UTC (with
+the second reading binding, the wrong letter in at most 2 of 50 of each truth outside the model of
+that direction): upward on N+20 0 of 50; limit on CT1-20 0 and on CT08-20 0 of 50: it holds.
+
+### 3. Power marks (rehearsal class)
+
+Power mark 2 (11:42:36 to 13:29:22 UTC, 6406 s): "VERDICT OF POWER MARK 2 (...): PASS; words
+{'L1': True, 'DETECTION': False, 'SUPPORT': True, 'LIMIT': True}"; L1 RESOLVING (largest o
+0.0340); reach DETECTION NOT within reach (0.444 to 0.724), SUPPORT within reach (0.736 to 0.904),
+LIMIT within reach (0.938 to 0.974) (clauses outside the bootstrap).
+The close-pair step: "B1: PASS" for r nested (230 s) and for all units (585 s). In half A of every
+unit the clause on the low end of the companion box (0.1) fires (posterior there 0.241 to 0.341);
+the box grows to (0.0, 0.35) and the clause, read again once, does not fire. The goodness-of-fit
+STOP rule is not met in any unit. Printed beside: the posterior on the highest noise factor (the
+largest of the three values per half and unit) 0.017 to 0.190; no clause on it is printed as firing.
+Power mark 3: "L1 (after B1): RESOLVING (largest o 0.0625)". Per boost table, direction and truth
+(DETECTION 0.000 in all three forms for every law truth; LIMIT of law skies and upward letters of
+Newtonian skies 0.000): reach in the forms sky / half of the resamples / 95 of 100, with the second
+reading binding, and the share in which the posterior stop fires:
+     674 A->B  Newton  LIMIT    0.735 / 0.745 / 0.410  binding 0.715   stop 0.110
+     674 A->B  law 1   SUPPORT  0.260 / 0.220 / 0.005  binding 0.260   stop 0.340
+     674 B->A  Newton  LIMIT    0.670 / 0.675 / 0.390  binding 0.665   stop 0.075
+     674 B->A  law 1   SUPPORT  0.230 / 0.175 / 0.000  binding 0.230   stop 0.065
+     730 A->B  Newton  LIMIT    0.725 / 0.725 / 0.455  binding 0.705   stop 0.095
+     730 A->B  law 1   SUPPORT  0.250 / 0.180 / 0.005  binding 0.250   stop 0.400
+     730 B->A  Newton  LIMIT    0.690 / 0.685 / 0.440  binding 0.680   stop 0.050
+     730 B->A  law 1   SUPPORT  0.455 / 0.390 / 0.005  binding 0.455   stop 0.105
+As printed:
+  reach DETECTION: NOT within reach (0.000 to 0.000; clauses outside the bootstrap)
+  reach SUPPORT: NOT within reach (0.230 to 0.455; clauses outside the bootstrap)
+  reach LIMIT: within reach (0.670 to 0.735; clauses outside the bootstrap)
+  UPWARD LETTER IN FORCE (PREREG-DR4-WB1.md, Section 7): SUPPORT (DETECTION is not within reach)
+  ELIGIBILITY (PREREG-DR4-WB1.md, Section 6): L1 RESOLVING; LIMIT within reach; SUPPORT NOT within
+  reach; posterior STOP share at most 0.2: NO -> VERDICT STOP
+Item 3 of 11:45 UTC, applied literally: the second form is lower than the first by more than 0.02
+for SUPPORT in every case (0.040, 0.055, 0.070, 0.065); so the first form (the signs read on the
+sky itself) stays the registered one and the three forms are quoted.
+Clock of power mark 3 (scheduler): reference skies 13:44:17 to 14:33:53 UTC, reach 14:33:53 to
+16:24:24 UTC, combine 16:24:24 to 16:46:14 UTC; by the clock 3 h 01 min 57 s.
+
+### 4. What follows by the rules already public
+
+The pass line of part 1 holds for each of the three truths. At power mark 3 on these mock skies
+the conditions under which the test would run are not met: the upward letter in force (SUPPORT) is
+not within reach, and the share of mock skies in which the posterior stop fires is above 0.2 (up
+to 0.400). The marks that count are taken on the tables built on the real errors. As the rules
+stand, a test registered with them would be expected to stop at power mark 3; the registration is
+therefore not signed as it stands. What is changed is written in a later addition before anything
+further is run on these tables with changed rules.
+
+### 5. My statements against the outcome
+
+10:51 UTC:
+- Each truth of part 1 passes its line, 0.80 each: held (N, CT1, CT08); all three, 0.60: held.
+- No wrong word in any of the 600 skies, 0.55: held (0).
+- At most 10 of 200 skies stopped per truth, 0.60: failed (36, 16, 15).
+- (a) an upward letter in more than 5 of 50, 0.35: did not come (0).
+- (b) the limit in more than 5 of 50, 0.45: did not come (0); (c), 0.55: did not come (0).
+- The second reading becomes binding for the upward letters, 0.60, and for the limit, 0.65: not
+  binding by the conditions of 10:51 UTC; open under item 1 of 11:45 UTC until the extension runs.
+- (d) and (e): no wrong letter in the 100 skies, 0.85: held (0).
+- The right letter lost in more than half of (d), 0.50: failed (17 of 50); of (e), 0.60: failed
+  (5 of 50).
+- Power mark 3: the reference sets resolved, 0.85: held (largest o 0.0625); the limit within
+  reach, 0.80: held (0.670 to 0.735); the detection letter within reach in the registered form,
+  0.40: failed (0.000); the smaller upward letter within reach where detection is not, 0.75:
+  failed (0.230 to 0.455); the stopping share at most 0.20, 0.80: failed (up to 0.400); power mark
+  3 within 3.5 hours on twelve processes, 0.60: held (3 h 01 min 57 s).
+11:45 UTC:
+- The second reading binds for the upward letters, 0.75, and for the limit, 0.80: open (as above).
+- Line 2 holds for the upward letters, 0.60: held (0 of 50); for the limit, 0.65: held (0, 0).
+- The stricter form of the sign clauses becomes the registered one, 0.70: failed (SUPPORT lower by
+  0.040 to 0.070).
+
+Mock skies only; moves no credence; does not choose the sample.
