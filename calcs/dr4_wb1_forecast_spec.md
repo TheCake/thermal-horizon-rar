@@ -1061,3 +1061,67 @@ sample.
 Stated before the build: every one of the 36 fits ends with exit 0 at the first attempt: 0.75; the
 restricted comparison equal for all 36: 0.85; on the new set the share of mock skies stopped at the
 read falls to at most 0.20 in every case: 0.70.
+
+## Addition, 2026-12-18 18:49 UTC: the outcome of the second set of mock skies outside what the test assumes
+
+Run as fixed at 12:34 UTC (calcs/dr4_wb1_decide_stress.py, driver SHA-256 2e196fdf...; the decision
+program imported unchanged, SHA-256 de885294...): 28 jobs from 16:46:41 to 18:47:12 UTC, all
+with exit 0 (data/dr4_wb1_decide_stress_times.txt). The first job's comparison: "IDENTITY GATE:
+PASS", at the first attempt (one gate job, exit 0). Output data/dr4_wb1_decide_trial_stress_h.txt.
+One unit (H0 67.4, r nested), one direction per sky, 50 skies per truth. Mock skies only; moves no
+credence.
+
+Per truth: skies completed, stopped by the rule on the grid edges (by clause: kw_stop the companion
+motion scale, ws_stop the second width, w_stop the eccentricity weight), the right letter kept in
+the upper count (with the second reading) and in the lower count (after the wide-bin comparison in
+one direction and the second reading), the wrong letter in the four counts (as the trial counts it
+/ upper / after the wide-bin comparison / lower), and how often the wide-bin comparison answers
+LIKE NEITHER among the skies with a word of a hypothesis:
+     truth    done  stopped (clause)            right letter kept   wrong letter      LIKE NEITHER
+                                                upper / lower       four counts       (wide bins)
+     f         46     4 (kw_stop 4)              41 / 41            0/0/0/0           0 of 46
+     g         44     6 (kw_stop 6)              32 / 31            0/0/0/0           1 of 44
+     h         46     4 (kw_stop 4)              19 / 18            0/0/0/0           1 of 45
+     i         40    10 (ws_stop 10)             30 / 29            0/0/0/0           1 of 36
+     j         30    20 (kw_stop 3, ws_stop 18)  12 / 12            0/0/0/0           0 of 29
+     k          0    50 (kw_stop 9, w_stop 50)    0 / 0             0/0/0/0           0 of 0
+     l          0    50 (kw_stop 4, w_stop 50)    0 / 0             0/0/0/0           0 of 0
+     m          0    50 (kw_stop 3, w_stop 50)    0 / 0             0/0/0/0           0 of 0
+     n         44     6 (kw_stop 6)              39 / 38            0/0/0/0           1 of 44
+     o         42     8 (kw_stop 7, ws_stop 1)   34 / 33            0/0/0/0           1 of 42
+     N+20      42     8 (kw_stop 8)              14 / 14            0/0/0/0           1 of 23
+     CT1-20    46     4 (kw_stop 4)              22 / 22            0/0/0/0           0 of 44
+     CT08-20   43     7 (kw_stop 6, ws_stop 1)   21 / 21            0/0/0/0           0 of 40
+
+The line fixed beforehand (a wrong letter in the upper count in more than 5 of the 50 skies of any
+of the ten truths f to o), applied literally: the largest count is 0 of 50; the line is not
+crossed. The wrong letter is 0 of 50 in every count of every truth, the three earlier ones included.
+The upper count was to be taken with the second reading where it binds and as the trial counts it
+where it does not; both counts are 0, so the line does not depend on which applies.
+
+Truths (k), (l), (m): every sky was stopped by the rule on the grid edges, by the clause on the
+eccentricity weight (w_stop 50 of 50 in each), because these truths put the close bin's weight on
+an end of its grid (0.20 for (k), 0.10 for (l) and (m)). They therefore say that such a sky is
+stopped before the wide pairs are read. They say nothing about a sky whose close bin sits inside
+the grid while its wide bins differ. That case is still to be measured (close bin 0.15, wide bins
+0.10 or 0.20) and will be fixed in a later addition before it is run.
+Truths (i), (j) (every clean stratum at the top node of the noise grid): stopped by the clause on
+the second width in 10 of 50 (i) and in 18 of 50 (j; with 3 by the companion motion scale).
+
+My statements of 12:34 UTC against the outcome:
+- No wrong letter in the upper count in any of the 500 skies, 0.35: held (0); 150 of the 500
+  skies, those of (k), (l), (m), were stopped before any letter.
+- The line crossed by at least one truth, 0.25, most likely by (k), (l) or (m): did not come (0 of
+  50 in every truth); for (k), (l), (m) it cannot be judged, because no sky completed.
+- The right letter lost in more than half of the skies of (i) and (j), 0.80: failed ((i) 20 of 50
+  in the upper count; (j) 38 of 50).
+- Of (f), (g), 0.35: did not come ((f) 9, (g) 18 of 50 in the upper count).
+- The wide-bin comparison answering LIKE NEITHER in more than a tenth of the skies of (k) to (m),
+  0.50: cannot be judged; no sky completed.
+- The first job's comparison equal at the first attempt, 0.85: held.
+
+The extension of (a), (b) and (c) to 200 skies (item 1 of 11:45 UTC) has not been run. It is held,
+because the grid of the companion motion scale is being changed (the addition of 18:28 UTC), and
+the rule on the second reading is tried again on the new set of tables.
+
+Mock skies only; moves no credence; does not choose the sample.
