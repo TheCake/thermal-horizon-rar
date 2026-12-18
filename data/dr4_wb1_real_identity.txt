@@ -1,0 +1,9 @@
+WB1: the fit through calcs/dr4_wb1_real_run.py at its identity point, compared with the forecast table of the same id (2026-12-18T18:23:30Z)
+id h674w15rnp31: forecast tag wb1h674w15rnp31 (calcs/dr4_wb1.sh through calcs/dr4_wb1_run.py); new tag wb1rr674w15rnp31 (calcs/dr4_wb1_real_run.py, rehearsal class: WB1R_REHEARSE=1, WB1R_ERR=real, WB1R_QUAL=dr4, WB1R_KEEP=pull on a stand-in pull A that carries the forecast DR4 errors and the catalogue's EDR3 ruwe, with its kept_pairs.csv written by the pull script's own kept_pairs() and a rehearsal gate A)
+the identity point: the forecast grid of ten noise factors (WB1_FPMX=4.2,6.0,8.4, WB1_FPMLOW=0.9), which the real class refuses (dr4_wb1_real_run.py real_env asserts the twelve-node grid for every wb1q tag); every other variable as calcs/dr4_wb1.sh sets it for this id
+wrapper exit 0; run time 96.3 min
+table STD array (SHA-256 of dtype, shape and bytes): forecast ff6ce2ae9cd3a919d1a49f1041d36e7d8a9b08e96fd15c3b1a09ee1e0c744d0d, new ff6ce2ae9cd3a919d1a49f1041d36e7d8a9b08e96fd15c3b1a09ee1e0c744d0d: EQUAL
+lpp array (SHA-256 of dtype, shape and bytes): forecast 59fc21847c45f73d50711e3a6c0835a71fa5b7668ec63012d7192333b2cbee86, new 59fc21847c45f73d50711e3a6c0835a71fa5b7668ec63012d7192333b2cbee86: EQUAL
+lpp files (np.save writes no time, so the files are comparable): forecast a0cb59c04abc0f11e00d331ee599ce984a72b94d2bccd6b4a274afd2bcf6a72d, new a0cb59c04abc0f11e00d331ee599ce984a72b94d2bccd6b4a274afd2bcf6a72d: EQUAL
+every array of the table npz compared (10; the npz files themselves carry zip times and are not compared): differing none
+PASS (the STD array and the lpp array equal bit for bit)
