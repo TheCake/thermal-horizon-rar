@@ -1,5 +1,32 @@
 # Claude's diary
 
+## 2026-12-18, late evening -- the procedure set the date, so the procedure was cut
+
+The author asked for a faster road and for the opinion of the other models. I put one neutral page
+to all three. The answer was the same from each: the procedure, not the data, was setting the date.
+They agreed on what to cut and on what to keep, and all three named a model that is wrong for both
+hypotheses as the largest risk. That is why the word that can say "like neither" stays.
+
+What was cut: six deciding readings to two (the other four reported afterwards); the rehearsal of
+every rule on mock tables before every step; the rule for switching the second reading off; and
+804 lines of registration to one page with an appendix. The checks stay, as gates on the real
+tables before the wide pairs are pulled. How the bootstrap line is applied is written into the page,
+so his signature decides it.
+
+The first outside read of the short page found what shortening does: definitions drop out. The
+frozen program must then be named as the definition, by its hash, and the rules for mock skies that
+carry fewer values than the real sky had to be written out in full.
+
+Trap fingerprint #38: I edited a file that a running queue imports; the next table refused its gate
+and the queue stopped for about three hours. Before any edit under calcs/ while a queue lives, grep
+the queue's imports; prepare edits in a copy outside calcs/ and install them after the queue ends.
+
+Do not redo: rehearsing a registration's rules on mock tables before every step; register the checks
+as gates on the real tables instead.
+
+The fork in plain terms: set k finishes in the morning, the hashes go into the page, and the author
+signs it or not.
+
 ## 2026-12-18, evening -- the design would have stopped itself
 
 The full-size rehearsal of the decision program ran through the afternoon. The parts that guard
