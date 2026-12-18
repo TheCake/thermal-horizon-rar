@@ -56,7 +56,7 @@ and dr3_neighbourhood (the match-table trap).
     four attempts (3,000, 500, 500 and 20 rows; data/dr4_wb1_jobs.jsonl).
   matchlocal (the route; default): Test 3's match, its pull A texts and
     part size (ADQL_A1, ADQL_A2, 3,000 rows). NOT BLIND BY INFORMATION
-    (ruling A7): during the match the catalogue's EDR3 columns ra, dec,
+    (PREREG-DR4-WB1.md, Section 2): during the match the catalogue's EDR3 columns ra, dec,
     pmra, pmdec and G of both stars are in memory (the whole columns); the
     positions moved to the DR4 epoch and the EDR3 G are uploaded; the
     archive returns identifiers, DR4 positions, epoch, errors and quality
@@ -66,11 +66,11 @@ and dr3_neighbourhood (the match-table trap).
     names; it is not fetched again. A logged-in user would have a limit of
     120 minutes instead of 1 and could run the archive-side match; not used
     (no account in this program).
-  Pull A writes the manifest of ruling A6 (kept_pairs.csv); pulls B1 and
+  Pull A writes the manifest of PREREG-DR4-WB1.md, Section 2 (kept_pairs.csv); pulls B1 and
   B2 upload its pairs of their bins and must return every one complete
   (both stars, the manifest's DR4 identifiers, motions not missing), else
   they exit with a failure; a second attempt is allowed once (R6, counted
-  from the job record). B2 also needs GATE_MARK3 (ruling A2).
+  from the job record). B2 also needs GATE_MARK3 (PREREG-DR4-WB1.md, Section 9).
 
 Acceleration solutions: gaia_source holds no proper motion for sources whose
 adopted solution is not AGIS; every DR4 proper motion and parallax comes
@@ -115,10 +115,10 @@ JOBS = 'data/dr4_wb1_jobs.jsonl'
 DRY_OUT = 'data/dr4_wb1_pull_dry.txt'
 GATE_A = 'data/dr4_wb1_gate_A.txt'
 GATE_B1 = 'data/dr4_wb1_gate_B1.txt'
-GATE_MARK3 = 'data/dr4_wb1_gate_mark3.txt'  # after power mark 3 (ruling A2)
-KEPT = 'kept_pairs.csv'                     # the manifest of ruling A6
+GATE_MARK3 = 'data/dr4_wb1_gate_mark3.txt'  # after power mark 3 (PREREG-DR4-WB1.md, Section 9)
+KEPT = 'kept_pairs.csv'                     # the manifest of PREREG-DR4-WB1.md, Section 2
 MAX_B_ATTEMPTS = 2                          # a failed B pull: repeated once
-GATE_MARK2 = 'data/dr4_wb1_gate_mark2.txt'  # after power mark 2 (ruling J2)
+GATE_MARK2 = 'data/dr4_wb1_gate_mark2.txt'  # after power mark 2 (PREREG-DR4-WB1.md, Section 9)
 GATE_KIND = {GATE_A: 'A', GATE_MARK2: 'mark2', GATE_B1: 'B1',
              GATE_MARK3: 'mark3'}                       # their first lines
 DEVTEST_FILE = 'data/dr4_wb1_devtest.txt'
@@ -827,7 +827,7 @@ def prior_attempts(mode, jobs=JOBS):
 
 
 def kept_pairs(t, cp, up, s_kau):
-    """ruling A6: a pair is kept when both stars have a single counterpart
+    """PREREG-DR4-WB1.md, Section 2: a pair is kept when both stars have a single counterpart
     by the rule of Test 3 (cp >= 0) and ruwe, pmra_error and pmdec_error
     of both counterparts are not missing (null or the 1e20 fill). Returns
     the rows of the manifest and the stratum edges: the 25th, 50th, 75th
@@ -1195,7 +1195,7 @@ def code_tests():
                 and not any(f's.{c}' in q for q in (ADQL_AS, ADQL_BW,
                                                      B.ADQL_A1, B.ADQL_A2)
                             for c in ('pmra', 'pmdec', 'parallax'))))
-    # ruling A6: the kept-pair manifest and the completeness of pulls B
+    # PREREG-DR4-WB1.md, Section 2: the kept-pair manifest and the completeness of pulls B
     from astropy.table import Table as _T
     up4 = ids_upload(np.array([11, 21, 31, 41], np.int64),
                      np.array([12, 22, 32, 42], np.int64))
@@ -1211,7 +1211,7 @@ def code_tests():
            dict(no_single_counterpart=1, missing_ruwe_or_error=1)
            and [r[3] for r in rows] == [101, 103] and rows[0][5] == 0
            and rows[1][5] == 1 and [r[7] for r in rows] == [3, 0])
-    out.append(("ruling A6 manifest: a pair is kept only with a single "
+    out.append(("manifest (PREREG-DR4-WB1.md, Section 2): a pair is kept only with a single "
                 "counterpart for both stars and ruwe and proper-motion "
                 "errors not missing (a 1e20 fill counts as missing); "
                 "identifiers, bin and stratum written", ok6))
@@ -1289,7 +1289,7 @@ def dry(mode, tests):
           f"{NROW} rows):")
         _q(B.ADQL_A2)
         P("  the match in memory (dr4_t3_build.match, rule src). NOT BLIND "
-          "BY INFORMATION (ruling A7): in memory during the match are the "
+          "BY INFORMATION (PREREG-DR4-WB1.md, Section 2): in memory during the match are the "
           "catalogue's EDR3 columns ra, dec, pmra, pmdec and G of both stars "
           "(the whole columns); uploaded are the positions moved to the DR4 "
           "epoch and the EDR3 G; the archive returns identifiers, DR4 "
@@ -1299,7 +1299,7 @@ def dry(mode, tests):
           "printed but counts. The archive keeps an anonymous job's result "
           "for 24 hours at the job address the record names; it is not "
           "fetched again.")
-        P(f"  written also: {KEPT}, the manifest of ruling A6 (pair, EDR3 "
+        P(f"  written also: {KEPT}, the manifest of PREREG-DR4-WB1.md, Section 2 (pair, EDR3 "
           f"and DR4 identifiers of both stars, separation bin, larger DR4 "
           f"ruwe, stratum; the stratum edges in its first line): kept = "
           f"both stars with a single counterpart and ruwe and proper-motion "
@@ -1326,13 +1326,13 @@ def dry(mode, tests):
           f"from identifiers): {int(shared.sum())}; pairs of {mode}: "
           f"{int(sel.sum()):,}; upload at most {2*int(sel.sum()):,} rows "
           f"(both stars matched), at most {-(-2*int(sel.sum())//NROW)} jobs")
-        P(f"  uploaded: the kept pairs of {KEPT} (ruling A6) in the bins of "
+        P(f"  uploaded: the kept pairs of {KEPT} (PREREG-DR4-WB1.md, Section 2) in the bins of "
           f"{mode}; every one must come back with both stars, the "
           f"manifest's DR4 identifiers and pmra, pmdec not missing (null or "
           f"1e20), else the counts are written and the pull exits with a "
           f"failure; at most {MAX_B_ATTEMPTS} attempts, counted from the "
           f"job record (R6)"
-          + (f"; needs also {GATE_MARK3} (ruling A2)" if mode == 'B2'
+          + (f"; needs also {GATE_MARK3} (PREREG-DR4-WB1.md, Section 9)" if mode == 'B2'
              else ''))
         P("  written: t3cp.csv, pullB.vot, reconcile.txt (attempt number, "
           "uploaded, returned, unknown, twice, other identifier, missing "
@@ -1392,14 +1392,14 @@ def finish_A(d, t, cp, reason, cnt, up, s_kau=None):
         rows, edges, lostk = kept_pairs(t, cp, up, s_kau)
         with io.open(os.path.join(d, KEPT), 'x', encoding='utf-8',
                      newline='\n') as f:
-            f.write(f"# ruling A6 manifest: kept pairs; stratum edges (larger "
+            f.write(f"# manifest (PREREG-DR4-WB1.md, Section 2): kept pairs; stratum edges (larger "
                     f"DR4 ruwe, 25/50/75th percentiles, linear) "
                     f"{', '.join(repr(float(x)) for x in edges)}\n")
             f.write(KEPT_HEAD + '\n')
             for r in rows:
                 f.write(f"{r[0]},{r[1]},{r[2]},{r[3]},{r[4]},{r[5]},"
                         f"{r[6]!r},{r[7]}\n")
-        lines.append(f"kept pairs (ruling A6): {len(rows)}; lost "
+        lines.append(f"kept pairs (PREREG-DR4-WB1.md, Section 2): {len(rows)}; lost "
                      f"{lostk}; per bin "
                      + ', '.join(f"{a:g}-{b:g} "
                                  f"{sum(1 for r in rows if r[5] == k)}"
@@ -1548,7 +1548,7 @@ def real(mode, tests, adir=None, b1dir=None):
                  and not mm[0],
                  f"{mode}: not every kept pair came back with both stars, "
                  f"the manifest's identifiers and motions (reconcile.txt); "
-                 f"ruling A6: repeated once, then STOP")
+                 f"PREREG-DR4-WB1.md, Section 2: repeated once, then STOP")
             t = merge_B(tm, tr)
             write_table(t, os.path.join(d, 'pullB.vot'))
             nul = []
