@@ -87,3 +87,5 @@ data/stage9i_lpp_t3wb1*.npy
 data/dr4_wb1_console_*.txt
 data/dr4_wb1_real_console_*
 data/stage9i_tables_t3wb1*.npz
+data/dr4_wb1_*.part
+data/dr4_wb1_*.part.*

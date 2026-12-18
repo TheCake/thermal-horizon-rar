@@ -1,0 +1,105 @@
+WB1 TEST 4 -- SELF-TEST ON MOCK SKIES (third version) -- 2026-12-18 08:29
+program_sha256 d954e76ea673517a409a068b6d4e3d0d9f36f8a75b83d860fb420140b10df9a3; marg_q executed from calcs/dr4_wb1_power_full.py (function text SHA-256, first 16 hex, fb64036d2b833a2b)
+STAND-IN TABLES: the first candidate list (wb1f*, H0 67.4 and 73.0, r nested only, weights 0.10/0.15/0.20, populations 31 ... 505). Options here: 2 units x 2 halves = 4 (the read: 12).
+STAND-IN COUNTS PER STRATUM AND BIN (checked, G9): the npz D2 histograms of the wb1f runs, built by calcs/stage9i_finealpha.py under calcs/dr4_wb1_run.py with WB1_SAMPLE=cand from data/edr3_binaries.fits.gz (EDR3 columns) wrapped by dr4_wb1_model.Blind (proper motions 0, radial velocities NaN), rows of data/dr4_t3b_sample_candidates.csv, separation from EDR3 sep_AU, strata from the EDR3 pair-maximum ruwe quartiles; every pair in the stand-in cell (v~ 1.0, 45 deg). No DR4 column enters.
+LINES OF PREREG-DR4-WB1.md, SECTION 11: the first (contradicting under the law's central truth above 0.10 for either boost table: Test 4 does not enter SUPPORT's cell); the second (with the log-linear expectation, contradicting under the law's central truth above 0.15 under any of the three mock densities for either boost table: Test 4 moves no cell in this test, a DETECTION takes the cell of a silent Test 4, +6, and Test 4 is reported beside only).
+G9 stand-in provenance: PASS -- 36 npz files: all pairs in the stand-in cell True; run texts name cand, blinded, stand-in True
+cut cells and positions (u in units of the cell's ln width): band cell 14 [0.9320, 1.0000], cell 15 [0.0000, 0.5155]; overshoot cell 15 [0.5155, 1.0000], cell 16 [0.0000, 0.4820]
+G14 log-linear share: PASS -- on a log-linear density (slope -1.3 per cell): rule llin 0.0000000020, exact 0.0000000020, flat ln v 0.0000000019; at slope 0 the share of [0.2, 0.7] is 0.500000000000
+G3 Poisson tails (log-space sums vs scipy, mu up to 3000): PASS -- largest relative difference 1.23e-12 over 135 (k, mu) pairs, 270 comparisons (both tails); P(N >= 1 | 1000) = 1.000000
+G7 queue-log gate code (q ids, synthetic log): PASS -- complete -> open; one end missing -> ['q674w10rnp31']; failed gates -> ['q730w20r1p505']
+G7b recover rule of the queue log: PASS -- RECOVER here '^\\S+ recover {} tag ', in calcs/dr4_wb1_real_queue.py '^\\S+ recover {} tag '; a: end 1, recover, end 0 -> refused []; b: end 0, recover, nothing -> refused ['q674w10rnp31']; c: end 0, recover, end 1 -> refused ['q674w10rnp31']; d: GATES FAILED, recover, end 0 -> refused ['q674w10rnp31']; e: a recover line of another id after this id's end 0 -> refused []; e2: the other id recovered and not rebuilt -> refused ['q674w10rnp101']; f: recover lines of other forms -> refused []
+pairs per stratum and bin (stand-in counts): Q1 [4386, 1496, 722, 148]; Q2 [4775, 1275, 607, 95]; Q3 [5294, 969, 401, 87]; Q4 [5492, 903, 322, 35]; at s >= 6 kAU: 2417
+truths: central (f_c 0.20, f_w 0.20, weight 0.15), amplitude 0 and 1, each boost table, drawn from half A; per sky FF, KW, WS and per stratum FPM (six lowest nodes) and SQ at random
+mock speed densities in the band region: lnv: flat in ln v within each cell; steep: falling as exp(-4 x) in ln v, x from 0 at the lower to 1 at the upper cell edge; pchip: smooth: the cumulative over ln v interpolated through the cell edges by a monotone cubic (PCHIP) of the truth's own cell probabilities (neither flat nor log-linear)
+G4b per-pair values recompute their cells [Newton H674]: PASS -- 250 skies x 3 densities: pairs_check empty, counts_of histogram = the drawn cells
+G4b per-pair values recompute their cells [law H674]: PASS -- 250 skies x 3 densities: pairs_check empty, counts_of histogram = the drawn cells
+G4b per-pair values recompute their cells [Newton H730]: PASS -- 250 skies x 3 densities: pairs_check empty, counts_of histogram = the drawn cells
+G4b per-pair values recompute their cells [law H730]: PASS -- 250 skies x 3 densities: pairs_check empty, counts_of histogram = the drawn cells
+
+SHARE RULE ERROR at each sky's own truth node: mean band count from exact values / mean expectation by rule (z = mean difference / its standard error)
+G1 exact-value count = flat-share expectation on a flat density [Newton central truth, boost table H674]: PASS -- z +1.42
+  Newton central truth, boost table H674, density lnv: rule llin 13.864 / 14.811 = 0.9360 (z -3.86); rule lnv 13.864 / 13.523 = 1.0252 (z +1.42)
+  Newton central truth, boost table H674, density steep: rule llin 18.940 / 14.811 = 1.2788 (z +11.82); rule lnv 18.940 / 13.523 = 1.4006 (z +14.20)
+  Newton central truth, boost table H674, density pchip: rule llin 14.540 / 14.811 = 0.9817 (z -0.99); rule lnv 14.540 / 13.523 = 1.0752 (z +3.70)
+G1 exact-value count = flat-share expectation on a flat density [law central truth, boost table H674]: PASS -- z -0.87
+  law central truth, boost table H674, density lnv: rule llin 16.032 / 17.881 = 0.8966 (z -6.70); rule lnv 16.032 / 16.267 = 0.9856 (z -0.87)
+  law central truth, boost table H674, density steep: rule llin 22.456 / 17.881 = 1.2559 (z +11.82); rule lnv 22.456 / 16.267 = 1.3805 (z +14.88)
+  law central truth, boost table H674, density pchip: rule llin 17.272 / 17.881 = 0.9659 (z -2.30); rule lnv 17.272 / 16.267 = 1.0618 (z +3.72)
+G1 exact-value count = flat-share expectation on a flat density [Newton central truth, boost table H730]: PASS -- z -0.58
+  Newton central truth, boost table H730, density lnv: rule llin 13.868 / 15.327 = 0.9048 (z -5.85); rule lnv 13.868 / 14.010 = 0.9899 (z -0.58)
+  Newton central truth, boost table H730, density steep: rule llin 19.464 / 15.327 = 1.2699 (z +11.24); rule lnv 19.464 / 14.010 = 1.3893 (z +13.67)
+  Newton central truth, boost table H730, density pchip: rule llin 15.124 / 15.327 = 0.9867 (z -0.69); rule lnv 15.124 / 14.010 = 1.0795 (z +3.75)
+G1 exact-value count = flat-share expectation on a flat density [law central truth, boost table H730]: PASS -- z -1.52
+  law central truth, boost table H730, density lnv: rule llin 14.832 / 16.730 = 0.8866 (z -8.21); rule lnv 14.832 / 15.175 = 0.9774 (z -1.52)
+  law central truth, boost table H730, density steep: rule llin 20.560 / 16.730 = 1.2289 (z +10.86); rule lnv 20.560 / 15.175 = 1.3549 (z +14.31)
+  law central truth, boost table H730, density pchip: rule llin 15.964 / 16.730 = 0.9542 (z -2.96); rule lnv 15.964 / 15.175 = 1.0520 (z +3.07)
+expectations of 1000 mock skies under 4 unit-halves: 299 s; tables_sha256 d16f18087f63eb65aa0ff56974ecebb333ad5ea086c9e0ef0107689b911234e6 (72 files)
+G8 posterior uses the reader's marg_q (close bin): PASS -- largest |marg_q - own log-sum| 0.00e+00 over 960 blocks
+G5 probabilities sum to 1: PASS -- largest |sum - 1| 4.44e-16
+
+RATES over 250 mock skies per truth: supporting / silent / contradicting; THE TEST = the close-pair posterior with the log-linear shares; beside: the old flat ln v share
+  truth Newton central truth, boost table H674:
+    density lnv    THE TEST (log-linear)   : 0.032 / 0.720 / 0.248   mean n 13.86
+    density lnv    beside (old flat ln v)  : 0.040 / 0.776 / 0.184   mean n 13.86
+    density steep  THE TEST (log-linear)   : 0.076 / 0.644 / 0.280   mean n 18.94
+    density steep  beside (old flat ln v)  : 0.112 / 0.584 / 0.304   mean n 18.94
+    density pchip  THE TEST (log-linear)   : 0.036 / 0.752 / 0.212   mean n 14.54
+    density pchip  beside (old flat ln v)  : 0.044 / 0.768 / 0.188   mean n 14.54
+    density lnv    beside: close-pair posterior, flat v shares           : 0.044 / 0.776 / 0.180
+    density lnv    beside: old: posterior on all bins incl. the wide pairs: 0.020 / 0.932 / 0.048
+    density lnv    beside: old: joint best node on all bins              : 0.008 / 0.940 / 0.052
+    mean over skies of the mean expectation over options (log-linear): mu_0 14.17  mu_1 16.67
+  truth law central truth, boost table H674:
+    density lnv    THE TEST (log-linear)   : 0.064 / 0.768 / 0.168   mean n 16.03
+    density lnv    beside (old flat ln v)  : 0.084 / 0.764 / 0.152   mean n 16.03
+    density steep  THE TEST (log-linear)   : 0.120 / 0.532 / 0.348   mean n 22.46
+    density steep  beside (old flat ln v)  : 0.116 / 0.484 / 0.400   mean n 22.46
+    density pchip  THE TEST (log-linear)   : 0.064 / 0.788 / 0.148   mean n 17.27
+    density pchip  beside (old flat ln v)  : 0.088 / 0.748 / 0.164   mean n 17.27
+    density lnv    beside: close-pair posterior, flat v shares           : 0.088 / 0.760 / 0.152
+    density lnv    beside: old: posterior on all bins incl. the wide pairs: 0.016 / 0.932 / 0.052
+    density lnv    beside: old: joint best node on all bins              : 0.008 / 0.936 / 0.056
+    mean over skies of the mean expectation over options (log-linear): mu_0 15.05  mu_1 17.39
+  truth Newton central truth, boost table H730:
+    density lnv    THE TEST (log-linear)   : 0.020 / 0.748 / 0.232   mean n 13.87
+    density lnv    beside (old flat ln v)  : 0.016 / 0.788 / 0.196   mean n 13.87
+    density steep  THE TEST (log-linear)   : 0.096 / 0.604 / 0.300   mean n 19.46
+    density steep  beside (old flat ln v)  : 0.108 / 0.584 / 0.308   mean n 19.46
+    density pchip  THE TEST (log-linear)   : 0.052 / 0.724 / 0.224   mean n 15.12
+    density pchip  beside (old flat ln v)  : 0.048 / 0.728 / 0.224   mean n 15.12
+    density lnv    beside: close-pair posterior, flat v shares           : 0.020 / 0.776 / 0.204
+    density lnv    beside: old: posterior on all bins incl. the wide pairs: 0.020 / 0.928 / 0.052
+    density lnv    beside: old: joint best node on all bins              : 0.008 / 0.928 / 0.064
+    mean over skies of the mean expectation over options (log-linear): mu_0 14.58  mu_1 16.93
+  truth law central truth, boost table H730:
+    density lnv    THE TEST (log-linear)   : 0.080 / 0.800 / 0.120   mean n 14.83
+    density lnv    beside (old flat ln v)  : 0.116 / 0.776 / 0.108   mean n 14.83
+    density steep  THE TEST (log-linear)   : 0.188 / 0.548 / 0.264   mean n 20.56
+    density steep  beside (old flat ln v)  : 0.212 / 0.428 / 0.360   mean n 20.56
+    density pchip  THE TEST (log-linear)   : 0.136 / 0.752 / 0.112   mean n 15.96
+    density pchip  beside (old flat ln v)  : 0.148 / 0.724 / 0.128   mean n 15.96
+    density lnv    beside: close-pair posterior, flat v shares           : 0.112 / 0.760 / 0.128
+    density lnv    beside: old: posterior on all bins incl. the wide pairs: 0.012 / 0.948 / 0.040
+    density lnv    beside: old: joint best node on all bins              : 0.000 / 0.960 / 0.040
+    mean over skies of the mean expectation over options (log-linear): mu_0 13.81  mu_1 16.23
+  binomial standard error of a share near 0.10 / 0.15: 0.019 / 0.023
+SECOND LINE (PREREG-DR4-WB1.md, Section 11): contradicting under the law's central truth with the log-linear expectation: H674 lnv 0.168, H674 pchip 0.148, H674 steep 0.348, H730 lnv 0.120, H730 pchip 0.112, H730 steep 0.264 against 0.15 -> CROSSED: Test 4 moves no cell in this test (a DETECTION takes the cell of a silent Test 4, +6); Test 4 is reported beside only
+FIRST LINE (PREREG-DR4-WB1.md, Section 11; flat mock density): H674 0.168, H730 0.120 against 0.10 -> EXCEEDED
+largest share supporting under the Newtonian truths (log-linear, any density): 0.096
+
+END TO END (read_main of class rehearsal, the read's own code path, on stand-in data sides and rehearsal gates in this run's temporary directory; list f tables)
+  case 0: Newton central truth, boost table H674, density pchip, share in EDR3 0.00: n_band 13 n_band_new 13; file "outcome: silent", batch route SIL; exit 0
+  case 1: law central truth, boost table H674, density steep, share in EDR3 0.00: n_band 21 n_band_new 21; file "outcome: contradicting", batch route CON; exit 0
+  case 2: law central truth, boost table H730, density lnv, share in EDR3 0.00: n_band 35 n_band_new 35; file "outcome: contradicting", batch route CON; exit 0
+  case 3: law central truth, boost table H674, density pchip, share in EDR3 0.10: n_band 35 n_band_new 30; file "outcome: contradicting", batch route CON; exit 0
+  case 4: Newton central truth, boost table H674, density lnv, share in EDR3 0.00, one pair at s = 50.0 kAU: n_band 6 n_band_new 6; file "outcome: contradicting", batch route CON; exit 0
+G11 result-file form: PASS -- attempt file written; one outcome line, no bare word elsewhere, one option line per unit-half; the note of Section 11, class, list, candidate_list, list_sha256, test4_csv_sha256 equal to the hash of the file read, data_npz_sha256, gate hashes, tables_sha256, program_sha256, counts present; exit 0
+G12 file route = batch route (a sky with 10 per cent in EDR3; a pair at exactly 50.0 kAU accepted): PASS -- the outcome of read_main equals the in-memory word on the same exact values
+G10 lock: classes, letters, real names, attempt after the lock, meta, gates per manifest, marker: PASS -- real, no GO: exit 3 (WB1_T4_READ is not GO); real, letter f: exit 3 (list 'f': class real accepts ('q',) only); real, letter h: exit 3 (list 'h': class real accepts ('q',) only); real, letter q, rehearsal-class inputs at stand-in paths: exit 3 (a real read takes the real names only); rehearsal, letter q: exit 3 (list 'q': class rehearsal accepts ('f', 'h') only); rehearsal writing the real result name: exit 3 (a rehearsal touches a real name); rehearsal reading the real gate paths: exit 3 (a rehearsal touches a real name); rehearsal output without the word rehearsal: exit 3 (rehearsal outputs must carry the word rehearsal in their names); attempt file exists: exit 3 (<outside the repository>/L8_dr4_wb1_test4_rehearsal_attempt_f.txt exis); result exists: exit 3 (<outside the repository>/L9_dr4_wb1_test4_rehearsal_read_f.txt exists:); meta of class real: exit 3 (<outside the repository>/m_real_status.txt: not status DONE of class r); meta list q: exit 3 (meta list 'q', this read takes 'f'); meta without the marker: exit 3 (rehearsal marker in the meta does not fit the class); meta without candidate_list: exit 3 (meta keys missing or empty: ['candidate_list']); meta hash not 64 hex: exit 3 (meta hashes not 64 hex digits: ['manifest_A']); gates without the marker: exit 3 (gate A: rehearsal marker absent); gates of letter q: exit 3 (gate A: no line list: f); manifests swapped (A names B1's): exit 3 (gate A: <outside the repository>/gate_sw_A.txt: does not name the mani); rehearsal, letter g (no g tables): exit 3 (list 'g': class rehearsal accepts ('f', 'h') only); gate mark2 absent from the set: exit 3 (gates ['A', 'B1', 'mark3'], needed ['A', 'B1', 'mark2', 'mark3']); meta names another mark2 gate hash: exit 3 (gate mark2: its SHA-256 differs from the data meta's gate_mark2_sha256); status FAILED: exit 3 (<outside the repository>/s_fail_status.txt: not status DONE of class r); status names another npz: exit 3 (<outside the repository>/s_npz_status.txt: not status DONE of class re); all conditions met (rehearsal): exit 0 (-)
+G13 every failed check and every error writes the FAILED record with test4_csv_sha256 and exits 2; newlines stripped: PASS -- sbin -1: exit 2 ['outcome: NONE (FAILED (attempted): check failed: pairs-cells)']; s_kau outside its bin: exit 2 ['outcome: NONE (FAILED (attempted): check failed: pairs-cells)']; s_kau 50.5 kAU in bin 20-50: exit 2 ['outcome: NONE (FAILED (attempted): check failed: pairs-cells)']; NaN vt in cell 19: exit 2 ['outcome: NONE (FAILED (attempted): check failed: pairs-cells)']; a non-integer cell: exit 2 ['outcome: NONE (FAILED (attempted): check failed: pairs-parse)']; one row of class real: exit 2 ['outcome: NONE (FAILED (attempted): check failed: pairs-class)']; meta hash of another file: exit 2 ['outcome: NONE (FAILED (attempted): check failed: test4-csv-sha256)']; npz counts differ from the file: exit 2 ['outcome: NONE (FAILED (attempted): check failed: counts-manifest)']; one pair dropped everywhere (tables' stored counts differ): exit 2 ['outcome: NONE (FAILED (attempted): check failed: counts-tables-stored)']; marg_q replaced (G8): exit 2 ['outcome: NONE (FAILED (attempted): check failed: G8-marg_q)']; tables not normalized (probs): exit 2 ['outcome: NONE (FAILED (attempted): check failed: probs)']; tables carry other counts: exit 2 ['outcome: NONE (FAILED (attempted): check failed: counts-tables)']; an exception in the expectation (its message holding a newline): exit 2 ['outcome: NONE (FAILED (attempted): error: MemoryError)']
+G15 interruption, publish failures, incomplete attempt records and resume: PASS -- uninterrupted: resumes 0, one outcome line: True; interrupted read raises: True; after the kill: attempt file, no result: True; second call without the flag refused (<outside the repository>/int_dr4_wb1_tes): True; with --resume: complete, equal to the uninterrupted result, resumes 1: True; a further --resume after the complete result refused: True; --resume without an attempt file refused: True; --resume after the per-pair file changed refused (--resume: ['data_npz_sha256', 'status_sha256', 'te): True; interrupt during the publish raises: True; after it: attempt file, no result: True; resumed after it: equal to the uninterrupted result: True; a rename failing once: published on the retry, one outcome line, equal: True; a rename always failing: exit 4, no result, no FAILED record, no temporary file (the result could not be published (renam): True; resumed after it: equal to the uninterrupted result: True; attempt record empty: refused without the flag; with it no read, the record copied aside, one FAILED outcome line: True; attempt record trunc: refused without the flag; with it no read, the record copied aside, one FAILED outcome line: True; attempt record noend: refused without the flag; with it no read, the record copied aside, one FAILED outcome line: True; attempt record dupkey: refused without the flag; with it no read, the record copied aside, one FAILED outcome line: True; a kill between the copy and the publish: attempt file kept, no result; a plain read refused; --resume ends in the FAILED record: True; copies of a damaged record without an attempt file: a plain read refused: True; an incomplete attempt record with a result present refused: True; an incomplete record whose present field differs refused, nothing written: True; two resumes: complete, resumes 2: True; a result published by another process first: exit 5, its file untouched (a result was already published by anothe): True; a line appended to the queue log after the attempt: resume runs (): True; an exception inside the lock: exit 3, nothing written (error in the lock: ValueError: This file cont): True
+G6 word logic: PASS -- supporting, silent, contradicting, silent
+temporary directory of this run removed: True
+
+CHECKS: 21 PASS, 0 FAIL. Processor time 425 s, wall 413 s.
