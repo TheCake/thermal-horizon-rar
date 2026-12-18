@@ -1015,3 +1015,49 @@ further is run on these tables with changed rules.
   0.040 to 0.070).
 
 Mock skies only; moves no credence; does not choose the sample.
+
+## Addition, 2026-12-18 18:28 UTC: what is changed after the trials, and a new set of tables (plan of the runs; what is read from them is fixed later, before any table of the set is opened)
+
+The addition of 16:53 UTC ends with the sentence that the registration is not signed as it stands.
+From the stored results of those trials, with no new run (the mock real skies of power mark 3 and
+their resamples; calcs/dr4_wb1_mark3_anatomy.py, output data/dr4_wb1_mark3_anatomy.txt, committed in
+e7b31dc), two causes:
+
+1. The stop at the read on the mock skies is one axis: the companion motion scale (the factor on the
+   velocity that an unseen companion adds) at the top node of its grid, 0.7. The mock truth sits at
+   0.5, one node below; the close pairs cannot tell the two apart (read under the law, the
+   close-pair posterior of the mock real sky puts 0.47 on 0.7 in one half of the simulated
+   populations and 0.04 in the other); reference truths drawn from that posterior then sit on the
+   end, and the stop fires on them (68 and 80 of 200 law skies in one direction, 13 and 21 in the
+   other). The same axis is the clause that stopped 36 of 200 Newtonian skies in the error-rate
+   trial. The grid ends one node from the truth: it is too short.
+2. The upward letter is lost at the bootstrap. Of the law skies, 0.980 to 1.000 have the word and
+   T of at least 10 on the sky itself and 0.845 to 0.890 the sign clauses as well; the requirement
+   that the word hold in every reading in 95 of 100 resamples is met by 0.475 to 0.725 of them
+   taken alone, and word and threshold together, after the stop, by 0.180 to 0.445. The same
+   output gives the reach of both letters under other forms of the bootstrap requirement, as a
+   description. How the bootstrap line of the signed plan is applied is for the author of that
+   plan to decide; nothing about it is changed here.
+
+What is changed now: the grid of the companion motion scale gets two nodes at the top: 0.25, 0.35,
+0.5, 0.7, 1.0, 1.4. The stop and the clause stay as they are.
+
+A new set of tables, `k`, is built to try this before anything is signed: the 36 ids with r nested
+(both boost tables, the three eccentricity weights, the six populations), on the forecast errors of
+the candidates, with the six nodes of the companion motion scale and the twelve noise factors of
+the tables that the test itself would use (0.9 to 16.5), so that this set has the grids of the real
+tables in every axis. It is built by the program that would build the real tables, in its rehearsal
+mode (not committed yet; it is committed before the tables are read). One fit through that program
+at the grids of the forecast set reproduced the forecast table of its id bit for bit today
+(data/dr4_wb1_real_identity.txt). After the build one comparison is made, which opens tables for
+their bytes only: each table of the new set, restricted to the ten noise factors and four scale
+nodes of the forecast set, must equal the forecast table of the same id bit for bit
+(data/dr4_wb1_k_identity.txt). Nothing else is read from the set before a dated addition fixes it.
+
+About 12 hours for the 36 fits (twelve side by side, about 230 minutes each by an estimate of 1.8
+times the forecast fits), about 46 GB. Mock skies only; moves no credence; does not choose the
+sample.
+
+Stated before the build: every one of the 36 fits ends with exit 0 at the first attempt: 0.75; the
+restricted comparison equal for all 36: 0.85; on the new set the share of mock skies stopped at the
+read falls to at most 0.20 in every case: 0.70.
