@@ -65,3 +65,25 @@ data/musedark_release/
 data/xcop/
 # DR4 Test 3: pulled DR4 rows and the EDR3 stand-in in pull format (2026-12-08)
 data/dr4_t3_pull*/
+
+# WB1 freeze inventory (2026-12-18): what the real run writes and must never be committed
+# (pulled rows, unblinded pair-level data, pickled step results, work files, locks, the
+# 189 MB likelihood arrays of the fit tables); gates, result texts, sidecars and status
+# files stay committable. The real queue's log is kept committable against *.log above.
+data/dr4_wb1_pull_*/
+data/dr4_wb1_devtest_*/
+data/dr4_wb1_data_*.npz
+data/dr4_wb1_data_*.csv
+data/dr4_wb1_data_*.attempt
+data/dr4_wb1_decide_*.pkl
+data/dr4_wb1_decide_*work_*/
+data/dr4_wb1_*.partial
+data/dr4_wb1_full_work/
+data/dr4_wb1_real.lock
+data/dr4_wb1_real.stop
+data/stage9i_lpp_t3wb1*.npy
+!data/dr4_wb1_real.log
+# WB1: consoles of the fits and the small table files of the fits (never committed)
+data/dr4_wb1_console_*.txt
+data/dr4_wb1_real_console_*
+data/stage9i_tables_t3wb1*.npz

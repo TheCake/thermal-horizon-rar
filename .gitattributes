@@ -1,1 +1,53 @@
 data/chae2021_table3.csv text eol=lf
+
+# WB1 freeze inventory (2026-12-18). The WB1 programs and every file they import or execute
+# are pinned to LF, so that no checkout rewrites the bytes the programs hash. Files the run
+# writes and hashes as written (gates, results, sidecars, status files, attempt records, the
+# queue log, the job records, the fit notes and consoles of the real tables) are never converted.
+calcs/dr4_wb1*.py text eol=lf
+calcs/dr4_wb1*.sh text eol=lf
+calcs/dr4_road_counts.py text eol=lf
+calcs/dr4_t3_build.py text eol=lf
+calcs/dr4_t3_loader.py text eol=lf
+calcs/dr4_t3_read.py text eol=lf
+calcs/dr4_t3_tap.py text eol=lf
+calcs/dr4_t3b_sample.py text eol=lf
+calcs/dr4_t3_gates_b.py text eol=lf
+calcs/stage2b_population.py text eol=lf
+calcs/stage4qd_edr3_refit.py text eol=lf
+calcs/stage4qe_reads.py text eol=lf
+calcs/stage4qf_depthfree.py text eol=lf
+calcs/stage4qf_edges_read.py text eol=lf
+calcs/stage4qf_edges_run.py text eol=lf
+calcs/stage4qf_realizations_read.py text eol=lf
+calcs/stage4qg_depth.py text eol=lf
+calcs/stage4qg_gates_body.py text eol=lf
+calcs/stage4qg_read.py text eol=lf
+calcs/stage4qg_read2.py text eol=lf
+calcs/stage4qg_run.py text eol=lf
+calcs/stage4qg_runk.py text eol=lf
+calcs/stage4qg_split.py text eol=lf
+calcs/stage4qg_synth.py text eol=lf
+calcs/stage4qh_extra.py text eol=lf
+calcs/stage4qh_read.py text eol=lf
+calcs/stage4qh_synth.py text eol=lf
+calcs/stage4qi_read.py text eol=lf
+calcs/stage4qk_phase.py text eol=lf
+calcs/stage4qk_run.py text eol=lf
+calcs/stage9i_finealpha.py text eol=lf
+calcs/stage9j_stdext.py text eol=lf
+data/dr4_t3b_sample_candidates_v4.csv text eol=lf
+PREREG-DR4-WB1.md text eol=lf
+data/dr4_wb1_gate_*.txt -text
+data/dr4_wb1_jobs.jsonl -text
+data/dr4_wb1_devtest.txt -text
+data/dr4_wb1_data_*_status.txt -text
+data/dr4_wb1_decide_*.txt -text
+data/dr4_wb1_decide_*.sha256 -text
+data/dr4_wb1_test4_read_*.txt -text
+data/dr4_wb1_test4_attempt_*.txt -text
+data/dr4_wb1_real.log -text
+data/dr4_wb1_real.failed -text
+data/dr4_wb1_real_console_*.txt -text
+data/stage9i_finealpha_t3wb1q*.txt -text
+data/stage9i_tables_t3wb1q*.npz -text
