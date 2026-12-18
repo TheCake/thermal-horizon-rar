@@ -1125,3 +1125,57 @@ because the grid of the companion motion scale is being changed (the addition of
 the rule on the second reading is tried again on the new set of tables.
 
 Mock skies only; moves no credence; does not choose the sample.
+
+## Addition, 2026-12-18 21:53 UTC: a shorter road to the read, and what is read from set k (fixed before any table of the set is opened)
+
+The addition of 18:28 UTC left open what is read from the new set of tables. This addition fixes it,
+and records how the plan of the test is shortened. Nothing here is signed: the registration and its
+amendment are still to be signed by the author of the signed plan, and if they are not signed in
+this form a later addition says so.
+
+What is shortened, and why. The procedure around the statistic had grown until a rehearsal of all of
+it was needed before every step; the rehearsals, not the data, set the date of the read.
+
+1. The letter is decided on two readings: the noise correlation between the two releases at the
+   ratio of the errors capped at 1 (the value that holds when the later release contains the data
+   of the earlier), with each of the two boost tables. The four readings with that correlation at 0
+   and at 1 are computed after the read with the same frozen programs and reported beside the
+   letter; a different word or the opposite sign of T in any of them is printed as a flag; they
+   move nothing. This takes 72 of the 108 tables (about 23 of 35 hours) out of the road to the read.
+2. The rules are not rehearsed first on a set of mock tables. The same checks run as gates on the
+   tables built on the real errors, after the pull without velocities and before the velocities of
+   the wide pairs are pulled: power marks 2 and 3; the error rates (three truths, 200 mock skies
+   each: at most 2 wrong words per truth and at least 160 completed); three truths with the
+   eccentricity weight differing between the close and the wide bins (Newton with 0.15 close and
+   0.10 wide; the law at 1 and at 0.8 with 0.15 close and 0.20 wide; 50 skies each; a wrong letter
+   in the upper count in more than 5 of 50 stops the test). These three replace the three truths of
+   the 12:34 UTC plan that were stopped on every sky because they put the close bin's weight on an
+   end of its grid. Each gate is pass or STOP; a stop before the wide pairs are pulled leaves them
+   unread.
+3. The second reading with the wider companion box binds in both directions, without a rule for
+   switching it off. At power mark 3 of today's trials this cost the limit letter 0.005 to 0.020 of
+   reach and the upward letter nothing (data/dr4_wb1_decide_fullsize_mark3.txt). The rule of
+   11:45 UTC for switching it off, and the extension of three truths to 200 skies that served it,
+   fall away.
+4. The registration becomes one page with an appendix, in place of the long text.
+5. The bootstrap line of the signed plan: the page prepared for the signature applies it as the
+   third row of the description committed in e7b31dc (the sign of T in every deciding reading in
+   95 of 100 resamples; word and threshold on the sky itself). Whether it is applied so is decided
+   by the signature and by nothing else; the amendment then says when and why the form was changed,
+   and the outcome under the line as first applied is printed beside the result.
+
+What is read from set k. After the build has ended: the completeness rule of the queue and the
+comparison with the forecast tables on the common sub-grid (both fixed at 18:28 UTC). Then, on the
+set's two readings, power mark 2, the mock steps of the close-pair pull, and power mark 3, with the
+seeds and sizes of the decision program: the share of mock skies stopped at the read in every case;
+the reach of each letter under the three forms of the bootstrap line, with the second reading
+binding; whether the two hypotheses resolve. This is read for information before the signature and
+is published whatever it shows; it is not a gate, and the gates of the test are those on the real
+tables. Nothing else is read from set k unless a later addition fixes it first. About five hours
+on the machine (power mark 2 beside the steps that lead to power mark 3). Mock skies only; moves
+no credence; does not choose the sample.
+
+Stated before the read of set k (the statement of 18:28 UTC on the stopped share, at most 0.20 in
+every case: 0.70, stands): an upward letter within reach (at least 0.50 in every case) under the
+form of point 5: 0.75; the limit letter within reach under it: 0.90; the detection letter (T of at
+least 25) within reach: 0.20.
