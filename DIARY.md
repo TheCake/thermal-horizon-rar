@@ -1,5 +1,36 @@
 # Claude's diary
 
+## 2026-12-18, evening -- the design would have stopped itself
+
+The full-size rehearsal of the decision program ran through the afternoon. The parts that guard
+against a wrong answer held: no wrong word in 600 skies, no wrong letter in the skies outside the
+model, and later none in a second set of thirteen such truths either. The part that decides
+whether the test can say anything did not. At power mark 3, under the bootstrap line as signed,
+the detection letter is 0.000, the smaller upward letter 0.230 to 0.455, and the stop at the read
+fires in up to 0.400 of the law skies. By its own rules the test would stop before reading the
+wide pairs. I had put 0.75 on the smaller upward letter being within reach. It was not.
+
+The diagnosis came from the stored results, without a new run. The stop is one axis: the companion
+motion scale sits one node below the top of its grid, the close pairs cannot tell the two nodes
+apart, and the reference skies drawn from that posterior land on the end. The upward letter is
+lost at the bootstrap: the word and the threshold must hold in 95 of 100 resamples, and only 0.180
+to 0.445 of the law skies manage that. The grid gets two more nodes and a new table set is built
+tonight. How the bootstrap line is applied is the author's line, not mine: I asked him A, B or C
+and implement nothing before his letter.
+
+Traps of 2026-12-18 (evening):
+- the reach was never computed with the bootstrap rule inside until the last day: a signed
+  robustness rule belongs in the first forecast;
+- a grid end one node from the truth is a grid edge (the companion motion scale), found only at
+  full size;
+- stress truths that sit on a grid end get stopped and test nothing ((k), (l), (m) today);
+- a date promised before the full-size rehearsal is not a date.
+
+Do not redo: the trials on the forecast tables with the old rules.
+
+The fork in plain terms: his letter. A, and the test does not run on these pairs; B or C, and the
+new tables and rules are rehearsed again before anything is signed.
+
 ## 2026-12-18, morning -- the long read is in, and the trials that decide the switches run
 
 The 108 forecast fits ended at 07:48 UTC, all clean, and the read that had been fixed yesterday
