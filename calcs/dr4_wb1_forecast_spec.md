@@ -839,3 +839,57 @@ three make the rules stricter; none can be chosen after the output is seen.
 Stated before the output is opened: the second reading binds for the upward letters 0.75, for the
 limit 0.80; line 2 holds for the upward letters 0.60, for the limit 0.65; the stricter form of the
 sign clauses becomes the registered one 0.70. Mock skies only; moves no credence.
+
+## Addition, 2026-12-18 12:34 UTC: a second set of mock skies outside what the test assumes, fixed before it is run
+
+Asked for by the last outside reading of the registration text: the mock skies of the trials so far
+sit on the model's own grid. This set does not. It is run by calcs/dr4_wb1_decide_stress.py
+(committed in c58e66a), which imports the decision program of db21a50 unchanged and uses its
+functions for everything a sky goes through; only the drawing of the mock sky is its own. Unlike
+the error-rate trial it also runs the wide-bin comparison (the rule that can turn a word into LIKE
+NEITHER). Same tables, one unit (H0 67.4, r nested), each sky read in one direction with the half of
+the simulated populations it was not drawn from, the offset of the companion fraction 0. Mock skies
+only; moves no credence; does not choose the sample.
+
+Ten truths of 50 skies each, under no pass line:
+
+- (f) Newton, (g) the law, (h) the law at 0.8, with the noise of each clean stratum on no node:
+  half of the stratum's pairs drawn at its noise factor of "as DR4" and half two nodes above (1.2
+  and 1.8; 0.9 and 1.5; 3.0 and 6.0);
+- (i) Newton, (j) the law, with every clean stratum at the top node of the noise grid (8.4);
+- (k) Newton with the eccentricity weight 0.20 in the close bin and 0.10 in the wide bins; (l) the
+  law and (m) the law at 0.8 with 0.10 in the close bin and 0.20 in the wide bins;
+- (n) Newton, (o) the law, with the second width 0.045 km/s in the two cleanest strata and 0.10 in
+  the third and fourth.
+
+The first 50 skies of (a), (b) and (c) of the addition of 10:51 UTC are run again through this
+program, so that the stage after the wide-bin comparison exists for them too. Its first job checks
+that, with the plain draw, it reproduces the error-rate trial's own function on two skies field for
+field; the other jobs run only if it does.
+
+Printed per truth: the words; the letters in four counts (as the error-rate trial counts them;
+with the second reading of the wider companion margin binding; after the wide-bin comparison; after
+both); how often the right letter is lost and whether the wrong one fires; how often the wide-bin
+comparison answers LIKE NEITHER; the stops by clause. A mock sky has one direction, so the
+wide-bin comparison can be applied to it in one direction only, where the registered rule needs
+both: here it removes more letters than the registered rule would. The count with the second
+reading and without the wide-bin comparison is therefore an upper count of what the registered
+rules would give, and the count after both a lower one.
+
+Fixed now: if the wrong letter, in the upper count, fires in more than 5 of the 50 skies of any of
+the ten truths, the registration is not signed as it stands. The upper count is taken as the test
+will run: with the second reading for a direction in which it binds (by the rules of 10:51 and
+11:45 UTC), and as the error-rate trial counts it for a direction in which it does not. The
+reference skies of this set are 200 per truth, as in the error-rate trial. The registration says
+in any case that its letters are conditional on what the model holds fixed: one noise factor per
+stratum, one second width for all strata and bins, one eccentricity weight at all separations.
+
+Seed 20261225 for the ten truths (the program's own constant); (a) to (c) with the seeds of the
+error-rate trial. About 44 hours of processor time (an estimate: about 4 minutes a sky), started
+when the trials of 10:51 UTC have ended.
+
+Stated before the run: no wrong letter in the upper count in any of the 500 skies: 0.35; the line
+(more than 5 of 50) crossed by at least one truth: 0.25, most likely by (k) or by (l) or (m); the
+right letter lost in more than half of the skies of (i) and (j): 0.80; of (f), (g): 0.35; the
+wide-bin comparison answering LIKE NEITHER in more than a tenth of the skies of (k) to (m): 0.50;
+the first job's comparison equal at the first attempt: 0.85.
