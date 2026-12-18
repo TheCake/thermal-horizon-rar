@@ -1,0 +1,52 @@
+WB1 TEST 4 -- SELF-TEST ON MOCK SKIES, H3 EXPECTATION -- 2026-12-17 20:02
+Stand-in tables: the first candidate list (wb1f*, H0 67.4 and 73.0, r nested only, weights 0.10/0.15/0.20, populations 31 ... 505, coarse companion grid, EDR3 noise grid). Pair counts per stratum and bin from the tables' stored stand-in histogram (no velocity). No real pair is read. Options here: 2 units x 2 halves = 4 (the real read: 6 x 2 = 12).
+H6 line, fixed before this run: if "contradicting" under the law's central truth exceeds 0.10 for either boost table, Test 4 is read and reported beside a SUPPORT but does not enter its cell.
+marg_q executed from the source text of calcs/dr4_wb1_power_full.py (SHA-256 of the function text, first 16 hex: fb64036d2b833a2b)
+speed cells containing the band edges: 1.414 in [1.0840, 1.4417), 1.67 in [1.4417, 1.9175), 2.2 in [1.9175, 2.5503); angle cell [75, 90] = gamma >= 75 exactly
+shares ln v: band cell 14 0.0680, cell 15 0.5155; overshoot cell 15 0.4845, cell 16 0.4820 | shares v: band cell 14 0.0774, cell 15 0.4799; overshoot cell 15 0.5201, cell 16 0.4465
+companion box, sector pairs (f_c, f_w) with prior: (0.1, 0) 0.1111, (0.1, 0.1) 0.1111, (0.1, 0.2) 0.1111, (0.2, 0.1) 0.1667, (0.2, 0.2) 0.1667, (0.35, 0.35) 0.3333
+G7 queue-log gate code (synthetic log): PASS -- complete -> open; one end line missing -> ['h674w10rnp31']; one failed-gate line -> ['h730w20r1p505']
+G3 Poisson tails (summed terms vs scipy): PASS -- largest relative difference 8.75e-14 on 45 (k, mu)
+G1 mock mean = table expectation at the truth node [Newton H674]: PASS -- band: expectation 7.096, mock mean 7.030 +- 0.146; overshoot mock mean 6.490
+G1 mock mean = table expectation at the truth node [law H674]: PASS -- band: expectation 9.196, mock mean 9.340 +- 0.176; overshoot mock mean 7.960
+G1 mock mean = table expectation at the truth node [Newton H730]: PASS -- band: expectation 7.096, mock mean 7.130 +- 0.147; overshoot mock mean 6.650
+G1 mock mean = table expectation at the truth node [law H730]: PASS -- band: expectation 9.584, mock mean 9.420 +- 0.173; overshoot mock mean 8.630
+pairs per stratum and bin (stand-in counts of the first list): Q1 [4386, 1496, 722, 148]; Q2 [4775, 1275, 607, 95]; Q3 [5294, 969, 401, 87]; Q4 [5492, 903, 322, 35]; at s >= 6 kAU: 2417
+expectations of 1200 mock skies under 4 unit-halves: 503 s
+G8 posterior uses the reader's marg_q (close bin): PASS -- largest |marg_q - own log-sum| 0.00e+00 over 1152 (stratum, chunk, weight) blocks
+G5 probabilities sum to 1 (every half, weight, stratum, bin, row): PASS -- largest |sum - 1| 4.44e-16
+G5b pair counts identical across units and halves: PASS -- stored counts per stratum and bin
+tabulated amplitudes [0.0, 1.0]; amplitude 0.8 is not in the stand-in tables; its expectation is printed in the read mode of the full tables only
+
+RATES over 300 mock skies per truth (supporting / silent / contradicting); mean over skies of the mean over options of mu_0 and mu_1; observed band count mean
+  truth Newton central truth, boost table H674: band count mean 7.03 (expectation at the truth node 7.10); overshoot mean 6.49
+    H3 close-pair posterior, ln v shares (THE TEST)           : supporting 0.030  silent 0.763  contradicting 0.207   mu_0 7.74  mu_1 10.03 binomial s.e. at 0.10: 0.017
+    H3 close-pair posterior, v shares (beside, H2)            : supporting 0.030  silent 0.773  contradicting 0.197   mu_0 7.65  mu_1 9.93 
+    OLD: posterior on all bins incl. the wide pairs (record)  : supporting 0.000  silent 0.957  contradicting 0.043   mu_0 7.13  mu_1 6.27 
+    OLD: joint best node on all bins (record)                 : supporting 0.000  silent 0.957  contradicting 0.043   mu_0 7.16  mu_1 6.33 
+    overshoot expectation (H3): mu_0 6.99  mu_1 8.61
+  truth law central truth, boost table H674: band count mean 9.34 (expectation at the truth node 9.20); overshoot mean 7.96
+    H3 close-pair posterior, ln v shares (THE TEST)           : supporting 0.057  silent 0.840  contradicting 0.103   mu_0 8.31  mu_1 10.32 binomial s.e. at 0.10: 0.017
+    H3 close-pair posterior, v shares (beside, H2)            : supporting 0.063  silent 0.833  contradicting 0.103   mu_0 8.20  mu_1 10.21 
+    OLD: posterior on all bins incl. the wide pairs (record)  : supporting 0.000  silent 0.957  contradicting 0.043   mu_0 11.06  mu_1 9.36 
+    OLD: joint best node on all bins (record)                 : supporting 0.000  silent 0.947  contradicting 0.053   mu_0 10.89  mu_1 9.39 
+    overshoot expectation (H3): mu_0 7.58  mu_1 8.93
+  truth Newton central truth, boost table H730: band count mean 7.13 (expectation at the truth node 7.10); overshoot mean 6.65
+    H3 close-pair posterior, ln v shares (THE TEST)           : supporting 0.020  silent 0.827  contradicting 0.153   mu_0 7.53  mu_1 9.82 binomial s.e. at 0.10: 0.017
+    H3 close-pair posterior, v shares (beside, H2)            : supporting 0.020  silent 0.833  contradicting 0.147   mu_0 7.44  mu_1 9.73 
+    OLD: posterior on all bins incl. the wide pairs (record)  : supporting 0.007  silent 0.957  contradicting 0.037   mu_0 7.13  mu_1 6.28 
+    OLD: joint best node on all bins (record)                 : supporting 0.007  silent 0.947  contradicting 0.047   mu_0 7.16  mu_1 6.32 
+    overshoot expectation (H3): mu_0 6.79  mu_1 8.39
+  truth law central truth, boost table H730: band count mean 9.42 (expectation at the truth node 9.58); overshoot mean 8.63
+    H3 close-pair posterior, ln v shares (THE TEST)           : supporting 0.060  silent 0.853  contradicting 0.087   mu_0 8.36  mu_1 10.27 binomial s.e. at 0.10: 0.017
+    H3 close-pair posterior, v shares (beside, H2)            : supporting 0.060  silent 0.857  contradicting 0.083   mu_0 8.24  mu_1 10.16 
+    OLD: posterior on all bins incl. the wide pairs (record)  : supporting 0.000  silent 0.970  contradicting 0.030   mu_0 11.75  mu_1 9.61 
+    OLD: joint best node on all bins (record)                 : supporting 0.000  silent 0.960  contradicting 0.040   mu_0 11.41  mu_1 9.69 
+    overshoot expectation (H3): mu_0 7.63  mu_1 8.89
+
+H6 LINE (stand-in tables; the registration prints the rates of the real errors): contradicting under the law's central truth H674 0.103, H730 0.087 against 0.10 -> EXCEEDED: Test 4 does not enter SUPPORT's cell
+G2 Newtonian false support (H3): PASS -- largest share supporting under the Newtonian central truths 0.030
+G4 per-pair read path (CSV round trip) equals the cell counts: PASS -- sky 0: 27007 pairs, cells consistent True, histogram identical True, band 9, overshoot 7; sky 1: 27007 pairs, cells consistent True, histogram identical True, band 8, overshoot 9; sky 2: 27007 pairs, cells consistent True, histogram identical True, band 5, overshoot 6
+G6 word logic: PASS -- supporting, silent, contradicting, silent
+
+CHECKS: 12 PASS, 0 FAIL. Processor time 510 s, wall 513 s.
