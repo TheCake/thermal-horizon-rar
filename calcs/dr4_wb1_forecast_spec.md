@@ -609,3 +609,28 @@ and the lower noise node of the second stratum can raise it). The detection shar
 only at least 0.50 everywhere 0.80. The rule of the edge firing in at most 0.05 of the skies of
 the lines 0.60, and in at least 0.80 of the skies at each of the three edges 0.60. No word NEAR
 THE MARK 0.60. Every check passing and the gate opening at the first attempt 0.75.
+
+## Addition, 2026-12-18 08:01 UTC: Test 4's rates on the tables of the full configuration, fixed before the run
+
+The 108 fits of the addition of 2026-12-17 13:22 UTC ended at 07:48 UTC, all with exit 0 and no
+line of failed gates. The fixed read of the addition of 17:55 UTC has been running since 07:50 UTC
+(six processes); its outcome will be recorded in an addition of its own. The run below uses the
+same tables and starts while the fixed read is still running, because the processor would otherwise
+stand idle: the fixed read was fixed and its program committed yesterday, nothing here can change
+it, and the output of this run is not opened before the outcome of the fixed read has been
+recorded. Mock skies only; moves no credence; does not choose the sample.
+
+Test 4 is the count of pairs in one band of scaled speed, read beside the main test. Its rates on
+mock skies of the same tables are computed by calcs/dr4_wb1_test4_rates.py (committed in 5dd074d),
+which imports the Test 4 program unchanged. 250 mock skies per truth (Newton, and the law at its
+predicted strength, for each of the two boost tables), drawn with the noise "as DR4" from one half
+of the simulated populations. Each sky is read twelve times (two boost tables, three treatments of
+the error correlation, two halves) and for three assumed densities of pairs inside a velocity cell
+(flat in ln v, steep, smooth). Printed: the shares of skies that Test 4 would call supporting,
+silent or contradicting. Description only: in the registration in preparation Test 4 moves no cell
+of the map, because a line fixed before an earlier run (the law contradicted in at most 0.15 of the
+skies drawn under the law) was crossed. Seed 20261241; about 1.2 hours of processor time.
+
+Stated before the run: the law contradicted in 0.15 to 0.30 of the skies drawn under the law for
+the flat and for the smooth density, and in 0.30 to 0.50 for the steep one: 0.70 each; the line
+0.15 crossed again under the steep density: 0.90.
