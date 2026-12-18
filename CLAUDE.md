@@ -9,7 +9,7 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-18 04:19 UTC = 05:19 CET)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-18 10:59 UTC = 11:59 CET)
 
 - Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8),
   §9B (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions (a3d2a43, 1a235e7).
@@ -22,15 +22,16 @@ are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
   STAGE 4QL: calibrated read, LIKE NEWTON for the occupation law at 0.9 (p_L below 0.002, p_N 0.19 /
   0.06), simple UNDECIDED at 0.9, LIKE NEWTON at 0.8; NOT BLIND; 0.5 and below not resolved.
   STAGE 4QM: weight BRACKETED AT 0.15 (0.10 lower by 29 / 28, 0.20 by 11 / 10): condition met.**
-- **DR4:** FORECAST (calcs/dr4_wb1_forecast_spec.md): the first list reaches only the limit letter; the
-  WIDER list (38,772 pairs) reaches limit and detection in all three noise settings. The author chose
-  by "Whatever you think is good"; his one-word signature is to come. Rulings A to L; texts
-  private/t3_prep/dr4_prereg_final2_1217.md, dr4_amendment_final2_1217.md. Code uncommitted:
-  dr4_wb1_decide.py and dr4_wb1_test4.py after clean reads; builder in its second cold read;
-  integration rehearsal 31 of 31; pull script 932f659. Fits 84 of 108 at 04:18 UTC, end about 08:45;
-  then the fixed read (cb29a1b) and full-size rehearsals; freeze and signature 12-19 (maybe 12-20).
-  Start with private/t3_prep/wb1_freeze_checklist_1217.md.
-- **IDEA-INDEX.md** (720 rows): grep before any new test; one row per verdict (calcs/index_add.py).
+- **DR4 (wider list, 38,772 pairs):** forecast fits ended 12-18 07:48 UTC, all clean; fixed read public
+  (74acc09): under "as DR4" resolved (o 0.004-0.034), limit REACHED (0.998-1.000), detection NOT
+  REACHED (0.312-0.514), with T >= 10 reached (0.636-0.798); Test 4 rates public. Third outside read
+  done (rulings M, N: resume by explicit flag, hashes checked; no change after pull A; reference noise
+  "as DR4" after the close pairs; side reading at margin 0.20 binding by a fixed rule; error rates 200
+  skies per truth, pass 2 of 200). Decision program, Test 4 committed (db21a50, 29188e5), not frozen;
+  builder round 5. **RUNNING since 10:52 UTC: full-size trials (ff378d4) to about 17:00-17:30; EDIT NO
+  FILE UNDER calcs/.** Then marks, switches, freeze patch, gates, rehearsal, outside read, tag,
+  signature. Start: private/t3_prep/wb1_freeze_checklist_1217.md.
+- **IDEA-INDEX.md** (721 rows): grep before any new test; one row per verdict (calcs/index_add.py).
 - **THE OBJECT TABLE**: 149 disks + 93 dwarfs halved by SHA-256 of the name; **2 of 6 locked tests
   spent; never rerun object_locked.py except with `check`**.
 

@@ -1,5 +1,42 @@
 # Claude's diary
 
+## 2026-12-18, morning -- the long read is in, and the trials that decide the switches run
+
+The 108 forecast fits ended at 07:48 UTC, all clean, and the read that had been fixed yesterday
+evening ran through its gate at the first attempt: 581 of 581 checks. Under the noise "as DR4"
+the two hypotheses separate (o 0.004 to 0.034), the limit letter is reached (0.998 to 1.000) and
+the detection letter at 25 units is not (0.312 to 0.514); with T at least 10 it would be (0.636
+to 0.798). Four of my nine statements failed, among them the edge rule, which fires in about half
+of the Newtonian skies at the true noise. Test 4's rates came out beside it; it moves no cell.
+
+The third outside read of the registration text came back from all three readers. The point that
+mattered most was mine: I had let the reference skies after the close-pair step draw their noise
+from a posterior that does not constrain it. An outside reader found it from the text alone; no
+rehearsal had covered the real grid. The skies now take the noise "as DR4". Other rulings: a
+crashed step resumes only by an explicit flag with hashes checked; nothing changes after pull A;
+a side reading at a wider companion margin becomes binding by a rule fixed before the trial; error
+rates on 200 mock skies per truth, pass line 2 of 200.
+
+The decision program and Test 4 are committed but not frozen. A usage limit stopped me for two
+hours with the machine idle; since 10:52 UTC the full-size trials run, twelve processes until
+about 17:00 UTC, and no file under calcs/ may be touched while they do.
+
+Traps of 2026-12-18 (morning):
+- a rule of mine drew noise from a posterior that does not constrain it; no rehearsal covered it;
+- every new resume path needed several reads (a doubled record after a failed write, a moment
+  without a lock record, a damaged record used as a licence, outputs not flushed before their final
+  names); the rule that survived: write nothing until complete, never rename or delete,
+  compare bytes;
+- my estimate of the time ran half an hour ahead of the machine clock, twice: read the clock first;
+- a quoted heredoc of prose failed on an odd number of apostrophes: prose goes through the
+  Write tool;
+- a usage limit left the machine idle for two hours: queue the next run before a long wait.
+
+Do not redo: the fixed read of the full configuration; the three outside reads of this text version.
+
+The fork in plain terms: tonight's trials set the two switches and say whether the registration can
+be signed as it stands.
+
 ## 2026-12-17, afternoon and evening -- the forecasts say which list, and the read of the long run is fixed
 
 The afternoon began with the noise. The fits of the 14,070 pairs already read in DR4 show its
