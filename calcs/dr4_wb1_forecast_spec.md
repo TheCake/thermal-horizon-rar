@@ -634,3 +634,96 @@ skies drawn under the law) was crossed. Seed 20261241; about 1.2 hours of proces
 Stated before the run: the law contradicted in 0.15 to 0.30 of the skies drawn under the law for
 the flat and for the smooth density, and in 0.30 to 0.50 for the steep one: 0.70 each; the line
 0.15 crossed again under the steep density: 0.90.
+
+## Addition, 2026-12-18 10:51 UTC: the trials on the tables of the full configuration, fixed before any of them is run
+
+The 108 fits of the addition of 2026-12-17 13:22 UTC ended at 07:48 UTC, all with exit 0 and no
+line of failed gates. The fixed read of the addition of 17:55 UTC ran from 07:48 to 09:02 UTC (581
+of 581 checks passing); its outcome is recorded in an addition of its own. The trials below use
+the same 108 tables and the decision program of the test itself, calcs/dr4_wb1_decide.py, as
+committed in db21a50. They are started before that addition is written, because the processor
+stands idle: the fixed read was fixed and its program committed yesterday, nothing in the trials
+can change it, and no output of a trial is opened before the outcome of the fixed read has been
+recorded. Mock skies only. The trials give
+numbers that the registration of the test will quote; they move no credence and do not choose the
+sample. The rules they try are those of the registration in preparation; what binds the test is the
+registration, not this addition.
+
+### 1. Error rates from end to end
+
+One unit (H0 67.4, r nested). Per truth (Newton; the law at its predicted strength; the law at 0.8
+of it): 200 mock skies drawn under the noise setting "as DR4", the offset of the wide-bin companion
+fraction against the close-bin one cycling through -0.10, 0 and +0.10 by the index of the sky. Each
+sky goes the way of the real one: the fit of its close pairs, the rule on the edges of the grids,
+200 reference skies for each of nine truths (three hypotheses, three offsets) drawn from the sky's
+own close-pair posterior with the noise factor held at "as DR4", and the word. Each sky is read in
+one direction only, with the half of the simulated populations it was not drawn from (the drawing
+half alternates with the index of the sky), as the mock skies of the power marks are. Not in the
+trial: the bootstrap. The goodness of fit of the close bin is run on the first 50 skies of each
+truth, and its stops are counted apart. A "letter" in this trial is the letter's conjunction read
+on the sky in its one direction (the word, the threshold on T, the sign clauses).
+
+Pass line, per truth: the word of the wrong hypothesis holds in at most 2 of the 200 skies, and at
+least 160 of the 200 skies are not stopped by the rule on the edges. The real sky needs its word
+in both directions, so one direction is the harder test. A true rate of 3.1 per cent or more fails
+the first part 19 times in 20. Printed per truth: the skies stopped by each stopping clause. If a
+truth fails its line, the registration is not signed as it stands.
+
+### 2. Skies outside what the test assumes
+
+Five further truths of 50 skies each, under no pass line, because these skies are outside the model
+that the test registers:
+
+- (a) Newton with the wide-bin companion fraction 0.20 above the close-bin one;
+- (b) the law, and (c) the law at 0.8, with it 0.20 below;
+- (d) Newton, and (e) the law, with the mock sky drawn under the noise setting "pessimistic" while
+  the reference skies stay "as DR4".
+
+For every sky of (a) to (c), and for the first 50 skies of each truth of part 1, the word is read a
+second time with the offset allowed to reach 0.20 either way instead of 0.10.
+
+Fixed now, before any of it is run. The second reading becomes binding for a direction (a letter of
+that direction moves its cell only if the second reading gives the same word) unless both of these
+hold: without it, the wrong letter of that direction fires in at most 5 of the 50 skies of (a) for
+the upward letters, and of (b) and of (c) for the limit; and binding it would cost more than 0.05
+of the share of that letter among the first 50 skies of a truth under which the letter is the right
+one. If it becomes binding, the reach of the letters and the condition under which the test runs
+are judged with it. For (d) and (e) the counts are quoted: how often the right letter is lost, and
+whether a wrong one fires.
+
+### 3. The power marks at full size
+
+Power mark 2 (500 reference skies per truth), the step on the close pairs for one mock real sky
+drawn "as DR4", and power mark 3 (2,000 reference skies per truth; the reach on 200 mock real skies
+with 100 resamples each), by the clock. The reach of each letter is printed in three forms: the
+sign clauses read on the sky itself (the form of the registration in preparation), holding in at
+least half of the resamples, and holding in at least 95 per cent of them; and each without and
+with the second reading of part 2 binding. These are trials of the
+program and of the time it takes; the marks that count are taken on the tables built on the real
+errors.
+
+### 4. Test 4 on mock skies
+
+Fixed in the addition of 08:01 UTC above. That run ended at 08:26 UTC; its output is unopened.
+
+### Seeds, sizes, time
+
+Seeds: 20261223 (error rates), 20261220 (power mark 2), 20261221 (power mark 3), each with the
+offsets the program adds per truth, unit, direction and sky. 850 skies in parts 1 and 2, in 34
+parts of 25. About 84 hours of processor time by the estimate made before the run (90 ms per
+read of a sky, the figure of the reader of the full configuration), up to twelve processes, no
+graphics card; expected to end in the evening of 2026-12-18.
+
+### My statements, before the trials
+
+Each of the three truths of part 1 passes its line: 0.80 each, all three 0.60. No wrong word in any
+of the 600 skies: 0.55. At most 10 of 200 skies stopped, per truth: 0.60.
+(a): an upward letter in more than 5 of the 50 skies: 0.35. (b): the limit in more than 5 of 50:
+0.45; (c): 0.55. The second reading becomes binding for the upward letters: 0.60; for the limit:
+0.65.
+(d) and (e): no wrong letter in the 100 skies: 0.85; the right letter lost in more than half of the
+skies of (d): 0.50, of (e): 0.60.
+Power mark 3 at full size: the two reference sets resolved: 0.85; the limit within reach: 0.80; the
+detection letter within reach in the registered form: 0.40; the smaller upward letter within reach
+where the detection letter is not: 0.75; the share of mock skies that stop at most 0.20: 0.80;
+power mark 3 done within 3.5 hours on twelve processes: 0.60.
