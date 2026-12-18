@@ -1,0 +1,37 @@
+WB1 TEST 4 RATES (calcs/dr4_wb1_test4_rates.py combine, list h; description only, Test 4 moves no cell, PREREG-DR4-WB1.md, Section 11)
+driver_sha256: afc1def064e521d3e0079d0a1ffcedaf79c7bfadd0a61658922aa189660f7bba
+program_sha256 (calcs/dr4_wb1_test4.py, imported): d954e76ea673517a409a068b6d4e3d0d9f36f8a75b83d860fb420140b10df9a3
+seed: 20261241
+options: 12 = 6 units (boost table H0 x error-correlation option) x 2 halves; mock skies 1000 (250 per truth); densities ['lnv', 'steep', 'pchip']
+checks: probabilities sum to 1 and marg_q equals the close-bin sum in every option: PASS
+
+THE TEST: close-pair posterior, log-linear shares -- supporting / silent / contradicting
+  density lnv    truth Newton H674 : 0.008 / 0.392 / 0.600
+  density lnv    truth law H674    : 0.028 / 0.712 / 0.260
+  density lnv    truth Newton H730 : 0.000 / 0.432 / 0.568
+  density lnv    truth law H730    : 0.024 / 0.716 / 0.260
+  density steep  truth Newton H674 : 0.060 / 0.660 / 0.280
+  density steep  truth law H674    : 0.140 / 0.696 / 0.164
+  density steep  truth Newton H730 : 0.032 / 0.664 / 0.304
+  density steep  truth law H730    : 0.140 / 0.692 / 0.168
+  density pchip  truth Newton H674 : 0.008 / 0.460 / 0.532
+  density pchip  truth law H674    : 0.036 / 0.732 / 0.232
+  density pchip  truth Newton H730 : 0.008 / 0.460 / 0.532
+  density pchip  truth law H730    : 0.040 / 0.760 / 0.200
+
+beside: close-pair posterior, flat ln v shares -- supporting / silent / contradicting
+  density lnv    truth Newton H674 : 0.012 / 0.512 / 0.476
+  density lnv    truth law H674    : 0.036 / 0.808 / 0.156
+  density lnv    truth Newton H730 : 0.004 / 0.592 / 0.404
+  density lnv    truth law H730    : 0.040 / 0.772 / 0.188
+  density steep  truth Newton H674 : 0.076 / 0.736 / 0.188
+  density steep  truth law H674    : 0.140 / 0.624 / 0.236
+  density steep  truth Newton H730 : 0.052 / 0.764 / 0.184
+  density steep  truth law H730    : 0.152 / 0.604 / 0.244
+  density pchip  truth Newton H674 : 0.020 / 0.620 / 0.360
+  density pchip  truth law H674    : 0.068 / 0.772 / 0.160
+  density pchip  truth Newton H730 : 0.016 / 0.624 / 0.360
+  density pchip  truth law H730    : 0.088 / 0.760 / 0.152
+
+QUOTED LINE: contradicting under the law (log-linear), per density and boost table: lnv 0.260 / 0.260; steep 0.164 / 0.168; pchip 0.232 / 0.200 (H0 67.4 / 73.0); under Newton lnv 0.600 / 0.568; steep 0.280 / 0.304; pchip 0.532 / 0.532; supporting under the law 0.024 to 0.140; false support under Newton up to 0.060
+binomial standard error of a share near 0.15: 0.023; wall 12 s

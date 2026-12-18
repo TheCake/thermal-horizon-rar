@@ -727,3 +727,84 @@ Power mark 3 at full size: the two reference sets resolved: 0.85; the limit with
 detection letter within reach in the registered form: 0.40; the smaller upward letter within reach
 where the detection letter is not: 0.75; the share of mock skies that stop at most 0.20: 0.80;
 power mark 3 done within 3.5 hours on twelve processes: 0.60.
+
+## Addition, 2026-12-18 10:54 UTC: the outcome of the read of the full configuration
+
+The 108 fits ended at 07:48 UTC, all with exit 0 and no line of failed gates. The read ran from
+07:48 to 09:02 UTC by the reader committed at a7dd1d8, unchanged, through its gate at the first
+attempt (queue-108 PASS), with the seed 20261218. Output data/dr4_wb1_power_full.txt; checks 581
+of 581 PASS. Mock skies only; moves no credence; does not choose the sample.
+
+The lines, setting "as DR4", as printed:
+- G1 as DR4, law 1: RESOLVING (o 0.0040 to 0.0340) [THE LINE]. The largest o, 0.0340, is H0 67.4,
+  r 1, B->A; in every unit and direction the central law median is above the central Newton median.
+- G2, mock real skies of r nested: limit REACHED (0.998 to 1.000) [THE LINE].
+- G2, mock real skies of r nested: detection NOT REACHED (0.312 to 0.514) [THE LINE]. Per boost
+  table and direction: H0 67.4 A->B 0.432, B->A 0.312; H0 73.0 A->B 0.514, B->A 0.476.
+Wrong words, r nested: Newtonian skies with LIKE THE LAW in any read 0.000; law skies (1) with LIKE
+NEWTON in any read 0.000; law skies (0.8) with LIKE NEWTON in any read 0.000 to 0.006.
+
+Description, under no line (shares as printed, smallest to largest of the four):
+     item (setting "as DR4" unless named)       r nested       r 0            r 1
+     G1, the law at 0.8 in place of 1 (o)        0.0300 to 0.1200, NOT RESOLVING (all r together)
+     detection with T >= 10                      0.636-0.798    0.618-0.776    0.780-0.828
+     detection, one read only                    0.530-0.760    0.542-0.740    0.588-0.712
+     limit, one read only                        0.998-1.000    1.000-1.000    0.996-1.000
+     limit                                       0.998-1.000    1.000-1.000    0.992-1.000
+     detection                                   0.312-0.514    0.274-0.460    0.452-0.606
+     law at 0.8 as the sky: detection            0.048-0.198    0.046-0.212    0.110-0.196
+     "as EDR3": limit / detection (r nested)     0.904-0.920 / 0.418-0.712, G1 o 0.0000 to 0.0000
+     "pessimistic": limit / detection (r n.)     0.810-0.862 / 0.268-0.540, G1 o 0.0000 to 0.0040
+
+Edge trial (central Newtonian skies, own unit; share in which the rule fires): on the skies of the
+lines 0.462 to 0.624; truth at "highest factor, second width 0.045" 0.582 to 0.680; at "highest
+second width, factors as DR4" 0.976 to 0.994; at "lowest factor, second width 0" 0.556 to 0.716.
+
+Near the mark. The words printed with NEAR THE MARK are eight, all marked [description]: G1 with the
+law at 0.8; detection one read only (r nested and r 0); detection (r 1); and, under "pessimistic",
+detection one read only (r nested, r 0, r 1) and limit (r 1). None of the three words marked [THE
+LINE] carries it: the deciding o of G1 is 0.0340 and the deciding shares of G2 are 0.998 and 0.312.
+The rule of 17:55 UTC names the word of G2 and the o of G1 in its section on the lines; read so, the
+repeat with the seed 20261219 is not due. It has not been run.
+
+My statements of 17:55 UTC against the outcome:
+- G1 RESOLVING, 0.85: held (o 0.0040 to 0.0340).
+- G1 with the law at 0.8 within o <= 0.10 everywhere, 0.55: failed (largest 0.1200).
+- The limit letter REACHED, 0.75: held (0.998 to 1.000).
+- The detection letter NOT REACHED, 0.55: held (0.312 to 0.514).
+- Detection with one read only at least 0.50 everywhere, 0.80: held (0.530 to 0.760).
+- The edge rule firing in at most 0.05 of the skies of the lines, 0.60: failed (0.462 to 0.624).
+- At least 0.80 at each of the three edges, 0.60: failed (0.582 and 0.556 at two of them).
+- No word NEAR THE MARK, 0.60: failed (eight, all description).
+- Every check passing and the gate opening at the first attempt, 0.75: held (581 of 581).
+
+Not in the read (as the addition of 17:55 UTC lists it): a sky the model does not describe, the
+price of the larger distance, the real DR4 errors, any DR4 table or velocity; nor the 95 per cent
+bootstrap rule.
+
+## Addition, 2026-12-18 10:54 UTC: the outcome of Test 4's rates
+
+Run as fixed at 08:01 UTC (calcs/dr4_wb1_test4_rates.py, seed 20261241; 250 mock skies per truth;
+twelve reads per sky); output data/dr4_wb1_test4_rates_h.txt, opened after the addition above was
+written. Its check: PASS. Description only; Test 4 moves no cell.
+
+QUOTED LINE, as printed: contradicting under the law (log-linear), per density and boost table:
+lnv 0.260 / 0.260; steep 0.164 / 0.168; pchip 0.232 / 0.200 (H0 67.4 / 73.0); under Newton lnv
+0.600 / 0.568; steep 0.280 / 0.304; pchip 0.532 / 0.532; supporting under the law 0.024 to 0.140;
+false support under Newton up to 0.060. Binomial standard error of a share near 0.15: 0.023.
+
+Shares supporting / silent / contradicting (log-linear), H0 67.4 | H0 73.0:
+     flat in ln v   Newton   0.008 / 0.392 / 0.600  |  0.000 / 0.432 / 0.568
+     flat in ln v   law      0.028 / 0.712 / 0.260  |  0.024 / 0.716 / 0.260
+     steep          Newton   0.060 / 0.660 / 0.280  |  0.032 / 0.664 / 0.304
+     steep          law      0.140 / 0.696 / 0.164  |  0.140 / 0.692 / 0.168
+     smooth         Newton   0.008 / 0.460 / 0.532  |  0.008 / 0.460 / 0.532
+     smooth         law      0.036 / 0.732 / 0.232  |  0.040 / 0.760 / 0.200
+
+My statements of 08:01 UTC against them:
+- The law contradicted in 0.15 to 0.30 of law skies, flat density, 0.70: held (0.260, 0.260).
+- The same, smooth density, 0.70: held (0.232, 0.200).
+- The law contradicted in 0.30 to 0.50 under the steep density, 0.70: failed (0.164, 0.168).
+- The line 0.15 crossed again under the steep density, 0.90: held (0.164, 0.168).
+
+Mock skies only; moves no credence; does not choose the sample.
