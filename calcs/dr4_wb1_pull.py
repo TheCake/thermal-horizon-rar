@@ -118,7 +118,9 @@ GATE_B1 = 'data/dr4_wb1_gate_B1.txt'
 GATE_MARK3 = 'data/dr4_wb1_gate_mark3.txt'  # after power mark 3 (ruling A2)
 KEPT = 'kept_pairs.csv'                     # the manifest of ruling A6
 MAX_B_ATTEMPTS = 2                          # a failed B pull: repeated once
-GATE_KIND = {GATE_A: 'A', GATE_B1: 'B1', GATE_MARK3: 'mark3'}  # first line
+GATE_MARK2 = 'data/dr4_wb1_gate_mark2.txt'  # after power mark 2 (ruling J2)
+GATE_KIND = {GATE_A: 'A', GATE_MARK2: 'mark2', GATE_B1: 'B1',
+             GATE_MARK3: 'mark3'}                       # their first lines
 DEVTEST_FILE = 'data/dr4_wb1_devtest.txt'
 DEVTEST_MIN = 0.995
 DEV_IDS = B.IDS                                   # data/dr4_t0_ids.csv
@@ -791,6 +793,9 @@ def conditions(mode, list_path=None, list_sha=None, adir=None, b1dir=None):
                   + (f" ({why})" if why else ''), man is not None))
         ok, why = gate_ok(GATE_A, list_sha, man)
         c.append((f"R4 {GATE_A}" + (f" ({why})" if why else ''), ok))
+        ok, why = gate_ok(GATE_MARK2, list_sha, man)
+        c.append((f"R4 {GATE_MARK2} (power mark 2; names the list and the "
+                  f"pull A manifest)" + (f" ({why})" if why else ''), ok))
     if mode == 'B2':
         man, why = verify_manifest(b1dir) if b1dir else (None, 'no directory')
         c.append((f"R5 pull B1 directory verifies against its manifest"
@@ -1036,10 +1041,33 @@ def code_tests():
                     "refused; a file name with no gate kind is refused",
                     not (as_m3 or as_a or nokind or late)
                     and unknown.endswith('no gate kind belongs to this name')))
-        out.append((f"gate kinds by name: {GATE_A} -> A, {GATE_B1} -> B1, "
-                    f"{GATE_MARK3} -> mark3 (first line 'kind: <K>')",
-                    GATE_KIND == {GATE_A: 'A', GATE_B1: 'B1',
-                                  GATE_MARK3: 'mark3'}))
+        out.append((f"gate kinds by name: {GATE_A} -> A, {GATE_MARK2} -> "
+                    f"mark2, {GATE_B1} -> B1, {GATE_MARK3} -> mark3 (first "
+                    f"line 'kind: <K>')",
+                    GATE_KIND == {GATE_A: 'A', GATE_MARK2: 'mark2',
+                                  GATE_B1: 'B1', GATE_MARK3: 'mark3'}))
+        io.open(g, 'w', newline='\n').write(
+            "kind: A\nlist_sha256: aa\nmanifest_sha256: bb\nPASS\n")
+        a_as_m2 = gate_ok(g, 'aa', 'bb', kind='mark2')[0]
+        a_as_a = gate_ok(g, 'aa', 'bb', kind='A')[0]
+        out.append(("gate kinds: a 'kind: A' gate is refused under the "
+                    "mark-2 name (and accepted as A)",
+                    a_as_a and not a_as_m2))
+        # B1 needs gates A and mark2; B2 needs A, mark2, B1, mark3
+        names = {m: [t for t, _ in conditions(m, SCRIPT, 'aa', adir=td,
+                                              b1dir=td)] for m in ('B1', 'B2')}
+        need_b1 = [any(t.startswith(f"R4 {gp}") for t in names['B1'])
+                   for gp in (GATE_A, GATE_MARK2)]
+        not_b1 = [any(t.startswith(f"R4 {gp}") for t in names['B1'])
+                  for gp in (GATE_B1, GATE_MARK3)]
+        need_b2 = [any(t.startswith(f"R4 {gp}") for t in names['B2'])
+                   for gp in (GATE_A, GATE_MARK2, GATE_B1, GATE_MARK3)]
+        absent = gate_ok(os.path.join(td, 'no_gate.txt'), 'aa', 'bb',
+                         kind='mark2')[0]
+        out.append(("gates in order: B1 needs gates A and mark2, B2 needs A, "
+                    "mark2, B1 and mark3; an absent mark-2 gate fails, so B1 "
+                    "is refused without it", all(need_b1) and not any(not_b1)
+                    and all(need_b2) and not absent))
         # manifests
         md = os.path.join(td, 'pull')
         os.makedirs(md)
