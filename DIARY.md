@@ -1,5 +1,21 @@
 # Claude's diary
 
+## 2026-12-19, night -- the first check says near
+
+The 36 tables came out clean in 9 h 23 min. Power mark 2 on them says NEAR: the limit letter and
+the smaller upward letter are within reach, the detection letter sits at 0.518 in its weakest
+case, inside the band the rule calls near (0.45 to 0.55). The rule answers that with one repeat on
+a second seed, and the first run is published before the repeat starts.
+
+What I did not foresee is memory. The error-rate parts take 12.4 GB each (9.6 for the
+eccentricity truths), mark 2 about 15, and everything else on the machine about 35 of the 100 GB
+that can be committed; free commit fell to 2.7 GB. The budget numbers in the job lists were
+right, the room for anything beside them was not. I weighed stopping the scheduler to interleave
+the repeat and counted the gain at under an hour and a half against a hand intervention in a
+registered chain at night, so the repeat waits for the tail of the rate runs. Lesson: before a
+chain of several jobs, measure one part's real memory and the machine's idle commit, and plan the
+order from those, not from the declared budgets.
+
 ## 2026-12-19, noon -- signed
 
 He signed at 11:25 UTC with "sign, go". The amendment and the registration went out as two

@@ -9,7 +9,7 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-19 11:52 UTC = 12:52 CET)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-19 23:11 UTC = 00:11 CET)
 
 - Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8),
   §9B (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions (a3d2a43, 1a235e7).
@@ -25,12 +25,13 @@ are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 - **DR4 (test WB1): SIGNED 12-19 11:25 UTC ("sign, go"). RUNNING.** Amendment DR4.md §9C (00a0e75);
   registration PREREG-DR4-WB1.md (0e54dee = the commit every list check uses); pull A (no motions) and
   its gate PASS, 38,727 of 38,772 pairs kept (b1fd5ba); DIRA = data/dr4_wb1_pull_A_20261219T112642Z.
-  **The 36 tables on the real errors started 11:50 UTC, end about 21:00-23:30 UTC. NO listed file
-  and nothing under calcs/ may change (a change is a registered STOP).** Then by the runbook
-  (private/t3_prep/wb1_runbook_1219.md sections 4-12; state private/t3_prep/STATE.md): list check,
-  mark 2 + error rates, pull B1, mark 3, pull B2 (attended), the read ONCE, about 09:00-14:30 UTC
-  12-20. Every gate is PASS or STOP: on a STOP report and wait. Every pull needs WB1_LIST=v4. No
-  motion of a candidate pair read yet; 35 and 8 unmoved. Practice tables: upward letter likely +3.
+  **The 36 tables DONE 21:13 UTC (36 of 36). POWER MARK 2 on them: NEAR (the detection letter
+  alone; SUPPORT and LIMIT within reach), no gate yet. Error rates running (30 parts, end about
+  05:00 UTC 12-20). NO listed file and nothing under calcs/ may change (a registered STOP).** Next
+  by the runbook (private/t3_prep/wb1_runbook_1219.md; state private/t3_prep/STATE.md): the repeat
+  of mark 2 + resolve (section 11), pull B1, mark 3, pull B2 (attended), the read ONCE, about
+  09:30-12:30 UTC 12-20. Every gate is PASS or STOP: on a STOP report and wait. Every pull needs
+  WB1_LIST=v4. No motion of a candidate pair read yet; 35 and 8 unmoved.
 - **IDEA-INDEX.md** (725 rows): grep before any new test; one row per verdict (calcs/index_add.py).
 - **THE OBJECT TABLE**: 149 disks + 93 dwarfs halved by SHA-256 of the name; **2 of 6 locked tests
   spent; never rerun object_locked.py except with `check`**.
