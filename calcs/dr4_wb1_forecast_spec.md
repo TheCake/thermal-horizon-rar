@@ -1179,3 +1179,89 @@ Stated before the read of set k (the statement of 18:28 UTC on the stopped share
 every case: 0.70, stands): an upward letter within reach (at least 0.50 in every case) under the
 form of point 5: 0.75; the limit letter within reach under it: 0.90; the detection letter (T of at
 least 25) within reach: 0.20.
+
+## Addition, 2026-12-19 08:37 UTC: what set k shows at full size, and one repeat fixed before it is run
+
+This addition records what was read from table set k as fixed in the addition of 2026-12-18
+21:53 UTC, scores the statements made before the read, and fixes, before it is run, one further
+run on the set. Mock skies only. The registration and its amendment are not signed; no DR4 row of
+the candidate pairs has been requested; nothing here moves a credence or chooses the sample.
+
+**The build.** The 36 tables of set k are complete by the queue's rule (data/dr4_wb1_k.log), and on
+the common sub-grid they equal the forecast tables for all 36 (data/dr4_wb1_k_identity.txt; both in
+5f3d7a7). Of the statements of 18:28 UTC: that every one of the 36 fits ends with exit 0 at the
+first attempt (0.75) is not met, since one table was refused once, at 22:06 UTC on 2026-12-18,
+because a file that the build imports was edited during the run (the file was restored and the
+table rebuilt; the log notes two tables, possibly three, that started while the edited file was in
+place, where it serves only a check made before any work; all ended with exit 0 and are among the
+36 found equal); that the restricted comparison is equal for all 36 (0.85) is met.
+
+**Power mark 2** (500 mock skies per case, without the bootstrap and without the second reading;
+data/dr4_wb1_k_mark2.txt; 102 of 102 checks pass). The two hypotheses resolve: the largest overlap
+is 0.034 against a line of 0.10. Reach of each letter, smallest to largest over the two boost
+tables and the two directions (the line is 0.50): LIMIT 0.938 to 0.974; SUPPORT 0.738 to 0.904;
+DETECTION 0.446 to 0.724, not within reach. Verdict: PASS. Printed beside, for description, under
+two other settings of the errors (as in EDR3; pessimistic): LIMIT 0.864 to 0.910 and 0.732 to
+0.834; SUPPORT 0.752 to 0.874 and 0.794 to 0.878; DETECTION 0.534 to 0.788 and 0.460 to 0.612.
+
+**The mock steps of the close-pair pull** (data/dr4_wb1_k_b1_n.txt, data/dr4_wb1_k_b1_all.txt; 110
+of 110 checks pass in each): PASS. So that they could run beside the full-size power mark 2, these
+steps and power mark 3 took as their input a power mark 2 of small size (data/dr4_wb1_k_mark2_small.txt),
+whose verdict was PASS with the same outcome on each condition as at full size (the hypotheses
+resolve; LIMIT and SUPPORT within reach; DETECTION not).
+
+**Power mark 3** (200 mock skies per case, 100 resamples each; data/dr4_wb1_k_mark3.txt; 654 of 654
+checks pass). The two hypotheses resolve (largest overlap 0.0265). The share of mock skies stopped
+at the read is 0.000 in each of the eight cases (the two central truths, the two boost tables as
+truth, the two drawing directions; each mock sky has one direction, so this share is an upper value
+of the share under the real rule). No wrong word appears: under the Newtonian truth LIKE THE LAW is
+0.000 in the four cases, and under the law at 1 and at 0.8 LIKE NEWTON is 0.000 in the four cases.
+
+Reach of each letter, smallest to largest over the four cases:
+
+| Letter | Form A | Form B | Form C | Form C, second reading binding |
+|---|---|---|---|---|
+| LIMIT | 0.790 to 0.830 | 0.860 to 0.940 | 0.920 to 0.970 | 0.880 to 0.935 |
+| SUPPORT | 0.425 to 0.645 | 0.635 to 0.810 | 0.700 to 0.850 | 0.655 to 0.800 |
+| DETECTION | 0.000 to 0.065 | 0.140 to 0.370 | 0.505 to 0.765 | 0.495 to 0.725 |
+
+Form A: word and threshold in 95 per cent of the resamples (the line as first applied). Form B:
+in 80 per cent. Form C: T on the letter's side in every deciding read in 95 per cent of the
+resamples, word and threshold on the sky itself (the form of the page prepared for the signature).
+The output gives forms A and B without the second reading only; the addition of 21:53 UTC named
+the three forms with it binding, and for A and B that is not available from this run.
+
+By the rule of the page prepared for the signature, judged in form C with the second reading
+binding: LIMIT is within reach, SUPPORT is within reach, the stopped share is under 0.20, and the
+hypotheses resolve. The smallest reach of DETECTION, 0.495, lies inside the band 0.45 to 0.55 in
+which a quantity counts as near the mark, so the verdict of this run is NEAR and no gate is
+written. The rule then asks for one more run with the seed base raised by 500, and a near quantity
+passes only if both runs put it on its passing side. The first run already puts DETECTION under
+the line, so on set k DETECTION counts as not within reach whatever the repeat shows, and the
+upward letter in force is SUPPORT.
+
+**The statements made before the read.** The share stopped at the read at most 0.20 in every case
+(0.70): met, 0.000 in every case. An upward letter within reach under the form of point 5 of the
+addition of 21:53 UTC (0.75): met, SUPPORT at 0.655 at its smallest. The limit letter within reach
+under it (0.90): met, 0.880 at its smallest. The detection letter within reach (0.20): not met,
+0.495 at its smallest.
+
+**What follows.** The line of the error rates, at least 160 of 200 mock skies completed per truth,
+is kept as written. The error rates were not run on set k. The stop that removed mock skies in the
+trial of 2026-12-18 fired at the top node of the companion motion scale (5f95c3d); on set k, whose
+grid of that scale is extended, no mock sky of power mark 3 is stopped. That is a reason to expect
+the line to be met on the real tables, not a measurement of it. Nothing in the page and the
+appendix prepared for the signature is changed by this outcome. Set k does not say how the tables
+built on the real errors will behave; the gates of the test are those on the real tables.
+
+**Fixed before it is run: the repeat of power mark 3 on set k.** The one repeat that the rule asks
+for (seed base raised by 500, the same sizes) is run on set k, followed by the step that resolves
+the two runs. It exercises at full size a step that the real tables may also require, since
+DETECTION lies near the line. Read from it: the same quantities as above (the stopped share in every
+case, the reach of each letter under the three forms, whether the hypotheses resolve) and the
+verdict after the repeat, which for DETECTION the rule already determines. For information;
+published whatever it shows; not a gate. About two and a half hours on the machine: the reference
+skies, the mock skies with their resamples and the combining step are all run anew, and in the
+first run they took 31, 111 and 9 minutes. If the machine
+is needed for the tables on the real errors before the repeat has ended, the repeat is stopped and
+a later addition says so. Nothing else is read from set k unless a later addition fixes it first.
