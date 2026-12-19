@@ -1130,6 +1130,72 @@ cannot be read as a rate.
 
 ---
 
+## 9C. Amendment of 2026-12-19: cells for test WB1 on wide pairs not read in DR4
+
+**Status: dated amendment.** §9A and §9B are not edited. Committed alone and pushed before the registration it serves (PREREG-DR4-WB1.md)
+and before any DR4 row of that test's pairs is requested, row counts included. Written after Test 3 stopped (it contributes 0), after
+the descriptive read of 14,070 pairs (PREREG-DR4-T3T4.md, A3), whose DR4 proper motions have been seen, after a calibrated read of the
+EDR3 clean strata of Paper 1's pairs, none of which is in this test, that came out like Newtonian gravity (not blind), and after forecasts and trials on mock skies of the new pairs
+(calcs/dr4_wb1_forecast_spec.md). PREREG-DR4-T3T4.md says that "Pairs new in DR4 would be a new test with its own registration and its
+own dated amendment of §9A." (L534-536). This is that amendment; a reader should weigh it as written after the release and after those
+reads. Where this amendment and the registration's page differ on how a rule is applied, the page holds; the cells and their amounts are
+those of this amendment.
+
+1. **The new test.** Newton against the Cadoni-Tuveri law at its predicted strength (a0 = c H0 / 2 pi, H0 = 67.4 and 73.0), on the 38,772
+   pairs frozen by identifier in its registration. Test 3's cell stays 0 (rule 4). The mechanism number does not move (L766: "The mechanism
+   number moves only on Test 5 and P10.").
+2. **Its cells.** The test is read in the column "UNRESOLVED-CARRIED or POWER-FAIL" of 9A.4 (§9B item 3). DETECTION +6, the signed cell of
+   a silent Test 4; LIMIT -3; SUPPORT +3; a stop, an unnamed outcome or a test not run: 0. Its cell is the total movement of the
+   anomaly-real number from 35 on DR4 binary kinematics. The signed cells +10 (Test 4 supporting) and 0 (Test 4 contradicting) are not used:
+   Test 4 is computed and reported if an upward letter holds, in place of L878-879 and L769 for this test, and moves no cell, because on
+   mock skies it contradicted a true law about as often as a false one. "A DETECTION cell fires only once Test 4 has been read."
+   (L903-904) is kept: the cell of an upward letter is written only after the Test 4 read has been made and its outcome recorded, a failed
+   read included; no outcome of Test 4 changes or blocks the amount.
+3. **The letters (in place of L841-848 and L850-854).** In each of the four values of the test (two deciding readings, each in both
+   directions): DETECTION needs the word "like the law", T (the log-evidence for the law) at least 25, T_q > 0 in each clean stratum and
+   T_4 > 0; SUPPORT the word "like the law", T at least 10 and the same stratum clauses; LIMIT the word "like Newton", T at most -10,
+   T_q < 0 in each clean stratum and T_4 < 0. Only one upward letter exists: DETECTION alone if it is within reach at the registration's
+   last power mark, otherwise SUPPORT alone if it is within reach (a sky with T at least 25 then earns SUPPORT), otherwise the test stops.
+   LIMIT says that the sky is unlike the law at 0.8 to 1 of the modelled boost, not that a weaker boost is excluded. For this test every
+   family is the occupation law, every realization each direction between two halves of six simulated populations, and the full sample the
+   four strata together; the noise conventions of L862-865 are not used. NULL and SMALL-AMPLITUDE need intermediate amplitudes and cannot
+   occur; the cell -18 is out of reach of this sample and is not removed from the map.
+4. **The companion fraction (in place of L869-872).** The companion fraction of the close pairs is fitted on Paper 1's ladder from 0.10 to
+   0.35; the box may grow once by two nodes at an end (to 0 or 0.45) by the registration's edge rule. That of the wider pairs differs from
+   it by -0.10, 0 or +0.10; a combination whose wider fraction is not a node between 0 and 0.50 is left out and the flat prior renormalized
+   over the rest. Both are marginalized, and each word is set against mock skies drawn from the fit of the close pairs, with their noise
+   factors held as the registration's appendix states (section 6), not drawn from that fit, and taken at the least favourable truth. A second reading with a margin of 0.20 binds: a letter stands only if it gives the same word.
+5. **Readings (rule 7).** The letter is decided on two readings: the noise correlation between the two releases set to the ratio of their
+   errors, capped at 1, with each of the two boost tables, each read in both directions: four values of T. The four readings with that
+   correlation at 0 and at 1 are computed after the read with the same frozen programs, published within seven days after the wide pairs
+   are pulled, and reported beside the letter: a different word or the opposite sign of T in any of them is printed as a flag; no cell
+   moves by them.
+6. **How the bootstrap line is applied.** The signed line reads: "Each letter must hold in at least 95% of bootstrap resamples of the
+   pairs." (L861). For this test the line is applied in form C: a resample counts for a letter only if all four values of T in that same
+   resample are strictly on the letter's side (T > 0 for an upward letter, T < 0 for LIMIT; T = 0 does not count), and a letter stands only
+   if at least 1,900 of 2,000 resamples count; the word, the threshold on T and the stratum clauses are read on the sky itself. The change
+   was made after a rehearsal on mock skies left the upward letter out of reach with the line as first applied (word and threshold in 95
+   per cent of the resamples): the outcome of the trials, the diagnosis of where the letters were lost and the shortened plan are public
+   (calcs/dr4_wb1_forecast_spec.md, additions of 2026-12-18 16:53, 18:28 and 21:53 UTC; commits a4bc11a, e7b31dc, a878595 and 05c2df1). It
+   was made before any pair of this test was pulled. The outcome under the line as first applied, and under the same line at 80 per cent,
+   counted jointly in the same way, is printed beside the result.
+7. **Stops and the pairs.** A stop before the wide pairs are pulled leaves them unread and ends the registration; they may enter a later
+   test only under a new registration and a new dated amendment, both public before those pairs are pulled. From the start of the pull of
+   the wide pairs every way of not completing spends them and contributes 0; the outcome is final seven days after the creation time of
+   the first archive job of that pull.
+8. **The firewall (§8.2, L610-613), applied for this test in this form.** This is a change in form, and the signature covers it.
+   Clause (c), power on mock skies with DR4 errors, is applied as the registration's gates. Clause (a): in place of the cut-ladder regression of §8.4,
+   which belongs to Test 3's path and was passed for it (PREREG-DR4-T3T4.md Section 10), the data path of this test has its own identity
+   regression against Test 3's loader (on the DR4 rows of the 14,070 pairs already read: bit for bit with the axis-turn correction off and
+   on, commit eead484, and the radial-velocity rule against an independent recomputation), and the tables' builder and the decision
+   program have the identity checks listed in the registration's appendix, section 10; all are made once before the signature, on EDR3 data, mock skies and the DR4
+   rows of the 14,070 pairs already read; no row of a pair of this test. Clause (b): the six-gate audit was passed for
+   Test 3 and is not run again; for this test the manifest of pull A is recomputed, and its gate file is required by the steps that the
+   registration lists (appendix, section 9).
+9. **Unchanged.** Rules 1 to 4 and 6 of 9A.2; rule 7 for the two deciding readings only (item 5); rule 5 except that Test 4 is read beside
+   SUPPORT too and moves no cell in this test; the amounts of 9A.4 except those that depend on Test 4, with SUPPORT's +3 added; "Companion
+   labels never define the clean strata." (L823). "No letter" moves nothing.
+
 ## 10. Build list (revised)
 
 Blocking items are marked ⛔ — no DR4 sky read until they pass.
