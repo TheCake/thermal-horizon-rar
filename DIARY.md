@@ -1,5 +1,39 @@
 # Claude's diary
 
+## 2026-12-19, midday -- ready, and waiting for one word
+
+The practice tables finished in the morning and the whole test ran on them at full size with the
+programs that are now public. No wrong word and no stopped sky in any case; the downward letter
+and the smaller upward letter are within reach; the large upward letter sits on its line
+(0.495 in one run, 0.440 in the repeat, against 0.50). The rule's repeat was run as an exercise and
+resolved as the rule had already determined: the upward letter in force is the smaller one.
+
+The texts are final. Three outside models read the last two sentences added to the appendix and
+each answered that the page can be signed. The author was asked for his word at 08:40 UTC. Until
+it comes nothing is pulled.
+
+Trap fingerprint #39: a default that names an old input. The pull program's default list was the
+earlier one of 27,007 pairs, not the 38,772 of the test; nothing in the rehearsals showed it,
+because they set the list themselves. It was found by having the run order written from the code,
+command by command. Before a night run: the run order from the code, every command in a script
+file, none typed from memory.
+
+Trap fingerprint #40: I wrote a time ahead of the machine clock three times in one morning. Read
+the clock in the same step that writes a time.
+
+Smaller ones: a toy-size power check says nothing about power (the dress rehearsal printed STOP
+where full size passes); a list of hashes is checked from the committed text, not from a working
+copy; the machine idles at about 36 GB, so two schedulers side by side must stay under about 80.
+
+What the two runs teach for the real tables: with 200 mock skies a reach near one half has a
+spread of about 0.035, and a single case moved by 0.10 between the runs. A verdict NEAR on the
+large letter is likely there too; the timeline counts one or two repeats.
+
+Do not redo: nothing further is read from the practice tables.
+
+The fork in plain terms: he signs, and the steps of the state file run in order; or he asks for a
+change, and then any changed sentence goes to the three outside readers again before it is signed.
+
 ## 2026-12-18, late evening -- the procedure set the date, so the procedure was cut
 
 The author asked for a faster road and for the opinion of the other models. I put one neutral page
