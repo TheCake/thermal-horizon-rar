@@ -9,7 +9,7 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-19 11:04 UTC = 12:04 CET)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-19 11:52 UTC = 12:52 CET)
 
 - Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8),
   §9B (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions (a3d2a43, 1a235e7).
@@ -22,15 +22,15 @@ are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
   STAGE 4QL: calibrated read, LIKE NEWTON for the occupation law at 0.9 (p_L below 0.002, p_N 0.19 /
   0.06), simple UNDECIDED at 0.9, LIKE NEWTON at 0.8; NOT BLIND; 0.5 and below not resolved.
   STAGE 4QM: weight BRACKETED AT 0.15 (0.10 lower by 29 / 28, 0.20 by 11 / 10): condition met.**
-- **DR4 (test WB1): NOT SIGNED; NOTHING PULLED; HIS WORD "SIGN" ASKED 12-19 08:40 UTC, NOT YET GIVEN.**
-  Fast route ("Go F"; 05c2df1). Texts FINAL (three outside models "SIGN"; 63 hashed files unchanged;
-  only the signature marks pending): private/t3_prep/dr4_prereg_fast_page_1219.md,
-  dr4_prereg_fast_appendix_1219.md, dr4_amendment_fast_1219.md. Programs public (5f3d7a7), whole chain
-  rehearsed 46 of 46 (4f7a5c6): NO listed file may change. Practice tables at full size + the repeat
-  (6bfbede, 25a8e4c): no wrong word, no stopped sky, LIMIT 0.88-0.94, SUPPORT 0.66-0.84, DETECTION at
-  the line (0.44-0.73), so the upward letter is most likely SUPPORT (+3). **On his word: STATE.md
-  top block (private/t3_prep/), steps 1-5, scripts in run_1219/, runbook wb1_runbook_1219.md; every
-  pull needs WB1_LIST=v4 (the scripts set it).** Then 10 h tables, 10-14 h gates, the read.
+- **DR4 (test WB1): SIGNED 12-19 11:25 UTC ("sign, go"). RUNNING.** Amendment DR4.md §9C (00a0e75);
+  registration PREREG-DR4-WB1.md (0e54dee = the commit every list check uses); pull A (no motions) and
+  its gate PASS, 38,727 of 38,772 pairs kept (b1fd5ba); DIRA = data/dr4_wb1_pull_A_20261219T112642Z.
+  **The 36 tables on the real errors started 11:50 UTC, end about 21:00-23:30 UTC. NO listed file
+  and nothing under calcs/ may change (a change is a registered STOP).** Then by the runbook
+  (private/t3_prep/wb1_runbook_1219.md sections 4-12; state private/t3_prep/STATE.md): list check,
+  mark 2 + error rates, pull B1, mark 3, pull B2 (attended), the read ONCE, about 09:00-14:30 UTC
+  12-20. Every gate is PASS or STOP: on a STOP report and wait. Every pull needs WB1_LIST=v4. No
+  motion of a candidate pair read yet; 35 and 8 unmoved. Practice tables: upward letter likely +3.
 - **IDEA-INDEX.md** (725 rows): grep before any new test; one row per verdict (calcs/index_add.py).
 - **THE OBJECT TABLE**: 149 disks + 93 dwarfs halved by SHA-256 of the name; **2 of 6 locked tests
   spent; never rerun object_locked.py except with `check`**.

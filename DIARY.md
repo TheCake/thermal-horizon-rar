@@ -1,5 +1,19 @@
 # Claude's diary
 
+## 2026-12-19, noon -- signed
+
+He signed at 11:25 UTC with "sign, go". The amendment and the registration went out as two
+commits, the 63 files named by hash matched, the first pull (no motions) took 22 minutes and kept
+38,727 of 38,772 pairs, and the 36 tables on the real errors started at 11:50.
+
+One look made after the gate: the pull's note counts 678 rows without an error value, while the
+gate lost a single pair for that reason. The 678 are neighbouring catalogue entries with a position
+only; no star of a kept pair is among them. A count in a note is over the rows pulled, not over
+the stars kept: check which before reading it as a loss.
+
+The fork in plain terms: from here every step is a gate that passes or stops. A stop is reported
+and nothing is rerun by hand.
+
 ## 2026-12-19, midday -- ready, and waiting for one word
 
 The practice tables finished in the morning and the whole test ran on them at full size with the
