@@ -1,0 +1,12 @@
+list: k
+list_sha256: 96bbd5de61f36b0e10c5771d180998d066192e8986aa34a8cb7c453f62959274
+status: OK
+class: rehearsal
+WB1 DECISION PROGRAM, RESOLVE mark3. Machine clock 2026-12-19 10:57:20 UTC. Near quantities of the first run: ['DETECTION'].
+resolve-mark3-inputs PASS: repeat clean; first run and repeat share program, tables, b1
+  DETECTION: first run False, repeat False -> stands
+UPWARD LETTER IN FORCE AFTER THE REPEAT: SUPPORT; ELIGIBILITY: PASS
+checks: 1 of 1 PASS
+run time 1 s; program SHA-256 291d4944fdb90cb555571f9bb01183363a6a43d4e8207b0f0cb60cf796850e6a; class rehearsal
+result <a file outside the repository>; status OK; its SHA-256 in dr4_wb1_decide_rehearsal_mark3_resolved.pkl.sha256; the gate comes last
+gate to be written after this record: kind mark3, list k, list_sha256 96bbd5de61f36b0e10c5771d180998d066192e8986aa34a8cb7c453f62959274, manifest_sha256 7d07bc614d6f024f619ef7bc4efdca6c54a04b5fb7c13da7918b6ca96e130ed0, result_sha256 = the sidecar's; mark3 resolved: words {'L1': True, 'DETECTION': False, 'SUPPORT': True, 'LIMIT': True}; upward SUPPORT; first 607a175457cf7487579b0cc453d5816d795f504cefceb7a831ea7dcbe05102dd; repeat 9dd4f4abc4bde60857558789a9c688c41c86c83b505e9cef2f52a1e24f6661b5

@@ -1265,3 +1265,56 @@ skies, the mock skies with their resamples and the combining step are all run an
 first run they took 31, 111 and 9 minutes. If the machine
 is needed for the tables on the real errors before the repeat has ended, the repeat is stopped and
 a later addition says so. Nothing else is read from set k unless a later addition fixes it first.
+
+## Addition, 2026-12-19 11:01 UTC: the repeat of power mark 3 on set k
+
+This addition records the repeat that the addition of 08:37 UTC fixed before it was run. Mock skies
+only. The registration and its amendment are not signed; no DR4 row of the candidate pairs has
+been requested; nothing here moves a credence or chooses the sample.
+
+**The run.** The repeat ran to its end and was not stopped: ten jobs, all with exit 0, from 08:38
+to 10:57 UTC (the reference skies 28 minutes, the mock skies with their resamples 102 minutes, the
+combining step 9 minutes, the resolving step seconds). The sizes are those of the first run (200
+mock skies per case, 100 resamples each); the seed base is raised by 500 by the program's option
+for a repeat (calcs/dr4_wb1_decide.py, REPEAT_OFFSET), and the resolving step checks that the two
+runs share the program, the tables and the close-pair step. Outputs:
+data/dr4_wb1_k_mark3_repeat.txt (654 of 654 checks pass) and data/dr4_wb1_k_mark3_resolved.txt
+(1 of 1).
+
+**What it shows.** The two hypotheses resolve (largest overlap 0.0255). The share of mock skies
+stopped at the read is 0.000 in each of the eight cases. No wrong word appears: under the Newtonian
+truth LIKE THE LAW is 0.000 in the four cases, and under the law at 1 and at 0.8 LIKE NEWTON is
+0.000 in the four cases. Reach of each letter, smallest to largest over the four cases:
+
+| Letter | Form A | Form B | Form C | Form C, second reading binding |
+|---|---|---|---|---|
+| LIMIT | 0.770 to 0.840 | 0.860 to 0.940 | 0.935 to 0.980 | 0.900 to 0.930 |
+| SUPPORT | 0.455 to 0.670 | 0.660 to 0.820 | 0.745 to 0.865 | 0.725 to 0.840 |
+| DETECTION | 0.010 to 0.080 | 0.180 to 0.320 | 0.450 to 0.700 | 0.440 to 0.695 |
+
+As in the first run, forms A and B are given without the second reading only.
+
+**The verdict after the repeat.** Taken alone, the repeat reads PASS: LIMIT and SUPPORT are within
+reach, the stopped share is under 0.20, the hypotheses resolve, and DETECTION is not within reach
+at 0.440, which lies below the band 0.45 to 0.55. The resolving step: DETECTION is not within reach
+in the first run and not within reach in the repeat, so it stands as not within reach; the upward
+letter in force on set k is SUPPORT; the conditions of power mark 3 are met, and the gate of the
+mark is written for set k. That file is a stand-in of the practice class, which no step on the
+real tables accepts: it is the program's record of the step, and the repeat stays what the
+addition of 08:37 UTC fixed, for information and not a gate of the test. For DETECTION this is the
+outcome that the rule had already determined.
+
+**Between the two runs.** In the column that decides (form C, second reading binding) the reach of
+a letter in a single case moves by up to 0.10, and by up to 0.11 in any column of the table:
+DETECTION, with the boost table of H0 67.4 as truth, reads 0.540 and then 0.440 in one drawing
+direction, and 0.495 and then 0.560 in the other, so the case with the smallest reach is not the
+same in the two runs. For 200 mock skies and a share near one half, the sampling spread of one run
+is about 0.035 and that of the difference of two runs about 0.05 (binomial). A reach within about
+0.05 of the line of 0.50 is therefore not told from the line by one run of this size. The band and
+the repeat exist for that case, and the same may happen on the tables built on the real errors.
+
+**What follows.** Nothing in the page and the appendix prepared for the signature is changed. The
+steps that the real tables may require (the repeat, the resolving step, the gate after it) have
+now run once at full size with the programs prepared for the signature (5f3d7a7). Set k does not
+say how the tables built on the real errors will behave. Nothing further is read from set k unless
+a later addition fixes it first.
