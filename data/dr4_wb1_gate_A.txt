@@ -1,0 +1,19 @@
+kind: A
+gate of pull A (calcs/dr4_wb1_data.py gateA)
+list: q
+candidate_list: v4
+list_sha256: df46c118e218d09a6bccd09747f1599ba088d0be91a8a65f7baef3a1acb1eae7
+manifest_sha256: d875a7764ea4f9a772f1c3a60fb6159f5cf635af89f534af1ce1a845eeb6c597
+kept_pairs_sha256: 456790b6556f9dba219eee2cba46bd6c1d225beb6ff386f6d64db4204d0fc33e
+match: matchlocal
+job records of this directory: 53
+kept_pairs.csv equal to the pull script's kept_pairs() from pullA.vot and counterparts.csv: True
+pairs 38772; kept 38727; lost 45 (0.0012)
+manifest checks (edges from its own ruwe column, strata, list identifiers, bins from the catalogue separation): True
+lost in bin 0 (0.2 to 2 kAU): 39 of 27418 (0.0014)
+lost in bin 1 (2 to 6 kAU): 5 of 7355 (0.0007)
+lost in bin 2 (6 to 20 kAU): 1 of 3338 (0.0003)
+lost in bin 3 (20 to 50 kAU): 0 of 661 (0.0000)
+strata_edges: 1.0225980281829834,1.0715830326080322,1.4386124014854431
+lost-pair limit 0.05 overall and in each of 2-6, 6-20, 20-50 kAU
+PASS
