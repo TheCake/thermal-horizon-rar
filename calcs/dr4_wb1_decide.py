@@ -23,16 +23,21 @@ overwritten; it is written before anything of it is printed; every step records
 the SHA-256 of its inputs and verifies those of the step before; a failed check
 means verdict FAIL, no gate file, exit 1. The read writes no result file of any
 kind unless its result is complete: a failure or an interruption after its attempt
-file appends one line to that file and nothing else (ruling N22). Class real
-refuses to run while a switch of the side reading (SIDE_BINDS, ruling N23) is unset.
+file appends one line to that file and nothing else (PREREG-DR4-WB1.md, Section 12). Class real
+refuses to run while a switch of the side reading (SIDE_BINDS, PREREG-DR4-WB1.md, Sections 7 and 10) is unset.
   mark2 [--repeat]
   resolve mark2 | resolve mark3                  (the near-the-mark repeat, PREREG-DR4-WB1.md, Section 6)
   b1 --data <npz> --pairs <csv> --mark2 <pkl> --units n|all
   mark3 ref <H> <r> <d> | mark3 reach <H> <r> <d> | mark3 combine   (--b1 <pkl> [--repeat])
   read --mark3 <pkl> [--resolved <pkl>] --data <npz> --pairs <csv>
   cells --read <pkl> --test4 <file>
+  rates <N|CT1|CT08|N-ecc|CT1-ecc|CT08-ecc> <k0> <k1> ; rates combine --candidates <list> (the gate of the error
+                                                 rates and of the eccentricity truths, PREREG-DR4-WB1.md, Section 10)
+  others --read <pkl> --mark3 <pkl> --data <npz> --pairs <csv>   (the four readings with rho 0 and 1, after the
+                                                 letter; they fire nothing; PREREG-DR4-WB1.md, Section 7)
+The real set q decides on two readings (rho nested, the two boost tables).
 TRIALS (any list, registered values; class 'trial', refused by every real mode):
-  rates <N|CT1|CT08> <k0> <k1> --list h ; rates combine --list h      (PREREG-DR4-WB1.md, Section 10)
+  rates <truth> <k0> <k1> --list h ; rates combine --list h      (PREREG-DR4-WB1.md, Section 10)
   gate4ql ; gatefull                                                   (identity gates)
 REHEARSAL (--rehearsal: overrides allowed, names dr4_wb1_decide_rehearsal_*, gates
 and work files in the rehearsal directory, class 'rehearsal'):
@@ -73,9 +78,24 @@ G2 = F.G2
 PRINT = dict(quiet=False)
 
 
+def mask_paths(s):
+    """outside class real no absolute local path is printed or written: the temporary root of the run
+    reads <T>, the repository root <repo> (both spellings of the separator, and the doubled backslash of
+    a repr; case ignored)"""
+    if RUN.get('cls') == 'real':
+        return s
+    for root_, tag_ in ((RUN.get('tmp'), '<T>'), (ROOT, '<repo>')):
+        if root_:
+            for v_ in sorted({root_, root_.replace('\\', '/'), root_.replace('\\', '\\\\')}, key=len, reverse=True):
+                s = re.sub(re.escape(v_), lambda m_: tag_, s, flags=re.I)
+    return s
+
+
 def out(s=''):
-    """every line goes to the output; real modes print only after the files are written"""
-    F.LINES.append(str(s))
+    """every line goes to the output; real modes print only after the files are written; outside
+    class real the local roots are masked (mask_paths)"""
+    s = mask_paths(str(s))
+    F.LINES.append(s)
     if not PRINT['quiet']:
         print(s, flush=True)
 
@@ -108,7 +128,7 @@ N_MOCK_BOOT, N_RES, RES_HOLD = 200, 100, 95     # reach with the bootstrap (PRER
 N_MOCK_STOP = dict(mark2=500, mark3=200)        # the mock STOP (PREREG-DR4-WB1.md, Section 4)
 N_BOOT, BOOT_HOLD = 2000, 1900                  # the read (PREREG-DR4-WB1.md, Section 7)
 N_WDEV = 500                  # the wide-bin rule's reference (PREREG-DR4-WB1.md, Section 7)
-N_GOF = 500                   # close-bin goodness of fit (PREREG-DR4-WB1.md, Section 4)
+N_GOF = 500                   # close-bin goodness of fit (PREREG-DR4-WB1.md, Section 9, step 5)
 REACH_P = 0.50
 T_DET, T_SUP, T_LIM = 25.0, 10.0, 10.0
 P_HI, P_LO, CAP = 0.05, 0.01, 0.01
@@ -118,14 +138,31 @@ NEAR_SHARE, NEAR_O = (0.45, 0.55), (0.08, 0.12)
 FC_LO0, FC_HI0 = 0.10, 0.35
 FW_MAX = 0.50
 DELTAS, DELTAS_SIDE = (-0.10, 0.0, 0.10), (-0.20, 0.0, 0.20)
-# ruling N23: the side reading with the wider box binds the letters of a direction when its switch is on.
-# Both are set at the freeze from the outcome of the error-rate trial by the rule of N15 (True: binding,
-# False: not binding) and named in the registration; None = unset: class real refuses to run, trials and
-# rehearsals run with them unset (read as off) and print every outcome without and with the side reading
-SIDE_BINDS = dict(upward=None, limit=None)
+# PREREG-DR4-WB1.md, Sections 7, 7b and 10: the side reading with the wider box binds the letters of a
+# direction when its switch is on (True: binding, False: not binding; None would be unset, and class real
+# refuses to run with an unset switch). Every outcome is printed without and with the side reading. Both are
+# set ON (binding), without a rule (the fast route, 2026-12-18):
+SIDE_BIND_UPWARD = True       # the upward letters (DETECTION and SUPPORT)
+SIDE_BIND_LIMIT = True        # LIMIT
+SIDE_BINDS = dict(upward=SIDE_BIND_UPWARD, limit=SIDE_BIND_LIMIT)
+# PREREG-DR4-WB1.md, Section 7: where the read requires the sign clauses of a letter. 'sky': on the sky
+# itself; 'half': in at least half of the bootstrap resamples instead (word and threshold stay on the sky
+# and in at least 1,900 of 2,000 resamples). Set at the freeze; None = unset: class real refuses to run,
+# trials and rehearsals apply 'sky' and print the letter of both forms. THE LINE SET AT THE FREEZE:
+CLAUSES_FORM = 'sky'          # 'sky' or 'half' (set: the first form stays, by the trials of 2026-12-18)
+# PREREG-DR4-WB1.md, Section 7: how the bootstrap of the read (2,000 resamples) and of the reach at power mark 3
+# (100 resamples) holds a letter, the same for every letter. 'A': the word and the threshold in every read in at
+# least 95 per cent of the resamples; 'B': the same in at least 80 per cent; 'C': T of the letter's sign in every
+# read in at least 95 per cent of the resamples, the word and the threshold read on the sky itself. None = unset:
+# class real refuses to run; trials and rehearsals judge by 'A' and say so. THE LINE SET BY THE AUTHOR:
+BOOT_FORM = 'C'               # set: form C (the fast route, 2026-12-18); A and B are printed beside it
+BOOT_SHARE = dict(A=0.95, B=0.80, C=0.95)
 OLD_PINS = (0.10, 0.20, 0.35)
 NESTED = 'n'
-KW_VALUES = (0.25, 0.35, 0.5, 0.7)
+KW_VALUES = (0.25, 0.35, 0.5, 0.7)                   # the forecast and stand-in sets f, g, h
+KW_REAL = (0.25, 0.35, 0.5, 0.7, 1.0, 1.4)           # PREREG-DR4-WB1.md, Section 4: the real set q and the set k
+KW_EDR3 = (0.25, 0.35, 0.5, 0.7)    # the scale grid of the corrected EDR3 tables whose best nodes the settings take
+KW_ASDR4 = 0.5                      # PREREG-DR4-WB1.md, Section 6: the companion motion scale in the setting "as DR4"
 FF_VALUES = (0.05, 0.10)
 SQ_VALUES = (0.0, 0.1, 0.2, 0.3)
 WS_BASE = (0.0, 0.045, 0.10, 0.20)
@@ -141,9 +178,19 @@ GATE_B1 = os.path.join(ROOT, 'data', 'dr4_wb1_gate_B1.txt')
 GATE_MARK3 = os.path.join(ROOT, 'data', 'dr4_wb1_gate_mark3.txt')
 GATE_MARK2 = os.path.join(ROOT, 'data', 'dr4_wb1_gate_mark2.txt')       # PREREG-DR4-WB1.md, Section 6
 GATE_A = os.path.join(ROOT, 'data', 'dr4_wb1_gate_A.txt')               # written by the data side
+# PREREG-DR4-WB1.md, Section 10: the gate of the error rates and the truths of the eccentricity weight on the real tables
+GATE_RATES = os.path.join(ROOT, 'data', 'dr4_wb1_gate_rates.txt')
 REAL_LIST = 'q'
-R_FORMAT_LISTS = ('h', 'q')
-QLOGS = {'h': os.path.join(ROOT, 'data', 'dr4_wb1.log'), 'q': os.path.join(ROOT, 'data', 'dr4_wb1_real.log')}
+R_FORMAT_LISTS = ('h', 'q', 'k')
+QLOGS = {'h': os.path.join(ROOT, 'data', 'dr4_wb1.log'), 'q': os.path.join(ROOT, 'data', 'dr4_wb1_real.log'),
+         'k': os.path.join(ROOT, 'data', 'dr4_wb1_k.log')}
+# the units each table set declares (rho options; every boost table of the configuration): the real set q and the
+# forecast set h six units, the set k the two nested units only (trial and rehearsal classes); 'fk' = the stand-in
+# tables of f declared like k (two nested units), for rehearsals of a two-unit list
+SET_UNITS = {'q': ('n',), 'h': ('n', '0', '1'), 'k': ('n',), 'f': ('n', '0', '1'), 'fk': ('n',)}
+# PREREG-DR4-WB1.md, Section 7: the real set q decides on two readings (rho nested, the two boost tables); the four
+# readings with rho 0 and 1 are read after the letter by the mode `others`, which fires nothing
+OTHER_RS = ('0', '1')
 # the switches of the identity gates (fixed in real modes; set by a rehearsal or a gate)
 SW = dict(truths='posterior', caps=True, clauses='outside')
 RUN = dict(cls='trial', tmp=None, prefix='dr4_wb1_decide_trial_', real=False, qlog=None)
@@ -158,7 +205,8 @@ def is_real_name(path):
     """a name only class real may write: the two gates, and every data/dr4_wb1_decide_*
     that is not a rehearsal's or a trial's (results, attempt files, work directories)"""
     a = os.path.normcase(os.path.abspath(path))
-    if a in (os.path.normcase(GATE_B1), os.path.normcase(GATE_MARK3), os.path.normcase(GATE_MARK2)):
+    if a in (os.path.normcase(GATE_B1), os.path.normcase(GATE_MARK3), os.path.normcase(GATE_MARK2),
+             os.path.normcase(GATE_RATES)):
         return True
     d, b = os.path.split(a)
     while d != os.path.dirname(d) and os.path.normcase(d) != os.path.normcase(DATA_DIR):
@@ -212,7 +260,7 @@ def write_atomic(path, data):
 def publish_exclusive(tmp, path, nt=None):
     """move tmp to path only if path does not exist (FileExistsError otherwise): os.rename on
     Windows refuses an existing destination; elsewhere os.rename would overwrite, so a hard link
-    (which refuses an existing name on every system) and then the unlink of tmp (ruling N24 (f));
+    (which refuses an existing name on every system) and then the unlink of tmp (PREREG-DR4-WB1.md, Section 12);
     nt: the branch, for the test only"""
     if (os.name == 'nt') if nt is None else nt:
         os.rename(tmp, path)
@@ -259,8 +307,9 @@ def cfg_of(lst, alias=False, set_='', root=None):
     the noise-factor grid is the one the set declares (q: the twelve registered factors of
     PREREG-DR4-WB1.md, Section 4 (a); f: the stand-in tables' eight; h: the forecast tables' ten); load_run_x checks
     every table against it by value, with the spreads, the amplitude nodes and the weight"""
-    if alias:
-        c = dict(F.CFG_FULL, name='alias', list=lst, amps=(0.0, 1.0), fcgrid=F.FC_COARSE,
+    tab_lst = 'f' if lst == 'fk' else lst            # the stand-in 'fk' reads the tables of f
+    if alias or lst == 'fk':
+        c = dict(F.CFG_FULL, name='alias', list=tab_lst, amps=(0.0, 1.0), fcgrid=F.FC_COARSE,
                  fpmgrid=tuple(F.FPM_EDR3), truth_amps=(0.0, 1.0), asdr4_fpm=(1.2, 1.2, 3.0),
                  alias_r=True)
     else:
@@ -269,10 +318,14 @@ def cfg_of(lst, alias=False, set_='', root=None):
     c['weights'] = W_BASE
     c['set'] = set_
     c['root'] = root or 'data'
-    declared = {'q': FPM_REAL, 'f': tuple(F.FPM_EDR3), 'h': tuple(F.FPM_FULL)}
+    declared = {'q': FPM_REAL, 'k': FPM_REAL, 'f': tuple(F.FPM_EDR3), 'fk': tuple(F.FPM_EDR3), 'h': tuple(F.FPM_FULL)}
+    kw_declared = {'q': KW_REAL, 'k': KW_REAL, 'f': KW_VALUES, 'fk': KW_VALUES, 'h': KW_VALUES}
     if lst not in declared:
         sys.exit(f'dr4_wb1_decide: no grid is declared for the table set {lst!r}')
     c['fpmgrid'] = declared[lst]
+    c['kwgrid'] = kw_declared[lst]
+    c['rs'] = SET_UNITS[lst]                         # the list's own declaration of its units
+    c['units_list'] = lst
     return c
 
 
@@ -286,6 +339,41 @@ def tag_of(cfg, h, w, r, p):
 
 
 F.tag_of = tag_of                        # used by the reader's own functions (gatefull)
+
+
+def kw_declared(tag):
+    """the companion-motion-scale grid a table was built with, as the queue of the builder declares it by the tag's
+    class (calcs/dr4_wb1_real_queue.py: KW6 for its six-node classes, KW4 otherwise), read from that file's text"""
+    if 'kw' not in KW_DECL:
+        t = io.open(os.path.join(HERE, 'dr4_wb1_real_queue.py'), encoding='utf-8').read()
+        g = lambda nm: re.search(rf"^{nm} = '([^']*)'", t, re.M).group(1)
+        KW_DECL['kw'] = (tuple(float(x) for x in g('KW4').split(',')), tuple(float(x) for x in g('KW6').split(',')),
+                         tuple(re.findall(r"'([^']+)'", re.search(r'^KW6_CLASSES = \(([^)]*)\)', t, re.M).group(1))))
+    kw4, kw6, cls6 = KW_DECL['kw']
+    return kw6 if tag.startswith(cls6) else kw4
+
+
+KW_DECL = {}
+
+
+def setting_nodes_v(cfg, nodes, st, a):
+    """the reader's setting_nodes, with the companion motion scale taken by VALUE: the reader carries the index of
+    the EDR3 best node (on the EDR3 tables' four-node grid KW_EDR3) over to the configuration's grid; here the
+    value is read on KW_EDR3 and placed on the configuration's grid by value; in the setting "as DR4" it must be
+    KW_ASDR4 (0.5) on every grid"""
+    nd, notes = F.setting_nodes(cfg, nodes, st, a)
+    if 'edr3' not in KW_DECL:
+        t = io.open(os.path.join(HERE, 'stage4qg_runk.py'), encoding='utf-8').read()
+        KW_DECL['edr3'] = tuple(float(x) for x in re.search(r'^KW_NEW = \[([^\]]*)\]', t, re.M).group(1).split(','))
+    if KW_DECL['edr3'] != KW_EDR3:
+        sys.exit(f'dr4_wb1_decide: the EDR3 tables\' scale grid {KW_DECL["edr3"]} (calcs/stage4qg_runk.py KW_NEW) is '
+                 f'not {KW_EDR3}; the run stops')
+    v = KW_EDR3[nd['kw']]
+    grid = [round(x, 9) for x in cfg['kwgrid']]
+    if (st == 'as DR4' and abs(v - KW_ASDR4) > 1e-12) or round(v, 9) not in grid:
+        sys.exit(f'dr4_wb1_decide: the companion motion scale of the setting "{st}" is {v:g}, not '
+                 f'{"the registered 0.5" if st == "as DR4" else "a node of the grid"} {list(cfg["kwgrid"])}; the run stops')
+    return dict(nd, kw=grid.index(round(v, 9))), notes
 
 
 def files_of(cfg, tag, p):
@@ -309,17 +397,22 @@ def load_run_x(cfg, tag, pop, w):
         sq = tuple(float(x) for x in z['SQ'])
         eta, wr = float(z['eta']), float(z['wr'])
         kwn = int(z['STD'].shape[5])
+        kwv = tuple(float(x) for x in z['KW']) if 'KW' in z.files else None
     lpp = np.load(os.path.join(ROOT, f['l9i']), mmap_mode='r')
-    want = (len(ag), 4, len(cfg['fcgrid']), 2, len(cfg['fpmgrid']), 4, 4, len(cfg['wsgrid']), 4, 20, 6)
-    ok = (abs(eta - F.ETA) < 1e-12 and abs(wr - w) < 1e-12 and kwn == 4
+    nkw = len(cfg['kwgrid'])
+    want = (len(ag), 4, len(cfg['fcgrid']), 2, len(cfg['fpmgrid']), nkw, 4, len(cfg['wsgrid']), 4, 20, 6)
+    ok = (abs(eta - F.ETA) < 1e-12 and abs(wr - w) < 1e-12 and kwn == nkw
+          and (kwv is None or (len(kwv) == nkw and np.allclose(kwv, cfg['kwgrid'], atol=1e-12, rtol=0)))
+          and len(kw_declared(tag)) == nkw and np.allclose(kw_declared(tag), cfg['kwgrid'], atol=1e-12, rtol=0)
           and len(LNPI) == len(cfg['fcgrid']) and len(fpm) == len(cfg['fpmgrid'])
           and np.allclose(fpm, cfg['fpmgrid'], atol=1e-12, rtol=0)
           and len(sq) == len(SQ_VALUES) and np.allclose(sq, SQ_VALUES, atol=1e-12, rtol=0)
           and len(ag) == len(cfg['amps']) and np.allclose(ag, sorted(cfg['amps']), atol=1e-12, rtol=0)
           and tuple(lpp.shape) == want)
     check(f'grid-{tag}', ok, f'stored amplitude nodes {ag}, noise factors {list(fpm)}, spreads '
-          f'{list(sq)}, (eta, wr) ({eta}, {wr}), axis lengths {tuple(lpp.shape)}; needed '
-          f'{sorted(cfg["amps"])}, {list(cfg["fpmgrid"])}, {list(SQ_VALUES)}, ({F.ETA}, {w}), {want}')
+          f'{list(sq)}, companion motion scale {list(kwv) if kwv else f"{kwn} nodes, values not stored in the table"} (the builder queue declares {list(kw_declared(tag))} for this tag), (eta, wr) '
+          f'({eta}, {wr}), axis lengths {tuple(lpp.shape)}; needed {sorted(cfg["amps"])}, {list(cfg["fpmgrid"])}, '
+          f'{list(SQ_VALUES)}, {list(cfg["kwgrid"])}, ({F.ETA}, {w}), {want}')
     if not ok:
         sys.exit(f'dr4_wb1_decide: {tag} cannot be read as described; the run stops, nothing written')
     src = [ag.index(a) for a in cfg['amps']]
@@ -426,7 +519,7 @@ def gate_queue(cfg, rs):
     of the set, after its last recover line, an end line with exit 0; no failed-gates line of
     any id of the set anywhere in the log"""
     L = cfg['list'] + cfg.get('set', '')
-    if cfg['list'] not in ('h', 'q'):
+    if cfg['list'] not in R_FORMAT_LISTS:
         out(f'queue-log gate: not applied (list {L}: tables of a trial or a rehearsal)')
         return True
     log = RUN.get('qlog') or QLOGS[cfg['list']]
@@ -455,8 +548,8 @@ def load_data(npz, pairs_csv=None, test4_csv=None, need_test4=False):
     """the data side (calcs/dr4_wb1_data.py; PREREG-DR4-WB1.md, Sections 2 and 9): npz with exactly counts, pairs and meta (a 0-d str array holding ONE JSON
     object); the per-pair csv (columns stratum, sbin, iv, ig, and class in the last column).
     Refused (sys.exit, before anything is read of the pairs): a class other than this run's
-    (PREREG-DR4-WB1.md, Section 10); a rehearsal file without the marker or a real file with it; class real with a
-    table-set letter other than q (PREREG-DR4-WB1.md, Section 2); a missing or empty key the step needs, a hash that is
+    (the classes of the program, no rule of the registration); a rehearsal file without the marker or a real file with it; class real with a
+    table-set letter other than q (PREREG-DR4-WB1.md, Sections 2 and 4); a missing or empty key the step needs, a hash that is
     not 64 hex digits (PREREG-DR4-WB1.md, Section 12). PREREG-DR4-WB1.md, Sections 11 and 12: pairs_csv_sha256 and, for the read,
     test4_csv_sha256 are recomputed from the files and compared with the meta. Returns
     (counts, pairs, meta): meta holds the keys of the data side's meta as read, plus
@@ -471,12 +564,12 @@ def load_data(npz, pairs_csv=None, test4_csv=None, need_test4=False):
     dcls = raw.get('class')
     if dcls not in ('real', 'rehearsal') or (dcls == 'real') != (RUN['cls'] == 'real'):
         sys.exit(f'dr4_wb1_decide: the data file {npz} is of class {dcls!r}; this run is of class '
-                 f'{RUN["cls"]}; refused (PREREG-DR4-WB1.md, Section 10)')
+                 f'{RUN["cls"]}; refused (the classes of the program, no rule of the registration)')
     if (raw.get('marker') == MARK) != (dcls == 'rehearsal'):
         sys.exit(f'dr4_wb1_decide: the data file {npz}: rehearsal marker {"missing" if dcls == "rehearsal" else "present"}')
     if (raw.get('list') == REAL_LIST) != (dcls == 'real'):
         sys.exit(f'dr4_wb1_decide: the data file {npz}: table-set letter {raw.get("list")!r} does not fit class '
-                 f'{dcls} (PREREG-DR4-WB1.md, Section 2)')
+                 f'{dcls} (PREREG-DR4-WB1.md, Sections 2 and 4)')
     need = ['list', 'candidate_list', 'list_sha256', 'manifest_A', 'manifest_B1', 'pairs_csv_sha256', 'which',
             'gate_mark2_sha256']
     if need_test4:
@@ -585,7 +678,7 @@ def box_truths(box, cfg, weights):
     fcs = [grid[i] for i in box_nodes(box, cfg)]
     for fc in (min(fcs), max(fcs)):
         for dl in (-0.10, 0.10):
-            # ruling N24 (e): the same nearest-end rule as the truths after B1 (land, ruling N13)
+            # PREREG-DR4-WB1.md, Section 6: the same nearest-end rule as the truths after B1 (land)
             iw = land(cfg, idx[round(fc, 6)], dl)
             fw = grid[iw]
             for w in (min(weights), max(weights)):
@@ -625,7 +718,7 @@ def land(cfg, ic, delta):
 def axes_of(cfg, box):
     """the values of every nuisance axis, for reading ends by value"""
     return dict(fpm=list(cfg['fpmgrid']), sq=list(SQ_VALUES), ws=list(cfg['wsgrid']),
-                kw=list(KW_VALUES), w=list(cfg['weights']),
+                kw=list(cfg['kwgrid']), w=list(cfg['weights']),
                 fc=[cfg['fcgrid'][i] for i in box_nodes(box, cfg)])
 
 
@@ -692,9 +785,11 @@ def conj_arr(reads):
     det_t = law & np.all([r['T'] >= T_DET for r in reads], axis=0)
     sup_t = law & np.all([r['T'] >= T_SUP for r in reads], axis=0)
     lim_t = newt & np.all([-r['T'] >= T_LIM for r in reads], axis=0)
+    sgn_up = np.all([r['T'] > 0 for r in reads], axis=0)       # T of the upward sign in every read
+    sgn_dn = np.all([r['T'] < 0 for r in reads], axis=0)       # T of the downward sign in every read
     return dict(DETECTION=det_t & up_q, SUPPORT=sup_t & up_q, LIMIT=lim_t & dn_q,
                 DETECTION_T=det_t, SUPPORT_T=sup_t, LIMIT_T=lim_t, up_q=up_q, dn_q=dn_q,
-                law_all=law, newt_all=newt)
+                law_all=law, newt_all=newt, sgn_up=sgn_up, sgn_dn=sgn_dn)
 
 
 def clause_of(letter):
@@ -718,6 +813,73 @@ def candidate(reads, upward):
     return None
 
 
+def clauses_form():
+    """the form in force (CLAUSES_FORM; unset reads as 'sky', which only trials and rehearsals can do)"""
+    return CLAUSES_FORM if CLAUSES_FORM in ('sky', 'half') else 'sky'
+
+
+def candidate_form(reads, upward, form):
+    """PREREG-DR4-WB1.md, Section 7 step 1 in the form of the sign clauses: 'sky' = candidate() (the full
+    conjunction on the sky); 'half' = word and threshold on the sky, the clauses left to the resamples"""
+    if form != 'half':
+        return candidate(reads, upward)
+    c = conjunctions(reads)
+    if c[upward + '_T']:
+        return upward
+    if c['LIMIT_T']:
+        return 'LIMIT'
+    return None
+
+
+def boot_holds(L, cnt, need, nb, form):
+    """PREREG-DR4-WB1.md, Section 7: the bootstrap holds letter L. 'sky': word and threshold (clauses
+    outside) or the full conjunction (inside) in at least `need` resamples; 'half': word and threshold in
+    at least `need` resamples and the sign clauses in at least half of the nb resamples"""
+    if form == 'half':
+        return cnt[L + '_T'] >= need and cnt[clause_of(L)] >= 0.5*nb
+    return cnt[(L + '_T') if SW['clauses'] == 'outside' else L] >= need
+
+
+def real_unset():
+    """the registered constants that class real needs set and that are unset (a list of plain sentences)"""
+    u = []
+    sw_ = [k for k, v in SIDE_BINDS.items() if v not in (True, False)]
+    if sw_:
+        u.append(f'the switch(es) {sw_} of the side reading (PREREG-DR4-WB1.md, Sections 7 and 10) are unset; they are '
+                 'set at the freeze from the error-rate trial')
+    if CLAUSES_FORM not in ('sky', 'half'):
+        u.append('the form of the sign clauses (CLAUSES_FORM, PREREG-DR4-WB1.md, Section 7) is unset')
+    if BOOT_FORM not in ('A', 'B', 'C'):
+        u.append('the form of the bootstrap requirement (BOOT_FORM, PREREG-DR4-WB1.md, Section 7) is unset; the author '
+                 'sets it')
+    return u
+
+
+def forms_consistent():
+    """the form 'half' of the sign clauses goes with the bootstrap form A only (PREREG-DR4-WB1.md, Section 7)"""
+    return not (CLAUSES_FORM == 'half' and BOOT_FORM in ('B', 'C'))
+
+
+def boot_form():
+    """the bootstrap form in force (BOOT_FORM; unset reads as 'A', which only trials and rehearsals can do)"""
+    return BOOT_FORM if BOOT_FORM in ('A', 'B', 'C') else 'A'
+
+
+def sign_of(L):
+    return 'sgn_dn' if L == 'LIMIT' else 'sgn_up'
+
+
+def boot_form_holds(L, cnt, nb, bform, cform):
+    """PREREG-DR4-WB1.md, Section 7: the bootstrap holds letter L in form bform ('A': word and threshold in
+    every read in at least 95 per cent of the nb resamples; 'B': the same in at least 80 per cent; 'C': T of the
+    letter's sign in every read in at least 95 per cent, the word and the threshold being read on the sky
+    itself by the candidate); cform: the form of the sign clauses (boot_holds)"""
+    need = int(np.ceil(BOOT_SHARE[bform]*nb))
+    if bform == 'C':
+        return cnt[sign_of(L)] >= need
+    return boot_holds(L, cnt, need, nb, cform)
+
+
 def wide_rule(ps):
     """PREREG-DR4-WB1.md, Section 7: the units in which p < 0.01 in both directions"""
     return [u for u, v in ps.items() if all(x < WIDE_P for x in v)]
@@ -729,18 +891,18 @@ def letter_word(letter):
 
 
 def side_dir(letter):
-    """the switch of ruling N23 that governs a letter"""
+    """the switch of PREREG-DR4-WB1.md, Sections 7, 7b and 10 that governs a letter"""
     return 'limit' if letter == 'LIMIT' else 'upward'
 
 
 def side_binds_in_force():
-    """the switches as set (ruling N23); an unset switch reads as off (trials and rehearsals only:
+    """the switches as set (PREREG-DR4-WB1.md, Sections 7 and 10); an unset switch reads as off (trials and rehearsals only:
     class real refuses to run while one is unset)"""
     return {k: bool(v) for k, v in SIDE_BINDS.items()}
 
 
 def side_holds(letter, side_word, binds):
-    """ruling N23: where the switch of the letter's direction is on, the letter stands only if the word
+    """PREREG-DR4-WB1.md, Section 7: where the switch of the letter's direction is on, the letter stands only if the word
     of the side reading (its own conjunction over every read, on the sky itself) is the letter's word"""
     if letter is None:
         return None
@@ -750,7 +912,7 @@ def side_holds(letter, side_word, binds):
 
 
 def cell_of(letter, side_word=None, binds=None):
-    """PREREG-DR4-WB1.md, Section 7: Test 4 moves no cell; with binds (ruling N23) the letter first
+    """PREREG-DR4-WB1.md, Section 7: Test 4 moves no cell; with binds (PREREG-DR4-WB1.md, Sections 7 and 10) the letter first
     passes the side reading of its direction"""
     if binds is not None:
         letter = side_holds(letter, side_word, binds)
@@ -908,33 +1070,47 @@ def stop_sets_sky(Hq, tabs, pairs, lp, box_idx, axes):
     return res
 
 
-def edge_clauses(post, axes):
+def edge_clauses_detail(post, axes):
     """the edge rule of PREREG-DR4-WB1.md, Section 4 on a close-pair posterior (the two read
     amplitudes averaged); ends by value. The f_c box's ends (fc_high, fc_low) only make the
     box grow; every other clause is a STOP of b1 (STOP_KINDS): more than 0.10 on the highest
     second width; more than 0.5 on an end of the eccentricity weight; more than 0.5 on the
     top spread of a clean stratum or on an end of the companion motion scale. -> list of
-    (kind, text)"""
+    dict(kind, text, axis, stratum, end, value, share): the clause, the axis, the end that fired (its value
+    on the grid) and the posterior share on it"""
     fires = []
+
+    def add(kind, text, axis, stratum, end, value, share):
+        fires.append(dict(kind=kind, text=text, axis=axis, stratum=stratum, end=end, value=value, share=float(share)))
     for q in CLEAN:
         sq_hi = ends(axes['sq'])[1]
         if post[f'sq{q}'][0, sq_hi] > STOP_SHARE:
-            fires.append(('sq_stop', f'top spread Q{q + 1} {post[f"sq{q}"][0, sq_hi]:.3f}'))
+            add('sq_stop', f'top spread Q{q + 1} {post[f"sq{q}"][0, sq_hi]:.3f}', 'sq', q, 'high', axes['sq'][sq_hi],
+                post[f'sq{q}'][0, sq_hi])
     ws_hi = ends(axes['ws'])[1]
     if post['ws'][0, ws_hi] > EDGE_SHARE:
-        fires.append(('ws_stop', f'highest second width {post["ws"][0, ws_hi]:.3f}'))
-    w_lo, w_hi = ends(axes['w'])
-    if post['w'][0, w_lo] > EDGE_W or post['w'][0, w_hi] > EDGE_W:
-        fires.append(('w_stop', f'eccentricity weight ends {post["w"][0, w_lo]:.3f}/{post["w"][0, w_hi]:.3f}'))
-    k_lo, k_hi = ends(axes['kw'])
-    if post['kw'][0, k_lo] > STOP_SHARE or post['kw'][0, k_hi] > STOP_SHARE:
-        fires.append(('kw_stop', f'companion scale ends {post["kw"][0, k_lo]:.3f}/{post["kw"][0, k_hi]:.3f}'))
+        add('ws_stop', f'highest second width {post["ws"][0, ws_hi]:.3f}', 'ws', None, 'high', axes['ws'][ws_hi],
+            post['ws'][0, ws_hi])
+    for kind, ax, lim, nm in (('w_stop', 'w', EDGE_W, 'eccentricity weight ends'),
+                              ('kw_stop', 'kw', STOP_SHARE, 'companion scale ends')):
+        lo, hi = ends(axes[ax])
+        if post[ax][0, lo] > lim or post[ax][0, hi] > lim:
+            e = 'high' if post[ax][0, hi] >= post[ax][0, lo] else 'low'
+            ie = hi if e == 'high' else lo
+            add(kind, f'{nm} {post[ax][0, lo]:.3f}/{post[ax][0, hi]:.3f}', ax, None, e, axes[ax][ie], post[ax][0, ie])
     c_lo, c_hi = ends(axes['fc'])
     if post['fc'][0, c_hi] > EDGE_SHARE:
-        fires.append(('fc_high', f'{axes["fc"][c_hi]:g} {post["fc"][0, c_hi]:.3f}'))
+        add('fc_high', f'{axes["fc"][c_hi]:g} {post["fc"][0, c_hi]:.3f}', 'fc', None, 'high', axes['fc'][c_hi],
+            post['fc'][0, c_hi])
     if post['fc'][0, c_lo] > EDGE_SHARE and axes['fc'][c_lo] > 1e-9:
-        fires.append(('fc_low', f'{axes["fc"][c_lo]:g} {post["fc"][0, c_lo]:.3f}'))
+        add('fc_low', f'{axes["fc"][c_lo]:g} {post["fc"][0, c_lo]:.3f}', 'fc', None, 'low', axes['fc'][c_lo],
+            post['fc'][0, c_lo])
     return fires
+
+
+def edge_clauses(post, axes):
+    """the edge rule (edge_clauses_detail) as a list of (kind, text)"""
+    return [(x['kind'], x['text']) for x in edge_clauses_detail(post, axes)]
 
 
 # ------------------------------------------------------------ close-pair posterior (truths)
@@ -942,7 +1118,7 @@ def asdr4_fpm_nodes(cfg, nodes):
     """the noise-factor node of every stratum in the setting "as DR4" (the reader's rule, as power
     mark 2 has it: the three clean strata at their registered factors, the fourth stratum at
     the EDR3 best node at amplitude 0), by index on the configuration's grid"""
-    nd = F.setting_nodes(cfg, nodes, 'as DR4', 0.0)[0]
+    nd = setting_nodes_v(cfg, nodes, 'as DR4', 0.0)[0]
     return {q: nd['node'][q][0] for q in ALLQ}
 
 
@@ -973,7 +1149,7 @@ def close_posterior(Lw, cfg, ai, box, pairs, fpm_fix):
                 zero[q][1] += int(sl.size)
             M = {q: logsumexp(S[q], axis=(1, 3)) for q in ALLQ}
             sh = sum(M[q] for q in CLEAN)
-            # ruling N24 (a): a combination at which any stratum (the fourth included) has zero likelihood
+            # PREREG-DR4-WB1.md, Section 6: a combination at which any stratum (the fourth included) has zero likelihood
             # on the slice has posterior zero and is never drawn; no NaN arises from it
             dead = np.zeros(sh.shape, bool)
             for q in ALLQ:
@@ -1173,8 +1349,8 @@ def context(cfg, kind, B1=None, box=(FC_LO0, FC_HI0), identity_asdr4=False):
 
     def nodes_fn(st, h, r, g, a):
         if identity_asdr4:
-            return F.setting_nodes(cfg, nodes, 'as DR4', a)[0]
-        return F.setting_nodes(cfg, nodes, st, a)[0]
+            return setting_nodes_v(cfg, nodes, 'as DR4', a)[0]
+        return setting_nodes_v(cfg, nodes, st, a)[0]
     out('COMPANION BOX in use: f_c ' + ', '.join(f'{cfg["fcgrid"][i]:g}' for i in box_nodes(box, cfg))
         + f'; {len(pairs)} pairs (f_c, f_w), flat prior')
     out('TRUTHS: ' + '; '.join(t['name'] for t in truths))
@@ -1264,7 +1440,7 @@ def reach_block(cfg, ctx, REF, CNT, units_read, st, label, boot=None, stopsets=N
     """the reach of the three letters per boost table as truth and drawing direction.
     boot: {(sh, d, a, k): conj_arr of its resamples}; the share divides by nboot_need
     (200) and a missing sky is a failure; both forms of the sign clauses are kept.
-    sidew: {(sh, d, a): the side reading's word of each mock sky} (ruling N23): every reach is
+    sidew: {(sh, d, a): the side reading's word of each mock sky} (PREREG-DR4-WB1.md, Sections 7 and 10): every reach is
     also printed with the side reading binding (a letter stands only if the side word of the
     sky itself is the letter's word); binds: the switches as set; reach and eligibility are
     judged with them (unset: without the side reading)"""
@@ -1275,6 +1451,11 @@ def reach_block(cfg, ctx, REF, CNT, units_read, st, label, boot=None, stopsets=N
             for a in cfg['truth_amps']:
                 nmock = min(N_MOCK, CNT[(sh, NESTED, d)][(st, a)][0].shape[0])
                 reads = mock_reads(cfg, ctx, REF, CNT, units_read, st, sh, d, a, nmock)
+                # stored for every mock real sky: its T, sign-clause T and word in EVERY unit read (in the unit
+                # order units_read), so that later questions need not rest on the sky's own unit alone
+                res[('sky', sh, d, a)] = dict(units=list(units_read), T=np.array([x['T'] for x in reads]),
+                                              Tq=np.array([x['Tq'] for x in reads]), T4=np.array([x['T4'] for x in reads]),
+                                              word=np.array([x['word'] for x in reads], dtype=object))
                 conj = conj_arr(reads)
                 wshare = {w_: float(np.mean(np.all([x['word'] == w_ for x in reads], axis=0)))
                           for w_ in ('LIKE THE LAW', 'LIKE NEWTON', 'LIKE NEITHER', 'UNDECIDED')}
@@ -1290,6 +1471,8 @@ def reach_block(cfg, ctx, REF, CNT, units_read, st, label, boot=None, stopsets=N
                     if boot is not None and a in (0.0, 1.0):
                         h_in, h_out, miss = 0, 0, []
                         f1, f2, f3, h_b = 0, 0, 0, 0
+                        fb = dict(A=0, B=0, C=0)          # the three bootstrap forms (PREREG-DR4-WB1.md, Section 7)
+                        fbb = dict(A=0, B=0, C=0)         # the same with the side reading binding
                         for k in range(nboot_need):
                             cj = boot.get((sh, d, a, k))
                             if cj is None:
@@ -1310,23 +1493,42 @@ def reach_block(cfg, ctx, REF, CNT, units_read, st, label, boot=None, stopsets=N
                             f1 += int(reach_sky(own, n_t, need))
                             f2 += int(reach_sky(own_t, n_t, need) and n_cl >= 0.5*len(cj[nm]))
                             f3 += int(reach_sky(own_t, n_t, need) and n_cl >= need)
+                            nres_ = len(cj[nm])
+                            n_sg = np.sum(cj[sign_of(nm)])
+                            okf = dict(A=reach_sky(own, n_t, BOOT_SHARE['A']*nres_),
+                                       B=reach_sky(own, n_t, BOOT_SHARE['B']*nres_),
+                                       C=reach_sky(own, n_sg, BOOT_SHARE['C']*nres_))
+                            for f_ in fb:
+                                fb[f_] += int(okf[f_])
+                                if side_ok is not None:
+                                    fbb[f_] += int(okf[f_] and bool(side_ok[k]))
                             if side_ok is not None:
                                 hold_n = n_t if SW['clauses'] == 'outside' else np.sum(cj[nm])
-                                h_b += int(reach_sky(own and bool(side_ok[k]), hold_n, need))
+                                if clauses_form() == 'half':
+                                    h_b += int(reach_sky(own_t and bool(side_ok[k]), n_t, need)
+                                               and n_cl >= 0.5*len(cj[nm]))
+                                else:
+                                    h_b += int(reach_sky(own and bool(side_ok[k]), hold_n, need))
                         if miss:
                             check(f'reach-skies-{sh}-{d}-{a:g}-{nm}', False,
                                   f'{len(miss)} of the {nboot_need} mock skies have no resamples')
                         x_in, x_out = h_in/nboot_need, h_out/nboot_need
                         x = x_out if SW['clauses'] == 'outside' else x_in
+                        if clauses_form() == 'half':
+                            x = f2/nboot_need             # PREREG-DR4-WB1.md, Section 7: the form in force
+                        if boot_form() in ('B', 'C'):
+                            x = fb[boot_form()]/nboot_need    # PREREG-DR4-WB1.md, Section 7: the bootstrap form in force
+                        res[(sh, d, a, nm, 'bootforms')] = {f_: fb[f_]/nboot_need for f_ in fb}
                         res[(sh, d, a, nm, 'inside')] = x_in
                         res[(sh, d, a, nm, 'outside')] = x_out
                         res[(sh, d, a, nm, 'forms')] = (f1/nboot_need, f2/nboot_need, f3/nboot_need)
                         if side_ok is not None:
-                            xb = h_b/nboot_need
+                            xb = h_b/nboot_need if boot_form() == 'A' else fbb[boot_form()]/nboot_need
                         line += (f'; {nm} {x:.3f} (clauses outside {x_out:.3f}, inside {x_in:.3f}; three forms '
                                  f'(Section 7): the clauses on the sky itself {f1/nboot_need:.3f}, in at least half '
                                  f'of the resamples {f2/nboot_need:.3f}, in at least {RES_HOLD} of {N_RES} '
-                                 f'{f3/nboot_need:.3f})')
+                                 f'{f3/nboot_need:.3f}; the bootstrap forms A {fb["A"]/nboot_need:.3f}, B '
+                                 f'{fb["B"]/nboot_need:.3f}, C {fb["C"]/nboot_need:.3f})')
                     else:
                         x = float(np.mean(conj[nm]))
                         if side_ok is not None:
@@ -1359,6 +1561,11 @@ def reach_block(cfg, ctx, REF, CNT, units_read, st, label, boot=None, stopsets=N
             ow = 'inside' if SW['clauses'] == 'outside' else 'outside'
             vo = [res[(sh, d, a, nm, ow)] for sh in cfg['hs'] for d in (0, 1)]
             other = f'; second column, the clauses {ow} the bootstrap: {min(vo):.3f} to {max(vo):.3f}'
+        if boot is not None:
+            other += '; the bootstrap forms (PREREG-DR4-WB1.md, Section 7; judged by ' + boot_form() + (
+                ', BOOT_FORM unset: a trial or a rehearsal judges by A' if BOOT_FORM is None else '') + '): ' + '; '.join(
+                f'{f_} {min(res[(sh, d, a, nm, "bootforms")][f_] for sh in cfg["hs"] for d in (0, 1)):.3f} to '
+                f'{max(res[(sh, d, a, nm, "bootforms")][f_] for sh in cfg["hs"] for d in (0, 1)):.3f}' for f_ in ('A', 'B', 'C'))
         if have_b:
             other += (f'; without the side reading {min(v0):.3f} to {max(v0):.3f}, with it binding '
                       f'{min(vb):.3f} to {max(vb):.3f}; judged {"WITH" if bind else "without"} it (switch '
@@ -1374,7 +1581,7 @@ def gate_path(kind):
     """real: the fixed paths the pull script reads; rehearsal: the rehearsal directory;
     trial: none (a trial never writes a gate)"""
     if RUN['cls'] == 'real':
-        return dict(A=GATE_A, mark2=GATE_MARK2, B1=GATE_B1, mark3=GATE_MARK3)[kind]
+        return dict(A=GATE_A, mark2=GATE_MARK2, B1=GATE_B1, mark3=GATE_MARK3, rates=GATE_RATES)[kind]
     if RUN['cls'] == 'rehearsal':
         given = RUN.get('gates', {}).get(kind)
         return given or os.path.join(RUN['tmp'], f'dr4_wb1_gate_{kind}_rehearsal.txt')
@@ -1476,7 +1683,7 @@ def load_input(path, kinds, want_cls=None):
 
 
 def a4_audit(B1):
-    """PREREG-DR4-WB1.md, Section 4: nothing in a b1 result allows the difference of the close bin's
+    """PREREG-DR4-WB1.md, Section 5: nothing in a b1 result allows the difference of the close bin's
     log-evidences between amplitudes to be formed: no key of a likelihood level or a
     normalizing constant; every stored posterior normalized within its amplitude"""
     bad = []
@@ -1502,7 +1709,7 @@ def a4_audit(B1):
             if any(np.isnan(np.asarray(x, float)).any() for x in [nd['shared']] + list(nd['cond'].values())):
                 bad.append(f'NaN in {key} {k2}')
             if not live.any():
-                # ruling N24 (a): a (f_c, weight) with no mass on the slice has posterior zero, never drawn
+                # PREREG-DR4-WB1.md, Section 6: a (f_c, weight) with no mass on the slice has posterior zero, never drawn
                 if cp['pjoint'].get(k2, 0.0) != 0.0:
                     bad.append(f'{key} {k2} has no mass but a joint weight {cp["pjoint"].get(k2)}')
                 continue
@@ -1759,7 +1966,7 @@ def b1(args, counts=None, meta=None, cfg=None, M2=None, M2sha=None):
     out(f'WB1 DECISION PROGRAM, B1 (the close pairs). Machine clock {stamp()}. Units H0 '
         f'{list(cfg["hs"])} x r {list(rs)}; noise factors {list(cfg["fpmgrid"])}; second widths '
         f'{list(cfg["wsgrid"])}; weights {list(cfg["weights"])}. Class {RUN["cls"]}. No '
-        'evidence ratio of the close bin is computed, kept or printed (PREREG-DR4-WB1.md, Section 4).')
+        'evidence ratio of the close bin is computed, kept or printed (PREREG-DR4-WB1.md, Section 5).')
     if counts is None:
         if not args.pairs:
             sys.exit('dr4_wb1_decide: b1 needs --pairs (the per-pair file whose hash is verified)')
@@ -1858,15 +2065,15 @@ def b1(args, counts=None, meta=None, cfg=None, M2=None, M2sha=None):
                     n0 = nd[0]
                     out(f'  H0 {h} r {r} half {g} law {a:g}: joint best node weight {ws[n0["w"]]:g}, '
                         f'f_c {cfg["fcgrid"][pairs[n0["p"]][0]]:g}, far-star {FF_VALUES[n0["ff"]]:g}, '
-                        f'companion scale {KW_VALUES[n0["kw"]]:g}, second width '
+                        f'companion scale {cfg["kwgrid"][n0["kw"]]:g}, second width '
                         f'{cfg["wsgrid"][n0["ws"]]:g} km/s; ' + ', '.join(
                             f'Q{q + 1} factor {cfg["fpmgrid"][n0["node"][q][0]]:g} spread '
                             f'{SQ_VALUES[n0["node"][q][1]]:g}' for q in ALLQ))
                     zc, zm = POST[(h, r, g, a)]['zero_cells'], POST[(h, r, g, a)]['zero_combos']
-                    out(f'    zero likelihood on the slice "as DR4" (ruling N24 (a)): ' + ', '.join(
+                    out(f'    zero likelihood on the slice "as DR4" (PREREG-DR4-WB1.md, Section 6): ' + ', '.join(
                         f'Q{q + 1} {zc[q][0]} of {zc[q][1]} cells' for q in ALLQ)
                         + f'; (f_c, weight, FF, KW, WS) at posterior zero {zm[0]} of {zm[1]}')
-        # close-bin goodness of fit on the final grids; PREREG-DR4-WB1.md, Section 4: only whether the rule is met is
+        # close-bin goodness of fit on the final grids; PREREG-DR4-WB1.md, Section 9, step 5: only whether the rule is met is
         # printed, the p values stay in the result file for the final report after the read
         for (h, r) in units:
             ih = cfg['hs'].index(h)
@@ -1911,7 +2118,7 @@ def b1(args, counts=None, meta=None, cfg=None, M2=None, M2sha=None):
                meta=meta or {}, cfg=cfg, inputs=inputs, list_sha256=meta.get('list_sha256'),
                b1_close_sha256=close_sha(counts))
     bad = a4_audit(res)
-    check('b1-a4-audit', not bad, 'no quantity in the b1 result from which a difference of the close '
+    check('b1-evidence-audit', not bad, 'no quantity in the b1 result from which a difference of the close '
           'bin\'s log-evidences between amplitudes can be formed' + (f'; found {bad[:4]}' if bad else ''))
     if bad:
         res['verdict'], res['ok'] = 'FAIL', False
@@ -1969,7 +2176,7 @@ def side_read(Hc, tabs, prs, lps, n=None):
 def mark3_ref(args, cfg, ctx, h, r, d, base):
     REF, CNT = ref_unit_dir(cfg, h, r, d, ctx, ctx['settings'], args.nref, base, wdev=True,
                             mockcount=args.nref)
-    # ruling N23: the two central reference sets read once more with the wider box (the side reading's sets)
+    # PREREG-DR4-WB1.md, Section 7: the two central reference sets read once more with the wider box (the side reading's sets)
     halves, _ = unit_tables(cfg, h, r)
     tabs = [halves[DIRS[d][3]][w] for w in cfg['weights']]
     prs, lps = box_pairs(ctx['box'], cfg, DELTAS_SIDE)
@@ -2004,7 +2211,7 @@ def mark3_reach_unit(args, cfg, ctx, CNT, h, r, d, base):
                 s_a0, s_a1 = stop_sets_sky(sub, tabs, ctx['pairs'], ctx['lp'], ctx['box_idx'], ctx['axes'])
                 for kk in range(len(s_a0)):
                     sets[(sh, a, s0 + kk)] = (s_a0[kk], s_a1[kk])
-    # ruling N23: the mock real skies (the first N_MOCK central skies of each truth) read here once more
+    # PREREG-DR4-WB1.md, Section 7: the mock real skies (the first N_MOCK central skies of each truth) read here once more
     # with the wider box of the side reading
     prs, lps = box_pairs(ctx['box'], cfg, DELTAS_SIDE)
     for sh in cfg['hs']:
@@ -2064,7 +2271,7 @@ def mark3_near(l1_near, near_of, up):
 
 
 def side_words_mock(cfg, REF, CNT, BOOTR, units, st):
-    """ruling N23: the side reading's word of every mock real sky (truth sh, direction d, amplitude a): each
+    """PREREG-DR4-WB1.md, Section 7: the side reading's word of every mock real sky (truth sh, direction d, amplitude a): each
     read (unit, the sky's one direction) judged against the two central sets of that unit read with the
     wider box; in the sky's own unit against its own set with the sky left out; the word is the side
     reading's own conjunction over the reads (one word in every read, else UNDECIDED)"""
@@ -2118,12 +2325,21 @@ def mark3_combine(args, cfg, ctx, REF, CNT, BOOTR, SETS, base, B1, b1sha, ident)
                                                for (h, r) in units)
     sidew = side_words_mock(cfg, REF, CNT, BOOTR, units, st)
     binds = side_binds_in_force()
-    out(f'SIDE READING (ruling N23): switches upward {SIDE_BINDS["upward"]}, limit {SIDE_BINDS["limit"]} '
-        '(unset reads as off); every reach is printed without and with the side reading binding')
+    out(f'SIDE READING (PREREG-DR4-WB1.md, Sections 7 and 10): switches upward {SIDE_BINDS["upward"]}, limit {SIDE_BINDS["limit"]} '
+        '(an unset switch would read as off); every reach is printed without and with the side reading binding')
+    out('THE STOP AT THE READ ON A MOCK REAL SKY (PREREG-DR4-WB1.md, Sections 4 and 6): a mock sky is drawn from one '
+        'half of the simulated populations and read only with the other, so it has ONE direction; read in the other '
+        'direction it would be read with the half that drew it, which no reading of a mock sky may do. The real read '
+        'stops only where the same axis end fires in both directions. What one direction can show: how often the stop '
+        'fires there, an UPPER value of the real rule\'s share (a sky that fires in both directions fires in each). What '
+        'it cannot show: whether the other direction would agree on the same sky, so the share of the real rule is not '
+        'measured here. The share printed per truth, boost table and direction is that one-direction share.')
     out(f'REACH AT POWER MARK 3 (the first {args.nmockboot} mock real skies per case, {args.nres} '
         f'resamples each; the rule of the read (PREREG-DR4-WB1.md, Section 7): a sky counts if the sky itself returns the full '
-        f'conjunction and at least {RES_HOLD} of 100 resamples return the word and the threshold '
-        '(clauses outside, PREREG-DR4-WB1.md, Section 7); the inside form beside; the law at 0.8 without the bootstrap)')
+        f'conjunction and, in the bootstrap form {boot_form()} in force, at least '
+        f'{int(np.ceil(BOOT_SHARE[boot_form()]*args.nres))} of {args.nres} resamples return '
+        + ('T of the sign of the letter in every read' if boot_form() == 'C' else 'the word and the threshold in every read')
+        + ' (clauses outside, PREREG-DR4-WB1.md, Section 7); the inside form beside; the law at 0.8 without the bootstrap)')
     reach, rw = reach_block(cfg, ctx, REF, CNT, units, st, 'mark 3', boot=boot, stopsets=stops,
                             nboot_need=args.nmockboot, sidew=sidew, binds=binds)
     stop_ok = all(reach[(sh, d, a, 'STOP')] <= STOP_MOCK_SHARE for sh in cfg['hs'] for d in (0, 1)
@@ -2137,7 +2353,7 @@ def mark3_combine(args, cfg, ctx, REF, CNT, BOOTR, SETS, base, B1, b1sha, ident)
         verdict = 'NEAR'
     else:
         verdict = 'PASS' if elig else 'STOP'
-    out(f'UPWARD LETTER IN FORCE (PREREG-DR4-WB1.md, Section 7): {up}' + ('' if up == 'DETECTION' else ' (DETECTION is not within reach)'))
+    out(f'UPWARD LETTER IN FORCE (PREREG-DR4-WB1.md, Sections 6 and 7b): {up}' + ('' if up == 'DETECTION' else ' (DETECTION is not within reach)'))
     out(f'ELIGIBILITY (PREREG-DR4-WB1.md, Section 6): L1 {"RESOLVING" if L1["ok"] else "NOT RESOLVING"}; LIMIT '
         f'{"within reach" if rw["LIMIT"]["ok"] else "NOT within reach"}; {up} '
         f'{"within reach" if rw[up]["ok"] else "NOT within reach"}; posterior STOP share at most '
@@ -2289,12 +2505,17 @@ def read_real(args, M3=None, m3sha=None, resolved=None, counts=None, pairlist=No
             gsha = sha256_file(gk) if gk and os.path.isfile(gk) else None
             check(f'read-gate-{kind}-as-data', bool(gsha) and meta.get(f'gate_{kind}_sha256') == gsha,
                   f'the data side recorded the {kind} gate {meta.get(f"gate_{kind}_sha256")}; the gate read {gsha}')
+        # PREREG-DR4-WB1.md, Sections 9 and 10: the gate of the error rates on the real tables (the pull script requires it
+        # before pull B2 by its gate_ok: kind rates, the list's SHA-256 and the manifest of pull A, last line PASS)
+        gr = gate_path('rates')
+        okr, whyr = gate_reads_ok(gr, 'rates', lsha, meta.get('manifest_A'))
+        check('read-gate-rates', okr, f'{rel(gr)}: {whyr or "PASS, kind rates, the list and the manifest of pull A"}')
     check('read-list-as-mark3', bool(lsha) and meta.get('list_sha256') == lsha,
           f'the data side names the candidate list of mark 3 ({meta.get("list_sha256")})')
     check('read-manifest-as-b1', bool(man1) and meta.get('manifest_B1') == man1,
           'the data side names the pull B1 manifest of b1')
     if RUN['cls'] == 'real':
-        check('read-data-letter', meta.get('list') == cfg['list'] == REAL_LIST, 'data and tables of the set q (PREREG-DR4-WB1.md, Section 2)')
+        check('read-data-letter', meta.get('list') == cfg['list'] == REAL_LIST, 'data and tables of the set q (PREREG-DR4-WB1.md, Sections 2 and 4)')
     # PREREG-DR4-WB1.md, Section 9: every check that can fail without reading the sky is a lock before the attempt file
     counts_match(counts, tables_counts(cfg, units), (0, 1, 2, 3), 'read')
     cs = close_sha(counts)
@@ -2332,6 +2553,7 @@ def read_real(args, M3=None, m3sha=None, resolved=None, counts=None, pairlist=No
             + f'; T_4 {v["T4"]:+.2f}; p_N {v["pN"]:.4f}, p_L {v["pL"]:.4f}, q_L {v["qL"]:.4f}, q_N '
             f'{v["qN"]:.4f} -> {v["word"]}')
     tw = test_word([v['word'] for v in reads.values()])
+    tw_before_wide = tw
     out(f'  WORD OF THE TEST: {tw}')
     bad = []
     Hq = H_of(counts)
@@ -2361,15 +2583,21 @@ def read_real(args, M3=None, m3sha=None, resolved=None, counts=None, pairlist=No
             stops.append(f'posterior STOP H0 {h} r {r}: {sorted(map(str, common))}')
     if not checks_ok():
         stops.append(f'failed checks: {failed_checks()}')
-    cand = candidate(list(reads.values()), upward)
-    sig = candidate(list(reads.values()), 'DETECTION')
-    out(f'CANDIDATE LETTER: {cand}; with DETECTION and LIMIT alone: {sig}; STOP: {stops if stops else "none"}')
+    form = clauses_form()
+    other = 'half' if form == 'sky' else 'sky'
+    cand = candidate_form(list(reads.values()), upward, form)
+    sig = candidate_form(list(reads.values()), 'DETECTION', form)
+    cand_o = candidate_form(list(reads.values()), upward, other)
+    sig_o = candidate_form(list(reads.values()), 'DETECTION', other)
+    out(f'CANDIDATE LETTER: {cand}; with DETECTION and LIMIT alone: {sig}; STOP: {stops if stops else "none"} '
+        f'(sign clauses: form {form}, CLAUSES_FORM {CLAUSES_FORM}; in the form {other}: {cand_o} / {sig_o})')
     # the bootstrap (PREREG-DR4-WB1.md, Section 7): every resample records the conjunctions of all three letters
     hold = {}
-    if (cand or sig) and not stops:
+    if (cand or sig or cand_o or sig_o) and not stops:
         rng = np.random.default_rng(SEED['boot'])
         nb = args.nboot
-        cnt = {k: 0 for k in ('DETECTION', 'SUPPORT', 'LIMIT', 'DETECTION_T', 'SUPPORT_T', 'LIMIT_T')}
+        cnt = {k: 0 for k in ('DETECTION', 'SUPPORT', 'LIMIT', 'DETECTION_T', 'SUPPORT_T', 'LIMIT_T', 'up_q', 'dn_q',
+                              'sgn_up', 'sgn_dn')}
         t1 = time.time()
         for b0 in range(0, nb, 100):
             cl = [boot_counts(counts, rng) for _ in range(min(100, nb - b0))]
@@ -2385,17 +2613,30 @@ def read_real(args, M3=None, m3sha=None, resolved=None, counts=None, pairlist=No
             cj = conj_arr(rds)
             for k in cnt:
                 cnt[k] += int(np.sum(cj[k]))
-        need = int(np.ceil(BOOT_HOLD/N_BOOT*nb))
+        bf = boot_form()
+        need = int(np.ceil(BOOT_SHARE[bf]*nb))          # the resamples needed in the form in force
         key = (lambda L: L + '_T') if SW['clauses'] == 'outside' else (lambda L: L)
-        hold = dict(n=nb, need=need, counts=cnt, clauses=SW['clauses'],
-                    ok={L: cnt[key(L)] >= need for L in ('DETECTION', 'SUPPORT', 'LIMIT')})
+        hold = dict(n=nb, need=need, counts=cnt, clauses=SW['clauses'], form=form, boot_form=bf,
+                    ok={L: boot_form_holds(L, cnt, nb, bf, form) for L in ('DETECTION', 'SUPPORT', 'LIMIT')},
+                    ok_other={L: boot_form_holds(L, cnt, nb, bf, other) for L in ('DETECTION', 'SUPPORT', 'LIMIT')},
+                    ok_forms={f_: {L: boot_form_holds(L, cnt, nb, f_, form) for L in ('DETECTION', 'SUPPORT', 'LIMIT')}
+                              for f_ in ('A', 'B', 'C')})
         out(f'BOOTSTRAP: {nb} stratified resamples (seed {SEED["boot"]}; {time.time() - t1:.0f} s); per '
             f'letter, word and threshold in every read (the clauses on the sky itself, PREREG-DR4-WB1.md, Section 7): '
             + ', '.join(f'{L} {cnt[L + "_T"]}' for L in ('DETECTION', 'SUPPORT', 'LIMIT'))
             + f'; with the clauses inside: ' + ', '.join(f'{L} {cnt[L]}' for L in ('DETECTION', 'SUPPORT', 'LIMIT'))
-            + f'; needed {need}')
+            + f'; needed {need} of {nb} in the form {bf} in force ({"T of the sign of the letter in every read" if bf == "C" else "word and threshold in every read"}); the sign clauses in the resamples: upward {cnt["up_q"]}, downward {cnt["dn_q"]} '
+            f'of {nb} (the form half needs {int(np.ceil(0.5*nb))}); T of the upward sign in every read {cnt["sgn_up"]}, '
+            f'of the downward sign {cnt["sgn_dn"]}')
+        out(f'BOOTSTRAP FORM (PREREG-DR4-WB1.md, Section 7): BOOT_FORM {BOOT_FORM} -> judged by {bf}'
+            + (' (unset: a trial or a rehearsal judges by A)' if BOOT_FORM is None else '') + '; the letters held '
+            'under each form: ' + '; '.join(f'{f_}: ' + ', '.join(L for L, v in hold['ok_forms'][f_].items() if v)
+                                            for f_ in ('A', 'B', 'C')))
     letter = cand if (cand and not stops and hold.get('ok', {}).get(cand)) else None
     signed = sig if (sig and not stops and hold.get('ok', {}).get(sig)) else None
+    letter_o = cand_o if (cand_o and not stops and hold.get('ok_other', {}).get(cand_o)) else None
+    out(f'SIGN CLAUSES (PREREG-DR4-WB1.md, Section 7): form {form} in force: letter {letter}; in the form {other}: '
+        f'{letter_o}')
     # side readings (PREREG-DR4-WB1.md, Section 7)
     side = {}
     prs_side, lp_side = box_pairs(box, cfg, DELTAS_SIDE)
@@ -2419,15 +2660,15 @@ def read_real(args, M3=None, m3sha=None, resolved=None, counts=None, pairlist=No
                 side[('old', x0, h, r, d)] = float(F.read_sky_set(Hq, tabs, [(i0, i0)], np.zeros(1),
                                                                   tcw=False)['T'][0])
     sw_word = test_word(sw)
-    # ruling N23: where the switch of a direction is on, its letter stands only if the side reading's word
+    # PREREG-DR4-WB1.md, Section 7: where the switch of a direction is on, its letter stands only if the side reading's word
     # (its own conjunction, on the sky itself) is the letter's word; both outcomes are printed
     binds = side_binds_in_force()
     letter_unbound, signed_unbound = letter, signed
     letter_b = side_holds(letter, sw_word, dict(upward=True, limit=True))
     signed_b = side_holds(signed, sw_word, dict(upward=True, limit=True))
     letter, signed = side_holds(letter, sw_word, binds), side_holds(signed, sw_word, binds)
-    out(f'SIDE READING (ruling N23): word {sw_word}; switches upward {SIDE_BINDS["upward"]}, limit '
-        f'{SIDE_BINDS["limit"]} (unset reads as off). Letter without the side reading {letter_unbound}, with it '
+    out(f'SIDE READING (PREREG-DR4-WB1.md, Sections 7 and 10): word {sw_word}; switches upward {SIDE_BINDS["upward"]}, limit '
+        f'{SIDE_BINDS["limit"]}. Letter without the side reading {letter_unbound}, with it '
         f'binding {letter_b}, as the switches are set {letter}; with DETECTION and LIMIT alone: '
         f'{signed_unbound} / {signed_b} / {signed}')
     oe = None
@@ -2455,15 +2696,17 @@ def read_real(args, M3=None, m3sha=None, resolved=None, counts=None, pairlist=No
                             oev[q, b] = obs - obs.sum()*pc/pc.sum()
                     oe[(h, r, d, a)] = oev
     # PREREG-DR4-WB1.md, Section 12: every resume is reported with the result
-    # (ruling N22: the resumes and the failure lines are read from the attempt file)
+    # (PREREG-DR4-WB1.md, Section 12: the resumes and the failure lines are read from the attempt file)
     att = RUN.get('attempt_path')
-    res_l, fail_l = attempt_history(att) if att and os.path.isfile(att) else ([], [])
+    res_l, fail_l, part_l, glued_l = attempt_history(att) if att and os.path.isfile(att) else ([], [], None, [])
     n_res = len(res_l)
-    out(f'resumes of this read: {n_res}; failure lines in the attempt file: {len(fail_l)}')
+    out(f'resumes of this read: {n_res}; failure lines in the attempt file: {len(fail_l)}'
+        + (f'; a partial last line, not counted: {part_l!r}' if part_l else '')
+        + (f'; lines glued onto a cut line (counted under their own head): {glued_l}' if glued_l else ''))
     for l in res_l + fail_l:
         out(f'  attempt file: {l}')
     # PREREG-DR4-WB1.md, Section 9: after the attempt file a posterior STOP is a result (status OK, the word STOP, cell 0)
-    res = dict(kind='read', resumes=n_res, resume_lines=res_l, failure_lines=fail_l, reads=reads, word=tw, candidate=cand, signed_candidate=sig, stops=stops,
+    res = dict(kind='read', word_before_wide=tw_before_wide, clauses_form=clauses_form(), boot_form=boot_form(), resumes=n_res, resume_lines=res_l, failure_lines=fail_l, reads=reads, word=tw, candidate=cand, signed_candidate=sig, stops=stops,
                outcome='STOP' if stops else (letter or 'no letter'),
                wide_bad=bad, obs_minus_exp=oe, boot=hold, letter=letter, signed=signed, side=side,
                letter_unbound=letter_unbound, signed_unbound=signed_unbound, side_binds=binds,
@@ -2584,12 +2827,18 @@ def cells(args, R=None, rsha=None, test4_text=None, test4_sha=None):
         rl = [l for l in test4_text.split('\n') if l.startswith('resumes:')]
         t4_resumes = rl[0] if len(rl) == 1 else 'resumes: not recorded'
         out(f'Test 4 read: {t4_resumes}')
-    # ruling N23: the cell follows the side reading where its switch is on (recomputed here from the letter
+    # PREREG-DR4-WB1.md, Section 7: the cell follows the side reading where its switch is on (recomputed here from the letter
     # without it and the side word, and checked against the read's own)
     binds = side_binds_in_force()
     if R.get('side_binds') != binds:
         sys.exit(f'dr4_wb1_decide: cells refuses: the read applied the switches {R.get("side_binds")}, this '
                  f'program {binds}')
+    if R.get('clauses_form') != clauses_form():
+        sys.exit(f'dr4_wb1_decide: cells refuses: the read applied the form {R.get("clauses_form")!r} of the sign '
+                 f'clauses, this program {clauses_form()!r} (PREREG-DR4-WB1.md, Section 7)')
+    if R.get('boot_form') != boot_form():
+        sys.exit(f'dr4_wb1_decide: cells refuses: the read applied the bootstrap form {R.get("boot_form")!r}, this '
+                 f'program {boot_form()!r} (PREREG-DR4-WB1.md, Section 7)')
     c = cell_of(R.get('letter_unbound'), R.get('side_word'), binds)
     su = R.get('signed_unbound')
     sc = cell_of(su, R.get('side_word'), binds) if su in ('DETECTION', 'LIMIT') else 0
@@ -2597,7 +2846,7 @@ def cells(args, R=None, rsha=None, test4_text=None, test4_sha=None):
                                                                ('DETECTION', 'LIMIT') else 0),
           f'the cells from the letter without the side reading ({R.get("letter_unbound")}), the side word '
           f'({R.get("side_word")}) and the switches {binds} are the read\'s ({letter}, {R["signed"]})')
-    out(f'SIDE READING (ruling N23): word {R.get("side_word")}; switches upward {SIDE_BINDS["upward"]}, limit '
+    out(f'SIDE READING (PREREG-DR4-WB1.md, Sections 7 and 10): word {R.get("side_word")}; switches upward {SIDE_BINDS["upward"]}, limit '
         f'{SIDE_BINDS["limit"]}; letter without it {R.get("letter_unbound")}, with it binding '
         f'{R.get("letter_side_binding")}; cell with the switches as set {c:+d}')
     out(f'CELLS (PREREG-DR4-WB1.md, Section 7): {"STOP (the read stopped; PREREG-DR4-WB1.md, Section 9), " if R.get("outcome") == "STOP" else ""}'
@@ -2611,6 +2860,81 @@ def cells(args, R=None, rsha=None, test4_text=None, test4_sha=None):
                 provisional=False, inputs=dict(R['inputs'], read=rsha, test4_outcome=t4sha))
 
 
+# ------------------------------------------------------------ the other readings, after the letter
+OTHERS_OFFSET = 70_000_000          # the seed base of the reference skies of the other readings: SEED['mark3'] + this
+
+
+def others(args):
+    """PREREG-DR4-WB1.md, Section 7: the four readings with rho 0 and rho 1 (the two boost tables), read after the letter
+    and firing nothing. It refuses to run unless the read's complete result exists (status OK), and never writes to it.
+    Per reading and direction: the close-pair posterior of these tables on the read's close bin and box (as b1 does
+    it), the reference skies of power mark 3's truths drawn from it (its sizes), the real sky read, T and the word; a
+    flag line where a word differs from the word of the test or T has the sign opposite to the deciding readings'.
+    No cell moves by them (cells does not read this result)."""
+    if not args.read or not os.path.isfile(args.read):
+        sys.exit('dr4_wb1_decide: others refuses: the result file of the read does not exist (it runs only after the '
+                 'read); nothing written')
+    R, rsha = load_input(args.read, ('read',))
+    M3, m3sha = load_input(args.mark3, ('mark3',))
+    if R['inputs'].get('mark3') != m3sha:
+        sys.exit(f'dr4_wb1_decide: others refuses: the read used the mark 3 result {R["inputs"].get("mark3")}, '
+                 f'not this one ({m3sha})')
+    if not args.data or not os.path.isfile(args.data) or sha256_file(args.data) != R['inputs'].get('data'):
+        sys.exit('dr4_wb1_decide: others refuses: the data file is not the one the read read')
+    cfg = M3['cfg']
+    SW.update(M3['switches'])
+    counts, _, meta = load_data(args.data, args.pairs)
+    box = M3['box']
+    units = [(h, r) for h in cfg['hs'] for r in OTHER_RS]
+    gate_queue(cfg, OTHER_RS)
+    out(f'WB1 DECISION PROGRAM, THE OTHER READINGS (after the letter; they fire nothing). Machine clock {stamp()}. Read '
+        f'result {rel(args.read)} (SHA-256 {rsha}): outcome {R.get("outcome")}, word {R.get("word")}. Readings: '
+        + ', '.join(f'H0 {h} rho {r}' for h, r in units) + f'; box {box}; reference skies {args.nref} per truth.')
+    ctx = context(cfg, 'mark3', B1=dict(posterior={}, bestnode={}), box=box)
+    pairs, lp = ctx['pairs'], ctx['lp']
+    ws = list(cfg['weights'])
+    Hc = H_of(counts, bins=(0,))
+    base = SEED['mark3'] + OTHERS_OFFSET
+    dec_T = [v['T'] for v in R['reads'].values()]
+    sgn = 1 if R.get('letter') in ('DETECTION', 'SUPPORT') else (-1 if R.get('letter') == 'LIMIT'
+                                                                  else int(np.sign(np.median(dec_T))))
+    rows, flags = [], []
+    # the word of these readings has no wide-bin comparison (its reference is not drawn here): it is compared with
+    # the test's word BEFORE the wide-bin rule of the read
+    w_cmp = R.get('word_before_wide', R.get('word'))
+    out(f'The words below are read without the wide-bin comparison and compared with the word of the test before the '
+        f'wide-bin rule ({w_cmp}).')
+    if R.get('wide_bad'):
+        out(f'The word of the read was turned into {R.get("word")} by the wide-bin rule (units {R.get("wide_bad")}); that turn '
+            'is not compared here and flags nothing.')
+    for (h, r) in units:
+        halves, _ = unit_tables(cfg, h, r)
+        Lw = {g: [F.per_bin(Hc, halves[g][w], nread=len(cfg['amps'])) for w in ws] for g in ('A', 'B')}
+        for g in ('A', 'B'):
+            for a in cfg['truth_amps']:
+                ai = cfg['amps'].index(a)
+                ctx['b1']['posterior'][(h, r, g, a)] = close_posterior(Lw[g], cfg, ai, box, pairs,
+                                                                     asdr4_fpm_nodes(cfg, ctx['nodes']))
+                ctx['b1']['bestnode'][(h, r, g, a)] = profile_fit(Lw[g], pairs, ai, (0,), (0,))[1][0]
+        for d in (0, 1):
+            REFu, _ = ref_unit_dir(cfg, h, r, d, ctx, ctx['settings'], args.nref, base, mockcount=0)
+            tabs = [halves[DIRS[d][3]][w] for w in ws]
+            x = F.read_sky_set(H_of(counts), tabs, pairs, lp, tcw=False)
+            j = judge_sky({(h, r, d): REFu}, cfg, ctx, ctx['line'], h, r, d, x['T'][0], x['Tq'][0], x['T4'][0])
+            flag = (j['word'] != w_cmp) or (sgn != 0 and np.sign(j['T']) == -sgn)
+            rows.append(dict(h=h, r=r, d=d, T=j['T'], word=j['word'], pN=j['pN'], pL=j['pL'], flag=flag))
+            out(f'  H0 {h} rho {r} {DIRS[d][1]}: T {j["T"]:+.3f}; p_N {j["pN"]:.4f}, p_L {j["pL"]:.4f} -> {j["word"]}'
+                + ('  [FLAG]' if flag else ''))
+            if flag:
+                flags.append(f'H0 {h} rho {r} {DIRS[d][1]}')
+    out(('FLAG (printed beside the letter; no cell moves): a word other than the word of the test before the wide-bin '
+         f'rule ({w_cmp}) or T of the opposite sign in ' + ', '.join(flags)) if flags else
+        'No flag: every other reading gives the word of the test and T of the sign of the deciding readings.')
+    return dict(kind='others', rows=rows, flags=flags, read_sha256=rsha, mark3_sha256=m3sha,
+                list_sha256=R.get('list_sha256'), inputs=dict(program=PROGRAM_SHA, read=rsha, mark3=m3sha,
+                                                              data=R['inputs'].get('data')))
+
+
 # ------------------------------------------------------------ rates (PREREG-DR4-WB1.md, Section 10)
 RATES_TRUTHS = (('N', 0.0), ('CT1', 1.0), ('CT08', 0.8))
 # the stress truths outside the registered box (trial class; no pass line): the wide-bin
@@ -2619,12 +2943,20 @@ RATES_TRUTHS = (('N', 0.0), ('CT1', 1.0), ('CT08', 0.8))
 # forecast (the reference skies stay "as DR4"): what the noise assumption of the references costs
 RATES_STRESS = (('N+20', 0.0, 0.20, 'as DR4'), ('CT1-20', 1.0, -0.20, 'as DR4'), ('CT08-20', 0.8, -0.20, 'as DR4'),
                 ('N-pess', 0.0, 0.0, 'pessimistic'), ('CT1-pess', 1.0, 0.0, 'pessimistic'))
-RATES_N = dict(N=200, CT1=200, CT08=200, **{w: 50 for w, _, _, _ in RATES_STRESS})
-RATES_ALL = [w for w, _ in RATES_TRUTHS] + [w for w, _, _, _ in RATES_STRESS]
-RATES_AMP = dict(RATES_TRUTHS, **{w: a for w, a, _, _ in RATES_STRESS})
-RATES_SETTING = dict({w: 'as DR4' for w, _ in RATES_TRUTHS}, **{w: s for w, _, _, s in RATES_STRESS})
+# the three truths with the eccentricity weight differing between the close bin and the wide bins (PREREG-DR4-WB1.md,
+# Section 10; a gate on the real tables, the fast route of 2026-12-18): the close bin drawn from the table of weight
+# 0.15, the wide bins from that of the second weight; offset 0; 50 skies each. Line: a wrong letter in the upper count
+# (with the second reading binding) in more than 5 of 50 skies of any of them = STOP
+RATES_ECC = (('N-ecc', 0.0, 0.10), ('CT1-ecc', 1.0, 0.20), ('CT08-ecc', 0.8, 0.20))
+RATES_ECC_CLOSE, RATES_ECC_MAX = 0.15, 5
+RATES_N = dict(N=200, CT1=200, CT08=200, **{w: 50 for w, _, _, _ in RATES_STRESS}, **{w: 50 for w, _, _ in RATES_ECC})
+RATES_ALL = [w for w, _ in RATES_TRUTHS] + [w for w, _, _, _ in RATES_STRESS] + [w for w, _, _ in RATES_ECC]
+RATES_AMP = dict(RATES_TRUTHS, **{w: a for w, a, _, _ in RATES_STRESS}, **{w: a for w, a, _ in RATES_ECC})
+RATES_SETTING = dict({w: 'as DR4' for w, _ in RATES_TRUTHS}, **{w: s for w, _, _, s in RATES_STRESS},
+                     **{w: 'as DR4' for w, _, _ in RATES_ECC})
+RATES_GATE = [w for w, _ in RATES_TRUTHS] + [w for w, _, _ in RATES_ECC]     # the truths of the gate on the real tables
 RATES_WRONG_MAX, RATES_COMPLETE, RATES_SIDE_N = 2, 160, 50        # of 200 skies; side reading on 50
-RATES_GOF_N = 50              # ruling N24 (d): the close-bin goodness of fit on the first 50 skies of each registered truth
+RATES_GOF_N = 50              # PREREG-DR4-WB1.md, Section 10: the close-bin goodness of fit on the first 50 skies of each registered truth
 
 
 def rates_truth(which, k):
@@ -2636,12 +2968,15 @@ def rates_truth(which, k):
     for w, a, dl, _ in RATES_STRESS:
         if w == which:
             return a, dl
+    for w, a, _ in RATES_ECC:
+        if w == which:
+            return a, 0.0
     sys.exit(f'dr4_wb1_decide: no rates truth {which}')
 
 
 def rates_seeds(which, k, nref=None):
-    """every seed of one rates sky: the mock sky's, its reference skies' (its one direction, ruling N21)
-    and those of its close-bin goodness of fit (one per hypothesis, ruling N24 (d))"""
+    """every seed of one rates sky: the mock sky's, its reference skies' (its one direction, PREREG-DR4-WB1.md, Section 10)
+    and those of its close-bin goodness of fit (one per hypothesis, PREREG-DR4-WB1.md, Section 10)"""
     wi = RATES_ALL.index(which)
     mock = SEED['rates'] + RATES_MOCK_OFFSET + 1000*wi + k
     base = SEED['rates'] + RATES_REF_OFFSET + 20_000*(200*wi + k)
@@ -2654,14 +2989,14 @@ def rates_part(args, cfg, which, k0, k1):
     """PREREG-DR4-WB1.md, Section 10: one sky per k, drawn with the setting "as DR4" (half A for
     even k, B for odd), its wide-bin companion fraction at the close-bin one plus the offset of
     rates_truth; the close-pair step on both halves as b1 does it (edge rule; growth of the f_c
-    box); then, in the sky's ONE direction (ruling N21: the direction whose drawing half is the
+    box); then, in the sky's ONE direction (PREREG-DR4-WB1.md, Section 10: the direction whose drawing half is the
     sky's own, so that it is read with the other half only), 200 reference skies a side drawn
     from the close-pair posterior of that sky, as the read does it; the word in that direction; a
     "letter" is the conjunction of word, threshold and sign clauses on the sky in that direction
     (there is no bootstrap in rates). For the stress truths and the first 50 skies of each
     registered truth also the word with the wider box (m = 0.20, two central reference sets
     re-read with it); for the first 50 skies of each registered truth the close-bin goodness of
-    fit in that direction (ruling N24 (d); its stops are recorded apart, the sky is still read)"""
+    fit in that direction (PREREG-DR4-WB1.md, Section 10; its stops are recorded apart, the sky is still read)"""
     a_true, _ = rates_truth(which, 0)
     h, r = cfg['hs'][0], NESTED
     ctx = context(cfg, 'rates')
@@ -2670,7 +3005,7 @@ def rates_part(args, cfg, which, k0, k1):
     centre = box_truths((FC_LO0, FC_HI0), cfg, cfg['weights'])[0]
     if a_true not in cfg['truth_amps']:
         sys.exit(f'dr4_wb1_decide: rates {which}: amplitude {a_true:g} is not in these tables')
-    nd_true = F.setting_nodes(cfg, ctx['nodes'], RATES_SETTING[which], a_true)[0]
+    nd_true = setting_nodes_v(cfg, ctx['nodes'], RATES_SETTING[which], a_true)[0]
     out(f'rates {which}: the mock real skies drawn with the noise setting "{RATES_SETTING[which]}" ('
         + ', '.join(f'Q{q + 1} {cfg["fpmgrid"][nd_true["node"][q][0]]:g}' for q in ALLQ)
         + f', second width {cfg["wsgrid"][nd_true["ws"]]:g}); the reference skies "as DR4" (Section 6)')
@@ -2678,25 +3013,40 @@ def rates_part(args, cfg, which, k0, k1):
     res = []
     for k in range(k0, k1):
         _, delta = rates_truth(which, k)
-        d0 = k % 2                                      # ruling N21: the sky's one direction
+        d0 = k % 2                                      # PREREG-DR4-WB1.md, Section 10: the sky's one direction
         g0, rd0 = DIRS[d0][2], DIRS[d0][3]
         mseed, base, _, gofseeds = rates_seeds(which, k)
         iw = land(cfg, centre['ic'], delta)
         tr = dict(a=cfg['amps'].index(a_true), ic=centre['ic'], iw=iw, **nd_true)
-        H, _, _, _ = F.draw_truth(halves[g0][F.W_CENTRE], tr, cq, mseed, 1)
+        if which in dict((w, 0) for w, _, _ in RATES_ECC):
+            # the close bin from the table of weight 0.15, the wide bins from the second weight's table (the seed of
+            # the wide piece: the mock seed + 500, inside the truth's own block of 1,000)
+            w2 = {w: x for w, _, x in RATES_ECC}[which]
+            c0 = {q: np.array([cq[q][0], 0, 0, 0], dtype=cq[q].dtype) for q in ALLQ}
+            c1 = {q: np.array([0, cq[q][1], cq[q][2], cq[q][3]], dtype=cq[q].dtype) for q in ALLQ}
+            Ha, _, _, oka = F.draw_truth(halves[g0][RATES_ECC_CLOSE], tr, c0, mseed, 1)
+            Hb, _, _, okb = F.draw_truth(halves[g0][w2], tr, c1, mseed + 500, 1)
+            check(f'rates-ecc-draw-{which}-{k}', oka and okb, 'the two pieces hold the counts of the tables')
+            H = {q: Ha[q] + Hb[q] for q in ALLQ}
+        else:
+            H, _, _, _ = F.draw_truth(halves[g0][F.W_CENTRE], tr, cq, mseed, 1)
         c = counts_of_H(H, 0)
         Hc = H_of(c, bins=(0,))
         Lw = {g: [F.per_bin(Hc, halves[g][w], nread=len(cfg['amps'])) for w in ws] for g in ('A', 'B')}
         box = (FC_LO0, FC_HI0)
 
-        def clauses_on(box):
+        detail = []                                     # every clause that fired: half, axis, end, share
+
+        def clauses_on(box, grown=False):
             pairs, lp = box_pairs(box, cfg)
             axes = axes_of(cfg, box)
             kinds = set()
             for g in ('A', 'B'):
                 ps = [amp_posteriors(Lw[g], pairs, lp, cfg['amps'].index(a), (0,), box_nodes(box, cfg), axes)
                       for a in (0.0, 1.0)]
-                kinds |= {kk for kk, _ in edge_clauses({x: 0.5*(ps[0][x] + ps[1][x]) for x in ps[0]}, axes)}
+                fx = edge_clauses_detail({x: 0.5*(ps[0][x] + ps[1][x]) for x in ps[0]}, axes)
+                kinds |= {x['kind'] for x in fx}
+                detail.extend(dict(x, half=g, grown_box=grown) for x in fx)
             return kinds
         kinds = clauses_on(box)
         status, why = 'read', []
@@ -2704,11 +3054,17 @@ def rates_part(args, cfg, which, k0, k1):
             status, why = 'stop', sorted(kinds & set(STOP_KINDS))
         elif 'fc_high' in kinds or 'fc_low' in kinds:
             box = (0.0 if 'fc_low' in kinds else FC_LO0, 0.45 if 'fc_high' in kinds else FC_HI0)
-            if 'fc_high' in clauses_on(box):
+            if 'fc_high' in clauses_on(box, grown=True):
                 status, why = 'stop', ['fc_grown_high']
         if status != 'read':
-            res.append(dict(k=k, delta=delta, d=d0, status=status, stopped_by=why, word=None, side_word=None,
-                            gof=None, gof_stop=None, T=None, DETECTION=False, SUPPORT=False, LIMIT=False))
+            # stored for every stopped sky: the clause, the axis, the end (its value) and the posterior share, per half
+            sd = [x for x in detail if x['kind'] in why or (why == ['fc_grown_high'] and x['grown_box']
+                                                              and x['kind'] == 'fc_high')]
+            res.append(dict(k=k, delta=delta, d=d0, status=status, stopped_by=why, stop_detail=sd, word=None,
+                            side_word=None, gof=None, gof_stop=None, T=None, DETECTION=False, SUPPORT=False, LIMIT=False))
+            out(f'  rates {which} sky {k}: stopped by ' + '; '.join(
+                f'{x["kind"]} half {x["half"]}: {x["axis"]}{"" if x["stratum"] is None else " Q" + str(x["stratum"] + 1)} '
+                f'{x["end"]} end ({x["value"]:g}) share {x["share"]:.3f}' for x in sd))
             out(f'  rates {which} sky {k} (offset {delta:+.2f}): {status}; carried no further (clauses {sorted(kinds)})')
             continue
         pairs, lp = box_pairs(box, cfg)
@@ -2733,7 +3089,7 @@ def rates_part(args, cfg, which, k0, k1):
             xs = F.read_sky_set(H_of(c), tabs, prs_side, lp_side, tcw=False)
             Tc = [side_read(CNTk[('after B1', a)], tabs, prs_side, lp_side)['T'] for a in (0.0, 1.0)]
             sw = judge(xs['T'][0], xs['Tq'][0], xs['T4'][0], [Tc[0]], [Tc[1]])['word']
-        # ruling N24 (d): the close-bin goodness of fit in the sky's one direction, as b1 does it per direction
+        # PREREG-DR4-WB1.md, Section 10: the close-bin goodness of fit in the sky's one direction, as b1 does it per direction
         gof, gof_stop = None, None
         if not stress and k < RATES_GOF_N:
             gof = {}
@@ -2767,18 +3123,18 @@ def rates_part(args, cfg, which, k0, k1):
 
 
 def rates_report(allres, nper=200):
-    """PREREG-DR4-WB1.md, Section 10, ruling N21: per registered truth the pass line (the word of the
+    """PREREG-DR4-WB1.md, Section 10: per registered truth the pass line (the word of the
     wrong direction, in the sky's one direction, in at most 2 of 200 skies, and at least 160 of
     200 complete, counting the stops of the edge rule); per truth the skies stopped by each
     clause (a sky stopped by several clauses is counted under each); the stops of the close-bin
-    goodness of fit apart, of the first 50 skies (ruling N24 (d)); per truth the counts of each
+    goodness of fit apart, of the first 50 skies (PREREG-DR4-WB1.md, Section 10); per truth the counts of each
     letter (the conjunction on the sky in its one direction; no bootstrap) without and with the
     side reading binding (a letter counts only if the word with the wider box is the letter's
-    word); the stress truths have no pass line. The rule on the side reading (N15) is printed
+    word); the stress truths have no pass line. The rule on the side reading (PREREG-DR4-WB1.md, Section 10) is printed
     with its counts, every sky in the denominator ("of 50"). Scaled to the skies present when
     fewer are run (a rehearsal)"""
     out('END-TO-END ERROR RATES (PREREG-DR4-WB1.md, Section 10), one unit (H0 67.4, rho nested); every sky in '
-        'the denominator; each sky read in its ONE direction, with the half that did not draw it (ruling N21); '
+        'the denominator; each sky read in its ONE direction, with the half that did not draw it (PREREG-DR4-WB1.md, Section 10); '
         'a letter is the conjunction on the sky in that direction (no bootstrap in rates):')
     ok_all, complete = True, True
     tab = {}
@@ -2797,7 +3153,17 @@ def rates_report(allres, nper=200):
             if x['status'] == 'stop':
                 for kk in x['stopped_by']:
                     by[kk] = by.get(kk, 0) + 1
-        # every sky of the side-reading range in the denominator (ruling N24 (c)): the stress truths all
+        # the stored detail of every stop: the clause, the end, and the larger posterior share of the two halves
+        sdet = {}
+        for x in v:
+            if x['status'] == 'stop':
+                best = {}
+                for dd in x.get('stop_detail') or []:
+                    key_ = (dd['kind'], dd['end'], dd['value'])
+                    best[key_] = max(best.get(key_, 0.0), dd['share'])
+                for key_, sh_ in best.items():
+                    sdet.setdefault(key_, []).append(sh_)
+        # every sky of the side-reading range in the denominator (PREREG-DR4-WB1.md, Section 10): the stress truths all
         # their skies, a registered truth its first 50 (stopped skies count, with no letter)
         sidev = [x for x in v if stress or x['k'] < RATES_SIDE_N]
         nside = len(sidev)
@@ -2818,6 +3184,13 @@ def rates_report(allres, nper=200):
                 + '; letters ' + ', '.join(f'{k} {sum(bool(x[k]) for x in v)}' for k in ('DETECTION', 'SUPPORT', 'LIMIT'))
                 + f'; of the {nside} skies of the side reading, letters without / with it binding: '
                 + ', '.join(f'{L} {a}/{b}' for L, (a, b) in lt.items()))
+        if sdet:
+            out(f'    {which}, the stops by clause and end (the larger share of the two halves; 0.5-0.6 / 0.6-0.8 / '
+                'above 0.8, or for the second width and the ends of the f_c box 0.1-0.5 / above 0.5): ' + '; '.join(
+                    f'{kd} {en} end ({val:g}) {len(v_)} skies: ' + (
+                        f'{sum(0.5 < y <= 0.6 for y in v_)}/{sum(0.6 < y <= 0.8 for y in v_)}/{sum(y > 0.8 for y in v_)}'
+                        if kd not in ('ws_stop', 'fc_high', 'fc_low') else f'{sum(y <= 0.5 for y in v_)}/{sum(y > 0.5 for y in v_)}')
+                    for (kd, en, val), v_ in sorted(sdet.items(), key=lambda kv: str(kv[0]))))
         if stress:
             out(line + ' [stress truth: no pass line]')
             if RATES_SETTING[which] == 'pessimistic':
@@ -2841,9 +3214,9 @@ def rates_report(allres, nper=200):
     out(f'  VERDICT OF RATES (pass line: the wrong word, each sky in its one direction, in at most {RATES_WRONG_MAX} '
         f'of {nper} skies for each registered truth, read only with at least {RATES_COMPLETE} of {nper} completed, '
         f'the stops of the edge rule counted): {v}')
-    # the rule on the side reading (N15): binding for a direction unless a wrong letter of that direction fires
+    # the rule on the side reading (PREREG-DR4-WB1.md, Section 10): binding for a direction unless a wrong letter of that direction fires
     # in at most 5 of 50 stress skies without it AND binding would cost more than 0.05 of that letter's share
-    # among the first 50 skies of a registered truth; every sky in the denominators (ruling N24 (c))
+    # among the first 50 skies of a registered truth; every sky in the denominators (PREREG-DR4-WB1.md, Section 10)
     for dname, wrongs, stress_t, reg_t in (('upward', ('DETECTION', 'SUPPORT'), ('N+20',), ('CT1', 'CT08')),
                                           ('limit', ('LIMIT',), ('CT1-20', 'CT08-20'), ('N',))):
         have = [t for t in stress_t if t in tab]
@@ -2863,8 +3236,43 @@ def rates_report(allres, nper=200):
             + ', '.join(f'{t} {L} {tab[t]["letters"][L][0] - tab[t]["letters"][L][1]} of {tab[t]["nside"]}'
                         for t in regs for L in wrongs)
             + f' (largest share {cost:.3f}; more than 0.05: {"yes" if cost > 0.05 else "no"}) -> the side reading is '
-            f'{"BINDING" if binding else "not binding"} (the switch {dname} of ruling N23: '
+            f'{"BINDING" if binding else "not binding"} (the switch {dname} of PREREG-DR4-WB1.md, Sections 7 and 10: '
             f'{"True" if binding else "False"})')
+    return v
+
+
+def rates_gate_missing(parts):
+    """the truths of the gate whose skies are not all present exactly once in the parts {(which, k0, k1): [k]}
+    -> [(truth, skies present)]"""
+    miss = []
+    for w in RATES_GATE:
+        ks = sorted(k for (w_, _, _), v in parts.items() if w_ == w for k in v)
+        if ks != list(range(RATES_N[w])):
+            miss.append((w, len(set(ks))))
+    return miss
+
+
+def rates_ecc_verdict(allres):
+    """PREREG-DR4-WB1.md, Section 10: the three truths of the eccentricity weight: a wrong letter in the upper count (the
+    letter with the second reading binding: its word with the wider box is the letter's word) in more than 5 of 50
+    skies of any of them = STOP; every sky in the denominator"""
+    out('  THE TRUTHS OF THE ECCENTRICITY WEIGHT (close bin 0.15; wide bins 0.10 for Newton, 0.20 for the law):')
+    v, bad, miss = 'PASS', [], []
+    for w, a, w2 in RATES_ECC:
+        x = allres.get(w, [])
+        if len(x) != RATES_N[w]:
+            miss.append(w)
+            continue
+        wrong = ('DETECTION', 'SUPPORT') if a == 0.0 else ('LIMIT',)
+        n_up = sum(any(bool(s[L]) and s.get('side_word') == letter_word(L) for L in wrong) for s in x)
+        n_tr = sum(any(bool(s[L]) for L in wrong) for s in x)
+        if n_up > RATES_ECC_MAX*len(x)/50:
+            bad.append(w)
+        out(f'    {w} (amplitude {a:g}, wide bins {w2:g}): a wrong letter ({"/".join(wrong)}) in the upper count on {n_up} '
+            f'of {len(x)} (as the trial counts it: {n_tr}); line: more than {RATES_ECC_MAX} of 50 -> '
+            + ('STOP' if w in bad else 'pass'))
+    v = 'INCOMPLETE' if miss else ('STOP' if bad else 'PASS')
+    out(f'  VERDICT OF THE TRUTHS OF THE ECCENTRICITY WEIGHT: {v}' + (f' (missing or incomplete: {miss})' if miss else ''))
     return v
 
 
@@ -2980,7 +3388,7 @@ def begin_attempt():
     """PREREG-DR4-WB1.md, Sections 9 and 12: the attempt file is written once the read's locks
     have opened (mark 3 and its gate, the tables, the queue gate, the data file's class,
     keys and hashes) and before anything of the pairs is computed. From here on a failure or
-    an interruption appends one line to it and writes no result file of any kind (ruling N22);
+    an interruption appends one line to it and writes no result file of any kind (PREREG-DR4-WB1.md, Sections 9 (step 10) and 12);
     only a complete result is published"""
     att = RUN.get('attempt_path')
     if att is None:
@@ -3025,7 +3433,7 @@ def begin_attempt():
 
 
 def attempt_note(att, what):
-    """ruling N22: a failure or an interruption of the read appends ONE line to the attempt file
+    """PREREG-DR4-WB1.md, Sections 9 (step 10) and 12: a failure or an interruption of the read appends ONE line to the attempt file
     (the time and what happened; flush, fsync) and nothing else: no result file, no rename"""
     what = ' '.join(str(what).split())[:400]
     with io.open(att, 'a', encoding='utf-8', newline='\n') as fo:
@@ -3035,8 +3443,8 @@ def attempt_note(att, what):
 
 
 def read_failed(att, what):
-    """ruling N22: the read did not complete: one line to the attempt file, the console lines printed,
-    no result file of any kind; exit 1. If the read is never completed its outcome is FAILED (N1a)
+    """PREREG-DR4-WB1.md, Sections 9 (step 10) and 12: the read did not complete: one line to the attempt file, the console lines printed,
+    no result file of any kind; exit 1. If the read is never completed its outcome is FAILED (PREREG-DR4-WB1.md, Section 12)
     and the attempt file is its record"""
     attempt_note(att, what)
     out(f'THE READ DID NOT COMPLETE: {what}. One line appended to the attempt file {rel(att)}; no result file '
@@ -3047,9 +3455,22 @@ def read_failed(att, what):
 
 
 def attempt_history(att):
-    """the resume lines and the failure lines of an attempt file, as printed in the complete result"""
-    lines = [l.rstrip('\r') for l in io.open(att, encoding='utf-8', newline='').read().split('\n')]
-    return ([l for l in lines if l.startswith('resumed ')], [l for l in lines if l.startswith('failed ')])
+    """the resume lines and the failure lines of an attempt file, as printed in the complete result. A
+    partial last line (no newline: a write cut by a kill) is not counted and is returned apart; a resume or
+    failure line glued onto a cut line is counted under its own head and returned apart as glued"""
+    parts = io.open(att, encoding='utf-8', newline='').read().split('\n')
+    partial = parts[-1].rstrip('\r') if parts[-1] != '' else None
+    res_, fail_, glued = [], [], []
+    for l in (p_.rstrip('\r') for p_ in parts[:-1]):
+        ms_ = list(re.finditer(r'(resumed|failed) \d{4}-\d\d-\d\d ', l))
+        if not ms_:
+            continue
+        if ms_[0].start() > 0 or len(ms_) > 1:
+            glued.append(l)
+        for j_, m_ in enumerate(ms_):
+            e_ = ms_[j_ + 1].start() if j_ + 1 < len(ms_) else len(l)
+            (res_ if m_.group(1) == 'resumed' else fail_).append(l[m_.start():e_])
+    return res_, fail_, partial, glued
 
 
 def sandboxed(fn):
@@ -3115,7 +3536,7 @@ def hand_tests(tdir):
         sw0 = letter_word(letter) if (side_word is None and letter) else side_word
         return dict(letter=side_holds(letter, sw0, binds), candidate=cand or letter,
                     signed=side_holds(sg, sw0, binds), signed_candidate=sg, letter_unbound=letter,
-                    signed_unbound=sg, side_word=sw0, side_binds=binds, list='q', test4_csv_sha256='abc',
+                    signed_unbound=sg, side_word=sw0, side_binds=binds, clauses_form=clauses_form(), boot_form=boot_form(), list='q', test4_csv_sha256='abc',
                     inputs={}, list_sha256='L')
     for letter, t4, want in cc:
         Rh = rh(letter)
@@ -3123,7 +3544,7 @@ def hand_tests(tdir):
         Rc = sandboxed(lambda: cells(None, R=Rh, rsha='r', test4_text=txt, test4_sha='t'))
         if Rc['cell'] != want or Rc['test4_beside'] != t4:
             badc.append((letter, t4, Rc['cell']))
-    # ruling N23: the side reading binds a letter of a direction whose switch is on
+    # PREREG-DR4-WB1.md, Section 7: the side reading binds a letter of a direction whose switch is on
     sc_ = [('DETECTION', L, dict(upward=True, limit=False), 'DETECTION', 6),
            ('DETECTION', 'LIKE NEITHER', dict(upward=True, limit=False), None, 0),
            ('DETECTION', 'UNDECIDED', dict(upward=False, limit=True), 'DETECTION', 6),
@@ -3152,7 +3573,7 @@ def hand_tests(tdir):
             SIDE_BINDS.clear()
             SIDE_BINDS.update(keep_sb)
     check('t-side-binds', not bads, f'{len(sc_)} cases of the letter and the cell with the side reading binding '
-          '(ruling N23), through side_holds, cell_of and cells; a read of other switches is refused by cells'
+          '(PREREG-DR4-WB1.md, Sections 7 and 10), through side_holds, cell_of and cells; a read of other switches is refused by cells'
           + (f'; failed {bads}' if bads else ''))
     if any(v not in (True, False) for v in SIDE_BINDS.values()):
         import subprocess
@@ -3160,7 +3581,28 @@ def hand_tests(tdir):
                             capture_output=True, text=True, encoding='utf-8', errors='replace', env=ENV0)
         check('t-side-unset-real', pu.returncode != 0 and 'unset' in pu.stderr,
               'with a switch of the side reading unset, a call of class real is refused before anything is read '
-              'or written (ruling N23)')
+              'or written (PREREG-DR4-WB1.md, Sections 7 and 10)')
+    # PREREG-DR4-WB1.md, Section 7: the two forms of the sign clauses
+    up_off = [rd(L, 30)]*3 + [rd(L, 30, tq=(1, -1, 1))]
+    dn_off = [rd(N, -12, (-1, -1, -1), -1)]*3 + [rd(N, -12, (-1, -1, -1), 1)]
+    cf = [(candidate_form(up_off, 'DETECTION', 'sky'), None), (candidate_form(up_off, 'DETECTION', 'half'), 'DETECTION'),
+          (candidate_form(dn_off, 'DETECTION', 'sky'), None), (candidate_form(dn_off, 'DETECTION', 'half'), 'LIMIT'),
+          (candidate_form([rd(L, 30)]*4, 'DETECTION', 'half'), 'DETECTION'),
+          (candidate_form([rd(L, 12)]*4, 'DETECTION', 'half'), None)]
+    c0 = dict(DETECTION=1000, SUPPORT=1000, LIMIT=0, DETECTION_T=1900, SUPPORT_T=1950, LIMIT_T=1900, up_q=999, dn_q=1000)
+    bh = [(boot_holds('DETECTION', c0, 1900, 2000, 'half'), False),
+          (boot_holds('DETECTION', dict(c0, up_q=1000), 1900, 2000, 'half'), True),
+          (boot_holds('DETECTION', dict(c0, DETECTION_T=1899, up_q=2000), 1900, 2000, 'half'), False),
+          (boot_holds('LIMIT', c0, 1900, 2000, 'half'), True),
+          (boot_holds('LIMIT', dict(c0, dn_q=999), 1900, 2000, 'half'), False),
+          (boot_holds('DETECTION', c0, 1900, 2000, 'sky'), SW['clauses'] == 'outside'),
+          (boot_holds('LIMIT', dict(c0, dn_q=0), 1900, 2000, 'sky'), SW['clauses'] == 'outside')]
+    badf = [i for i, (x, y) in enumerate(cf) if x != y] + [10 + i for i, (x, y) in enumerate(bh) if x != y]
+    check('t-clauses-form', not badf and clauses_form() in ('sky', 'half'),
+          f'{len(cf)} candidates and {len(bh)} bootstrap cases in the two forms of the sign clauses (on the sky; in at '
+          'least half of the resamples, word and threshold on the sky and in 1,900 of 2,000): a sky whose clauses fail '
+          'on it has no candidate in the form sky and one in the form half; 999 of 2,000 resamples fail the form '
+          'half, 1,000 hold it (PREREG-DR4-WB1.md, Section 7)' + (f'; failed {badf}' if badf else ''))
     Rh = rh('DETECTION')
     miss = exits(lambda: cells(argparse.Namespace(test4=os.path.join(tdir, 'absent.txt')), R=Rh, rsha='r'))
     wrong = exits(lambda: cells(None, R=dict(Rh, test4_csv_sha256='xyz'), rsha='r',
@@ -3229,7 +3671,7 @@ def hand_tests(tdir):
     inj1 = a4_audit(dict(posterior={(1, 'n', 'A', 0.0): dict(pz, lz=-3.0)}))
     inj2 = a4_audit(dict(posterior={(1, 'n', 'A', 0.0): dict(pz, pjoint={(0, 0): 0.7})}))
     inj3 = a4_audit(dict(gof={}, extra=dict(loglik=1.0)))
-    check('t-a4-audit', not clean_ and inj1 and inj2 and inj3,
+    check('t-evidence-audit', not clean_ and inj1 and inj2 and inj3,
           'the audit passes a normalized posterior and finds an injected lz, an unnormalized joint '
           'posterior and a log-likelihood key')
     # resolve words
@@ -3302,7 +3744,7 @@ def hand_tests(tdir):
           'a gate of the other kind, of the other class (marker) or naming another manifest is refused; a '
           'real run refuses a rehearsal result; a FAILED result is refused; a result of another program is '
           'refused, one of this program read (PREREG-DR4-WB1.md, Section 12)')
-    # PREREG-DR4-WB1.md, Section 10: the class of the data file, and the real names
+    # the classes of the program, no rule of the registration: the class of the data file, and the real names
     npz = os.path.join(tdir, 'thand_data.npz')
     cnt0 = np.zeros((4, 4, 20, 6), np.int64)
 
@@ -3337,8 +3779,8 @@ def hand_tests(tdir):
     check('t-data-class-names', d1 and d2 and d3 and d4 and d5 and n1 and n2,
           'a real-class data file is refused by class rehearsal and read by class real; a rehearsal-class '
           'file is refused by class real; a file without a class is refused by both; classes rehearsal and '
-          'trial cannot write a real gate, result, attempt file or work directory (PREREG-DR4-WB1.md, Section 10)')
-    # PREREG-DR4-WB1.md, Section 10: overrides
+          'trial cannot write a real gate, result, attempt file or work directory (the classes of the program, no rule of the registration)')
+    # the classes of the program, no rule of the registration: overrides
     ns = argparse.Namespace(**{k: None for k in OVERRIDE_KEYS}, alias=False)
     ns2 = argparse.Namespace(**dict(vars(ns), nboot=20))
     ns3 = argparse.Namespace(**dict(vars(ns), hs='674'))
@@ -3369,6 +3811,125 @@ def hand_tests(tdir):
           f'{sorted(e2)}; mass on the corner of least noise no longer stops {sorted(e3)} (PREREG-DR4-WB1.md, Section 4); weight end '
           f'{sorted(e4)}; companion scale end {sorted(e5)}: each a STOP kind; the f_c box end only grows the '
           f'box {sorted(e6)} (PREREG-DR4-WB1.md, Section 4)')
+    # the stored detail of a stop: the end and the share
+    dk = edge_clauses_detail(dict(pj, kw=np.array([[0.0, 0.1, 0.3, 0.6]])), axj)
+    dl = edge_clauses_detail(dict(pj, kw=np.array([[0.7, 0.1, 0.1, 0.1]])), axj)
+    dw = edge_clauses_detail(dict(pj, ws=np.array([[0.1, 0.1, 0.2, 0.6]])), axj)
+    k1 = [x for x in dk if x['kind'] == 'kw_stop']
+    k2 = [x for x in dl if x['kind'] == 'kw_stop']
+    w1 = [x for x in dw if x['kind'] == 'ws_stop']
+    same = all([(x['kind'], x['text']) for x in edge_clauses_detail(pp_, axj)] == edge_clauses(pp_, axj)
+               for pp_ in (pj, plow, dict(pj, w=np.array([[0.6, 0.3, 0.1]]))))
+    check('t-edge-detail', len(k1) == 1 and k1[0]['end'] == 'high' and abs(k1[0]['value'] - max(axj['kw'])) < 1e-12
+          and abs(k1[0]['share'] - 0.6) < 1e-12 and len(k2) == 1 and k2[0]['end'] == 'low'
+          and abs(k2[0]['value'] - min(axj['kw'])) < 1e-12 and abs(k2[0]['share'] - 0.7) < 1e-12
+          and len(w1) == 1 and w1[0]['end'] == 'high' and abs(w1[0]['share'] - 0.6) < 1e-12 and same,
+          'the detail of a stop of the edge rule: the clause, the axis, the end that fired (by value) and the posterior '
+          'share on it, for both ends of the companion motion scale and for the second width; the clauses and their '
+          'texts are those of the rule (stored for every stopped sky of the error-rate trial)')
+    # the grids and the units each table set declares
+    cq_, ck_, ch_, cfk_ = cfg_of('q'), cfg_of('k'), cfg_of('h'), cfg_of('fk')
+    gs_ok = (tuple(cq_['kwgrid']) == KW_REAL == tuple(ck_['kwgrid']) and len(KW_REAL) == 6
+             and tuple(ch_['kwgrid']) == KW_VALUES == tuple(cfg_of('f', True)['kwgrid']) and len(KW_VALUES) == 4
+             and tuple(ck_['fpmgrid']) == FPM_REAL and tuple(ck_['rs']) == ('n',) and tuple(ck_['hs']) == (674, 730)
+             and tuple(cq_['rs']) == ('n',) and tuple(ch_['rs']) == ('n', '0', '1')
+             and tuple(cfk_['rs']) == ('n',) and cfk_['list'] == 'f' and 'k' in R_FORMAT_LISTS and 'k' in QLOGS
+             and tag_of(ck_, 674, 0.15, 'n', 31) == 'wb1k674w15rnp31'
+             and axes_of(ck_, (FC_LO0, FC_HI0))['kw'] == list(KW_REAL))
+    check('t-set-grids', gs_ok, 'the companion motion scale has six nodes (0.25 to 1.4) in the sets q and k and four in '
+          'f, g, h; the set k declares the two nested units (both boost tables, rho nested) and the twelve noise '
+          'factors; q and h six units; the stand-in fk reads the tables of f with the units of k')
+    # the three forms of the bootstrap requirement
+    cb = dict(DETECTION=0, SUPPORT=0, LIMIT=0, DETECTION_T=1600, SUPPORT_T=1899, LIMIT_T=1900, up_q=2000, dn_q=2000,
+              sgn_up=1900, sgn_dn=1899)
+    bfc = [(boot_form_holds('LIMIT', cb, 2000, 'A', 'sky'), True), (boot_form_holds('SUPPORT', cb, 2000, 'A', 'sky'), False),
+           (boot_form_holds('DETECTION', cb, 2000, 'B', 'sky'), True),
+           (boot_form_holds('DETECTION', dict(cb, DETECTION_T=1599), 2000, 'B', 'sky'), False),
+           (boot_form_holds('SUPPORT', cb, 2000, 'C', 'sky'), True), (boot_form_holds('LIMIT', cb, 2000, 'C', 'sky'), False),
+           (boot_form_holds('DETECTION', dict(cb, DETECTION_T=0), 2000, 'C', 'sky'), True),
+           (boot_form_holds('SUPPORT', dict(cb, SUPPORT_T=95, sgn_up=95), 100, 'A', 'sky'), True),
+           (boot_form_holds('SUPPORT', dict(cb, SUPPORT_T=80, sgn_up=94), 100, 'B', 'sky'), True),
+           (boot_form_holds('SUPPORT', dict(cb, SUPPORT_T=100, sgn_up=94), 100, 'C', 'sky'), False)]
+    badb = [i for i, (x, y) in enumerate(bfc) if x != y]
+    keep_bf = BOOT_FORM
+    unset_msgs = []
+    try:
+        globals()['BOOT_FORM'] = None
+        u0 = real_unset()
+        d0 = boot_form()
+        globals()['BOOT_FORM'] = 'C'
+        u1 = real_unset()
+        d1 = boot_form()
+    finally:
+        globals()['BOOT_FORM'] = keep_bf
+    # the companion motion scale of a setting by value; the forms of the sign clauses and of the bootstrap together
+    fake = {a_: dict(ff=0, kw=2, ws=1, node={q: (0, min(q, 3)) for q in ALLQ}) for a_ in (0.0, 1.0)}
+    sv = []
+    for cfg_, want in ((cfg_of('k'), 2), (cfg_of('h'), 2), (dict(cfg_of('k'), kwgrid=(0.1, 0.25, 0.35, 0.5, 0.7)), 3)):
+        nd_ = setting_nodes_v(cfg_, fake, 'as DR4', 0.0)[0]
+        sv.append(nd_['kw'] == want and abs(cfg_['kwgrid'][nd_['kw']] - KW_ASDR4) < 1e-12)
+    off = exits(lambda: setting_nodes_v(cfg_of('k'), {a_: dict(fake[a_], kw=3) for a_ in fake}, 'as DR4', 0.0))
+    keep_cf = CLAUSES_FORM
+    cons = []
+    try:
+        for cf_, bf_, want in (('sky', 'B', True), ('half', 'A', True), ('half', 'B', False), ('half', 'C', False),
+                               ('sky', 'C', True)):
+            globals()['CLAUSES_FORM'], globals()['BOOT_FORM'] = cf_, bf_
+            cons.append(forms_consistent() == want)
+    finally:
+        globals()['CLAUSES_FORM'], globals()['BOOT_FORM'] = keep_cf, keep_bf
+    check('t-kw-by-value', all(sv) and off and all(cons),
+          'the companion motion scale of the setting "as DR4" is placed by its value 0.5 on every grid (the four-node, the '
+          'six-node and a grid where 0.5 has another index), and a setting off 0.5 stops the run; the form "half" of the '
+          'sign clauses is refused with the bootstrap forms B and C (PREREG-DR4-WB1.md, Sections 6 and 7)')
+    check('t-boot-forms', not badb and d0 == 'A' and d1 == 'C' and any('BOOT_FORM' in x for x in u0)
+          and not any('BOOT_FORM' in x for x in u1),
+          f'{len(bfc)} cases of the three bootstrap forms (A: word and threshold in 95 per cent of the resamples; B: in '
+          '80 per cent; C: T of the sign in every read in 95 per cent, word and threshold on the sky): 1,900 of 2,000 '
+          'holds A and C, 1,899 does not; 1,600 holds B, 1,599 does not; unset, a trial or rehearsal judges by A and '
+          'class real refuses (PREREG-DR4-WB1.md, Section 7)' + (f'; failed {badb}' if badb else ''))
+    # the fast route: two deciding readings on q, form C, the switches on, the other readings after the letter
+    fr = (tuple(cfg_of('q')['rs']) == ('n',) and SET_UNITS['q'] == ('n',) and OTHER_RS == ('0', '1')
+          and BOOT_FORM == 'C' and boot_form() == 'C' and CLAUSES_FORM == 'sky' and forms_consistent()
+          and side_binds_in_force() == dict(upward=True, limit=True) and real_unset() == [])
+    o_abs = exits(lambda: others(argparse.Namespace(read=os.path.join(tdir, 'absent_read.pkl'), mark3=None,
+                                                    data=None, pairs=None, nref=20)))
+    check('t-fast-route', fr and o_abs, 'the real set q decides on two readings (rho nested, both boost tables); the '
+          'bootstrap form C is set, the sign clauses on the sky, both switches of the side reading ON, nothing a real '
+          'run needs is unset; the mode of the other readings refuses to run before the result of the read exists')
+    def esky(k, a, wrong_up=False, wrong_tr=False):
+        L_ = ('DETECTION' if a == 0.0 else 'LIMIT')
+        d_ = dict(k=k, status='read', stopped_by=[], DETECTION=False, SUPPORT=False, LIMIT=False,
+                  side_word=('LIKE THE LAW' if a else 'LIKE NEWTON') if not wrong_up else letter_word(L_))
+        if wrong_up or wrong_tr:
+            d_[L_] = True
+        return d_
+    def eset(nw_n, nw_c1=0, nw_c08=0, drop=None):
+        r_ = {'N-ecc': [esky(k, 0.0, k < nw_n) for k in range(50)],
+              'CT1-ecc': [esky(k, 1.0, k < nw_c1) for k in range(50)],
+              'CT08-ecc': [esky(k, 0.8, k < nw_c08, wrong_tr=k < 10) for k in range(50)]}
+        if drop:
+            r_.pop(drop)
+        return r_
+    nl = len(F.LINES)
+    ev = [rates_ecc_verdict(eset(5)), rates_ecc_verdict(eset(6)), rates_ecc_verdict(eset(0, nw_c08=6)),
+          rates_ecc_verdict(eset(0, drop='CT1-ecc'))]
+    del F.LINES[nl:]
+    full_ = {(w, 0, RATES_N[w]): list(range(RATES_N[w])) for w in RATES_GATE}
+    part_ = {k_: v_ for k_, v_ in full_.items() if k_[0] != 'CT08'}
+    part_[('CT08', 0, 25)] = list(range(25))
+    dup_ = dict(full_)
+    dup_[('N', 0, 25)] = list(range(25))
+    gm = [rates_gate_missing(full_), rates_gate_missing(part_), rates_gate_missing(dup_)]
+    check('t-rates-early-combine', gm[0] == [] and gm[1] == [('CT08', 25)] and gm[2] == [('N', 200)],
+          'class real: the combine of the error rates judges only when every truth of the gate has all its skies '
+          'exactly once (an early call writes nothing and exits with code 3; a doubled part is not complete) '
+          f'(PREREG-DR4-WB1.md, Section 10) {gm}')
+    check('t-rates-ecc', ev == ['PASS', 'STOP', 'STOP', 'INCOMPLETE'] and rates_truth('N-ecc', 7) == (0.0, 0.0)
+          and RATES_N['CT08-ecc'] == 50 and set(RATES_GATE) == {'N', 'CT1', 'CT08', 'N-ecc', 'CT1-ecc', 'CT08-ecc'},
+          'the truths of the eccentricity weight: a wrong letter in the upper count (with the second reading binding) on '
+          '5 of 50 passes, on 6 of 50 stops (also when it fires as the trial counts it on 10 skies but binds on 6); a '
+          f'missing truth is INCOMPLETE (PREREG-DR4-WB1.md, Section 10) {ev}')
     # PREREG-DR4-WB1.md, Section 4: the rebuild path no longer exists
     gone = [n for n in ('EXT_ADD', 'REBUILD_KINDS', 'REBUILT_LIST', 'synth_extended', 'table_grid')
             if n in globals()]
@@ -3468,7 +4029,7 @@ def hand_tests(tdir):
           'likelihood flat in the factor the other nuisances (f_c, weight, FF, KW, WS, each spread) have '
           'the same marginal as the unconditioned posterior; a slice without posterior mass is a failed '
           'check, not a fallback (PREREG-DR4-WB1.md, Section 6)')
-    # ruling N24 (a): rows at zero likelihood on the slice (the fourth stratum included) have posterior zero
+    # PREREG-DR4-WB1.md, Section 6: rows at zero likelihood on the slice (the fourth stratum included) have posterior zero
     q4 = [q for q in ALLQ if q not in CLEAN][0]
     bx = box_nodes(boxs, cf6)
     Lz = [{q: Lr[0][q].copy() for q in ALLQ}]
@@ -3501,7 +4062,7 @@ def hand_tests(tdir):
     check('t-zero-rows', not zbad, 'a synthetic table with rows at zero likelihood on the slice (a row of the '
           'fourth stratum, a whole f_c node, one cell of a clean stratum): the posterior is formed without NaN or '
           'floating-point error, the audit passes, no draw lands on a row of posterior zero, and the zero cells '
-          'are counted per stratum (ruling N24 (a))' + (f'; failed {zbad}' if zbad else ''))
+          'are counted per stratum (PREREG-DR4-WB1.md, Section 6)' + (f'; failed {zbad}' if zbad else ''))
     # left out of its own set
     REF = {(1, 'n', 0): {('s', 0.0, 0): dict(T=np.array([1.0, 2.0, 3.0])), ('s', 1.0, 0): dict(T=np.array([5.0]))}}
     ctxt = dict(truths=[dict(name='c')], setting_truths={'s': 'all'})
@@ -3528,7 +4089,7 @@ def hand_tests(tdir):
           'rates: stopped skies stay in the denominator of 200, counted by clause; 188 of 200 completed: the '
           'pass line is read (PASS); 159 of 200: INCOMPLETE; the wrong word in its one direction in 3 of 200: '
           'FAIL (PREREG-DR4-WB1.md, Section 10)')
-    # ruling N24 (c): the rule of N15 counts a wrong letter as the union of the direction's letters, of 50
+    # PREREG-DR4-WB1.md, Section 10: the rule of PREREG-DR4-WB1.md, Section 10 counts a wrong letter as the union of the direction's letters, of 50
     # skies with every sky (stopped ones too) in the denominator
     st20 = [rsky(k, 'stop', None, None) for k in range(4)] + \
         [rsky(k, word='LIKE THE LAW', side='LIKE THE LAW', DETECTION=(k < 7), SUPPORT=(7 <= k < 10)) for k in range(4, 50)]
@@ -3541,8 +4102,8 @@ def hand_tests(tdir):
                    for l in lines_)
     cost_ok = any('CT1 SUPPORT 5 of 50' in l and 'BINDING' in l for l in lines_)
     check('t-rates-side-rule', union_ok and cost_ok,
-          'the rule of N15: a wrong letter is the union of DETECTION and SUPPORT per sky (3 + 3 skies: 6 of 50, '
-          'not 3), stopped skies in the denominator of 50; the cost counted of the first 50 skies (ruling N24 (c))')
+          'the rule of PREREG-DR4-WB1.md, Section 10: a wrong letter is the union of DETECTION and SUPPORT per sky (3 + 3 skies: 6 of 50, '
+          'not 3), stopped skies in the denominator of 50; the cost counted of the first 50 skies (PREREG-DR4-WB1.md, Section 10)')
     seq = [rates_truth('N', k)[1] for k in range(6)] + [rates_truth('N+20', 0)[1], rates_truth('CT1-20', 7)[1]]
     check('t-rates-offsets', seq == [-0.10, 0.0, 0.10, -0.10, 0.0, 0.10, 0.20, -0.20],
           f'the offset of the wide-bin companion fraction cycles -0.10, 0, +0.10 by sky index; the stress '
@@ -3571,7 +4132,7 @@ def hand_tests(tdir):
     os.rmdir(RUN['tmp'])
     RUN['tmp'] = keep_tmp
     del F.LINES[nl:]
-    # ruling N24 (f): the exclusive publish on both branches (rename on Windows; hard link, then unlink, elsewhere)
+    # PREREG-DR4-WB1.md, Section 12: the exclusive publish on both branches (rename on Windows; hard link, then unlink, elsewhere)
     pub_ok = []
     for br in (True, False):
         a_, b_ = os.path.join(tdir, f'tpub_{br}.tmp'), os.path.join(tdir, f'tpub_{br}.txt')
@@ -3591,7 +4152,7 @@ def hand_tests(tdir):
         pub_ok.append(refused and kept and moved)
     check('t-publish-exclusive', all(pub_ok), 'publishing refuses an existing name and leaves it as it was, and '
           'publishes to a free name leaving no temporary file, on both branches: the rename of Windows and the hard '
-          f'link then unlink used elsewhere (ruling N24 (f)) {pub_ok}')
+          f'link then unlink used elsewhere (PREREG-DR4-WB1.md, Section 12) {pub_ok}')
     wp = os.path.join(tdir, 'twork.pkl')
     with open(wp + '.partial', 'wb') as fo:
         fo.write(b'a killed step')
@@ -3775,7 +4336,7 @@ def sky_of_rates(cfg, halves, cq, ctx0, which, k):
     the setting "as DR4" (its nodes, second width 0.045), half by k % 2, weight 0.15"""
     centre = box_truths((FC_LO0, FC_HI0), cfg, cfg['weights'])[0]
     a = dict(RATES_TRUTHS)[which]
-    nd = F.setting_nodes(cfg, ctx0['nodes'], 'as DR4', a)[0]
+    nd = setting_nodes_v(cfg, ctx0['nodes'], 'as DR4', a)[0]
     tr = dict(a=cfg['amps'].index(a), ic=centre['ic'], iw=centre['iw'], **nd)
     H, _, _, _ = F.draw_truth(halves[DIRS[k % 2][2]][F.W_CENTRE], tr, cq, rates_seeds(which, k)[0], 1)
     c = counts_of_H(H, 0)
@@ -3824,8 +4385,15 @@ def rehearse_chain(args):
     made and said so"""
     T = RUN['tmp']
     S = SIZES
-    fl = ['--list', 'f', '--alias', '--hs', '674']
-    cfg = dict(cfg_of('f', True), hs=(674,))
+    if args.list == 'fk':
+        # the stand-in of a two-unit list (the set k): both boost tables, the nested units only, by the list's
+        # own declaration of its units
+        fl = ['--list', 'fk', '--alias', '--hs', '674,730']
+        cfg = dict(cfg_of('fk', True), hs=(674, 730))
+    else:
+        fl = ['--list', 'f', '--alias', '--hs', '674']
+        cfg = dict(cfg_of('f', True), hs=(674,))
+    out(f'the list of this chain: {fl[1]}; units ' + ', '.join(f'H0 {h} rho {r}' for h in cfg['hs'] for r in cfg['rs']))
     halves, cq = unit_tables(cfg, 674, NESTED)
     ctx0 = context(cfg, 'mark2')
     out('SYNTHETIC INPUT 1: a candidate list file (identifier columns only), gate A naming its list SHA-256 '
@@ -3845,7 +4413,7 @@ def rehearse_chain(args):
                             'PASS']) + '\n')
     c, pl = sky_of_rates(cfg, halves, cq, ctx0, 'N', 1)
     GA = ['--gate-a', gA]
-    # the class rules (PREREG-DR4-WB1.md, Section 10) and the removed rebuild path (PREREG-DR4-WB1.md, Section 4)
+    # the class rules (the classes of the program, no rule of the registration) and the removed rebuild path (PREREG-DR4-WB1.md, Section 4)
     p1 = step(T, ['mark2', '--list', 'h', '--candidates', cand], cls_flags=[])
     p2 = step(T, ['gate4ql'], cls_flags=[])
     p3 = step(T, ['mark2', '--candidates', cand, '--nboot', '5'], cls_flags=[])
@@ -3853,7 +4421,7 @@ def rehearse_chain(args):
     p5 = step(T, ['mark2', '--repeat', '--candidates', cand] + GA + fl + S)
     check('chain-class-rules', all(p.returncode != 0 for p in (p1, p2, p3, p4, p5)),
           'a real mode on list h without a class flag, a trial mode without --trial, an override without '
-          '--rehearsal and two class flags at once are refused (PREREG-DR4-WB1.md, Section 10); a repeat of mark 2 without a first '
+          '--rehearsal and two class flags at once are refused (the classes of the program, no rule of the registration); a repeat of mark 2 without a first '
           'run NEAR is refused (PREREG-DR4-WB1.md, Section 6)')
     pr1 = step(T, ['b1', '--record', cand] + fl + S)
     pr2 = step(T, ['mark2', '--candidates', cand, '--list', 'r'], cls_flags=[])
@@ -3894,7 +4462,7 @@ def rehearse_chain(args):
               'Section 12)')
     m2_synth = M2['verdict'] != 'PASS'
     if m2_synth:
-        # since ruling N24 (e) the corner truths of mark 2 land on the nearest node of the coarse stand-in grid
+        # since the nearest-end rule of PREREG-DR4-WB1.md, Section 6, the corner truths of mark 2 land on the nearest node of the coarse stand-in grid
         # (f_w 0.2 and 0.5 at f_c 0.35); at the rehearsal's sizes mark 2 then need not pass
         out('SYNTHETIC INPUT 1b: mark 2 is not PASS at the rehearsal\'s sizes; a copy of its result with the '
             'verdict PASS and a rehearsal gate naming that copy are written, so that the chain can be rehearsed '
@@ -3929,9 +4497,9 @@ def rehearse_chain(args):
     # the STOP of the edge rule (PREREG-DR4-WB1.md, Section 4): a sky at the corner of least noise, by construction
     out('SYNTHETIC INPUT 3: the close pairs of a sky drawn at the lowest factor with second width 0 (its '
         'companion scale meets an end: a STOP of the edge rule; the corner clause itself is gone, PREREG-DR4-WB1.md, Section 4)')
-    T6 = os.path.join(T, 'k1_stop')
+    T6 = os.path.join(T, 'edge_stop')
     os.makedirs(T6, exist_ok=True)
-    nd0 = F.setting_nodes(cfg, ctx0['nodes'], 'as DR4', 0.0)[0]
+    nd0 = setting_nodes_v(cfg, ctx0['nodes'], 'as DR4', 0.0)[0]
     t0_ = ctx0['truths'][0]
     low = dict(ic=t0_['ic'], iw=t0_['iw'], **dict(nd0, ws=ends(cfg['wsgrid'])[0], node={
         q: (ends(cfg['fpmgrid'])[0] if q in CLEAN else nd0['node'][q][0], nd0['node'][q][1]) for q in ALLQ}))
@@ -3961,26 +4529,36 @@ def rehearse_chain(args):
         check('chain-b1-all', False, f'b1 of all units is not PASS')
         return
     gok = os.path.isfile(gB1) and gate_result_sha(gB1) == sha256_file(B1all)
-    check('chain-b1-all', gok, 'b1 of all six units on the one box of the companion fraction: PASS; the B1 gate '
+    check('chain-b1-all', gok, f'b1 of all {len(cfg["hs"])*len(cfg["rs"])} units of the list on the one box of the companion fraction: PASS; the B1 gate '
           'written after its result and naming it (PREREG-DR4-WB1.md, Section 4)')
     if m2_synth:
         recover_test(['b1'] + b1d + ['--units', 'all'] + fl + S, B1all, gB1)
     # mark 3, split over processes as the real run
     for sub in ('ref', 'reach'):
-        for r in ('n', '0', '1'):
-            for d in ('0', '1'):
-                step(T, ['mark3', sub, '674', r, d, '--b1', B1all] + fl + S)
+        for h in cfg['hs']:
+            for r in cfg['rs']:
+                for d in ('0', '1'):
+                    step(T, ['mark3', sub, str(h), r, d, '--b1', B1all] + fl + S)
     step(T, ['mark3', 'combine', '--b1', B1all] + fl + S)
     M3p = rpath(T, 'mark3.pkl')
     M3 = rload(M3p) if os.path.isfile(M3p) else {}
     check('chain-mark3', M3.get('status') == 'OK' and M3.get('verdict') in ('PASS', 'STOP', 'NEAR'),
           f'mark 3: {M3.get("verdict")}')
+    nun = len(cfg['hs'])*len(cfg['rs'])
+    sk_ = [v for k_, v in (M3.get('reach') or {}).items() if isinstance(k_, tuple) and k_[0] == 'sky']
+    bf_ = [v for k_, v in (M3.get('reach') or {}).items() if isinstance(k_, tuple) and k_[-1] == 'bootforms']
+    check('chain-mark3-stored', bool(sk_) and all(v['T'].shape[0] == nun == len(v['units']) and v['word'].shape == v['T'].shape
+                                                  for v in sk_) and len(bf_) == 3*2*len(cfg['hs'])*2
+          and all(set(v) == {'A', 'B', 'C'} for v in bf_),
+          f'mark 3 stores, for every mock real sky, its T and word in every one of the {nun} units of the list, and the '
+          'reach of every letter under the three bootstrap forms (PREREG-DR4-WB1.md, Section 7)')
     res_args = []
     if M3.get('verdict') == 'NEAR':
         for sub in ('ref', 'reach'):
-            for r in ('n', '0', '1'):
-                for d in ('0', '1'):
-                    step(T, ['mark3', sub, '674', r, d, '--b1', B1all, '--repeat'] + fl + S)
+            for h in cfg['hs']:
+                for r in cfg['rs']:
+                    for d in ('0', '1'):
+                        step(T, ['mark3', sub, str(h), r, d, '--b1', B1all, '--repeat'] + fl + S)
         step(T, ['mark3', 'combine', '--b1', B1all, '--repeat'] + fl + S)
         step(T, ['resolve', 'mark3'] + fl + S)
         if os.path.isfile(rpath(T, 'mark3_resolved.pkl')):
@@ -3999,6 +4577,13 @@ def rehearse_chain(args):
                                 f'manifest_sha256: {M3["meta"].get("manifest_B1")}',
                                 f'result_sha256: {sha256_file(M3p)}', 'synthetic input 4', 'PASS']) + '\n')
         res_args = []
+    out('SYNTHETIC INPUT 4b: the gate of the error rates (kind rates, the list and the manifest of pull A), as the '
+        'combine of the error rates writes it; the error rates themselves are rehearsed apart (rehearse rates)')
+    gR = gate_path('rates')
+    with io.open(gR, 'w', encoding='utf-8', newline='\n') as fo:
+        fo.write('\n'.join(['kind: rates', MARK, 'list: f', f'list_sha256: {lsha}',
+                            f'manifest_sha256: {sha256_text("rehearsal manifest A")}',
+                            f'result_sha256: {sha256_text("synthetic input 4b")}', 'synthetic input 4b', 'PASS']) + '\n')
     out('SYNTHETIC INPUT 5: the data side\'s files of all pairs of the same sky, written after the gates, '
         'recording the hashes of the gates of mark 2, B1 and mark 3')
     gates_all = {'mark2': gM2, 'B1': gB1, 'mark3': gM3}
@@ -4008,7 +4593,7 @@ def rehearse_chain(args):
 
     def rd_args(prefix):
         return ['read', '--data', prefix + '.npz', '--pairs', prefix + '_pairs.csv', '--mark3', M3p] + res_args
-    gflags = ['--gate-mark2', gM2, '--gate-b1', gB1, '--gate-mark3', gM3]
+    gflags = ['--gate-mark2', gM2, '--gate-b1', gB1, '--gate-mark3', gM3, '--gate-rates', gR]
     # PREREG-DR4-WB1.md, Section 9: the counts lock refuses before the attempt file
     c5 = c.copy()
     iv, ig = [int(x[0]) for x in np.nonzero(c5[1, 2])]
@@ -4016,19 +4601,26 @@ def rehearse_chain(args):
     c5[1, 3, iv, ig] += 1
     idx = np.nonzero(c5)
     pl5 = np.repeat(np.stack(idx, axis=1), c5[idx], axis=0)
-    T5 = os.path.join(T, 'j3_lock')
+    T5 = os.path.join(T, 'counts_lock')
     D5 = write_rehearsal_data(T5 if os.makedirs(T5, exist_ok=True) is None else T5, c5, pl5, lsha, 'f', 'all',
                               gates=gates_all)
     p5 = step(T5, rd_args(D5) + gflags + fl + S)
     j3_ok = p5.returncode != 0 and not os.path.exists(attempt_path_of(D5 + '.npz')) \
         and not os.path.exists(rpath(T5, 'read.pkl')) and 'THE REAL SKY' not in p5.stdout
     # PREREG-DR4-WB1.md, Section 12: a data file that recorded another B1 gate is refused before the attempt
-    T7 = os.path.join(T, 'k5_lock')
+    T7 = os.path.join(T, 'b1gate_lock')
     os.makedirs(T7, exist_ok=True)
     D7 = write_rehearsal_data(T7, c, pl, lsha, 'f', 'all', gates=gates_all, gate_override={'B1': '0' * 64})
     p7 = step(T7, rd_args(D7) + gflags + fl + S)
     k5_ok = p7.returncode != 0 and 'read-gate-B1-as-data' in p7.stderr + p7.stdout \
         and not os.path.exists(attempt_path_of(D7 + '.npz'))
+    # PREREG-DR4-WB1.md, Sections 9 and 10: without the gate of the error rates the read is refused before its attempt
+    T11 = os.path.join(T, 'rates_gate_lock')
+    os.makedirs(T11, exist_ok=True)
+    D11 = write_rehearsal_data(T11, c, pl, lsha, 'f', 'all', gates=gates_all, tag='rates_gate_lock')
+    p11 = step(T11, rd_args(D11) + gflags[:-2] + fl + S)
+    rg_ok = p11.returncode != 0 and 'read-gate-rates FAIL' in p11.stderr + p11.stdout \
+        and not os.path.exists(attempt_path_of(D11 + '.npz'))
     # the read
     RUN.setdefault('cleanup', []).extend([attempt_path_of(D + '.npz')])
     step(T, rd_args(D) + fl + S)
@@ -4040,19 +4632,19 @@ def rehearse_chain(args):
           f'{R.get("letter")}; attempt file named by the data file\'s SHA-256 {"written" if att else "MISSING"} '
           '(PREREG-DR4-WB1.md, Section 12); pairs_csv_sha256 and test4_csv_sha256 recorded')
     pr = step(T, rd_args(D) + fl + S)
-    T8 = os.path.join(T, 'k2_copy')                # a copy under another name in another directory
+    T8 = os.path.join(T, 'renamed_copy')                # a copy under another name in another directory
     Dc = copy_data(D, T8, new_stem='rehearsal_data_all_renamed')
     pc = step(T8, rd_args(Dc) + fl + S)
     pt = step(T, rd_args(D) + ['--list', 'f'], cls_flags=['--trial'])
-    T3 = os.path.join(T, 'p6_lock')
+    T3 = os.path.join(T, 'gate_missing')
     os.makedirs(T3, exist_ok=True)
-    D3 = write_rehearsal_data(T3, c, pl, lsha, 'f', 'all', gates=gates_all, tag='p6_lock')
+    D3 = write_rehearsal_data(T3, c, pl, lsha, 'f', 'all', gates=gates_all, tag='gate_missing')
     pl_ = step(T3, rd_args(D3) + fl + S)
     lock_ok = pl_.returncode != 0 and not os.path.exists(attempt_path_of(D3 + '.npz')) \
         and not os.path.exists(rpath(T3, 'read.pkl'))
-    T2 = os.path.join(T, 'p6_crash')
+    T2 = os.path.join(T, 'crash')
     os.makedirs(T2, exist_ok=True)
-    D2 = write_rehearsal_data(T2, c, pl, lsha, 'f', 'all', gates=gates_all, tag='p6_crash')
+    D2 = write_rehearsal_data(T2, c, pl, lsha, 'f', 'all', gates=gates_all, tag='crash')
     RUN['cleanup'].append(attempt_path_of(D2 + '.npz'))
     pf = step(T2, rd_args(D2) + gflags + fl + S, env={'WB1_DECIDE_REHEARSE_CRASH': '1'})
     no_files = not any(os.path.exists(rpath(T2, n_)) for n_ in ('read.pkl', 'read.pkl.sha256', 'read.txt'))
@@ -4081,16 +4673,16 @@ def rehearse_chain(args):
           'record is refused and renames nothing; with the flag the read runs from its start, appends a line to '
           'the attempt file, prints the resume and the failure line, and its result equals the uninterrupted '
           'read of the same pairs in every field of the outcome (the data file differs only by a tag, so the '
-          'fields of its identity differ); a resume beside a complete result is refused (ruling N22)')
+          'fields of its identity differ); a resume beside a complete result is refused (PREREG-DR4-WB1.md, Sections 9 (step 10) and 12)')
     check('chain-read-locks', pr.returncode != 0 and pc.returncode != 0 and 'attempt' in pc.stderr
-          and pt.returncode != 0 and lock_ok and j3_ok and k5_ok
+          and pt.returncode != 0 and lock_ok and j3_ok and k5_ok and rg_ok
           and pf.returncode != 0 and no_files and not left_any and one_fail
           and os.path.exists(attempt_path_of(D2 + '.npz')) and pf2.returncode != 0,
           'a second read is refused, and so is a renamed copy of the data in another directory (PREREG-DR4-WB1.md, Section 12); a read '
           'in class trial is refused; a read whose gate is missing, one whose counts differ from the tables\' '
           '(PREREG-DR4-WB1.md, Section 9) and one whose data recorded another B1 gate (PREREG-DR4-WB1.md, Section 12) write no attempt and no result; a read that '
           f'crashes after its attempt file writes no result file of any kind (left: {left_any}), appends one '
-          f'failure line ({one_fail}) and cannot be repeated without --resume (ruling N22)')
+          f'failure line ({one_fail}) and cannot be repeated without --resume (PREREG-DR4-WB1.md, Sections 9 (step 10) and 12)')
     if R.get('status') != 'OK':
         return
     t4 = os.path.join(T, 'rehearsal_test4_outcome.txt')
@@ -4103,6 +4695,23 @@ def rehearse_chain(args):
     check('chain-cells', Fr.get('status') == 'OK' and 'cell' in Fr,
           f'cells: outcome {Fr.get("outcome")}, letter {Fr.get("letter")}, Test 4 beside {Fr.get("test4_beside")}, '
           f'cell {Fr.get("cell")}')
+    # PREREG-DR4-WB1.md, Section 7: the other readings (rho 0 and 1), after the letter, firing nothing
+    r_before = sha256_file(Rp)
+    oargs = ['--mark3', M3p, '--data', D + '.npz', '--pairs', D + '_pairs.csv'] + fl + S
+    T10 = os.path.join(T, 'others_early')
+    os.makedirs(T10, exist_ok=True)
+    po0 = step(T10, ['others', '--read', os.path.join(T10, PREFIX['rehearsal'] + 'read.pkl')] + oargs)
+    po = step(T, ['others', '--read', Rp] + oargs)
+    Op = rpath(T, 'others.pkl')
+    Ox = rload(Op) if os.path.isfile(Op) else {}
+    n_oth = len(cfg['hs'])*len(OTHER_RS)*2
+    check('chain-others', po0.returncode != 0 and 'does not exist' in po0.stderr and not os.path.exists(
+              os.path.join(T10, PREFIX['rehearsal'] + 'others.pkl'))
+          and po.returncode == 0 and Ox.get('status') == 'OK' and len(Ox.get('rows', [])) == n_oth
+          and sha256_file(Rp) == r_before and 'cell' not in Ox,
+          f'the other readings: refused before the read\'s result exists; after it, {len(Ox.get("rows", []))} of '
+          f'{n_oth} readings and directions with T and word, flags {Ox.get("flags")}; the read\'s result unchanged; no '
+          'cell (PREREG-DR4-WB1.md, Section 7)')
 
 
 def rehearse_skies(args):
@@ -4122,7 +4731,7 @@ def rehearse_skies(args):
     h = cfg['hs'][0]
     halves, cq = unit_tables(cfg, h, NESTED)
     ctx0 = context(cfg, 'mark2')
-    nd0 = F.setting_nodes(cfg, ctx0['nodes'], 'as DR4', 0.0)[0]
+    nd0 = setting_nodes_v(cfg, ctx0['nodes'], 'as DR4', 0.0)[0]
     t = ctx0['truths'][0]
     base = dict(ic=t['ic'], iw=t['iw'], **nd0)
     top = dict(base, node={q: (ends(cfg['fpmgrid'])[1] if q in CLEAN else nd0['node'][q][0], nd0['node'][q][1])
@@ -4184,7 +4793,7 @@ def rehearse_skies(args):
         + f'; UNDECIDED {"yes" if und else "not reached by a rehearsal sky: it is tested by hand-made inputs (t-words, t-undecided; PREREG-DR4-WB1.md, Section 12)"}'
         + '; final letters: ' + ', '.join(f'{o[0][:20]}: {o[3]}' for o in outcomes))
     bk = [o[6] for o in outcomes if o[6]]
-    check('rehearse-boot-three', all(set(c) == {'DETECTION', 'SUPPORT', 'LIMIT', 'DETECTION_T', 'SUPPORT_T',
+    check('rehearse-boot-three', all(set(c) >= {'DETECTION', 'SUPPORT', 'LIMIT', 'DETECTION_T', 'SUPPORT_T',
                                                 'LIMIT_T'} for c in bk),
           f'every bootstrap of the read ({len(bk)}) records the conjunctions of all three letters, both forms')
     check('rehearse-branches-locks', reached['refused by the counts lock (PREREG-DR4-WB1.md, Section 9)'] and reached['refused by the close-bin lock (PREREG-DR4-WB1.md, Section 9)'],
@@ -4215,16 +4824,18 @@ def rehearse(args):
     elif part == 'rates':
         cfgr = dict(cfg_of('f', True), hs=(674,))
         allres = {which: rates_part(args, cfgr, which, 0, 6 if which in ('N', 'CT1') else 3)
-                  for which in ('N', 'CT1', 'N+20', 'CT1-20', 'N-pess', 'CT1-pess')}
+                  for which in ('N', 'CT1', 'N+20', 'CT1-20', 'N-pess', 'CT1-pess', 'N-ecc', 'CT1-ecc')}
         v = rates_report(allres)
-        check('rehearse-rates', v in ('PASS', 'FAIL', 'INCOMPLETE'), f'rates verdict {v} (sizes of a rehearsal)')
+        ve = rates_ecc_verdict(allres)
+        check('rehearse-rates', v in ('PASS', 'FAIL', 'INCOMPLETE') and ve in ('PASS', 'STOP', 'INCOMPLETE'),
+              f'rates verdict {v}, the truths of the eccentricity weight {ve} (sizes of a rehearsal)')
     else:
         sys.exit(f'dr4_wb1_decide: no rehearsal part {part}')
     return None
 
 
 # ------------------------------------------------------------ main
-REAL_MODES = ('mark2', 'resolve', 'b1', 'mark3', 'read', 'cells')
+REAL_MODES = ('mark2', 'resolve', 'b1', 'mark3', 'read', 'cells', 'rates', 'others')
 
 
 def out_path(name, ext):
@@ -4240,7 +4851,7 @@ GATE_MODES = ('mark2', 'resolve', 'b1', 'mark3')
 CALL_KEYS = ('mode', 'sub', 'list', 'set', 'alias', 'hs', 'tables_root', 'repeat', 'units', 'nref', 'nboot',
              'nmockboot', 'nres', 'ngof', 'nmockstop', 'truths', 'caps', 'clauses')
 PATH_KEYS = ('data', 'pairs', 'mark2', 'b1', 'mark3', 'resolved', 'read', 'test4', 'candidates', 'test4csv',
-             'gate_a', 'gate_mark2', 'gate_b1', 'gate_mark3')
+             'gate_a', 'gate_mark2', 'gate_b1', 'gate_mark3', 'gate_rates')
 
 
 def call_of(args):
@@ -4344,7 +4955,7 @@ def finalize(res, pkl, txt, list_name):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('mode', choices=list(REAL_MODES) + ['rates', 'rehearse', 'gate4ql', 'gatefull'])
+    ap.add_argument('mode', choices=list(REAL_MODES) + ['rehearse', 'gate4ql', 'gatefull'])
     ap.add_argument('sub', nargs='*')
     ap.add_argument('--list', default=REAL_LIST)
     ap.add_argument('--set', default='')
@@ -4362,6 +4973,7 @@ def main():
     ap.add_argument('--gate-mark3', dest='gate_mark3', default=None)
     ap.add_argument('--gate-a', dest='gate_a', default=None)
     ap.add_argument('--gate-mark2', dest='gate_mark2', default=None)
+    ap.add_argument('--gate-rates', dest='gate_rates', default=None)
     ap.add_argument('--repeat', action='store_true')
     ap.add_argument('--resume', action='store_true')
     ap.add_argument('--units', default='n', choices=['n', 'all'])
@@ -4369,7 +4981,7 @@ def main():
               'candidates', 'test4csv'):
         ap.add_argument(f'--{k}', default=None)
     args = ap.parse_args()
-    # PREREG-DR4-WB1.md, Section 10: the class is always explicit; class real = no class flag, list q, no override
+    # the classes of the program, no rule of the registration: the class is always explicit; class real = no class flag, list q, no override
     if args.rehearsal and args.trial:
         sys.exit('dr4_wb1_decide: one class flag at most')
     cls = 'rehearsal' if args.rehearsal else ('trial' if args.trial else 'real')
@@ -4380,13 +4992,15 @@ def main():
         if args.list != REAL_LIST or args.set:
             sys.exit(f'dr4_wb1_decide: class real reads the table set q only (PREREG-DR4-WB1.md, Sections 2, 4); '
                      f'list {args.list}{args.set} needs --trial or --rehearsal')
-        unset = [k for k, v in SIDE_BINDS.items() if v not in (True, False)]
+        unset = real_unset()
         if unset:
-            sys.exit(f'dr4_wb1_decide: class real refuses to run: the switch(es) {unset} of the side reading '
-                     '(ruling N23) are unset; they are set at the freeze from the error-rate trial')
+            sys.exit('dr4_wb1_decide: class real refuses to run: ' + '; '.join(unset))
+    if not forms_consistent():
+        sys.exit('dr4_wb1_decide: the form "half" of the sign clauses goes with the bootstrap form A only (CLAUSES_FORM '
+                 f'{CLAUSES_FORM!r}, BOOT_FORM {BOOT_FORM!r}; PREREG-DR4-WB1.md, Section 7); the run stops')
     if ov and cls != 'rehearsal':
         sys.exit(f'dr4_wb1_decide: overrides {ov} are accepted only with --rehearsal')
-    if args.mode in ('read', 'cells') and cls == 'trial':
+    if args.mode in ('read', 'cells', 'others') and cls == 'trial':
         sys.exit('dr4_wb1_decide: a trial does not read data')
     if args.mode == 'rehearse' and cls != 'rehearsal':
         sys.exit('dr4_wb1_decide: rehearse needs --rehearsal')
@@ -4396,7 +5010,18 @@ def main():
     RUN['real'] = cls == 'real'
     RUN['report'] = args.mode == 'rehearse'
     RUN['gates'] = {k: os.path.abspath(v) for k, v in (('B1', args.gate_b1), ('mark3', args.gate_mark3),
-                                                        ('A', args.gate_a), ('mark2', args.gate_mark2)) if v}
+                                                        ('A', args.gate_a), ('mark2', args.gate_mark2),
+                                                        ('rates', args.gate_rates)) if v}
+    if cls != 'real':
+        # no rehearsal or trial may name a real gate (and so remove or rewrite it): the four gate files, and
+        # every real name or gate name in the repository's data/
+        real_g = {os.path.normcase(os.path.abspath(p_)) for p_ in (GATE_A, GATE_B1, GATE_MARK2, GATE_MARK3, GATE_RATES)}
+        for k_, v_ in RUN['gates'].items():
+            nv_ = os.path.normcase(v_)
+            in_data = os.path.normcase(os.path.dirname(v_)) == os.path.normcase(DATA_DIR)
+            if nv_ in real_g or is_real_name(v_) or (in_data and os.path.basename(nv_).startswith('dr4_wb1_gate_')):
+                sys.exit(f'dr4_wb1_decide: class {cls} refuses the gate path --gate-{k_.lower()} {v_}: a real gate '
+                         'or a real name in data/; nothing read or written')
     PRINT['quiet'] = cls == 'real'
     RUN['tmp'] = os.path.abspath(args.tmp) if args.tmp else None      # PREREG-DR4-WB1.md, Section 12: no stray temporary directory
     if cls == 'rehearsal':
@@ -4430,7 +5055,7 @@ def main():
     txt, pkl = out_path(name, '.txt'), out_path(name, '.pkl')
     RUN['call'], RUN['call_inputs'] = call_of(args), input_hashes(args)
     if args.resume:
-        # PREREG-DR4-WB1.md, Section 12, ruling N22: only the read has an attempt file; a resume needs the
+        # PREREG-DR4-WB1.md, Section 12: only the read has an attempt file; a resume needs the
         # attempt file, no result of any kind, the flag and the hashes (begin_attempt); nothing is renamed
         if args.mode != 'read' or not args.data or not os.path.isfile(attempt_path_of(args.data)):
             sys.exit('dr4_wb1_decide: --resume is for a read with an attempt file')
@@ -4464,7 +5089,7 @@ def main():
         RUN['attempt_path'] = att
         try:
             res = read_real(args)
-        except BaseException as e:            # ruling N22: after the attempt file a failure appends one line, writes no result
+        except BaseException as e:            # PREREG-DR4-WB1.md, Sections 9 (step 10) and 12: after the attempt file a failure appends one line, writes no result
             if not RUN.get('attempted'):
                 raise                         # a refused lock: no attempt used, nothing written
             why = e.code if isinstance(e, SystemExit) else f'{type(e).__name__}: {e}'
@@ -4481,6 +5106,8 @@ def main():
         res = mark3_all(args) if (cls != 'real' and args.sub == ['all']) else mark3_step(args)
     elif args.mode == 'cells':
         res = cells(args)
+    elif args.mode == 'others':
+        res = others(args)
     elif args.mode == 'rates':
         res = rates_step(args)
     elif args.mode == 'rehearse':
@@ -4496,7 +5123,7 @@ def main():
     if args.mode == 'read':
         try:
             res = finalize(res, pkl, txt, args.list)
-        except BaseException as e:            # ruling N22: a publish that fails before the result exists is a failure line
+        except BaseException as e:            # PREREG-DR4-WB1.md, Sections 9 (step 10) and 12: a publish that fails before the result exists is a failure line
             if os.path.exists(pkl):
                 raise                         # the complete result is published; the same call restores the rest
             why = e.code if isinstance(e, SystemExit) else f'{type(e).__name__}: {e}'
@@ -4534,8 +5161,10 @@ def rates_step(args):
     ident = sha256_text(json.dumps([args.list, PROGRAM_SHA, args.nref, th, RUN['cls']]))[:16]
     work = os.path.join(DATA_DIR if RUN['cls'] != 'rehearsal' else RUN['tmp'],
                         f'{PREFIX[RUN["cls"]]}rates_work_{ident}')
-    if is_real_name(work):
-        sys.exit('dr4_wb1_decide: rates never writes a real name')
+    if is_real_name(work) and RUN['cls'] != 'real':
+        sys.exit('dr4_wb1_decide: rates writes a real name only in class real')
+    if RUN['cls'] == 'real' and args.sub[0] != 'combine' and args.sub[0] not in RATES_GATE:
+        sys.exit(f'dr4_wb1_decide: class real runs the truths of the gate only ({RATES_GATE})')
     os.makedirs(work, exist_ok=True)
     rates_seed_check(args.nref)
     if args.sub[0] != 'combine':
@@ -4560,11 +5189,33 @@ def rates_step(args):
                 check(f'rates-part-{fn}', False, 'the part does not hold every sky of its range')
             allres.setdefault(x['which'], []).extend(x['res'])
             parts[(x['which'], x['k0'], x['k1'])] = [r_['k'] for r_ in x['res']]
+    if RUN['cls'] == 'real':
+        # class real: the combine judges and writes only when every truth of the gate has all its skies; otherwise it
+        # writes nothing and exits with code 3 (an early call is a progress check, never a verdict)
+        miss = rates_gate_missing(parts)
+        if miss:
+            print('dr4_wb1_decide: rates combine: the parts are not yet complete for the gate ('
+                  + '; '.join(f'{w}: {n} of {RATES_N[w]} skies' for w, n in miss) + '); nothing judged, nothing written',
+                  file=sys.stderr, flush=True)
+            sys.exit(3)
     bad = rates_parts_ok(parts, {w: RATES_N[w] for w in RATES_ALL if w in allres or RUN['cls'] == 'trial'})
     check('rates-parts', not bad, 'the parts cover each truth\'s skies once (200 per registered truth, 50 per '
           'stress truth)' + (f'; {bad}' if bad else ''))
     v = rates_report(allres)
-    return dict(kind='rates', verdict=v if not bad else 'INCOMPLETE')
+    ve = rates_ecc_verdict(allres)
+    res = dict(kind='rates', verdict=v if not bad else 'INCOMPLETE', verdict_ecc=ve, list_sha256=RUN.get('list_sha256'))
+    if RUN['cls'] in ('real', 'rehearsal'):
+        # PREREG-DR4-WB1.md, Section 10: the gate of the error rates on the tables of the list: the three registered truths
+        # complete (200 skies each) and PASS, and the three truths of the eccentricity weight complete and PASS
+        gate_ok_ = (not bad and v == 'PASS' and ve == 'PASS'
+                    and all(len(allres.get(w, [])) == RATES_N[w] for w in RATES_GATE))
+        out(f'GATE OF THE ERROR RATES (PREREG-DR4-WB1.md, Section 10): {"PASS" if gate_ok_ else "STOP"} (the registered truths '
+            f'{v}, the truths of the eccentricity weight {ve})')
+        if gate_ok_:
+            lsha = candidates_sha(args)
+            res['gates'] = [dict(kind='rates', list=cfg['list'], list_sha=lsha, man_sha=gate_A_manifest(lsha),
+                                 lines=[f'rates: registered truths {v}; eccentricity truths {ve}; tables {th}'])]
+    return res
 
 
 if __name__ == '__main__':

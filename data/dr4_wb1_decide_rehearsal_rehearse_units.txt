@@ -1,0 +1,234 @@
+list: q
+list_sha256: L
+status: OK
+class: rehearsal
+WB1 DECISION PROGRAM, REHEARSAL part units. Machine clock 2026-12-18 23:17:23 UTC. Stand-in tables of the first list (r aliased), H0 67.4 only; sizes N 20, reach 200 x 100, bootstrap 2000: a test of the machinery, its numbers mean nothing. Directory <T>.
+t-letters PASS: 12 cases of the candidate letter
+t-words PASS: 8 cases of the words with the caps
+Test 4 read: resumes: not recorded
+cells-side-reading PASS: the cells from the letter without the side reading (DETECTION), the side word (LIKE THE LAW) and the switches {'upward': True, 'limit': True} are the read's (DETECTION, DETECTION)
+SIDE READING (PREREG-DR4-WB1.md, Sections 7 and 10): word LIKE THE LAW; switches upward True, limit True; letter without it DETECTION, with it binding None; cell with the switches as set +6
+CELLS (PREREG-DR4-WB1.md, Section 7): letter DETECTION, cell +6; with DETECTION and LIMIT alone: DETECTION, cell +6; Test 4 (reported beside, moves no cell): supporting (outcome file SHA-256 t)
+the read: resumes 0; failure lines before it completed 0
+Test 4 read: resumes: not recorded
+cells-side-reading PASS: the cells from the letter without the side reading (DETECTION), the side word (LIKE THE LAW) and the switches {'upward': True, 'limit': True} are the read's (DETECTION, DETECTION)
+SIDE READING (PREREG-DR4-WB1.md, Sections 7 and 10): word LIKE THE LAW; switches upward True, limit True; letter without it DETECTION, with it binding None; cell with the switches as set +6
+CELLS (PREREG-DR4-WB1.md, Section 7): letter DETECTION, cell +6; with DETECTION and LIMIT alone: DETECTION, cell +6; Test 4 (reported beside, moves no cell): silent (outcome file SHA-256 t)
+the read: resumes 0; failure lines before it completed 0
+Test 4 read: resumes: not recorded
+cells-side-reading PASS: the cells from the letter without the side reading (DETECTION), the side word (LIKE THE LAW) and the switches {'upward': True, 'limit': True} are the read's (DETECTION, DETECTION)
+SIDE READING (PREREG-DR4-WB1.md, Sections 7 and 10): word LIKE THE LAW; switches upward True, limit True; letter without it DETECTION, with it binding None; cell with the switches as set +6
+CELLS (PREREG-DR4-WB1.md, Section 7): letter DETECTION, cell +6; with DETECTION and LIMIT alone: DETECTION, cell +6; Test 4 (reported beside, moves no cell): contradicting (outcome file SHA-256 t)
+the read: resumes 0; failure lines before it completed 0
+Test 4 read: resumes: not recorded
+cells-side-reading PASS: the cells from the letter without the side reading (DETECTION), the side word (LIKE THE LAW) and the switches {'upward': True, 'limit': True} are the read's (DETECTION, DETECTION)
+SIDE READING (PREREG-DR4-WB1.md, Sections 7 and 10): word LIKE THE LAW; switches upward True, limit True; letter without it DETECTION, with it binding None; cell with the switches as set +6
+CELLS (PREREG-DR4-WB1.md, Section 7): letter DETECTION, cell +6; with DETECTION and LIMIT alone: DETECTION, cell +6; Test 4 (reported beside, moves no cell): NONE (check failed: G3) (outcome file SHA-256 t)
+the read: resumes 0; failure lines before it completed 0
+Test 4 read: resumes: not recorded
+cells-side-reading PASS: the cells from the letter without the side reading (SUPPORT), the side word (LIKE THE LAW) and the switches {'upward': True, 'limit': True} are the read's (SUPPORT, None)
+SIDE READING (PREREG-DR4-WB1.md, Sections 7 and 10): word LIKE THE LAW; switches upward True, limit True; letter without it SUPPORT, with it binding None; cell with the switches as set +3
+CELLS (PREREG-DR4-WB1.md, Section 7): letter SUPPORT, cell +3; with DETECTION and LIMIT alone: None, cell +0; Test 4 (reported beside, moves no cell): silent (outcome file SHA-256 t)
+the read: resumes 0; failure lines before it completed 0
+Test 4 read: resumes: not recorded
+cells-side-reading PASS: the cells from the letter without the side reading (SUPPORT), the side word (LIKE THE LAW) and the switches {'upward': True, 'limit': True} are the read's (SUPPORT, None)
+SIDE READING (PREREG-DR4-WB1.md, Sections 7 and 10): word LIKE THE LAW; switches upward True, limit True; letter without it SUPPORT, with it binding None; cell with the switches as set +3
+CELLS (PREREG-DR4-WB1.md, Section 7): letter SUPPORT, cell +3; with DETECTION and LIMIT alone: None, cell +0; Test 4 (reported beside, moves no cell): contradicting (outcome file SHA-256 t)
+the read: resumes 0; failure lines before it completed 0
+cells-side-reading PASS: the cells from the letter without the side reading (LIMIT), the side word (LIKE NEWTON) and the switches {'upward': True, 'limit': True} are the read's (LIMIT, LIMIT)
+SIDE READING (PREREG-DR4-WB1.md, Sections 7 and 10): word LIKE NEWTON; switches upward True, limit True; letter without it LIMIT, with it binding None; cell with the switches as set -3
+CELLS (PREREG-DR4-WB1.md, Section 7): letter LIMIT, cell -3; with DETECTION and LIMIT alone: LIMIT, cell -3; Test 4 (reported beside, moves no cell): not needed (no upward candidate)
+the read: resumes 0; failure lines before it completed 0
+cells-side-reading PASS: the cells from the letter without the side reading (None), the side word (None) and the switches {'upward': True, 'limit': True} are the read's (None, None)
+SIDE READING (PREREG-DR4-WB1.md, Sections 7 and 10): word None; switches upward True, limit True; letter without it None, with it binding None; cell with the switches as set +0
+CELLS (PREREG-DR4-WB1.md, Section 7): letter None, cell +0; with DETECTION and LIMIT alone: None, cell +0; Test 4 (reported beside, moves no cell): not needed (no upward candidate)
+the read: resumes 0; failure lines before it completed 0
+Test 4 read: resumes: not recorded
+cells-side-reading PASS: the cells from the letter without the side reading (DETECTION), the side word (LIKE THE LAW) and the switches {'upward': True, 'limit': False} are the read's (DETECTION, DETECTION)
+SIDE READING (PREREG-DR4-WB1.md, Sections 7 and 10): word LIKE THE LAW; switches upward True, limit False; letter without it DETECTION, with it binding None; cell with the switches as set +6
+CELLS (PREREG-DR4-WB1.md, Section 7): letter DETECTION, cell +6; with DETECTION and LIMIT alone: DETECTION, cell +6; Test 4 (reported beside, moves no cell): silent (outcome file SHA-256 t)
+the read: resumes 0; failure lines before it completed 0
+Test 4 read: resumes: not recorded
+Test 4 read: resumes: not recorded
+cells-side-reading PASS: the cells from the letter without the side reading (DETECTION), the side word (LIKE NEITHER) and the switches {'upward': True, 'limit': False} are the read's (None, None)
+SIDE READING (PREREG-DR4-WB1.md, Sections 7 and 10): word LIKE NEITHER; switches upward True, limit False; letter without it DETECTION, with it binding None; cell with the switches as set +0
+CELLS (PREREG-DR4-WB1.md, Section 7): letter None, cell +0; with DETECTION and LIMIT alone: None, cell +0; Test 4 (reported beside, moves no cell): silent (outcome file SHA-256 t)
+the read: resumes 0; failure lines before it completed 0
+Test 4 read: resumes: not recorded
+Test 4 read: resumes: not recorded
+cells-side-reading PASS: the cells from the letter without the side reading (DETECTION), the side word (UNDECIDED) and the switches {'upward': False, 'limit': True} are the read's (DETECTION, DETECTION)
+SIDE READING (PREREG-DR4-WB1.md, Sections 7 and 10): word UNDECIDED; switches upward False, limit True; letter without it DETECTION, with it binding None; cell with the switches as set +6
+CELLS (PREREG-DR4-WB1.md, Section 7): letter DETECTION, cell +6; with DETECTION and LIMIT alone: DETECTION, cell +6; Test 4 (reported beside, moves no cell): silent (outcome file SHA-256 t)
+the read: resumes 0; failure lines before it completed 0
+Test 4 read: resumes: not recorded
+Test 4 read: resumes: not recorded
+cells-side-reading PASS: the cells from the letter without the side reading (SUPPORT), the side word (LIKE NEWTON) and the switches {'upward': True, 'limit': True} are the read's (None, None)
+SIDE READING (PREREG-DR4-WB1.md, Sections 7 and 10): word LIKE NEWTON; switches upward True, limit True; letter without it SUPPORT, with it binding None; cell with the switches as set +0
+CELLS (PREREG-DR4-WB1.md, Section 7): letter None, cell +0; with DETECTION and LIMIT alone: None, cell +0; Test 4 (reported beside, moves no cell): silent (outcome file SHA-256 t)
+the read: resumes 0; failure lines before it completed 0
+Test 4 read: resumes: not recorded
+Test 4 read: resumes: not recorded
+cells-side-reading PASS: the cells from the letter without the side reading (SUPPORT), the side word (LIKE THE LAW) and the switches {'upward': True, 'limit': True} are the read's (SUPPORT, None)
+SIDE READING (PREREG-DR4-WB1.md, Sections 7 and 10): word LIKE THE LAW; switches upward True, limit True; letter without it SUPPORT, with it binding None; cell with the switches as set +3
+CELLS (PREREG-DR4-WB1.md, Section 7): letter SUPPORT, cell +3; with DETECTION and LIMIT alone: None, cell +0; Test 4 (reported beside, moves no cell): silent (outcome file SHA-256 t)
+the read: resumes 0; failure lines before it completed 0
+Test 4 read: resumes: not recorded
+cells-side-reading PASS: the cells from the letter without the side reading (LIMIT), the side word (LIKE NEWTON) and the switches {'upward': False, 'limit': True} are the read's (LIMIT, LIMIT)
+SIDE READING (PREREG-DR4-WB1.md, Sections 7 and 10): word LIKE NEWTON; switches upward False, limit True; letter without it LIMIT, with it binding None; cell with the switches as set -3
+CELLS (PREREG-DR4-WB1.md, Section 7): letter LIMIT, cell -3; with DETECTION and LIMIT alone: LIMIT, cell -3; Test 4 (reported beside, moves no cell): not needed (no upward candidate)
+the read: resumes 0; failure lines before it completed 0
+cells-side-reading PASS: the cells from the letter without the side reading (LIMIT), the side word (UNDECIDED) and the switches {'upward': False, 'limit': True} are the read's (None, None)
+SIDE READING (PREREG-DR4-WB1.md, Sections 7 and 10): word UNDECIDED; switches upward False, limit True; letter without it LIMIT, with it binding None; cell with the switches as set +0
+CELLS (PREREG-DR4-WB1.md, Section 7): letter None, cell +0; with DETECTION and LIMIT alone: None, cell +0; Test 4 (reported beside, moves no cell): not needed (no upward candidate)
+the read: resumes 0; failure lines before it completed 0
+cells-side-reading PASS: the cells from the letter without the side reading (LIMIT), the side word (LIKE THE LAW) and the switches {'upward': True, 'limit': False} are the read's (LIMIT, LIMIT)
+SIDE READING (PREREG-DR4-WB1.md, Sections 7 and 10): word LIKE THE LAW; switches upward True, limit False; letter without it LIMIT, with it binding None; cell with the switches as set -3
+CELLS (PREREG-DR4-WB1.md, Section 7): letter LIMIT, cell -3; with DETECTION and LIMIT alone: LIMIT, cell -3; Test 4 (reported beside, moves no cell): not needed (no upward candidate)
+the read: resumes 0; failure lines before it completed 0
+cells-side-reading PASS: the cells from the letter without the side reading (None), the side word (LIKE THE LAW) and the switches {'upward': True, 'limit': True} are the read's (None, None)
+SIDE READING (PREREG-DR4-WB1.md, Sections 7 and 10): word LIKE THE LAW; switches upward True, limit True; letter without it None, with it binding None; cell with the switches as set +0
+CELLS (PREREG-DR4-WB1.md, Section 7): letter None, cell +0; with DETECTION and LIMIT alone: None, cell +0; Test 4 (reported beside, moves no cell): not needed (no upward candidate)
+the read: resumes 0; failure lines before it completed 0
+t-side-binds PASS: 9 cases of the letter and the cell with the side reading binding (PREREG-DR4-WB1.md, Sections 7 and 10), through side_holds, cell_of and cells; a read of other switches is refused by cells
+t-clauses-form PASS: 6 candidates and 7 bootstrap cases in the two forms of the sign clauses (on the sky; in at least half of the resamples, word and threshold on the sky and in 1,900 of 2,000): a sky whose clauses fail on it has no candidate in the form sky and one in the form half; 999 of 2,000 resamples fail the form half, 1,000 hold it (PREREG-DR4-WB1.md, Section 7)
+t-cells PASS: 8 cases of the cells (PREREG-DR4-WB1.md, Section 7: DETECTION +6, SUPPORT +3, LIMIT -3, Test 4 beside and moving no cell, NONE accepted); a missing Test 4 file and one failing its hash check stop cells
+t-widerule PASS: 3 cases of the wide-bin rule
+t-test4-file PASS: 9 Test 4 outcome files (good; two outcome lines; NONE accepted; another word; another test4_csv_sha256; another list; a word only beside; the old pairs_sha256 line instead of test4_csv_sha256)
+t-ends-by-value PASS: the box in the order of the fine grid [0.1, 0.2, 0.35, 0.15, 0.25, 0.3]: 0.9 on 0.35 fires the upper end, 0.9 on the last element (0.3) does not
+t-floor PASS: a grown box with lower end 0: neither the posterior STOP nor the edge rule fires on it
+gate file of kind B1: NOT written (failed checks: ['t-injected'])
+gate-B1-fields FAIL: the gate would name no ['list_sha256']
+gate file of kind B1: NOT written (failed checks: ['gate-B1-fields'])
+gate-B1-fields FAIL: the gate would name no ['result_sha256']
+gate file of kind B1: NOT written (failed checks: ['gate-B1-fields'])
+t-failed-check-blocks PASS: no gate file with a failed check (3), with a missing list SHA-256 or result SHA-256 (PREREG-DR4-WB1.md, Section 12); a gate check expecting a missing value fails (PREREG-DR4-WB1.md, Section 12)
+t-evidence-audit PASS: the audit passes a normalized posterior and finds an injected lz, an unnormalized joint posterior and a log-likelihood key
+t-resolve PASS: agreement keeps the word; disagreement vetoes the letter or L1; a vetoed DETECTION makes SUPPORT the letter
+WB1 DECISION PROGRAM, RESOLVE mark2. Machine clock 2026-12-18 23:17:23 UTC. Near quantities of the first run: ['LIMIT'].
+resolve-mark2-inputs PASS: repeat clean; first run and repeat share program, tables, candidates, manifest_A
+  LIMIT: first run True, repeat True -> stands
+VERDICT OF POWER MARK 2 AFTER THE REPEAT: PASS
+WB1 DECISION PROGRAM, RESOLVE mark2. Machine clock 2026-12-18 23:17:23 UTC. Near quantities of the first run: ['LIMIT'].
+resolve-mark2-inputs FAIL: repeat clean; first run and repeat share program, tables, candidates, manifest_A; FAILED: ['the repeat has a failed check or the verdict FAIL']
+RESOLVE mark2: FAILED, no verdict, no gate (['the repeat has a failed check or the verdict FAIL'])
+WB1 DECISION PROGRAM, RESOLVE mark2. Machine clock 2026-12-18 23:17:23 UTC. Near quantities of the first run: ['LIMIT'].
+resolve-mark2-inputs FAIL: repeat clean; first run and repeat share program, tables, candidates, manifest_A; FAILED: ['the repeat has a failed check or the verdict FAIL']
+RESOLVE mark2: FAILED, no verdict, no gate (['the repeat has a failed check or the verdict FAIL'])
+WB1 DECISION PROGRAM, RESOLVE mark2. Machine clock 2026-12-18 23:17:23 UTC. Near quantities of the first run: ['LIMIT'].
+resolve-mark2-inputs FAIL: repeat clean; first run and repeat share program, tables, candidates, manifest_A; FAILED: ['first run and repeat differ in tables (t / t2)']
+RESOLVE mark2: FAILED, no verdict, no gate (['first run and repeat differ in tables (t / t2)'])
+WB1 DECISION PROGRAM, RESOLVE mark3. Machine clock 2026-12-18 23:17:23 UTC. Near quantities of the first run: ['LIMIT'].
+resolve-mark3-inputs FAIL: repeat clean; first run and repeat share program, tables, b1; FAILED: ['first run and repeat differ in b1 (b / b2)']
+RESOLVE mark3: FAILED, no verdict, no gate (['first run and repeat differ in b1 (b / b2)'])
+WB1 DECISION PROGRAM, RESOLVE mark2. Machine clock 2026-12-18 23:17:23 UTC. Near quantities of the first run: ['LIMIT'].
+resolve-mark2-inputs FAIL: repeat clean; first run and repeat share program, tables, candidates, manifest_A; FAILED: ['the repeat does not name this first run (PREREG-DR4-WB1.md, Section 6)']
+RESOLVE mark2: FAILED, no verdict, no gate (['the repeat does not name this first run (PREREG-DR4-WB1.md, Section 6)'])
+t-resolve-inputs PASS: resolve FAILS (no verdict, no gate) on a repeat with a failed check, a repeat FAIL, other tables, another b1 result (PREREG-DR4-WB1.md, Section 6), a repeat naming another first run (PREREG-DR4-WB1.md, Section 6); a clean pair resolves, carries the tables hash on to b1 and requests the gate of mark 2 (PREREG-DR4-WB1.md, Section 6)
+t-near-support PASS: SUPPORT is near when it is, or may become, the letter in force (PREREG-DR4-WB1.md, Section 6): [['DETECTION', 'SUPPORT'], [], ['SUPPORT']]
+t-identity-inputs PASS: a gate of the other kind, of the other class (marker) or naming another manifest is refused; a real run refuses a rehearsal result; a FAILED result is refused; a result of another program is refused, one of this program read (PREREG-DR4-WB1.md, Section 12)
+data-locks PASS: data file thand_data.npz (class real, table set q, candidate list v4 2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881): keys present, hashes recomputed (pairs csv), pairs rebuild the counts
+data-locks PASS: data file thand_data.npz (class rehearsal, table set f, candidate list v4 2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881): keys present, hashes recomputed (pairs csv), pairs rebuild the counts
+t-data-class-names PASS: a real-class data file is refused by class rehearsal and read by class real; a rehearsal-class file is refused by class real; a file without a class is refused by both; classes rehearsal and trial cannot write a real gate, result, attempt file or work directory (the classes of the program, no rule of the registration)
+t-overrides PASS: an override is detected (refused outside class rehearsal)
+t-edge-rule PASS: all mass on the highest of twelve noise factors: no clause []; highest second width ['ws_stop']; mass on the corner of least noise no longer stops [] (PREREG-DR4-WB1.md, Section 4); weight end ['w_stop']; companion scale end ['kw_stop']: each a STOP kind; the f_c box end only grows the box ['fc_high'] (PREREG-DR4-WB1.md, Section 4)
+t-edge-detail PASS: the detail of a stop of the edge rule: the clause, the axis, the end that fired (by value) and the posterior share on it, for both ends of the companion motion scale and for the second width; the clauses and their texts are those of the rule (stored for every stopped sky of the error-rate trial)
+t-set-grids PASS: the companion motion scale has six nodes (0.25 to 1.4) in the sets q and k and four in f, g, h; the set k declares the two nested units (both boost tables, rho nested) and the twelve noise factors; q and h six units; the stand-in fk reads the tables of f with the units of k
+t-kw-by-value PASS: the companion motion scale of the setting "as DR4" is placed by its value 0.5 on every grid (the four-node, the six-node and a grid where 0.5 has another index), and a setting off 0.5 stops the run; the form "half" of the sign clauses is refused with the bootstrap forms B and C (PREREG-DR4-WB1.md, Sections 6 and 7)
+t-boot-forms PASS: 10 cases of the three bootstrap forms (A: word and threshold in 95 per cent of the resamples; B: in 80 per cent; C: T of the sign in every read in 95 per cent, word and threshold on the sky): 1,900 of 2,000 holds A and C, 1,899 does not; 1,600 holds B, 1,599 does not; unset, a trial or rehearsal judges by A and class real refuses (PREREG-DR4-WB1.md, Section 7)
+t-fast-route PASS: the real set q decides on two readings (rho nested, both boost tables); the bootstrap form C is set, the sign clauses on the sky, both switches of the side reading ON, nothing a real run needs is unset; the mode of the other readings refuses to run before the result of the read exists
+t-rates-early-combine PASS: class real: the combine of the error rates judges only when every truth of the gate has all its skies exactly once (an early call writes nothing and exits with code 3; a doubled part is not complete) (PREREG-DR4-WB1.md, Section 10) [[], [('CT08', 25)], [('N', 200)]]
+t-rates-ecc PASS: the truths of the eccentricity weight: a wrong letter in the upper count (with the second reading binding) on 5 of 50 passes, on 6 of 50 stops (also when it fires as the trial counts it on 10 skies but binds on 6); a missing truth is INCOMPLETE (PREREG-DR4-WB1.md, Section 10) ['PASS', 'STOP', 'STOP', 'INCOMPLETE']
+t-no-rebuild PASS: no rebuild names in the program, no table set r (cfg_of refuses it); the --record argument is refused by the command line (chain-no-rebuild) (PREREG-DR4-WB1.md, Section 4)
+EDR3 CORRECTED TABLES (BE, weight 0.15; stages 4QK and 4QL): the nodes "as EDR3"
+W0-c20j0bkp15 PASS: data\stage4qk.log: PASS
+I0-c20j0bkp15 PASS: data\stage4qk.log: PASS
+D0-c20j0bkp15 PASS: data\stage4qk.log: PASS
+grid-c20j0bkp15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk101p15 PASS: data\stage4qk.log: PASS
+I0-c20j0bk101p15 PASS: data\stage4qk.log: PASS
+D0-c20j0bk101p15 PASS: data\stage4qk.log: PASS
+grid-c20j0bk101p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk202p15 PASS: data\stage4ql.log: PASS
+I0-c20j0bk202p15 PASS: data\stage4ql.log: PASS
+D0-c20j0bk202p15 PASS: data\stage4ql.log: PASS
+grid-c20j0bk202p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk303p15 PASS: data\stage4ql.log: PASS
+I0-c20j0bk303p15 PASS: data\stage4ql.log: PASS
+D0-c20j0bk303p15 PASS: data\stage4ql.log: PASS
+grid-c20j0bk303p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk404p15 PASS: data\stage4ql.log: PASS
+I0-c20j0bk404p15 PASS: data\stage4ql.log: PASS
+D0-c20j0bk404p15 PASS: data\stage4ql.log: PASS
+grid-c20j0bk404p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk505p15 PASS: data\stage4ql.log: PASS
+I0-c20j0bk505p15 PASS: data\stage4ql.log: PASS
+D0-c20j0bk505p15 PASS: data\stage4ql.log: PASS
+grid-c20j0bk505p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+probs-EDR3 PASS: 6 tables, every row: probabilities finite and not negative, sums per stratum and bin within 1e-9 of 1 (largest |sum - 1| 6.66e-16)
+  amplitude 0: FF 0, KW 2, WS 0.045; Q1 FPM 3 SQ 0, Q2 FPM 1.8 SQ 1, Q3 FPM 1.8 SQ 2, Q4 FPM 6 SQ 3
+  amplitude 1: FF 0, KW 2, WS 0; Q1 FPM 2.1 SQ 0, Q2 FPM 1.2 SQ 1, Q3 FPM 1.2 SQ 2, Q4 FPM 6 SQ 3
+  amplitude 0.8: FF 0, KW 2, WS 0; Q1 FPM 2.4 SQ 0, Q2 FPM 1.2 SQ 1, Q3 FPM 1.5 SQ 2, Q4 FPM 6 SQ 3
+asDR4-rule PASS: unrounded factors of data/dr4_wb1_noise_check.txt [1.2586, 0.8861, 3.2781]; nearest node in logarithm on [np.float64(0.9), np.float64(1.2), np.float64(1.5), np.float64(1.8), np.float64(2.1), np.float64(2.4), np.float64(3.0), np.float64(4.2), np.float64(6.0), np.float64(8.4), np.float64(11.8), np.float64(16.5)]: (1.2, 0.9, 3.0); constants [1.2, 0.9, 3.0]
+wrapper-7ba80de PASS: calcs/dr4_wb1_run.py is the file committed at 7ba80de: git hash-object 48c54083227a2043a67fd7ea68fd5042d36b09a9; 7ba80de 48c54083227a2043a67fd7ea68fd5042d36b09a9
+fc-order PASS: companion nodes in the order of calcs/dr4_wb1_run.py (0.0, 0.1, 0.2, 0.35, 0.5, 0.7, 0.05, 0.15, 0.25, 0.3, 0.4, 0.45); here [0.0, 0.1, 0.2, 0.35, 0.5, 0.7, 0.05, 0.15, 0.25, 0.3, 0.4, 0.45]
+COMPANION SECTOR of the read: (0.1, 0) 0.0556, (0.1, 0.1) 0.0556, (0.1, 0.2) 0.0556, (0.2, 0.1) 0.0556, (0.2, 0.2) 0.0556, (0.2, 0.3) 0.0556, (0.35, 0.35) 0.0556, (0.35, 0.25) 0.0556, (0.35, 0.45) 0.0556, (0.15, 0.05) 0.0556, (0.15, 0.15) 0.0556, (0.15, 0.25) 0.0556, (0.25, 0.35) 0.0556, (0.25, 0.15) 0.0556, (0.25, 0.25) 0.0556, (0.3, 0.2) 0.0556, (0.3, 0.3) 0.0556, (0.3, 0.4) 0.0556
+TRUTHS: centre; f_c 0.1 f_w 0 w 0.1; f_c 0.1 f_w 0 w 0.2; f_c 0.1 f_w 0.2 w 0.1; f_c 0.1 f_w 0.2 w 0.2; f_c 0.35 f_w 0.25 w 0.1; f_c 0.35 f_w 0.25 w 0.2; f_c 0.35 f_w 0.45 w 0.1; f_c 0.35 f_w 0.45 w 0.2
+  setting as DR4, amplitude 0: FF 0, KW 2, WS 0.045; Q1 FPM 1.2 SQ 0, Q2 FPM 0.9 SQ 1, Q3 FPM 3 SQ 2, Q4 FPM 6 SQ 3
+  setting as DR4, amplitude 1: FF 0, KW 2, WS 0.045; Q1 FPM 1.2 SQ 0, Q2 FPM 0.9 SQ 1, Q3 FPM 3 SQ 2, Q4 FPM 6 SQ 3
+  setting as DR4, amplitude 0.8: FF 0, KW 2, WS 0.045; Q1 FPM 1.2 SQ 0, Q2 FPM 0.9 SQ 1, Q3 FPM 3 SQ 2, Q4 FPM 6 SQ 3
+
+grid-wb1f674w15p31 FAIL: stored amplitude nodes [0.0, 1.0], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0], spreads [0.0, 0.1, 0.2, 0.3], companion motion scale 4 nodes, values not stored in the table (the builder queue declares [0.25, 0.35, 0.5, 0.7] for this tag), (eta, wr) (1.05, 0.15), axis lengths (2, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6); needed [0.0, 1.0], [1.212, 1.5150000000000001, 1.818, 2.121, 2.424, 3.0300000000000002, 4.242, 6.0600000000000005], [0.0, 0.1, 0.2, 0.3], [0.25, 0.35, 0.5, 0.7], (1.05, 0.15), (2, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)
+grid-wb1f674w15p31 FAIL: stored amplitude nodes [0.0, 1.0], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0], spreads [0.0, 0.1, 0.2, 0.3], companion motion scale 4 nodes, values not stored in the table (the builder queue declares [0.25, 0.35, 0.5, 0.7] for this tag), (eta, wr) (1.05, 0.15), axis lengths (2, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6); needed [0.0, 1.0], [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4], [0.0, 0.1, 0.2, 0.3], [0.25, 0.35, 0.5, 0.7], (1.05, 0.15), (2, 4, 6, 2, 9, 4, 4, 4, 4, 20, 6)
+t-grid PASS: class real declares the twelve noise factors 0.9 to 16.5 and the reader's preliminary checks pass on them; a stand-in table whose stored factors differ by value from the declared ones is refused, and one with another number of nodes gets the same clean refusal (PREREG-DR4-WB1.md, Section 4)
+t-list-sha PASS: the v4 candidate list: 38772 pairs, list SHA-256 df46c118e218d09a6bccd09747f1599ba088d0be91a8a65f7baef3a1acb1eae7 (the pull script's value), not the file's hash
+b1-gate-mark2 FAIL: <a file outside the repository>: not a regular file
+t-mark2-repeat PASS: a repeat of mark 2 after a first PASS is refused, after a first NEAR allowed; b1 refuses a repeat of mark 2 by itself and a mark 2 without its gate (PREREG-DR4-WB1.md, Section 6)
+t-undecided PASS: the word UNDECIDED from hand-made reads: two reads that disagree, and p values between the marks (the branch no rehearsal sky has to reach, PREREG-DR4-WB1.md, Section 12)
+close-posterior-slice FAIL: the close-pair posterior has no mass at the noise factors of the setting "as DR4" {0: 0, 1: 1, 2: 5, 3: 7} (PREREG-DR4-WB1.md, Section 6)
+t-slice-asdr4 PASS: a draw from the conditioned close-pair posterior never carries another noise factor; with a likelihood flat in the factor the other nuisances (f_c, weight, FF, KW, WS, each spread) have the same marginal as the unconditioned posterior; a slice without posterior mass is a failed check, not a fallback (PREREG-DR4-WB1.md, Section 6)
+t-zero-rows PASS: a synthetic table with rows at zero likelihood on the slice (a row of the fourth stratum, a whole f_c node, one cell of a clean stratum): the posterior is formed without NaN or floating-point error, the audit passes, no draw lands on a row of posterior zero, and the zero cells are counted per stratum (PREREG-DR4-WB1.md, Section 6)
+t-left-out PASS: a resample of sky k is judged against its own set without sky k
+rates-seeds-unique PASS: 12000 seeds of the 1000 rates skies (mock skies, reference cases of the sky's one direction, goodness of fit), every one distinct
+END-TO-END ERROR RATES (PREREG-DR4-WB1.md, Section 10), one unit (H0 67.4, rho nested); every sky in the denominator; each sky read in its ONE direction, with the half that did not draw it (PREREG-DR4-WB1.md, Section 10); a letter is the conjunction on the sky in that direction (no bootstrap in rates):
+  N: 200 skies; completed 188, stopped by the edge rule 12 (by clause ws_stop 12; a sky stopped by several clauses is counted under each); close-bin goodness of fit (the sky's one direction; apart, the sky still read): would stop 0 of 50 (run on 0; the others stopped before it); words LIKE THE LAW 0, LIKE NEWTON 188, LIKE NEITHER 0, UNDECIDED 0; letters DETECTION 0, SUPPORT 0, LIMIT 188; of the 50 skies of the side reading, letters without / with it binding: DETECTION 0/0, SUPPORT 0/0, LIMIT 38/38; the wrong word (LIKE THE LAW) in its one direction 0 -> pass
+  VERDICT OF RATES (pass line: the wrong word, each sky in its one direction, in at most 2 of 200 skies for each registered truth, read only with at least 160 of 200 completed, the stops of the edge rule counted): PASS
+  side reading, upward letters: not decidable here (stress truths [], registered [])
+  side reading, limit letters: not decidable here (stress truths [], registered ['N'])
+END-TO-END ERROR RATES (PREREG-DR4-WB1.md, Section 10), one unit (H0 67.4, rho nested); every sky in the denominator; each sky read in its ONE direction, with the half that did not draw it (PREREG-DR4-WB1.md, Section 10); a letter is the conjunction on the sky in that direction (no bootstrap in rates):
+  N: 200 skies; completed 159, stopped by the edge rule 41 (by clause ws_stop 41; a sky stopped by several clauses is counted under each); close-bin goodness of fit (the sky's one direction; apart, the sky still read): would stop 0 of 50 (run on 0; the others stopped before it); words LIKE THE LAW 0, LIKE NEWTON 159, LIKE NEITHER 0, UNDECIDED 0; letters DETECTION 0, SUPPORT 0, LIMIT 0; of the 50 skies of the side reading, letters without / with it binding: DETECTION 0/0, SUPPORT 0/0, LIMIT 0/0; the wrong word (LIKE THE LAW) in its one direction 0 -> pass (fewer than 160 of 200 completed)
+  VERDICT OF RATES (pass line: the wrong word, each sky in its one direction, in at most 2 of 200 skies for each registered truth, read only with at least 160 of 200 completed, the stops of the edge rule counted): INCOMPLETE
+  side reading, upward letters: not decidable here (stress truths [], registered [])
+  side reading, limit letters: not decidable here (stress truths [], registered ['N'])
+END-TO-END ERROR RATES (PREREG-DR4-WB1.md, Section 10), one unit (H0 67.4, rho nested); every sky in the denominator; each sky read in its ONE direction, with the half that did not draw it (PREREG-DR4-WB1.md, Section 10); a letter is the conjunction on the sky in that direction (no bootstrap in rates):
+  N: 200 skies; completed 200, stopped by the edge rule 0 (by clause none; a sky stopped by several clauses is counted under each); close-bin goodness of fit (the sky's one direction; apart, the sky still read): would stop 0 of 50 (run on 0; the others stopped before it); words LIKE THE LAW 3, LIKE NEWTON 197, LIKE NEITHER 0, UNDECIDED 0; letters DETECTION 0, SUPPORT 3, LIMIT 0; of the 50 skies of the side reading, letters without / with it binding: DETECTION 0/0, SUPPORT 3/3, LIMIT 0/0; the wrong word (LIKE THE LAW) in its one direction 3 -> FAIL
+  VERDICT OF RATES (pass line: the wrong word, each sky in its one direction, in at most 2 of 200 skies for each registered truth, read only with at least 160 of 200 completed, the stops of the edge rule counted): FAIL
+  side reading, upward letters: not decidable here (stress truths [], registered [])
+  side reading, limit letters: not decidable here (stress truths [], registered ['N'])
+t-rates-denominator PASS: rates: stopped skies stay in the denominator of 200, counted by clause; 188 of 200 completed: the pass line is read (PASS); 159 of 200: INCOMPLETE; the wrong word in its one direction in 3 of 200: FAIL (PREREG-DR4-WB1.md, Section 10)
+END-TO-END ERROR RATES (PREREG-DR4-WB1.md, Section 10), one unit (H0 67.4, rho nested); every sky in the denominator; each sky read in its ONE direction, with the half that did not draw it (PREREG-DR4-WB1.md, Section 10); a letter is the conjunction on the sky in that direction (no bootstrap in rates):
+  N: 200 skies; completed 188, stopped by the edge rule 12 (by clause ws_stop 12; a sky stopped by several clauses is counted under each); close-bin goodness of fit (the sky's one direction; apart, the sky still read): would stop 0 of 50 (run on 0; the others stopped before it); words LIKE THE LAW 0, LIKE NEWTON 188, LIKE NEITHER 0, UNDECIDED 0; letters DETECTION 0, SUPPORT 0, LIMIT 188; of the 50 skies of the side reading, letters without / with it binding: DETECTION 0/0, SUPPORT 0/0, LIMIT 38/38; the wrong word (LIKE THE LAW) in its one direction 0 -> pass
+  CT1: 200 skies; completed 200, stopped by the edge rule 0 (by clause none; a sky stopped by several clauses is counted under each); close-bin goodness of fit (the sky's one direction; apart, the sky still read): would stop 0 of 50 (run on 0; the others stopped before it); words LIKE THE LAW 200, LIKE NEWTON 0, LIKE NEITHER 0, UNDECIDED 0; letters DETECTION 0, SUPPORT 200, LIMIT 0; of the 50 skies of the side reading, letters without / with it binding: DETECTION 0/0, SUPPORT 50/45, LIMIT 0/0; the wrong word (LIKE NEWTON) in its one direction 0 -> pass
+  N+20: 50 skies; completed 46, stopped by the edge rule 4 (by clause ws_stop 4; a sky stopped by several clauses is counted under each); words LIKE THE LAW 46, LIKE NEWTON 0, LIKE NEITHER 0, UNDECIDED 0; letters DETECTION 3, SUPPORT 3, LIMIT 0; of the 50 skies of the side reading, letters without / with it binding: DETECTION 3/3, SUPPORT 3/3, LIMIT 0/0 [stress truth: no pass line]
+  VERDICT OF RATES (pass line: the wrong word, each sky in its one direction, in at most 2 of 200 skies for each registered truth, read only with at least 160 of 200 completed, the stops of the edge rule counted): PASS
+  side reading, upward letters: a wrong letter fires without it on N+20 6 of 50 stress skies (at most 5 of 50: no); binding would cost CT1 DETECTION 0 of 50, CT1 SUPPORT 5 of 50 (largest share 0.100; more than 0.05: yes) -> the side reading is BINDING (the switch upward of PREREG-DR4-WB1.md, Sections 7 and 10: True)
+  side reading, limit letters: not decidable here (stress truths [], registered ['N'])
+t-rates-side-rule PASS: the rule of PREREG-DR4-WB1.md, Section 10: a wrong letter is the union of DETECTION and SUPPORT per sky (3 + 3 skies: 6 of 50, not 3), stopped skies in the denominator of 50; the cost counted of the first 50 skies (PREREG-DR4-WB1.md, Section 10)
+t-rates-offsets PASS: the offset of the wide-bin companion fraction cycles -0.10, 0, +0.10 by sky index; the stress truths +0.20 (Newton) and -0.20 (the law): [-0.1, 0.0, 0.1, -0.1, 0.0, 0.1, 0.2, -0.2]
+t-rates-parts PASS: rates combine: complete, non-overlapping parts pass; an overlap or a gap is named (PREREG-DR4-WB1.md, Section 12)
+t-publish-exclusive PASS: publishing refuses an existing name and leaves it as it was, and publishes to a free name leaving no temporary file, on both branches: the rename of Windows and the hard link then unlink used elsewhere (PREREG-DR4-WB1.md, Section 12) [True, True]
+t-result-then-gate PASS: the gate is written after the result and names the result's SHA-256 read from disk; when the result cannot be written no gate is (PREREG-DR4-WB1.md, Section 12); a leftover temporary work file is replaced by an atomic write; a work part missing a case is named (PREREG-DR4-WB1.md, Section 12)
+unit-counts-as-tables PASS: the data's pairs per stratum and separation bin [0, 1, 2, 3] equal the tables' counts in every unit
+unit-counts-as-tables FAIL: the data's pairs per stratum and separation bin [0, 1, 2, 3] equal the tables' counts in every unit; differ (unit, stratum, bin, data, tables) [(674, 'n', 2, 2, 4, 5), (674, 'n', 2, 3, 6, 5)]
+unit-counts-as-tables PASS: the data's pairs per stratum and separation bin [0] equal the tables' counts in every unit
+t-counts-as-tables PASS: a pair moved between two wide bins is found (STOP in b1 and the read, PREREG-DR4-WB1.md, Section 9); the close bin alone still matches
+t-reach-rule PASS: a mock sky counts only if the sky itself returns the full conjunction and 95 of 100 resamples hold (PREREG-DR4-WB1.md, Section 7)
+queue-gate PASS: <a file outside the repository>: after each id's last recover line an end line with exit 0, and no line of failed gates, for 18 of 18 ids
+queue-gate FAIL: <a file outside the repository>: after each id's last recover line an end line with exit 0, and no line of failed gates, for 17 of 18 ids; failing ['h674w15rnp202']
+queue-gate PASS: <a file outside the repository>: after each id's last recover line an end line with exit 0, and no line of failed gates, for 18 of 18 ids
+queue-gate FAIL: <a file outside the repository>: after each id's last recover line an end line with exit 0, and no line of failed gates, for 17 of 18 ids; failing ['h674w15rnp202']
+queue-gate FAIL: <a file outside the repository>: after each id's last recover line an end line with exit 0, and no line of failed gates, for 17 of 18 ids; failing ['h674w15rnp202']
+queue-gate FAIL: <a file outside the repository>: after each id's last recover line an end line with exit 0, and no line of failed gates, for 17 of 18 ids; failing ['h674w15rnp202']
+queue-gate PASS: <a file outside the repository>: after each id's last recover line an end line with exit 0, and no line of failed gates, for 18 of 18 ids
+t-queue-gate PASS: the queue-log gate opens on every id at exit 0 and closes on one at exit 1; (a) exit 1, recover, exit 0: opens; (b) exit 0, recover, nothing after: refuses; (c) exit 0, recover, exit 1: refuses; (d) failed gates, recover, exit 0: refuses; (e) recover lines of other ids or of another form change nothing; the recover pattern equals the queue file's RECOVER [True, False, False, False, True, True]
+checks: 45 of 45 PASS
+run time 19 s; program SHA-256 291d4944fdb90cb555571f9bb01183363a6a43d4e8207b0f0cb60cf796850e6a; class rehearsal

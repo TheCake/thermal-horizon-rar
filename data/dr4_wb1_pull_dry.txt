@@ -1,4 +1,4 @@
-dr4_wb1_pull.py dry-all, 2026-12-18 08:05:58 UTC: dry modes for both lists and dry devtest. No network, no archive, no proper motion, parallax or radial velocity of any star read.
+dr4_wb1_pull.py dry-all, 2026-12-19 05:40:55 UTC: dry modes for both lists and dry devtest. No network, no archive, no proper motion, parallax or radial velocity of any star read.
 constants: GATE_A data/dr4_wb1_gate_A.txt, GATE_B1 data/dr4_wb1_gate_B1.txt, DEVTEST_FILE data/dr4_wb1_devtest.txt, DEVTEST_MIN 0.995, cone 60.01 mas, jobs data/dr4_wb1_jobs.jsonl
 STILL OPEN:
   S1 IVO_EPOCH_PROP_POS: argument order, units and a POINT as the first argument of CONTAINS, and whether ADQL_AS finishes within the anonymous 60 s per job: untested until devtest.
@@ -30,7 +30,7 @@ STILL OPEN:
            OR (s.phot_g_mean_mag - e.phot_g_mean_mag >= -0.25
                AND s.phot_g_mean_mag - e.phot_g_mean_mag <= 0.35))
   query SHA-256 (named in data/dr4_wb1_devtest.txt): 1ed19feed3053a3f057c373aa096be0d51bae62425e0ca1368a348cc3244a0cd
-  upload: 28,142 rows x pair, star, source_id; 1408 jobs of 20 rows; compared with data/dr4_t3_pull/t3cp.csv (28,141 stars by data/dr4_t3_jobs.json, the 14,070 pairs Test 3 kept): the share of these pairs whose two DR4 identifiers equal the server-side counterparts; pass mark DEVTEST_MIN = 0.995; result -> data/dr4_wb1_devtest.txt (and a directory data/dr4_wb1_devtest_20261218T080558Z/)
+  upload: 28,142 rows x pair, star, source_id; 1408 jobs of 20 rows; compared with data/dr4_t3_pull/t3cp.csv (28,141 stars by data/dr4_t3_jobs.json, the 14,070 pairs Test 3 kept): the share of these pairs whose two DR4 identifiers equal the server-side counterparts; pass mark DEVTEST_MIN = 0.995; result -> data/dr4_wb1_devtest.txt (and a directory data/dr4_wb1_devtest_20261219T054055Z/)
   real-mode conditions now:
     False  R1 WB1_DEVTEST_GO=1
     False  R3 calcs/dr4_wb1_pull.py: regular, tracked, equal to HEAD
@@ -83,15 +83,19 @@ STILL OPEN:
            OR (s.phot_g_mean_mag - e.phot_g_mean_mag >= -0.25
                AND s.phot_g_mean_mag - e.phot_g_mean_mag <= 0.35))
   written: pullA.vot, counterparts.csv (pair, star, edr3_source_id, source_id, reason), list.txt (list name and SHA-256, match), reconcile.txt (uploaded, no row, several candidates, not six-parameter, matched; lost pairs per bin), nulls.txt
-  a real pull would create data/dr4_wb1_pull_A_<UTC stamp>/ (now data/dr4_wb1_pull_A_20261218T080600Z/; refused if it exists), parts/, MANIFEST.sha256 last; every job appended to data/dr4_wb1_jobs.jsonl when submitted and at its end
+  a real pull would create data/dr4_wb1_pull_A_<UTC stamp>/ (now data/dr4_wb1_pull_A_20261219T054056Z/; refused if it exists), parts/, MANIFEST.sha256 last; every job appended to data/dr4_wb1_jobs.jsonl when submitted and at its end
   guards (each line from running its test):
     HOLDS  records first: a job whose download fails is on record with its id and creation time before the download, and again with the error (try/finally)
     HOLDS  the SHA-256 of a written table is taken right after it is written
     HOLDS  gate files: accepted only with the list and manifest SHA-256 named and a last line exactly PASS (wrong hash, trailing blank line, 'PASS ' refused)
     HOLDS  gate kinds: a gate whose first line is 'kind: B1' is refused when asked for as mark3 or as A; a gate without the kind line, or with it below the first line, is refused; a file name with no gate kind is refused
-    HOLDS  gate kinds by name: data/dr4_wb1_gate_A.txt -> A, data/dr4_wb1_gate_mark2.txt -> mark2, data/dr4_wb1_gate_B1.txt -> B1, data/dr4_wb1_gate_mark3.txt -> mark3 (first line 'kind: <K>')
+    HOLDS  gate kinds by name: data/dr4_wb1_gate_A.txt -> A, data/dr4_wb1_gate_mark2.txt -> mark2, data/dr4_wb1_gate_B1.txt -> B1, data/dr4_wb1_gate_mark3.txt -> mark3, data/dr4_wb1_gate_rates.txt -> rates (first line 'kind: <K>')
+    HOLDS  rehearsal gates: a gate of any kind (A, mark2, B1, mark3, rates) holding the rehearsal marker line is refused, though it names the list and the manifest asked for
+    HOLDS  rehearsal flag, four cases for every kind: a real gate passes strict (the default) and is refused rehearsing; a rehearsal gate is refused strict and passes only when the caller states rehearsal=True (a flag other than True or False is refused)
+    HOLDS  this script's own real and dry paths keep the strict default: no call of gate_ok outside these tests passes a rehearsal flag
+    HOLDS  gate kinds: a 'kind: mark3' gate is refused under the rates name; a rates gate is accepted only naming the list and the manifest asked for
     HOLDS  gate kinds: a 'kind: A' gate is refused under the mark-2 name (and accepted as A)
-    HOLDS  gates in order: B1 needs gates A and mark2, B2 needs A, mark2, B1 and mark3; an absent mark-2 gate fails, so B1 is refused without it
+    HOLDS  gates in order: B1 needs gates A and mark2, B2 needs A, mark2, B1, mark3 and rates; an absent mark-2 gate fails, so B1 is refused without it; an absent rates gate fails, so B2 is refused without it
     HOLDS  manifest check: a changed file and an unlisted file are both refused
     HOLDS  pull A reconciled against the upload: a missing star and a star with two candidates are counted; a repeated row, an unknown star, another EDR3 identifier and an empty result exit
     HOLDS  pull B reconciled against pull A's counterparts: a missing star and its pair counted (reported); a star twice, another DR4 identifier or a star not uploaded is counted and stops the pull after the counts are written
@@ -129,15 +133,19 @@ STILL OPEN:
   pairs: close 19,947, wide 7,060; close pairs with a star also in a wide pair (pulled at B2 only, from identifiers): 0; pairs of B1: 19,947; upload at most 39,894 rows (both stars matched), at most 14 jobs
   uploaded: the kept pairs of kept_pairs.csv (PREREG-DR4-WB1.md, Section 2) in the bins of B1; every one must come back with both stars, the manifest's DR4 identifiers and pmra, pmdec not missing (null or 1e20), else the counts are written and the pull exits with a failure; at most 2 attempts, counted from the job record (R6)
   written: t3cp.csv, pullB.vot, reconcile.txt (attempt number, uploaded, returned, unknown, twice, other identifier, missing stars and pairs, motions missing; last line COMPLETE or INCOMPLETE), nulls.txt (with radial_velocity and its error)
-  a real pull would create data/dr4_wb1_pull_B1_<UTC stamp>/ (now data/dr4_wb1_pull_B1_20261218T080600Z/; refused if it exists), parts/, MANIFEST.sha256 last; every job appended to data/dr4_wb1_jobs.jsonl when submitted and at its end
+  a real pull would create data/dr4_wb1_pull_B1_<UTC stamp>/ (now data/dr4_wb1_pull_B1_20261219T054057Z/; refused if it exists), parts/, MANIFEST.sha256 last; every job appended to data/dr4_wb1_jobs.jsonl when submitted and at its end
   guards (each line from running its test):
     HOLDS  records first: a job whose download fails is on record with its id and creation time before the download, and again with the error (try/finally)
     HOLDS  the SHA-256 of a written table is taken right after it is written
     HOLDS  gate files: accepted only with the list and manifest SHA-256 named and a last line exactly PASS (wrong hash, trailing blank line, 'PASS ' refused)
     HOLDS  gate kinds: a gate whose first line is 'kind: B1' is refused when asked for as mark3 or as A; a gate without the kind line, or with it below the first line, is refused; a file name with no gate kind is refused
-    HOLDS  gate kinds by name: data/dr4_wb1_gate_A.txt -> A, data/dr4_wb1_gate_mark2.txt -> mark2, data/dr4_wb1_gate_B1.txt -> B1, data/dr4_wb1_gate_mark3.txt -> mark3 (first line 'kind: <K>')
+    HOLDS  gate kinds by name: data/dr4_wb1_gate_A.txt -> A, data/dr4_wb1_gate_mark2.txt -> mark2, data/dr4_wb1_gate_B1.txt -> B1, data/dr4_wb1_gate_mark3.txt -> mark3, data/dr4_wb1_gate_rates.txt -> rates (first line 'kind: <K>')
+    HOLDS  rehearsal gates: a gate of any kind (A, mark2, B1, mark3, rates) holding the rehearsal marker line is refused, though it names the list and the manifest asked for
+    HOLDS  rehearsal flag, four cases for every kind: a real gate passes strict (the default) and is refused rehearsing; a rehearsal gate is refused strict and passes only when the caller states rehearsal=True (a flag other than True or False is refused)
+    HOLDS  this script's own real and dry paths keep the strict default: no call of gate_ok outside these tests passes a rehearsal flag
+    HOLDS  gate kinds: a 'kind: mark3' gate is refused under the rates name; a rates gate is accepted only naming the list and the manifest asked for
     HOLDS  gate kinds: a 'kind: A' gate is refused under the mark-2 name (and accepted as A)
-    HOLDS  gates in order: B1 needs gates A and mark2, B2 needs A, mark2, B1 and mark3; an absent mark-2 gate fails, so B1 is refused without it
+    HOLDS  gates in order: B1 needs gates A and mark2, B2 needs A, mark2, B1, mark3 and rates; an absent mark-2 gate fails, so B1 is refused without it; an absent rates gate fails, so B2 is refused without it
     HOLDS  manifest check: a changed file and an unlisted file are both refused
     HOLDS  pull A reconciled against the upload: a missing star and a star with two candidates are counted; a repeated row, an unknown star, another EDR3 identifier and an empty result exit
     HOLDS  pull B reconciled against pull A's counterparts: a missing star and its pair counted (reported); a star twice, another DR4 identifier or a star not uploaded is counted and stops the pull after the counts are written
@@ -177,17 +185,21 @@ STILL OPEN:
     JOIN gaiadr4.gaia_source AS s ON s.source_id = u.source_id
   columns asked: star, source_id, pmra, pmdec, parallax; then star, source_id, radial_velocity, radial_velocity_error; merged by star into star, source_id, pmra, pmdec, parallax, radial_velocity, radial_velocity_error
   pairs: close 19,947, wide 7,060; close pairs with a star also in a wide pair (pulled at B2 only, from identifiers): 0; pairs of B2: 7,060; upload at most 14,120 rows (both stars matched), at most 5 jobs
-  uploaded: the kept pairs of kept_pairs.csv (PREREG-DR4-WB1.md, Section 2) in the bins of B2; every one must come back with both stars, the manifest's DR4 identifiers and pmra, pmdec not missing (null or 1e20), else the counts are written and the pull exits with a failure; at most 2 attempts, counted from the job record (R6); needs also data/dr4_wb1_gate_mark3.txt (PREREG-DR4-WB1.md, Section 9)
+  uploaded: the kept pairs of kept_pairs.csv (PREREG-DR4-WB1.md, Section 2) in the bins of B2; every one must come back with both stars, the manifest's DR4 identifiers and pmra, pmdec not missing (null or 1e20), else the counts are written and the pull exits with a failure; at most 2 attempts, counted from the job record (R6); needs also data/dr4_wb1_gate_mark3.txt and data/dr4_wb1_gate_rates.txt (PREREG-DR4-WB1.md, Section 9)
   written: t3cp.csv, pullB.vot, reconcile.txt (attempt number, uploaded, returned, unknown, twice, other identifier, missing stars and pairs, motions missing; last line COMPLETE or INCOMPLETE), nulls.txt (with radial_velocity and its error)
-  a real pull would create data/dr4_wb1_pull_B2_<UTC stamp>/ (now data/dr4_wb1_pull_B2_20261218T080601Z/; refused if it exists), parts/, MANIFEST.sha256 last; every job appended to data/dr4_wb1_jobs.jsonl when submitted and at its end
+  a real pull would create data/dr4_wb1_pull_B2_<UTC stamp>/ (now data/dr4_wb1_pull_B2_20261219T054057Z/; refused if it exists), parts/, MANIFEST.sha256 last; every job appended to data/dr4_wb1_jobs.jsonl when submitted and at its end
   guards (each line from running its test):
     HOLDS  records first: a job whose download fails is on record with its id and creation time before the download, and again with the error (try/finally)
     HOLDS  the SHA-256 of a written table is taken right after it is written
     HOLDS  gate files: accepted only with the list and manifest SHA-256 named and a last line exactly PASS (wrong hash, trailing blank line, 'PASS ' refused)
     HOLDS  gate kinds: a gate whose first line is 'kind: B1' is refused when asked for as mark3 or as A; a gate without the kind line, or with it below the first line, is refused; a file name with no gate kind is refused
-    HOLDS  gate kinds by name: data/dr4_wb1_gate_A.txt -> A, data/dr4_wb1_gate_mark2.txt -> mark2, data/dr4_wb1_gate_B1.txt -> B1, data/dr4_wb1_gate_mark3.txt -> mark3 (first line 'kind: <K>')
+    HOLDS  gate kinds by name: data/dr4_wb1_gate_A.txt -> A, data/dr4_wb1_gate_mark2.txt -> mark2, data/dr4_wb1_gate_B1.txt -> B1, data/dr4_wb1_gate_mark3.txt -> mark3, data/dr4_wb1_gate_rates.txt -> rates (first line 'kind: <K>')
+    HOLDS  rehearsal gates: a gate of any kind (A, mark2, B1, mark3, rates) holding the rehearsal marker line is refused, though it names the list and the manifest asked for
+    HOLDS  rehearsal flag, four cases for every kind: a real gate passes strict (the default) and is refused rehearsing; a rehearsal gate is refused strict and passes only when the caller states rehearsal=True (a flag other than True or False is refused)
+    HOLDS  this script's own real and dry paths keep the strict default: no call of gate_ok outside these tests passes a rehearsal flag
+    HOLDS  gate kinds: a 'kind: mark3' gate is refused under the rates name; a rates gate is accepted only naming the list and the manifest asked for
     HOLDS  gate kinds: a 'kind: A' gate is refused under the mark-2 name (and accepted as A)
-    HOLDS  gates in order: B1 needs gates A and mark2, B2 needs A, mark2, B1 and mark3; an absent mark-2 gate fails, so B1 is refused without it
+    HOLDS  gates in order: B1 needs gates A and mark2, B2 needs A, mark2, B1, mark3 and rates; an absent mark-2 gate fails, so B1 is refused without it; an absent rates gate fails, so B2 is refused without it
     HOLDS  manifest check: a changed file and an unlisted file are both refused
     HOLDS  pull A reconciled against the upload: a missing star and a star with two candidates are counted; a repeated row, an unknown star, another EDR3 identifier and an empty result exit
     HOLDS  pull B reconciled against pull A's counterparts: a missing star and its pair counted (reported); a star twice, another DR4 identifier or a star not uploaded is counted and stops the pull after the counts are written
@@ -215,6 +227,7 @@ STILL OPEN:
     False  R5 pull B1 directory verifies against its manifest ((none given in dry mode): no regular MANIFEST.sha256)
     False  R4 data/dr4_wb1_gate_B1.txt (data/dr4_wb1_gate_B1.txt: not a regular file)
     False  R4 data/dr4_wb1_gate_mark3.txt (power mark 3; names the list and the pull B1 manifest) (data/dr4_wb1_gate_mark3.txt: not a regular file)
+    False  R4 data/dr4_wb1_gate_rates.txt (error rates on the real tables; names the list and the pull A manifest) (data/dr4_wb1_gate_rates.txt: not a regular file)
     True  R6 earlier B2 attempts on record in data/dr4_wb1_jobs.jsonl: 0; at most 2 in all
 
 === DRY A, list v4: data/dr4_t3b_sample_candidates_v4.csv (38,772 pairs, identifier SHA-256 df46c118e218d09a..., checked; file SHA-256 4e715f43767f81b1...); no network, no archive
@@ -259,15 +272,19 @@ STILL OPEN:
            OR (s.phot_g_mean_mag - e.phot_g_mean_mag >= -0.25
                AND s.phot_g_mean_mag - e.phot_g_mean_mag <= 0.35))
   written: pullA.vot, counterparts.csv (pair, star, edr3_source_id, source_id, reason), list.txt (list name and SHA-256, match), reconcile.txt (uploaded, no row, several candidates, not six-parameter, matched; lost pairs per bin), nulls.txt
-  a real pull would create data/dr4_wb1_pull_A_<UTC stamp>/ (now data/dr4_wb1_pull_A_20261218T080603Z/; refused if it exists), parts/, MANIFEST.sha256 last; every job appended to data/dr4_wb1_jobs.jsonl when submitted and at its end
+  a real pull would create data/dr4_wb1_pull_A_<UTC stamp>/ (now data/dr4_wb1_pull_A_20261219T054058Z/; refused if it exists), parts/, MANIFEST.sha256 last; every job appended to data/dr4_wb1_jobs.jsonl when submitted and at its end
   guards (each line from running its test):
     HOLDS  records first: a job whose download fails is on record with its id and creation time before the download, and again with the error (try/finally)
     HOLDS  the SHA-256 of a written table is taken right after it is written
     HOLDS  gate files: accepted only with the list and manifest SHA-256 named and a last line exactly PASS (wrong hash, trailing blank line, 'PASS ' refused)
     HOLDS  gate kinds: a gate whose first line is 'kind: B1' is refused when asked for as mark3 or as A; a gate without the kind line, or with it below the first line, is refused; a file name with no gate kind is refused
-    HOLDS  gate kinds by name: data/dr4_wb1_gate_A.txt -> A, data/dr4_wb1_gate_mark2.txt -> mark2, data/dr4_wb1_gate_B1.txt -> B1, data/dr4_wb1_gate_mark3.txt -> mark3 (first line 'kind: <K>')
+    HOLDS  gate kinds by name: data/dr4_wb1_gate_A.txt -> A, data/dr4_wb1_gate_mark2.txt -> mark2, data/dr4_wb1_gate_B1.txt -> B1, data/dr4_wb1_gate_mark3.txt -> mark3, data/dr4_wb1_gate_rates.txt -> rates (first line 'kind: <K>')
+    HOLDS  rehearsal gates: a gate of any kind (A, mark2, B1, mark3, rates) holding the rehearsal marker line is refused, though it names the list and the manifest asked for
+    HOLDS  rehearsal flag, four cases for every kind: a real gate passes strict (the default) and is refused rehearsing; a rehearsal gate is refused strict and passes only when the caller states rehearsal=True (a flag other than True or False is refused)
+    HOLDS  this script's own real and dry paths keep the strict default: no call of gate_ok outside these tests passes a rehearsal flag
+    HOLDS  gate kinds: a 'kind: mark3' gate is refused under the rates name; a rates gate is accepted only naming the list and the manifest asked for
     HOLDS  gate kinds: a 'kind: A' gate is refused under the mark-2 name (and accepted as A)
-    HOLDS  gates in order: B1 needs gates A and mark2, B2 needs A, mark2, B1 and mark3; an absent mark-2 gate fails, so B1 is refused without it
+    HOLDS  gates in order: B1 needs gates A and mark2, B2 needs A, mark2, B1, mark3 and rates; an absent mark-2 gate fails, so B1 is refused without it; an absent rates gate fails, so B2 is refused without it
     HOLDS  manifest check: a changed file and an unlisted file are both refused
     HOLDS  pull A reconciled against the upload: a missing star and a star with two candidates are counted; a repeated row, an unknown star, another EDR3 identifier and an empty result exit
     HOLDS  pull B reconciled against pull A's counterparts: a missing star and its pair counted (reported); a star twice, another DR4 identifier or a star not uploaded is counted and stops the pull after the counts are written
@@ -305,15 +322,19 @@ STILL OPEN:
   pairs: close 27,418, wide 11,354; close pairs with a star also in a wide pair (pulled at B2 only, from identifiers): 0; pairs of B1: 27,418; upload at most 54,836 rows (both stars matched), at most 19 jobs
   uploaded: the kept pairs of kept_pairs.csv (PREREG-DR4-WB1.md, Section 2) in the bins of B1; every one must come back with both stars, the manifest's DR4 identifiers and pmra, pmdec not missing (null or 1e20), else the counts are written and the pull exits with a failure; at most 2 attempts, counted from the job record (R6)
   written: t3cp.csv, pullB.vot, reconcile.txt (attempt number, uploaded, returned, unknown, twice, other identifier, missing stars and pairs, motions missing; last line COMPLETE or INCOMPLETE), nulls.txt (with radial_velocity and its error)
-  a real pull would create data/dr4_wb1_pull_B1_<UTC stamp>/ (now data/dr4_wb1_pull_B1_20261218T080604Z/; refused if it exists), parts/, MANIFEST.sha256 last; every job appended to data/dr4_wb1_jobs.jsonl when submitted and at its end
+  a real pull would create data/dr4_wb1_pull_B1_<UTC stamp>/ (now data/dr4_wb1_pull_B1_20261219T054058Z/; refused if it exists), parts/, MANIFEST.sha256 last; every job appended to data/dr4_wb1_jobs.jsonl when submitted and at its end
   guards (each line from running its test):
     HOLDS  records first: a job whose download fails is on record with its id and creation time before the download, and again with the error (try/finally)
     HOLDS  the SHA-256 of a written table is taken right after it is written
     HOLDS  gate files: accepted only with the list and manifest SHA-256 named and a last line exactly PASS (wrong hash, trailing blank line, 'PASS ' refused)
     HOLDS  gate kinds: a gate whose first line is 'kind: B1' is refused when asked for as mark3 or as A; a gate without the kind line, or with it below the first line, is refused; a file name with no gate kind is refused
-    HOLDS  gate kinds by name: data/dr4_wb1_gate_A.txt -> A, data/dr4_wb1_gate_mark2.txt -> mark2, data/dr4_wb1_gate_B1.txt -> B1, data/dr4_wb1_gate_mark3.txt -> mark3 (first line 'kind: <K>')
+    HOLDS  gate kinds by name: data/dr4_wb1_gate_A.txt -> A, data/dr4_wb1_gate_mark2.txt -> mark2, data/dr4_wb1_gate_B1.txt -> B1, data/dr4_wb1_gate_mark3.txt -> mark3, data/dr4_wb1_gate_rates.txt -> rates (first line 'kind: <K>')
+    HOLDS  rehearsal gates: a gate of any kind (A, mark2, B1, mark3, rates) holding the rehearsal marker line is refused, though it names the list and the manifest asked for
+    HOLDS  rehearsal flag, four cases for every kind: a real gate passes strict (the default) and is refused rehearsing; a rehearsal gate is refused strict and passes only when the caller states rehearsal=True (a flag other than True or False is refused)
+    HOLDS  this script's own real and dry paths keep the strict default: no call of gate_ok outside these tests passes a rehearsal flag
+    HOLDS  gate kinds: a 'kind: mark3' gate is refused under the rates name; a rates gate is accepted only naming the list and the manifest asked for
     HOLDS  gate kinds: a 'kind: A' gate is refused under the mark-2 name (and accepted as A)
-    HOLDS  gates in order: B1 needs gates A and mark2, B2 needs A, mark2, B1 and mark3; an absent mark-2 gate fails, so B1 is refused without it
+    HOLDS  gates in order: B1 needs gates A and mark2, B2 needs A, mark2, B1, mark3 and rates; an absent mark-2 gate fails, so B1 is refused without it; an absent rates gate fails, so B2 is refused without it
     HOLDS  manifest check: a changed file and an unlisted file are both refused
     HOLDS  pull A reconciled against the upload: a missing star and a star with two candidates are counted; a repeated row, an unknown star, another EDR3 identifier and an empty result exit
     HOLDS  pull B reconciled against pull A's counterparts: a missing star and its pair counted (reported); a star twice, another DR4 identifier or a star not uploaded is counted and stops the pull after the counts are written
@@ -353,17 +374,21 @@ STILL OPEN:
     JOIN gaiadr4.gaia_source AS s ON s.source_id = u.source_id
   columns asked: star, source_id, pmra, pmdec, parallax; then star, source_id, radial_velocity, radial_velocity_error; merged by star into star, source_id, pmra, pmdec, parallax, radial_velocity, radial_velocity_error
   pairs: close 27,418, wide 11,354; close pairs with a star also in a wide pair (pulled at B2 only, from identifiers): 0; pairs of B2: 11,354; upload at most 22,708 rows (both stars matched), at most 8 jobs
-  uploaded: the kept pairs of kept_pairs.csv (PREREG-DR4-WB1.md, Section 2) in the bins of B2; every one must come back with both stars, the manifest's DR4 identifiers and pmra, pmdec not missing (null or 1e20), else the counts are written and the pull exits with a failure; at most 2 attempts, counted from the job record (R6); needs also data/dr4_wb1_gate_mark3.txt (PREREG-DR4-WB1.md, Section 9)
+  uploaded: the kept pairs of kept_pairs.csv (PREREG-DR4-WB1.md, Section 2) in the bins of B2; every one must come back with both stars, the manifest's DR4 identifiers and pmra, pmdec not missing (null or 1e20), else the counts are written and the pull exits with a failure; at most 2 attempts, counted from the job record (R6); needs also data/dr4_wb1_gate_mark3.txt and data/dr4_wb1_gate_rates.txt (PREREG-DR4-WB1.md, Section 9)
   written: t3cp.csv, pullB.vot, reconcile.txt (attempt number, uploaded, returned, unknown, twice, other identifier, missing stars and pairs, motions missing; last line COMPLETE or INCOMPLETE), nulls.txt (with radial_velocity and its error)
-  a real pull would create data/dr4_wb1_pull_B2_<UTC stamp>/ (now data/dr4_wb1_pull_B2_20261218T080604Z/; refused if it exists), parts/, MANIFEST.sha256 last; every job appended to data/dr4_wb1_jobs.jsonl when submitted and at its end
+  a real pull would create data/dr4_wb1_pull_B2_<UTC stamp>/ (now data/dr4_wb1_pull_B2_20261219T054058Z/; refused if it exists), parts/, MANIFEST.sha256 last; every job appended to data/dr4_wb1_jobs.jsonl when submitted and at its end
   guards (each line from running its test):
     HOLDS  records first: a job whose download fails is on record with its id and creation time before the download, and again with the error (try/finally)
     HOLDS  the SHA-256 of a written table is taken right after it is written
     HOLDS  gate files: accepted only with the list and manifest SHA-256 named and a last line exactly PASS (wrong hash, trailing blank line, 'PASS ' refused)
     HOLDS  gate kinds: a gate whose first line is 'kind: B1' is refused when asked for as mark3 or as A; a gate without the kind line, or with it below the first line, is refused; a file name with no gate kind is refused
-    HOLDS  gate kinds by name: data/dr4_wb1_gate_A.txt -> A, data/dr4_wb1_gate_mark2.txt -> mark2, data/dr4_wb1_gate_B1.txt -> B1, data/dr4_wb1_gate_mark3.txt -> mark3 (first line 'kind: <K>')
+    HOLDS  gate kinds by name: data/dr4_wb1_gate_A.txt -> A, data/dr4_wb1_gate_mark2.txt -> mark2, data/dr4_wb1_gate_B1.txt -> B1, data/dr4_wb1_gate_mark3.txt -> mark3, data/dr4_wb1_gate_rates.txt -> rates (first line 'kind: <K>')
+    HOLDS  rehearsal gates: a gate of any kind (A, mark2, B1, mark3, rates) holding the rehearsal marker line is refused, though it names the list and the manifest asked for
+    HOLDS  rehearsal flag, four cases for every kind: a real gate passes strict (the default) and is refused rehearsing; a rehearsal gate is refused strict and passes only when the caller states rehearsal=True (a flag other than True or False is refused)
+    HOLDS  this script's own real and dry paths keep the strict default: no call of gate_ok outside these tests passes a rehearsal flag
+    HOLDS  gate kinds: a 'kind: mark3' gate is refused under the rates name; a rates gate is accepted only naming the list and the manifest asked for
     HOLDS  gate kinds: a 'kind: A' gate is refused under the mark-2 name (and accepted as A)
-    HOLDS  gates in order: B1 needs gates A and mark2, B2 needs A, mark2, B1 and mark3; an absent mark-2 gate fails, so B1 is refused without it
+    HOLDS  gates in order: B1 needs gates A and mark2, B2 needs A, mark2, B1, mark3 and rates; an absent mark-2 gate fails, so B1 is refused without it; an absent rates gate fails, so B2 is refused without it
     HOLDS  manifest check: a changed file and an unlisted file are both refused
     HOLDS  pull A reconciled against the upload: a missing star and a star with two candidates are counted; a repeated row, an unknown star, another EDR3 identifier and an empty result exit
     HOLDS  pull B reconciled against pull A's counterparts: a missing star and its pair counted (reported); a star twice, another DR4 identifier or a star not uploaded is counted and stops the pull after the counts are written
@@ -391,4 +416,5 @@ STILL OPEN:
     False  R5 pull B1 directory verifies against its manifest ((none given in dry mode): no regular MANIFEST.sha256)
     False  R4 data/dr4_wb1_gate_B1.txt (data/dr4_wb1_gate_B1.txt: not a regular file)
     False  R4 data/dr4_wb1_gate_mark3.txt (power mark 3; names the list and the pull B1 manifest) (data/dr4_wb1_gate_mark3.txt: not a regular file)
+    False  R4 data/dr4_wb1_gate_rates.txt (error rates on the real tables; names the list and the pull A manifest) (data/dr4_wb1_gate_rates.txt: not a regular file)
     True  R6 earlier B2 attempts on record in data/dr4_wb1_jobs.jsonl: 0; at most 2 in all

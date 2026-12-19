@@ -70,7 +70,8 @@ and dr3_neighbourhood (the match-table trap).
   B2 upload its pairs of their bins and must return every one complete
   (both stars, the manifest's DR4 identifiers, motions not missing), else
   they exit with a failure; a second attempt is allowed once (R6, counted
-  from the job record). B2 also needs GATE_MARK3 (PREREG-DR4-WB1.md, Section 9).
+  from the job record). B2 also needs GATE_MARK3 and GATE_RATES (the
+  error rates on the real tables; PREREG-DR4-WB1.md, Section 9).
 
 Acceleration solutions: gaia_source holds no proper motion for sources whose
 adopted solution is not AGIS; every DR4 proper motion and parallax comes
@@ -119,8 +120,12 @@ GATE_MARK3 = 'data/dr4_wb1_gate_mark3.txt'  # after power mark 3 (PREREG-DR4-WB1
 KEPT = 'kept_pairs.csv'                     # the manifest of PREREG-DR4-WB1.md, Section 2
 MAX_B_ATTEMPTS = 2                          # a failed B pull: repeated once
 GATE_MARK2 = 'data/dr4_wb1_gate_mark2.txt'  # after power mark 2 (PREREG-DR4-WB1.md, Section 9)
+GATE_RATES = 'data/dr4_wb1_gate_rates.txt'  # error rates on the real tables
+# the marker line of a rehearsal-class gate, as calcs/dr4_wb1_decide.py MARK
+# writes it; a gate holding it is refused on every path of this script
+REHEARSAL_MARK = 'rehearsal: STAND-IN (checks only; no real mode accepts it)'
 GATE_KIND = {GATE_A: 'A', GATE_MARK2: 'mark2', GATE_B1: 'B1',
-             GATE_MARK3: 'mark3'}                       # their first lines
+             GATE_MARK3: 'mark3', GATE_RATES: 'rates'}  # their first lines
 DEVTEST_FILE = 'data/dr4_wb1_devtest.txt'
 DEVTEST_MIN = 0.995
 DEV_IDS = B.IDS                                   # data/dr4_t0_ids.csv
@@ -696,12 +701,17 @@ def verify_manifest(d):
     return sha_file(m), ''
 
 
-def gate_ok(path, list_sha, man_sha, kind=None):
+def gate_ok(path, list_sha, man_sha, kind=None, rehearsal=False):
     """regular file; first line exactly 'kind: <K>' with K the kind that
-    belongs to the gate asked for (GATE_KIND: A, B1, mark3), so that a copy
-    of one gate cannot pass as another; lines 'list_sha256: <hex>' and
-    'manifest_sha256: <hex>' equal to the expected; the file ends in a
-    newline and its last line is exactly PASS (no trailing blank line)"""
+    belongs to the gate asked for (GATE_KIND: A, mark2, B1, mark3, rates),
+    so that a copy of one gate cannot pass as another; lines
+    'list_sha256: <hex>' and 'manifest_sha256: <hex>' equal to the
+    expected; the file ends in a newline and its last line is exactly PASS
+    (no trailing blank line). rehearsal=False (the default, and the only
+    value this script's real and dry paths use): a gate holding the
+    rehearsal marker line is refused. rehearsal=True (a caller that states
+    it is rehearsing): the marker line is REQUIRED, so a real gate is
+    refused; neither class passes for the other."""
     kind = kind or GATE_KIND.get(path)
     if kind not in GATE_KIND.values():
         return False, f"{path}: no gate kind belongs to this name"
@@ -717,6 +727,12 @@ def gate_ok(path, list_sha, man_sha, kind=None):
         return False, f"{path}: does not name the list SHA-256 {list_sha}"
     if man_sha is None or f"manifest_sha256: {man_sha}" not in lines:
         return False, f"{path}: does not name the manifest SHA-256 {man_sha}"
+    if rehearsal is not True and rehearsal is not False:
+        return False, f"{path}: rehearsal flag must be True or False"
+    if (REHEARSAL_MARK in lines) != rehearsal:   # the decision program's test
+        return False, (f"{path}: rehearsal marker missing (rehearsal "
+                       f"class)" if rehearsal else
+                       f"{path}: rehearsal marker present")
     return True, ''
 
 
@@ -789,6 +805,7 @@ def conditions(mode, list_path=None, list_sha=None, adir=None, b1dir=None):
                   f"its devtest; now {match!r})", match == 'matchlocal'))
     if mode in ('B1', 'B2'):
         man, why = verify_manifest(adir) if adir else (None, 'no directory')
+        man_a = man
         c.append((f"R5 pull A directory verifies against its manifest"
                   + (f" ({why})" if why else ''), man is not None))
         ok, why = gate_ok(GATE_A, list_sha, man)
@@ -805,6 +822,10 @@ def conditions(mode, list_path=None, list_sha=None, adir=None, b1dir=None):
         ok, why = gate_ok(GATE_MARK3, list_sha, man)
         c.append((f"R4 {GATE_MARK3} (power mark 3; names the list and the "
                   f"pull B1 manifest)" + (f" ({why})" if why else ''), ok))
+        ok, why = gate_ok(GATE_RATES, list_sha, man_a)
+        c.append((f"R4 {GATE_RATES} (error rates on the real tables; names "
+                  f"the list and the pull A manifest)"
+                  + (f" ({why})" if why else ''), ok))
     if mode in ('B1', 'B2'):
         n = prior_attempts(mode)
         c.append((f"R6 earlier {mode} attempts on record in {JOBS}: {n}; at "
@@ -1042,10 +1063,68 @@ def code_tests():
                     not (as_m3 or as_a or nokind or late)
                     and unknown.endswith('no gate kind belongs to this name')))
         out.append((f"gate kinds by name: {GATE_A} -> A, {GATE_MARK2} -> "
-                    f"mark2, {GATE_B1} -> B1, {GATE_MARK3} -> mark3 (first "
-                    f"line 'kind: <K>')",
+                    f"mark2, {GATE_B1} -> B1, {GATE_MARK3} -> mark3, "
+                    f"{GATE_RATES} -> rates (first line 'kind: <K>')",
                     GATE_KIND == {GATE_A: 'A', GATE_MARK2: 'mark2',
-                                  GATE_B1: 'B1', GATE_MARK3: 'mark3'}))
+                                  GATE_B1: 'B1', GATE_MARK3: 'mark3',
+                                  GATE_RATES: 'rates'}))
+        io.open(g, 'w', newline='\n').write(
+            "kind: mark3\nlist_sha256: aa\nmanifest_sha256: bb\nPASS\n")
+        m3_as_r = gate_ok(g, 'aa', 'bb', kind='rates')[0]
+        io.open(g, 'w', newline='\n').write(
+            "kind: rates\nlist_sha256: aa\nmanifest_sha256: bb\nPASS\n")
+        r_ok = gate_ok(g, 'aa', 'bb', kind='rates')[0]
+        r_bad = gate_ok(g, 'aa', 'cc', kind='rates')[0] \
+            or gate_ok(g, 'zz', 'bb', kind='rates')[0]
+        mk = []
+        for kd in ('A', 'mark2', 'B1', 'mark3', 'rates'):
+            io.open(g, 'w', newline='\n').write(
+                f"kind: {kd}\n{REHEARSAL_MARK}\nlist_sha256: aa\n"
+                f"manifest_sha256: bb\nPASS\n")
+            mk.append(gate_ok(g, 'aa', 'bb', kind=kd)[0])
+            io.open(g, 'w', newline='\n').write(
+                f"kind: {kd}\nlist_sha256: aa\nmanifest_sha256: bb\n"
+                f"{REHEARSAL_MARK}\nPASS\n")
+            mk.append(gate_ok(g, 'aa', 'bb', kind=kd)[0])
+        out.append(("rehearsal gates: a gate of any kind (A, mark2, B1, mark3, "
+                    "rates) holding the rehearsal marker line is refused, "
+                    "though it names the list and the manifest asked for",
+                    not any(mk)))
+        # the four cases: real gate / rehearsal gate x strict / rehearsing
+        four = {}
+        for kd in ('A', 'mark2', 'B1', 'mark3', 'rates'):
+            io.open(g, 'w', newline='\n').write(
+                f"kind: {kd}\nlist_sha256: aa\nmanifest_sha256: bb\nPASS\n")
+            real_strict = gate_ok(g, 'aa', 'bb', kind=kd)[0]
+            real_reh = gate_ok(g, 'aa', 'bb', kind=kd, rehearsal=True)[0]
+            io.open(g, 'w', newline='\n').write(
+                f"kind: {kd}\n{REHEARSAL_MARK}\nlist_sha256: aa\n"
+                f"manifest_sha256: bb\nPASS\n")
+            reh_strict = gate_ok(g, 'aa', 'bb', kind=kd)[0]
+            reh_reh = gate_ok(g, 'aa', 'bb', kind=kd, rehearsal=True)[0]
+            reh_odd = gate_ok(g, 'aa', 'bb', kind=kd, rehearsal=1)[0]
+            four[kd] = (real_strict, real_reh, reh_strict, reh_reh, reh_odd)
+        out.append(("rehearsal flag, four cases for every kind: a real gate "
+                    "passes strict (the default) and is refused rehearsing; "
+                    "a rehearsal gate is refused strict and passes only when "
+                    "the caller states rehearsal=True (a flag other than "
+                    "True or False is refused)",
+                    all(v == (True, False, False, True, False)
+                        for v in four.values())))
+        import inspect as _ins
+        src = _ins.getsource(sys.modules[__name__])
+        needle = 'gate' + '_ok('          # so that this line is not found
+        calls = [ln for ln in src.splitlines()
+                 if needle in ln and 'rehearsal=' in ln
+                 and not ln.lstrip().startswith('def ')
+                 and 'kind=kd' not in ln]
+        out.append(("this script's own real and dry paths keep the strict "
+                    "default: no call of gate_ok outside these tests passes "
+                    "a rehearsal flag", calls == []))
+        out.append(("gate kinds: a 'kind: mark3' gate is refused under the "
+                    "rates name; a rates gate is accepted only naming the "
+                    "list and the manifest asked for", r_ok and not m3_as_r
+                    and not r_bad))
         io.open(g, 'w', newline='\n').write(
             "kind: A\nlist_sha256: aa\nmanifest_sha256: bb\nPASS\n")
         a_as_m2 = gate_ok(g, 'aa', 'bb', kind='mark2')[0]
@@ -1059,15 +1138,20 @@ def code_tests():
         need_b1 = [any(t.startswith(f"R4 {gp}") for t in names['B1'])
                    for gp in (GATE_A, GATE_MARK2)]
         not_b1 = [any(t.startswith(f"R4 {gp}") for t in names['B1'])
-                  for gp in (GATE_B1, GATE_MARK3)]
+                  for gp in (GATE_B1, GATE_MARK3, GATE_RATES)]
         need_b2 = [any(t.startswith(f"R4 {gp}") for t in names['B2'])
-                   for gp in (GATE_A, GATE_MARK2, GATE_B1, GATE_MARK3)]
+                   for gp in (GATE_A, GATE_MARK2, GATE_B1, GATE_MARK3,
+                              GATE_RATES)]
         absent = gate_ok(os.path.join(td, 'no_gate.txt'), 'aa', 'bb',
                          kind='mark2')[0]
+        absent_r = gate_ok(os.path.join(td, 'no_gate.txt'), 'aa', 'bb',
+                           kind='rates')[0]
         out.append(("gates in order: B1 needs gates A and mark2, B2 needs A, "
-                    "mark2, B1 and mark3; an absent mark-2 gate fails, so B1 "
-                    "is refused without it", all(need_b1) and not any(not_b1)
-                    and all(need_b2) and not absent))
+                    "mark2, B1, mark3 and rates; an absent mark-2 gate fails, "
+                    "so B1 is refused without it; an absent rates gate "
+                    "fails, so B2 is refused without it",
+                    all(need_b1) and not any(not_b1) and all(need_b2)
+                    and not absent and not absent_r))
         # manifests
         md = os.path.join(td, 'pull')
         os.makedirs(md)
@@ -1332,7 +1416,8 @@ def dry(mode, tests):
           f"1e20), else the counts are written and the pull exits with a "
           f"failure; at most {MAX_B_ATTEMPTS} attempts, counted from the "
           f"job record (R6)"
-          + (f"; needs also {GATE_MARK3} (PREREG-DR4-WB1.md, Section 9)" if mode == 'B2'
+          + (f"; needs also {GATE_MARK3} and {GATE_RATES} "
+             f"(PREREG-DR4-WB1.md, Section 9)" if mode == 'B2'
              else ''))
         P("  written: t3cp.csv, pullB.vot, reconcile.txt (attempt number, "
           "uploaded, returned, unknown, twice, other identifier, missing "

@@ -1,0 +1,436 @@
+list: q
+list_sha256: None
+status: OK
+class: rehearsal
+WB1 DECISION PROGRAM, REHEARSAL part rates. Machine clock 2026-12-18 23:17:43 UTC. Stand-in tables of the first list (r aliased), H0 67.4 only; sizes N 20, reach 200 x 100, bootstrap 2000: a test of the machinery, its numbers mean nothing. Directory <T>.
+EDR3 CORRECTED TABLES (BE, weight 0.15; stages 4QK and 4QL): the nodes "as EDR3"
+W0-c20j0bkp15 PASS: data\stage4qk.log: PASS
+I0-c20j0bkp15 PASS: data\stage4qk.log: PASS
+D0-c20j0bkp15 PASS: data\stage4qk.log: PASS
+grid-c20j0bkp15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk101p15 PASS: data\stage4qk.log: PASS
+I0-c20j0bk101p15 PASS: data\stage4qk.log: PASS
+D0-c20j0bk101p15 PASS: data\stage4qk.log: PASS
+grid-c20j0bk101p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk202p15 PASS: data\stage4ql.log: PASS
+I0-c20j0bk202p15 PASS: data\stage4ql.log: PASS
+D0-c20j0bk202p15 PASS: data\stage4ql.log: PASS
+grid-c20j0bk202p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk303p15 PASS: data\stage4ql.log: PASS
+I0-c20j0bk303p15 PASS: data\stage4ql.log: PASS
+D0-c20j0bk303p15 PASS: data\stage4ql.log: PASS
+grid-c20j0bk303p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk404p15 PASS: data\stage4ql.log: PASS
+I0-c20j0bk404p15 PASS: data\stage4ql.log: PASS
+D0-c20j0bk404p15 PASS: data\stage4ql.log: PASS
+grid-c20j0bk404p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk505p15 PASS: data\stage4ql.log: PASS
+I0-c20j0bk505p15 PASS: data\stage4ql.log: PASS
+D0-c20j0bk505p15 PASS: data\stage4ql.log: PASS
+grid-c20j0bk505p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+probs-EDR3 PASS: 6 tables, every row: probabilities finite and not negative, sums per stratum and bin within 1e-9 of 1 (largest |sum - 1| 5.55e-16)
+  amplitude 0: FF 0, KW 2, WS 0.045; Q1 FPM 3 SQ 0, Q2 FPM 1.8 SQ 1, Q3 FPM 1.8 SQ 2, Q4 FPM 6 SQ 3
+  amplitude 1: FF 0, KW 2, WS 0; Q1 FPM 2.1 SQ 0, Q2 FPM 1.2 SQ 1, Q3 FPM 1.2 SQ 2, Q4 FPM 6 SQ 3
+asDR4-rule PASS: unrounded factors of data/dr4_wb1_noise_check.txt [1.2586, 0.8861, 3.2781]; nearest node in logarithm on [np.float64(1.2), np.float64(1.5), np.float64(1.8), np.float64(2.1), np.float64(2.4), np.float64(3.0), np.float64(4.2), np.float64(6.0)]: (1.2, 1.2, 3.0); constants [1.2, 1.2, 3.0]
+wrapper-7ba80de PASS: calcs/dr4_wb1_run.py is the file committed at 7ba80de: git hash-object 48c54083227a2043a67fd7ea68fd5042d36b09a9; 7ba80de 48c54083227a2043a67fd7ea68fd5042d36b09a9
+COMPANION SECTOR of the read: (0.1, 0) 0.1111, (0.1, 0.1) 0.1111, (0.1, 0.2) 0.1111, (0.2, 0.1) 0.1667, (0.2, 0.2) 0.1667, (0.35, 0.35) 0.3333
+TRUTHS: centre; f_c 0.1 f_w 0 w 0.1; f_c 0.1 f_w 0 w 0.2; f_c 0.1 f_w 0.2 w 0.1; f_c 0.1 f_w 0.2 w 0.2 (corner f_c 0.35, delta -0.1: f_w 0.25 not a node, absent; corner f_c 0.35, delta +0.1: f_w 0.45 not a node, absent)
+  setting as DR4, amplitude 0: FF 0, KW 2, WS 0.045; Q1 FPM 1.2 SQ 0, Q2 FPM 1.2 SQ 1, Q3 FPM 3 SQ 2, Q4 FPM 6 SQ 3
+  setting as DR4, amplitude 1: FF 0, KW 2, WS 0.045; Q1 FPM 1.2 SQ 0, Q2 FPM 1.2 SQ 1, Q3 FPM 3 SQ 2, Q4 FPM 6 SQ 3
+
+COMPANION BOX in use: f_c 0.1, 0.2, 0.35; 6 pairs (f_c, f_w), flat prior
+TRUTHS: delta 0; delta -0.1; delta +0.1
+grid-wb1f674w10p31 PASS: stored amplitude nodes [0.0, 1.0], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0], spreads [0.0, 0.1, 0.2, 0.3], companion motion scale 4 nodes, values not stored in the table (the builder queue declares [0.25, 0.35, 0.5, 0.7] for this tag), (eta, wr) (1.05, 0.1), axis lengths (2, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6); needed [0.0, 1.0], [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0], [0.0, 0.1, 0.2, 0.3], [0.25, 0.35, 0.5, 0.7], (1.05, 0.1), (2, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)
+probs-wb1f674w10p31 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1f674w10p202 PASS: stored amplitude nodes [0.0, 1.0], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0], spreads [0.0, 0.1, 0.2, 0.3], companion motion scale 4 nodes, values not stored in the table (the builder queue declares [0.25, 0.35, 0.5, 0.7] for this tag), (eta, wr) (1.05, 0.1), axis lengths (2, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6); needed [0.0, 1.0], [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0], [0.0, 0.1, 0.2, 0.3], [0.25, 0.35, 0.5, 0.7], (1.05, 0.1), (2, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)
+probs-wb1f674w10p202 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1f674w10p404 PASS: stored amplitude nodes [0.0, 1.0], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0], spreads [0.0, 0.1, 0.2, 0.3], companion motion scale 4 nodes, values not stored in the table (the builder queue declares [0.25, 0.35, 0.5, 0.7] for this tag), (eta, wr) (1.05, 0.1), axis lengths (2, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6); needed [0.0, 1.0], [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0], [0.0, 0.1, 0.2, 0.3], [0.25, 0.35, 0.5, 0.7], (1.05, 0.1), (2, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)
+probs-wb1f674w10p404 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1f674w10p101 PASS: stored amplitude nodes [0.0, 1.0], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0], spreads [0.0, 0.1, 0.2, 0.3], companion motion scale 4 nodes, values not stored in the table (the builder queue declares [0.25, 0.35, 0.5, 0.7] for this tag), (eta, wr) (1.05, 0.1), axis lengths (2, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6); needed [0.0, 1.0], [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0], [0.0, 0.1, 0.2, 0.3], [0.25, 0.35, 0.5, 0.7], (1.05, 0.1), (2, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)
+probs-wb1f674w10p101 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1f674w10p303 PASS: stored amplitude nodes [0.0, 1.0], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0], spreads [0.0, 0.1, 0.2, 0.3], companion motion scale 4 nodes, values not stored in the table (the builder queue declares [0.25, 0.35, 0.5, 0.7] for this tag), (eta, wr) (1.05, 0.1), axis lengths (2, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6); needed [0.0, 1.0], [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0], [0.0, 0.1, 0.2, 0.3], [0.25, 0.35, 0.5, 0.7], (1.05, 0.1), (2, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)
+probs-wb1f674w10p303 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1f674w10p505 PASS: stored amplitude nodes [0.0, 1.0], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0], spreads [0.0, 0.1, 0.2, 0.3], companion motion scale 4 nodes, values not stored in the table (the builder queue declares [0.25, 0.35, 0.5, 0.7] for this tag), (eta, wr) (1.05, 0.1), axis lengths (2, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6); needed [0.0, 1.0], [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0], [0.0, 0.1, 0.2, 0.3], [0.25, 0.35, 0.5, 0.7], (1.05, 0.1), (2, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)
+probs-wb1f674w10p505 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1f674w15p31 PASS: stored amplitude nodes [0.0, 1.0], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0], spreads [0.0, 0.1, 0.2, 0.3], companion motion scale 4 nodes, values not stored in the table (the builder queue declares [0.25, 0.35, 0.5, 0.7] for this tag), (eta, wr) (1.05, 0.15), axis lengths (2, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6); needed [0.0, 1.0], [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0], [0.0, 0.1, 0.2, 0.3], [0.25, 0.35, 0.5, 0.7], (1.05, 0.15), (2, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)
+probs-wb1f674w15p31 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1f674w15p202 PASS: stored amplitude nodes [0.0, 1.0], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0], spreads [0.0, 0.1, 0.2, 0.3], companion motion scale 4 nodes, values not stored in the table (the builder queue declares [0.25, 0.35, 0.5, 0.7] for this tag), (eta, wr) (1.05, 0.15), axis lengths (2, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6); needed [0.0, 1.0], [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0], [0.0, 0.1, 0.2, 0.3], [0.25, 0.35, 0.5, 0.7], (1.05, 0.15), (2, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)
+probs-wb1f674w15p202 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1f674w15p404 PASS: stored amplitude nodes [0.0, 1.0], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0], spreads [0.0, 0.1, 0.2, 0.3], companion motion scale 4 nodes, values not stored in the table (the builder queue declares [0.25, 0.35, 0.5, 0.7] for this tag), (eta, wr) (1.05, 0.15), axis lengths (2, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6); needed [0.0, 1.0], [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0], [0.0, 0.1, 0.2, 0.3], [0.25, 0.35, 0.5, 0.7], (1.05, 0.15), (2, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)
+probs-wb1f674w15p404 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1f674w15p101 PASS: stored amplitude nodes [0.0, 1.0], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0], spreads [0.0, 0.1, 0.2, 0.3], companion motion scale 4 nodes, values not stored in the table (the builder queue declares [0.25, 0.35, 0.5, 0.7] for this tag), (eta, wr) (1.05, 0.15), axis lengths (2, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6); needed [0.0, 1.0], [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0], [0.0, 0.1, 0.2, 0.3], [0.25, 0.35, 0.5, 0.7], (1.05, 0.15), (2, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)
+probs-wb1f674w15p101 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1f674w15p303 PASS: stored amplitude nodes [0.0, 1.0], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0], spreads [0.0, 0.1, 0.2, 0.3], companion motion scale 4 nodes, values not stored in the table (the builder queue declares [0.25, 0.35, 0.5, 0.7] for this tag), (eta, wr) (1.05, 0.15), axis lengths (2, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6); needed [0.0, 1.0], [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0], [0.0, 0.1, 0.2, 0.3], [0.25, 0.35, 0.5, 0.7], (1.05, 0.15), (2, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)
+probs-wb1f674w15p303 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1f674w15p505 PASS: stored amplitude nodes [0.0, 1.0], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0], spreads [0.0, 0.1, 0.2, 0.3], companion motion scale 4 nodes, values not stored in the table (the builder queue declares [0.25, 0.35, 0.5, 0.7] for this tag), (eta, wr) (1.05, 0.15), axis lengths (2, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6); needed [0.0, 1.0], [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0], [0.0, 0.1, 0.2, 0.3], [0.25, 0.35, 0.5, 0.7], (1.05, 0.15), (2, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)
+probs-wb1f674w15p505 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1f674w20p31 PASS: stored amplitude nodes [0.0, 1.0], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0], spreads [0.0, 0.1, 0.2, 0.3], companion motion scale 4 nodes, values not stored in the table (the builder queue declares [0.25, 0.35, 0.5, 0.7] for this tag), (eta, wr) (1.05, 0.2), axis lengths (2, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6); needed [0.0, 1.0], [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0], [0.0, 0.1, 0.2, 0.3], [0.25, 0.35, 0.5, 0.7], (1.05, 0.2), (2, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)
+probs-wb1f674w20p31 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1f674w20p202 PASS: stored amplitude nodes [0.0, 1.0], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0], spreads [0.0, 0.1, 0.2, 0.3], companion motion scale 4 nodes, values not stored in the table (the builder queue declares [0.25, 0.35, 0.5, 0.7] for this tag), (eta, wr) (1.05, 0.2), axis lengths (2, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6); needed [0.0, 1.0], [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0], [0.0, 0.1, 0.2, 0.3], [0.25, 0.35, 0.5, 0.7], (1.05, 0.2), (2, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)
+probs-wb1f674w20p202 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1f674w20p404 PASS: stored amplitude nodes [0.0, 1.0], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0], spreads [0.0, 0.1, 0.2, 0.3], companion motion scale 4 nodes, values not stored in the table (the builder queue declares [0.25, 0.35, 0.5, 0.7] for this tag), (eta, wr) (1.05, 0.2), axis lengths (2, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6); needed [0.0, 1.0], [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0], [0.0, 0.1, 0.2, 0.3], [0.25, 0.35, 0.5, 0.7], (1.05, 0.2), (2, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)
+probs-wb1f674w20p404 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1f674w20p101 PASS: stored amplitude nodes [0.0, 1.0], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0], spreads [0.0, 0.1, 0.2, 0.3], companion motion scale 4 nodes, values not stored in the table (the builder queue declares [0.25, 0.35, 0.5, 0.7] for this tag), (eta, wr) (1.05, 0.2), axis lengths (2, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6); needed [0.0, 1.0], [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0], [0.0, 0.1, 0.2, 0.3], [0.25, 0.35, 0.5, 0.7], (1.05, 0.2), (2, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)
+probs-wb1f674w20p101 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1f674w20p303 PASS: stored amplitude nodes [0.0, 1.0], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0], spreads [0.0, 0.1, 0.2, 0.3], companion motion scale 4 nodes, values not stored in the table (the builder queue declares [0.25, 0.35, 0.5, 0.7] for this tag), (eta, wr) (1.05, 0.2), axis lengths (2, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6); needed [0.0, 1.0], [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0], [0.0, 0.1, 0.2, 0.3], [0.25, 0.35, 0.5, 0.7], (1.05, 0.2), (2, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)
+probs-wb1f674w20p303 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1f674w20p505 PASS: stored amplitude nodes [0.0, 1.0], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0], spreads [0.0, 0.1, 0.2, 0.3], companion motion scale 4 nodes, values not stored in the table (the builder queue declares [0.25, 0.35, 0.5, 0.7] for this tag), (eta, wr) (1.05, 0.2), axis lengths (2, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6); needed [0.0, 1.0], [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0], [0.0, 0.1, 0.2, 0.3], [0.25, 0.35, 0.5, 0.7], (1.05, 0.2), (2, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)
+probs-wb1f674w20p505 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+rates N: the mock real skies drawn with the noise setting "as DR4" (Q1 1.2, Q2 1.2, Q3 3, Q4 6, second width 0.045); the reference skies "as DR4" (Section 6)
+  rates N sky 0: stopped by ws_stop half A: ws high end (0.2) share 0.811; w_stop half A: w high end (0.2) share 0.827; kw_stop half A: kw low end (0.25) share 0.609; ws_stop half B: ws high end (0.2) share 0.835; w_stop half B: w high end (0.2) share 0.892
+  rates N sky 0 (offset -0.10): stop; carried no further (clauses ['fc_low', 'kw_stop', 'w_stop', 'ws_stop'])
+  unit H0 674 r n B->A: 120 reference skies in 2 s
+  rates N sky 1 (offset +0.00, B->A): T -39.17; LIKE NEWTON; with the wider box LIKE NEWTON; close-bin goodness of fit p 0.618 / 0.604; DETECTION False, SUPPORT False, LIMIT True
+  unit H0 674 r n A->B: 120 reference skies in 1 s
+  rates N sky 2 (offset +0.10, A->B): T -2.10; LIKE NEWTON; with the wider box LIKE NEITHER; close-bin goodness of fit p 0.462 / 0.488; DETECTION False, SUPPORT False, LIMIT False
+  unit H0 674 r n B->A: 120 reference skies in 1 s
+  rates N sky 3 (offset -0.10, B->A): T -24.82; LIKE NEWTON; with the wider box LIKE NEWTON; close-bin goodness of fit p 0.244 / 0.230; DETECTION False, SUPPORT False, LIMIT True
+  unit H0 674 r n A->B: 120 reference skies in 1 s
+  rates N sky 4 (offset +0.00, A->B): T -20.14; LIKE NEWTON; with the wider box LIKE NEWTON; close-bin goodness of fit p 0.866 / 0.866; DETECTION False, SUPPORT False, LIMIT False
+  rates N sky 5: stopped by kw_stop half A: kw high end (0.7) share 0.757
+  rates N sky 5 (offset +0.10): stop; carried no further (clauses ['fc_low', 'kw_stop'])
+EDR3 CORRECTED TABLES (BE, weight 0.15; stages 4QK and 4QL): the nodes "as EDR3"
+W0-c20j0bkp15 PASS: data\stage4qk.log: PASS
+I0-c20j0bkp15 PASS: data\stage4qk.log: PASS
+D0-c20j0bkp15 PASS: data\stage4qk.log: PASS
+grid-c20j0bkp15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk101p15 PASS: data\stage4qk.log: PASS
+I0-c20j0bk101p15 PASS: data\stage4qk.log: PASS
+D0-c20j0bk101p15 PASS: data\stage4qk.log: PASS
+grid-c20j0bk101p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk202p15 PASS: data\stage4ql.log: PASS
+I0-c20j0bk202p15 PASS: data\stage4ql.log: PASS
+D0-c20j0bk202p15 PASS: data\stage4ql.log: PASS
+grid-c20j0bk202p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk303p15 PASS: data\stage4ql.log: PASS
+I0-c20j0bk303p15 PASS: data\stage4ql.log: PASS
+D0-c20j0bk303p15 PASS: data\stage4ql.log: PASS
+grid-c20j0bk303p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk404p15 PASS: data\stage4ql.log: PASS
+I0-c20j0bk404p15 PASS: data\stage4ql.log: PASS
+D0-c20j0bk404p15 PASS: data\stage4ql.log: PASS
+grid-c20j0bk404p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk505p15 PASS: data\stage4ql.log: PASS
+I0-c20j0bk505p15 PASS: data\stage4ql.log: PASS
+D0-c20j0bk505p15 PASS: data\stage4ql.log: PASS
+grid-c20j0bk505p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+probs-EDR3 PASS: 6 tables, every row: probabilities finite and not negative, sums per stratum and bin within 1e-9 of 1 (largest |sum - 1| 5.55e-16)
+  amplitude 0: FF 0, KW 2, WS 0.045; Q1 FPM 3 SQ 0, Q2 FPM 1.8 SQ 1, Q3 FPM 1.8 SQ 2, Q4 FPM 6 SQ 3
+  amplitude 1: FF 0, KW 2, WS 0; Q1 FPM 2.1 SQ 0, Q2 FPM 1.2 SQ 1, Q3 FPM 1.2 SQ 2, Q4 FPM 6 SQ 3
+asDR4-rule PASS: unrounded factors of data/dr4_wb1_noise_check.txt [1.2586, 0.8861, 3.2781]; nearest node in logarithm on [np.float64(1.2), np.float64(1.5), np.float64(1.8), np.float64(2.1), np.float64(2.4), np.float64(3.0), np.float64(4.2), np.float64(6.0)]: (1.2, 1.2, 3.0); constants [1.2, 1.2, 3.0]
+wrapper-7ba80de PASS: calcs/dr4_wb1_run.py is the file committed at 7ba80de: git hash-object 48c54083227a2043a67fd7ea68fd5042d36b09a9; 7ba80de 48c54083227a2043a67fd7ea68fd5042d36b09a9
+COMPANION SECTOR of the read: (0.1, 0) 0.1111, (0.1, 0.1) 0.1111, (0.1, 0.2) 0.1111, (0.2, 0.1) 0.1667, (0.2, 0.2) 0.1667, (0.35, 0.35) 0.3333
+TRUTHS: centre; f_c 0.1 f_w 0 w 0.1; f_c 0.1 f_w 0 w 0.2; f_c 0.1 f_w 0.2 w 0.1; f_c 0.1 f_w 0.2 w 0.2 (corner f_c 0.35, delta -0.1: f_w 0.25 not a node, absent; corner f_c 0.35, delta +0.1: f_w 0.45 not a node, absent)
+  setting as DR4, amplitude 0: FF 0, KW 2, WS 0.045; Q1 FPM 1.2 SQ 0, Q2 FPM 1.2 SQ 1, Q3 FPM 3 SQ 2, Q4 FPM 6 SQ 3
+  setting as DR4, amplitude 1: FF 0, KW 2, WS 0.045; Q1 FPM 1.2 SQ 0, Q2 FPM 1.2 SQ 1, Q3 FPM 3 SQ 2, Q4 FPM 6 SQ 3
+
+COMPANION BOX in use: f_c 0.1, 0.2, 0.35; 6 pairs (f_c, f_w), flat prior
+TRUTHS: delta 0; delta -0.1; delta +0.1
+rates CT1: the mock real skies drawn with the noise setting "as DR4" (Q1 1.2, Q2 1.2, Q3 3, Q4 6, second width 0.045); the reference skies "as DR4" (Section 6)
+  unit H0 674 r n A->B: 120 reference skies in 1 s
+  rates CT1 sky 0 (offset -0.10, A->B): T +16.16; LIKE THE LAW; with the wider box LIKE THE LAW; close-bin goodness of fit p 0.764 / 0.728; DETECTION False, SUPPORT False, LIMIT False
+  rates CT1 sky 1: stopped by kw_stop half A: kw high end (0.7) share 0.548
+  rates CT1 sky 1 (offset +0.00): stop; carried no further (clauses ['fc_low', 'kw_stop'])
+  unit H0 674 r n A->B: 120 reference skies in 2 s
+  rates CT1 sky 2 (offset +0.10, A->B): T +20.64; LIKE THE LAW; with the wider box LIKE THE LAW; close-bin goodness of fit p 0.390 / 0.394; DETECTION False, SUPPORT True, LIMIT False
+  unit H0 674 r n B->A: 120 reference skies in 1 s
+  rates CT1 sky 3 (offset -0.10, B->A): T +19.82; LIKE THE LAW; with the wider box LIKE THE LAW; close-bin goodness of fit p 0.796 / 0.796; DETECTION False, SUPPORT True, LIMIT False
+  unit H0 674 r n A->B: 120 reference skies in 1 s
+  rates CT1 sky 4 (offset +0.00, A->B): T +16.44; LIKE THE LAW; with the wider box LIKE THE LAW; close-bin goodness of fit p 0.136 / 0.174; DETECTION False, SUPPORT True, LIMIT False
+  unit H0 674 r n B->A: 120 reference skies in 1 s
+  rates CT1 sky 5 (offset +0.10, B->A): T +8.23; LIKE THE LAW; with the wider box LIKE THE LAW; close-bin goodness of fit p 0.958 / 0.960; DETECTION False, SUPPORT False, LIMIT False
+EDR3 CORRECTED TABLES (BE, weight 0.15; stages 4QK and 4QL): the nodes "as EDR3"
+W0-c20j0bkp15 PASS: data\stage4qk.log: PASS
+I0-c20j0bkp15 PASS: data\stage4qk.log: PASS
+D0-c20j0bkp15 PASS: data\stage4qk.log: PASS
+grid-c20j0bkp15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk101p15 PASS: data\stage4qk.log: PASS
+I0-c20j0bk101p15 PASS: data\stage4qk.log: PASS
+D0-c20j0bk101p15 PASS: data\stage4qk.log: PASS
+grid-c20j0bk101p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk202p15 PASS: data\stage4ql.log: PASS
+I0-c20j0bk202p15 PASS: data\stage4ql.log: PASS
+D0-c20j0bk202p15 PASS: data\stage4ql.log: PASS
+grid-c20j0bk202p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk303p15 PASS: data\stage4ql.log: PASS
+I0-c20j0bk303p15 PASS: data\stage4ql.log: PASS
+D0-c20j0bk303p15 PASS: data\stage4ql.log: PASS
+grid-c20j0bk303p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk404p15 PASS: data\stage4ql.log: PASS
+I0-c20j0bk404p15 PASS: data\stage4ql.log: PASS
+D0-c20j0bk404p15 PASS: data\stage4ql.log: PASS
+grid-c20j0bk404p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk505p15 PASS: data\stage4ql.log: PASS
+I0-c20j0bk505p15 PASS: data\stage4ql.log: PASS
+D0-c20j0bk505p15 PASS: data\stage4ql.log: PASS
+grid-c20j0bk505p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+probs-EDR3 PASS: 6 tables, every row: probabilities finite and not negative, sums per stratum and bin within 1e-9 of 1 (largest |sum - 1| 5.55e-16)
+  amplitude 0: FF 0, KW 2, WS 0.045; Q1 FPM 3 SQ 0, Q2 FPM 1.8 SQ 1, Q3 FPM 1.8 SQ 2, Q4 FPM 6 SQ 3
+  amplitude 1: FF 0, KW 2, WS 0; Q1 FPM 2.1 SQ 0, Q2 FPM 1.2 SQ 1, Q3 FPM 1.2 SQ 2, Q4 FPM 6 SQ 3
+asDR4-rule PASS: unrounded factors of data/dr4_wb1_noise_check.txt [1.2586, 0.8861, 3.2781]; nearest node in logarithm on [np.float64(1.2), np.float64(1.5), np.float64(1.8), np.float64(2.1), np.float64(2.4), np.float64(3.0), np.float64(4.2), np.float64(6.0)]: (1.2, 1.2, 3.0); constants [1.2, 1.2, 3.0]
+wrapper-7ba80de PASS: calcs/dr4_wb1_run.py is the file committed at 7ba80de: git hash-object 48c54083227a2043a67fd7ea68fd5042d36b09a9; 7ba80de 48c54083227a2043a67fd7ea68fd5042d36b09a9
+COMPANION SECTOR of the read: (0.1, 0) 0.1111, (0.1, 0.1) 0.1111, (0.1, 0.2) 0.1111, (0.2, 0.1) 0.1667, (0.2, 0.2) 0.1667, (0.35, 0.35) 0.3333
+TRUTHS: centre; f_c 0.1 f_w 0 w 0.1; f_c 0.1 f_w 0 w 0.2; f_c 0.1 f_w 0.2 w 0.1; f_c 0.1 f_w 0.2 w 0.2 (corner f_c 0.35, delta -0.1: f_w 0.25 not a node, absent; corner f_c 0.35, delta +0.1: f_w 0.45 not a node, absent)
+  setting as DR4, amplitude 0: FF 0, KW 2, WS 0.045; Q1 FPM 1.2 SQ 0, Q2 FPM 1.2 SQ 1, Q3 FPM 3 SQ 2, Q4 FPM 6 SQ 3
+  setting as DR4, amplitude 1: FF 0, KW 2, WS 0.045; Q1 FPM 1.2 SQ 0, Q2 FPM 1.2 SQ 1, Q3 FPM 3 SQ 2, Q4 FPM 6 SQ 3
+
+COMPANION BOX in use: f_c 0.1, 0.2, 0.35; 6 pairs (f_c, f_w), flat prior
+TRUTHS: delta 0; delta -0.1; delta +0.1
+rates N+20: the mock real skies drawn with the noise setting "as DR4" (Q1 1.2, Q2 1.2, Q3 3, Q4 6, second width 0.045); the reference skies "as DR4" (Section 6)
+  unit H0 674 r n A->B: 120 reference skies in 2 s
+  rates N+20 sky 0 (offset +0.20, A->B): T -7.99; LIKE NEWTON; with the wider box LIKE NEWTON; DETECTION False, SUPPORT False, LIMIT False
+  rates N+20 sky 1: stopped by kw_stop half A: kw high end (0.7) share 0.540
+  rates N+20 sky 1 (offset +0.20): stop; carried no further (clauses ['fc_low', 'kw_stop'])
+  unit H0 674 r n A->B: 120 reference skies in 1 s
+  rates N+20 sky 2 (offset +0.20, A->B): T -1.36; LIKE NEWTON; with the wider box LIKE THE LAW; DETECTION False, SUPPORT False, LIMIT False
+EDR3 CORRECTED TABLES (BE, weight 0.15; stages 4QK and 4QL): the nodes "as EDR3"
+W0-c20j0bkp15 PASS: data\stage4qk.log: PASS
+I0-c20j0bkp15 PASS: data\stage4qk.log: PASS
+D0-c20j0bkp15 PASS: data\stage4qk.log: PASS
+grid-c20j0bkp15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk101p15 PASS: data\stage4qk.log: PASS
+I0-c20j0bk101p15 PASS: data\stage4qk.log: PASS
+D0-c20j0bk101p15 PASS: data\stage4qk.log: PASS
+grid-c20j0bk101p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk202p15 PASS: data\stage4ql.log: PASS
+I0-c20j0bk202p15 PASS: data\stage4ql.log: PASS
+D0-c20j0bk202p15 PASS: data\stage4ql.log: PASS
+grid-c20j0bk202p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk303p15 PASS: data\stage4ql.log: PASS
+I0-c20j0bk303p15 PASS: data\stage4ql.log: PASS
+D0-c20j0bk303p15 PASS: data\stage4ql.log: PASS
+grid-c20j0bk303p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk404p15 PASS: data\stage4ql.log: PASS
+I0-c20j0bk404p15 PASS: data\stage4ql.log: PASS
+D0-c20j0bk404p15 PASS: data\stage4ql.log: PASS
+grid-c20j0bk404p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk505p15 PASS: data\stage4ql.log: PASS
+I0-c20j0bk505p15 PASS: data\stage4ql.log: PASS
+D0-c20j0bk505p15 PASS: data\stage4ql.log: PASS
+grid-c20j0bk505p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+probs-EDR3 PASS: 6 tables, every row: probabilities finite and not negative, sums per stratum and bin within 1e-9 of 1 (largest |sum - 1| 5.55e-16)
+  amplitude 0: FF 0, KW 2, WS 0.045; Q1 FPM 3 SQ 0, Q2 FPM 1.8 SQ 1, Q3 FPM 1.8 SQ 2, Q4 FPM 6 SQ 3
+  amplitude 1: FF 0, KW 2, WS 0; Q1 FPM 2.1 SQ 0, Q2 FPM 1.2 SQ 1, Q3 FPM 1.2 SQ 2, Q4 FPM 6 SQ 3
+asDR4-rule PASS: unrounded factors of data/dr4_wb1_noise_check.txt [1.2586, 0.8861, 3.2781]; nearest node in logarithm on [np.float64(1.2), np.float64(1.5), np.float64(1.8), np.float64(2.1), np.float64(2.4), np.float64(3.0), np.float64(4.2), np.float64(6.0)]: (1.2, 1.2, 3.0); constants [1.2, 1.2, 3.0]
+wrapper-7ba80de PASS: calcs/dr4_wb1_run.py is the file committed at 7ba80de: git hash-object 48c54083227a2043a67fd7ea68fd5042d36b09a9; 7ba80de 48c54083227a2043a67fd7ea68fd5042d36b09a9
+COMPANION SECTOR of the read: (0.1, 0) 0.1111, (0.1, 0.1) 0.1111, (0.1, 0.2) 0.1111, (0.2, 0.1) 0.1667, (0.2, 0.2) 0.1667, (0.35, 0.35) 0.3333
+TRUTHS: centre; f_c 0.1 f_w 0 w 0.1; f_c 0.1 f_w 0 w 0.2; f_c 0.1 f_w 0.2 w 0.1; f_c 0.1 f_w 0.2 w 0.2 (corner f_c 0.35, delta -0.1: f_w 0.25 not a node, absent; corner f_c 0.35, delta +0.1: f_w 0.45 not a node, absent)
+  setting as DR4, amplitude 0: FF 0, KW 2, WS 0.045; Q1 FPM 1.2 SQ 0, Q2 FPM 1.2 SQ 1, Q3 FPM 3 SQ 2, Q4 FPM 6 SQ 3
+  setting as DR4, amplitude 1: FF 0, KW 2, WS 0.045; Q1 FPM 1.2 SQ 0, Q2 FPM 1.2 SQ 1, Q3 FPM 3 SQ 2, Q4 FPM 6 SQ 3
+
+COMPANION BOX in use: f_c 0.1, 0.2, 0.35; 6 pairs (f_c, f_w), flat prior
+TRUTHS: delta 0; delta -0.1; delta +0.1
+rates CT1-20: the mock real skies drawn with the noise setting "as DR4" (Q1 1.2, Q2 1.2, Q3 3, Q4 6, second width 0.045); the reference skies "as DR4" (Section 6)
+  unit H0 674 r n A->B: 120 reference skies in 1 s
+  rates CT1-20 sky 0 (offset -0.20, A->B): T +27.84; LIKE THE LAW; with the wider box LIKE NEITHER; DETECTION True, SUPPORT True, LIMIT False
+  unit H0 674 r n B->A: 120 reference skies in 2 s
+  rates CT1-20 sky 1 (offset -0.20, B->A): T +25.77; LIKE THE LAW; with the wider box LIKE NEITHER; DETECTION True, SUPPORT True, LIMIT False
+  unit H0 674 r n A->B: 120 reference skies in 1 s
+  rates CT1-20 sky 2 (offset -0.20, A->B): T +31.38; LIKE THE LAW; with the wider box LIKE NEITHER; DETECTION False, SUPPORT False, LIMIT False
+EDR3 CORRECTED TABLES (BE, weight 0.15; stages 4QK and 4QL): the nodes "as EDR3"
+W0-c20j0bkp15 PASS: data\stage4qk.log: PASS
+I0-c20j0bkp15 PASS: data\stage4qk.log: PASS
+D0-c20j0bkp15 PASS: data\stage4qk.log: PASS
+grid-c20j0bkp15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk101p15 PASS: data\stage4qk.log: PASS
+I0-c20j0bk101p15 PASS: data\stage4qk.log: PASS
+D0-c20j0bk101p15 PASS: data\stage4qk.log: PASS
+grid-c20j0bk101p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk202p15 PASS: data\stage4ql.log: PASS
+I0-c20j0bk202p15 PASS: data\stage4ql.log: PASS
+D0-c20j0bk202p15 PASS: data\stage4ql.log: PASS
+grid-c20j0bk202p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk303p15 PASS: data\stage4ql.log: PASS
+I0-c20j0bk303p15 PASS: data\stage4ql.log: PASS
+D0-c20j0bk303p15 PASS: data\stage4ql.log: PASS
+grid-c20j0bk303p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk404p15 PASS: data\stage4ql.log: PASS
+I0-c20j0bk404p15 PASS: data\stage4ql.log: PASS
+D0-c20j0bk404p15 PASS: data\stage4ql.log: PASS
+grid-c20j0bk404p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk505p15 PASS: data\stage4ql.log: PASS
+I0-c20j0bk505p15 PASS: data\stage4ql.log: PASS
+D0-c20j0bk505p15 PASS: data\stage4ql.log: PASS
+grid-c20j0bk505p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+probs-EDR3 PASS: 6 tables, every row: probabilities finite and not negative, sums per stratum and bin within 1e-9 of 1 (largest |sum - 1| 5.55e-16)
+  amplitude 0: FF 0, KW 2, WS 0.045; Q1 FPM 3 SQ 0, Q2 FPM 1.8 SQ 1, Q3 FPM 1.8 SQ 2, Q4 FPM 6 SQ 3
+  amplitude 1: FF 0, KW 2, WS 0; Q1 FPM 2.1 SQ 0, Q2 FPM 1.2 SQ 1, Q3 FPM 1.2 SQ 2, Q4 FPM 6 SQ 3
+asDR4-rule PASS: unrounded factors of data/dr4_wb1_noise_check.txt [1.2586, 0.8861, 3.2781]; nearest node in logarithm on [np.float64(1.2), np.float64(1.5), np.float64(1.8), np.float64(2.1), np.float64(2.4), np.float64(3.0), np.float64(4.2), np.float64(6.0)]: (1.2, 1.2, 3.0); constants [1.2, 1.2, 3.0]
+wrapper-7ba80de PASS: calcs/dr4_wb1_run.py is the file committed at 7ba80de: git hash-object 48c54083227a2043a67fd7ea68fd5042d36b09a9; 7ba80de 48c54083227a2043a67fd7ea68fd5042d36b09a9
+COMPANION SECTOR of the read: (0.1, 0) 0.1111, (0.1, 0.1) 0.1111, (0.1, 0.2) 0.1111, (0.2, 0.1) 0.1667, (0.2, 0.2) 0.1667, (0.35, 0.35) 0.3333
+TRUTHS: centre; f_c 0.1 f_w 0 w 0.1; f_c 0.1 f_w 0 w 0.2; f_c 0.1 f_w 0.2 w 0.1; f_c 0.1 f_w 0.2 w 0.2 (corner f_c 0.35, delta -0.1: f_w 0.25 not a node, absent; corner f_c 0.35, delta +0.1: f_w 0.45 not a node, absent)
+  setting as DR4, amplitude 0: FF 0, KW 2, WS 0.045; Q1 FPM 1.2 SQ 0, Q2 FPM 1.2 SQ 1, Q3 FPM 3 SQ 2, Q4 FPM 6 SQ 3
+  setting as DR4, amplitude 1: FF 0, KW 2, WS 0.045; Q1 FPM 1.2 SQ 0, Q2 FPM 1.2 SQ 1, Q3 FPM 3 SQ 2, Q4 FPM 6 SQ 3
+
+COMPANION BOX in use: f_c 0.1, 0.2, 0.35; 6 pairs (f_c, f_w), flat prior
+TRUTHS: delta 0; delta -0.1; delta +0.1
+rates N-pess: the mock real skies drawn with the noise setting "pessimistic" (Q1 4.2, Q2 2.1, Q3 2.1, Q4 6, second width 0.1); the reference skies "as DR4" (Section 6)
+  unit H0 674 r n A->B: 120 reference skies in 1 s
+  rates N-pess sky 0 (offset +0.00, A->B): T -10.76; LIKE NEWTON; with the wider box LIKE NEWTON; DETECTION False, SUPPORT False, LIMIT True
+  rates N-pess sky 1: stopped by ws_stop half A: ws high end (0.2) share 0.684; ws_stop half B: ws high end (0.2) share 0.413
+  rates N-pess sky 1 (offset +0.00): stop; carried no further (clauses ['fc_low', 'ws_stop'])
+  unit H0 674 r n A->B: 120 reference skies in 1 s
+  rates N-pess sky 2 (offset +0.00, A->B): T -17.87; LIKE NEWTON; with the wider box LIKE NEWTON; DETECTION False, SUPPORT False, LIMIT True
+EDR3 CORRECTED TABLES (BE, weight 0.15; stages 4QK and 4QL): the nodes "as EDR3"
+W0-c20j0bkp15 PASS: data\stage4qk.log: PASS
+I0-c20j0bkp15 PASS: data\stage4qk.log: PASS
+D0-c20j0bkp15 PASS: data\stage4qk.log: PASS
+grid-c20j0bkp15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk101p15 PASS: data\stage4qk.log: PASS
+I0-c20j0bk101p15 PASS: data\stage4qk.log: PASS
+D0-c20j0bk101p15 PASS: data\stage4qk.log: PASS
+grid-c20j0bk101p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk202p15 PASS: data\stage4ql.log: PASS
+I0-c20j0bk202p15 PASS: data\stage4ql.log: PASS
+D0-c20j0bk202p15 PASS: data\stage4ql.log: PASS
+grid-c20j0bk202p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk303p15 PASS: data\stage4ql.log: PASS
+I0-c20j0bk303p15 PASS: data\stage4ql.log: PASS
+D0-c20j0bk303p15 PASS: data\stage4ql.log: PASS
+grid-c20j0bk303p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk404p15 PASS: data\stage4ql.log: PASS
+I0-c20j0bk404p15 PASS: data\stage4ql.log: PASS
+D0-c20j0bk404p15 PASS: data\stage4ql.log: PASS
+grid-c20j0bk404p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk505p15 PASS: data\stage4ql.log: PASS
+I0-c20j0bk505p15 PASS: data\stage4ql.log: PASS
+D0-c20j0bk505p15 PASS: data\stage4ql.log: PASS
+grid-c20j0bk505p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+probs-EDR3 PASS: 6 tables, every row: probabilities finite and not negative, sums per stratum and bin within 1e-9 of 1 (largest |sum - 1| 5.55e-16)
+  amplitude 0: FF 0, KW 2, WS 0.045; Q1 FPM 3 SQ 0, Q2 FPM 1.8 SQ 1, Q3 FPM 1.8 SQ 2, Q4 FPM 6 SQ 3
+  amplitude 1: FF 0, KW 2, WS 0; Q1 FPM 2.1 SQ 0, Q2 FPM 1.2 SQ 1, Q3 FPM 1.2 SQ 2, Q4 FPM 6 SQ 3
+asDR4-rule PASS: unrounded factors of data/dr4_wb1_noise_check.txt [1.2586, 0.8861, 3.2781]; nearest node in logarithm on [np.float64(1.2), np.float64(1.5), np.float64(1.8), np.float64(2.1), np.float64(2.4), np.float64(3.0), np.float64(4.2), np.float64(6.0)]: (1.2, 1.2, 3.0); constants [1.2, 1.2, 3.0]
+wrapper-7ba80de PASS: calcs/dr4_wb1_run.py is the file committed at 7ba80de: git hash-object 48c54083227a2043a67fd7ea68fd5042d36b09a9; 7ba80de 48c54083227a2043a67fd7ea68fd5042d36b09a9
+COMPANION SECTOR of the read: (0.1, 0) 0.1111, (0.1, 0.1) 0.1111, (0.1, 0.2) 0.1111, (0.2, 0.1) 0.1667, (0.2, 0.2) 0.1667, (0.35, 0.35) 0.3333
+TRUTHS: centre; f_c 0.1 f_w 0 w 0.1; f_c 0.1 f_w 0 w 0.2; f_c 0.1 f_w 0.2 w 0.1; f_c 0.1 f_w 0.2 w 0.2 (corner f_c 0.35, delta -0.1: f_w 0.25 not a node, absent; corner f_c 0.35, delta +0.1: f_w 0.45 not a node, absent)
+  setting as DR4, amplitude 0: FF 0, KW 2, WS 0.045; Q1 FPM 1.2 SQ 0, Q2 FPM 1.2 SQ 1, Q3 FPM 3 SQ 2, Q4 FPM 6 SQ 3
+  setting as DR4, amplitude 1: FF 0, KW 2, WS 0.045; Q1 FPM 1.2 SQ 0, Q2 FPM 1.2 SQ 1, Q3 FPM 3 SQ 2, Q4 FPM 6 SQ 3
+
+COMPANION BOX in use: f_c 0.1, 0.2, 0.35; 6 pairs (f_c, f_w), flat prior
+TRUTHS: delta 0; delta -0.1; delta +0.1
+rates CT1-pess: the mock real skies drawn with the noise setting "pessimistic" (Q1 2.4, Q2 1.5, Q3 1.5, Q4 6, second width 0.045); the reference skies "as DR4" (Section 6)
+  unit H0 674 r n A->B: 120 reference skies in 1 s
+  rates CT1-pess sky 0 (offset +0.00, A->B): T +14.76; LIKE THE LAW; with the wider box LIKE THE LAW; DETECTION False, SUPPORT True, LIMIT False
+  unit H0 674 r n B->A: 120 reference skies in 2 s
+  rates CT1-pess sky 1 (offset +0.00, B->A): T +17.49; LIKE THE LAW; with the wider box LIKE THE LAW; DETECTION False, SUPPORT True, LIMIT False
+  unit H0 674 r n A->B: 120 reference skies in 1 s
+  rates CT1-pess sky 2 (offset +0.00, A->B): T +21.98; LIKE THE LAW; with the wider box LIKE THE LAW; DETECTION False, SUPPORT True, LIMIT False
+EDR3 CORRECTED TABLES (BE, weight 0.15; stages 4QK and 4QL): the nodes "as EDR3"
+W0-c20j0bkp15 PASS: data\stage4qk.log: PASS
+I0-c20j0bkp15 PASS: data\stage4qk.log: PASS
+D0-c20j0bkp15 PASS: data\stage4qk.log: PASS
+grid-c20j0bkp15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk101p15 PASS: data\stage4qk.log: PASS
+I0-c20j0bk101p15 PASS: data\stage4qk.log: PASS
+D0-c20j0bk101p15 PASS: data\stage4qk.log: PASS
+grid-c20j0bk101p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk202p15 PASS: data\stage4ql.log: PASS
+I0-c20j0bk202p15 PASS: data\stage4ql.log: PASS
+D0-c20j0bk202p15 PASS: data\stage4ql.log: PASS
+grid-c20j0bk202p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk303p15 PASS: data\stage4ql.log: PASS
+I0-c20j0bk303p15 PASS: data\stage4ql.log: PASS
+D0-c20j0bk303p15 PASS: data\stage4ql.log: PASS
+grid-c20j0bk303p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk404p15 PASS: data\stage4ql.log: PASS
+I0-c20j0bk404p15 PASS: data\stage4ql.log: PASS
+D0-c20j0bk404p15 PASS: data\stage4ql.log: PASS
+grid-c20j0bk404p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk505p15 PASS: data\stage4ql.log: PASS
+I0-c20j0bk505p15 PASS: data\stage4ql.log: PASS
+D0-c20j0bk505p15 PASS: data\stage4ql.log: PASS
+grid-c20j0bk505p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+probs-EDR3 PASS: 6 tables, every row: probabilities finite and not negative, sums per stratum and bin within 1e-9 of 1 (largest |sum - 1| 5.55e-16)
+  amplitude 0: FF 0, KW 2, WS 0.045; Q1 FPM 3 SQ 0, Q2 FPM 1.8 SQ 1, Q3 FPM 1.8 SQ 2, Q4 FPM 6 SQ 3
+  amplitude 1: FF 0, KW 2, WS 0; Q1 FPM 2.1 SQ 0, Q2 FPM 1.2 SQ 1, Q3 FPM 1.2 SQ 2, Q4 FPM 6 SQ 3
+asDR4-rule PASS: unrounded factors of data/dr4_wb1_noise_check.txt [1.2586, 0.8861, 3.2781]; nearest node in logarithm on [np.float64(1.2), np.float64(1.5), np.float64(1.8), np.float64(2.1), np.float64(2.4), np.float64(3.0), np.float64(4.2), np.float64(6.0)]: (1.2, 1.2, 3.0); constants [1.2, 1.2, 3.0]
+wrapper-7ba80de PASS: calcs/dr4_wb1_run.py is the file committed at 7ba80de: git hash-object 48c54083227a2043a67fd7ea68fd5042d36b09a9; 7ba80de 48c54083227a2043a67fd7ea68fd5042d36b09a9
+COMPANION SECTOR of the read: (0.1, 0) 0.1111, (0.1, 0.1) 0.1111, (0.1, 0.2) 0.1111, (0.2, 0.1) 0.1667, (0.2, 0.2) 0.1667, (0.35, 0.35) 0.3333
+TRUTHS: centre; f_c 0.1 f_w 0 w 0.1; f_c 0.1 f_w 0 w 0.2; f_c 0.1 f_w 0.2 w 0.1; f_c 0.1 f_w 0.2 w 0.2 (corner f_c 0.35, delta -0.1: f_w 0.25 not a node, absent; corner f_c 0.35, delta +0.1: f_w 0.45 not a node, absent)
+  setting as DR4, amplitude 0: FF 0, KW 2, WS 0.045; Q1 FPM 1.2 SQ 0, Q2 FPM 1.2 SQ 1, Q3 FPM 3 SQ 2, Q4 FPM 6 SQ 3
+  setting as DR4, amplitude 1: FF 0, KW 2, WS 0.045; Q1 FPM 1.2 SQ 0, Q2 FPM 1.2 SQ 1, Q3 FPM 3 SQ 2, Q4 FPM 6 SQ 3
+
+COMPANION BOX in use: f_c 0.1, 0.2, 0.35; 6 pairs (f_c, f_w), flat prior
+TRUTHS: delta 0; delta -0.1; delta +0.1
+rates N-ecc: the mock real skies drawn with the noise setting "as DR4" (Q1 1.2, Q2 1.2, Q3 3, Q4 6, second width 0.045); the reference skies "as DR4" (Section 6)
+rates-ecc-draw-N-ecc-0 PASS: the two pieces hold the counts of the tables
+  unit H0 674 r n A->B: 120 reference skies in 1 s
+  rates N-ecc sky 0 (offset +0.00, A->B): T -29.38; LIKE NEWTON; with the wider box LIKE NEWTON; DETECTION False, SUPPORT False, LIMIT True
+rates-ecc-draw-N-ecc-1 PASS: the two pieces hold the counts of the tables
+  unit H0 674 r n B->A: 120 reference skies in 1 s
+  rates N-ecc sky 1 (offset +0.00, B->A): T -37.78; LIKE NEWTON; with the wider box LIKE NEWTON; DETECTION False, SUPPORT False, LIMIT True
+rates-ecc-draw-N-ecc-2 PASS: the two pieces hold the counts of the tables
+  rates N-ecc sky 2: stopped by kw_stop half A: kw high end (0.7) share 0.754
+  rates N-ecc sky 2 (offset +0.00): stop; carried no further (clauses ['fc_low', 'kw_stop'])
+EDR3 CORRECTED TABLES (BE, weight 0.15; stages 4QK and 4QL): the nodes "as EDR3"
+W0-c20j0bkp15 PASS: data\stage4qk.log: PASS
+I0-c20j0bkp15 PASS: data\stage4qk.log: PASS
+D0-c20j0bkp15 PASS: data\stage4qk.log: PASS
+grid-c20j0bkp15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk101p15 PASS: data\stage4qk.log: PASS
+I0-c20j0bk101p15 PASS: data\stage4qk.log: PASS
+D0-c20j0bk101p15 PASS: data\stage4qk.log: PASS
+grid-c20j0bk101p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk202p15 PASS: data\stage4ql.log: PASS
+I0-c20j0bk202p15 PASS: data\stage4ql.log: PASS
+D0-c20j0bk202p15 PASS: data\stage4ql.log: PASS
+grid-c20j0bk202p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk303p15 PASS: data\stage4ql.log: PASS
+I0-c20j0bk303p15 PASS: data\stage4ql.log: PASS
+D0-c20j0bk303p15 PASS: data\stage4ql.log: PASS
+grid-c20j0bk303p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk404p15 PASS: data\stage4ql.log: PASS
+I0-c20j0bk404p15 PASS: data\stage4ql.log: PASS
+D0-c20j0bk404p15 PASS: data\stage4ql.log: PASS
+grid-c20j0bk404p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk505p15 PASS: data\stage4ql.log: PASS
+I0-c20j0bk505p15 PASS: data\stage4ql.log: PASS
+D0-c20j0bk505p15 PASS: data\stage4ql.log: PASS
+grid-c20j0bk505p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+probs-EDR3 PASS: 6 tables, every row: probabilities finite and not negative, sums per stratum and bin within 1e-9 of 1 (largest |sum - 1| 5.55e-16)
+  amplitude 0: FF 0, KW 2, WS 0.045; Q1 FPM 3 SQ 0, Q2 FPM 1.8 SQ 1, Q3 FPM 1.8 SQ 2, Q4 FPM 6 SQ 3
+  amplitude 1: FF 0, KW 2, WS 0; Q1 FPM 2.1 SQ 0, Q2 FPM 1.2 SQ 1, Q3 FPM 1.2 SQ 2, Q4 FPM 6 SQ 3
+asDR4-rule PASS: unrounded factors of data/dr4_wb1_noise_check.txt [1.2586, 0.8861, 3.2781]; nearest node in logarithm on [np.float64(1.2), np.float64(1.5), np.float64(1.8), np.float64(2.1), np.float64(2.4), np.float64(3.0), np.float64(4.2), np.float64(6.0)]: (1.2, 1.2, 3.0); constants [1.2, 1.2, 3.0]
+wrapper-7ba80de PASS: calcs/dr4_wb1_run.py is the file committed at 7ba80de: git hash-object 48c54083227a2043a67fd7ea68fd5042d36b09a9; 7ba80de 48c54083227a2043a67fd7ea68fd5042d36b09a9
+COMPANION SECTOR of the read: (0.1, 0) 0.1111, (0.1, 0.1) 0.1111, (0.1, 0.2) 0.1111, (0.2, 0.1) 0.1667, (0.2, 0.2) 0.1667, (0.35, 0.35) 0.3333
+TRUTHS: centre; f_c 0.1 f_w 0 w 0.1; f_c 0.1 f_w 0 w 0.2; f_c 0.1 f_w 0.2 w 0.1; f_c 0.1 f_w 0.2 w 0.2 (corner f_c 0.35, delta -0.1: f_w 0.25 not a node, absent; corner f_c 0.35, delta +0.1: f_w 0.45 not a node, absent)
+  setting as DR4, amplitude 0: FF 0, KW 2, WS 0.045; Q1 FPM 1.2 SQ 0, Q2 FPM 1.2 SQ 1, Q3 FPM 3 SQ 2, Q4 FPM 6 SQ 3
+  setting as DR4, amplitude 1: FF 0, KW 2, WS 0.045; Q1 FPM 1.2 SQ 0, Q2 FPM 1.2 SQ 1, Q3 FPM 3 SQ 2, Q4 FPM 6 SQ 3
+
+COMPANION BOX in use: f_c 0.1, 0.2, 0.35; 6 pairs (f_c, f_w), flat prior
+TRUTHS: delta 0; delta -0.1; delta +0.1
+rates CT1-ecc: the mock real skies drawn with the noise setting "as DR4" (Q1 1.2, Q2 1.2, Q3 3, Q4 6, second width 0.045); the reference skies "as DR4" (Section 6)
+rates-ecc-draw-CT1-ecc-0 PASS: the two pieces hold the counts of the tables
+  rates CT1-ecc sky 0: stopped by fc_high half B: fc high end (0.35) share 0.106
+  rates CT1-ecc sky 0 (offset +0.00): stop; carried no further (clauses ['fc_high'])
+rates-ecc-draw-CT1-ecc-1 PASS: the two pieces hold the counts of the tables
+  unit H0 674 r n B->A: 120 reference skies in 1 s
+  rates CT1-ecc sky 1 (offset +0.00, B->A): T +21.11; LIKE THE LAW; with the wider box LIKE THE LAW; DETECTION False, SUPPORT True, LIMIT False
+rates-ecc-draw-CT1-ecc-2 PASS: the two pieces hold the counts of the tables
+  unit H0 674 r n A->B: 120 reference skies in 1 s
+  rates CT1-ecc sky 2 (offset +0.00, A->B): T +28.01; LIKE THE LAW; with the wider box LIKE THE LAW; DETECTION True, SUPPORT True, LIMIT False
+END-TO-END ERROR RATES (PREREG-DR4-WB1.md, Section 10), one unit (H0 67.4, rho nested); every sky in the denominator; each sky read in its ONE direction, with the half that did not draw it (PREREG-DR4-WB1.md, Section 10); a letter is the conjunction on the sky in that direction (no bootstrap in rates):
+    N, the stops by clause and end (the larger share of the two halves; 0.5-0.6 / 0.6-0.8 / above 0.8, or for the second width and the ends of the f_c box 0.1-0.5 / above 0.5): kw_stop high end (0.7) 1 skies: 0/1/0; kw_stop low end (0.25) 1 skies: 0/1/0; w_stop high end (0.2) 1 skies: 0/0/1; ws_stop high end (0.2) 1 skies: 0/1
+  N: 6 skies; completed 4, stopped by the edge rule 2 (by clause kw_stop 2, w_stop 1, ws_stop 1; a sky stopped by several clauses is counted under each); close-bin goodness of fit (the sky's one direction; apart, the sky still read): would stop 0 of 6 (run on 4; the others stopped before it); words LIKE THE LAW 0, LIKE NEWTON 4, LIKE NEITHER 0, UNDECIDED 0; letters DETECTION 0, SUPPORT 0, LIMIT 2; of the 6 skies of the side reading, letters without / with it binding: DETECTION 0/0, SUPPORT 0/0, LIMIT 2/2; the wrong word (LIKE THE LAW) in its one direction 0 -> pass (fewer than 160 of 200 completed)
+    CT1, the stops by clause and end (the larger share of the two halves; 0.5-0.6 / 0.6-0.8 / above 0.8, or for the second width and the ends of the f_c box 0.1-0.5 / above 0.5): kw_stop high end (0.7) 1 skies: 1/0/0
+  CT1: 6 skies; completed 5, stopped by the edge rule 1 (by clause kw_stop 1; a sky stopped by several clauses is counted under each); close-bin goodness of fit (the sky's one direction; apart, the sky still read): would stop 0 of 6 (run on 5; the others stopped before it); words LIKE THE LAW 5, LIKE NEWTON 0, LIKE NEITHER 0, UNDECIDED 0; letters DETECTION 0, SUPPORT 3, LIMIT 0; of the 6 skies of the side reading, letters without / with it binding: DETECTION 0/0, SUPPORT 3/3, LIMIT 0/0; the wrong word (LIKE NEWTON) in its one direction 0 -> pass
+    N+20, the stops by clause and end (the larger share of the two halves; 0.5-0.6 / 0.6-0.8 / above 0.8, or for the second width and the ends of the f_c box 0.1-0.5 / above 0.5): kw_stop high end (0.7) 1 skies: 1/0/0
+  N+20: 3 skies; completed 2, stopped by the edge rule 1 (by clause kw_stop 1; a sky stopped by several clauses is counted under each); words LIKE THE LAW 0, LIKE NEWTON 2, LIKE NEITHER 0, UNDECIDED 0; letters DETECTION 0, SUPPORT 0, LIMIT 0; of the 3 skies of the side reading, letters without / with it binding: DETECTION 0/0, SUPPORT 0/0, LIMIT 0/0 [stress truth: no pass line]
+  CT1-20: 3 skies; completed 3, stopped by the edge rule 0 (by clause none; a sky stopped by several clauses is counted under each); words LIKE THE LAW 3, LIKE NEWTON 0, LIKE NEITHER 0, UNDECIDED 0; letters DETECTION 2, SUPPORT 2, LIMIT 0; of the 3 skies of the side reading, letters without / with it binding: DETECTION 2/0, SUPPORT 2/0, LIMIT 0/0 [stress truth: no pass line]
+    N-pess, the stops by clause and end (the larger share of the two halves; 0.5-0.6 / 0.6-0.8 / above 0.8, or for the second width and the ends of the f_c box 0.1-0.5 / above 0.5): ws_stop high end (0.2) 1 skies: 0/1
+  N-pess: 3 skies; completed 2, stopped by the edge rule 1 (by clause ws_stop 1; a sky stopped by several clauses is counted under each); words LIKE THE LAW 0, LIKE NEWTON 2, LIKE NEITHER 0, UNDECIDED 0; letters DETECTION 0, SUPPORT 0, LIMIT 2; of the 3 skies of the side reading, letters without / with it binding: DETECTION 0/0, SUPPORT 0/0, LIMIT 2/2 [stress truth: no pass line]
+    noise "pessimistic" with references "as DR4": the right candidate letter (LIMIT) on 2 of 3 skies, lost on 1 (the registered truth with the noise "as DR4": on 2 of 6); a wrong letter (DETECTION/SUPPORT) fires on 0
+  CT1-pess: 3 skies; completed 3, stopped by the edge rule 0 (by clause none; a sky stopped by several clauses is counted under each); words LIKE THE LAW 3, LIKE NEWTON 0, LIKE NEITHER 0, UNDECIDED 0; letters DETECTION 0, SUPPORT 3, LIMIT 0; of the 3 skies of the side reading, letters without / with it binding: DETECTION 0/0, SUPPORT 3/3, LIMIT 0/0 [stress truth: no pass line]
+    noise "pessimistic" with references "as DR4": the right candidate letter (DETECTION/SUPPORT) on 3 of 3 skies, lost on 0 (the registered truth with the noise "as DR4": on 3 of 6); a wrong letter (LIMIT) fires on 0
+    N-ecc, the stops by clause and end (the larger share of the two halves; 0.5-0.6 / 0.6-0.8 / above 0.8, or for the second width and the ends of the f_c box 0.1-0.5 / above 0.5): kw_stop high end (0.7) 1 skies: 0/1/0
+  N-ecc: 3 skies; completed 2, stopped by the edge rule 1 (by clause kw_stop 1; a sky stopped by several clauses is counted under each); words LIKE THE LAW 0, LIKE NEWTON 2, LIKE NEITHER 0, UNDECIDED 0; letters DETECTION 0, SUPPORT 0, LIMIT 2; of the 3 skies of the side reading, letters without / with it binding: DETECTION 0/0, SUPPORT 0/0, LIMIT 2/2 [stress truth: no pass line]
+    CT1-ecc, the stops by clause and end (the larger share of the two halves; 0.5-0.6 / 0.6-0.8 / above 0.8, or for the second width and the ends of the f_c box 0.1-0.5 / above 0.5): fc_high high end (0.35) 1 skies: 1/0
+  CT1-ecc: 3 skies; completed 2, stopped by the edge rule 1 (by clause fc_grown_high 1; a sky stopped by several clauses is counted under each); words LIKE THE LAW 2, LIKE NEWTON 0, LIKE NEITHER 0, UNDECIDED 0; letters DETECTION 1, SUPPORT 2, LIMIT 0; of the 3 skies of the side reading, letters without / with it binding: DETECTION 1/1, SUPPORT 2/2, LIMIT 0/0 [stress truth: no pass line]
+  VERDICT OF RATES (pass line: the wrong word, each sky in its one direction, in at most 2 of 200 skies for each registered truth, read only with at least 160 of 200 completed, the stops of the edge rule counted): INCOMPLETE
+  side reading, upward letters: a wrong letter fires without it on N+20 0 of 3 stress skies (at most 5 of 50: yes); binding would cost CT1 DETECTION 0 of 6, CT1 SUPPORT 0 of 6 (largest share 0.000; more than 0.05: no) -> the side reading is BINDING (the switch upward of PREREG-DR4-WB1.md, Sections 7 and 10: True)
+  side reading, limit letters: a wrong letter fires without it on CT1-20 0 of 3 stress skies (at most 5 of 50: yes); binding would cost N LIMIT 0 of 6 (largest share 0.000; more than 0.05: no) -> the side reading is BINDING (the switch limit of PREREG-DR4-WB1.md, Sections 7 and 10: True)
+  THE TRUTHS OF THE ECCENTRICITY WEIGHT (close bin 0.15; wide bins 0.10 for Newton, 0.20 for the law):
+  VERDICT OF THE TRUTHS OF THE ECCENTRICITY WEIGHT: INCOMPLETE (missing or incomplete: ['N-ecc', 'CT1-ecc', 'CT08-ecc'])
+rehearse-rates PASS: rates verdict INCOMPLETE, the truths of the eccentricity weight INCOMPLETE (sizes of a rehearsal)
+checks: 259 of 259 PASS
+run time 137 s; program SHA-256 291d4944fdb90cb555571f9bb01183363a6a43d4e8207b0f0cb60cf796850e6a; class rehearsal
