@@ -1,0 +1,9 @@
+kind: B1
+list: q
+list_sha256: df46c118e218d09a6bccd09747f1599ba088d0be91a8a65f7baef3a1acb1eae7
+manifest_sha256: 0b57fc2f699316f91e3db4fec39dbb74a7def695b6252699696e4d0dda377114
+result_sha256: de6704801b7fca869a38ee217aab03b0462cb96e9eaf055c7242e3df906a8b18
+test: WB2
+configuration_sha256: fea0f58b923821bc21a6932763d80c4d0160ff78211d40d31f7ce2faaf186c0f
+b1 units ['n']; box (0.0, 0.35); grids [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5] / [0.0, 0.045, 0.1, 0.2] / [0.1, 0.15, 0.2, 0.25]
+PASS
