@@ -1,0 +1,67 @@
+list: q
+list_sha256: df46c118e218d09a6bccd09747f1599ba088d0be91a8a65f7baef3a1acb1eae7
+status: OK
+class: real
+configuration calcs/dr4_wb2_cfg.json SHA-256 fea0f58b923821bc21a6932763d80c4d0160ff78211d40d31f7ce2faaf186c0f; mode WB2; settings {"clean": [0, 1], "weights": [0.1, 0.15, 0.2, 0.25], "box": [0.0, 0.35], "t4_clause": false, "mark2": false}
+rates: the close-pair result data/dr4_wb2_decide_b1_all.pkl SHA-256 de6704801b7fca869a38ee217aab03b0462cb96e9eaf055c7242e3df906a8b18 (box in use (0.0, 0.35))
+rates-seeds-unique PASS: 17400 seeds of the 1450 rates skies (mock skies, reference cases of the sky's one direction, goodness of fit), every one distinct
+rates-parts PASS: the parts cover each truth's skies once (200 per registered truth, 50 per stress truth)
+END-TO-END ERROR RATES (PREREG-DR4-WB1.md, Section 10), one unit (H0 67.4, rho nested); every sky in the denominator; each sky read in its ONE direction, with the half that did not draw it (PREREG-DR4-WB1.md, Section 10); a letter is the conjunction on the sky in that direction (no bootstrap in rates):
+    N, the stops by clause and end (the larger share of the two halves; 0.5-0.6 / 0.6-0.8 / above 0.8, or for the second width and the ends of the f_c box 0.1-0.5 / above 0.5): kw_stop high end (1.4) 68 skies: 16/29/23; ws_stop high end (0.2) 22 skies: 15/7
+  N: 200 skies; completed 118, stopped by the edge rule 82 (by clause kw_stop 68, ws_stop 22; a sky stopped by several clauses is counted under each); close-bin goodness of fit (the sky's one direction; apart, the sky still read): would stop 1 of 50 (run on 34; the others stopped before it); words LIKE THE LAW 2, LIKE NEWTON 110, LIKE NEITHER 0, UNDECIDED 6; letters DETECTION 0, SUPPORT 0, LIMIT 93; of the 50 skies of the side reading, letters without / with it binding: DETECTION 0/0, SUPPORT 0/0, LIMIT 29/28; the wrong word (LIKE THE LAW) in its one direction 2 -> pass (fewer than 160 of 200 completed)
+    CT1, the stops by clause and end (the larger share of the two halves; 0.5-0.6 / 0.6-0.8 / above 0.8, or for the second width and the ends of the f_c box 0.1-0.5 / above 0.5): kw_stop high end (1.4) 59 skies: 11/28/20; w_stop high end (0.25) 3 skies: 1/2/0; ws_stop high end (0.2) 22 skies: 13/9
+  CT1: 200 skies; completed 130, stopped by the edge rule 70 (by clause kw_stop 59, w_stop 3, ws_stop 22; a sky stopped by several clauses is counted under each); close-bin goodness of fit (the sky's one direction; apart, the sky still read): would stop 0 of 50 (run on 33; the others stopped before it); words LIKE THE LAW 129, LIKE NEWTON 0, LIKE NEITHER 0, UNDECIDED 1; letters DETECTION 22, SUPPORT 88, LIMIT 0; of the 50 skies of the side reading, letters without / with it binding: DETECTION 7/7, SUPPORT 21/20, LIMIT 0/0; the wrong word (LIKE NEWTON) in its one direction 0 -> pass (fewer than 160 of 200 completed)
+    CT08, the stops by clause and end (the larger share of the two halves; 0.5-0.6 / 0.6-0.8 / above 0.8, or for the second width and the ends of the f_c box 0.1-0.5 / above 0.5): kw_stop high end (1.4) 54 skies: 15/17/22; ws_stop high end (0.2) 27 skies: 18/9
+  CT08: 200 skies; completed 129, stopped by the edge rule 71 (by clause kw_stop 54, ws_stop 27; a sky stopped by several clauses is counted under each); close-bin goodness of fit (the sky's one direction; apart, the sky still read): would stop 0 of 50 (run on 32; the others stopped before it); words LIKE THE LAW 120, LIKE NEWTON 1, LIKE NEITHER 0, UNDECIDED 8; letters DETECTION 5, SUPPORT 47, LIMIT 0; of the 50 skies of the side reading, letters without / with it binding: DETECTION 1/1, SUPPORT 11/9, LIMIT 0/0; the wrong word (LIKE NEWTON) in its one direction 1 -> pass (fewer than 160 of 200 completed)
+    N-ecc, the stops by clause and end (the larger share of the two halves; 0.5-0.6 / 0.6-0.8 / above 0.8, or for the second width and the ends of the f_c box 0.1-0.5 / above 0.5): kw_stop high end (1.4) 13 skies: 1/7/5; w_stop high end (0.25) 1 skies: 0/1/0; ws_stop high end (0.2) 8 skies: 5/3
+  N-ecc: 50 skies; completed 33, stopped by the edge rule 17 (by clause kw_stop 13, w_stop 1, ws_stop 8; a sky stopped by several clauses is counted under each); words LIKE THE LAW 0, LIKE NEWTON 33, LIKE NEITHER 0, UNDECIDED 0; letters DETECTION 0, SUPPORT 0, LIMIT 33; of the 50 skies of the side reading, letters without / with it binding: DETECTION 0/0, SUPPORT 0/0, LIMIT 33/32 [stress truth: no pass line]
+    CT1-ecc, the stops by clause and end (the larger share of the two halves; 0.5-0.6 / 0.6-0.8 / above 0.8, or for the second width and the ends of the f_c box 0.1-0.5 / above 0.5): kw_stop high end (1.4) 16 skies: 5/3/8; ws_stop high end (0.2) 7 skies: 6/1
+  CT1-ecc: 50 skies; completed 30, stopped by the edge rule 20 (by clause kw_stop 16, ws_stop 7; a sky stopped by several clauses is counted under each); words LIKE THE LAW 30, LIKE NEWTON 0, LIKE NEITHER 0, UNDECIDED 0; letters DETECTION 8, SUPPORT 27, LIMIT 0; of the 50 skies of the side reading, letters without / with it binding: DETECTION 8/7, SUPPORT 27/26, LIMIT 0/0 [stress truth: no pass line]
+    CT08-ecc, the stops by clause and end (the larger share of the two halves; 0.5-0.6 / 0.6-0.8 / above 0.8, or for the second width and the ends of the f_c box 0.1-0.5 / above 0.5): kw_stop high end (1.4) 12 skies: 3/5/4; w_stop high end (0.25) 1 skies: 0/0/1; ws_stop high end (0.2) 4 skies: 3/1
+  CT08-ecc: 50 skies; completed 33, stopped by the edge rule 17 (by clause kw_stop 12, w_stop 1, ws_stop 4; a sky stopped by several clauses is counted under each); words LIKE THE LAW 33, LIKE NEWTON 0, LIKE NEITHER 0, UNDECIDED 0; letters DETECTION 5, SUPPORT 23, LIMIT 0; of the 50 skies of the side reading, letters without / with it binding: DETECTION 5/5, SUPPORT 23/23, LIMIT 0/0 [stress truth: no pass line]
+  VERDICT OF RATES (pass line: the wrong word, each sky in its one direction, in at most 2 of 200 skies for each registered truth, read only with at least 160 of 200 completed, the stops of the edge rule counted): INCOMPLETE
+  side reading, upward letters: not decidable here (stress truths [], registered ['CT1', 'CT08'])
+  side reading, limit letters: not decidable here (stress truths [], registered ['N'])
+  THE TRUTHS OF THE ECCENTRICITY WEIGHT (PREREG-DR4-WB2.md, section 3, item 7: close bin at the drawn weight; wide bins one node lower for Newton, higher for the law; skies CLAMPED at a grid end: N-ecc 0 of 50, CT1-ecc 0 of 50, CT08-ecc 0 of 50):
+    N-ecc (amplitude 0, wide bins -1 node): a wrong letter (DETECTION/SUPPORT) in the upper count on 0 of 50 (as the trial counts it: 0); line: more than 5 of 50 -> pass
+    CT1-ecc (amplitude 1, wide bins +1 node): a wrong letter (LIMIT) in the upper count on 0 of 50 (as the trial counts it: 0); line: more than 5 of 50 -> pass
+    CT08-ecc (amplitude 0.8, wide bins +1 node): a wrong letter (LIMIT) in the upper count on 0 of 50 (as the trial counts it: 0); line: more than 5 of 50 -> pass
+  VERDICT OF THE TRUTHS OF THE ECCENTRICITY WEIGHT: PASS
+  THE WIDTH TRUTHS (A4; part of the gate): the close bin as drawn; wide bins "quiet" (second width at node 0, clean strata's noise factor 1.2) or "loud" (second width one node higher, clean strata's noise factor two nodes higher, the end node at a grid end):
+    N-wq (amplitude 0, wide bins quiet): 50 skies, completed 36, stopped 14, clamped 0; words LIKE THE LAW 0, LIKE NEWTON 5, LIKE NEITHER 31, UNDECIDED 0; letters DETECTION 0, SUPPORT 0, LIMIT 5; a wrong letter (DETECTION/SUPPORT) with the wider allowance binding 0; line: more than 2 of 50 -> pass
+    CT1-wq (amplitude 1, wide bins quiet): 50 skies, completed 31, stopped 19, clamped 0; words LIKE THE LAW 24, LIKE NEWTON 0, LIKE NEITHER 7, UNDECIDED 0; letters DETECTION 20, SUPPORT 22, LIMIT 0; a wrong letter (LIMIT) with the wider allowance binding 0; line: more than 2 of 50 -> pass
+    CT08-wq (amplitude 0.8, wide bins quiet): 50 skies, completed 29, stopped 21, clamped 0; words LIKE THE LAW 28, LIKE NEWTON 0, LIKE NEITHER 0, UNDECIDED 1; letters DETECTION 11, SUPPORT 23, LIMIT 0; a wrong letter (LIMIT) with the wider allowance binding 0; line: more than 2 of 50 -> pass
+    N-wl (amplitude 0, wide bins loud): 50 skies, completed 35, stopped 15, clamped 43; words LIKE THE LAW 8, LIKE NEWTON 15, LIKE NEITHER 1, UNDECIDED 11; letters DETECTION 0, SUPPORT 1, LIMIT 9; a wrong letter (DETECTION/SUPPORT) with the wider allowance binding 0; line: more than 2 of 50 -> pass
+    CT1-wl (amplitude 1, wide bins loud): 50 skies, completed 29, stopped 21, clamped 48; words LIKE THE LAW 16, LIKE NEWTON 1, LIKE NEITHER 0, UNDECIDED 12; letters DETECTION 0, SUPPORT 6, LIMIT 1; a wrong letter (LIMIT) with the wider allowance binding 0; line: more than 2 of 50 -> pass
+    CT08-wl (amplitude 0.8, wide bins loud): 50 skies, completed 37, stopped 13, clamped 47; words LIKE THE LAW 25, LIKE NEWTON 2, LIKE NEITHER 0, UNDECIDED 10; letters DETECTION 0, SUPPORT 0, LIMIT 0; a wrong letter (LIMIT) with the wider allowance binding 0; line: more than 2 of 50 -> pass
+  VERDICT OF THE WIDTH TRUTHS: PASS
+  REPORTED ONLY (A2; no gate, no verdict): THE ECCENTRICITY TRUTHS AT A SHIFT OF TWO WEIGHT NODES (close bin at the drawn weight; wide bins two nodes lower for Newton, higher for the law; the end node at a grid end):
+    N-ecc2 (amplitude 0, wide bins -2 nodes): 50 of 50 skies; clamped at a grid end 0; completed 23; the wrong word (LIKE THE LAW) 0; a wrong letter (DETECTION/SUPPORT) in the upper count on 0 (as the trial counts it: 0)
+    CT1-ecc2 (amplitude 1, wide bins +2 nodes): 50 of 50 skies; clamped at a grid end 50; completed 36; the wrong word (LIKE NEWTON) 0; a wrong letter (LIMIT) in the upper count on 0 (as the trial counts it: 0)
+    CT08-ecc2 (amplitude 0.8, wide bins +2 nodes): 50 of 50 skies; clamped at a grid end 50; completed 30; the wrong word (LIKE NEWTON) 0; a wrong letter (LIMIT) in the upper count on 0 (as the trial counts it: 0)
+  REPORTED ONLY (A3; the gate is unchanged): the registered truths split by the drawn truth nodes
+    N Q1 noise factor <= 1.5: skies 44; completed 24; the wrong word (LIKE THE LAW) 1; letters DETECTION 0, SUPPORT 0, LIMIT 19
+    N Q1 noise factor 1.8-3.0: skies 59; completed 34; the wrong word (LIKE THE LAW) 0; letters DETECTION 0, SUPPORT 0, LIMIT 29
+    N Q1 noise factor >= 4.2: skies 97; completed 60; the wrong word (LIKE THE LAW) 1; letters DETECTION 0, SUPPORT 0, LIMIT 45
+    N second width 0 km/s: skies 18; completed 12; the wrong word (LIKE THE LAW) 0; letters DETECTION 0, SUPPORT 0, LIMIT 11
+    N second width 0.045 km/s: skies 18; completed 12; the wrong word (LIKE THE LAW) 0; letters DETECTION 0, SUPPORT 0, LIMIT 11
+    N second width 0.1 km/s: skies 161; completed 94; the wrong word (LIKE THE LAW) 2; letters DETECTION 0, SUPPORT 0, LIMIT 71
+    N second width 0.2 km/s: skies 3; completed 0; the wrong word (LIKE THE LAW) 0; letters DETECTION 0, SUPPORT 0, LIMIT 0
+    CT1 Q1 noise factor <= 1.5: skies 58; completed 36; the wrong word (LIKE NEWTON) 0; letters DETECTION 8, SUPPORT 30, LIMIT 0
+    CT1 Q1 noise factor 1.8-3.0: skies 75; completed 52; the wrong word (LIKE NEWTON) 0; letters DETECTION 10, SUPPORT 35, LIMIT 0
+    CT1 Q1 noise factor >= 4.2: skies 67; completed 42; the wrong word (LIKE NEWTON) 0; letters DETECTION 4, SUPPORT 23, LIMIT 0
+    CT1 second width 0 km/s: skies 13; completed 6; the wrong word (LIKE NEWTON) 0; letters DETECTION 1, SUPPORT 2, LIMIT 0
+    CT1 second width 0.045 km/s: skies 14; completed 13; the wrong word (LIKE NEWTON) 0; letters DETECTION 2, SUPPORT 8, LIMIT 0
+    CT1 second width 0.1 km/s: skies 171; completed 111; the wrong word (LIKE NEWTON) 0; letters DETECTION 19, SUPPORT 78, LIMIT 0
+    CT1 second width 0.2 km/s: skies 2; completed 0; the wrong word (LIKE NEWTON) 0; letters DETECTION 0, SUPPORT 0, LIMIT 0
+    CT08 Q1 noise factor <= 1.5: skies 40; completed 28; the wrong word (LIKE NEWTON) 0; letters DETECTION 1, SUPPORT 13, LIMIT 0
+    CT08 Q1 noise factor 1.8-3.0: skies 74; completed 52; the wrong word (LIKE NEWTON) 0; letters DETECTION 3, SUPPORT 22, LIMIT 0
+    CT08 Q1 noise factor >= 4.2: skies 86; completed 49; the wrong word (LIKE NEWTON) 1; letters DETECTION 1, SUPPORT 12, LIMIT 0
+    CT08 second width 0 km/s: skies 17; completed 9; the wrong word (LIKE NEWTON) 0; letters DETECTION 0, SUPPORT 0, LIMIT 0
+    CT08 second width 0.045 km/s: skies 25; completed 19; the wrong word (LIKE NEWTON) 0; letters DETECTION 2, SUPPORT 8, LIMIT 0
+    CT08 second width 0.1 km/s: skies 155; completed 101; the wrong word (LIKE NEWTON) 1; letters DETECTION 3, SUPPORT 39, LIMIT 0
+    CT08 second width 0.2 km/s: skies 3; completed 0; the wrong word (LIKE NEWTON) 0; letters DETECTION 0, SUPPORT 0, LIMIT 0
+GATE OF THE ERROR RATES (PREREG-DR4-WB1.md, Section 10): STOP (the registered truths INCOMPLETE, the truths of the eccentricity weight PASS, the width truths PASS)
+checks: 2 of 2 PASS
+run time 18 s; program SHA-256 4965a0bc0b756877f3a563d91e72f0042e92e4eda2b979f2faf4115cb0f02df6; class real
+result data/dr4_wb2_decide_rates_combine.pkl; status OK; its SHA-256 in dr4_wb2_decide_rates_combine.pkl.sha256; the gate comes last
