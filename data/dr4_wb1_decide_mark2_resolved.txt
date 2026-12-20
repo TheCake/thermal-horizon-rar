@@ -1,0 +1,12 @@
+list: q
+list_sha256: df46c118e218d09a6bccd09747f1599ba088d0be91a8a65f7baef3a1acb1eae7
+status: OK
+class: real
+WB1 DECISION PROGRAM, RESOLVE mark2. Machine clock 2026-12-20 04:08:20 UTC. Near quantities of the first run: ['DETECTION'].
+resolve-mark2-inputs PASS: repeat clean; first run and repeat share program, tables, candidates, manifest_A
+  DETECTION: first run True, repeat False -> NOT RESOLVING / vetoed
+VERDICT OF POWER MARK 2 AFTER THE REPEAT: PASS
+checks: 1 of 1 PASS
+run time 0 s; program SHA-256 291d4944fdb90cb555571f9bb01183363a6a43d4e8207b0f0cb60cf796850e6a; class real
+result data/dr4_wb1_decide_mark2_resolved.pkl; status OK; its SHA-256 in dr4_wb1_decide_mark2_resolved.pkl.sha256; the gate comes last
+gate to be written after this record: kind mark2, list q, list_sha256 df46c118e218d09a6bccd09747f1599ba088d0be91a8a65f7baef3a1acb1eae7, manifest_sha256 d875a7764ea4f9a772f1c3a60fb6159f5cf635af89f534af1ce1a845eeb6c597, result_sha256 = the sidecar's; mark2 resolved: words {'L1': True, 'DETECTION': False, 'SUPPORT': True, 'LIMIT': True}; first 92706da67346c61fc3c54d224f6981b324759b799cf09b5a2aaaff80f719e281; repeat 2745eba37e1dbea6f160c991a85d93afd97f74abdf837d95c157be3c9b44174c

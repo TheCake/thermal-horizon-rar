@@ -1,0 +1,7 @@
+kind: mark2
+list: q
+list_sha256: df46c118e218d09a6bccd09747f1599ba088d0be91a8a65f7baef3a1acb1eae7
+manifest_sha256: d875a7764ea4f9a772f1c3a60fb6159f5cf635af89f534af1ce1a845eeb6c597
+result_sha256: 35cf5d07af957fc1804c6dc12ae274ee554e363f9336c7e0981f7f9b95018905
+mark2 resolved: words {'L1': True, 'DETECTION': False, 'SUPPORT': True, 'LIMIT': True}; first 92706da67346c61fc3c54d224f6981b324759b799cf09b5a2aaaff80f719e281; repeat 2745eba37e1dbea6f160c991a85d93afd97f74abdf837d95c157be3c9b44174c
+PASS

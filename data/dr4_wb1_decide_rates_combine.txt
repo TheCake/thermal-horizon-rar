@@ -1,0 +1,27 @@
+list: q
+list_sha256: df46c118e218d09a6bccd09747f1599ba088d0be91a8a65f7baef3a1acb1eae7
+status: OK
+class: real
+rates-seeds-unique PASS: 12000 seeds of the 1000 rates skies (mock skies, reference cases of the sky's one direction, goodness of fit), every one distinct
+rates-parts PASS: the parts cover each truth's skies once (200 per registered truth, 50 per stress truth)
+END-TO-END ERROR RATES (PREREG-DR4-WB1.md, Section 10), one unit (H0 67.4, rho nested); every sky in the denominator; each sky read in its ONE direction, with the half that did not draw it (PREREG-DR4-WB1.md, Section 10); a letter is the conjunction on the sky in that direction (no bootstrap in rates):
+  N: 200 skies; completed 200, stopped by the edge rule 0 (by clause none; a sky stopped by several clauses is counted under each); close-bin goodness of fit (the sky's one direction; apart, the sky still read): would stop 1 of 50 (run on 50; the others stopped before it); words LIKE THE LAW 0, LIKE NEWTON 198, LIKE NEITHER 1, UNDECIDED 1; letters DETECTION 0, SUPPORT 0, LIMIT 187; of the 50 skies of the side reading, letters without / with it binding: DETECTION 0/0, SUPPORT 0/0, LIMIT 48/41; the wrong word (LIKE THE LAW) in its one direction 0 -> pass
+  CT1: 200 skies; completed 200, stopped by the edge rule 0 (by clause none; a sky stopped by several clauses is counted under each); close-bin goodness of fit (the sky's one direction; apart, the sky still read): would stop 3 of 50 (run on 50; the others stopped before it); words LIKE THE LAW 200, LIKE NEWTON 0, LIKE NEITHER 0, UNDECIDED 0; letters DETECTION 131, SUPPORT 169, LIMIT 0; of the 50 skies of the side reading, letters without / with it binding: DETECTION 40/36, SUPPORT 45/40, LIMIT 0/0; the wrong word (LIKE NEWTON) in its one direction 0 -> pass
+  CT08: 200 skies; completed 200, stopped by the edge rule 0 (by clause none; a sky stopped by several clauses is counted under each); close-bin goodness of fit (the sky's one direction; apart, the sky still read): would stop 0 of 50 (run on 50; the others stopped before it); words LIKE THE LAW 197, LIKE NEWTON 0, LIKE NEITHER 0, UNDECIDED 3; letters DETECTION 53, SUPPORT 129, LIMIT 0; of the 50 skies of the side reading, letters without / with it binding: DETECTION 14/12, SUPPORT 33/22, LIMIT 0/0; the wrong word (LIKE NEWTON) in its one direction 0 -> pass
+  N-ecc: 50 skies; completed 50, stopped by the edge rule 0 (by clause none; a sky stopped by several clauses is counted under each); words LIKE THE LAW 0, LIKE NEWTON 50, LIKE NEITHER 0, UNDECIDED 0; letters DETECTION 0, SUPPORT 0, LIMIT 50; of the 50 skies of the side reading, letters without / with it binding: DETECTION 0/0, SUPPORT 0/0, LIMIT 50/48 [stress truth: no pass line]
+  CT1-ecc: 50 skies; completed 50, stopped by the edge rule 0 (by clause none; a sky stopped by several clauses is counted under each); words LIKE THE LAW 42, LIKE NEWTON 0, LIKE NEITHER 8, UNDECIDED 0; letters DETECTION 39, SUPPORT 40, LIMIT 0; of the 50 skies of the side reading, letters without / with it binding: DETECTION 39/31, SUPPORT 40/32, LIMIT 0/0 [stress truth: no pass line]
+  CT08-ecc: 50 skies; completed 50, stopped by the edge rule 0 (by clause none; a sky stopped by several clauses is counted under each); words LIKE THE LAW 50, LIKE NEWTON 0, LIKE NEITHER 0, UNDECIDED 0; letters DETECTION 45, SUPPORT 47, LIMIT 0; of the 50 skies of the side reading, letters without / with it binding: DETECTION 45/45, SUPPORT 47/47, LIMIT 0/0 [stress truth: no pass line]
+  VERDICT OF RATES (pass line: the wrong word, each sky in its one direction, in at most 2 of 200 skies for each registered truth, read only with at least 160 of 200 completed, the stops of the edge rule counted): PASS
+  side reading, upward letters: not decidable here (stress truths [], registered ['CT1', 'CT08'])
+  side reading, limit letters: not decidable here (stress truths [], registered ['N'])
+  THE TRUTHS OF THE ECCENTRICITY WEIGHT (close bin 0.15; wide bins 0.10 for Newton, 0.20 for the law):
+    N-ecc (amplitude 0, wide bins 0.1): a wrong letter (DETECTION/SUPPORT) in the upper count on 0 of 50 (as the trial counts it: 0); line: more than 5 of 50 -> pass
+    CT1-ecc (amplitude 1, wide bins 0.2): a wrong letter (LIMIT) in the upper count on 0 of 50 (as the trial counts it: 0); line: more than 5 of 50 -> pass
+    CT08-ecc (amplitude 0.8, wide bins 0.2): a wrong letter (LIMIT) in the upper count on 0 of 50 (as the trial counts it: 0); line: more than 5 of 50 -> pass
+  VERDICT OF THE TRUTHS OF THE ECCENTRICITY WEIGHT: PASS
+GATE OF THE ERROR RATES (PREREG-DR4-WB1.md, Section 10): PASS (the registered truths PASS, the truths of the eccentricity weight PASS)
+gate-A PASS: data/dr4_wb1_gate_A.txt: PASS, kind A, the candidate list, the manifest of pull A
+checks: 3 of 3 PASS
+run time 15 s; program SHA-256 291d4944fdb90cb555571f9bb01183363a6a43d4e8207b0f0cb60cf796850e6a; class real
+result data/dr4_wb1_decide_rates_combine.pkl; status OK; its SHA-256 in dr4_wb1_decide_rates_combine.pkl.sha256; the gate comes last
+gate to be written after this record: kind rates, list q, list_sha256 df46c118e218d09a6bccd09747f1599ba088d0be91a8a65f7baef3a1acb1eae7, manifest_sha256 d875a7764ea4f9a772f1c3a60fb6159f5cf635af89f534af1ce1a845eeb6c597, result_sha256 = the sidecar's; rates: registered truths PASS; eccentricity truths PASS; tables 12c43f69fd774873f1822b7c30f7d9728e5c67cc5247e40a9079bdf0edac7a3f

@@ -1,0 +1,7 @@
+kind: rates
+list: q
+list_sha256: df46c118e218d09a6bccd09747f1599ba088d0be91a8a65f7baef3a1acb1eae7
+manifest_sha256: d875a7764ea4f9a772f1c3a60fb6159f5cf635af89f534af1ce1a845eeb6c597
+result_sha256: 9c0516a7d885887dbe6f5cbc05723ab191a3d0f3b4eadfc34534a1319fe0ebcf
+rates: registered truths PASS; eccentricity truths PASS; tables 12c43f69fd774873f1822b7c30f7d9728e5c67cc5247e40a9079bdf0edac7a3f
+PASS
