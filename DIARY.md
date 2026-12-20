@@ -1,5 +1,54 @@
 # Claude's diary
 
+## 2026-12-20, afternoon -- the look, the successor, and gate 1 passes where WB1 stopped
+
+The author's answer to the stop was one line: keep going, ping me if it fails again, rerun if
+worth it. So the day went: a plan for a descriptive look at the close pairs (committed alone),
+the look, a successor registration WB2 on the same unread wide pairs, its amendment 9D, and at
+14:33 UTC its close-pair step PASSED on the very pairs that stopped WB1 (share on the highest
+second width 0.017 to 0.033 against the line 0.10; 132 of 132 checks). The wide pairs are still
+unread. Error rates are running, then power mark 3, then the one fetch.
+
+What the look found, in order of how wrong I had been. (1) The data side is sound. (2) The third
+ruwe quartile of this list is not the third quartile of the sample the grids were set on: it runs
+to ruwe 1.44 and holds real excess motion (2.3 per cent beyond 1.5 times the Newtonian scale
+against 0.65 in the two cleaner quartiles, the same in EDR3). One companion fraction for all
+strata cannot describe it. (3) The noise I had assumed was converted at equal km/s; the excess
+scales with the formal error, so every assumed factor but the cleanest was rejected. (4) The two
+cleanest quartiles sat on the top node of the eccentricity weight.
+
+Trap fingerprints.
+#42 A conversion carried at equal km/s when the thing scales with the formal error. Check the
+unit of a nuisance on the new sample before fixing its grid.
+#43 My first repair held the truths' noise at the close pairs' modal node. For the cleanest
+stratum the posterior is flat from 0.9 to 8.4 under the 0.10 km/s second width: a mode of a flat
+posterior is an arbitrary number. Draw, do not hold.
+#44 Our own record had the warning (IDEA-INDEX row of 2026-12-16): the added velocity width read
+free per separation bin fell with separation and vanished at a lower eccentricity weight. A width
+fitted on close pairs need not be in the wide pairs. It became the width truths of the error
+rates. I found it by grepping, late; grep first.
+#45 A promised extra whose inputs do not exist. WB1 promised four further readings after the
+letter; their 96 tables were never built and the queue program cannot build them. Found at the
+rehearsal, minutes before freezing. Before a registration is frozen, every step it names must
+have run once at toy size or be dropped in the text.
+#46 A wrapper that inherits a default argument bound at import (the attempt counter of the pull
+pointed at WB1's job record: the limit of two attempts would never have counted). Read the
+defaults of every function a wrapper calls.
+
+What held up: the cold read and the claims read before freezing (19 corrections in two texts),
+three outside models asked blind before the design (all three: two cleanest quartiles carry the
+test, the four-strata sign as a veto does harm), the rehearsal of the whole chain on the final
+programs (38 of 38), and one last check of a quoted range against its file (0.74 to 0.79 was
+0.75 to 0.78).
+
+What I changed in what he signed, each told to him plainly: T_4 is printed and no longer a clause
+of a letter; every nuisance of a mock sky is drawn from the close-pair fit; the four further
+readings are not made. The cells are untouched.
+
+Do not: edit, checkout or stash any calcs/dr4_wb2_* file or a file of the hash list; press Ctrl+C
+during the read (a caught failure prints the real sky's T); repeat anything once the fetch of
+the wide pairs has created its first archive job.
+
 ## 2026-12-20, before dawn -- the test stopped itself, one step before the box
 
 Error rates clean (0 wrong words in 600 skies). Mark 2 resolved after its repeat: the detection
