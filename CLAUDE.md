@@ -9,7 +9,7 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-19 23:11 UTC = 00:11 CET)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-20 04:30 UTC = 05:30 CET)
 
 - Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8),
   §9B (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions (a3d2a43, 1a235e7).
@@ -22,17 +22,17 @@ are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
   STAGE 4QL: calibrated read, LIKE NEWTON for the occupation law at 0.9 (p_L below 0.002, p_N 0.19 /
   0.06), simple UNDECIDED at 0.9, LIKE NEWTON at 0.8; NOT BLIND; 0.5 and below not resolved.
   STAGE 4QM: weight BRACKETED AT 0.15 (0.10 lower by 29 / 28, 0.20 by 11 / 10): condition met.**
-- **DR4 (test WB1): SIGNED 12-19 11:25 UTC ("sign, go"). RUNNING.** Amendment DR4.md §9C (00a0e75);
-  registration PREREG-DR4-WB1.md (0e54dee = the commit every list check uses); pull A (no motions) and
-  its gate PASS, 38,727 of 38,772 pairs kept (b1fd5ba); DIRA = data/dr4_wb1_pull_A_20261219T112642Z.
-  **The 36 tables DONE 21:13 UTC (36 of 36). POWER MARK 2 on them: NEAR (the detection letter
-  alone; SUPPORT and LIMIT within reach), no gate yet. Error rates running (30 parts, end about
-  05:00 UTC 12-20). NO listed file and nothing under calcs/ may change (a registered STOP).** Next
-  by the runbook (private/t3_prep/wb1_runbook_1219.md; state private/t3_prep/STATE.md): the repeat
-  of mark 2 + resolve (section 11), pull B1, mark 3, pull B2 (attended), the read ONCE, about
-  09:30-12:30 UTC 12-20. Every gate is PASS or STOP: on a STOP report and wait. Every pull needs
-  WB1_LIST=v4. No motion of a candidate pair read yet; 35 and 8 unmoved.
-- **IDEA-INDEX.md** (725 rows): grep before any new test; one row per verdict (calcs/index_add.py).
+- **DR4 (test WB1, signed 12-19 "sign, go"; §9C 00a0e75, registration 0e54dee): STOPPED 12-20
+  04:27 UTC at the close-pair step. Contributes 0; no letter; 35 and 8 unmoved; THE WIDE PAIRS'
+  MOTIONS ARE UNREAD; the registration is ended; nothing of it is rerun.** Passed before it: pull A
+  (38,727 of 38,772 pairs kept), the 36 tables, the error rates (0 wrong words in 600 mock skies),
+  power mark 2 after its repeat (+6 not within reach; +3 and -3 within reach). The stop: edge rule,
+  0.142 of the close-pair posterior on the highest second width (0.20 km/s, line 0.10) in half B;
+  beside it the noise factor of clean stratum Q3 sits wholly on its top node (16.5): the real
+  close pairs (27,379, read) are noisier than the grid holds, cause unknown. **Waiting for the
+  author:** a look at the close-pair data is a new unregistered look; a new test on the unread
+  wide pairs (11,348) needs its own registration + a dated amendment. State: private/t3_prep/STATE.md.
+- **IDEA-INDEX.md** (726 rows): grep before any new test; one row per verdict (calcs/index_add.py).
 - **THE OBJECT TABLE**: 149 disks + 93 dwarfs halved by SHA-256 of the name; **2 of 6 locked tests
   spent; never rerun object_locked.py except with `check`**.
 

@@ -1,0 +1,160 @@
+list: q
+list_sha256: None
+status: OK
+class: real
+rates-seeds-unique PASS: 12000 seeds of the 1000 rates skies (mock skies, reference cases of the sky's one direction, goodness of fit), every one distinct
+queue-gate PASS: data/dr4_wb1_real.log: after each id's last recover line an end line with exit 0, and no line of failed gates, for 36 of 36 ids
+EDR3 CORRECTED TABLES (BE, weight 0.15; stages 4QK and 4QL): the nodes "as EDR3"
+W0-c20j0bkp15 PASS: data\stage4qk.log: PASS
+I0-c20j0bkp15 PASS: data\stage4qk.log: PASS
+D0-c20j0bkp15 PASS: data\stage4qk.log: PASS
+grid-c20j0bkp15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk101p15 PASS: data\stage4qk.log: PASS
+I0-c20j0bk101p15 PASS: data\stage4qk.log: PASS
+D0-c20j0bk101p15 PASS: data\stage4qk.log: PASS
+grid-c20j0bk101p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk202p15 PASS: data\stage4ql.log: PASS
+I0-c20j0bk202p15 PASS: data\stage4ql.log: PASS
+D0-c20j0bk202p15 PASS: data\stage4ql.log: PASS
+grid-c20j0bk202p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk303p15 PASS: data\stage4ql.log: PASS
+I0-c20j0bk303p15 PASS: data\stage4ql.log: PASS
+D0-c20j0bk303p15 PASS: data\stage4ql.log: PASS
+grid-c20j0bk303p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk404p15 PASS: data\stage4ql.log: PASS
+I0-c20j0bk404p15 PASS: data\stage4ql.log: PASS
+D0-c20j0bk404p15 PASS: data\stage4ql.log: PASS
+grid-c20j0bk404p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk505p15 PASS: data\stage4ql.log: PASS
+I0-c20j0bk505p15 PASS: data\stage4ql.log: PASS
+D0-c20j0bk505p15 PASS: data\stage4ql.log: PASS
+grid-c20j0bk505p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+probs-EDR3 PASS: 6 tables, every row: probabilities finite and not negative, sums per stratum and bin within 1e-9 of 1 (largest |sum - 1| 6.66e-16)
+  amplitude 0: FF 0, KW 2, WS 0.045; Q1 FPM 3 SQ 0, Q2 FPM 1.8 SQ 1, Q3 FPM 1.8 SQ 2, Q4 FPM 6 SQ 3
+  amplitude 1: FF 0, KW 2, WS 0; Q1 FPM 2.1 SQ 0, Q2 FPM 1.2 SQ 1, Q3 FPM 1.2 SQ 2, Q4 FPM 6 SQ 3
+  amplitude 0.8: FF 0, KW 2, WS 0; Q1 FPM 2.4 SQ 0, Q2 FPM 1.2 SQ 1, Q3 FPM 1.5 SQ 2, Q4 FPM 6 SQ 3
+asDR4-rule PASS: unrounded factors of data/dr4_wb1_noise_check.txt [1.2586, 0.8861, 3.2781]; nearest node in logarithm on [np.float64(0.9), np.float64(1.2), np.float64(1.5), np.float64(1.8), np.float64(2.1), np.float64(2.4), np.float64(3.0), np.float64(4.2), np.float64(6.0), np.float64(8.4), np.float64(11.8), np.float64(16.5)]: (1.2, 0.9, 3.0); constants [1.2, 0.9, 3.0]
+wrapper-7ba80de PASS: calcs/dr4_wb1_run.py is the file committed at 7ba80de: git hash-object 48c54083227a2043a67fd7ea68fd5042d36b09a9; 7ba80de 48c54083227a2043a67fd7ea68fd5042d36b09a9
+fc-order PASS: companion nodes in the order of calcs/dr4_wb1_run.py (0.0, 0.1, 0.2, 0.35, 0.5, 0.7, 0.05, 0.15, 0.25, 0.3, 0.4, 0.45); here [0.0, 0.1, 0.2, 0.35, 0.5, 0.7, 0.05, 0.15, 0.25, 0.3, 0.4, 0.45]
+COMPANION SECTOR of the read: (0.1, 0) 0.0556, (0.1, 0.1) 0.0556, (0.1, 0.2) 0.0556, (0.2, 0.1) 0.0556, (0.2, 0.2) 0.0556, (0.2, 0.3) 0.0556, (0.35, 0.35) 0.0556, (0.35, 0.25) 0.0556, (0.35, 0.45) 0.0556, (0.15, 0.05) 0.0556, (0.15, 0.15) 0.0556, (0.15, 0.25) 0.0556, (0.25, 0.35) 0.0556, (0.25, 0.15) 0.0556, (0.25, 0.25) 0.0556, (0.3, 0.2) 0.0556, (0.3, 0.3) 0.0556, (0.3, 0.4) 0.0556
+TRUTHS: centre; f_c 0.1 f_w 0 w 0.1; f_c 0.1 f_w 0 w 0.2; f_c 0.1 f_w 0.2 w 0.1; f_c 0.1 f_w 0.2 w 0.2; f_c 0.35 f_w 0.25 w 0.1; f_c 0.35 f_w 0.25 w 0.2; f_c 0.35 f_w 0.45 w 0.1; f_c 0.35 f_w 0.45 w 0.2
+  setting as DR4, amplitude 0: FF 0, KW 2, WS 0.045; Q1 FPM 1.2 SQ 0, Q2 FPM 0.9 SQ 1, Q3 FPM 3 SQ 2, Q4 FPM 6 SQ 3
+  setting as DR4, amplitude 1: FF 0, KW 2, WS 0.045; Q1 FPM 1.2 SQ 0, Q2 FPM 0.9 SQ 1, Q3 FPM 3 SQ 2, Q4 FPM 6 SQ 3
+  setting as DR4, amplitude 0.8: FF 0, KW 2, WS 0.045; Q1 FPM 1.2 SQ 0, Q2 FPM 0.9 SQ 1, Q3 FPM 3 SQ 2, Q4 FPM 6 SQ 3
+
+COMPANION BOX in use: f_c 0.1, 0.2, 0.35, 0.15, 0.25, 0.3; 18 pairs (f_c, f_w), flat prior
+TRUTHS: delta 0; delta -0.1; delta +0.1
+grid-wb1q674w10rnp31 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5], spreads [0.0, 0.1, 0.2, 0.3], companion motion scale 6 nodes, values not stored in the table (the builder queue declares [0.25, 0.35, 0.5, 0.7, 1.0, 1.4] for this tag), (eta, wr) (1.05, 0.1), axis lengths (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5], [0.0, 0.1, 0.2, 0.3], [0.25, 0.35, 0.5, 0.7, 1.0, 1.4], (1.05, 0.1), (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6)
+probs-wb1q674w10rnp31 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1q674w10rnp202 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5], spreads [0.0, 0.1, 0.2, 0.3], companion motion scale 6 nodes, values not stored in the table (the builder queue declares [0.25, 0.35, 0.5, 0.7, 1.0, 1.4] for this tag), (eta, wr) (1.05, 0.1), axis lengths (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5], [0.0, 0.1, 0.2, 0.3], [0.25, 0.35, 0.5, 0.7, 1.0, 1.4], (1.05, 0.1), (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6)
+probs-wb1q674w10rnp202 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1q674w10rnp404 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5], spreads [0.0, 0.1, 0.2, 0.3], companion motion scale 6 nodes, values not stored in the table (the builder queue declares [0.25, 0.35, 0.5, 0.7, 1.0, 1.4] for this tag), (eta, wr) (1.05, 0.1), axis lengths (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5], [0.0, 0.1, 0.2, 0.3], [0.25, 0.35, 0.5, 0.7, 1.0, 1.4], (1.05, 0.1), (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6)
+probs-wb1q674w10rnp404 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1q674w10rnp101 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5], spreads [0.0, 0.1, 0.2, 0.3], companion motion scale 6 nodes, values not stored in the table (the builder queue declares [0.25, 0.35, 0.5, 0.7, 1.0, 1.4] for this tag), (eta, wr) (1.05, 0.1), axis lengths (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5], [0.0, 0.1, 0.2, 0.3], [0.25, 0.35, 0.5, 0.7, 1.0, 1.4], (1.05, 0.1), (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6)
+probs-wb1q674w10rnp101 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1q674w10rnp303 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5], spreads [0.0, 0.1, 0.2, 0.3], companion motion scale 6 nodes, values not stored in the table (the builder queue declares [0.25, 0.35, 0.5, 0.7, 1.0, 1.4] for this tag), (eta, wr) (1.05, 0.1), axis lengths (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5], [0.0, 0.1, 0.2, 0.3], [0.25, 0.35, 0.5, 0.7, 1.0, 1.4], (1.05, 0.1), (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6)
+probs-wb1q674w10rnp303 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1q674w10rnp505 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5], spreads [0.0, 0.1, 0.2, 0.3], companion motion scale 6 nodes, values not stored in the table (the builder queue declares [0.25, 0.35, 0.5, 0.7, 1.0, 1.4] for this tag), (eta, wr) (1.05, 0.1), axis lengths (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5], [0.0, 0.1, 0.2, 0.3], [0.25, 0.35, 0.5, 0.7, 1.0, 1.4], (1.05, 0.1), (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6)
+probs-wb1q674w10rnp505 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1q674w15rnp31 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5], spreads [0.0, 0.1, 0.2, 0.3], companion motion scale 6 nodes, values not stored in the table (the builder queue declares [0.25, 0.35, 0.5, 0.7, 1.0, 1.4] for this tag), (eta, wr) (1.05, 0.15), axis lengths (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5], [0.0, 0.1, 0.2, 0.3], [0.25, 0.35, 0.5, 0.7, 1.0, 1.4], (1.05, 0.15), (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6)
+probs-wb1q674w15rnp31 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1q674w15rnp202 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5], spreads [0.0, 0.1, 0.2, 0.3], companion motion scale 6 nodes, values not stored in the table (the builder queue declares [0.25, 0.35, 0.5, 0.7, 1.0, 1.4] for this tag), (eta, wr) (1.05, 0.15), axis lengths (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5], [0.0, 0.1, 0.2, 0.3], [0.25, 0.35, 0.5, 0.7, 1.0, 1.4], (1.05, 0.15), (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6)
+probs-wb1q674w15rnp202 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1q674w15rnp404 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5], spreads [0.0, 0.1, 0.2, 0.3], companion motion scale 6 nodes, values not stored in the table (the builder queue declares [0.25, 0.35, 0.5, 0.7, 1.0, 1.4] for this tag), (eta, wr) (1.05, 0.15), axis lengths (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5], [0.0, 0.1, 0.2, 0.3], [0.25, 0.35, 0.5, 0.7, 1.0, 1.4], (1.05, 0.15), (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6)
+probs-wb1q674w15rnp404 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1q674w15rnp101 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5], spreads [0.0, 0.1, 0.2, 0.3], companion motion scale 6 nodes, values not stored in the table (the builder queue declares [0.25, 0.35, 0.5, 0.7, 1.0, 1.4] for this tag), (eta, wr) (1.05, 0.15), axis lengths (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5], [0.0, 0.1, 0.2, 0.3], [0.25, 0.35, 0.5, 0.7, 1.0, 1.4], (1.05, 0.15), (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6)
+probs-wb1q674w15rnp101 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1q674w15rnp303 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5], spreads [0.0, 0.1, 0.2, 0.3], companion motion scale 6 nodes, values not stored in the table (the builder queue declares [0.25, 0.35, 0.5, 0.7, 1.0, 1.4] for this tag), (eta, wr) (1.05, 0.15), axis lengths (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5], [0.0, 0.1, 0.2, 0.3], [0.25, 0.35, 0.5, 0.7, 1.0, 1.4], (1.05, 0.15), (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6)
+probs-wb1q674w15rnp303 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1q674w15rnp505 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5], spreads [0.0, 0.1, 0.2, 0.3], companion motion scale 6 nodes, values not stored in the table (the builder queue declares [0.25, 0.35, 0.5, 0.7, 1.0, 1.4] for this tag), (eta, wr) (1.05, 0.15), axis lengths (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5], [0.0, 0.1, 0.2, 0.3], [0.25, 0.35, 0.5, 0.7, 1.0, 1.4], (1.05, 0.15), (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6)
+probs-wb1q674w15rnp505 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1q674w20rnp31 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5], spreads [0.0, 0.1, 0.2, 0.3], companion motion scale 6 nodes, values not stored in the table (the builder queue declares [0.25, 0.35, 0.5, 0.7, 1.0, 1.4] for this tag), (eta, wr) (1.05, 0.2), axis lengths (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5], [0.0, 0.1, 0.2, 0.3], [0.25, 0.35, 0.5, 0.7, 1.0, 1.4], (1.05, 0.2), (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6)
+probs-wb1q674w20rnp31 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1q674w20rnp202 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5], spreads [0.0, 0.1, 0.2, 0.3], companion motion scale 6 nodes, values not stored in the table (the builder queue declares [0.25, 0.35, 0.5, 0.7, 1.0, 1.4] for this tag), (eta, wr) (1.05, 0.2), axis lengths (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5], [0.0, 0.1, 0.2, 0.3], [0.25, 0.35, 0.5, 0.7, 1.0, 1.4], (1.05, 0.2), (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6)
+probs-wb1q674w20rnp202 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1q674w20rnp404 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5], spreads [0.0, 0.1, 0.2, 0.3], companion motion scale 6 nodes, values not stored in the table (the builder queue declares [0.25, 0.35, 0.5, 0.7, 1.0, 1.4] for this tag), (eta, wr) (1.05, 0.2), axis lengths (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5], [0.0, 0.1, 0.2, 0.3], [0.25, 0.35, 0.5, 0.7, 1.0, 1.4], (1.05, 0.2), (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6)
+probs-wb1q674w20rnp404 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1q674w20rnp101 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5], spreads [0.0, 0.1, 0.2, 0.3], companion motion scale 6 nodes, values not stored in the table (the builder queue declares [0.25, 0.35, 0.5, 0.7, 1.0, 1.4] for this tag), (eta, wr) (1.05, 0.2), axis lengths (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5], [0.0, 0.1, 0.2, 0.3], [0.25, 0.35, 0.5, 0.7, 1.0, 1.4], (1.05, 0.2), (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6)
+probs-wb1q674w20rnp101 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1q674w20rnp303 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5], spreads [0.0, 0.1, 0.2, 0.3], companion motion scale 6 nodes, values not stored in the table (the builder queue declares [0.25, 0.35, 0.5, 0.7, 1.0, 1.4] for this tag), (eta, wr) (1.05, 0.2), axis lengths (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5], [0.0, 0.1, 0.2, 0.3], [0.25, 0.35, 0.5, 0.7, 1.0, 1.4], (1.05, 0.2), (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6)
+probs-wb1q674w20rnp303 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb1q674w20rnp505 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5], spreads [0.0, 0.1, 0.2, 0.3], companion motion scale 6 nodes, values not stored in the table (the builder queue declares [0.25, 0.35, 0.5, 0.7, 1.0, 1.4] for this tag), (eta, wr) (1.05, 0.2), axis lengths (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5], [0.0, 0.1, 0.2, 0.3], [0.25, 0.35, 0.5, 0.7, 1.0, 1.4], (1.05, 0.2), (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6)
+probs-wb1q674w20rnp505 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+rates CT08-ecc: the mock real skies drawn with the noise setting "as DR4" (Q1 1.2, Q2 0.9, Q3 3, Q4 6, second width 0.045); the reference skies "as DR4" (Section 6)
+rates-ecc-draw-CT08-ecc-25 PASS: the two pieces hold the counts of the tables
+  unit H0 674 r n B->A: 1800 reference skies in 125 s
+  rates CT08-ecc sky 25 (offset +0.00, B->A): T +21.44; LIKE THE LAW; with the wider box LIKE THE LAW; DETECTION False, SUPPORT True, LIMIT False
+rates-ecc-draw-CT08-ecc-26 PASS: the two pieces hold the counts of the tables
+  unit H0 674 r n A->B: 1800 reference skies in 127 s
+  rates CT08-ecc sky 26 (offset +0.00, A->B): T +27.58; LIKE THE LAW; with the wider box LIKE THE LAW; DETECTION False, SUPPORT False, LIMIT False
+rates-ecc-draw-CT08-ecc-27 PASS: the two pieces hold the counts of the tables
+  unit H0 674 r n B->A: 1800 reference skies in 147 s
+  rates CT08-ecc sky 27 (offset +0.00, B->A): T +30.12; LIKE THE LAW; with the wider box LIKE THE LAW; DETECTION True, SUPPORT True, LIMIT False
+rates-ecc-draw-CT08-ecc-28 PASS: the two pieces hold the counts of the tables
+  unit H0 674 r n A->B: 1800 reference skies in 128 s
+  rates CT08-ecc sky 28 (offset +0.00, A->B): T +21.02; LIKE THE LAW; with the wider box LIKE THE LAW; DETECTION False, SUPPORT True, LIMIT False
+rates-ecc-draw-CT08-ecc-29 PASS: the two pieces hold the counts of the tables
+  unit H0 674 r n B->A: 1800 reference skies in 121 s
+  rates CT08-ecc sky 29 (offset +0.00, B->A): T +32.81; LIKE THE LAW; with the wider box LIKE THE LAW; DETECTION True, SUPPORT True, LIMIT False
+rates-ecc-draw-CT08-ecc-30 PASS: the two pieces hold the counts of the tables
+  unit H0 674 r n A->B: 1800 reference skies in 121 s
+  rates CT08-ecc sky 30 (offset +0.00, A->B): T +40.16; LIKE THE LAW; with the wider box LIKE THE LAW; DETECTION True, SUPPORT True, LIMIT False
+rates-ecc-draw-CT08-ecc-31 PASS: the two pieces hold the counts of the tables
+  unit H0 674 r n B->A: 1800 reference skies in 142 s
+  rates CT08-ecc sky 31 (offset +0.00, B->A): T +44.98; LIKE THE LAW; with the wider box LIKE THE LAW; DETECTION True, SUPPORT True, LIMIT False
+rates-ecc-draw-CT08-ecc-32 PASS: the two pieces hold the counts of the tables
+  unit H0 674 r n A->B: 1800 reference skies in 122 s
+  rates CT08-ecc sky 32 (offset +0.00, A->B): T +25.34; LIKE THE LAW; with the wider box LIKE THE LAW; DETECTION True, SUPPORT True, LIMIT False
+rates-ecc-draw-CT08-ecc-33 PASS: the two pieces hold the counts of the tables
+  unit H0 674 r n B->A: 1800 reference skies in 142 s
+  rates CT08-ecc sky 33 (offset +0.00, B->A): T +30.24; LIKE THE LAW; with the wider box LIKE THE LAW; DETECTION True, SUPPORT True, LIMIT False
+rates-ecc-draw-CT08-ecc-34 PASS: the two pieces hold the counts of the tables
+  unit H0 674 r n A->B: 1800 reference skies in 142 s
+  rates CT08-ecc sky 34 (offset +0.00, A->B): T +47.68; LIKE THE LAW; with the wider box LIKE THE LAW; DETECTION True, SUPPORT True, LIMIT False
+rates-ecc-draw-CT08-ecc-35 PASS: the two pieces hold the counts of the tables
+  unit H0 674 r n B->A: 1800 reference skies in 122 s
+  rates CT08-ecc sky 35 (offset +0.00, B->A): T +34.12; LIKE THE LAW; with the wider box LIKE THE LAW; DETECTION True, SUPPORT True, LIMIT False
+rates-ecc-draw-CT08-ecc-36 PASS: the two pieces hold the counts of the tables
+  unit H0 674 r n A->B: 1800 reference skies in 121 s
+  rates CT08-ecc sky 36 (offset +0.00, A->B): T +38.42; LIKE THE LAW; with the wider box LIKE THE LAW; DETECTION True, SUPPORT True, LIMIT False
+rates-ecc-draw-CT08-ecc-37 PASS: the two pieces hold the counts of the tables
+  unit H0 674 r n B->A: 1800 reference skies in 128 s
+  rates CT08-ecc sky 37 (offset +0.00, B->A): T +44.01; LIKE THE LAW; with the wider box LIKE THE LAW; DETECTION True, SUPPORT True, LIMIT False
+rates-ecc-draw-CT08-ecc-38 PASS: the two pieces hold the counts of the tables
+  unit H0 674 r n A->B: 1800 reference skies in 128 s
+  rates CT08-ecc sky 38 (offset +0.00, A->B): T +39.79; LIKE THE LAW; with the wider box LIKE THE LAW; DETECTION True, SUPPORT True, LIMIT False
+rates-ecc-draw-CT08-ecc-39 PASS: the two pieces hold the counts of the tables
+  unit H0 674 r n B->A: 1800 reference skies in 122 s
+  rates CT08-ecc sky 39 (offset +0.00, B->A): T +45.42; LIKE THE LAW; with the wider box LIKE THE LAW; DETECTION True, SUPPORT True, LIMIT False
+rates-ecc-draw-CT08-ecc-40 PASS: the two pieces hold the counts of the tables
+  unit H0 674 r n A->B: 1800 reference skies in 121 s
+  rates CT08-ecc sky 40 (offset +0.00, A->B): T +30.07; LIKE THE LAW; with the wider box LIKE THE LAW; DETECTION True, SUPPORT True, LIMIT False
+rates-ecc-draw-CT08-ecc-41 PASS: the two pieces hold the counts of the tables
+  unit H0 674 r n B->A: 1800 reference skies in 123 s
+  rates CT08-ecc sky 41 (offset +0.00, B->A): T +36.65; LIKE THE LAW; with the wider box LIKE THE LAW; DETECTION True, SUPPORT True, LIMIT False
+rates-ecc-draw-CT08-ecc-42 PASS: the two pieces hold the counts of the tables
+  unit H0 674 r n A->B: 1800 reference skies in 121 s
+  rates CT08-ecc sky 42 (offset +0.00, A->B): T +41.55; LIKE THE LAW; with the wider box LIKE THE LAW; DETECTION True, SUPPORT True, LIMIT False
+rates-ecc-draw-CT08-ecc-43 PASS: the two pieces hold the counts of the tables
+  unit H0 674 r n B->A: 1800 reference skies in 121 s
+  rates CT08-ecc sky 43 (offset +0.00, B->A): T +28.09; LIKE THE LAW; with the wider box LIKE THE LAW; DETECTION True, SUPPORT True, LIMIT False
+rates-ecc-draw-CT08-ecc-44 PASS: the two pieces hold the counts of the tables
+  unit H0 674 r n A->B: 1800 reference skies in 141 s
+  rates CT08-ecc sky 44 (offset +0.00, A->B): T +30.17; LIKE THE LAW; with the wider box LIKE THE LAW; DETECTION True, SUPPORT True, LIMIT False
+rates-ecc-draw-CT08-ecc-45 PASS: the two pieces hold the counts of the tables
+  unit H0 674 r n B->A: 1800 reference skies in 124 s
+  rates CT08-ecc sky 45 (offset +0.00, B->A): T +31.73; LIKE THE LAW; with the wider box LIKE THE LAW; DETECTION True, SUPPORT True, LIMIT False
+rates-ecc-draw-CT08-ecc-46 PASS: the two pieces hold the counts of the tables
+  unit H0 674 r n A->B: 1800 reference skies in 121 s
+  rates CT08-ecc sky 46 (offset +0.00, A->B): T +34.24; LIKE THE LAW; with the wider box LIKE THE LAW; DETECTION True, SUPPORT True, LIMIT False
+rates-ecc-draw-CT08-ecc-47 PASS: the two pieces hold the counts of the tables
+  unit H0 674 r n B->A: 1800 reference skies in 142 s
+  rates CT08-ecc sky 47 (offset +0.00, B->A): T +39.95; LIKE THE LAW; with the wider box LIKE THE LAW; DETECTION True, SUPPORT True, LIMIT False
+rates-ecc-draw-CT08-ecc-48 PASS: the two pieces hold the counts of the tables
+  unit H0 674 r n A->B: 1800 reference skies in 121 s
+  rates CT08-ecc sky 48 (offset +0.00, A->B): T +40.96; LIKE THE LAW; with the wider box LIKE THE LAW; DETECTION True, SUPPORT True, LIMIT False
+rates-ecc-draw-CT08-ecc-49 PASS: the two pieces hold the counts of the tables
+  unit H0 674 r n B->A: 1800 reference skies in 125 s
+  rates CT08-ecc sky 49 (offset +0.00, B->A): T +37.09; LIKE THE LAW; with the wider box LIKE THE LAW; DETECTION False, SUPPORT False, LIMIT False
+checks: 91 of 91 PASS
+run time 3966 s; program SHA-256 291d4944fdb90cb555571f9bb01183363a6a43d4e8207b0f0cb60cf796850e6a; class real

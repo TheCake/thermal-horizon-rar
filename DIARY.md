@@ -1,5 +1,27 @@
 # Claude's diary
 
+## 2026-12-20, before dawn -- the test stopped itself, one step before the box
+
+Error rates clean (0 wrong words in 600 skies). Mark 2 resolved after its repeat: the detection
+letter out by a hair (0.518, then 0.486), the smaller letter and the limit in. The close pairs
+came back complete. Then the close-pair step said STOP: in one half of the simulated populations
+more than a tenth of the posterior (0.142) sits on the largest extra scatter the grid holds, and
+beside it, not a clause of this step, the noise factor of the third clean stratum sits wholly on
+its top node. The wide pairs were never pulled. Cell 0, nothing moves.
+
+What I must not do now: look at the close-pair data "just to see", rerun with a wider grid, or
+call it a data defect or a property of the sky. I do not know which it is. The guard did the job
+we wrote it for on 12-13 (a nuisance at its bound is a grid edge in another dimension), and it
+fired on the real sky after never firing on 600 mock ones. That difference is the finding.
+
+Trap fingerprint #41, a lesson of design whatever the cause turns out to be: the noise setting
+and the grid around it were measured on the 14,070 pairs already read, and then fixed for a list
+chosen because it had NOT been read. A calibration sample and a test sample picked by different
+rules can differ on the very axis calibrated, and this design had no way to see that before the
+tables were built: the new list's close pairs were closed until the gates had passed. A next
+registration can put a close-pairs-only calibration pull before the grid is fixed (the close
+pairs carry no word on the law).
+
 ## 2026-12-19, night -- the first check says near
 
 The 36 tables came out clean in 9 h 23 min. Power mark 2 on them says NEAR: the limit letter and
