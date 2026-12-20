@@ -1,0 +1,18 @@
+{
+  "_about": "WB2 configuration (PREREG-DR4-WB2.md, section 3, items 1, 3 and 4, and section 4; items 5 to 7: nothing held, the error-rate truths drawn from the result of the close-pair step; t4_clause true = the sign of T_4 a clause of every letter as in WB1, false = T_4 printed only), read by calcs/dr4_wb2_decide.py and calcs/dr4_wb2_test4.py at start; its SHA-256 is printed in every output. A value NOT FIXED refuses every step but `setting`. Strata are numbered from 0 (Q1 = 0).",
+  "clean": [
+    0,
+    1
+  ],
+  "weights": [
+    0.1,
+    0.15,
+    0.2,
+    0.25
+  ],
+  "box": [
+    0.0,
+    0.35
+  ],
+  "t4_clause": false
+}

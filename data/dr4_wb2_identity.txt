@@ -1,0 +1,14 @@
+WB2 IDENTITY CHECKS (calcs/dr4_wb2_checks.py identity): calcs/dr4_wb2_decide.py with WB2_AS_WB1=1 against WB1.
+  calcs/dr4_wb1_decide.py SHA-256 291d4944fdb90cb555571f9bb01183363a6a43d4e8207b0f0cb60cf796850e6a
+  calcs/dr4_wb2_decide.py SHA-256 4965a0bc0b756877f3a563d91e72f0042e92e4eda2b979f2faf4115cb0f02df6
+  calcs/dr4_wb2_cfg.json SHA-256 7880316d3e3bd69254c535ddff3e5b47f8cb6f3eece41bc1a94007a27550f354
+  inputs: data/dr4_wb1_decide_b1_all.txt 83f71c6229d67acfe1a663f6dde2012718420dd2293889496fb56eae33268e76; data/dr4_wb2id_decide_b1_all.txt 978ed04dfce5b4c4093a5de6095973e47600ebb2f39e83f164244dd8b885f208
+  WB1 L145, left out of I1-edge-lines (it differs by construction): run time 179 s; program SHA-256 291d4944fdb90cb555571f9bb011...
+I1-edge-lines PASS: WB1 L120-144 (25 lines: the counts check, the edge rule, its clauses, the growth, the verdict B1: STOP, the audit, the check count) found as one identical block in the identity record at L121
+I1-whole-record PASS: every other line of the two records (145 / 145 lines, without the clock, the run time with the program hash, the result name and the configuration line) identical
+I1-result PASS: the two b1 results: verdict STOP / STOP; box, growth, stops, close-bin hash, tables hash and mark-2 input equal
+I2-gatefull-count PASS: WB1 ['checks: 139 of 139 PASS']; identity mode ['checks: 139 of 139 PASS']
+I2-gatefull-lines PASS: 41 result lines of WB1's record, 41 of the identity record: identical
+  I2-gate4ql: data/dr4_wb2id_decide_trial_gate4ql.txt absent (not run)
+I3-rates-sky PASS: error-rate truth N sky 0 (seed 60261223): T [-59.328574214479886] / [-59.328574214479886] (equal as floats: True); word LIKE NEWTON / LIKE NEWTON; wider box LIKE NEWTON / LIKE NEWTON; goodness of fit {0.0: 0.28, 1.0: 0.276} / {0.0: 0.28, 1.0: 0.276}; letters D/S/L False/False/True / False/False/True; tables hash equal True
+checks: 6 of 6 PASS

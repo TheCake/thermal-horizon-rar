@@ -1,0 +1,84 @@
+WB2 tables: identity of the new queue against WB1 set q (calcs/dr4_wb2_tables_dry.sh)
+old dry exit 0
+new dry exit 0
+plan w20 exit 0
+plan w25 exit 0
+plan w30 exit 0
+new list exit 0
+
+I1 grids: PASS - WB1 {'FPMX': '4.2,6.0,8.4,11.8,16.5', 'FPMLOW': '0.9', 'WSX': '', 'WTS': "'10_15_20'", 'KW': '0.25,0.35,0.5,0.7,1.0,1.4'}; WB2 {'FPMX': '4.2,6.0,8.4,11.8,16.5', 'FPMLOW': '0.9', 'WSX': '', 'WTS': "'25_30'", 'KW': '0.25,0.35,0.5,0.7,1.0,1.4'}; differing fields ['WTS']
+
+I2 H674 P31 w20: PASS - 22 fields equal in WB2 dry, WB1 dry, WB1 log (found), WB1 real_env, WB2 wb2_env
+    T3MODE       WB1-dry=two                                      WB1-log=two                                      WB2-dry=two
+    T3_CELLS     WB1-dry=31:BE                                    WB1-log=31:BE                                    WB2-dry=31:BE
+    T3_DT        WB1-dry=1.43                                     WB1-log=1.43                                     WB2-dry=1.43
+    T3_ETAWR     WB1-dry=1.05,0.20                                WB1-log=1.05,0.20                                WB2-dry=1.05,0.20
+    T3_FPMSEL    WB1-dry=3.0                                      WB1-log=3.0                                      WB2-dry=3.0
+    T3_PHASE     WB1-dry=1                                        WB1-log=1                                        WB2-dry=1
+    T3_RHO       WB1-dry=nested                                   WB1-log=nested                                   WB2-dry=nested
+    T3_SIGO      WB1-dry=table                                    WB1-log=table                                    WB2-dry=table
+    T3_TOBS      WB1-dry=5.28                                     WB1-log=5.28                                     WB2-dry=5.28
+    WB1R_ADIR    WB1-dry=data/dr4_wb1_pull_A_20261219T112642Z     WB1-log=data/dr4_wb1_pull_A_20261219T112642Z     WB2-dry=data/dr4_wb1_pull_A_20261219T112642Z
+    WB1R_ERR     WB1-dry=real                                     WB1-log=real                                     WB2-dry=real
+    WB1R_KEEP    WB1-dry=pull                                     WB1-log=pull                                     WB2-dry=pull
+    WB1R_QUAL    WB1-dry=dr4                                      WB1-log=dr4                                      WB2-dry=dr4
+    WB1_DEPTH    WB1-dry=dev                                      WB1-log=dev                                      WB2-dry=dev
+    WB1_FCOMP    WB1-dry=fine                                     WB1-log=fine                                     WB2-dry=fine
+    WB1_FPMLOW   WB1-dry=0.9                                      WB1-log=0.9                                      WB2-dry=0.9
+    WB1_FPMX     WB1-dry=4.2,6.0,8.4,11.8,16.5                    WB1-log=4.2,6.0,8.4,11.8,16.5                    WB2-dry=4.2,6.0,8.4,11.8,16.5
+    WB1_LIST     WB1-dry=v4                                       WB1-log=v4                                       WB2-dry=v4
+    WB1_NODES    WB1-dry=0,0.8,1                                  WB1-log=0,0.8,1                                  WB2-dry=0,0.8,1
+    WB1_SAMPLE   WB1-dry=cand                                     WB1-log=cand                                     WB2-dry=cand
+    WB1_STANDIN  WB1-dry=a                                        WB1-log=a                                        WB2-dry=a
+    WB1_TABLE    WB1-dry=data/efe_boost_be_h674.npy               WB1-log=data/efe_boost_be_h674.npy               WB2-dry=data/efe_boost_be_h674.npy
+I2 H674 P101 w20: PASS - 22 fields equal in WB2 dry, WB1 dry, WB1 log (found), WB1 real_env, WB2 wb2_env
+I2 H674 P202 w20: PASS - 23 fields equal in WB2 dry, WB1 dry, WB1 log (found), WB1 real_env, WB2 wb2_env
+I2 H674 P303 w20: PASS - 23 fields equal in WB2 dry, WB1 dry, WB1 log (found), WB1 real_env, WB2 wb2_env
+I2 H674 P404 w20: PASS - 23 fields equal in WB2 dry, WB1 dry, WB1 log (found), WB1 real_env, WB2 wb2_env
+I2 H674 P505 w20: PASS - 23 fields equal in WB2 dry, WB1 dry, WB1 log (found), WB1 real_env, WB2 wb2_env
+I2 H730 P31 w20: PASS - 22 fields equal in WB2 dry, WB1 dry, WB1 log (found), WB1 real_env, WB2 wb2_env
+I2 H730 P101 w20: PASS - 22 fields equal in WB2 dry, WB1 dry, WB1 log (found), WB1 real_env, WB2 wb2_env
+I2 H730 P202 w20: PASS - 23 fields equal in WB2 dry, WB1 dry, WB1 log (found), WB1 real_env, WB2 wb2_env
+I2 H730 P303 w20: PASS - 23 fields equal in WB2 dry, WB1 dry, WB1 log (found), WB1 real_env, WB2 wb2_env
+I2 H730 P404 w20: PASS - 23 fields equal in WB2 dry, WB1 dry, WB1 log (found), WB1 real_env, WB2 wb2_env
+I2 H730 P505 w20: PASS - 23 fields equal in WB2 dry, WB1 dry, WB1 log (found), WB1 real_env, WB2 wb2_env
+
+I3 H674 P31 w25: PASS - differs from WB1 q674w20rnp31 in ['T3_ETAWR']: 1.05,0.20 -> 1.05,0.25; T3_CELLS=31:BE, T3_SEEDX=None
+I3 H674 P101 w25: PASS - differs from WB1 q674w20rnp101 in ['T3_ETAWR']: 1.05,0.20 -> 1.05,0.25; T3_CELLS=101:BE, T3_SEEDX=None
+I3 H674 P202 w25: PASS - differs from WB1 q674w20rnp202 in ['T3_ETAWR']: 1.05,0.20 -> 1.05,0.25; T3_CELLS=202:BE, T3_SEEDX=202
+I3 H674 P303 w25: PASS - differs from WB1 q674w20rnp303 in ['T3_ETAWR']: 1.05,0.20 -> 1.05,0.25; T3_CELLS=303:BE, T3_SEEDX=303
+I3 H674 P404 w25: PASS - differs from WB1 q674w20rnp404 in ['T3_ETAWR']: 1.05,0.20 -> 1.05,0.25; T3_CELLS=404:BE, T3_SEEDX=404
+I3 H674 P505 w25: PASS - differs from WB1 q674w20rnp505 in ['T3_ETAWR']: 1.05,0.20 -> 1.05,0.25; T3_CELLS=505:BE, T3_SEEDX=505
+I3 H730 P31 w25: PASS - differs from WB1 q730w20rnp31 in ['T3_ETAWR']: 1.05,0.20 -> 1.05,0.25; T3_CELLS=31:BE, T3_SEEDX=None
+I3 H730 P101 w25: PASS - differs from WB1 q730w20rnp101 in ['T3_ETAWR']: 1.05,0.20 -> 1.05,0.25; T3_CELLS=101:BE, T3_SEEDX=None
+I3 H730 P202 w25: PASS - differs from WB1 q730w20rnp202 in ['T3_ETAWR']: 1.05,0.20 -> 1.05,0.25; T3_CELLS=202:BE, T3_SEEDX=202
+I3 H730 P303 w25: PASS - differs from WB1 q730w20rnp303 in ['T3_ETAWR']: 1.05,0.20 -> 1.05,0.25; T3_CELLS=303:BE, T3_SEEDX=303
+I3 H730 P404 w25: PASS - differs from WB1 q730w20rnp404 in ['T3_ETAWR']: 1.05,0.20 -> 1.05,0.25; T3_CELLS=404:BE, T3_SEEDX=404
+I3 H730 P505 w25: PASS - differs from WB1 q730w20rnp505 in ['T3_ETAWR']: 1.05,0.20 -> 1.05,0.25; T3_CELLS=505:BE, T3_SEEDX=505
+I3 H674 P31 w30: PASS - differs from WB1 q674w20rnp31 in ['T3_ETAWR']: 1.05,0.20 -> 1.05,0.30; T3_CELLS=31:BE, T3_SEEDX=None
+I3 H674 P101 w30: PASS - differs from WB1 q674w20rnp101 in ['T3_ETAWR']: 1.05,0.20 -> 1.05,0.30; T3_CELLS=101:BE, T3_SEEDX=None
+I3 H674 P202 w30: PASS - differs from WB1 q674w20rnp202 in ['T3_ETAWR']: 1.05,0.20 -> 1.05,0.30; T3_CELLS=202:BE, T3_SEEDX=202
+I3 H674 P303 w30: PASS - differs from WB1 q674w20rnp303 in ['T3_ETAWR']: 1.05,0.20 -> 1.05,0.30; T3_CELLS=303:BE, T3_SEEDX=303
+I3 H674 P404 w30: PASS - differs from WB1 q674w20rnp404 in ['T3_ETAWR']: 1.05,0.20 -> 1.05,0.30; T3_CELLS=404:BE, T3_SEEDX=404
+I3 H674 P505 w30: PASS - differs from WB1 q674w20rnp505 in ['T3_ETAWR']: 1.05,0.20 -> 1.05,0.30; T3_CELLS=505:BE, T3_SEEDX=505
+I3 H730 P31 w30: PASS - differs from WB1 q730w20rnp31 in ['T3_ETAWR']: 1.05,0.20 -> 1.05,0.30; T3_CELLS=31:BE, T3_SEEDX=None
+I3 H730 P101 w30: PASS - differs from WB1 q730w20rnp101 in ['T3_ETAWR']: 1.05,0.20 -> 1.05,0.30; T3_CELLS=101:BE, T3_SEEDX=None
+I3 H730 P202 w30: PASS - differs from WB1 q730w20rnp202 in ['T3_ETAWR']: 1.05,0.20 -> 1.05,0.30; T3_CELLS=202:BE, T3_SEEDX=202
+I3 H730 P303 w30: PASS - differs from WB1 q730w20rnp303 in ['T3_ETAWR']: 1.05,0.20 -> 1.05,0.30; T3_CELLS=303:BE, T3_SEEDX=303
+I3 H730 P404 w30: PASS - differs from WB1 q730w20rnp404 in ['T3_ETAWR']: 1.05,0.20 -> 1.05,0.30; T3_CELLS=404:BE, T3_SEEDX=404
+I3 H730 P505 w30: PASS - differs from WB1 q730w20rnp505 in ['T3_ETAWR']: 1.05,0.20 -> 1.05,0.30; T3_CELLS=505:BE, T3_SEEDX=505
+
+I4 source plan20: PASS - WB1 wrapper build for wb1q674w20rnp31 1104d7f04e21626450a8fd71226287e62dd74eb7910afc215176ef068c4ea8e5; WB2 plan20 1104d7f04e21626450a8fd71226287e62dd74eb7910afc215176ef068c4ea8e5
+I4 source plan25: PASS - WB1 wrapper build for wb1q674w20rnp31 1104d7f04e21626450a8fd71226287e62dd74eb7910afc215176ef068c4ea8e5; WB2 plan25 1104d7f04e21626450a8fd71226287e62dd74eb7910afc215176ef068c4ea8e5
+I4 source plan30: PASS - WB1 wrapper build for wb1q730w20rnp505 6bc2b21bb986517fa6a7750660536316deb56fcf49e90f60ffd9602ac33f422b; WB2 plan30 6bc2b21bb986517fa6a7750660536316deb56fcf49e90f60ffd9602ac33f422b
+I4 configuration line: PASS - WB1 console data\dr4_wb1_real_console_wb1q674w20rnp31_20261219T144138Z.txt vs WB2 plan w20: equal
+    PLAN wb2q674w25rnp31: twin wb1q674w20rnp31; T3_ETAWR=1.05,0.25; T3_SEEDX=(unset); outputs exist: False; source SHA-256 1104d7f04e21626450a8fd71226287e62dd74eb7910afc215176ef068c4ea8e5
+    PLAN wb2q730w30rnp505: twin wb1q730w20rnp505; T3_ETAWR=1.05,0.30; T3_SEEDX=505; outputs exist: False; source SHA-256 6bc2b21bb986517fa6a7750660536316deb56fcf49e90f60ffd9602ac33f422b
+
+I5 names: PASS - existing files with a wb2q tag or a WB2 queue name: none; 24 distinct tags, none of WB1 (wb1q...); WB1 log not used by WB2 (WB2 log data/dr4_wb2_tables.log)
+I5 list: PASS - WB2 queue list: 24 ids, states ['todo']
+
+I6 table checks on a WB1 table: PASS - wb1q674w20rnp31: every check passes
+
+VERDICT: PASS (0 failed: [])
+Only difference of the new runs from WB1 set q: T3_ETAWR (the eccentricity weight), the tag (wb2q...), and the queue files (data/dr4_wb2_tables.*).

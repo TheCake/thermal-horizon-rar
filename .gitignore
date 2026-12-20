@@ -89,3 +89,21 @@ data/dr4_wb1_real_console_*
 data/stage9i_tables_t3wb1*.npz
 data/dr4_wb1_*.part
 data/dr4_wb1_*.part.*
+# test WB2 (successor of WB1): local files that are never committed
+data/dr4_wb2_pull_*/
+data/dr4_wb2*_data_*.npz
+data/dr4_wb2*_data_*.csv
+data/dr4_wb2*_data_*.attempt
+data/dr4_wb2*_data_*.lock.d/
+data/dr4_wb2*_decide_*.pkl
+data/dr4_wb2*_decide_*work_*/
+data/dr4_wb2*.part
+data/dr4_wb2*.part.*
+data/dr4_wb2*.part-*
+data/dr4_wb2*.partial
+data/dr4_wb2_tables_console_*
+data/dr4_wb2_tables.lock.d/
+data/dr4_wb2_tables.stop
+data/stage9i_tables_t3wb2*.npz
+data/stage9i_lpp_t3wb2*.npy
+!data/dr4_wb2_tables.log

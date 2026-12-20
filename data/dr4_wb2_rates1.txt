@@ -1,0 +1,68 @@
+WB2 CHECK rates1 (calcs/dr4_wb2_checks.py rates1): the WB2 error-rate path end to end, one sky per truth, reference skies 20 a side, goodness of fit 20 skies; class rehearsal, work directory <T> (a new directory of its caller, deleted by it); stand-in close pairs (NOT the real ones).
+  calcs/dr4_wb2_decide.py SHA-256 4965a0bc0b756877f3a563d91e72f0042e92e4eda2b979f2faf4115cb0f02df6
+  calcs/dr4_wb2_cfg.json SHA-256 7880316d3e3bd69254c535ddff3e5b47f8cb6f3eece41bc1a94007a27550f354
+  calcs/dr4_wb2_checks.py SHA-256 1d75abd698cae3a851fa6fc224018c8c3286a6b865433dd61366e9f332582120
+  true: T4PROBE t4_clause=True identity=False: upward sky (T +30, T_q +5/+4, T_4 -1) DETECTION False SUPPORT False candidate None; downward sky (T -30, T_q -5/-4, T_4 +1) LIMIT False candidate None; the same upward sky with T_4 +1: DETECTION True
+  false: T4PROBE t4_clause=False identity=False: upward sky (T +30, T_q +5/+4, T_4 -1) DETECTION True SUPPORT True candidate DETECTION; downward sky (T -30, T_q -5/-4, T_4 +1) LIMIT True candidate LIMIT; the same upward sky with T_4 +1: DETECTION True
+  identity: T4PROBE t4_clause=True identity=True: upward sky (T +30, T_q +5/+4, T_4 -1) DETECTION False SUPPORT False candidate None; downward sky (T -30, T_q -5/-4, T_4 +1) LIMIT False candidate None; the same upward sky with T_4 +1: DETECTION True
+A1-t4-false PASS: with t4_clause false a sky whose only failing clause is the sign of T_4 gets its letter (upward and downward)
+A1-t4-true PASS: with t4_clause true it does not (and with T_4 of the right sign it does)
+A1-identity PASS: identity mode ignores the key (configuration false, behaviour WB1's)
+  stand-in sky: close pairs per stratum [5744, 6499, 7352, 7823]; truth f_c 0.20, weight 0.15, far-star 0.05, scale 0.5, second width 0, half the pairs from each half, noise 1.2/1.8/3.0/3.0, spread 0.1
+  b1 (class rehearsal, H0 67.4): exit 0; B1: PASS; 381 s
+rates1-b1 PASS: the stand-in close-pair result exists and is PASS (<T>/dr4_wb2_decide_rehearsal_b1_all.pkl)
+  b1 result SHA-256 51f5dab8a44a4a9ada38ac48f27abe10764e76ad783c62a6f930aff3d9cd32b3
+  rates N sky 0: truth drawn (half A): f_c 0.15, f_w 0.05, weight 0.15, far-star 0.1, scale 0.7, second width 0; noise factors 0.9/1.2/4.2/8.4; spreads 0.1/0.1/0.1/0
+  rates N sky 0 (offset -0.10, A->B): T -99.59; LIKE NEITHER; with the wider box LIKE NEITHER; close-bin goodness of fit p 0.500 / 0.400; DETECTION False, SUPPORT False, LIMIT False
+rates1-N PASS: exit 0; a truth drawn from the b1 posterior and the sky read to its word (or stopped by its own close-pair step); 398 s
+  rates CT1 sky 0: truth drawn (half A): f_c 0.15, f_w 0.05, weight 0.15, far-star 0.05, scale 0.7, second width 0; noise factors 0.9/3/4.2/8.4; spreads 0.1/0.1/0.1/0
+  rates CT1 sky 0 (offset -0.10, A->B): T +42.70; LIKE THE LAW; with the wider box LIKE NEITHER; close-bin goodness of fit p 0.500 / 0.500; DETECTION True, SUPPORT True, LIMIT False
+rates1-CT1 PASS: exit 0; a truth drawn from the b1 posterior and the sky read to its word (or stopped by its own close-pair step); 295 s
+  rates CT08 sky 0: truth drawn (half A): f_c 0.15, f_w 0.05, weight 0.15, far-star 0.05, scale 0.7, second width 0; noise factors 1.8/6/6/8.4; spreads 0.1/0.1/0.1/0
+  rates CT08 sky 0 (offset -0.10, A->B): T +23.79; LIKE THE LAW; with the wider box LIKE THE LAW; close-bin goodness of fit p 0.550 / 0.850; DETECTION False, SUPPORT True, LIMIT False
+rates1-CT08 PASS: exit 0; a truth drawn from the b1 posterior and the sky read to its word (or stopped by its own close-pair step); 328 s
+  rates N-ecc sky 0: truth drawn (half A): f_c 0.2, f_w 0.2, weight 0.15, wide weight 0.1, far-star 0.1, scale 0.7, second width 0; noise factors 1.8/4.2/8.4/2.4; spreads 0.1/0/0/0
+  rates N-ecc sky 0 (offset +0.00, A->B): T -47.14; LIKE NEWTON; with the wider box LIKE NEWTON; DETECTION False, SUPPORT False, LIMIT True
+rates1-N-ecc PASS: exit 0; a truth drawn from the b1 posterior and the sky read to its word (or stopped by its own close-pair step); 253 s
+  rates CT1-ecc2 sky 0: truth drawn (half A): f_c 0.15, f_w 0.15, weight 0.15, wide weight 0.2 (CLAMPED at the grid end), far-star 0.05, scale 0.7, second width 0.045; noise factors 4.2/2.4/6/4.2; spreads 0.1/0.1/0.1/0.1
+  rates CT1-ecc2 sky 0 (offset +0.00, A->B): T +38.54; LIKE THE LAW; with the wider box LIKE THE LAW; DETECTION True, SUPPORT True, LIMIT False
+rates1-CT1-ecc2 PASS: exit 0; a truth drawn from the b1 posterior and the sky read to its word (or stopped by its own close-pair step); 279 s
+  rates N-wq sky 0: truth drawn (half A): f_c 0.2, f_w 0.2, weight 0.15, wide bins: second width 0, noise factors 1.2/1.2/2.1/2.1, far-star 0.1, scale 0.7, second width 0; noise factors 2.4/2.1/2.1/2.1; spreads 0/0/0/0
+  rates N-wq sky 0 (offset +0.00, A->B): T -92.13; LIKE NEWTON; with the wider box LIKE NEITHER; DETECTION False, SUPPORT False, LIMIT True
+rates1-N-wq PASS: exit 0; a truth drawn from the b1 posterior and the sky read to its word (or stopped by its own close-pair step); 262 s
+  rates CT1-wl sky 0: truth drawn (half A): f_c 0.15, f_w 0.15, weight 0.15, wide bins: second width 0.045, noise factors 2.1/8.4/8.4/8.4, far-star 0.1, scale 0.7, second width 0; noise factors 1.5/4.2/8.4/8.4; spreads 0.1/0.1/0/0
+  rates CT1-wl sky 0 (offset +0.00, A->B): T +13.93; LIKE THE LAW; with the wider box LIKE THE LAW; DETECTION False, SUPPORT True, LIMIT False
+rates1-CT1-wl PASS: exit 0; a truth drawn from the b1 posterior and the sky read to its word (or stopped by its own close-pair step); 282 s
+rates1-part-file PASS: the part file stores the b1 SHA-256 (51f5dab8a44a4a9ada38ac48f27abe10764e76ad783c62a6f930aff3d9cd32b3) and the drawn truth nodes {'f_c': 0.15, 'f_w': 0.05, 'w': 0.15, 'w_wide': 0.15, 'ff': 0.1, 'kw': 0.7, 'ws': 0.0, 'fpm': [0.9, 1.2, 4.2, 8.4], 'sq': [0.1, 0.1, 0.1, 0.0], 'ws_wide': 0.0, 'fpm_wide': [0.9, 1.2, 4.2, 8.4]}
+  combine: REPORTED ONLY: the parts of the two-node eccentricity truths do not cover their skies once: [('CT1-ecc2', 'gap', [1, 2, 3, 4, 5])]
+  combine: VERDICT OF RATES (pass line: the wrong word, each sky in its one direction, in at most 2 of 200 skies for each registered truth, read only with at least 160 of 200 completed, the stops of the edge rule counted): PASS
+  combine: THE TRUTHS OF THE ECCENTRICITY WEIGHT (PREREG-DR4-WB2.md, section 3, item 7: close bin at the drawn weight; wide bins one node lower for Newton, higher for the law; skies CLAMPED at a grid end: N-ecc 0 of 1, CT1-ecc 0 of 0, CT08-ecc 0 of 0):
+  combine: VERDICT OF THE TRUTHS OF THE ECCENTRICITY WEIGHT: INCOMPLETE (missing or incomplete: ['N-ecc', 'CT1-ecc', 'CT08-ecc'])
+  combine: THE WIDTH TRUTHS (A4; part of the gate): the close bin as drawn; wide bins "quiet" (second width at node 0, clean strata's noise factor 1.2) or "loud" (second width one node higher, clean strata's noise factor two nodes higher, the end node at a grid end):
+  combine: N-wq (amplitude 0, wide bins quiet): 1 skies, completed 1, stopped 0, clamped 0; words LIKE THE LAW 0, LIKE NEWTON 1, LIKE NEITHER 0, UNDECIDED 0; letters DETECTION 0, SUPPORT 0, LIMIT 1; a wrong letter (DETECTION/SUPPORT) with the wider allowance binding 0; line: more than 2 of 50 -> pass
+  combine: CT1-wq: ABSENT
+  combine: CT08-wq: ABSENT
+  combine: N-wl: ABSENT
+  combine: CT1-wl (amplitude 1, wide bins loud): 1 skies, completed 1, stopped 0, clamped 0; words LIKE THE LAW 1, LIKE NEWTON 0, LIKE NEITHER 0, UNDECIDED 0; letters DETECTION 0, SUPPORT 1, LIMIT 0; a wrong letter (LIMIT) with the wider allowance binding 0; line: more than 2 of 50 -> pass
+  combine: CT08-wl: ABSENT
+  combine: VERDICT OF THE WIDTH TRUTHS: INCOMPLETE (missing or incomplete: ['N-wq', 'CT1-wq', 'CT08-wq', 'N-wl', 'CT1-wl', 'CT08-wl'])
+  combine: REPORTED ONLY (A2; no gate, no verdict): THE ECCENTRICITY TRUTHS AT A SHIFT OF TWO WEIGHT NODES (close bin at the drawn weight; wide bins two nodes lower for Newton, higher for the law; the end node at a grid end):
+  combine: N-ecc2: ABSENT (no part run); nothing to report
+  combine: CT1-ecc2 (amplitude 1, wide bins +2 nodes): 1 of 50 skies; clamped at a grid end 1; completed 1; the wrong word (LIKE NEWTON) 0; a wrong letter (LIMIT) in the upper count on 0 (as the trial counts it: 0)
+  combine: CT08-ecc2: ABSENT (no part run); nothing to report
+  combine: REPORTED ONLY (A3; the gate is unchanged): the registered truths split by the drawn truth nodes
+  combine: N Q1 noise factor <= 1.5: skies 1; completed 1; the wrong word (LIKE THE LAW) 0; letters DETECTION 0, SUPPORT 0, LIMIT 0
+  combine: N Q1 noise factor 1.8-3.0: skies 0; completed 0; the wrong word (LIKE THE LAW) 0; letters DETECTION 0, SUPPORT 0, LIMIT 0
+  combine: N Q1 noise factor >= 4.2: skies 0; completed 0; the wrong word (LIKE THE LAW) 0; letters DETECTION 0, SUPPORT 0, LIMIT 0
+  combine: N second width 0 km/s: skies 1; completed 1; the wrong word (LIKE THE LAW) 0; letters DETECTION 0, SUPPORT 0, LIMIT 0
+  combine: CT1 Q1 noise factor <= 1.5: skies 1; completed 1; the wrong word (LIKE NEWTON) 0; letters DETECTION 1, SUPPORT 1, LIMIT 0
+  combine: CT1 Q1 noise factor 1.8-3.0: skies 0; completed 0; the wrong word (LIKE NEWTON) 0; letters DETECTION 0, SUPPORT 0, LIMIT 0
+  combine: CT1 Q1 noise factor >= 4.2: skies 0; completed 0; the wrong word (LIKE NEWTON) 0; letters DETECTION 0, SUPPORT 0, LIMIT 0
+  combine: CT1 second width 0 km/s: skies 1; completed 1; the wrong word (LIKE NEWTON) 0; letters DETECTION 1, SUPPORT 1, LIMIT 0
+  combine: CT08 Q1 noise factor <= 1.5: skies 0; completed 0; the wrong word (LIKE NEWTON) 0; letters DETECTION 0, SUPPORT 0, LIMIT 0
+  combine: CT08 Q1 noise factor 1.8-3.0: skies 1; completed 1; the wrong word (LIKE NEWTON) 0; letters DETECTION 0, SUPPORT 1, LIMIT 0
+  combine: CT08 Q1 noise factor >= 4.2: skies 0; completed 0; the wrong word (LIKE NEWTON) 0; letters DETECTION 0, SUPPORT 0, LIMIT 0
+  combine: CT08 second width 0 km/s: skies 1; completed 1; the wrong word (LIKE NEWTON) 0; letters DETECTION 0, SUPPORT 1, LIMIT 0
+  combine: GATE OF THE ERROR RATES (PREREG-DR4-WB1.md, Section 10): STOP (the registered truths PASS, the truths of the eccentricity weight INCOMPLETE, the width truths INCOMPLETE)
+rates1-combine PASS: exit 1: the combine runs to its verdict with parts missing (a stand-in, INCOMPLETE expected) and prints the two reported-only blocks
+checks: 13 of 13 PASS

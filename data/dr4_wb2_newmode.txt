@@ -1,0 +1,16 @@
+WB2 NEW-MODE CHECK (calcs/dr4_wb2_checks.py newmode): the close-pair posterior of calcs/dr4_wb2_decide.py in WB2 settings (clean strata Q1-Q2, box (0, 0.35) from the start, weights 0.10-0.20: the tables that exist), step `setting` (data/dr4_wb2_decide_trial_setting.txt), against data/dr4_wb1_look_fit.txt variant (b), box (0.0, 0.35), by calcs/dr4_wb1_look_fit.py (an independent posterior; its step 1 checks it against the program's amp_posteriors).
+  calcs/dr4_wb2_decide.py SHA-256 4965a0bc0b756877f3a563d91e72f0042e92e4eda2b979f2faf4115cb0f02df6
+  calcs/dr4_wb2_cfg.json SHA-256 7880316d3e3bd69254c535ddff3e5b47f8cb6f3eece41bc1a94007a27550f354
+  data/dr4_wb2_decide_trial_setting_final3.txt SHA-256 03ad1cf636f6aecddc21be21cd479cb64bde673add71d1b6a6a4f948f904569c
+  data/dr4_wb1_look_fit.txt SHA-256 2a71a93c238b3ba0ef0a2cb92ce5a86421dec2d1cae580f7c83e39fa812f9bab
+  calcs/dr4_wb1_look_fit.py SHA-256 b36d47c256e994d3bd96f69c397ec0b57afa7f764f5c8034f889d3d2da45d730
+newmode-program PASS: the setting record was written by the current program (run time 465 s; program SHA-256 4965a0bc0b756877f3a563d91e72f0042e92e4eda2b979f2faf4115cb0f02df6; class trial)
+newmode-units PASS: units look ['H0 674 half A', 'H0 674 half B', 'H0 730 half A', 'H0 730 half B'], setting ['H0 674 half A', 'H0 674 half B', 'H0 730 half A', 'H0 730 half B']
+newmode-H0674halfA PASS: 13 marginal lines (eccentricity weight, far-star fraction, companion motion scale, second width, f_c, noise factor and spread of Q1, Q2, and of Q3, Q4 given the clean fit) equal to three decimals; eccentricity weight 0.1:0.000 0.15:0.000 0.2:1.000
+newmode-H0674halfB PASS: 13 marginal lines (eccentricity weight, far-star fraction, companion motion scale, second width, f_c, noise factor and spread of Q1, Q2, and of Q3, Q4 given the clean fit) equal to three decimals; eccentricity weight 0.1:0.000 0.15:0.000 0.2:1.000
+newmode-H0730halfA PASS: 13 marginal lines (eccentricity weight, far-star fraction, companion motion scale, second width, f_c, noise factor and spread of Q1, Q2, and of Q3, Q4 given the clean fit) equal to three decimals; eccentricity weight 0.1:0.000 0.15:0.000 0.2:1.000
+newmode-H0730halfB PASS: 13 marginal lines (eccentricity weight, far-star fraction, companion motion scale, second width, f_c, noise factor and spread of Q1, Q2, and of Q3, Q4 given the clean fit) equal to three decimals; eccentricity weight 0.1:0.000 0.15:0.000 0.2:1.000
+newmode-weight-top PASS: the eccentricity weight on its top node 0.20 in all four (table set, half): ['0.2:1.000', '0.2:1.000', '0.2:1.000', '0.2:1.000']
+  WB2-mode b1 result <T>/dr4_wb2_decide_rehearsal_b1_all.pkl SHA-256 51f5dab8a44a4a9ada38ac48f27abe10764e76ad783c62a6f930aff3d9cd32b3 (a stand-in of class rehearsal)
+newmode-M1-not-held PASS: 144 (f_c, weight) cells of 6 posteriors, every slice marker None; the largest number of noise-factor nodes with conditional mass above 1e-6 per stratum {0: 12, 1: 12, 2: 12, 3: 12}
+checks: 8 of 8 PASS
