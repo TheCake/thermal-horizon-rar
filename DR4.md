@@ -1196,6 +1196,52 @@ those of this amendment.
    SUPPORT too and moves no cell in this test; the amounts of 9A.4 except those that depend on Test 4, with SUPPORT's +3 added; "Companion
    labels never define the clean strata." (L823). "No letter" moves nothing.
 
+## 9D. Amendment of 2026-12-20: test WB1 stopped; its cells are carried, unchanged, to test WB2 on the same unread wide pairs
+
+**Status: dated amendment.** §9A, §9B and §9C are not edited. Committed alone and pushed before the registration it serves
+(PREREG-DR4-WB2.md) and before any motion of a wide pair of that test is requested from the archive. Written after test WB1 stopped at its
+close-pair step on 2026-12-20 (commit 3b4b686), after the DR4 motions of the 27,379 close pairs of its list had been read by that step,
+and after a look at those close pairs (DR4-WB1-CLOSE-LOOK.md; plan 694bd33, results 6e3d7dc), in which their EDR3 motions were read as
+well. §9C says that after a stop the wide pairs "may enter a later test only under a new registration and a new dated amendment, both
+public before those pairs are pulled" (item 7). This is that amendment; a reader should weigh it as written after those reads. The
+author authorized a successor test with the cells unchanged on 2026-12-20, in answer to the report of the stop; the changes of items 4
+to 7 were made after that word and are reported to the author with this amendment. Where this amendment and the registration's page
+differ on how a rule is applied, the page holds; the cells and their amounts are those of this amendment.
+
+1. **WB1.** It stopped before its wide pairs were pulled and contributes 0 (§9C item 2: "a stop, an unnamed outcome or a test not run: 0").
+   The anomaly-real number stays 35 and the mechanism number 8.
+2. **The new test.** WB2: Newton against the Cadoni-Tuveri law at its predicted strength, on the 11,348 wide pairs of the list frozen for
+   WB1, none of whose motions has been read in DR4 or in EDR3. The close pairs of that list, which are read, fit the nuisances. On them
+   the log evidence of the law minus that of Newton is between -0.19 and +0.89 under WB1's way of fitting them and between -1.20 and
+   +0.14 under the new registration's way with WB1's weight nodes (computed in the look; the node the registration adds receives 0.000
+   of the posterior, and the value with it was not computed).
+3. **Its cells.** Those of §9C item 2, unchanged: DETECTION +6, SUPPORT +3, LIMIT -3; a stop, an unnamed outcome or a test not run: 0.
+   Its cell is the total movement of the anomaly-real number from 35 on DR4 binary kinematics; WB1 and WB2 together cannot move it by
+   more than one cell. Test 4 is read beside an upward letter and moves no cell, as in §9C.
+4. **The letters (in place of §9C item 3 for this test).** The thresholds are unchanged (25, 10, -10), and "each clean stratum" means
+   the two strata of lowest ruwe. The third stratum is read beside them as the fourth is. T_4, on the four strata together, is
+   computed and printed, and its sign is no longer a clause of a letter: fitted alone, the third and fourth strata of this list ask for
+   a different eccentricity weight than the clean strata, and, read given the clean strata's nuisances, both sit on the top node of
+   their noise grid, so the sign of T_4 would be the sign of a fit known to fail for them. This removes one veto of §9C; a reader should
+   weigh the letters of this test accordingly. Only one upward letter exists, decided at the registration's power mark as in §9C.
+5. **The companion fraction and the noise (in place of §9C item 4).** The companion fraction of the close pairs is fitted from 0 to 0.35,
+   the box the rule of WB1 had grown to on these pairs; its upper end may grow once to 0.45. That of the wider pairs differs from it by
+   -0.10, 0 or +0.10, as before. Each word is set against mock skies drawn from the fit of the close pairs, with every nuisance, the
+   noise factors included, drawn from that fit, and taken at the least favourable truth. §9C held the noise factors at values assumed
+   beforehand; these close pairs reject those of the second to fourth strata. The second reading with a margin of 0.20 binds as before.
+6. **Interruptions (beside §9C item 7).** From the first archive job of the pull of the wide pairs they are spent and an outcome other
+   than a letter is 0, as in §9C. What may be resumed and what may be corrected after that job is as the registration's section 7
+   lists: an interruption that is not a result is resumed with the same frozen programs, inputs and queries; the decision program and
+   Test 4 are never changed; the two programs that only fetch and assemble the wide pairs may be corrected if one ends with an error
+   before the data file exists.
+7. **Readings (beside §9C item 5).** The letter is decided on the four values of T as in §9C item 5. The four readings with the
+   correlation at 0 and at 1 are not made under the new registration: their tables were never built (96 tables, an estimated 32 hours
+   of computing). If a letter stands they are made afterwards under a dated plan, as a description beside it. No cell moved by them in
+   §9C and none moves here.
+8. **Unchanged from §9C:** items 6 (the bootstrap line in form C), 8 (the firewall, with the checks of the new
+   registration's section 9 in place of those of WB1's appendix; those checks use mock skies and the DR4 rows of the close pairs,
+   already read, and no row of a wide pair) and 9.
+
 ## 10. Build list (revised)
 
 Blocking items are marked ⛔ — no DR4 sky read until they pass.
