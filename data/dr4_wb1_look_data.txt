@@ -1,0 +1,217 @@
+WB1 AFTER ITS STOP: THE CLOSE PAIRS, DATA SIDE AND DESCRIPTION (DR4-WB1-CLOSE-LOOK.md, questions 1 and 3)
+program calcs/dr4_wb1_look_data.py; inputs data/dr4_wb1_pull_A_20261219T112642Z, data/dr4_wb1_pull_B1_20261220T040924Z, data/dr4_wb1_data_B1_pairs.csv, data/dr4_wb1_data_B1.npz, data/dr4_t3b_sample_candidates_v4.csv, data/edr3_binaries.fits.gz
+no motion of a pair outside the close bin (sep_bin 0) is read: the close bin is selected from the manifest first
+
+close bin: 27379 pairs of 38727 kept (manifest sep_bin 0) = the pairs of data/dr4_wb1_data_B1_pairs.csv: True (asserted)
+
+====================================================================================================
+QUESTION 1: IS THE DATA SIDE SOUND?
+====================================================================================================
+Where each column comes from (calcs/dr4_wb1_pull.py ADQL texts, read in the code):
+  DR4 pmra, pmdec, parallax: gaiadr4.all_source_astrometry WHERE astro_pipeline = 3 (AGIS), by DR4 source_id (pull B, ADQL_BM = dr4_t3_build ADQL_B)
+  DR4 radial_velocity(_error): gaiadr4.gaia_source by DR4 source_id (pull B, ADQL_BR)
+  DR4 pmra_error, pmdec_error, ruwe, astrometric_params: all_source_astrometry, AGIS row of the counterpart (pull A, statement 1)
+  astrometry_origin, DR4 G: gaiadr4.gaia_source (pull A, statement 2)
+  EDR3: parallax, G, positions, separation, EDR3 pm and errors, dr2_radial_velocity: data/edr3_binaries.fits.gz
+  pull B column units as delivered: pmra mas/yr, pmdec mas/yr, parallax mas, radial_velocity and its error: no unit in the file (scale checked against the catalogue below)
+
+NULLS AND SENTINELS (NaN, masked, |x| >= 1e19) in the kept close pairs, per column (stars 1 and 2 together):
+  DR4 pmra (pull B)                                0   enters vt or the strata or the noise
+  DR4 pmdec (pull B)                               0   enters vt or the strata or the noise
+  DR4 parallax (pull B)                            0   comparison only
+  DR4 pmra_error (pull A)                          0   enters vt or the strata or the noise
+  DR4 pmdec_error (pull A)                         0   enters vt or the strata or the noise
+  DR4 ruwe (pull A)                                0   enters vt or the strata or the noise
+  DR4 phot_g_mean_mag (pull A)                     0   comparison only
+  EDR3 parallax (catalogue)                        0   enters vt or the strata or the noise
+  EDR3 phot_g_mean_mag (catalogue)                 0   enters vt or the strata or the noise
+  EDR3 ra (catalogue)                              0   enters vt or the strata or the noise
+  EDR3 dec (catalogue)                             0   enters vt or the strata or the noise
+  EDR3 sep_AU (catalogue)                          0   enters vt or the strata or the noise
+  EDR3 pmra (catalogue)                            0   comparison only
+  EDR3 pmdec (catalogue)                           0   comparison only
+  EDR3 pmra_error (catalogue)                      0   comparison only
+  EDR3 pmdec_error (catalogue)                     0   comparison only
+  EDR3 parallax_error (catalogue)                  0   comparison only
+  DR4 radial velocity: stars with value and error 41005, without 13753 (pull B nulls.txt: masked 13753); value without error or error without value 0; |x| >= 1e19 0
+  catalogue dr2_radial_velocity: 1e20 fills 39948 (treated as none by the rule); usable 14810
+  radial velocities that enter (rule: DR4 with value and error, else catalogue without fill, else none): sentinel or fill entering 0
+    star 1: DR4 25254, catalogue only 46, none 2079
+    star 2: DR4 15751, catalogue only 10, none 11618
+CHECK no null or sentinel in a kept close pair (values that enter vt, the strata or the noise; radial velocities by the rule): 0 found -> PASS
+
+COUNTS AGAINST THE RECONCILE RECORDS AND THE DATA FILES (record, here):
+  reconcile B1: kept pairs of the bins of B1                    27379    27379  equal
+  reconcile B1: motions uploaded                                54758    54758  equal
+  reconcile B1: motions returned = pull B rows                  54758    54758  equal
+  reconcile B1: radial velocities returned = pull B rows        54758    54758  equal
+  reconcile A: kept pairs 0.2-2 kAU                             27379    27379  equal
+  reconcile A: kept pairs all bins = manifest rows              38727    38727  equal
+  pull B nulls.txt: radial_velocity masked                      13753    13753  equal
+  stars with a DR4 radial velocity = 2n - masked                41005    41005  equal
+  npz counts, bin 0, all strata                                 27379    27379  equal
+  npz counts, bins 1-3 (B1 only fills bin 0)                        0        0  equal
+  npz meta n_pairs                                              27379    27379  equal
+  reconcile B1: every unknown / twice / differ / missing / set-aside count is 0: True (11 lines); "missing (pmra or pmdec null or 1e20)" stars 0 pairs 0: True; last line COMPLETE: True
+  per stratum, pairs csv [5181, 6128, 7959, 8111], npz counts bin 0 [5181, 6128, 7959, 8111]: equal
+  npz pairs array equal to the csv (stratum, sbin, iv, ig): True
+  radial-velocity sources, npz meta {'star 1: DR4': 25254, 'star 1: catalogue only': 46, 'star 1: none': 2079, 'star 2: DR4': 15751, 'star 2: catalogue only': 10, 'star 2: none': 11618}
+  radial-velocity sources, here     {'star 1: DR4': 25254, 'star 1: catalogue only': 46, 'star 1: none': 2079, 'star 2: DR4': 15751, 'star 2: catalogue only': 10, 'star 2: none': 11618}: equal
+  manifest ruwe_max = max of the pull A counterpart ruwe of the two stars (1e-6): True
+CHECK counts equal to the reconcile record (and to the data files): -> PASS
+
+SOLUTION TYPE OF THE CLOSE STARS (pull A counterpart rows; DR4 motions always from the AGIS row, astro_pipeline 3):
+  astrometry_origin in gaia_source all_source_astrometry        stars  49597
+  astrometry_origin in gaia_source gaia_source_environment      stars    920
+  astrometry_origin in gaia_source nss_acceleration_astro       stars   2208
+  astrometry_origin in gaia_source nss_multiple_orbits          stars    267
+  astrometry_origin in gaia_source nss_two_body_orbit           stars   1765
+  astrometry_origin in gaia_source nss_vim_fl                   stars      1
+  astrometric_params of the AGIS row   95  stars  54758
+  ref_epoch of the AGIS rows: [2017.5]
+  (gaia_source of DR4 carries no AGIS proper motion for stars whose astrometry comes from an NSS solution; the pull takes
+   the AGIS row from all_source_astrometry for every star, so those stars have a single-star AGIS motion here)
+
+THE SCALED VELOCITY vt, RECOMPUTED (written anew from the registration rule, compared with the csv):
+  plx = (EDR3 plx1 + plx2)/2; M_G = G_EDR3 + 5 log10(max(plx_i, 1e-6)) - 10; M = interp(M_G, mass table) per star, summed
+  s = sep_AU/1e3 [kAU]; rv per star by the rule, pair rv = weighted mean, weight 1/max(err, 0.5)^2 (0 if none)
+  theta = sep_AU / (2.06265e8/plx); perspective term pmcor = rv * theta * plx / 4.74047 [mas/yr] along the unit vector 1->2
+  dmu = DR4 pm(2) - pm(1) - turn of the east/north triad (symmetric) + pmcor * u   [per axis, mas/yr]
+  vt = 4.74047/plx * |dmu| / (0.9417 sqrt(M/s));  gam = angle between dmu and the separation, folded to 0-90 deg
+  largest |vt(here) - vt(csv)| 3.531e-14; largest relative 1.386e-12; pairs differing by more than 1e-9 relative: 0
+  largest |gam(here) - gam(csv)| 2.437e-10 deg; speed cells equal 27379 of 27379; angle cells equal 27379 of 27379
+  size of the terms (median |.| over the close pairs): turn 2.48e-04 mas/yr, perspective 3.89e-04 mas/yr, |dmu| 0.981 mas/yr
+CHECK vt recomputed equals the csv (relative 1e-9) for all 27379 close pairs: -> PASS  (not a line of the plan; a check of the code)
+
+DR4 AGAINST EDR3 FOR THE SAME STARS (close pairs; per star, both stars pooled):
+  parallax DR4-EDR3: median -0.0325 mas (not used: vt takes the EDR3 pair parallax)
+  parallax DR4/EDR3: median 0.99496 (16-84%: 0.9875-1.0017); (DR4-EDR3)/EDR3 error: median -1.177, median |.| 1.386
+  pmra: DR4-EDR3 median +0.0047 mas/yr; (DR4-EDR3)/EDR3 error median +0.170, median |.| 1.309; error ratio DR4/EDR3 median 0.332 (16-84%: 0.250-0.419)
+    per stratum, median |DR4-EDR3|/EDR3 error: S0 0.972, S1 1.001, S2 1.354, S3 2.156; error ratio: S0 0.339, S1 0.331, S2 0.317, S3 0.348
+    per EDR3 G (<13, 13-15, 15-17, >=17), error ratio DR4/EDR3: 0.269 (N 16727), 0.339 (N 14716), 0.356 (N 20817), 0.365 (N 2498)
+  pmdec: DR4-EDR3 median -0.0005 mas/yr; (DR4-EDR3)/EDR3 error median -0.017, median |.| 1.617; error ratio DR4/EDR3 median 0.329 (16-84%: 0.242-0.423)
+    per stratum, median |DR4-EDR3|/EDR3 error: S0 1.122, S1 1.249, S2 1.691, S3 2.705; error ratio: S0 0.336, S1 0.327, S2 0.313, S3 0.343
+    per EDR3 G (<13, 13-15, 15-17, >=17), error ratio DR4/EDR3: 0.264 (N 16727), 0.335 (N 14716), 0.352 (N 20817), 0.356 (N 2498)
+  radial velocity, stars with both DR4 and catalogue (DR2) values: 14754; DR4 minus DR2 median -0.016 km/s, slope of DR4 on DR2 (least squares) 0.9913  (scale check of the unitless column)
+
+RELATIVE PROPER MOTION OF EACH PAIR, DR4 AGAINST EDR3 (raw differences pm2-pm1, no turn or perspective term, which cancel to first order):
+  z = (DR4 rel - EDR3 rel) / sqrt(EDR3 err1^2 + err2^2); zc = the same over sqrt(EDR3^2 + DR4^2 errors of both stars)
+  stratum      N   ruwe range           median|z| ra   median|z| dec   median|zc| ra  median|zc| dec  share |zc|>5 ra  dec
+  S0      5181   0.9262-1.0226          0.821          0.884          0.774         0.831      0.0023  0.0077
+  S1      6128   1.0226-1.0716          0.888          1.020          0.838         0.967      0.0047  0.0114
+  S2      7959   1.0716-1.4386          1.315          1.531          1.247         1.450      0.0603  0.0814
+  S3      8111   1.4387-238.5252          3.114          3.524          2.827         3.205      0.3377  0.3605
+  (for honest errors a Gaussian gives median |z| = 0.674 x sqrt(1 + (DR4/EDR3 error)^2) and median |zc| = 0.674)
+CHECK stratum 0, median |DR4 - EDR3 relative pm| / EDR3 error of the difference in [0.4, 1.5] per axis: ra 0.821, dec 0.884 -> PASS
+
+FORMAL VELOCITY ERROR PER AXIS (km/s) = 4.74047/plx * sqrt((e_ra^2 + e_dec^2)/2), e = DR4 errors of both stars in quadrature; forecast for the close bin of the candidates (data/dr4_wb1_noise_check.txt): 0.01325
+  S0: median 0.01295 (16-84%: 0.00798-0.01865); real/forecast 0.977; in units of the Newtonian scale median 0.0137
+  S1: median 0.01225 (16-84%: 0.00780-0.01796); real/forecast 0.924; in units of the Newtonian scale median 0.0118
+  S2: median 0.01201 (16-84%: 0.00753-0.01850); real/forecast 0.906; in units of the Newtonian scale median 0.0090
+  S3: median 0.01641 (16-84%: 0.01018-0.02723); real/forecast 1.239; in units of the Newtonian scale median 0.0111
+  all close pairs: median 0.01341; real/forecast 1.012
+
+====================================================================================================
+QUESTION 3: WHAT KIND OF EXCESS IS IT IN THE THIRD STRATUM (S2)?
+====================================================================================================
+SHARE OF CLOSE PAIRS PER SPEED CELL (percent; cells of the tables, vt clipped to 0.021-5.9), per stratum:
+  cell  vt from   vt to      S0     S1     S2     S3
+     0   0.0200   0.0266   0.19    0.18    0.16    0.11
+     1   0.0266   0.0354   0.10    0.08    0.05    0.09
+     2   0.0354   0.0471   0.21    0.21    0.18    0.07
+     3   0.0471   0.0626   0.46    0.33    0.35    0.14
+     4   0.0626   0.0832   0.79    0.75    0.55    0.49
+     5   0.0832   0.1107   1.56    1.03    1.07    0.73
+     6   0.1107   0.1472   2.30    2.15    1.87    1.15
+     7   0.1472   0.1958   3.84    3.48    3.02    1.98
+     8   0.1958   0.2605   6.12    6.41    5.64    3.71
+     9   0.2605   0.3464  10.15    9.48    8.58    6.69
+    10   0.3464   0.4607  14.44   14.41   12.51    9.94
+    11   0.4607   0.6128  18.72   18.78   18.36   15.31
+    12   0.6128   0.8150  20.58   21.15   21.30   18.14
+    13   0.8150   1.0840  15.79   15.57   16.96   17.93
+    14   1.0840   1.4417   4.05    5.12    6.78   12.72
+    15   1.4417   1.9175   0.60    0.67    2.09    7.74
+    16   1.9175   2.5503   0.08    0.18    0.48    2.54
+    17   2.5503   3.3919   0.02    0.02    0.05    0.43
+    18   3.3919   4.5112   0.00    0.00    0.00    0.07
+    19   4.5112   6.0000   0.00    0.00    0.00    0.01
+
+SHARES BELOW AND BEYOND MULTIPLES OF THE NEWTONIAN SCALE (vt unclipped):
+  stratum      N    vt<0.1    vt<0.2    vt>1.0    vt>1.5    vt>2.0    vt>3.0    vt>5.0
+  S0        5181    0.0261    0.1000    0.0816    0.0052    0.0006    0.0000    0.0000
+  S1        6128    0.0220    0.0865    0.0955    0.0075    0.0015    0.0000    0.0000
+  S2        7959    0.0187    0.0755    0.1326    0.0225    0.0038    0.0001    0.0000
+  S3        8111    0.0132    0.0502    0.2801    0.0963    0.0248    0.0014    0.0001
+  S01      11309    0.0239    0.0927    0.0891    0.0065    0.0011    0.0000    0.0000
+
+BEYOND THE BOUND, IN UNITS OF THE PAIR'S OWN FORMAL ERROR: t = (vt - 1.5) * v_N / sigma (sigma per axis, km/s)
+  a broadening by a factor f of the formal errors puts excess pairs at t of order f (grid top f = 16.5: t up to ~50);
+  a tail of real large velocities (unseen companions) puts them at t of hundreds
+  stratum      N       t>3      t>10      t>30     t>100     t>300    t>1000   median v_obs of vt>1.5 pairs (km/s)
+  S0        5181    0.0042    0.0017    0.0006    0.0000    0.0000    0.0000   1.437
+  S1        6128    0.0065    0.0044    0.0005    0.0000    0.0000    0.0000   1.596
+  S2        7959    0.0196    0.0137    0.0045    0.0001    0.0000    0.0000   1.723
+  S3        8111    0.0842    0.0623    0.0221    0.0009    0.0000    0.0000   2.123
+  S01      11309    0.0055    0.0032    0.0005    0.0000    0.0000    0.0000   1.532
+  excess of S2 over S0+S1 (share difference): t>3: +0.0141, t>10: +0.0105, t>30: +0.0040, t>100: +0.0001, t>300: +0.0000, t>1000: +0.0000
+  excess of S2 over S0+S1 in vt: vt>1.5: +0.0160, vt>2.0: +0.0027, vt>3.0: +0.0001, vt>5.0: +0.0000, vt<0.1: -0.0052, vt<0.2: -0.0172
+
+THE SAME VELOCITY FROM THE EDR3 PROPER MOTIONS (same formula, same parallax, masses and radial velocities; close pairs only):
+  stratum    vt>1.5    vt>2.0    vt>3.0    vt>5.0     t3>30    t3>100    t3>300   median EDR3 sigma (km/s)
+  S0         0.0056    0.0010    0.0000    0.0000    0.0000    0.0000    0.0000   0.03747
+  S1         0.0077    0.0016    0.0000    0.0000    0.0000    0.0000    0.0000   0.03644
+  S2         0.0224    0.0043    0.0001    0.0000    0.0004    0.0000    0.0000   0.03817
+  S3         0.1044    0.0228    0.0006    0.0000    0.0023    0.0000    0.0000   0.04182
+  S01        0.0067    0.0013    0.0000    0.0000    0.0000    0.0000    0.0000   0.03693
+  pairs with vt > 1.5 in DR4 that also have vt > 1.5 in EDR3, per stratum: S0 24/27, S1 41/46, S2 144/179, S3 505/781
+  the same for vt > 3: S0 0/0, S1 0/0, S2 0/1, S3 1/11
+
+SPLITS INSIDE EACH STRATUM (N, share vt>1.5, share vt>3, share t>100):
+  ruwe_max, below / above the stratum median
+    S0 (median 1.0063): low  2591 0.0046 0.0000 0.0000 | high  2590 0.0058 0.0000 0.0000
+    S1 (median 1.0424): low  3064 0.0049 0.0000 0.0000 | high  3064 0.0101 0.0000 0.0000
+    S2 (median 1.1783): low  3980 0.0151 0.0000 0.0000 | high  3979 0.0299 0.0003 0.0003
+    S3 (median 2.1816): low  4056 0.0579 0.0002 0.0010 | high  4055 0.1346 0.0025 0.0007
+  distance (pc) below / above the close-bin median (cut 162.8)
+    S0: low  2478 0.0077 0.0000 0.0000 | high  2703 0.0030 0.0000 0.0000
+    S1: low  3169 0.0076 0.0000 0.0000 | high  2959 0.0074 0.0000 0.0000
+    S2: low  3696 0.0230 0.0003 0.0003 | high  4263 0.0221 0.0000 0.0000
+    S3: low  4347 0.1051 0.0009 0.0016 | high  3764 0.0861 0.0019 0.0000
+  G of the fainter star (EDR3) below / above the close-bin median (cut 15.628)
+    S0: low  1666 0.0036 0.0000 0.0000 | high  3515 0.0060 0.0000 0.0000
+    S1: low  2153 0.0023 0.0000 0.0000 | high  3975 0.0103 0.0000 0.0000
+    S2: low  3937 0.0140 0.0000 0.0000 | high  4022 0.0308 0.0002 0.0002
+    S3: low  5934 0.0745 0.0015 0.0010 | high  2177 0.1557 0.0009 0.0005
+  separation 0.2-0.6 / 0.6-2 kAU (cut 0.6)
+    S0: low  1099 0.0045 0.0000 0.0000 | high  4082 0.0054 0.0000 0.0000
+    S1: low  1836 0.0038 0.0000 0.0000 | high  4292 0.0091 0.0000 0.0000
+    S2: low  4722 0.0091 0.0000 0.0002 | high  3237 0.0420 0.0003 0.0000
+    S3: low  5344 0.0548 0.0002 0.0011 | high  2767 0.1764 0.0036 0.0004
+  formal velocity error (km/s) below / above the close-bin median (cut 0.013409)
+    S0: low  2755 0.0036 0.0000 0.0000 | high  2426 0.0070 0.0000 0.0000
+    S1: low  3549 0.0045 0.0000 0.0000 | high  2579 0.0116 0.0000 0.0000
+    S2: low  4661 0.0159 0.0000 0.0002 | high  3298 0.0318 0.0003 0.0000
+    S3: low  2725 0.0429 0.0000 0.0026 | high  5386 0.1233 0.0020 0.0000
+  formal error in units of v_N below / above the close-bin median (cut 0.011077)
+    S0: low  1841 0.0022 0.0000 0.0000 | high  3340 0.0069 0.0000 0.0000
+    S1: low  2777 0.0029 0.0000 0.0000 | high  3351 0.0113 0.0000 0.0000
+    S2: low  5012 0.0104 0.0000 0.0002 | high  2947 0.0431 0.0003 0.0000
+    S3: low  4060 0.0320 0.0000 0.0017 | high  4051 0.1607 0.0027 0.0000
+
+SOLUTION TYPE AND THE EXCESS (pairs with a star whose DR4 gaia_source astrometry is not all_source_astrometry, i.e. an NSS solution):
+  S0: NSS-flagged pairs 59 (0.0114 of the stratum), vt>1.5 0.0678, vt>3 0.0000 | others 5122, vt>1.5 0.0045, vt>3 0.0000
+  S1: NSS-flagged pairs 284 (0.0463 of the stratum), vt>1.5 0.0423, vt>3 0.0000 | others 5844, vt>1.5 0.0058, vt>3 0.0000
+  S2: NSS-flagged pairs 1561 (0.1961 of the stratum), vt>1.5 0.0621, vt>3 0.0006 | others 6398, vt>1.5 0.0128, vt>3 0.0000
+  S3: NSS-flagged pairs 2968 (0.3659 of the stratum), vt>1.5 0.1149, vt>3 0.0017 | others 5143, vt>1.5 0.0856, vt>3 0.0012
+  S2 without NSS-flagged pairs against S0+S1 without them: vt>1.5 0.0128 vs 0.0052; vt>3 0.0000 vs 0.0000
+
+RUWE: THE STRATA EDGES OF THIS LIST AND OF THE DEVELOPMENT PAIRS
+  this list (manifest of pull A, larger DR4 ruwe, 38,727 kept pairs): 1.0226, 1.0716, 1.4386
+  the close pairs alone (larger DR4 ruwe, 25/50/75%): 1.0327, 1.1188, 1.5807
+  development pairs (14,070, larger DR4 ruwe; as printed in data/dr4_t3_quart_comp.txt, not recomputed here): [1.0226, 1.054, 1.127]
+  share of the close pairs of S2 with ruwe_max above 1.25: 0.3169 (2522 of 7959)
+  S2 with ruwe_max in (1.0716, 1.1270]: N  2640, vt>1.5 0.0117, vt>3 0.0000, t>100 0.0000, median |zc| ra 1.010
+  S2 with ruwe_max in (1.1270, 1.2500]: N  2797, vt>1.5 0.0200, vt>3 0.0000, t>100 0.0000, median |zc| ra 1.239
+  S2 with ruwe_max in (1.2500, 1.4386]: N  2522, vt>1.5 0.0365, vt>3 0.0004, t>100 0.0004, median |zc| ra 1.590
+
