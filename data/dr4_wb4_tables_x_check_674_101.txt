@@ -1,0 +1,17 @@
+dr4_wb4_tables_x --check 674 101: extension wb4xq674w20rnp101, node 16.5 (index 0) against the stored WB3 table wb3q674w20rnp101 (index 11); program SHA-256 90e41f4397d145347a50b03923f3f6633e696de585e79c63b11a01e72619fbf6
+check: console configuration line -> PASS
+check: every check of the build's console reads PASS -> PASS
+check: the builder printed the factor grid [16.5, 23.1, 32.3] -> PASS
+check: the stamp of KW and WS reads all PASS in the console -> PASS
+check: the builder's output names the boost table data/efe_boost_be_h674.npy -> PASS
+check: the builder's gate line reads ALL PASS and G9I-2 PASS -> PASS
+check: stored arrays equal to wb3q674w20rnp101's: {'A_FINE': True, 'LNPI': True, 'SQ': True, 'D2': True, 'synD2': True, 'eta': True, 'wr': True, 'KW': True, 'WS': True}; keys equal True -> PASS
+check: stored FPM: extension [16.5, 23.1, 32.3], wb3q674w20rnp101 [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5] -> PASS
+check: STD at node 16.5: largest |difference| 0.000e+00 over 48384 of 48384 cells (mark 1e-09); NaN cells alike True; shapes (3, 4, 12, 2, 3, 7, 4, 6) / (3, 4, 12, 2, 12, 7, 4, 6) -> PASS
+check: SYN at node 16.5: largest |difference| 0.000e+00 over 36288 of 36288 cells (mark 1e-09); NaN cells alike True; shapes (3, 3, 12, 2, 3, 7, 4, 6) / (3, 3, 12, 2, 12, 7, 4, 6) -> PASS
+check: shapes: extension lpp (3, 4, 12, 2, 3, 7, 4, 6, 4, 20, 6), wb3q674w20rnp101 (3, 4, 12, 2, 12, 7, 4, 6, 4, 20, 6) -> PASS
+check: lpp at node 16.5 against wb3q674w20rnp101: largest |difference| 0.000e+00 over 23224320 finite of 23224320 cells (mark 1e-09); NaN cells alike True -> PASS
+check: every bin's probabilities sum to 1: largest |sum - 1| 4.441e-16; partial NaN bins False -> PASS
+SHA-256 data/stage9i_tables_t3wb4xq674w20rnp101_101_BE.npz 2062184 bytes c3febf8c3416c748a073d40401a900f825992ec081a7860a6313622c30fba865
+SHA-256 data/stage9i_lpp_t3wb4xq674w20rnp101_101_BE.npy 557383808 bytes aae7fc83f808c4348fe6a03265df18293f0916c80d70a04f54dbe7bb96e0a04c
+CHECK wb4xq674w20rnp101: all checks PASS

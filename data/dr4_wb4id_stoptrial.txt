@@ -1,0 +1,57 @@
+WB4 STOP-CLAUSE TRIAL (not a gate; no verdict). Machine clock 2026-12-21 12:27:51 UTC. Mode WB3 (IDENTITY: WB3 tables, WB3 configuration); free memory at start 48.8 GB.
+programs: calcs/dr4_wb4_decide.py dc75475a1958e5b7f51d1927625d40f6e7c56c2f68e5a232be1c42c7b6201be4; calcs/dr4_wb4_stoptrial.py b514d1b42d4f1dcb184db344395558baf475c01b1fcf4498116a5fa1b447045f; reader calcs/dr4_wb1_power_full.py cb75d41efcdc0f1e9d5bdf34091ebe20502bfd5c2986c2dbafa9ba46aff92f21
+configuration calcs/dr4_wb3_cfg.json 247b16515e8fe9c8cbb3d5e3e0bb927114274400a46642f146147eae2ccf28be; table list data/dr4_wb3_tables.sha256 83dccac25bb1bce61ac997785418ab981905933eb0947eeb9441327e4fc8a027
+seed base of the trial: power mark 3 3,600,000,000 (b1's goodness of fit adds 20,000,000); the others unused
+grids: noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5]; companion scale [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0]; second width [0.0, 0.045, 0.1, 0.2, 0.3, 0.45]; weights [0.2]; H0 [674, 730]; units ['n']
+b1 in process (206 s; the tables-list gate and the loader of the program): verdict PASS, box (0.0, 0.35), grown None, stops []
+  b1 lines of the edge rule: edge rule  H0 674 r n half A: f_c box ends (by value) 0 0.000 / 0.35 0.000; highest factor 0.000/0.186; highest width 0.000 | edge rule  H0 674 r n half B: f_c box ends (by value) 0 0.000 / 0.35 0.000; highest factor 0.000/0.172; highest width 0.000 | edge rule  H0 730 r n half A: f_c box ends (by value) 0 0.000 / 0.35 0.000; highest factor 0.000/0.175; highest width 0.000 | edge rule  H0 730 r n half B: f_c box ends (by value) 0 0.000 / 0.35 0.000; highest factor 0.000/0.174; highest width 0.000
+(a) THE REAL CLOSE PAIRS: the edge rule's posterior (amplitudes 0 and 1 averaged) on the box (0.0, 0.35); end shares (reading: below 0.05) and the distance in nodes from the best node to each end a clause of stop_set reads (reading: at least 2)
+  H0 674 r n half A:
+    noise factor Q1 (12 nodes 0.9 .. 16.5): best node 8.4 (share 0.156); high end 16.5: share 0.000, best node 2 nodes away
+    spread Q1 (4 nodes 0 .. 0.3): best node 0.1 (share 0.632); high end 0.3: share 0.000, best node 2 nodes away
+    noise factor Q2 (12 nodes 0.9 .. 16.5): best node 11.8 (share 0.677); high end 16.5: share 0.186  OUTSIDE, best node 1 nodes away  OUTSIDE
+    spread Q2 (4 nodes 0 .. 0.3): best node 0.1 (share 0.639); high end 0.3: share 0.000, best node 2 nodes away
+    second width (6 nodes 0 .. 0.45): best node 0.1 (share 0.729); high end 0.45: share 0.000, best node 3 nodes away
+    companion scale (7 nodes 0.5 .. 4): best node 1.4 (share 0.347); low end 0.5: share 0.002, best node 3 nodes away; high end 4: share 0.017, best node 3 nodes away
+    f_c box (8 nodes 0 .. 0.35): best node 0.05 (share 0.708); high end 0.35: share 0.000, best node 6 nodes away
+  H0 674 r n half B:
+    noise factor Q1 (12 nodes 0.9 .. 16.5): best node 8.4 (share 0.168); high end 16.5: share 0.000, best node 2 nodes away
+    spread Q1 (4 nodes 0 .. 0.3): best node 0.1 (share 0.526); high end 0.3: share 0.000, best node 2 nodes away
+    noise factor Q2 (12 nodes 0.9 .. 16.5): best node 11.8 (share 0.692); high end 16.5: share 0.172  OUTSIDE, best node 1 nodes away  OUTSIDE
+    spread Q2 (4 nodes 0 .. 0.3): best node 0.1 (share 0.599); high end 0.3: share 0.000, best node 2 nodes away
+    second width (6 nodes 0 .. 0.45): best node 0.1 (share 0.723); high end 0.45: share 0.000, best node 3 nodes away
+    companion scale (7 nodes 0.5 .. 4): best node 1 (share 0.346); low end 0.5: share 0.002, best node 2 nodes away; high end 4: share 0.028, best node 4 nodes away
+    f_c box (8 nodes 0 .. 0.35): best node 0.05 (share 0.689); high end 0.35: share 0.000, best node 6 nodes away
+  H0 730 r n half A:
+    noise factor Q1 (12 nodes 0.9 .. 16.5): best node 8.4 (share 0.149); high end 16.5: share 0.000, best node 2 nodes away
+    spread Q1 (4 nodes 0 .. 0.3): best node 0.1 (share 0.647); high end 0.3: share 0.000, best node 2 nodes away
+    noise factor Q2 (12 nodes 0.9 .. 16.5): best node 11.8 (share 0.685); high end 16.5: share 0.175  OUTSIDE, best node 1 nodes away  OUTSIDE
+    spread Q2 (4 nodes 0 .. 0.3): best node 0.1 (share 0.658); high end 0.3: share 0.000, best node 2 nodes away
+    second width (6 nodes 0 .. 0.45): best node 0.1 (share 0.728); high end 0.45: share 0.000, best node 3 nodes away
+    companion scale (7 nodes 0.5 .. 4): best node 1.4 (share 0.349); low end 0.5: share 0.002, best node 3 nodes away; high end 4: share 0.020, best node 3 nodes away
+    f_c box (8 nodes 0 .. 0.35): best node 0.05 (share 0.726); high end 0.35: share 0.000, best node 6 nodes away
+  H0 730 r n half B:
+    noise factor Q1 (12 nodes 0.9 .. 16.5): best node 8.4 (share 0.170); high end 16.5: share 0.000, best node 2 nodes away
+    spread Q1 (4 nodes 0 .. 0.3): best node 0.1 (share 0.544); high end 0.3: share 0.000, best node 2 nodes away
+    noise factor Q2 (12 nodes 0.9 .. 16.5): best node 11.8 (share 0.707); high end 16.5: share 0.174  OUTSIDE, best node 1 nodes away  OUTSIDE
+    spread Q2 (4 nodes 0 .. 0.3): best node 0.1 (share 0.612); high end 0.3: share 0.000, best node 2 nodes away
+    second width (6 nodes 0 .. 0.45): best node 0.1 (share 0.740); high end 0.45: share 0.000, best node 3 nodes away
+    companion scale (7 nodes 0.5 .. 4): best node 1 (share 0.335); low end 0.5: share 0.002, best node 2 nodes away; high end 4: share 0.027, best node 4 nodes away
+    f_c box (8 nodes 0 .. 0.35): best node 0.05 (share 0.710); high end 0.35: share 0.000, best node 6 nodes away
+  (a) numbers outside the reading: 8
+(b) THE FIRST 200 MOCK REAL SKIES OF POWER MARK 3 per H0, direction and truth (0, 1): drawn by ref_unit_dir as power mark 3 draws them (N 2000 per case, seed base 3,600,000,000, truth delta 0), read in every unit [(674, 'n'), (730, 'n')] by stop_sets_sky; a sky stops if in some unit the same clause fires under both amplitudes. Reading: every one-direction stop share at most 0.12 (the registered line 0.2)
+  drawn: H0 674 A->B, truths 0 and 1, 2000 skies each, in 185 s
+  drawn: H0 674 B->A, truths 0 and 1, 2000 skies each, in 182 s
+  drawn: H0 730 A->B, truths 0 and 1, 2000 skies each, in 182 s
+  drawn: H0 730 B->A, truths 0 and 1, 2000 skies each, in 180 s
+  sky of H0 674, A->B, truth 0: stopped 44 of 200, share 0.220  OUTSIDE; by clause (a sky under each clause that fires) {'fpm Q2 top': 40, 'kw high': 3, 'kw low': 2}
+  sky of H0 674, A->B, truth 1: stopped 24 of 200, share 0.120; by clause (a sky under each clause that fires) {'fpm Q2 top': 15, 'kw high': 7, 'kw low': 6}
+  sky of H0 674, B->A, truth 0: stopped 39 of 200, share 0.195  OUTSIDE; by clause (a sky under each clause that fires) {'fpm Q2 top': 33, 'kw high': 7, 'kw low': 2}
+  sky of H0 674, B->A, truth 1: stopped 37 of 200, share 0.185  OUTSIDE; by clause (a sky under each clause that fires) {'fpm Q2 top': 33, 'kw high': 5, 'kw low': 2}
+  sky of H0 730, A->B, truth 0: stopped 55 of 200, share 0.275  OUTSIDE; by clause (a sky under each clause that fires) {'fpm Q2 top': 48, 'kw high': 6, 'kw low': 4}
+  sky of H0 730, A->B, truth 1: stopped 32 of 200, share 0.160  OUTSIDE; by clause (a sky under each clause that fires) {'fpm Q2 top': 18, 'kw high': 7, 'kw low': 9}
+  sky of H0 730, B->A, truth 0: stopped 33 of 200, share 0.165  OUTSIDE; by clause (a sky under each clause that fires) {'fpm Q2 top': 26, 'kw high': 11}
+  sky of H0 730, B->A, truth 1: stopped 44 of 200, share 0.220  OUTSIDE; by clause (a sky under each clause that fires) {'fpm Q2 top': 35, 'kw high': 8, 'kw low': 5}
+  (b) numbers outside the reading: 7
+numbers outside the reading: (a) 8, (b) 7. The trial has no verdict.
+run time 1111 s; failed checks of the program during the run: none

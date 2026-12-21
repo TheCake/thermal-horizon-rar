@@ -1,0 +1,8 @@
+WB4 TABLES: THE SHA-256 LIST OF THE TWELVE TABLES (both H0, six populations)
+program calcs/dr4_wb4_join.py SHA-256 64e950bcd049f9e68aa6c1939709eb95626346d43d5f5a091e16bac83bb75a06; run 2026-12-21 14:43:08 UTC
+axis order (lpp): amplitude, stratum, f_c, far-star, noise factor (4), companion scale (5), spread, second width (7), bin, v, angle; STD and SYN: the first eight
+grid: noise factor [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5, 23.1, 32.3]; companion scale [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0]; second width [0.0, 0.045, 0.1, 0.2, 0.3, 0.45] km/s; mark 1e-09
+CHECK records: data/dr4_wb4_join_674.txt and data/dr4_wb4_join_730.txt end in VERDICT: PASS -> PASS
+data/dr4_wb4_tables.sha256: 24 files; its SHA-256 53c57afdc4a731b560b8774274267930d51012a319451ed5c5e5064c1c352588
+checks: 1 of 1 PASS; run time 18 s
+VERDICT: PASS

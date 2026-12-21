@@ -1,0 +1,22 @@
+CHECK seeds-probe: the program imported in both modes -> PASS
+CHECK seeds-identity-wb3: identity mode: SEED {'mark2': 20261220, 'mark3': 20261221, 'boot': 20261222, 'rates': 1020261223} (WB3: {'mark2': 20261220, 'mark3': 20261221, 'boot': 20261222, 'rates': 1020261223}), outputs dr4_wb4id_*, 12 factors, list data/dr4_wb3_tables.sha256 -> PASS
+CHECK seeds-wb4-raised: WB4 mode: SEED {'mark2': 1020261220, 'mark3': 1020261221, 'boot': 1020261222, 'rates': 2020261223} (WB3 + 1,000,000,000: {'mark2': 1020261220, 'mark3': 1020261221, 'boot': 1020261222, 'rates': 2020261223}); repeat offset 500; 14 factors ending [16.5, 23.1, 32.3]; list data/dr4_wb4_tables.sha256 -> PASS
+  seed intervals (lowest, highest) per family:
+    mark2 reference and mock skies (seed_case): WB3 [20261220, 28174210]  WB4 [1020261220, 1028174210]
+    mark2 goodness of fit (+GOF_OFFSET): WB3 [40261220, 48174210]  WB4 [1040261220, 1048174210]
+    mark2-repeat reference and mock skies (seed_case): WB3 [20261720, 28174710]  WB4 [1020261720, 1028174710]
+    mark2-repeat goodness of fit (+GOF_OFFSET): WB3 [40261720, 48174710]  WB4 [1040261720, 1048174710]
+    mark3 reference and mock skies (seed_case): WB3 [20261221, 28174211]  WB4 [1020261221, 1028174211]
+    mark3 goodness of fit (+GOF_OFFSET): WB3 [40261221, 48174211]  WB4 [1040261221, 1048174211]
+    mark3-repeat reference and mock skies (seed_case): WB3 [20261721, 28174711]  WB4 [1020261721, 1028174711]
+    mark3-repeat goodness of fit (+GOF_OFFSET): WB3 [40261721, 48174711]  WB4 [1040261721, 1048174711]
+    mark3 others (+OTHERS_OFFSET): WB3 [90261221, 98174211]  WB4 [1090261221, 1098174211]
+    boot: WB3 [20261222, 20261222]  WB4 [1020261222, 1020261222]
+    rates (every mock, +500, reference and goodness-of-fit seed of rates_seeds): WB3 [1050261223, 1123253243]  WB4 [2050261223, 2123253243]
+  intervals (WB3, WB4) that meet: [('rates (every mock, +500, reference and goodness-of-fit seed of rates_seeds)', 'mark3 others (+OTHERS_OFFSET)')] (a meeting interval is not yet a shared seed)
+CHECK seeds-disjoint: 218,951 seed values of WB3 and 218,951 of WB4 (every family above, enumerated by the program's own seed_case and rates_seeds): no value shared -> PASS
+CHECK seeds-32bit: the largest seed of WB4 2,123,253,243 below 2^31 - 1 = 2,147,483,647 -> PASS
+  the reach of power mark 3 seeds SeedSequence([base, 7, ih, d, amplitude code, k]): base WB3 20261221 / WB4 1020261221 (repeat + 500); other entropy, other streams
+  rates seeds enumerated: WB3 14950, WB4 14950
+checks: 5 of 5 PASS
+IDENTITY seeds: PASS

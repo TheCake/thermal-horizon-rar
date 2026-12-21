@@ -1,0 +1,9 @@
+  WB3 data/dr4_wb3_decide_work_09d95b03f5fe4b92/ref_h674_rn_d0.pkl; copy data/dr4_wb4id_decide_work_ec4e382e8eff0a5b/ref_h674_rn_d0.pkl
+CHECK ref-keys: top-level keys ['checks', 'configuration_sha256', 'data', 'ident', 'identity'] / ['checks', 'configuration_sha256', 'data', 'ident', 'identity'] -> PASS
+CHECK ref-data: 47 arrays of the reference part (T, Tq, T4, wdev per case; the counts of the mock skies): every array equal bit for bit, same dtype and shape -> PASS
+CHECK ref-ident: identity fields but b1 and program equal: {"list": "q", "tables": "fa8fc69d81cc15f787223a2c690cdedf21d845927c101b725f4b4de99267d6ae", "base": 20261221, "hs": [674, 730], "first": null, "nref": 2000, "nres": 100, "nmockboot": 200, "nmockstop": 200, "cls": "real", "switches": {"truths": "posterior", "caps": true, "clauses": "outside"}} -> PASS
+  b1 SHA-256 WB3 ac2f7df475e5c56aa462705d0568795701cbccd260e60bdb0166b32faa932958 / copy e7bcd8a6ed8335beb9b57e1fa0e52b932bdf24fa6d66b2bf37c94c10c828e08b; program WB3 cb45188240a594ff8354c65eb9a6832a18b8349ffa9e4499354eb8e019d83757 / copy dc75475a1958e5b7f51d1927625d40f6e7c56c2f68e5a232be1c42c7b6201be4
+CHECK ref-checks: 42 checks (name, result) equal -> PASS
+CHECK ref-configuration: configuration SHA-256 247b16515e8fe9c8cbb3d5e3e0bb927114274400a46642f146147eae2ccf28be / 247b16515e8fe9c8cbb3d5e3e0bb927114274400a46642f146147eae2ccf28be -> PASS
+checks: 5 of 5 PASS
+IDENTITY ref: PASS

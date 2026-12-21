@@ -1,0 +1,29 @@
+CHECK b1-record-lines: 123 / 123 lines; differing after normalisation 0 -> PASS
+  lines differing before normalisation: 3; examples:
+    line 6: WB3 "WB3 DECISION PROGRAM, B1 (the close pairs). Machine clock 2026-12-21 10:07:43 UTC. Units H0 [674, 730] x r ['n']; noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3"
+    line 6: copy "WB3 DECISION PROGRAM, B1 (the close pairs). Machine clock 2026-12-21 12:04:18 UTC. Units H0 [674, 730] x r ['n']; noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3"
+    line 121: WB3 'run time 144 s; program SHA-256 cb45188240a594ff8354c65eb9a6832a18b8349ffa9e4499354eb8e019d83757; class real'
+    line 121: copy 'run time 217 s; program SHA-256 dc75475a1958e5b7f51d1927625d40f6e7c56c2f68e5a232be1c42c7b6201be4; class real'
+    line 122: WB3 'result data/dr4_wb3_decide_b1_all.pkl; status OK; its SHA-256 in dr4_wb3_decide_b1_all.pkl.sha256; the gate comes last'
+    line 122: copy 'result data/dr4_wb4id_decide_b1_all.pkl; status OK; its SHA-256 in dr4_wb4id_decide_b1_all.pkl.sha256; the gate comes last'
+CHECK b1-lines-B1: 1 lines of WB3 holding 'B1:', equal in the copy (verbatim): True -> PASS
+CHECK b1-lines-f_c-box-ends: 4 lines of WB3 holding 'f_c box ends', equal in the copy (verbatim): True -> PASS
+CHECK b1-lines-joint-best-node: 12 lines of WB3 holding 'joint best node', equal in the copy (verbatim): True -> PASS
+CHECK b1-lines-EDGE-CLAUSE: 0 lines of WB3 holding 'EDGE CLAUSE', equal in the copy (verbatim): True -> PASS
+CHECK b1-pkl-verdict: verdict: equal -> PASS
+CHECK b1-pkl-box: box: equal -> PASS
+CHECK b1-pkl-grown: grown: equal -> PASS
+CHECK b1-pkl-stops: stops: equal -> PASS
+CHECK b1-pkl-stopped_by: stopped_by: equal -> PASS
+CHECK b1-pkl-units: units: equal -> PASS
+CHECK b1-pkl-ok: ok: equal -> PASS
+CHECK b1-pkl-kind: kind: equal -> PASS
+CHECK b1-pkl-gof: gof: equal -> PASS
+CHECK b1-pkl-bestnode: bestnode: equal -> PASS
+CHECK b1-pkl-b1_close_sha256: b1_close_sha256: equal -> PASS
+CHECK b1-pkl-list_sha256: list_sha256: equal -> PASS
+CHECK b1-pkl-posterior: 12 posteriors (480 arrays): every array equal bit for bit (difference 0) -> PASS
+CHECK b1-pkl-cfg: the configuration dict stored with the result equal -> PASS
+  WB3 verdict PASS, copy verdict PASS; box (0.0, 0.35) / (0.0, 0.35)
+checks: 19 of 19 PASS
+IDENTITY b1: PASS
