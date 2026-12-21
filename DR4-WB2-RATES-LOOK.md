@@ -71,3 +71,33 @@ of the fit alone: tables have to be built for the new nodes. Questions 3 and 4 c
 
 Cost, stated before the build: one table is built alone first to measure the time; the six follow only if that one takes less than
 90 minutes.
+
+## Dated addition 2 (2026-12-21, after question 3 was read and before any program of question 6 is written or run)
+
+Question 3 is answered (data/dr4_wb2_look_fit_long.txt): on the nine nodes the new end node 4.0 holds 0.014 to 0.031 of the
+companion scale's marginal, where the end node 1.4 of the six held 0.38 to 0.49. One question follows from that answer and is fixed
+here first.
+
+6. Would the mock skies of the error rates have stopped on the longer grid? Only the close-pair step of mock skies is run: the wide
+   bins of a mock sky are neither drawn nor read, no reference sky is drawn, no word and no letter is computed. No real pair is read
+   beyond what the look already holds. Three arms, each of 200 mock skies per registered truth (Newton, the law at 1, the law at 0.8),
+   with the seeds of the gate:
+   - Arm A, the control. The registered configuration in full: six nodes, the four weights, the stored tables, the registered
+     close-pair result as the source of the truths. Mark, fixed here: for every one of the 600 mock skies the program returns the
+     status (read or stop) and the stop clauses that the gate's part records hold, 600 of 600.
+   - Arm B, the bridge. Six nodes, the weight held at 0.20, H0 as the gate's; truths drawn from the look's six-node posterior, mock
+     close pairs from the stored tables of weight 0.20. The clause of the weight axis is not read (the axis has one node). Mark,
+     fixed here: the share of stopped skies, pooled over the 600, within 0.08 of arm A's share counted without the weight clause
+     (three standard errors of the difference of two samples of 600).
+   - Arm C, the answer. Nine nodes (0.25 to 4.0), the weight held at 0.20, H0 as the gate's; truths drawn from the look's nine-node
+     posterior, mock close pairs from the joined tables, the edge rule exactly as the test codes it (the growth of the f_c box
+     included). Reported: stops per clause, per truth and per truth node of the companion scale and of the second width; the number
+     of skies that go on to be read, per truth, beside the gate's line of 160 of 200, with the exact 95 per cent binomial interval.
+   - If mark A fails it is reported as failed, and arm C is shown but not read as an answer. If mark B fails, arm C is shown with
+     that said beside it.
+   - What this cannot say: the weight clause on the longer grid (3 of the gate's 600 skies stopped on it); the rate of wrong words on
+     the longer grid (it needs the full read of every mock sky); the power; the other value of H0.
+
+Program calcs/dr4_wb2_look_trial.py, output data/dr4_wb2_look_trial.txt. No table is built and no file of the test is changed.
+Cost: minutes of computing. This is a look, like the rest of this plan: it gives no letter and moves no credence, and it is not a
+gate of any test.
