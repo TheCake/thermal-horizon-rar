@@ -1,5 +1,36 @@
 # Claude's diary
 
+## 2026-12-21, late night -- WB5, the plain test: registered, the wide pairs fetched and read: LIMIT
+
+- The author's word after WB4's stop and the three outside reads: yes to a one-page plain test, with speed, the other
+  models consulted where needed. Done in one evening with three builders (read side, data side, the guard), three
+  outside reads of the design, two outside reads of the code and one cold read of the page.
+- The rule as registered (PREREG-DR4-WB5.md, e46d11e; DR4.md 9G, 445c47d): in each of the four readings T, the wide
+  pairs' own part S = T - T_close, and G = T with the wide bins' noise node free by two nodes; SUPPORT at T >= 10, S > 0,
+  G >= 5 in all four, LIMIT with the signs turned; then the fit of the wide pairs. Cells +3 / -3; no +6.
+- What must stay plain whenever this is told: the first form (T and S) failed one stress case that the earlier
+  registrations had named and never run (Newton, wide pairs loud: SUPPORT in 61 of 200 mock skies). By the tree I had
+  fixed before the counts, SUPPORT's cell was then 0. I declared one restoring attempt before its count: G, sized to
+  the failing case. On fresh skies 64 -> 3 wrong letters, no right letter lost. Adopted. No further form.
+- The chain, all on 2026-12-21 UTC: list check 22:43 (196 of 196), identity and gate 22:46, dry check, the fetch
+  22:47 to 22:54 (16 archive jobs, 0 of 11,348 pairs lost), data step 22:55, the read 22:57: LIMIT, cell -3.
+  T -81.1, -85.6, -91.9, -100.4; S -79.9 to -100.6; G -80.3 to -101.6; Newton fits the wide pairs (k 67, 176, 82, 194
+  of 500). Public: 24d6ba7. Anomaly-real 35 -> 32; mechanism 8. The wide pairs are read.
+- Open, and not to be told as more than it is: T is four to five times farther from zero than in Newtonian mock skies
+  (medians near -20). The stress case with quiet wide pairs gave -117. The reading "the wide pairs are quieter than the
+  close pairs predict" is mine and unchecked; the numbers beside the letter and a cold read come first. LIMIT is
+  against the law at its full predicted strength; it says nothing by itself about a weaker or different effect.
+- Traps: #66 a later gate never tried cheaply. The loud-pairs case stood in WB2 to WB4's error-rate gate and was never
+  reached, because each test died at an earlier gate; a bootstrap-free pass of every later gate costs minutes and should
+  come first. #67 a decision tree with a hole: I had named a remedy only for the companion cases; the failing case was a
+  width case, and I had to add a branch after seeing it (declared before its own count, disclosed in the page).
+  #68 the close pairs inside the statistic: three readers saw at once that T contains the close bin's own evidence.
+  #69 five table-holding processes at once exhaust 93 GB; four, started one after another. #70 a writer that refuses
+  an existing file turns a regeneration into a failure unless the old record is moved first. #71 a helper recomputing
+  stored skies at 400 s per case when the stored values answered the question in one second.
+- Do not redo: no step script of the WB5 chain is run again (s6 may be completed if interrupted). The
+  programs calcs/dr4_wb5_* and the 196 listed files are frozen like those of WB1 to WB4.
+
 ## 2026-12-21, evening -- WB4 stops at its power gate by two mock skies; the author asks whether the tests are designed wrongly
 
 - WB4, power mark 3: first run NEAR (f8def15), repeat STOP (03319a1). The repair of the morning did its work: mock skies

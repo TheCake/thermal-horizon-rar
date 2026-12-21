@@ -9,31 +9,29 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-21 18:40 UTC = 19:40 CET; state: private/t3_prep/STATE.md)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-21 23:00 UTC = 00:00 CET of 12-22; state: private/t3_prep/STATE.md)
 
 - Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8),
   §9B (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions (a3d2a43, 1a235e7).
 - **Test 3 STOPPED: contributes 0, never restarted, Test 4 not run; DESCRIPTIVE READ (14,070
-  pairs): no letter.** 35 moves only by a NEW registered test on unread pairs, 8 only by Test 5 or P10.
+  pairs): no letter.** 8 moves only by Test 5 or P10.
 - **PAPER 1 (0.22): new title, notice 28 + dated addition (bbd7334); limit still withdrawn; revised
   draft the author's; count 27.**
 - **MODEL DEFECT (5b2c6b0) corrected in STAGE 4QK; old non-zero amplitudes superseded. 4QL: LIKE
   NEWTON for the occupation law at 0.9, simple UNDECIDED at 0.9; NOT BLIND. 4QM: weight at 0.15.**
-- **DR4 (WB1, signed 12-19; §9C 00a0e75, 0e54dee) STOPPED 12-20 04:27 UTC at its close-pair step.
-  DR4 (WB2; §9D 230e089, 1bb1655) STOPPED 12-20 23:55 UTC at gate 2, the error rates (309ebf3: the
-  edge rule stopped a third of the mock skies). Each contributes 0; nothing of them is rerun.
-  FROZEN: every calcs/dr4_wb1_* and calcs/dr4_wb2_* file and WB2's 262 hash lines.** Look after
-  WB2: DR4-WB2-RATES-LOOK.md (to b081f23).
-- **DR4 (WB3; §9E d68d0cf, registration 3f3cb7f): gate 1 passed; STOPPED 12-21 13:06 UTC at power
-  mark 3 (0e45381): 0.115-0.290 of the mock skies stopped at the read (line 0.20; noise factor of Q2
-  on its top node 16.5). Contributes 0; nothing rerun. FROZEN: calcs/dr4_wb3_*, 170 hash lines.**
-- **DR4 (WB4; §9F 1b51c87, registration 31f407e, not signed by the author): gate 1 passed; STOPPED
-  12-21 18:34 UTC at power mark 3 (03319a1): the stop at the read passes (0.035-0.110) but SUPPORT's
-  weakest case is 0.500, then 0.490 in the repeat (line 0.50). Contributes 0; nothing of it is rerun.
-  FROZEN: calcs/dr4_wb4_*, 175 hash lines. Wide pairs UNREAD; 35, 8. NO FETCH without the author.**
-- **AUTHOR 12-21 evening: are the tests designed wrongly? Three outside reads with the code + a count
-  on stored mock skies (private/t3_prep/ext_reads_1221d/, wb4/reportL.md): engine sound, letter rule
-  and gates over-built. PROPOSED, awaits his YES: a one-page plain test on the same statistic.**
+- **DR4 tests WB1 to WB4 (§9C to §9F) each STOPPED at a gate before the fetch (12-20, 12-21); each
+  contributes 0; nothing of them is rerun. FROZEN: every calcs/dr4_wb1_* to dr4_wb4_* file and
+  their hash-listed files (262, 170, 175 lines).**
+- **WB5, THE PLAIN TEST (§9G 445c47d; registration e46d11e, 196 hash lines; gate 76fabf5; the
+  author's yes of 12-21 evening, page unread by him): the 11,348 wide pairs FETCHED (16 jobs, 0
+  lost) and READ 12-21 22:57 UTC -> LIMIT, CELL -3 (24d6ba7): T -81 to -100 in the four readings
+  (line -10), S and G alike, Newton fits the wide pairs (k 67-194 of 500). ANOMALY-REAL 35 -> 32;
+  mechanism 8. The wide pairs are READ. FROZEN: calcs/dr4_wb5_*, its records; no step script of
+  private/t3_prep/wb5/run is run again.**
+- **OPEN after WB5: T is far below Newtonian mock skies (medians near -20; the quiet-pairs stress
+  case gave -117): read data/dr4_wb5_beside.txt and have it cold-read BEFORE any interpretation.
+  LIMIT is against the law at FULL strength only. Its rule had two forms that evening: the first
+  failed one stress case, the guard G was declared before its count (PREREG-DR4-WB5.md §5, §10).**
 - **IDEA-INDEX.md**: grep before any new test; one row per verdict (calcs/index_add.py). **OBJECT
   TABLE: 2 of 6 locked tests spent; never rerun object_locked.py except with `check`.**
 
