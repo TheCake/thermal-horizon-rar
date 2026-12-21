@@ -1,0 +1,12 @@
+list: q
+list_sha256: df46c118e218d09a6bccd09747f1599ba088d0be91a8a65f7baef3a1acb1eae7
+status: OK
+class: real
+configuration calcs/dr4_wb4_cfg.json SHA-256 7145caa660edfa05e8de15089ac437f3c15a40519f1028a0b7c50fe4590dbd29; mode WB4; settings {"clean": [0, 1], "weights": [0.2], "box": [0.0, 0.35], "t4_clause": false, "mark2": false}
+WB4 DECISION PROGRAM, RESOLVE mark3. Machine clock 2026-12-21 18:33:44 UTC. Near quantities of the first run: ['SUPPORT'].
+resolve-mark3-inputs PASS: repeat clean; first run and repeat share program, tables, b1
+  SUPPORT: first run True, repeat False -> NOT RESOLVING / vetoed
+UPWARD LETTER IN FORCE AFTER THE REPEAT: SUPPORT; ELIGIBILITY: STOP
+checks: 1 of 1 PASS
+run time 1 s; program SHA-256 dc75475a1958e5b7f51d1927625d40f6e7c56c2f68e5a232be1c42c7b6201be4; class real
+result data/dr4_wb4_decide_mark3_resolved.pkl; status OK; its SHA-256 in dr4_wb4_decide_mark3_resolved.pkl.sha256; the gate comes last
