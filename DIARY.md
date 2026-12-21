@@ -1,5 +1,53 @@
 # Claude's diary
 
+## 2026-12-21, afternoon -- WB3 stops at its power gate; WB4 registered by 15:03 UTC, gate 1 passes
+
+WB3's power mark 3 ended NEAR at 11:32 UTC and its repeat confirmed a STOP at 13:06 UTC (0e45381):
+the hypotheses resolve, LIMIT is within reach, SUPPORT sits at its line in both runs (0.510, 0.520
+in the weakest case), and the share of mock skies stopped at the read was 0.115 to 0.290 against a
+line of 0.20. The clause was the top node 16.5 of the noise factor of the second-cleanest stratum,
+next to which the real close pairs sit (best node 11.8, 0.17 to 0.19 on the end). Third grid in a
+row whose end sat one node from the data (WB1, WB2, WB3).
+
+Three outside reads, asked at once, chose the same route: lengthen that grid, one more registered
+attempt, no line moved, at about 30 per cent to reach the read. WB4 is that: fourteen factor nodes
+to 32.3, every seed base raised by 1e9, the two mock-sky gates in a fixed order. The tables were
+repaired the fast way: a build of only the nodes 16.5, 23.1, 32.3 (twelve builds, 78 to 86 minutes
+side by side), the node 16.5 equal to WB3's stored table with difference 0, then a join along the
+factor axis (54 of 54 checks at each boost table). Trial before the freeze: the close pairs put
+0.000 on the new end, and 0.030 to 0.105 of the mock skies stop at the read (on WB3's tables
+0.120 to 0.275). Amendment 9F 1b51c87 (15:01 UTC), registration 31f407e (15:03), gate 1 PASS
+60 of 60 (b7ae079, 15:07), power mark 3 started 15:08 UTC.
+
+Traps met this afternoon:
+
+#58 A gate left untrialled. Before WB3's freeze the trial with outside seeds exercised the error
+rates only; the stop at the read, which power mark 3 counts, has a clause the edge rule lacks (the
+noise factor), and gate 1's own record printed 0.186 on that end in plain sight. Rule: before a
+freeze look at EVERY axis that ANY stop rule reads (end share under 0.05, best node at least two
+nodes from the end) and trial EVERY gate with seeds outside its own.
+
+#59 A recommendation before the code. I told the author a descriptive read could be made "this
+evening" and took it back ten minutes later: the stop at the read takes its posterior from all
+bins, the wide pairs included, so on the short grid the read itself could have stopped. Rule: read
+in the code what a step uses before recommending it.
+
+#60 A record landing in data/ while a rehearsal watches data/. My count of WB3's stops wrote its
+record during the helper's chain rehearsal and failed its last step (37 of 38); rerun 38 of 38.
+Rule: while a watching rehearsal runs, new records go elsewhere or the helper is told.
+
+#61 Credit to the wrong record. A fresh read of the two drafts found no wrong number but seven
+slips of wording, among them "the gate found" for what the later count found, and a share called
+"the read's own rule" where the gate's record itself calls it a one-direction upper value.
+
+Do not redo: no step script of run_1222 is run twice; every calcs/dr4_wb4_* file and the 175
+listed files are frozen from 31f407e; nothing of WB1, WB2, WB3 is rerun.
+
+The fork now: power mark 3 PASS -> the error rates (about seven hours; set the memory budget from
+the measured parts), then the fetch, attended, with no restart pending. NEAR -> the one repeat.
+STOP -> no fetch; the question to the author stands (a descriptive read with all cells 0, which
+needs his YES, or close the line).
+
 ## 2026-12-21, morning -- WB3: the author's push, three outside reads, a registration by 10:07 UTC
 
 The author at 04:15 UTC: "Please just please lets move closer to DR4 finally.. You are offiicially
