@@ -1,0 +1,47 @@
+WB2 LOOK, QUESTION 5 (second half): OUTER VELOCITY CELLS OF THE CLOSE PAIRS, OBSERVED AND FITTED
+program calcs/dr4_wb2_look_fit.py SHA-256 5da923d1efea3dc62e4885c4ff99ffad53a1ccdd5b9a08e1bec13ba536ea6ae7; run 2026-12-21 02:51:16 UTC
+gate-1 files at start: data/dr4_wb2_decide_b1_all.txt 7eb49c617c0e40834f468e0a925ca98fea50340e04f0ee0cd22d3c71000e7bd1; data/dr4_wb2_decide_b1_all.pkl de6704801b7fca869a38ee217aab03b0462cb96e9eaf055c7242e3df906a8b18; data/dr4_wb2_gate_B1.txt af44015f558dea091ad50197278ef80f656c5b548d409d8f22586dfab0f051c0
+
+per stratum: observed share of the close pairs in the outer velocity cells, and the fitted share (the half's model cell probabilities, close bin, at the joint best node of the fit of that half) on six and nine scale nodes; weight 0.2, H0 67.4
+
+outer cells: v/v_c > 1.44 (bins 15-19)
+  Q1 (5181 pairs): observed 0.0069 (36 pairs); fitted six/nine nodes: A law 0 0.0070/0.0070; A law 1 0.0069/0.0069; A law 0.8 0.0068/0.0068; B law 0 0.0069/0.0069; B law 1 0.0071/0.0071; B law 0.8 0.0061/0.0061
+  Q2 (6128 pairs): observed 0.0086 (53 pairs); fitted six/nine nodes: A law 0 0.0089/0.0089; A law 1 0.0092/0.0092; A law 0.8 0.0092/0.0092; B law 0 0.0088/0.0088; B law 1 0.0092/0.0092; B law 0.8 0.0092/0.0092
+  Q3 (7959 pairs): observed 0.0261 (208 pairs); fitted six/nine nodes: A law 0 0.0223/0.0223; A law 1 0.0228/0.0228; A law 0.8 0.0227/0.0227; B law 0 0.0220/0.0220; B law 1 0.0225/0.0225; B law 0.8 0.0225/0.0225
+  Q4 (8111 pairs): observed 0.1080 (876 pairs); fitted six/nine nodes: A law 0 0.0607/0.0607; A law 1 0.0613/0.0613; A law 0.8 0.0611/0.0611; B law 0 0.0600/0.0600; B law 1 0.0607/0.0607; B law 0.8 0.0605/0.0605
+
+outer cells: v/v_c > 1.08 (bins 14-19)
+  Q1 (5181 pairs): observed 0.0475 (246 pairs); fitted six/nine nodes: A law 0 0.0502/0.0502; A law 1 0.0495/0.0495; A law 0.8 0.0494/0.0494; B law 0 0.0497/0.0497; B law 1 0.0511/0.0511; B law 0.8 0.0465/0.0465
+  Q2 (6128 pairs): observed 0.0599 (367 pairs); fitted six/nine nodes: A law 0 0.0599/0.0599; A law 1 0.0610/0.0610; A law 0.8 0.0609/0.0609; B law 0 0.0594/0.0594; B law 1 0.0607/0.0607; B law 0.8 0.0605/0.0605
+  Q3 (7959 pairs): observed 0.0940 (748 pairs); fitted six/nine nodes: A law 0 0.0922/0.0922; A law 1 0.0933/0.0933; A law 0.8 0.0932/0.0932; B law 0 0.0918/0.0918; B law 1 0.0930/0.0930; B law 0.8 0.0926/0.0926
+  Q4 (8111 pairs): observed 0.2352 (1908 pairs); fitted six/nine nodes: A law 0 0.1503/0.1503; A law 1 0.1512/0.1512; A law 0.8 0.1510/0.1510; B law 0 0.1495/0.1495; B law 1 0.1506/0.1506; B law 0.8 0.1503/0.1503
+
+CHECK gate1-unchanged: the three gate-1 files hash the same at the end: data/dr4_wb2_decide_b1_all.txt 7eb49c617c0e40834f468e0a925ca98fea50340e04f0ee0cd22d3c71000e7bd1; data/dr4_wb2_decide_b1_all.pkl de6704801b7fca869a38ee217aab03b0462cb96e9eaf055c7242e3df906a8b18; data/dr4_wb2_gate_B1.txt af44015f558dea091ad50197278ef80f656c5b548d409d8f22586dfab0f051c0 -> PASS
+CHECK no-file-written: data/: no file changed ([]) and none added ([]) before the outputs of this program -> PASS
+inputs: data/dr4_wb1_data_B1.npz SHA-256 8d89b33fa392e461bae3be1ed6089d2e715bc8876525cf218f509472f07b2f1e; data/dr4_wb1_data_B1_pairs.csv SHA-256 9cef0bc5f4acd80d45df990b9824bc2f2b4a3bcf6bb55c8b71894dac53b24e81; data/dr4_wb1_data_B1_status.txt SHA-256 092f94d89171629b239966c788e387a7464196197750185dace77b75e7b0de38; data/dr4_wb2_decide_b1_all.pkl SHA-256 de6704801b7fca869a38ee217aab03b0462cb96e9eaf055c7242e3df906a8b18; data/dr4_wb1_pull_A_20261219T112642Z/kept_pairs.csv SHA-256 456790b6556f9dba219eee2cba46bd6c1d225beb6ff386f6d64db4204d0fc33e; the decision program calcs/dr4_wb2_decide.py SHA-256 4965a0bc0b756877f3a563d91e72f0042e92e4eda2b979f2faf4115cb0f02df6
+  table data/stage9i_tables_t3wb2xq674w20rnp31_31_BE.npz 3126128 bytes SHA-256 a5d0ce0d1df6fb42c800adf3f1756047257c13b0eb86a50bd47a59857f126496
+  table data/stage9i_lpp_t3wb2xq674w20rnp31_31_BE.npy 849346688 bytes SHA-256 4c56eaeab2c112d3be0dafa6c3c1f27056cb03c1a06a07c4689309069b694f2f
+  table data/stage9i_tables_t3wb1q674w20rnp31_31_BE.npz 4674416 bytes (stored)
+  table data/stage9i_lpp_t3wb1q674w20rnp31_31_BE.npy 1274019968 bytes (stored)
+  table data/stage9i_tables_t3wb2xq674w20rnp202_202_BE.npz 3126128 bytes SHA-256 18b7b47d661e103fc564380c207296faebcbeac6a319d6ef9e96de7731c87fb7
+  table data/stage9i_lpp_t3wb2xq674w20rnp202_202_BE.npy 849346688 bytes SHA-256 22001d2eef9b0cbf185c5167f16e3762f67ef002156a1e8114451253c2cc4d8b
+  table data/stage9i_tables_t3wb1q674w20rnp202_202_BE.npz 4674416 bytes (stored)
+  table data/stage9i_lpp_t3wb1q674w20rnp202_202_BE.npy 1274019968 bytes (stored)
+  table data/stage9i_tables_t3wb2xq674w20rnp404_404_BE.npz 3126128 bytes SHA-256 7016ddd64d175dcb8b30c29c4ffa97415693b37a7326e4fce532e484034dc27f
+  table data/stage9i_lpp_t3wb2xq674w20rnp404_404_BE.npy 849346688 bytes SHA-256 8f45df8e7141ea991638b1a1894941d74f5d8dee4dfe68756ee43908f2f43100
+  table data/stage9i_tables_t3wb1q674w20rnp404_404_BE.npz 4674416 bytes (stored)
+  table data/stage9i_lpp_t3wb1q674w20rnp404_404_BE.npy 1274019968 bytes (stored)
+  table data/stage9i_tables_t3wb2xq674w20rnp101_101_BE.npz 3126128 bytes SHA-256 74c6eb6255d7532c7e8ecbe719af42a21c91f5fea713640d42dd22087ab7dceb
+  table data/stage9i_lpp_t3wb2xq674w20rnp101_101_BE.npy 849346688 bytes SHA-256 a367c6bbe46e629f1be53f88a2fcf5e934ccbedca681ef0aac9c7f5c0173b07d
+  table data/stage9i_tables_t3wb1q674w20rnp101_101_BE.npz 4674416 bytes (stored)
+  table data/stage9i_lpp_t3wb1q674w20rnp101_101_BE.npy 1274019968 bytes (stored)
+  table data/stage9i_tables_t3wb2xq674w20rnp303_303_BE.npz 3126128 bytes SHA-256 2c682798b2d68361fc9648e5f7cfe06773d9e4f70bf45c48562a50e24363edef
+  table data/stage9i_lpp_t3wb2xq674w20rnp303_303_BE.npy 849346688 bytes SHA-256 83462d9cadca566042fc418323bbc9a4992400a52027d4d4f32832e01afc4438
+  table data/stage9i_tables_t3wb1q674w20rnp303_303_BE.npz 4674416 bytes (stored)
+  table data/stage9i_lpp_t3wb1q674w20rnp303_303_BE.npy 1274019968 bytes (stored)
+  table data/stage9i_tables_t3wb2xq674w20rnp505_505_BE.npz 3126128 bytes SHA-256 309f1ec593f51d08e0f81532bed64f8fb90f73767325e740d1a73adb3710426b
+  table data/stage9i_lpp_t3wb2xq674w20rnp505_505_BE.npy 849346688 bytes SHA-256 e78d7aff7f9f4a0ad89e978858f0dccd1390b3a74ab3312c4fa8b382bf1874da
+  table data/stage9i_tables_t3wb1q674w20rnp505_505_BE.npz 4674416 bytes (stored)
+  table data/stage9i_lpp_t3wb1q674w20rnp505_505_BE.npy 1274019968 bytes (stored)
+checks: 35 of 35 PASS
+run time 54 s

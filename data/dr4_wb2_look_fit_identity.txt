@@ -1,0 +1,65 @@
+WB2 LOOK, QUESTION 3: IDENTITY CHECKS (a) and (b) (DR4-WB2-RATES-LOOK.md, dated addition 1)
+program calcs/dr4_wb2_look_fit.py SHA-256 5da923d1efea3dc62e4885c4ff99ffad53a1ccdd5b9a08e1bec13ba536ea6ae7; run 2026-12-21 02:51:16 UTC
+gate-1 files at start: data/dr4_wb2_decide_b1_all.txt 7eb49c617c0e40834f468e0a925ca98fea50340e04f0ee0cd22d3c71000e7bd1; data/dr4_wb2_decide_b1_all.pkl de6704801b7fca869a38ee217aab03b0462cb96e9eaf055c7242e3df906a8b18; data/dr4_wb2_gate_B1.txt af44015f558dea091ad50197278ef80f656c5b548d409d8f22586dfab0f051c0
+CHECK pairs-close-only: manifest of pull A: 27379 kept pairs in the close bin (of 38727); the pairs csv holds 27379 rows, all of separation bin 0: True (needed 27379, all 0) -> PASS
+CHECK data-hashes: npz SHA-256 8d89b33fa392e461bae3be1ed6089d2e715bc8876525cf218f509472f07b2f1e as the status file names; pairs csv 9cef0bc5f4acd80d45df990b9824bc2f2b4a3bcf6bb55c8b71894dac53b24e81 as meta and status name -> PASS
+CHECK data-as-b1: the registered close-pair step recorded the same npz and pairs csv -> PASS
+CHECK counts-rebuilt: the pairs rebuild the counts; pairs in other bins 0; per stratum 5181/6128/7959/8111 -> PASS
+CHECK config: registered step: verdict PASS, box (0.0, 0.35) (grown None), weights [0.1, 0.15, 0.2, 0.25], scales [0.25, 0.35, 0.5, 0.7, 1.0, 1.4], amplitudes [0.0, 1.0, 0.8], truth amplitudes [0.0, 1.0, 0.8], f_c nodes [0.0, 0.1, 0.2, 0.35, 0.5, 0.7, 0.05, 0.15, 0.25, 0.3, 0.4, 0.45], factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5], widths [0.0, 0.045, 0.1, 0.2]; clean strata [0, 1] -> PASS
+
+CHECK (a): the new tables' slice at companion scale 1.4 against the stored tables' (mark 1e-9)
+CHECK meta-wb2xq674w20rnp31: amplitude nodes, companion priors, pair counts D2, noise factors, spreads equal to wb1q674w20rnp31's; (eta, wr) = (1.05, 0.2); scale nodes 4 -> PASS
+CHECK (a)-wb2xq674w20rnp31: shapes (3, 4, 12, 2, 12, 4, 4, 4, 4, 20, 6) / (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6); NaN cells the same: True; largest |difference| at 1.4 0.000e+00 over 26542080 cells (mark 1e-09) -> PASS
+CHECK meta-wb2xq674w20rnp202: amplitude nodes, companion priors, pair counts D2, noise factors, spreads equal to wb1q674w20rnp202's; (eta, wr) = (1.05, 0.2); scale nodes 4 -> PASS
+CHECK (a)-wb2xq674w20rnp202: shapes (3, 4, 12, 2, 12, 4, 4, 4, 4, 20, 6) / (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6); NaN cells the same: True; largest |difference| at 1.4 0.000e+00 over 26542080 cells (mark 1e-09) -> PASS
+CHECK meta-wb2xq674w20rnp404: amplitude nodes, companion priors, pair counts D2, noise factors, spreads equal to wb1q674w20rnp404's; (eta, wr) = (1.05, 0.2); scale nodes 4 -> PASS
+CHECK (a)-wb2xq674w20rnp404: shapes (3, 4, 12, 2, 12, 4, 4, 4, 4, 20, 6) / (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6); NaN cells the same: True; largest |difference| at 1.4 0.000e+00 over 26542080 cells (mark 1e-09) -> PASS
+CHECK meta-wb2xq674w20rnp101: amplitude nodes, companion priors, pair counts D2, noise factors, spreads equal to wb1q674w20rnp101's; (eta, wr) = (1.05, 0.2); scale nodes 4 -> PASS
+CHECK (a)-wb2xq674w20rnp101: shapes (3, 4, 12, 2, 12, 4, 4, 4, 4, 20, 6) / (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6); NaN cells the same: True; largest |difference| at 1.4 0.000e+00 over 26542080 cells (mark 1e-09) -> PASS
+CHECK meta-wb2xq674w20rnp303: amplitude nodes, companion priors, pair counts D2, noise factors, spreads equal to wb1q674w20rnp303's; (eta, wr) = (1.05, 0.2); scale nodes 4 -> PASS
+CHECK (a)-wb2xq674w20rnp303: shapes (3, 4, 12, 2, 12, 4, 4, 4, 4, 20, 6) / (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6); NaN cells the same: True; largest |difference| at 1.4 0.000e+00 over 26542080 cells (mark 1e-09) -> PASS
+CHECK meta-wb2xq674w20rnp505: amplitude nodes, companion priors, pair counts D2, noise factors, spreads equal to wb1q674w20rnp505's; (eta, wr) = (1.05, 0.2); scale nodes 4 -> PASS
+CHECK (a)-wb2xq674w20rnp505: shapes (3, 4, 12, 2, 12, 4, 4, 4, 4, 20, 6) / (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6); NaN cells the same: True; largest |difference| at 1.4 0.000e+00 over 26542080 cells (mark 1e-09) -> PASS
+check (a): PASS; largest |difference| over the six tables 0.000e+00
+CHECK loader-identity: this program's loader on wb1q674w20rnp31 (six nodes, no join) equals dr4_wb2_decide.load_run_x bit for bit (every stratum's log-probabilities and skipped bins, dims) -> PASS
+CHECK tables-counts: the stored tables' close-bin pair counts per stratum equal the data's -> PASS
+
+CHECK (b): six registered nodes, weight held at 0.2, H0 67.4: every marginal against the registered step's (summed over its weights [0.1, 0.15, 0.2, 0.25]); mark 0.005 absolute
+  half A law 0: largest |difference| 0.0001 on ws; companion scale registered 0.000/0.000/0.003/0.140/0.402/0.455 here 0.000/0.000/0.003/0.140/0.402/0.455; registered weight marginal 0.1:0.000/0.15:0.000/0.2:1.000/0.25:0.000
+  half A law 1: largest |difference| 0.0001 on ws; companion scale registered 0.000/0.000/0.001/0.120/0.385/0.494 here 0.000/0.000/0.001/0.120/0.385/0.494; registered weight marginal 0.1:0.000/0.15:0.000/0.2:1.000/0.25:0.000
+  half A law 0.8: largest |difference| 0.0001 on ws; companion scale registered 0.000/0.000/0.001/0.142/0.421/0.436 here 0.000/0.000/0.001/0.142/0.421/0.436; registered weight marginal 0.1:0.000/0.15:0.000/0.2:1.000/0.25:0.000
+  half B law 0: largest |difference| 0.0003 on ws; companion scale registered 0.000/0.000/0.004/0.108/0.498/0.390 here 0.000/0.000/0.004/0.108/0.498/0.390; registered weight marginal 0.1:0.000/0.15:0.000/0.2:1.000/0.25:0.000
+  half B law 1: largest |difference| 0.0001 on ws; companion scale registered 0.000/0.000/0.002/0.068/0.458/0.472 here 0.000/0.000/0.002/0.068/0.458/0.472; registered weight marginal 0.1:0.000/0.15:0.000/0.2:1.000/0.25:0.000
+  half B law 0.8: largest |difference| 0.0002 on fpm1; companion scale registered 0.000/0.000/0.002/0.103/0.517/0.379 here 0.000/0.000/0.002/0.103/0.517/0.379; registered weight marginal 0.1:0.000/0.15:0.000/0.2:1.000/0.25:0.000
+CHECK (b): largest |difference| of a marginal 0.0003 (half B law 0 axis ws); mark 0.005 -> PASS
+information (no mark): the registered posterior of (far-star, scale, width) given f_c at weight 0.2 against this program's, largest |difference| of the log-probabilities 0.000e+00
+
+CHECK gate1-unchanged: the three gate-1 files hash the same at the end: data/dr4_wb2_decide_b1_all.txt 7eb49c617c0e40834f468e0a925ca98fea50340e04f0ee0cd22d3c71000e7bd1; data/dr4_wb2_decide_b1_all.pkl de6704801b7fca869a38ee217aab03b0462cb96e9eaf055c7242e3df906a8b18; data/dr4_wb2_gate_B1.txt af44015f558dea091ad50197278ef80f656c5b548d409d8f22586dfab0f051c0 -> PASS
+CHECK no-file-written: data/: no file changed ([]) and none added ([]) before the outputs of this program -> PASS
+inputs: data/dr4_wb1_data_B1.npz SHA-256 8d89b33fa392e461bae3be1ed6089d2e715bc8876525cf218f509472f07b2f1e; data/dr4_wb1_data_B1_pairs.csv SHA-256 9cef0bc5f4acd80d45df990b9824bc2f2b4a3bcf6bb55c8b71894dac53b24e81; data/dr4_wb1_data_B1_status.txt SHA-256 092f94d89171629b239966c788e387a7464196197750185dace77b75e7b0de38; data/dr4_wb2_decide_b1_all.pkl SHA-256 de6704801b7fca869a38ee217aab03b0462cb96e9eaf055c7242e3df906a8b18; data/dr4_wb1_pull_A_20261219T112642Z/kept_pairs.csv SHA-256 456790b6556f9dba219eee2cba46bd6c1d225beb6ff386f6d64db4204d0fc33e; the decision program calcs/dr4_wb2_decide.py SHA-256 4965a0bc0b756877f3a563d91e72f0042e92e4eda2b979f2faf4115cb0f02df6
+  table data/stage9i_tables_t3wb2xq674w20rnp31_31_BE.npz 3126128 bytes SHA-256 a5d0ce0d1df6fb42c800adf3f1756047257c13b0eb86a50bd47a59857f126496
+  table data/stage9i_lpp_t3wb2xq674w20rnp31_31_BE.npy 849346688 bytes SHA-256 4c56eaeab2c112d3be0dafa6c3c1f27056cb03c1a06a07c4689309069b694f2f
+  table data/stage9i_tables_t3wb1q674w20rnp31_31_BE.npz 4674416 bytes (stored)
+  table data/stage9i_lpp_t3wb1q674w20rnp31_31_BE.npy 1274019968 bytes (stored)
+  table data/stage9i_tables_t3wb2xq674w20rnp202_202_BE.npz 3126128 bytes SHA-256 18b7b47d661e103fc564380c207296faebcbeac6a319d6ef9e96de7731c87fb7
+  table data/stage9i_lpp_t3wb2xq674w20rnp202_202_BE.npy 849346688 bytes SHA-256 22001d2eef9b0cbf185c5167f16e3762f67ef002156a1e8114451253c2cc4d8b
+  table data/stage9i_tables_t3wb1q674w20rnp202_202_BE.npz 4674416 bytes (stored)
+  table data/stage9i_lpp_t3wb1q674w20rnp202_202_BE.npy 1274019968 bytes (stored)
+  table data/stage9i_tables_t3wb2xq674w20rnp404_404_BE.npz 3126128 bytes SHA-256 7016ddd64d175dcb8b30c29c4ffa97415693b37a7326e4fce532e484034dc27f
+  table data/stage9i_lpp_t3wb2xq674w20rnp404_404_BE.npy 849346688 bytes SHA-256 8f45df8e7141ea991638b1a1894941d74f5d8dee4dfe68756ee43908f2f43100
+  table data/stage9i_tables_t3wb1q674w20rnp404_404_BE.npz 4674416 bytes (stored)
+  table data/stage9i_lpp_t3wb1q674w20rnp404_404_BE.npy 1274019968 bytes (stored)
+  table data/stage9i_tables_t3wb2xq674w20rnp101_101_BE.npz 3126128 bytes SHA-256 74c6eb6255d7532c7e8ecbe719af42a21c91f5fea713640d42dd22087ab7dceb
+  table data/stage9i_lpp_t3wb2xq674w20rnp101_101_BE.npy 849346688 bytes SHA-256 a367c6bbe46e629f1be53f88a2fcf5e934ccbedca681ef0aac9c7f5c0173b07d
+  table data/stage9i_tables_t3wb1q674w20rnp101_101_BE.npz 4674416 bytes (stored)
+  table data/stage9i_lpp_t3wb1q674w20rnp101_101_BE.npy 1274019968 bytes (stored)
+  table data/stage9i_tables_t3wb2xq674w20rnp303_303_BE.npz 3126128 bytes SHA-256 2c682798b2d68361fc9648e5f7cfe06773d9e4f70bf45c48562a50e24363edef
+  table data/stage9i_lpp_t3wb2xq674w20rnp303_303_BE.npy 849346688 bytes SHA-256 83462d9cadca566042fc418323bbc9a4992400a52027d4d4f32832e01afc4438
+  table data/stage9i_tables_t3wb1q674w20rnp303_303_BE.npz 4674416 bytes (stored)
+  table data/stage9i_lpp_t3wb1q674w20rnp303_303_BE.npy 1274019968 bytes (stored)
+  table data/stage9i_tables_t3wb2xq674w20rnp505_505_BE.npz 3126128 bytes SHA-256 309f1ec593f51d08e0f81532bed64f8fb90f73767325e740d1a73adb3710426b
+  table data/stage9i_lpp_t3wb2xq674w20rnp505_505_BE.npy 849346688 bytes SHA-256 e78d7aff7f9f4a0ad89e978858f0dccd1390b3a74ab3312c4fa8b382bf1874da
+  table data/stage9i_tables_t3wb1q674w20rnp505_505_BE.npz 4674416 bytes (stored)
+  table data/stage9i_lpp_t3wb1q674w20rnp505_505_BE.npy 1274019968 bytes (stored)
+checks: 31 of 31 PASS
+run time 54 s

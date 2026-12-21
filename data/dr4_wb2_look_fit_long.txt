@@ -1,0 +1,195 @@
+WB2 LOOK, QUESTION 3: THE CLOSE-PAIR POSTERIOR ON NINE COMPANION-SCALE NODES (weight 0.20, H0 67.4)
+program calcs/dr4_wb2_look_fit.py SHA-256 5da923d1efea3dc62e4885c4ff99ffad53a1ccdd5b9a08e1bec13ba536ea6ae7; run 2026-12-21 02:51:16 UTC
+gate-1 files at start: data/dr4_wb2_decide_b1_all.txt 7eb49c617c0e40834f468e0a925ca98fea50340e04f0ee0cd22d3c71000e7bd1; data/dr4_wb2_decide_b1_all.pkl de6704801b7fca869a38ee217aab03b0462cb96e9eaf055c7242e3df906a8b18; data/dr4_wb2_gate_B1.txt af44015f558dea091ad50197278ef80f656c5b548d409d8f22586dfab0f051c0
+CHECK probs-joined-31: nine-node table: probabilities finite, summing to 1 per row, stratum and bin -> PASS
+CHECK probs-joined-202: nine-node table: probabilities finite, summing to 1 per row, stratum and bin -> PASS
+CHECK probs-joined-404: nine-node table: probabilities finite, summing to 1 per row, stratum and bin -> PASS
+CHECK probs-joined-101: nine-node table: probabilities finite, summing to 1 per row, stratum and bin -> PASS
+CHECK probs-joined-303: nine-node table: probabilities finite, summing to 1 per row, stratum and bin -> PASS
+CHECK probs-joined-505: nine-node table: probabilities finite, summing to 1 per row, stratum and bin -> PASS
+CHECK tables-counts-9: the joined tables' close-bin pair counts per stratum equal the data's -> PASS
+CHECK join-first-six-A: half A: the nine-node close-bin log-likelihood on its first six scale nodes equals the six-node one: largest |difference| 0.00e+00 (mark 1e-9; the matrix products differ in size only) -> PASS
+CHECK join-first-six-B: half B: the nine-node close-bin log-likelihood on its first six scale nodes equals the six-node one: largest |difference| 0.00e+00 (mark 1e-9; the matrix products differ in size only) -> PASS
+
+check (a) PASS, check (b) PASS (data/dr4_wb2_look_fit_identity.txt)
+grid: companion scale [0.25, 0.35, 0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0] (1.4 from the stored tables; 2.0, 2.8, 4.0 from wb2xq...); weight 0.2 held; H0 67.4; box (0.0, 0.35); every other axis as the registered step
+
+half A, law 0:
+  companion scale, nine nodes: 0.25:0.000, 0.35:0.000, 0.5:0.002, 0.7:0.103, 1:0.296, 1.4:0.334, 2:0.171, 2.8:0.074, 4:0.021; low end 0.000, high end (4.0) 0.021
+  companion scale, six nodes (weight held):  0.25:0.000, 0.35:0.000, 0.5:0.003, 0.7:0.140, 1:0.402, 1.4:0.455; high end (1.4) 0.455
+  f_c: 0:0.000, 0.1:0.298, 0.2:0.001, 0.35:0.000, 0.05:0.673, 0.15:0.028, 0.25:0.000, 0.3:0.000; ends 0 0.000 / 0.35 0.000
+  far-star: 0.05:0.503, 0.1:0.497; ends 0.05 0.503 / 0.1 0.497
+  second width (km/s): 0:0.151, 0.045:0.137, 0.1:0.622, 0.2:0.090; ends 0 0.151 / 0.2 0.090
+  Q1 noise factor: 0.9:0.076, 1.2:0.066, 1.5:0.067, 1.8:0.071, 2.1:0.068, 2.4:0.065, 3:0.070, 4.2:0.085, 6:0.144, 8.4:0.188, 11.8:0.101, 16.5:0.000; ends 0.9 0.076 / 16.5 0.000
+  Q1 spread: 0:0.424, 0.1:0.576, 0.2:0.000, 0.3:0.000; ends 0 0.424 / 0.3 0.000
+  Q2 noise factor: 0.9:0.012, 1.2:0.013, 1.5:0.010, 1.8:0.010, 2.1:0.010, 2.4:0.009, 3:0.012, 4.2:0.010, 6:0.015, 8.4:0.063, 11.8:0.573, 16.5:0.263; ends 0.9 0.012 / 16.5 0.263
+  Q2 spread: 0:0.426, 0.1:0.574, 0.2:0.000, 0.3:0.000; ends 0 0.426 / 0.3 0.000
+  Q3 noise factor: 0.9:0.000, 1.2:0.000, 1.5:0.000, 1.8:0.000, 2.1:0.000, 2.4:0.000, 3:0.000, 4.2:0.000, 6:0.000, 8.4:0.000, 11.8:0.000, 16.5:1.000; ends 0.9 0.000 / 16.5 1.000
+  Q3 spread: 0:0.000, 0.1:0.162, 0.2:0.838, 0.3:0.000; ends 0 0.000 / 0.3 0.000
+  Q4 noise factor: 0.9:0.000, 1.2:0.000, 1.5:0.000, 1.8:0.000, 2.1:0.000, 2.4:0.000, 3:0.000, 4.2:0.000, 6:0.000, 8.4:0.000, 11.8:0.000, 16.5:1.000; ends 0.9 0.000 / 16.5 1.000
+  Q4 spread: 0:0.000, 0.1:0.000, 0.2:0.000, 0.3:1.000; ends 0 0.000 / 0.3 1.000
+  joint best node (9 scale nodes): f_c 0.05, far-star 0.05, companion scale 1.4, second width 0.1 km/s; Q1 factor 6 spread 0.1, Q2 factor 11.8 spread 0.1, Q3 factor 16.5 spread 0.2, Q4 factor 16.5 spread 0.3
+  joint best node (6 scale nodes): f_c 0.05, far-star 0.05, companion scale 1.4, second width 0.1 km/s; Q1 factor 6 spread 0.1, Q2 factor 11.8 spread 0.1, Q3 factor 16.5 spread 0.2, Q4 factor 16.5 spread 0.3
+  close-bin log-evidence, nine nodes minus six (weight held): summed likelihood +0.308; flat prior on each grid (minus ln(9/6)) -0.097; combinations at zero likelihood 0 (six) / 0 (nine)
+  close-bin deviance at the joint best node (clean strata, 2 sum n ln(n/Np)): six nodes 213.74, nine nodes 213.74 (difference +0.00)
+
+half A, law 1:
+  companion scale, nine nodes: 0.25:0.000, 0.35:0.000, 0.5:0.001, 0.7:0.087, 1:0.281, 1.4:0.360, 2:0.194, 2.8:0.063, 4:0.014; low end 0.000, high end (4.0) 0.014
+  companion scale, six nodes (weight held):  0.25:0.000, 0.35:0.000, 0.5:0.001, 0.7:0.120, 1:0.385, 1.4:0.494; high end (1.4) 0.494
+  f_c: 0:0.000, 0.1:0.239, 0.2:0.000, 0.35:0.000, 0.05:0.743, 0.15:0.018, 0.25:0.000, 0.3:0.000; ends 0 0.000 / 0.35 0.000
+  far-star: 0.05:0.503, 0.1:0.497; ends 0.05 0.503 / 0.1 0.497
+  second width (km/s): 0:0.056, 0.045:0.080, 0.1:0.837, 0.2:0.028; ends 0 0.056 / 0.2 0.028
+  Q1 noise factor: 0.9:0.099, 1.2:0.088, 1.5:0.078, 1.8:0.092, 2.1:0.079, 2.4:0.070, 3:0.089, 4.2:0.130, 6:0.118, 8.4:0.123, 11.8:0.034, 16.5:0.000; ends 0.9 0.099 / 16.5 0.000
+  Q1 spread: 0:0.311, 0.1:0.689, 0.2:0.000, 0.3:0.000; ends 0 0.311 / 0.3 0.000
+  Q2 noise factor: 0.9:0.004, 1.2:0.004, 1.5:0.003, 1.8:0.004, 2.1:0.005, 2.4:0.004, 3:0.005, 4.2:0.007, 6:0.007, 8.4:0.066, 11.8:0.782, 16.5:0.109; ends 0.9 0.004 / 16.5 0.109
+  Q2 spread: 0:0.295, 0.1:0.705, 0.2:0.000, 0.3:0.000; ends 0 0.295 / 0.3 0.000
+  Q3 noise factor: 0.9:0.000, 1.2:0.000, 1.5:0.000, 1.8:0.000, 2.1:0.000, 2.4:0.000, 3:0.000, 4.2:0.000, 6:0.000, 8.4:0.000, 11.8:0.000, 16.5:1.000; ends 0.9 0.000 / 16.5 1.000
+  Q3 spread: 0:0.000, 0.1:0.140, 0.2:0.860, 0.3:0.000; ends 0 0.000 / 0.3 0.000
+  Q4 noise factor: 0.9:0.000, 1.2:0.000, 1.5:0.000, 1.8:0.000, 2.1:0.000, 2.4:0.000, 3:0.000, 4.2:0.000, 6:0.000, 8.4:0.000, 11.8:0.000, 16.5:1.000; ends 0.9 0.000 / 16.5 1.000
+  Q4 spread: 0:0.000, 0.1:0.000, 0.2:0.000, 0.3:1.000; ends 0 0.000 / 0.3 1.000
+  joint best node (9 scale nodes): f_c 0.05, far-star 0.05, companion scale 1.4, second width 0.1 km/s; Q1 factor 4.2 spread 0.1, Q2 factor 11.8 spread 0.1, Q3 factor 16.5 spread 0.2, Q4 factor 16.5 spread 0.3
+  joint best node (6 scale nodes): f_c 0.05, far-star 0.05, companion scale 1.4, second width 0.1 km/s; Q1 factor 4.2 spread 0.1, Q2 factor 11.8 spread 0.1, Q3 factor 16.5 spread 0.2, Q4 factor 16.5 spread 0.3
+  close-bin log-evidence, nine nodes minus six (weight held): summed likelihood +0.316; flat prior on each grid (minus ln(9/6)) -0.090; combinations at zero likelihood 0 (six) / 0 (nine)
+  close-bin deviance at the joint best node (clean strata, 2 sum n ln(n/Np)): six nodes 214.05, nine nodes 214.05 (difference +0.00)
+
+half A, law 0.8:
+  companion scale, nine nodes: 0.25:0.000, 0.35:0.000, 0.5:0.001, 0.7:0.098, 1:0.291, 1.4:0.302, 2:0.205, 2.8:0.083, 4:0.021; low end 0.000, high end (4.0) 0.021
+  companion scale, six nodes (weight held):  0.25:0.000, 0.35:0.000, 0.5:0.001, 0.7:0.142, 1:0.421, 1.4:0.436; high end (1.4) 0.436
+  f_c: 0:0.000, 0.1:0.287, 0.2:0.000, 0.35:0.000, 0.05:0.689, 0.15:0.025, 0.25:0.000, 0.3:0.000; ends 0 0.000 / 0.35 0.000
+  far-star: 0.05:0.503, 0.1:0.497; ends 0.05 0.503 / 0.1 0.497
+  second width (km/s): 0:0.092, 0.045:0.146, 0.1:0.681, 0.2:0.080; ends 0 0.092 / 0.2 0.080
+  Q1 noise factor: 0.9:0.087, 1.2:0.082, 1.5:0.079, 1.8:0.081, 2.1:0.075, 2.4:0.061, 3:0.079, 4.2:0.113, 6:0.110, 8.4:0.167, 11.8:0.065, 16.5:0.000; ends 0.9 0.087 / 16.5 0.000
+  Q1 spread: 0:0.439, 0.1:0.561, 0.2:0.000, 0.3:0.000; ends 0 0.439 / 0.3 0.000
+  Q2 noise factor: 0.9:0.010, 1.2:0.010, 1.5:0.009, 1.8:0.009, 2.1:0.008, 2.4:0.009, 3:0.009, 4.2:0.013, 6:0.013, 8.4:0.054, 11.8:0.678, 16.5:0.178; ends 0.9 0.010 / 16.5 0.178
+  Q2 spread: 0:0.414, 0.1:0.586, 0.2:0.000, 0.3:0.000; ends 0 0.414 / 0.3 0.000
+  Q3 noise factor: 0.9:0.000, 1.2:0.000, 1.5:0.000, 1.8:0.000, 2.1:0.000, 2.4:0.000, 3:0.000, 4.2:0.000, 6:0.000, 8.4:0.000, 11.8:0.000, 16.5:1.000; ends 0.9 0.000 / 16.5 1.000
+  Q3 spread: 0:0.000, 0.1:0.218, 0.2:0.782, 0.3:0.000; ends 0 0.000 / 0.3 0.000
+  Q4 noise factor: 0.9:0.000, 1.2:0.000, 1.5:0.000, 1.8:0.000, 2.1:0.000, 2.4:0.000, 3:0.000, 4.2:0.000, 6:0.000, 8.4:0.000, 11.8:0.000, 16.5:1.000; ends 0.9 0.000 / 16.5 1.000
+  Q4 spread: 0:0.000, 0.1:0.000, 0.2:0.000, 0.3:1.000; ends 0 0.000 / 0.3 1.000
+  joint best node (9 scale nodes): f_c 0.05, far-star 0.05, companion scale 1.4, second width 0.1 km/s; Q1 factor 4.2 spread 0.1, Q2 factor 11.8 spread 0.1, Q3 factor 16.5 spread 0.2, Q4 factor 16.5 spread 0.3
+  joint best node (6 scale nodes): f_c 0.05, far-star 0.05, companion scale 1.4, second width 0.1 km/s; Q1 factor 4.2 spread 0.1, Q2 factor 11.8 spread 0.1, Q3 factor 16.5 spread 0.2, Q4 factor 16.5 spread 0.3
+  close-bin log-evidence, nine nodes minus six (weight held): summed likelihood +0.369; flat prior on each grid (minus ln(9/6)) -0.037; combinations at zero likelihood 0 (six) / 0 (nine)
+  close-bin deviance at the joint best node (clean strata, 2 sum n ln(n/Np)): six nodes 215.66, nine nodes 215.66 (difference +0.00)
+
+half A, laws 0 and 1 averaged:
+  companion scale, nine nodes: 0.25:0.000, 0.35:0.000, 0.5:0.002, 0.7:0.095, 1:0.288, 1.4:0.347, 2:0.182, 2.8:0.068, 4:0.017; low end 0.000, high end (4.0) 0.017
+  companion scale, six nodes (weight held):  0.25:0.000, 0.35:0.000, 0.5:0.002, 0.7:0.130, 1:0.394, 1.4:0.474; high end (1.4) 0.474
+  f_c: 0:0.000, 0.1:0.269, 0.2:0.001, 0.35:0.000, 0.05:0.708, 0.15:0.023, 0.25:0.000, 0.3:0.000; ends 0 0.000 / 0.35 0.000
+  far-star: 0.05:0.503, 0.1:0.497; ends 0.05 0.503 / 0.1 0.497
+  second width (km/s): 0:0.104, 0.045:0.108, 0.1:0.729, 0.2:0.059; ends 0 0.104 / 0.2 0.059
+  Q1 noise factor: 0.9:0.087, 1.2:0.077, 1.5:0.073, 1.8:0.082, 2.1:0.073, 2.4:0.067, 3:0.080, 4.2:0.107, 6:0.131, 8.4:0.156, 11.8:0.067, 16.5:0.000; ends 0.9 0.087 / 16.5 0.000
+  Q1 spread: 0:0.368, 0.1:0.632, 0.2:0.000, 0.3:0.000; ends 0 0.368 / 0.3 0.000
+  Q2 noise factor: 0.9:0.008, 1.2:0.008, 1.5:0.007, 1.8:0.007, 2.1:0.008, 2.4:0.007, 3:0.008, 4.2:0.008, 6:0.011, 8.4:0.064, 11.8:0.677, 16.5:0.186; ends 0.9 0.008 / 16.5 0.186
+  Q2 spread: 0:0.361, 0.1:0.639, 0.2:0.000, 0.3:0.000; ends 0 0.361 / 0.3 0.000
+  Q3 noise factor: 0.9:0.000, 1.2:0.000, 1.5:0.000, 1.8:0.000, 2.1:0.000, 2.4:0.000, 3:0.000, 4.2:0.000, 6:0.000, 8.4:0.000, 11.8:0.000, 16.5:1.000; ends 0.9 0.000 / 16.5 1.000
+  Q3 spread: 0:0.000, 0.1:0.151, 0.2:0.849, 0.3:0.000; ends 0 0.000 / 0.3 0.000
+  Q4 noise factor: 0.9:0.000, 1.2:0.000, 1.5:0.000, 1.8:0.000, 2.1:0.000, 2.4:0.000, 3:0.000, 4.2:0.000, 6:0.000, 8.4:0.000, 11.8:0.000, 16.5:1.000; ends 0.9 0.000 / 16.5 1.000
+  Q4 spread: 0:0.000, 0.1:0.000, 0.2:0.000, 0.3:1.000; ends 0 0.000 / 0.3 1.000
+
+half B, law 0:
+  companion scale, nine nodes: 0.25:0.000, 0.35:0.000, 0.5:0.003, 0.7:0.078, 1:0.359, 1.4:0.281, 2:0.180, 2.8:0.068, 4:0.031; low end 0.000, high end (4.0) 0.031
+  companion scale, six nodes (weight held):  0.25:0.000, 0.35:0.000, 0.5:0.004, 0.7:0.108, 1:0.498, 1.4:0.390; high end (1.4) 0.390
+  f_c: 0:0.000, 0.1:0.341, 0.2:0.002, 0.35:0.000, 0.05:0.622, 0.15:0.036, 0.25:0.000, 0.3:0.000; ends 0 0.000 / 0.35 0.000
+  far-star: 0.05:0.503, 0.1:0.497; ends 0.05 0.503 / 0.1 0.497
+  second width (km/s): 0:0.112, 0.045:0.098, 0.1:0.693, 0.2:0.097; ends 0 0.112 / 0.2 0.097
+  Q1 noise factor: 0.9:0.059, 1.2:0.060, 1.5:0.061, 1.8:0.059, 2.1:0.066, 2.4:0.071, 3:0.081, 4.2:0.130, 6:0.121, 8.4:0.190, 11.8:0.102, 16.5:0.000; ends 0.9 0.059 / 16.5 0.000
+  Q1 spread: 0:0.532, 0.1:0.468, 0.2:0.000, 0.3:0.000; ends 0 0.532 / 0.3 0.000
+  Q2 noise factor: 0.9:0.011, 1.2:0.012, 1.5:0.011, 1.8:0.011, 2.1:0.012, 2.4:0.011, 3:0.012, 4.2:0.015, 6:0.014, 8.4:0.054, 11.8:0.657, 16.5:0.179; ends 0.9 0.011 / 16.5 0.179
+  Q2 spread: 0:0.447, 0.1:0.553, 0.2:0.000, 0.3:0.000; ends 0 0.447 / 0.3 0.000
+  Q3 noise factor: 0.9:0.000, 1.2:0.000, 1.5:0.000, 1.8:0.000, 2.1:0.000, 2.4:0.000, 3:0.000, 4.2:0.000, 6:0.000, 8.4:0.000, 11.8:0.000, 16.5:1.000; ends 0.9 0.000 / 16.5 1.000
+  Q3 spread: 0:0.000, 0.1:0.180, 0.2:0.820, 0.3:0.000; ends 0 0.000 / 0.3 0.000
+  Q4 noise factor: 0.9:0.000, 1.2:0.000, 1.5:0.000, 1.8:0.000, 2.1:0.000, 2.4:0.000, 3:0.000, 4.2:0.000, 6:0.000, 8.4:0.000, 11.8:0.000, 16.5:1.000; ends 0.9 0.000 / 16.5 1.000
+  Q4 spread: 0:0.000, 0.1:0.000, 0.2:0.000, 0.3:1.000; ends 0 0.000 / 0.3 1.000
+  joint best node (9 scale nodes): f_c 0.05, far-star 0.05, companion scale 1.4, second width 0.1 km/s; Q1 factor 6 spread 0.1, Q2 factor 11.8 spread 0.1, Q3 factor 16.5 spread 0.2, Q4 factor 16.5 spread 0.3
+  joint best node (6 scale nodes): f_c 0.05, far-star 0.05, companion scale 1.4, second width 0.1 km/s; Q1 factor 6 spread 0.1, Q2 factor 11.8 spread 0.1, Q3 factor 16.5 spread 0.2, Q4 factor 16.5 spread 0.3
+  close-bin log-evidence, nine nodes minus six (weight held): summed likelihood +0.327; flat prior on each grid (minus ln(9/6)) -0.079; combinations at zero likelihood 0 (six) / 0 (nine)
+  close-bin deviance at the joint best node (clean strata, 2 sum n ln(n/Np)): six nodes 213.29, nine nodes 213.29 (difference +0.00)
+
+half B, law 1:
+  companion scale, nine nodes: 0.25:0.000, 0.35:0.000, 0.5:0.001, 0.7:0.050, 1:0.333, 1.4:0.343, 2:0.176, 2.8:0.072, 4:0.025; low end 0.000, high end (4.0) 0.025
+  companion scale, six nodes (weight held):  0.25:0.000, 0.35:0.000, 0.5:0.002, 0.7:0.068, 1:0.458, 1.4:0.472; high end (1.4) 0.472
+  f_c: 0:0.000, 0.1:0.226, 0.2:0.000, 0.35:0.000, 0.05:0.757, 0.15:0.017, 0.25:0.000, 0.3:0.000; ends 0 0.000 / 0.35 0.000
+  far-star: 0.05:0.503, 0.1:0.497; ends 0.05 0.503 / 0.1 0.497
+  second width (km/s): 0:0.125, 0.045:0.082, 0.1:0.752, 0.2:0.041; ends 0 0.125 / 0.2 0.041
+  Q1 noise factor: 0.9:0.045, 1.2:0.050, 1.5:0.058, 1.8:0.057, 2.1:0.065, 2.4:0.069, 3:0.110, 4.2:0.131, 6:0.178, 8.4:0.146, 11.8:0.091, 16.5:0.000; ends 0.9 0.045 / 16.5 0.000
+  Q1 spread: 0:0.416, 0.1:0.584, 0.2:0.000, 0.3:0.000; ends 0 0.416 / 0.3 0.000
+  Q2 noise factor: 0.9:0.005, 1.2:0.005, 1.5:0.005, 1.8:0.005, 2.1:0.005, 2.4:0.006, 3:0.007, 4.2:0.006, 6:0.012, 8.4:0.051, 11.8:0.727, 16.5:0.165; ends 0.9 0.005 / 16.5 0.165
+  Q2 spread: 0:0.356, 0.1:0.644, 0.2:0.000, 0.3:0.000; ends 0 0.356 / 0.3 0.000
+  Q3 noise factor: 0.9:0.000, 1.2:0.000, 1.5:0.000, 1.8:0.000, 2.1:0.000, 2.4:0.000, 3:0.000, 4.2:0.000, 6:0.000, 8.4:0.000, 11.8:0.000, 16.5:1.000; ends 0.9 0.000 / 16.5 1.000
+  Q3 spread: 0:0.000, 0.1:0.191, 0.2:0.809, 0.3:0.000; ends 0 0.000 / 0.3 0.000
+  Q4 noise factor: 0.9:0.000, 1.2:0.000, 1.5:0.000, 1.8:0.000, 2.1:0.000, 2.4:0.000, 3:0.000, 4.2:0.000, 6:0.000, 8.4:0.000, 11.8:0.000, 16.5:1.000; ends 0.9 0.000 / 16.5 1.000
+  Q4 spread: 0:0.000, 0.1:0.000, 0.2:0.000, 0.3:1.000; ends 0 0.000 / 0.3 1.000
+  joint best node (9 scale nodes): f_c 0.05, far-star 0.05, companion scale 1.4, second width 0.1 km/s; Q1 factor 6 spread 0.1, Q2 factor 11.8 spread 0.1, Q3 factor 16.5 spread 0.2, Q4 factor 16.5 spread 0.3
+  joint best node (6 scale nodes): f_c 0.05, far-star 0.05, companion scale 1.4, second width 0.1 km/s; Q1 factor 6 spread 0.1, Q2 factor 11.8 spread 0.1, Q3 factor 16.5 spread 0.2, Q4 factor 16.5 spread 0.3
+  close-bin log-evidence, nine nodes minus six (weight held): summed likelihood +0.318; flat prior on each grid (minus ln(9/6)) -0.088; combinations at zero likelihood 0 (six) / 0 (nine)
+  close-bin deviance at the joint best node (clean strata, 2 sum n ln(n/Np)): six nodes 215.14, nine nodes 215.14 (difference +0.00)
+
+half B, law 0.8:
+  companion scale, nine nodes: 0.25:0.000, 0.35:0.000, 0.5:0.001, 0.7:0.075, 1:0.376, 1.4:0.276, 2:0.181, 2.8:0.067, 4:0.024; low end 0.000, high end (4.0) 0.024
+  companion scale, six nodes (weight held):  0.25:0.000, 0.35:0.000, 0.5:0.002, 0.7:0.103, 1:0.517, 1.4:0.379; high end (1.4) 0.379
+  f_c: 0:0.000, 0.1:0.308, 0.2:0.001, 0.35:0.000, 0.05:0.663, 0.15:0.028, 0.25:0.000, 0.3:0.000; ends 0 0.000 / 0.35 0.000
+  far-star: 0.05:0.503, 0.1:0.497; ends 0.05 0.503 / 0.1 0.497
+  second width (km/s): 0:0.103, 0.045:0.106, 0.1:0.729, 0.2:0.062; ends 0 0.103 / 0.2 0.062
+  Q1 noise factor: 0.9:0.050, 1.2:0.052, 1.5:0.060, 1.8:0.061, 2.1:0.073, 2.4:0.074, 3:0.100, 4.2:0.121, 6:0.163, 8.4:0.172, 11.8:0.074, 16.5:0.000; ends 0.9 0.050 / 16.5 0.000
+  Q1 spread: 0:0.501, 0.1:0.499, 0.2:0.000, 0.3:0.000; ends 0 0.501 / 0.3 0.000
+  Q2 noise factor: 0.9:0.007, 1.2:0.007, 1.5:0.007, 1.8:0.008, 2.1:0.010, 2.4:0.010, 3:0.010, 4.2:0.007, 6:0.016, 8.4:0.057, 11.8:0.736, 16.5:0.125; ends 0.9 0.007 / 16.5 0.125
+  Q2 spread: 0:0.387, 0.1:0.613, 0.2:0.000, 0.3:0.000; ends 0 0.387 / 0.3 0.000
+  Q3 noise factor: 0.9:0.000, 1.2:0.000, 1.5:0.000, 1.8:0.000, 2.1:0.000, 2.4:0.000, 3:0.000, 4.2:0.000, 6:0.000, 8.4:0.000, 11.8:0.000, 16.5:1.000; ends 0.9 0.000 / 16.5 1.000
+  Q3 spread: 0:0.000, 0.1:0.243, 0.2:0.757, 0.3:0.000; ends 0 0.000 / 0.3 0.000
+  Q4 noise factor: 0.9:0.000, 1.2:0.000, 1.5:0.000, 1.8:0.000, 2.1:0.000, 2.4:0.000, 3:0.000, 4.2:0.000, 6:0.000, 8.4:0.000, 11.8:0.000, 16.5:1.000; ends 0.9 0.000 / 16.5 1.000
+  Q4 spread: 0:0.000, 0.1:0.000, 0.2:0.000, 0.3:1.000; ends 0 0.000 / 0.3 1.000
+  joint best node (9 scale nodes): f_c 0.05, far-star 0.05, companion scale 1.4, second width 0.1 km/s; Q1 factor 8.4 spread 0, Q2 factor 11.8 spread 0.1, Q3 factor 16.5 spread 0.2, Q4 factor 16.5 spread 0.3
+  joint best node (6 scale nodes): f_c 0.05, far-star 0.05, companion scale 1.4, second width 0.1 km/s; Q1 factor 8.4 spread 0, Q2 factor 11.8 spread 0.1, Q3 factor 16.5 spread 0.2, Q4 factor 16.5 spread 0.3
+  close-bin log-evidence, nine nodes minus six (weight held): summed likelihood +0.318; flat prior on each grid (minus ln(9/6)) -0.088; combinations at zero likelihood 0 (six) / 0 (nine)
+  close-bin deviance at the joint best node (clean strata, 2 sum n ln(n/Np)): six nodes 214.87, nine nodes 214.87 (difference +0.00)
+
+half B, laws 0 and 1 averaged:
+  companion scale, nine nodes: 0.25:0.000, 0.35:0.000, 0.5:0.002, 0.7:0.064, 1:0.346, 1.4:0.312, 2:0.178, 2.8:0.070, 4:0.028; low end 0.000, high end (4.0) 0.028
+  companion scale, six nodes (weight held):  0.25:0.000, 0.35:0.000, 0.5:0.003, 0.7:0.088, 1:0.478, 1.4:0.431; high end (1.4) 0.431
+  f_c: 0:0.000, 0.1:0.283, 0.2:0.001, 0.35:0.000, 0.05:0.689, 0.15:0.026, 0.25:0.000, 0.3:0.000; ends 0 0.000 / 0.35 0.000
+  far-star: 0.05:0.503, 0.1:0.497; ends 0.05 0.503 / 0.1 0.497
+  second width (km/s): 0:0.119, 0.045:0.090, 0.1:0.723, 0.2:0.069; ends 0 0.119 / 0.2 0.069
+  Q1 noise factor: 0.9:0.052, 1.2:0.055, 1.5:0.060, 1.8:0.058, 2.1:0.066, 2.4:0.070, 3:0.095, 4.2:0.130, 6:0.149, 8.4:0.168, 11.8:0.096, 16.5:0.000; ends 0.9 0.052 / 16.5 0.000
+  Q1 spread: 0:0.474, 0.1:0.526, 0.2:0.000, 0.3:0.000; ends 0 0.474 / 0.3 0.000
+  Q2 noise factor: 0.9:0.008, 1.2:0.008, 1.5:0.008, 1.8:0.008, 2.1:0.009, 2.4:0.008, 3:0.009, 4.2:0.010, 6:0.013, 8.4:0.053, 11.8:0.692, 16.5:0.172; ends 0.9 0.008 / 16.5 0.172
+  Q2 spread: 0:0.401, 0.1:0.599, 0.2:0.000, 0.3:0.000; ends 0 0.401 / 0.3 0.000
+  Q3 noise factor: 0.9:0.000, 1.2:0.000, 1.5:0.000, 1.8:0.000, 2.1:0.000, 2.4:0.000, 3:0.000, 4.2:0.000, 6:0.000, 8.4:0.000, 11.8:0.000, 16.5:1.000; ends 0.9 0.000 / 16.5 1.000
+  Q3 spread: 0:0.000, 0.1:0.185, 0.2:0.815, 0.3:0.000; ends 0 0.000 / 0.3 0.000
+  Q4 noise factor: 0.9:0.000, 1.2:0.000, 1.5:0.000, 1.8:0.000, 2.1:0.000, 2.4:0.000, 3:0.000, 4.2:0.000, 6:0.000, 8.4:0.000, 11.8:0.000, 16.5:1.000; ends 0.9 0.000 / 16.5 1.000
+  Q4 spread: 0:0.000, 0.1:0.000, 0.2:0.000, 0.3:1.000; ends 0 0.000 / 0.3 1.000
+
+the edge rule as dr4_wb2_decide.edge_clauses_detail reads it (amp_posteriors of laws 0 and 1 averaged, close bin; weight held at 0.2, so its weight clause has one node and fires by construction: shown, not read):
+  6 scale nodes, half A: clauses w_stop (eccentricity weight ends 1.000/1.000); scale marginal 0.000/0.000/0.002/0.130/0.394/0.474
+  6 scale nodes, half B: clauses w_stop (eccentricity weight ends 1.000/1.000); scale marginal 0.000/0.000/0.003/0.088/0.478/0.431
+  9 scale nodes, half A: clauses w_stop (eccentricity weight ends 1.000/1.000); scale marginal 0.000/0.000/0.002/0.095/0.288/0.347/0.182/0.068/0.017
+  9 scale nodes, half B: clauses w_stop (eccentricity weight ends 1.000/1.000); scale marginal 0.000/0.000/0.002/0.064/0.346/0.312/0.178/0.070/0.028
+
+CHECK gate1-unchanged: the three gate-1 files hash the same at the end: data/dr4_wb2_decide_b1_all.txt 7eb49c617c0e40834f468e0a925ca98fea50340e04f0ee0cd22d3c71000e7bd1; data/dr4_wb2_decide_b1_all.pkl de6704801b7fca869a38ee217aab03b0462cb96e9eaf055c7242e3df906a8b18; data/dr4_wb2_gate_B1.txt af44015f558dea091ad50197278ef80f656c5b548d409d8f22586dfab0f051c0 -> PASS
+CHECK no-file-written: data/: no file changed ([]) and none added ([]) before the outputs of this program -> PASS
+inputs: data/dr4_wb1_data_B1.npz SHA-256 8d89b33fa392e461bae3be1ed6089d2e715bc8876525cf218f509472f07b2f1e; data/dr4_wb1_data_B1_pairs.csv SHA-256 9cef0bc5f4acd80d45df990b9824bc2f2b4a3bcf6bb55c8b71894dac53b24e81; data/dr4_wb1_data_B1_status.txt SHA-256 092f94d89171629b239966c788e387a7464196197750185dace77b75e7b0de38; data/dr4_wb2_decide_b1_all.pkl SHA-256 de6704801b7fca869a38ee217aab03b0462cb96e9eaf055c7242e3df906a8b18; data/dr4_wb1_pull_A_20261219T112642Z/kept_pairs.csv SHA-256 456790b6556f9dba219eee2cba46bd6c1d225beb6ff386f6d64db4204d0fc33e; the decision program calcs/dr4_wb2_decide.py SHA-256 4965a0bc0b756877f3a563d91e72f0042e92e4eda2b979f2faf4115cb0f02df6
+  table data/stage9i_tables_t3wb2xq674w20rnp31_31_BE.npz 3126128 bytes SHA-256 a5d0ce0d1df6fb42c800adf3f1756047257c13b0eb86a50bd47a59857f126496
+  table data/stage9i_lpp_t3wb2xq674w20rnp31_31_BE.npy 849346688 bytes SHA-256 4c56eaeab2c112d3be0dafa6c3c1f27056cb03c1a06a07c4689309069b694f2f
+  table data/stage9i_tables_t3wb1q674w20rnp31_31_BE.npz 4674416 bytes (stored)
+  table data/stage9i_lpp_t3wb1q674w20rnp31_31_BE.npy 1274019968 bytes (stored)
+  table data/stage9i_tables_t3wb2xq674w20rnp202_202_BE.npz 3126128 bytes SHA-256 18b7b47d661e103fc564380c207296faebcbeac6a319d6ef9e96de7731c87fb7
+  table data/stage9i_lpp_t3wb2xq674w20rnp202_202_BE.npy 849346688 bytes SHA-256 22001d2eef9b0cbf185c5167f16e3762f67ef002156a1e8114451253c2cc4d8b
+  table data/stage9i_tables_t3wb1q674w20rnp202_202_BE.npz 4674416 bytes (stored)
+  table data/stage9i_lpp_t3wb1q674w20rnp202_202_BE.npy 1274019968 bytes (stored)
+  table data/stage9i_tables_t3wb2xq674w20rnp404_404_BE.npz 3126128 bytes SHA-256 7016ddd64d175dcb8b30c29c4ffa97415693b37a7326e4fce532e484034dc27f
+  table data/stage9i_lpp_t3wb2xq674w20rnp404_404_BE.npy 849346688 bytes SHA-256 8f45df8e7141ea991638b1a1894941d74f5d8dee4dfe68756ee43908f2f43100
+  table data/stage9i_tables_t3wb1q674w20rnp404_404_BE.npz 4674416 bytes (stored)
+  table data/stage9i_lpp_t3wb1q674w20rnp404_404_BE.npy 1274019968 bytes (stored)
+  table data/stage9i_tables_t3wb2xq674w20rnp101_101_BE.npz 3126128 bytes SHA-256 74c6eb6255d7532c7e8ecbe719af42a21c91f5fea713640d42dd22087ab7dceb
+  table data/stage9i_lpp_t3wb2xq674w20rnp101_101_BE.npy 849346688 bytes SHA-256 a367c6bbe46e629f1be53f88a2fcf5e934ccbedca681ef0aac9c7f5c0173b07d
+  table data/stage9i_tables_t3wb1q674w20rnp101_101_BE.npz 4674416 bytes (stored)
+  table data/stage9i_lpp_t3wb1q674w20rnp101_101_BE.npy 1274019968 bytes (stored)
+  table data/stage9i_tables_t3wb2xq674w20rnp303_303_BE.npz 3126128 bytes SHA-256 2c682798b2d68361fc9648e5f7cfe06773d9e4f70bf45c48562a50e24363edef
+  table data/stage9i_lpp_t3wb2xq674w20rnp303_303_BE.npy 849346688 bytes SHA-256 83462d9cadca566042fc418323bbc9a4992400a52027d4d4f32832e01afc4438
+  table data/stage9i_tables_t3wb1q674w20rnp303_303_BE.npz 4674416 bytes (stored)
+  table data/stage9i_lpp_t3wb1q674w20rnp303_303_BE.npy 1274019968 bytes (stored)
+  table data/stage9i_tables_t3wb2xq674w20rnp505_505_BE.npz 3126128 bytes SHA-256 309f1ec593f51d08e0f81532bed64f8fb90f73767325e740d1a73adb3710426b
+  table data/stage9i_lpp_t3wb2xq674w20rnp505_505_BE.npy 849346688 bytes SHA-256 e78d7aff7f9f4a0ad89e978858f0dccd1390b3a74ab3312c4fa8b382bf1874da
+  table data/stage9i_tables_t3wb1q674w20rnp505_505_BE.npz 4674416 bytes (stored)
+  table data/stage9i_lpp_t3wb1q674w20rnp505_505_BE.npy 1274019968 bytes (stored)
+checks: 33 of 33 PASS
+run time 54 s
