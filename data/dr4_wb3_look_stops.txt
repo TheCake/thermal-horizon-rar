@@ -1,0 +1,27 @@
+WB3 after its power mark 3: the clauses of the stop at the read on the mock real skies (calcs/dr4_wb3_look_stops.py)
+A count made after the verdict of the gate, without a plan committed before it; mock skies only.
+program SHA-256 82d9e967ddc57598dd99c24a9083d8bbe9306b970274d7414e06c539ad05c414
+shares printed by the gate in data/dr4_wb3_decide_mark3.txt: (674, 0, 0.0): 0.275, (674, 0, 1.0): 0.170, (674, 1, 0.0): 0.140, (674, 1, 1.0): 0.170, (730, 0, 0.0): 0.270, (730, 0, 1.0): 0.115, (730, 1, 0.0): 0.200, (730, 1, 1.0): 0.200
+shares printed by the gate in data/dr4_wb3_decide_mark3_repeat.txt: (674, 0, 0.0): 0.270, (674, 0, 1.0): 0.200, (674, 1, 0.0): 0.125, (674, 1, 1.0): 0.185, (730, 0, 0.0): 0.290, (730, 0, 1.0): 0.125, (730, 1, 0.0): 0.175, (730, 1, 1.0): 0.220
+work directory data/dr4_wb3_decide_work_09d95b03f5fe4b92: 4 reach parts
+  sky drawn at H0 67.4, direction A->B, truth 0: 200 skies, read with H0 67.4 and 73; stopped (in a reading, a clause under both amplitudes) 55 (0.275); skies per clause: noise factor Q2, top node 50; companion scale, low end 4; companion scale, high end 3
+  sky drawn at H0 67.4, direction A->B, truth 1: 200 skies, read with H0 67.4 and 73; stopped (in a reading, a clause under both amplitudes) 34 (0.170); skies per clause: noise factor Q2, top node 27; companion scale, low end 6; companion scale, high end 4
+  sky drawn at H0 67.4, direction B->A, truth 0: 200 skies, read with H0 67.4 and 73; stopped (in a reading, a clause under both amplitudes) 28 (0.140); skies per clause: noise factor Q2, top node 25; companion scale, high end 6; companion scale, low end 1
+  sky drawn at H0 67.4, direction B->A, truth 1: 200 skies, read with H0 67.4 and 73; stopped (in a reading, a clause under both amplitudes) 34 (0.170); skies per clause: noise factor Q2, top node 23; companion scale, low end 9; companion scale, high end 7
+  sky drawn at H0 73, direction A->B, truth 0: 200 skies, read with H0 67.4 and 73; stopped (in a reading, a clause under both amplitudes) 54 (0.270); skies per clause: noise factor Q2, top node 49; companion scale, high end 7; companion scale, low end 2
+  sky drawn at H0 73, direction A->B, truth 1: 200 skies, read with H0 67.4 and 73; stopped (in a reading, a clause under both amplitudes) 23 (0.115); skies per clause: noise factor Q2, top node 16; companion scale, high end 4; companion scale, low end 4
+  sky drawn at H0 73, direction B->A, truth 0: 200 skies, read with H0 67.4 and 73; stopped (in a reading, a clause under both amplitudes) 40 (0.200); skies per clause: noise factor Q2, top node 36; companion scale, high end 11
+  sky drawn at H0 73, direction B->A, truth 1: 200 skies, read with H0 67.4 and 73; stopped (in a reading, a clause under both amplitudes) 40 (0.200); skies per clause: noise factor Q2, top node 33; companion scale, high end 9; companion scale, low end 5
+CHECK: these eight shares equal the eight printed in exactly one record of the gate: ['data/dr4_wb3_decide_mark3.txt'] -> PASS
+work directory data/dr4_wb3_decide_work_217ee8fbc7899f3b: 4 reach parts
+  sky drawn at H0 67.4, direction A->B, truth 0: 200 skies, read with H0 67.4 and 73; stopped (in a reading, a clause under both amplitudes) 54 (0.270); skies per clause: noise factor Q2, top node 46; companion scale, high end 5; companion scale, low end 4
+  sky drawn at H0 67.4, direction A->B, truth 1: 200 skies, read with H0 67.4 and 73; stopped (in a reading, a clause under both amplitudes) 40 (0.200); skies per clause: noise factor Q2, top node 29; companion scale, low end 9; companion scale, high end 8
+  sky drawn at H0 67.4, direction B->A, truth 0: 200 skies, read with H0 67.4 and 73; stopped (in a reading, a clause under both amplitudes) 25 (0.125); skies per clause: noise factor Q2, top node 23; companion scale, high end 3; companion scale, low end 1
+  sky drawn at H0 67.4, direction B->A, truth 1: 200 skies, read with H0 67.4 and 73; stopped (in a reading, a clause under both amplitudes) 37 (0.185); skies per clause: noise factor Q2, top node 27; companion scale, high end 8; companion scale, low end 4
+  sky drawn at H0 73, direction A->B, truth 0: 200 skies, read with H0 67.4 and 73; stopped (in a reading, a clause under both amplitudes) 58 (0.290); skies per clause: noise factor Q2, top node 51; companion scale, high end 7; companion scale, low end 4
+  sky drawn at H0 73, direction A->B, truth 1: 200 skies, read with H0 67.4 and 73; stopped (in a reading, a clause under both amplitudes) 25 (0.125); skies per clause: noise factor Q2, top node 16; companion scale, low end 8; companion scale, high end 2
+  sky drawn at H0 73, direction B->A, truth 0: 200 skies, read with H0 67.4 and 73; stopped (in a reading, a clause under both amplitudes) 35 (0.175); skies per clause: noise factor Q2, top node 30; companion scale, high end 9; companion scale, low end 1
+  sky drawn at H0 73, direction B->A, truth 1: 200 skies, read with H0 67.4 and 73; stopped (in a reading, a clause under both amplitudes) 44 (0.220); skies per clause: noise factor Q2, top node 40; companion scale, high end 8; companion scale, low end 1
+CHECK: these eight shares equal the eight printed in exactly one record of the gate: ['data/dr4_wb3_decide_mark3_repeat.txt'] -> PASS
+CHECK: every record of the gate is matched by one work directory: PASS
+checks: 3 of 3 PASS

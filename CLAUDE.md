@@ -9,7 +9,7 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-21 10:13 UTC = 11:13 CET; state: private/t3_prep/STATE.md)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-21 13:07 UTC = 14:07 CET; state: private/t3_prep/STATE.md)
 
 - Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8),
   §9B (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions (a3d2a43, 1a235e7).
@@ -24,16 +24,16 @@ are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
   edge rule stopped a third of the mock skies). Each contributes 0; nothing of them is rerun.
   FROZEN: every calcs/dr4_wb1_* and calcs/dr4_wb2_* file and WB2's 262 hash lines.** Look after
   WB2: DR4-WB2-RATES-LOOK.md (to b081f23).
-- **DR4 (WB3, successor on the same 11,348 UNREAD wide pairs; author 12-21 "lets move closer to DR4
-  finally ... Discuss with other models"; NOT signed by him, each change put to him with a veto
-  before the fetch; §9E d68d0cf, registration PREREG-DR4-WB3.md 3f3cb7f, 170 hash lines): one
-  eccentricity weight (0.20), scale nodes 0.5-4.0, widths to 0.45, both H0; rates lines 150 of 200
-  read, at most 5 wrong words, at most 2 wrong letters. GATE 1 PASSED 10:10 UTC (979a5df).
-  RUNNING since 10:11 UTC: power mark 3 (s04, detached; private/t3_prep/run_1221/sched_mark3/).
-  THEN: commit its record; error rates (s03, about 6 h); s06a; s06b (ONE fetch); s07; s08 (the
-  read); s09 on an upward letter; s10. A STOP at a gate leaves the wide pairs unread: report, wait.
-  FROZEN from 3f3cb7f: every calcs/dr4_wb3_* file and the 170 listed files: never edit, checkout
-  or stash them. Runbook and step scripts: private/t3_prep/run_1221/. 35 and 8 unmoved.**
+- **DR4 (WB3; author 12-21 "lets move closer to DR4 finally ... Discuss with other models"; §9E
+  d68d0cf, registration 3f3cb7f): gate 1 passed (979a5df); STOPPED 12-21 13:06 UTC at power mark 3:
+  the read's own rule would stop 0.115-0.290 of the mock skies (line 0.20; top node 16.5 of the
+  noise factor of stratum Q2); SUPPORT's reach at its line (0.51 / 0.52); DETECTION out of reach.
+  Contributes 0; nothing of it is rerun. FROZEN: every calcs/dr4_wb3_* file, its 170 hash lines.**
+- **DR4 (WB4, IN PREPARATION, NOT registered; three outside reads for it, at about 30 per cent):
+  WB3 with the noise-factor grid lengthened to 32.3 and fresh seeds, no line moved. Spec, drafts
+  of the page and of §9F, helper reports: private/t3_prep/wb4/. Before its freeze: tables + join
+  records, stop trial, identity, rehearsal. ASKED of the author (no answer yet): if it stops again,
+  a descriptive read with all cells 0 (needs his YES) or close. Wide pairs UNREAD; 35, 8 unmoved.**
 - **IDEA-INDEX.md**: grep before any new test; one row per verdict (calcs/index_add.py). **OBJECT
   TABLE: 2 of 6 locked tests spent; never rerun object_locked.py except with `check`.**
 
