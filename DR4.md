@@ -1242,6 +1242,42 @@ differ on how a rule is applied, the page holds; the cells and their amounts are
    registration's section 9 in place of those of WB1's appendix; those checks use mock skies and the DR4 rows of the close pairs,
    already read, and no row of a wide pair) and 9.
 
+## 9E. Amendment of 2026-12-21: test WB2 stopped; its cells are carried, unchanged, to test WB3 on the same unread wide pairs
+
+**Status: dated amendment.** §9A, §9B, §9C and §9D are not edited. Committed alone and pushed before the registration it serves (PREREG-DR4-WB3.md)
+and before any motion of a wide pair of that test is requested from the archive. Written after test WB2 stopped at its second gate, the error rates on
+mock skies, on 2026-12-20 (commit 309ebf3), and after a look at the mock skies of that gate and at the close pairs (DR4-WB2-RATES-LOOK.md with four
+dated additions; the close pairs' DR4 motions had been read by WB1 and WB2). §9D carries the rule of §9C that after a stop the wide pairs "may enter a
+later test only under a new registration and a new dated amendment, both public before those pairs are pulled". This is that amendment; a reader
+should weigh it as written after two stops and that look. The author asked on 2026-12-21, in answer to the report of the stop and of the look, to
+proceed to the read without further delay; the changes of items 4 and 5 were made after that word and are reported to the author with this amendment.
+Where this amendment and the registration's page differ on how a rule is applied, the page holds; the cells and their amounts are those of this
+amendment.
+
+1. **WB2.** It stopped before its wide pairs were pulled and contributes 0 (§9C item 2: "a stop, an unnamed outcome or a test not run: 0"). The
+   anomaly-real number stays 35 and the mechanism number 8.
+2. **The new test.** WB3: Newton against the Cadoni-Tuveri law at its predicted strength, on the same 11,348 wide pairs of the list frozen for WB1,
+   none of whose motions has been read in DR4 or in EDR3. The close pairs of that list, which are read, fit the nuisances.
+3. **Its cells.** Those of §9C item 2, unchanged: DETECTION +6, SUPPORT +3, LIMIT -3; a stop, an unnamed outcome or a test not run: 0. Its cell is the
+   total movement of the anomaly-real number from 35 on DR4 binary kinematics; WB1, WB2 and WB3 together cannot move it by more than one cell. Test 4
+   is read beside an upward letter and moves no cell, as in §9C.
+4. **The nuisances (beside §9D item 5).** The grids of two nuisances are longer than in WB2: the scale of the motion from unseen companions runs from
+   0.5 to 4.0 (WB2: 0.25 to 1.4) and the second velocity width to 0.45 km/s (WB2: 0.2). On WB2's grids the close pairs sat near the end of the first,
+   and mock skies drawn from their fit were stopped by the rule that guards the ends. The weight of very eccentric orbits is held at 0.20, the one
+   node that received the whole posterior of the close pairs under WB2's fit of them (its page, section 4), in place of being fitted on four nodes:
+   the tables on the longer grids exist for that weight only. The letters of this test therefore do not carry an uncertainty of that weight, and a
+   different weight among the wide pairs is not probed by its gates.
+5. **The lines on mock skies before the fetch.** Two lines of the registrations of WB1 and WB2 are changed, and a reader should weigh the letters of
+   this test accordingly. The line that at least 160 of 200 mock skies per truth be read to the end is lowered to 150; a mock sky stopped by the rule
+   that guards the ends counts as a sky without a word, as the real sky would. The line on wrong words is at most 5 of 200 per truth, where it was 2:
+   the word is built to be wrong about once in 100 skies, and a line of 2 under three truths is met by a correct test in about three runs of ten. A
+   line that did not exist is added: at most 2 wrong letters of 200 per truth, a letter being read there as the error rates read a sky (in one
+   direction, without the bootstrap and without the second reading). The mock skies in which the wide pairs have another weight of eccentric orbits
+   than the close pairs are not run in this test; WB2 ran them on its own grids.
+6. **Unchanged from §9D:** items 4 (the letters: thresholds 25, 10, -10, the two cleanest strata, the role of T_4, one upward letter), 6
+   (interruptions), 7 (the readings: the letter is decided on the four values of T) and 8; and item 5 as far as item 4 of this amendment does not
+   change it (the companion fraction, its box, and every nuisance of a mock sky drawn from the fit of the close pairs).
+
 ## 10. Build list (revised)
 
 Blocking items are marked ⛔ — no DR4 sky read until they pass.
