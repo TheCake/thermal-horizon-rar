@@ -1,0 +1,123 @@
+list: q
+list_sha256: df46c118e218d09a6bccd09747f1599ba088d0be91a8a65f7baef3a1acb1eae7
+status: OK
+class: real
+configuration calcs/dr4_wb4_cfg.json SHA-256 7145caa660edfa05e8de15089ac437f3c15a40519f1028a0b7c50fe4590dbd29; mode WB4; settings {"clean": [0, 1], "weights": [0.2], "box": [0.0, 0.35], "t4_clause": false, "mark2": false}
+WB4 DECISION PROGRAM, B1 (the close pairs). Machine clock 2026-12-21 15:04:10 UTC. Units H0 [674, 730] x r ['n']; noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5, 23.1, 32.3]; second widths [0.0, 0.045, 0.1, 0.2, 0.3, 0.45]; weights [0.2]. Class real. No evidence ratio of the close bin is computed, kept or printed (PREREG-DR4-WB1.md, Section 5).
+data-locks PASS: data file dr4_wb1_data_B1.npz (class real, table set q, candidate list v4 df46c118e218d09a6bccd09747f1599ba088d0be91a8a65f7baef3a1acb1eae7): keys present, hashes recomputed (pairs csv), pairs rebuild the counts
+b1-gate-mark2-as-data PASS: the data side recorded the mark-2 gate e40e9bf7b241e84952a2575378ee610b14b5fcaa94597709e2ec19fbb5873a73; the gate read e40e9bf7b241e84952a2575378ee610b14b5fcaa94597709e2ec19fbb5873a73
+gate-A PASS: data/dr4_wb1_gate_A.txt: PASS, kind A, the candidate list, the manifest of pull A
+b1-manifest-A-as-gateA PASS: the data side names the manifest of pull A of gate A; the list df46c118e218d09a6bccd09747f1599ba088d0be91a8a65f7baef3a1acb1eae7 is the one gate A names
+b1-data-letter PASS: data and tables of the set q (PREREG-DR4-WB1.md, Sections 2, 4)
+b1-close-only PASS: the counts hold the close bin only (pairs in other bins 0)
+tables-list-gate PASS: data/dr4_wb4_tables.sha256 SHA-256 53c57afdc4a731b560b8774274267930d51012a319451ed5c5e5064c1c352588: 24 of 24 table files of the configuration listed with the hash recomputed
+EDR3 CORRECTED TABLES (BE, weight 0.15; stages 4QK and 4QL): the nodes "as EDR3"
+W0-c20j0bkp15 PASS: data\stage4qk.log: PASS
+I0-c20j0bkp15 PASS: data\stage4qk.log: PASS
+D0-c20j0bkp15 PASS: data\stage4qk.log: PASS
+grid-c20j0bkp15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk101p15 PASS: data\stage4qk.log: PASS
+I0-c20j0bk101p15 PASS: data\stage4qk.log: PASS
+D0-c20j0bk101p15 PASS: data\stage4qk.log: PASS
+grid-c20j0bk101p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk202p15 PASS: data\stage4ql.log: PASS
+I0-c20j0bk202p15 PASS: data\stage4ql.log: PASS
+D0-c20j0bk202p15 PASS: data\stage4ql.log: PASS
+grid-c20j0bk202p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk303p15 PASS: data\stage4ql.log: PASS
+I0-c20j0bk303p15 PASS: data\stage4ql.log: PASS
+D0-c20j0bk303p15 PASS: data\stage4ql.log: PASS
+grid-c20j0bk303p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk404p15 PASS: data\stage4ql.log: PASS
+I0-c20j0bk404p15 PASS: data\stage4ql.log: PASS
+D0-c20j0bk404p15 PASS: data\stage4ql.log: PASS
+grid-c20j0bk404p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+W0-c20j0bk505p15 PASS: data\stage4ql.log: PASS
+I0-c20j0bk505p15 PASS: data\stage4ql.log: PASS
+D0-c20j0bk505p15 PASS: data\stage4ql.log: PASS
+grid-c20j0bk505p15 PASS: stored (eta, wr) [(1.05, 0.15), (1.05, 0.15)], amplitude nodes [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], noise factors [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0] (needed [1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0]), companion nodes 6 (needed 6), KW axis [4, 4]; axis lengths of the log-probabilities (A, strata, FC, FF, FPM, KW, SQ, WS, bins, v, angle) (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6) (needed (7, 4, 6, 2, 8, 4, 4, 4, 4, 20, 6)); needed (eta, wr) (1.05, 0.15)
+probs-EDR3 PASS: 6 tables, every row: probabilities finite and not negative, sums per stratum and bin within 1e-9 of 1 (largest |sum - 1| 6.66e-16)
+  amplitude 0: FF 0, KW 2, WS 0.045; Q1 FPM 3 SQ 0, Q2 FPM 1.8 SQ 1, Q3 FPM 1.8 SQ 2, Q4 FPM 6 SQ 3
+  amplitude 1: FF 0, KW 3, WS 0; Q1 FPM 3 SQ 0, Q2 FPM 1.2 SQ 1, Q3 FPM 1.2 SQ 2, Q4 FPM 6 SQ 3
+  amplitude 0.8: FF 0, KW 3, WS 0; Q1 FPM 2.4 SQ 0, Q2 FPM 1.2 SQ 1, Q3 FPM 1.5 SQ 2, Q4 FPM 6 SQ 3
+  the setting "as DR4": its noise factors are not held in WB2 (PREREG-DR4-WB2.md, section 3, item 5; every truth a joint posterior draw)
+wrapper-7ba80de PASS: calcs/dr4_wb1_run.py is the file committed at 7ba80de: git hash-object 48c54083227a2043a67fd7ea68fd5042d36b09a9; 7ba80de 48c54083227a2043a67fd7ea68fd5042d36b09a9
+fc-order PASS: companion nodes in the order of calcs/dr4_wb1_run.py (0.0, 0.1, 0.2, 0.35, 0.5, 0.7, 0.05, 0.15, 0.25, 0.3, 0.4, 0.45); here [0.0, 0.1, 0.2, 0.35, 0.5, 0.7, 0.05, 0.15, 0.25, 0.3, 0.4, 0.45]
+COMPANION SECTOR of the read: (0.1, 0) 0.0556, (0.1, 0.1) 0.0556, (0.1, 0.2) 0.0556, (0.2, 0.1) 0.0556, (0.2, 0.2) 0.0556, (0.2, 0.3) 0.0556, (0.35, 0.35) 0.0556, (0.35, 0.25) 0.0556, (0.35, 0.45) 0.0556, (0.15, 0.05) 0.0556, (0.15, 0.15) 0.0556, (0.15, 0.25) 0.0556, (0.25, 0.35) 0.0556, (0.25, 0.15) 0.0556, (0.25, 0.25) 0.0556, (0.3, 0.2) 0.0556, (0.3, 0.3) 0.0556, (0.3, 0.4) 0.0556
+TRUTHS: centre; f_c 0.1 f_w 0 w 0.15; f_c 0.1 f_w 0.2 w 0.15; f_c 0.35 f_w 0.25 w 0.15; f_c 0.35 f_w 0.45 w 0.15
+  setting as DR4, amplitude 0: FF 0, KW 2, WS 0.045; Q1 FPM 1.2 SQ 0, Q2 FPM 0.9 SQ 1, Q3 FPM 1.8 SQ 2, Q4 FPM 6 SQ 3
+  setting as DR4, amplitude 1: FF 0, KW 2, WS 0.045; Q1 FPM 1.2 SQ 0, Q2 FPM 0.9 SQ 1, Q3 FPM 1.8 SQ 2, Q4 FPM 6 SQ 3
+  setting as DR4, amplitude 0.8: FF 0, KW 2, WS 0.045; Q1 FPM 1.2 SQ 0, Q2 FPM 0.9 SQ 1, Q3 FPM 1.8 SQ 2, Q4 FPM 6 SQ 3
+
+the reference skies after pull B1 are drawn from the full joint close-pair posterior, each stratum's noise factor included (PREREG-DR4-WB2.md, section 3, item 5: nothing held)
+grid-wb4q674w20rnp31 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5, 23.1, 32.3], spreads [0.0, 0.1, 0.2, 0.3], companion motion scale [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0] (the builder queue declares [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0] for this tag), (eta, wr) (1.05, 0.2), axis lengths (3, 4, 12, 2, 14, 7, 4, 6, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5, 23.1, 32.3], [0.0, 0.1, 0.2, 0.3], [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0], (1.05, 0.2), (3, 4, 12, 2, 14, 7, 4, 6, 4, 20, 6)
+probs-wb4q674w20rnp31 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb4q674w20rnp202 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5, 23.1, 32.3], spreads [0.0, 0.1, 0.2, 0.3], companion motion scale [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0] (the builder queue declares [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0] for this tag), (eta, wr) (1.05, 0.2), axis lengths (3, 4, 12, 2, 14, 7, 4, 6, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5, 23.1, 32.3], [0.0, 0.1, 0.2, 0.3], [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0], (1.05, 0.2), (3, 4, 12, 2, 14, 7, 4, 6, 4, 20, 6)
+probs-wb4q674w20rnp202 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb4q674w20rnp404 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5, 23.1, 32.3], spreads [0.0, 0.1, 0.2, 0.3], companion motion scale [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0] (the builder queue declares [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0] for this tag), (eta, wr) (1.05, 0.2), axis lengths (3, 4, 12, 2, 14, 7, 4, 6, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5, 23.1, 32.3], [0.0, 0.1, 0.2, 0.3], [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0], (1.05, 0.2), (3, 4, 12, 2, 14, 7, 4, 6, 4, 20, 6)
+probs-wb4q674w20rnp404 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb4q674w20rnp101 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5, 23.1, 32.3], spreads [0.0, 0.1, 0.2, 0.3], companion motion scale [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0] (the builder queue declares [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0] for this tag), (eta, wr) (1.05, 0.2), axis lengths (3, 4, 12, 2, 14, 7, 4, 6, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5, 23.1, 32.3], [0.0, 0.1, 0.2, 0.3], [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0], (1.05, 0.2), (3, 4, 12, 2, 14, 7, 4, 6, 4, 20, 6)
+probs-wb4q674w20rnp101 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb4q674w20rnp303 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5, 23.1, 32.3], spreads [0.0, 0.1, 0.2, 0.3], companion motion scale [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0] (the builder queue declares [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0] for this tag), (eta, wr) (1.05, 0.2), axis lengths (3, 4, 12, 2, 14, 7, 4, 6, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5, 23.1, 32.3], [0.0, 0.1, 0.2, 0.3], [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0], (1.05, 0.2), (3, 4, 12, 2, 14, 7, 4, 6, 4, 20, 6)
+probs-wb4q674w20rnp303 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb4q674w20rnp505 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5, 23.1, 32.3], spreads [0.0, 0.1, 0.2, 0.3], companion motion scale [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0] (the builder queue declares [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0] for this tag), (eta, wr) (1.05, 0.2), axis lengths (3, 4, 12, 2, 14, 7, 4, 6, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5, 23.1, 32.3], [0.0, 0.1, 0.2, 0.3], [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0], (1.05, 0.2), (3, 4, 12, 2, 14, 7, 4, 6, 4, 20, 6)
+probs-wb4q674w20rnp505 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb4q730w20rnp31 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5, 23.1, 32.3], spreads [0.0, 0.1, 0.2, 0.3], companion motion scale [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0] (the builder queue declares [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0] for this tag), (eta, wr) (1.05, 0.2), axis lengths (3, 4, 12, 2, 14, 7, 4, 6, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5, 23.1, 32.3], [0.0, 0.1, 0.2, 0.3], [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0], (1.05, 0.2), (3, 4, 12, 2, 14, 7, 4, 6, 4, 20, 6)
+probs-wb4q730w20rnp31 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb4q730w20rnp202 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5, 23.1, 32.3], spreads [0.0, 0.1, 0.2, 0.3], companion motion scale [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0] (the builder queue declares [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0] for this tag), (eta, wr) (1.05, 0.2), axis lengths (3, 4, 12, 2, 14, 7, 4, 6, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5, 23.1, 32.3], [0.0, 0.1, 0.2, 0.3], [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0], (1.05, 0.2), (3, 4, 12, 2, 14, 7, 4, 6, 4, 20, 6)
+probs-wb4q730w20rnp202 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb4q730w20rnp404 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5, 23.1, 32.3], spreads [0.0, 0.1, 0.2, 0.3], companion motion scale [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0] (the builder queue declares [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0] for this tag), (eta, wr) (1.05, 0.2), axis lengths (3, 4, 12, 2, 14, 7, 4, 6, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5, 23.1, 32.3], [0.0, 0.1, 0.2, 0.3], [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0], (1.05, 0.2), (3, 4, 12, 2, 14, 7, 4, 6, 4, 20, 6)
+probs-wb4q730w20rnp404 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb4q730w20rnp101 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5, 23.1, 32.3], spreads [0.0, 0.1, 0.2, 0.3], companion motion scale [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0] (the builder queue declares [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0] for this tag), (eta, wr) (1.05, 0.2), axis lengths (3, 4, 12, 2, 14, 7, 4, 6, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5, 23.1, 32.3], [0.0, 0.1, 0.2, 0.3], [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0], (1.05, 0.2), (3, 4, 12, 2, 14, 7, 4, 6, 4, 20, 6)
+probs-wb4q730w20rnp101 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb4q730w20rnp303 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5, 23.1, 32.3], spreads [0.0, 0.1, 0.2, 0.3], companion motion scale [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0] (the builder queue declares [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0] for this tag), (eta, wr) (1.05, 0.2), axis lengths (3, 4, 12, 2, 14, 7, 4, 6, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5, 23.1, 32.3], [0.0, 0.1, 0.2, 0.3], [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0], (1.05, 0.2), (3, 4, 12, 2, 14, 7, 4, 6, 4, 20, 6)
+probs-wb4q730w20rnp303 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+grid-wb4q730w20rnp505 PASS: stored amplitude nodes [0.0, 0.8, 1.0], noise factors [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5, 23.1, 32.3], spreads [0.0, 0.1, 0.2, 0.3], companion motion scale [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0] (the builder queue declares [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0] for this tag), (eta, wr) (1.05, 0.2), axis lengths (3, 4, 12, 2, 14, 7, 4, 6, 4, 20, 6); needed [0.0, 0.8, 1.0], [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5, 23.1, 32.3], [0.0, 0.1, 0.2, 0.3], [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0], (1.05, 0.2), (3, 4, 12, 2, 14, 7, 4, 6, 4, 20, 6)
+probs-wb4q730w20rnp505 PASS: probabilities finite, not negative, summing to 1 per row, stratum and bin
+b1-counts-as-tables PASS: the data's pairs per stratum and separation bin [0] equal the tables' counts in every unit
+  edge rule  H0 674 r n half A: f_c box ends (by value) 0 0.000 / 0.35 0.000; highest factor 0.000/0.000; highest width 0.000
+  edge rule  H0 674 r n half B: f_c box ends (by value) 0 0.000 / 0.35 0.000; highest factor 0.000/0.000; highest width 0.000
+  edge rule  H0 730 r n half A: f_c box ends (by value) 0 0.000 / 0.35 0.000; highest factor 0.000/0.000; highest width 0.000
+  edge rule  H0 730 r n half B: f_c box ends (by value) 0 0.000 / 0.35 0.000; highest factor 0.000/0.000; highest width 0.000
+  H0 674 r n half A law 0: joint best node weight 0.2, f_c 0.05, far-star 0.05, companion scale 1.4, second width 0.1 km/s; Q1 factor 6 spread 0.1, Q2 factor 11.8 spread 0.1, Q3 factor 23.1 spread 0.1, Q4 factor 32.3 spread 0
+    zero likelihood in the full joint, not "as DR4" (PREREG-DR4-WB1.md, Section 6): Q1 0 of 37632 cells, Q2 0 of 37632 cells, Q3 0 of 37632 cells, Q4 0 of 37632 cells; (f_c, weight, FF, KW, WS) at posterior zero 0 of 672
+  H0 674 r n half A law 1: joint best node weight 0.2, f_c 0.05, far-star 0.05, companion scale 1.4, second width 0.1 km/s; Q1 factor 4.2 spread 0.1, Q2 factor 11.8 spread 0.1, Q3 factor 23.1 spread 0.1, Q4 factor 32.3 spread 0
+    zero likelihood in the full joint, not "as DR4" (PREREG-DR4-WB1.md, Section 6): Q1 0 of 37632 cells, Q2 0 of 37632 cells, Q3 0 of 37632 cells, Q4 0 of 37632 cells; (f_c, weight, FF, KW, WS) at posterior zero 0 of 672
+  H0 674 r n half A law 0.8: joint best node weight 0.2, f_c 0.05, far-star 0.05, companion scale 1.4, second width 0.1 km/s; Q1 factor 4.2 spread 0.1, Q2 factor 11.8 spread 0.1, Q3 factor 23.1 spread 0.1, Q4 factor 32.3 spread 0
+    zero likelihood in the full joint, not "as DR4" (PREREG-DR4-WB1.md, Section 6): Q1 0 of 37632 cells, Q2 0 of 37632 cells, Q3 0 of 37632 cells, Q4 0 of 37632 cells; (f_c, weight, FF, KW, WS) at posterior zero 0 of 672
+  H0 674 r n half B law 0: joint best node weight 0.2, f_c 0.05, far-star 0.05, companion scale 1.4, second width 0.1 km/s; Q1 factor 6 spread 0.1, Q2 factor 11.8 spread 0.1, Q3 factor 23.1 spread 0.1, Q4 factor 32.3 spread 0.1
+    zero likelihood in the full joint, not "as DR4" (PREREG-DR4-WB1.md, Section 6): Q1 0 of 37632 cells, Q2 0 of 37632 cells, Q3 0 of 37632 cells, Q4 0 of 37632 cells; (f_c, weight, FF, KW, WS) at posterior zero 0 of 672
+  H0 674 r n half B law 1: joint best node weight 0.2, f_c 0.05, far-star 0.05, companion scale 1.4, second width 0.1 km/s; Q1 factor 6 spread 0.1, Q2 factor 11.8 spread 0.1, Q3 factor 23.1 spread 0.1, Q4 factor 32.3 spread 0.1
+    zero likelihood in the full joint, not "as DR4" (PREREG-DR4-WB1.md, Section 6): Q1 0 of 37632 cells, Q2 0 of 37632 cells, Q3 0 of 37632 cells, Q4 0 of 37632 cells; (f_c, weight, FF, KW, WS) at posterior zero 0 of 672
+  H0 674 r n half B law 0.8: joint best node weight 0.2, f_c 0.05, far-star 0.05, companion scale 1.4, second width 0.1 km/s; Q1 factor 8.4 spread 0, Q2 factor 11.8 spread 0.1, Q3 factor 23.1 spread 0.1, Q4 factor 32.3 spread 0.1
+    zero likelihood in the full joint, not "as DR4" (PREREG-DR4-WB1.md, Section 6): Q1 0 of 37632 cells, Q2 0 of 37632 cells, Q3 0 of 37632 cells, Q4 0 of 37632 cells; (f_c, weight, FF, KW, WS) at posterior zero 0 of 672
+  H0 730 r n half A law 0: joint best node weight 0.2, f_c 0.05, far-star 0.05, companion scale 1.4, second width 0.1 km/s; Q1 factor 6 spread 0.1, Q2 factor 11.8 spread 0.1, Q3 factor 23.1 spread 0.1, Q4 factor 32.3 spread 0
+    zero likelihood in the full joint, not "as DR4" (PREREG-DR4-WB1.md, Section 6): Q1 0 of 37632 cells, Q2 0 of 37632 cells, Q3 0 of 37632 cells, Q4 0 of 37632 cells; (f_c, weight, FF, KW, WS) at posterior zero 0 of 672
+  H0 730 r n half A law 1: joint best node weight 0.2, f_c 0.05, far-star 0.05, companion scale 1.4, second width 0.1 km/s; Q1 factor 4.2 spread 0.1, Q2 factor 11.8 spread 0.1, Q3 factor 23.1 spread 0.1, Q4 factor 32.3 spread 0
+    zero likelihood in the full joint, not "as DR4" (PREREG-DR4-WB1.md, Section 6): Q1 0 of 37632 cells, Q2 0 of 37632 cells, Q3 0 of 37632 cells, Q4 0 of 37632 cells; (f_c, weight, FF, KW, WS) at posterior zero 0 of 672
+  H0 730 r n half A law 0.8: joint best node weight 0.2, f_c 0.05, far-star 0.05, companion scale 1.4, second width 0.1 km/s; Q1 factor 4.2 spread 0.1, Q2 factor 11.8 spread 0.1, Q3 factor 23.1 spread 0.1, Q4 factor 32.3 spread 0
+    zero likelihood in the full joint, not "as DR4" (PREREG-DR4-WB1.md, Section 6): Q1 0 of 37632 cells, Q2 0 of 37632 cells, Q3 0 of 37632 cells, Q4 0 of 37632 cells; (f_c, weight, FF, KW, WS) at posterior zero 0 of 672
+  H0 730 r n half B law 0: joint best node weight 0.2, f_c 0.05, far-star 0.05, companion scale 1.4, second width 0.1 km/s; Q1 factor 6 spread 0.1, Q2 factor 11.8 spread 0.1, Q3 factor 23.1 spread 0.1, Q4 factor 32.3 spread 0.1
+    zero likelihood in the full joint, not "as DR4" (PREREG-DR4-WB1.md, Section 6): Q1 0 of 37632 cells, Q2 0 of 37632 cells, Q3 0 of 37632 cells, Q4 0 of 37632 cells; (f_c, weight, FF, KW, WS) at posterior zero 0 of 672
+  H0 730 r n half B law 1: joint best node weight 0.2, f_c 0.05, far-star 0.05, companion scale 1.4, second width 0.1 km/s; Q1 factor 4.2 spread 0.1, Q2 factor 11.8 spread 0.1, Q3 factor 23.1 spread 0.1, Q4 factor 32.3 spread 0.1
+    zero likelihood in the full joint, not "as DR4" (PREREG-DR4-WB1.md, Section 6): Q1 0 of 37632 cells, Q2 0 of 37632 cells, Q3 0 of 37632 cells, Q4 0 of 37632 cells; (f_c, weight, FF, KW, WS) at posterior zero 0 of 672
+  H0 730 r n half B law 0.8: joint best node weight 0.2, f_c 0.05, far-star 0.05, companion scale 1.4, second width 0.1 km/s; Q1 factor 8.4 spread 0, Q2 factor 11.8 spread 0.1, Q3 factor 23.1 spread 0.1, Q4 factor 32.3 spread 0.1
+    zero likelihood in the full joint, not "as DR4" (PREREG-DR4-WB1.md, Section 6): Q1 0 of 37632 cells, Q2 0 of 37632 cells, Q3 0 of 37632 cells, Q4 0 of 37632 cells; (f_c, weight, FF, KW, WS) at posterior zero 0 of 672
+  close-bin goodness of fit H0 674 r n hypothesis 0 A->B: below 0.01: no (500 skies)
+  close-bin goodness of fit H0 674 r n hypothesis 0 B->A: below 0.01: no (500 skies)
+  close-bin goodness of fit H0 674 r n hypothesis 0: STOP rule (both directions below 0.01) not met
+  close-bin goodness of fit H0 674 r n hypothesis 1 A->B: below 0.01: no (500 skies)
+  close-bin goodness of fit H0 674 r n hypothesis 1 B->A: below 0.01: no (500 skies)
+  close-bin goodness of fit H0 674 r n hypothesis 1: STOP rule (both directions below 0.01) not met
+  close-bin goodness of fit H0 730 r n hypothesis 0 A->B: below 0.01: no (500 skies)
+  close-bin goodness of fit H0 730 r n hypothesis 0 B->A: below 0.01: no (500 skies)
+  close-bin goodness of fit H0 730 r n hypothesis 0: STOP rule (both directions below 0.01) not met
+  close-bin goodness of fit H0 730 r n hypothesis 1 A->B: below 0.01: no (500 skies)
+  close-bin goodness of fit H0 730 r n hypothesis 1 B->A: below 0.01: no (500 skies)
+  close-bin goodness of fit H0 730 r n hypothesis 1: STOP rule (both directions below 0.01) not met
+B1: PASS
+b1-evidence-audit PASS: no quantity in the b1 result from which a difference of the close bin's log-evidences between amplitudes can be formed
+checks: 60 of 60 PASS
+run time 168 s; program SHA-256 dc75475a1958e5b7f51d1927625d40f6e7c56c2f68e5a232be1c42c7b6201be4; class real
+result data/dr4_wb4_decide_b1_all.pkl; status OK; its SHA-256 in dr4_wb4_decide_b1_all.pkl.sha256; the gate comes last
+gate to be written after this record: kind B1, list q, list_sha256 df46c118e218d09a6bccd09747f1599ba088d0be91a8a65f7baef3a1acb1eae7, manifest_sha256 0b57fc2f699316f91e3db4fec39dbb74a7def695b6252699696e4d0dda377114, result_sha256 = the sidecar's; b1 units ['n']; box (0.0, 0.35); grids [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 3.0, 4.2, 6.0, 8.4, 11.8, 16.5, 23.1, 32.3] / [0.0, 0.045, 0.1, 0.2, 0.3, 0.45] / [0.2]
