@@ -9,7 +9,7 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-21 23:00 UTC = 00:00 CET of 12-22; state: private/t3_prep/STATE.md)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-21 23:34 UTC = 00:34 CET of 12-22; state: private/t3_prep/STATE.md)
 
 - Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8),
   §9B (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions (a3d2a43, 1a235e7).
@@ -28,10 +28,13 @@ are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
   (line -10), S and G alike, Newton fits the wide pairs (k 67-194 of 500). ANOMALY-REAL 35 -> 32;
   mechanism 8. The wide pairs are READ. FROZEN: calcs/dr4_wb5_*, its records; no step script of
   private/t3_prep/wb5/run is run again.**
-- **OPEN after WB5: T is far below Newtonian mock skies (medians near -20; the quiet-pairs stress
-  case gave -117): read data/dr4_wb5_beside.txt and have it cold-read BEFORE any interpretation.
-  LIMIT is against the law at FULL strength only. Its rule had two forms that evening: the first
-  failed one stress case, the guard G was declared before its count (PREREG-DR4-WB5.md §5, §10).**
+- **AFTER WB5 (second record 87286a9; look DR4-WB5-LOOK.md, outcome fc665cf): direction solid (2,000 of
+  2,000 resamples, every variant, the law's fit of the wide pairs k 0 of 500), but T is 4-5x beyond
+  Newtonian mock skies and WB4's word reads LIKE NEITHER: the wide pairs ask for less scatter than
+  the close pairs (noise factor Q1: close alone 6, Newton 3, the law 0.9 = grid floor). By the look's
+  fixed wording: a difference of the nuisance fit, not plainly of speed (sky 1,620 pairs at 0.82-1.44,
+  Newton 1,636, law 1,851). LIMIT is against FULL strength only; eccentricity weight fixed at 0.20.
+  OWED: the author's reading; PREDICTIONS.md note; no paper edit before he calls it.**
 - **IDEA-INDEX.md**: grep before any new test; one row per verdict (calcs/index_add.py). **OBJECT
   TABLE: 2 of 6 locked tests spent; never rerun object_locked.py except with `check`.**
 
