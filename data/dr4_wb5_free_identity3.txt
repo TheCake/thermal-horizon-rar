@@ -1,0 +1,15 @@
+IDENTITY: clean strata (0, 1), close bins (0,), wide bins (1, 2, 3); box (0.0, 0.35), 22 pairs; FPM grid 14 nodes; weights (0.2,)
+  H0 674 dir A->B a 0: 6 stored mock skies; |T_free(offsets 0) - engine| max 0.00e+00; |engine - stored REF| max 0.00e+00; T -7.70 -19.00 -12.23 -41.50 -11.49 -13.75
+  H0 674 dir A->B a 1: 6 stored mock skies; |T_free(offsets 0) - engine| max 0.00e+00; |engine - stored REF| max 0.00e+00; T +16.26 +14.59 +23.10 +15.48 +16.37 +25.58
+  H0 674 dir B->A a 0: 6 stored mock skies; |T_free(offsets 0) - engine| max 0.00e+00; |engine - stored REF| max 0.00e+00; T -37.81 -18.68 -25.99 -9.17 -21.29 -23.91
+  H0 674 dir B->A a 1: 6 stored mock skies; |T_free(offsets 0) - engine| max 0.00e+00; |engine - stored REF| max 0.00e+00; T +17.77 +6.38 +11.21 +16.84 +16.42 +16.79
+  H0 730 dir A->B a 0: 6 stored mock skies; |T_free(offsets 0) - engine| max 0.00e+00; |engine - stored REF| max 0.00e+00; T -25.91 -27.13 -22.30 -21.18 -13.38 -21.14
+  H0 730 dir A->B a 1: 6 stored mock skies; |T_free(offsets 0) - engine| max 0.00e+00; |engine - stored REF| max 0.00e+00; T +32.25 +25.54 +17.10 +25.88 +31.91 +28.83
+  H0 730 dir B->A a 0: 6 stored mock skies; |T_free(offsets 0) - engine| max 0.00e+00; |engine - stored REF| max 0.00e+00; T -24.02 -29.39 -22.61 -19.83 -17.33 -20.84
+  H0 730 dir B->A a 1: 6 stored mock skies; |T_free(offsets 0) - engine| max 0.00e+00; |engine - stored REF| max 0.00e+00; T +17.29 +15.94 +3.81 +22.14 +7.42 +28.24
+IDENTITY GATE: 48 skies, every compared value finite: True; max |T_free(offsets=(0,)) - engine T| (T, Tq, T4) 0.000e+00 (line 1e-9): PASS; engine vs stored REF max 0.000e+00
+BRUTE FORCE offsets (0,): loop -7.696752 -19.001869; vectorised -7.696752 -19.001869; finite True; max diff 1.46e-11 (PASS)
+BRUTE FORCE offsets (-1, 0, 1): loop -7.475365 -18.192508; vectorised -7.475365 -18.192508; finite True; max diff 0.00e+00 (PASS)
+BRUTE FORCE offsets (-2, -1, 0, 1, 2): loop -8.261337 -17.855486; vectorised -8.261337 -17.855486; finite True; max diff 1.46e-11 (PASS)
+REFUSAL CHECK offsets (20,): refused ("dr4_wb5_free.t_free: offsets (20,) leave noise node(s) [0, 1, 2, 3, 4,..."): PASS
+identity mode PASS in 121 s

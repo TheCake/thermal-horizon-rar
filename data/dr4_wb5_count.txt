@@ -1,0 +1,45 @@
+WB5 COUNT (the stored mock skies of WB4 power mark 3; stored values only, no table loaded). Machine clock 2026-12-21 22:28:26 UTC. Rule in force V2G.
+program calcs/dr4_wb5_read.py SHA-256 7fe67eb8db1afae1c8bc201186c25f33b17f1ad368b210a76a4c475c0ebdc183; frozen library calcs/dr4_wb4_decide.py dc75475a1958e5b7f51d1927625d40f6e7c56c2f68e5a232be1c42c7b6201be4; guard module calcs/dr4_wb5_free.py 4b0d8a983c018b4dc5f51ec652dc9fdf657af3acb29514ead3202eb9b0e59df7; configuration 7145caa660edfa05e8de15089ac437f3c15a40519f1028a0b7c50fe4590dbd29. G = t_free(offsets=(-2, -1, 0, 1, 2)) of calcs/dr4_wb5_free.py; clean strata of the configuration (T, T_close, S, G and the deviances): Q1, Q2
+S and G are NOT available for the stored skies (the stored reads hold T, T_q, T_4 and the words; T_close and G would need a recompute, not done here). This count therefore applies the thresholds on T alone (variant V1). The count under the rule in force (V2G) is carried by the fresh skies of data/dr4_wb5_stress.txt and of data/dr4_wb5_free_count2.txt.
+
+=== first run: data/dr4_wb4_decide_mark3.pkl SHA-256 a6b86d0cf502157d95d548f89768d353030418cbe432b30d2184c8479cecf8c7 (seed base 1020261221, repeat False); record data/dr4_wb4_decide_mark3.txt SHA-256 3db69aae1dbd4c1281288255182bf52fd020c2103ab350fc80a15c4795588cec
+IDENTITY (first run): 96 of 96 PASS (stored T of the own reading = the reference skies it came from; words recomputed from the stored T with the frozen judge_arr = the stored words; the word shares and the truth-0.8 letters without bootstrap = the record text to its 3 decimals)
+The mock skies: 500 per case (H0 table of the draw x half) and truth; each drawn from ONE half and read in ONE direction with both H0 tables: two readings, not four. "Every reading" below = these two.
+Per case: SUPPORT (T >= 10 in both readings), LIMIT (T <= -10 in both), no letter; WRONG (SUPPORT under 0, LIMIT under 1 or 0.8); then after the wide-pair fit where the stored deviances allow it (own H0 table, one half, the letter's hypothesis = the truth's amplitude: truth 1 SUPPORT, truth 0 LIMIT; k among the 499 other reference skies, falls at k <= 4); T >= 25 in both readings
+  first H0 674 A->B truth 0 (n 500): SUPPORT 0.000  LIMIT 0.850  none 0.150  WRONG 0 | after the fit: SUPPORT 0.000  LIMIT 0.844  WRONG 0 (fell 3) | T>=25 0.000
+  first H0 674 B->A truth 0 (n 500): SUPPORT 0.000  LIMIT 0.882  none 0.118  WRONG 0 | after the fit: SUPPORT 0.000  LIMIT 0.878  WRONG 0 (fell 2) | T>=25 0.000
+  first H0 730 A->B truth 0 (n 500): SUPPORT 0.000  LIMIT 0.852  none 0.148  WRONG 0 | after the fit: SUPPORT 0.000  LIMIT 0.842  WRONG 0 (fell 5) | T>=25 0.000
+  first H0 730 B->A truth 0 (n 500): SUPPORT 0.000  LIMIT 0.898  none 0.102  WRONG 0 | after the fit: SUPPORT 0.000  LIMIT 0.888  WRONG 0 (fell 5) | T>=25 0.000
+  first ALL FOUR CASES truth 0 (n 2000): SUPPORT 0.000  LIMIT 0.871  no letter 0.130  WRONG 0 (0.0000); after the wide-pair fit SUPPORT 0.000  LIMIT 0.863  WRONG 0; fell 15; T>=25 0.000
+  first H0 674 A->B truth 1 (n 500): SUPPORT 0.872  LIMIT 0.000  none 0.128  WRONG 0 | after the fit: SUPPORT 0.862  LIMIT 0.000  WRONG 0 (fell 5) | T>=25 0.250
+  first H0 674 B->A truth 1 (n 500): SUPPORT 0.786  LIMIT 0.000  none 0.214  WRONG 0 | after the fit: SUPPORT 0.778  LIMIT 0.000  WRONG 0 (fell 4) | T>=25 0.098
+  first H0 730 A->B truth 1 (n 500): SUPPORT 0.920  LIMIT 0.000  none 0.080  WRONG 0 | after the fit: SUPPORT 0.910  LIMIT 0.000  WRONG 0 (fell 5) | T>=25 0.292
+  first H0 730 B->A truth 1 (n 500): SUPPORT 0.848  LIMIT 0.000  none 0.152  WRONG 0 | after the fit: SUPPORT 0.842  LIMIT 0.000  WRONG 0 (fell 3) | T>=25 0.180
+  first ALL FOUR CASES truth 1 (n 2000): SUPPORT 0.857  LIMIT 0.000  no letter 0.143  WRONG 0 (0.0000); after the wide-pair fit SUPPORT 0.848  LIMIT 0.000  WRONG 0; fell 17; T>=25 0.205
+  first H0 674 A->B truth 0.8 (n 500): SUPPORT 0.486  LIMIT 0.000  none 0.514  WRONG 0 | after the fit: SUPPORT 0.486  LIMIT 0.000  WRONG 0 (fell 0) | T>=25 0.026
+  first H0 674 B->A truth 0.8 (n 500): SUPPORT 0.390  LIMIT 0.000  none 0.610  WRONG 0 | after the fit: SUPPORT 0.390  LIMIT 0.000  WRONG 0 (fell 0) | T>=25 0.014
+  first H0 730 A->B truth 0.8 (n 500): SUPPORT 0.706  LIMIT 0.000  none 0.294  WRONG 0 | after the fit: SUPPORT 0.706  LIMIT 0.000  WRONG 0 (fell 0) | T>=25 0.066
+  first H0 730 B->A truth 0.8 (n 500): SUPPORT 0.608  LIMIT 0.000  none 0.392  WRONG 0 | after the fit: SUPPORT 0.608  LIMIT 0.000  WRONG 0 (fell 0) | T>=25 0.044
+  first ALL FOUR CASES truth 0.8 (n 2000): SUPPORT 0.547  LIMIT 0.000  no letter 0.453  WRONG 0 (0.0000); after the wide-pair fit SUPPORT 0.547  LIMIT 0.000  WRONG 0; fell 0; T>=25 0.037
+
+=== repeat run: data/dr4_wb4_decide_mark3_repeat.pkl SHA-256 6e349bc11df5dec00374cb841ba0dd13da334ba3bb0bcd9d37379ba3ddc70a3b (seed base 1020261721, repeat True); record data/dr4_wb4_decide_mark3_repeat.txt SHA-256 8288359a111583eef95941ccd6fc46380437f79bb32100fe194f7ad028b0c59a
+IDENTITY (repeat run): 96 of 96 PASS (stored T of the own reading = the reference skies it came from; words recomputed from the stored T with the frozen judge_arr = the stored words; the word shares and the truth-0.8 letters without bootstrap = the record text to its 3 decimals)
+The mock skies: 500 per case (H0 table of the draw x half) and truth; each drawn from ONE half and read in ONE direction with both H0 tables: two readings, not four. "Every reading" below = these two.
+Per case: SUPPORT (T >= 10 in both readings), LIMIT (T <= -10 in both), no letter; WRONG (SUPPORT under 0, LIMIT under 1 or 0.8); then after the wide-pair fit where the stored deviances allow it (own H0 table, one half, the letter's hypothesis = the truth's amplitude: truth 1 SUPPORT, truth 0 LIMIT; k among the 499 other reference skies, falls at k <= 4); T >= 25 in both readings
+  repeat H0 674 A->B truth 0 (n 500): SUPPORT 0.000  LIMIT 0.858  none 0.142  WRONG 0 | after the fit: SUPPORT 0.000  LIMIT 0.848  WRONG 0 (fell 5) | T>=25 0.000
+  repeat H0 674 B->A truth 0 (n 500): SUPPORT 0.000  LIMIT 0.892  none 0.108  WRONG 0 | after the fit: SUPPORT 0.000  LIMIT 0.882  WRONG 0 (fell 5) | T>=25 0.000
+  repeat H0 730 A->B truth 0 (n 500): SUPPORT 0.000  LIMIT 0.844  none 0.156  WRONG 0 | after the fit: SUPPORT 0.000  LIMIT 0.836  WRONG 0 (fell 4) | T>=25 0.000
+  repeat H0 730 B->A truth 0 (n 500): SUPPORT 0.000  LIMIT 0.890  none 0.110  WRONG 0 | after the fit: SUPPORT 0.000  LIMIT 0.882  WRONG 0 (fell 4) | T>=25 0.000
+  repeat ALL FOUR CASES truth 0 (n 2000): SUPPORT 0.000  LIMIT 0.871  no letter 0.129  WRONG 0 (0.0000); after the wide-pair fit SUPPORT 0.000  LIMIT 0.862  WRONG 0; fell 18; T>=25 0.000
+  repeat H0 674 A->B truth 1 (n 500): SUPPORT 0.876  LIMIT 0.000  none 0.124  WRONG 0 | after the fit: SUPPORT 0.866  LIMIT 0.000  WRONG 0 (fell 5) | T>=25 0.226
+  repeat H0 674 B->A truth 1 (n 500): SUPPORT 0.762  LIMIT 0.000  none 0.238  WRONG 0 | after the fit: SUPPORT 0.754  LIMIT 0.000  WRONG 0 (fell 4) | T>=25 0.114
+  repeat H0 730 A->B truth 1 (n 500): SUPPORT 0.914  LIMIT 0.000  none 0.086  WRONG 0 | after the fit: SUPPORT 0.908  LIMIT 0.000  WRONG 0 (fell 3) | T>=25 0.364
+  repeat H0 730 B->A truth 1 (n 500): SUPPORT 0.870  LIMIT 0.000  none 0.130  WRONG 0 | after the fit: SUPPORT 0.860  LIMIT 0.000  WRONG 0 (fell 5) | T>=25 0.212
+  repeat ALL FOUR CASES truth 1 (n 2000): SUPPORT 0.856  LIMIT 0.000  no letter 0.144  WRONG 0 (0.0000); after the wide-pair fit SUPPORT 0.847  LIMIT 0.000  WRONG 0; fell 17; T>=25 0.229
+  repeat H0 674 A->B truth 0.8 (n 500): SUPPORT 0.534  LIMIT 0.000  none 0.466  WRONG 0 | after the fit: SUPPORT 0.534  LIMIT 0.000  WRONG 0 (fell 0) | T>=25 0.020
+  repeat H0 674 B->A truth 0.8 (n 500): SUPPORT 0.418  LIMIT 0.000  none 0.582  WRONG 0 | after the fit: SUPPORT 0.418  LIMIT 0.000  WRONG 0 (fell 0) | T>=25 0.018
+  repeat H0 730 A->B truth 0.8 (n 500): SUPPORT 0.696  LIMIT 0.000  none 0.304  WRONG 0 | after the fit: SUPPORT 0.696  LIMIT 0.000  WRONG 0 (fell 0) | T>=25 0.074
+  repeat H0 730 B->A truth 0.8 (n 500): SUPPORT 0.632  LIMIT 0.000  none 0.368  WRONG 0 | after the fit: SUPPORT 0.632  LIMIT 0.000  WRONG 0 (fell 0) | T>=25 0.048
+  repeat ALL FOUR CASES truth 0.8 (n 2000): SUPPORT 0.570  LIMIT 0.000  no letter 0.430  WRONG 0 (0.0000); after the wide-pair fit SUPPORT 0.570  LIMIT 0.000  WRONG 0; fell 0; T>=25 0.040
+
+COUNT IDENTITY: PASS; run time 1 s

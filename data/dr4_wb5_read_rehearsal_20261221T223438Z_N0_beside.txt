@@ -1,0 +1,43 @@
+WB5 BESIDE, THE SECOND RECORD (class rehearsal; binding nothing; after the deciding record, pkl 8d4c102efbf85cae0cf078f55072f72fc2fb6a5f5e7a74b58612e83e749323bc). Machine clock 2026-12-21 22:36:44 UTC. Rule in force V2G; outcome of the record LIMIT. Guard module 4b0d8a983c018b4dc5f51ec652dc9fdf657af3acb29514ead3202eb9b0e59df7. G = t_free(offsets=(-2, -1, 0, 1, 2)) of calcs/dr4_wb5_free.py; clean strata of the configuration (T, T_close, S, G and the deviances): Q1, Q2
+  H0 674 A->B: T -38.676 (record -38.676); T_q -21.88/-14.46; T_4 (all four strata) -39.90; S -37.472; T_wide alone (the engine's Twide, NOT S) -32.855; G (offsets (-2, -1, 0, 1, 2)) -35.728; T_free with offsets -1, 0, +1 -36.341; WB4 word LIKE NEWTON (p_N 0.9980, p_L 0.0000, q_L 1.0000, q_N 0.0305); posterior stop sets: Newton [], law []
+  H0 674 B->A: T -35.127 (record -35.127); T_q -18.15/-12.07; T_4 (all four strata) -34.79; S -35.006; T_wide alone (the engine's Twide, NOT S) -27.892; G (offsets (-2, -1, 0, 1, 2)) -29.438; T_free with offsets -1, 0, +1 -29.513; WB4 word LIKE NEWTON (p_N 0.9735, p_L 0.0000, q_L 1.0000, q_N 0.0960); posterior stop sets: Newton [], law []
+  H0 730 A->B: T -39.238 (record -39.238); T_q -22.35/-15.34; T_4 (all four strata) -40.68; S -38.260; T_wide alone (the engine's Twide, NOT S) -34.601; G (offsets (-2, -1, 0, 1, 2)) -37.519; T_free with offsets -1, 0, +1 -38.017; WB4 word LIKE NEWTON (p_N 0.9880, p_L 0.0000, q_L 1.0000, q_N 0.0550); posterior stop sets: Newton [], law []
+  H0 730 B->A: T -38.758 (record -38.758); T_q -18.48/-14.26; T_4 (all four strata) -41.17; S -38.927; T_wide alone (the engine's Twide, NOT S) -32.251; G (offsets (-2, -1, 0, 1, 2)) -33.162; T_free with offsets -1, 0, +1 -33.195; WB4 word LIKE NEWTON (p_N 0.9735, p_L 0.0000, q_L 1.0000, q_N 0.0995); posterior stop sets: Newton [], law []
+  wide-pair fit under BOTH hypotheses (only the letter's binds, in the deciding record): H0 674 A->B Newton k 404 (deviance 669.765); H0 674 A->B law k 38 (deviance 747.089); H0 674 B->A Newton k 402 (deviance 671.013); H0 674 B->A law k 68 (deviance 737.818); H0 730 A->B Newton k 394 (deviance 669.765); H0 730 A->B law k 34 (deviance 747.732); H0 730 B->A Newton k 407 (deviance 671.013); H0 730 B->A law k 39 (deviance 750.245)
+  letters of the variant rules before the fit (only V2G binds): V1 LIMIT, V2 LIMIT, V3 LIMIT, V2G LIMIT
+  WB4 test word LIKE NEWTON; after WB4's wide-bin rule on the word LIKE NEWTON; WB4 candidate (SUPPORT in force) LIMIT, DETECTION alone LIMIT; side reading (+-0.20) T -38.73/-35.61/-39.25/-38.93, word LIKE NEWTON (LIKE NEWTON, LIKE NEWTON, LIKE NEWTON, LIKE NEWTON); posterior stop sets common to both amplitudes and halves none
+  bootstrap 100 stratified resamples (seed 1020261222; 63 s): the threshold letter of rule V2G before the fit: SUPPORT in 0, LIMIT in 100; threshold 25 in all four 0; WB4: T of the upward sign in every reading 0, downward 100; word and threshold SUPPORT 0, LIMIT 97, DETECTION 0
+  WB4 letter by its full rule as far as computable without its gates (candidate, form C, side reading binding, no stop): LIMIT
+(b), (c) per clean stratum and bin: observed counts over the 20 velocity cells summed over angle: median cell (first cell where the cumulative share reaches 0.5) and share in cells 10-19; beside the same from Newton and from the law at the joint best node of the fit on all four bins (frozen profile_fit), per reading. Bin 0 = the close bin (control).
+  H0 674 A->B Q1 bin 0 (close) n 5181: observed median 11, upper share 0.743 | Newton 11, 0.751 | law 11, 0.752
+  H0 674 A->B Q1 bin 1 n 2757: observed median 11, upper share 0.781 | Newton 11, 0.783 | law 12, 0.795
+  H0 674 A->B Q1 bin 2 n 1422: observed median 12, upper share 0.844 | Newton 12, 0.838 | law 12, 0.856
+  H0 674 A->B Q1 bin 3 n 321: observed median 13, upper share 0.844 | Newton 13, 0.856 | law 13, 0.865
+  H0 674 A->B Q2 bin 0 (close) n 6128: observed median 11, upper share 0.759 | Newton 11, 0.762 | law 11, 0.762
+  H0 674 A->B Q2 bin 1 n 2297: observed median 12, upper share 0.818 | Newton 12, 0.813 | law 12, 0.823
+  H0 674 A->B Q2 bin 2 n 1038: observed median 12, upper share 0.884 | Newton 13, 0.878 | law 13, 0.888
+  H0 674 A->B Q2 bin 3 n 216: observed median 14, upper share 0.894 | Newton 14, 0.883 | law 14, 0.887
+  H0 674 B->A Q1 bin 0 (close) n 5181: observed median 11, upper share 0.743 | Newton 11, 0.752 | law 11, 0.752
+  H0 674 B->A Q1 bin 1 n 2757: observed median 11, upper share 0.781 | Newton 11, 0.786 | law 12, 0.797
+  H0 674 B->A Q1 bin 2 n 1422: observed median 12, upper share 0.844 | Newton 12, 0.841 | law 12, 0.860
+  H0 674 B->A Q1 bin 3 n 321: observed median 13, upper share 0.844 | Newton 13, 0.856 | law 13, 0.866
+  H0 674 B->A Q2 bin 0 (close) n 6128: observed median 11, upper share 0.759 | Newton 11, 0.762 | law 11, 0.762
+  H0 674 B->A Q2 bin 1 n 2297: observed median 12, upper share 0.818 | Newton 12, 0.815 | law 12, 0.824
+  H0 674 B->A Q2 bin 2 n 1038: observed median 12, upper share 0.884 | Newton 13, 0.875 | law 13, 0.888
+  H0 674 B->A Q2 bin 3 n 216: observed median 14, upper share 0.894 | Newton 14, 0.885 | law 14, 0.887
+  H0 730 A->B Q1 bin 0 (close) n 5181: observed median 11, upper share 0.743 | Newton 11, 0.751 | law 11, 0.745
+  H0 730 A->B Q1 bin 1 n 2757: observed median 11, upper share 0.781 | Newton 11, 0.783 | law 11, 0.783
+  H0 730 A->B Q1 bin 2 n 1422: observed median 12, upper share 0.844 | Newton 12, 0.838 | law 12, 0.846
+  H0 730 A->B Q1 bin 3 n 321: observed median 13, upper share 0.844 | Newton 13, 0.856 | law 13, 0.861
+  H0 730 A->B Q2 bin 0 (close) n 6128: observed median 11, upper share 0.759 | Newton 11, 0.762 | law 11, 0.755
+  H0 730 A->B Q2 bin 1 n 2297: observed median 12, upper share 0.818 | Newton 12, 0.813 | law 12, 0.812
+  H0 730 A->B Q2 bin 2 n 1038: observed median 12, upper share 0.884 | Newton 13, 0.878 | law 13, 0.879
+  H0 730 A->B Q2 bin 3 n 216: observed median 14, upper share 0.894 | Newton 14, 0.883 | law 13, 0.885
+  H0 730 B->A Q1 bin 0 (close) n 5181: observed median 11, upper share 0.743 | Newton 11, 0.752 | law 11, 0.745
+  H0 730 B->A Q1 bin 1 n 2757: observed median 11, upper share 0.781 | Newton 11, 0.786 | law 11, 0.785
+  H0 730 B->A Q1 bin 2 n 1422: observed median 12, upper share 0.844 | Newton 12, 0.841 | law 12, 0.847
+  H0 730 B->A Q1 bin 3 n 321: observed median 13, upper share 0.844 | Newton 13, 0.856 | law 13, 0.861
+  H0 730 B->A Q2 bin 0 (close) n 6128: observed median 11, upper share 0.759 | Newton 11, 0.762 | law 11, 0.755
+  H0 730 B->A Q2 bin 1 n 2297: observed median 12, upper share 0.818 | Newton 12, 0.815 | law 12, 0.814
+  H0 730 B->A Q2 bin 2 n 1038: observed median 12, upper share 0.884 | Newton 13, 0.875 | law 13, 0.879
+  H0 730 B->A Q2 bin 3 n 216: observed median 14, upper share 0.894 | Newton 14, 0.885 | law 13, 0.884

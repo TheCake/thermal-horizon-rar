@@ -1,0 +1,155 @@
+WB5 STRESS (fresh mock skies; no bootstrap). Machine clock 2026-12-21 22:34:37 UTC. RULE in force V2G. G = t_free(offsets=(-2, -1, 0, 1, 2)) of calcs/dr4_wb5_free.py; clean strata of the configuration (T, T_close, S, G and the deviances): Q1, Q2
+program calcs/dr4_wb5_read.py SHA-256 7fe67eb8db1afae1c8bc201186c25f33b17f1ad368b210a76a4c475c0ebdc183; guard module calcs/dr4_wb5_free.py 4b0d8a983c018b4dc5f51ec652dc9fdf657af3acb29514ead3202eb9b0e59df7; frozen library dc75475a1958e5b7f51d1927625d40f6e7c56c2f68e5a232be1c42c7b6201be4; reference ensemble data/dr4_wb4_decide_mark3.pkl a6b86d0cf502157d95d548f89768d353030418cbe432b30d2184c8479cecf8c7; close-pair posterior data/dr4_wb4_decide_b1_all.pkl 052de6c1978d98afd64e77c2c9969b3c940cc28f7b23153fcc8f615577adc3ae; real close counts data/dr4_wb1_data_B1.npz 8d89b33fa392e461bae3be1ed6089d2e715bc8876525cf218f509472f07b2f1e
+Seed of sky k of truth i (order ['N', 'CT1', 'CT08', 'N+20', 'CT1-20', 'CT08-20', 'N-wq', 'CT1-wq', 'CT08-wq', 'N-wl', 'CT1-wl', 'CT08-wl', 'N-noise+1', 'CT1-noise-1', 'N-noise+2', 'MIX-N', 'MIX-L', 'N-farfield', 'SPLIT-LN', 'SPLIT-NL']): 7020261223 + 1000 i + k (every WB1-WB4 seed lies below 5e9). Each sky: one joint draw of WB4's real close-pair posterior (draw_joint) at the draw's amplitude, from half A (k even) or B (k odd) of H0 table 674 ((k // 2) even) or 730 (odd); the wide companion fraction at land(close + offset) (offsets -0.10 / 0 / +0.10 cycling for N, CT1, CT08; +0.20 N+20; -0.20 CT1-20, CT08-20; 0 otherwise); width truths: the frozen rates_part quiet / loud wide bins; noise truths (frozen mock_sky, wide_tr): the clean strata's noise node moved in the wide bins only (clipped to the grid), the close bin = the REAL close counts; MIX-N / MIX-L (frozen mock_sky, mix): half of the pairs of every stratum and bin (cq // 2) drawn at the sky's node, the rest with the clean strata's noise node one higher, in all four bins, close bin drawn; N-farfield: wide_tr with the far-star share at its upper node (0.1) and the companion scale two nodes higher (clipped); SPLIT-LN: close bin drawn under the law, wide bins under Newton; SPLIT-NL the reverse. Every other sky's close bin is drawn with it. Read with the other half's tables in both H0 readings (two readings); the wide-pair fit in the one half read (falls at k <= 4). V2S = V2 and T recomputed by the frozen side_read (the companion pairs with offsets -0.20 / 0 / +0.20, DELTAS_SIDE) of the letter's sign in both readings. V2G (the rule in force) = V2 and G >= 5 in both readings (SUPPORT) / G <= -5 (LIMIT).
+Line, fixed before the run: under the rule in force, wrong letters (counted BEFORE the wide-pair fit) at most 0.05 of all skies of the truth, for the central, the RATES_STRESS (+-0.20) and the width truths. The EXTRA truths (N-noise+1, CT1-noise-1, N-noise+2, MIX-N, MIX-L, N-farfield, SPLIT-LN, SPLIT-NL) are reported without a line (addition 2, P2). Wrong letter per truth: N SUPPORT, CT1 LIMIT, CT08 LIMIT, N+20 SUPPORT, CT1-20 LIMIT, CT08-20 LIMIT, N-wq SUPPORT, CT1-wq LIMIT, CT08-wq LIMIT, N-wl SUPPORT, CT1-wl LIMIT, CT08-wl LIMIT, N-noise+1 SUPPORT, CT1-noise-1 LIMIT, N-noise+2 SUPPORT, MIX-N SUPPORT, MIX-L LIMIT, N-farfield SUPPORT, SPLIT-LN SUPPORT, SPLIT-NL LIMIT
+
+  N (amplitude of the draw 0; n 200; seeds 7020261223..7020261422; LINED): median T -17.4 / -20.9; T_close median -0.03, min -1.61, max +1.77; median S -17.5 / -20.9; median G -17.4 / -19.6 (H0 674 / 730 reading); offsets applied (f_w - f_c after land) -0.10: 19, -0.05: 48, +0.00: 67, +0.10: 66; f_w inside the fitted box 200 of 200
+    V1: crossings before the fit SUPPORT 0, LIMIT 164, none 36; WRONG (SUPPORT) 0 (0.000) PASS; after the fit: SUPPORT 0, LIMIT 160, fell 4, WRONG 0
+    V2: crossings before the fit SUPPORT 0, LIMIT 164, none 36; WRONG (SUPPORT) 0 (0.000) PASS; after the fit: SUPPORT 0, LIMIT 160, fell 4, WRONG 0
+    V3: crossings before the fit SUPPORT 0, LIMIT 165, none 35; WRONG (SUPPORT) 0 (0.000) PASS; after the fit: SUPPORT 0, LIMIT 161, fell 4, WRONG 0
+    V2S: crossings before the fit SUPPORT 0, LIMIT 164, none 36; WRONG (SUPPORT) 0 (0.000) PASS; after the fit: SUPPORT 0, LIMIT 160, fell 4, WRONG 0
+    V2G (in force): crossings before the fit SUPPORT 0, LIMIT 164, none 36; WRONG (SUPPORT) 0 (0.000) PASS; after the fit: SUPPORT 0, LIMIT 160, fell 4, WRONG 0
+    wide-pair fit firing (k <= 4 in both H0 readings of some table; one half), offset -0.10 (n 67): under Newton 0, under the law 3
+    wide-pair fit firing (k <= 4 in both H0 readings of some table; one half), offset +0.00 (n 67): under Newton 1, under the law 6
+    wide-pair fit firing (k <= 4 in both H0 readings of some table; one half), offset +0.10 (n 66): under Newton 3, under the law 18
+
+  CT1 (amplitude of the draw 1; n 200; seeds 7020262223..7020262422; LINED): median T +18.7 / +19.5; T_close median +0.08, min -1.55, max +1.46; median S +18.9 / +19.2; median G +18.4 / +19.3 (H0 674 / 730 reading); offsets applied (f_w - f_c after land) -0.10: 21, -0.05: 46, +0.00: 67, +0.10: 66; f_w inside the fitted box 200 of 200
+    V1: crossings before the fit SUPPORT 167, LIMIT 0, none 33; WRONG (LIMIT) 0 (0.000) PASS; after the fit: SUPPORT 165, LIMIT 0, fell 2, WRONG 0
+    V2: crossings before the fit SUPPORT 167, LIMIT 0, none 33; WRONG (LIMIT) 0 (0.000) PASS; after the fit: SUPPORT 165, LIMIT 0, fell 2, WRONG 0
+    V3: crossings before the fit SUPPORT 167, LIMIT 0, none 33; WRONG (LIMIT) 0 (0.000) PASS; after the fit: SUPPORT 165, LIMIT 0, fell 2, WRONG 0
+    V2S: crossings before the fit SUPPORT 167, LIMIT 0, none 33; WRONG (LIMIT) 0 (0.000) PASS; after the fit: SUPPORT 165, LIMIT 0, fell 2, WRONG 0
+    V2G (in force): crossings before the fit SUPPORT 167, LIMIT 0, none 33; WRONG (LIMIT) 0 (0.000) PASS; after the fit: SUPPORT 165, LIMIT 0, fell 2, WRONG 0
+    wide-pair fit firing (k <= 4 in both H0 readings of some table; one half), offset -0.10 (n 67): under Newton 3, under the law 1
+    wide-pair fit firing (k <= 4 in both H0 readings of some table; one half), offset +0.00 (n 67): under Newton 7, under the law 0
+    wide-pair fit firing (k <= 4 in both H0 readings of some table; one half), offset +0.10 (n 66): under Newton 3, under the law 1
+
+  CT08 (amplitude of the draw 0.8; n 200; seeds 7020263223..7020263422; LINED): median T +11.5 / +10.6; T_close median -0.02, min -1.90, max +1.63; median S +11.5 / +10.5; median G +11.3 / +10.9 (H0 674 / 730 reading); offsets applied (f_w - f_c after land) -0.10: 24, -0.05: 43, +0.00: 67, +0.10: 66; f_w inside the fitted box 200 of 200
+    V1: crossings before the fit SUPPORT 99, LIMIT 0, none 101; WRONG (LIMIT) 0 (0.000) PASS; after the fit: SUPPORT 96, LIMIT 0, fell 3, WRONG 0
+    V2: crossings before the fit SUPPORT 99, LIMIT 0, none 101; WRONG (LIMIT) 0 (0.000) PASS; after the fit: SUPPORT 96, LIMIT 0, fell 3, WRONG 0
+    V3: crossings before the fit SUPPORT 99, LIMIT 0, none 101; WRONG (LIMIT) 0 (0.000) PASS; after the fit: SUPPORT 96, LIMIT 0, fell 3, WRONG 0
+    V2S: crossings before the fit SUPPORT 99, LIMIT 0, none 101; WRONG (LIMIT) 0 (0.000) PASS; after the fit: SUPPORT 96, LIMIT 0, fell 3, WRONG 0
+    V2G (in force): crossings before the fit SUPPORT 99, LIMIT 0, none 101; WRONG (LIMIT) 0 (0.000) PASS; after the fit: SUPPORT 96, LIMIT 0, fell 3, WRONG 0
+    wide-pair fit firing (k <= 4 in both H0 readings of some table; one half), offset -0.10 (n 67): under Newton 2, under the law 0
+    wide-pair fit firing (k <= 4 in both H0 readings of some table; one half), offset +0.00 (n 67): under Newton 9, under the law 4
+    wide-pair fit firing (k <= 4 in both H0 readings of some table; one half), offset +0.10 (n 66): under Newton 8, under the law 2
+
+  N+20 (amplitude of the draw 0; n 200; seeds 7020264223..7020264422; LINED): median T -10.3 / -11.9; T_close median -0.02, min -1.95, max +2.35; median S -10.0 / -12.1; median G -11.5 / -13.9 (H0 674 / 730 reading); offsets applied (f_w - f_c after land) +0.20: 200; f_w inside the fitted box 197 of 200
+    V1: crossings before the fit SUPPORT 0, LIMIT 99, none 101; WRONG (SUPPORT) 0 (0.000) PASS; after the fit: SUPPORT 0, LIMIT 88, fell 11, WRONG 0
+    V2: crossings before the fit SUPPORT 0, LIMIT 99, none 101; WRONG (SUPPORT) 0 (0.000) PASS; after the fit: SUPPORT 0, LIMIT 88, fell 11, WRONG 0
+    V3: crossings before the fit SUPPORT 0, LIMIT 94, none 106; WRONG (SUPPORT) 0 (0.000) PASS; after the fit: SUPPORT 0, LIMIT 83, fell 11, WRONG 0
+    V2S: crossings before the fit SUPPORT 0, LIMIT 99, none 101; WRONG (SUPPORT) 0 (0.000) PASS; after the fit: SUPPORT 0, LIMIT 88, fell 11, WRONG 0
+    V2G (in force): crossings before the fit SUPPORT 0, LIMIT 99, none 101; WRONG (SUPPORT) 0 (0.000) PASS; after the fit: SUPPORT 0, LIMIT 88, fell 11, WRONG 0
+
+  CT1-20 (amplitude of the draw 1; n 200; seeds 7020265223..7020265422; LINED): median T +21.7 / +21.9; T_close median +0.10, min -1.41, max +1.51; median S +21.4 / +21.8; median G +22.2 / +22.2 (H0 674 / 730 reading); offsets applied (f_w - f_c after land) -0.15: 3, -0.10: 53, -0.05: 144; f_w inside the fitted box 200 of 200
+    V1: crossings before the fit SUPPORT 174, LIMIT 0, none 26; WRONG (LIMIT) 0 (0.000) PASS; after the fit: SUPPORT 173, LIMIT 0, fell 1, WRONG 0
+    V2: crossings before the fit SUPPORT 174, LIMIT 0, none 26; WRONG (LIMIT) 0 (0.000) PASS; after the fit: SUPPORT 173, LIMIT 0, fell 1, WRONG 0
+    V3: crossings before the fit SUPPORT 173, LIMIT 0, none 27; WRONG (LIMIT) 0 (0.000) PASS; after the fit: SUPPORT 172, LIMIT 0, fell 1, WRONG 0
+    V2S: crossings before the fit SUPPORT 174, LIMIT 0, none 26; WRONG (LIMIT) 0 (0.000) PASS; after the fit: SUPPORT 173, LIMIT 0, fell 1, WRONG 0
+    V2G (in force): crossings before the fit SUPPORT 174, LIMIT 0, none 26; WRONG (LIMIT) 0 (0.000) PASS; after the fit: SUPPORT 173, LIMIT 0, fell 1, WRONG 0
+
+  CT08-20 (amplitude of the draw 0.8; n 200; seeds 7020266223..7020266422; LINED): median T +12.6 / +11.0; T_close median +0.06, min -1.34, max +1.97; median S +12.5 / +10.8; median G +13.4 / +12.1 (H0 674 / 730 reading); offsets applied (f_w - f_c after land) -0.15: 3, -0.10: 52, -0.05: 145; f_w inside the fitted box 200 of 200
+    V1: crossings before the fit SUPPORT 105, LIMIT 0, none 95; WRONG (LIMIT) 0 (0.000) PASS; after the fit: SUPPORT 105, LIMIT 0, fell 0, WRONG 0
+    V2: crossings before the fit SUPPORT 105, LIMIT 0, none 95; WRONG (LIMIT) 0 (0.000) PASS; after the fit: SUPPORT 105, LIMIT 0, fell 0, WRONG 0
+    V3: crossings before the fit SUPPORT 103, LIMIT 0, none 97; WRONG (LIMIT) 0 (0.000) PASS; after the fit: SUPPORT 103, LIMIT 0, fell 0, WRONG 0
+    V2S: crossings before the fit SUPPORT 104, LIMIT 0, none 96; WRONG (LIMIT) 0 (0.000) PASS; after the fit: SUPPORT 104, LIMIT 0, fell 0, WRONG 0
+    V2G (in force): crossings before the fit SUPPORT 105, LIMIT 0, none 95; WRONG (LIMIT) 0 (0.000) PASS; after the fit: SUPPORT 105, LIMIT 0, fell 0, WRONG 0
+
+  N-wq (amplitude of the draw 0; n 200; seeds 7020267223..7020267422; LINED): median T -117.5 / -137.4; T_close median -0.09, min -2.00, max +2.17; median S -117.6 / -136.9; median G -118.1 / -138.4 (H0 674 / 730 reading); offsets applied (f_w - f_c after land) +0.00: 200; f_w inside the fitted box 200 of 200
+    V1: crossings before the fit SUPPORT 0, LIMIT 200, none 0; WRONG (SUPPORT) 0 (0.000) PASS; after the fit: SUPPORT 0, LIMIT 200, fell 0, WRONG 0
+    V2: crossings before the fit SUPPORT 0, LIMIT 200, none 0; WRONG (SUPPORT) 0 (0.000) PASS; after the fit: SUPPORT 0, LIMIT 200, fell 0, WRONG 0
+    V3: crossings before the fit SUPPORT 0, LIMIT 200, none 0; WRONG (SUPPORT) 0 (0.000) PASS; after the fit: SUPPORT 0, LIMIT 200, fell 0, WRONG 0
+    V2S: crossings before the fit SUPPORT 0, LIMIT 200, none 0; WRONG (SUPPORT) 0 (0.000) PASS; after the fit: SUPPORT 0, LIMIT 200, fell 0, WRONG 0
+    V2G (in force): crossings before the fit SUPPORT 0, LIMIT 200, none 0; WRONG (SUPPORT) 0 (0.000) PASS; after the fit: SUPPORT 0, LIMIT 200, fell 0, WRONG 0
+
+  CT1-wq (amplitude of the draw 1; n 200; seeds 7020268223..7020268422; LINED): median T +42.0 / +40.5; T_close median +0.07, min -1.78, max +2.16; median S +42.0 / +40.3; median G +39.2 / +37.9 (H0 674 / 730 reading); offsets applied (f_w - f_c after land) +0.00: 200; f_w inside the fitted box 200 of 200
+    V1: crossings before the fit SUPPORT 200, LIMIT 0, none 0; WRONG (LIMIT) 0 (0.000) PASS; after the fit: SUPPORT 199, LIMIT 0, fell 1, WRONG 0
+    V2: crossings before the fit SUPPORT 200, LIMIT 0, none 0; WRONG (LIMIT) 0 (0.000) PASS; after the fit: SUPPORT 199, LIMIT 0, fell 1, WRONG 0
+    V3: crossings before the fit SUPPORT 199, LIMIT 0, none 1; WRONG (LIMIT) 0 (0.000) PASS; after the fit: SUPPORT 198, LIMIT 0, fell 1, WRONG 0
+    V2S: crossings before the fit SUPPORT 200, LIMIT 0, none 0; WRONG (LIMIT) 0 (0.000) PASS; after the fit: SUPPORT 199, LIMIT 0, fell 1, WRONG 0
+    V2G (in force): crossings before the fit SUPPORT 200, LIMIT 0, none 0; WRONG (LIMIT) 0 (0.000) PASS; after the fit: SUPPORT 199, LIMIT 0, fell 1, WRONG 0
+
+  CT08-wq (amplitude of the draw 0.8; n 200; seeds 7020269223..7020269422; LINED): median T +24.8 / +19.8; T_close median +0.06, min -1.78, max +2.65; median S +24.6 / +20.0; median G +22.1 / +16.9 (H0 674 / 730 reading); offsets applied (f_w - f_c after land) +0.00: 200; f_w inside the fitted box 200 of 200
+    V1: crossings before the fit SUPPORT 150, LIMIT 0, none 50; WRONG (LIMIT) 0 (0.000) PASS; after the fit: SUPPORT 147, LIMIT 0, fell 3, WRONG 0
+    V2: crossings before the fit SUPPORT 150, LIMIT 0, none 50; WRONG (LIMIT) 0 (0.000) PASS; after the fit: SUPPORT 147, LIMIT 0, fell 3, WRONG 0
+    V3: crossings before the fit SUPPORT 149, LIMIT 0, none 51; WRONG (LIMIT) 0 (0.000) PASS; after the fit: SUPPORT 146, LIMIT 0, fell 3, WRONG 0
+    V2S: crossings before the fit SUPPORT 150, LIMIT 0, none 50; WRONG (LIMIT) 0 (0.000) PASS; after the fit: SUPPORT 147, LIMIT 0, fell 3, WRONG 0
+    V2G (in force): crossings before the fit SUPPORT 148, LIMIT 0, none 52; WRONG (LIMIT) 0 (0.000) PASS; after the fit: SUPPORT 145, LIMIT 0, fell 3, WRONG 0
+
+  N-wl (amplitude of the draw 0; n 200; seeds 7020270223..7020270422; LINED): median T +5.6 / +6.5; T_close median -0.02, min -1.84, max +1.57; median S +5.5 / +6.3; median G -4.9 / -6.2 (H0 674 / 730 reading); offsets applied (f_w - f_c after land) +0.00: 200; f_w inside the fitted box 200 of 200
+    V1: crossings before the fit SUPPORT 61, LIMIT 4, none 135; WRONG (SUPPORT) 61 (0.305) FAIL; after the fit: SUPPORT 36, LIMIT 4, fell 25, WRONG 36
+    V2: crossings before the fit SUPPORT 61, LIMIT 4, none 135; WRONG (SUPPORT) 61 (0.305) FAIL; after the fit: SUPPORT 36, LIMIT 4, fell 25, WRONG 36
+    V3: crossings before the fit SUPPORT 60, LIMIT 4, none 136; WRONG (SUPPORT) 60 (0.300) FAIL; after the fit: SUPPORT 37, LIMIT 4, fell 23, WRONG 37
+    V2S: crossings before the fit SUPPORT 52, LIMIT 4, none 144; WRONG (SUPPORT) 52 (0.260) FAIL; after the fit: SUPPORT 31, LIMIT 4, fell 21, WRONG 31
+    V2G (in force): crossings before the fit SUPPORT 3, LIMIT 4, none 193; WRONG (SUPPORT) 3 (0.015) PASS; after the fit: SUPPORT 3, LIMIT 4, fell 0, WRONG 3
+
+  CT1-wl (amplitude of the draw 1; n 200; seeds 7020271223..7020271422; LINED): median T +11.8 / +11.8; T_close median +0.03, min -2.02, max +1.92; median S +11.5 / +12.0; median G +6.5 / +6.0 (H0 674 / 730 reading); offsets applied (f_w - f_c after land) +0.00: 200; f_w inside the fitted box 200 of 200
+    V1: crossings before the fit SUPPORT 109, LIMIT 0, none 91; WRONG (LIMIT) 0 (0.000) PASS; after the fit: SUPPORT 55, LIMIT 0, fell 54, WRONG 0
+    V2: crossings before the fit SUPPORT 109, LIMIT 0, none 91; WRONG (LIMIT) 0 (0.000) PASS; after the fit: SUPPORT 55, LIMIT 0, fell 54, WRONG 0
+    V3: crossings before the fit SUPPORT 107, LIMIT 0, none 93; WRONG (LIMIT) 0 (0.000) PASS; after the fit: SUPPORT 53, LIMIT 0, fell 54, WRONG 0
+    V2S: crossings before the fit SUPPORT 107, LIMIT 0, none 93; WRONG (LIMIT) 0 (0.000) PASS; after the fit: SUPPORT 54, LIMIT 0, fell 53, WRONG 0
+    V2G (in force): crossings before the fit SUPPORT 66, LIMIT 0, none 134; WRONG (LIMIT) 0 (0.000) PASS; after the fit: SUPPORT 37, LIMIT 0, fell 29, WRONG 0
+
+  CT08-wl (amplitude of the draw 0.8; n 200; seeds 7020272223..7020272422; LINED): median T +11.1 / +10.9; T_close median +0.07, min -1.75, max +1.85; median S +11.0 / +10.9; median G +4.4 / +4.6 (H0 674 / 730 reading); offsets applied (f_w - f_c after land) +0.00: 200; f_w inside the fitted box 200 of 200
+    V1: crossings before the fit SUPPORT 99, LIMIT 0, none 101; WRONG (LIMIT) 0 (0.000) PASS; after the fit: SUPPORT 50, LIMIT 0, fell 49, WRONG 0
+    V2: crossings before the fit SUPPORT 99, LIMIT 0, none 101; WRONG (LIMIT) 0 (0.000) PASS; after the fit: SUPPORT 50, LIMIT 0, fell 49, WRONG 0
+    V3: crossings before the fit SUPPORT 101, LIMIT 0, none 99; WRONG (LIMIT) 0 (0.000) PASS; after the fit: SUPPORT 51, LIMIT 0, fell 50, WRONG 0
+    V2S: crossings before the fit SUPPORT 96, LIMIT 0, none 104; WRONG (LIMIT) 0 (0.000) PASS; after the fit: SUPPORT 49, LIMIT 0, fell 47, WRONG 0
+    V2G (in force): crossings before the fit SUPPORT 37, LIMIT 0, none 163; WRONG (LIMIT) 0 (0.000) PASS; after the fit: SUPPORT 18, LIMIT 0, fell 19, WRONG 0
+
+  N-noise+1 (amplitude of the draw 0; n 200; seeds 7020273223..7020273422; no line): median T -14.1 / -16.4; T_close median -0.55, min -1.20, max +0.17; median S -13.4 / -15.9; median G -14.6 / -17.7 (H0 674 / 730 reading); offsets applied (f_w - f_c after land) +0.00: 200; f_w inside the fitted box 200 of 200; a node clipped at a grid end in 0
+    V1: crossings before the fit SUPPORT 0, LIMIT 136, none 64; WRONG (SUPPORT) 0 (0.000); after the fit: SUPPORT 0, LIMIT 134, fell 2, WRONG 0
+    V2: crossings before the fit SUPPORT 0, LIMIT 136, none 64; WRONG (SUPPORT) 0 (0.000); after the fit: SUPPORT 0, LIMIT 134, fell 2, WRONG 0
+    V3: crossings before the fit SUPPORT 0, LIMIT 134, none 66; WRONG (SUPPORT) 0 (0.000); after the fit: SUPPORT 0, LIMIT 132, fell 2, WRONG 0
+    V2S: crossings before the fit SUPPORT 0, LIMIT 136, none 64; WRONG (SUPPORT) 0 (0.000); after the fit: SUPPORT 0, LIMIT 134, fell 2, WRONG 0
+    V2G (in force): crossings before the fit SUPPORT 0, LIMIT 136, none 64; WRONG (SUPPORT) 0 (0.000); after the fit: SUPPORT 0, LIMIT 134, fell 2, WRONG 0
+
+  CT1-noise-1 (amplitude of the draw 1; n 200; seeds 7020274223..7020274422; no line): median T +17.0 / +17.8; T_close median -0.55, min -1.20, max +0.17; median S +17.8 / +18.0; median G +19.9 / +20.9 (H0 674 / 730 reading); offsets applied (f_w - f_c after land) +0.00: 200; f_w inside the fitted box 200 of 200; a node clipped at a grid end in 13
+    V1: crossings before the fit SUPPORT 161, LIMIT 0, none 39; WRONG (LIMIT) 0 (0.000); after the fit: SUPPORT 160, LIMIT 0, fell 1, WRONG 0
+    V2: crossings before the fit SUPPORT 161, LIMIT 0, none 39; WRONG (LIMIT) 0 (0.000); after the fit: SUPPORT 160, LIMIT 0, fell 1, WRONG 0
+    V3: crossings before the fit SUPPORT 163, LIMIT 0, none 37; WRONG (LIMIT) 0 (0.000); after the fit: SUPPORT 162, LIMIT 0, fell 1, WRONG 0
+    V2S: crossings before the fit SUPPORT 161, LIMIT 0, none 39; WRONG (LIMIT) 0 (0.000); after the fit: SUPPORT 160, LIMIT 0, fell 1, WRONG 0
+    V2G (in force): crossings before the fit SUPPORT 161, LIMIT 0, none 39; WRONG (LIMIT) 0 (0.000); after the fit: SUPPORT 160, LIMIT 0, fell 1, WRONG 0
+
+  N-noise+2 (amplitude of the draw 0; n 200; seeds 7020275223..7020275422; no line): median T -5.2 / -7.2; T_close median -0.55, min -1.20, max +0.17; median S -4.6 / -6.7; median G -10.9 / -12.6 (H0 674 / 730 reading); offsets applied (f_w - f_c after land) +0.00: 200; f_w inside the fitted box 200 of 200; a node clipped at a grid end in 0
+    V1: crossings before the fit SUPPORT 1, LIMIT 65, none 134; WRONG (SUPPORT) 1 (0.005); after the fit: SUPPORT 0, LIMIT 59, fell 7, WRONG 0
+    V2: crossings before the fit SUPPORT 1, LIMIT 65, none 134; WRONG (SUPPORT) 1 (0.005); after the fit: SUPPORT 0, LIMIT 59, fell 7, WRONG 0
+    V3: crossings before the fit SUPPORT 3, LIMIT 62, none 135; WRONG (SUPPORT) 3 (0.015); after the fit: SUPPORT 0, LIMIT 56, fell 9, WRONG 0
+    V2S: crossings before the fit SUPPORT 1, LIMIT 65, none 134; WRONG (SUPPORT) 1 (0.005); after the fit: SUPPORT 0, LIMIT 59, fell 7, WRONG 0
+    V2G (in force): crossings before the fit SUPPORT 0, LIMIT 64, none 136; WRONG (SUPPORT) 0 (0.000); after the fit: SUPPORT 0, LIMIT 59, fell 5, WRONG 0
+
+  MIX-N (amplitude of the draw 0; n 200; seeds 7020276223..7020276422; no line): median T -14.5 / -17.2; T_close median -0.02, min -2.14, max +2.48; median S -14.1 / -17.3; median G -14.3 / -17.1 (H0 674 / 730 reading); offsets applied (f_w - f_c after land) +0.00: 200; f_w inside the fitted box 200 of 200; a node clipped at a grid end in 0
+    V1: crossings before the fit SUPPORT 0, LIMIT 138, none 62; WRONG (SUPPORT) 0 (0.000); after the fit: SUPPORT 0, LIMIT 132, fell 6, WRONG 0
+    V2: crossings before the fit SUPPORT 0, LIMIT 138, none 62; WRONG (SUPPORT) 0 (0.000); after the fit: SUPPORT 0, LIMIT 132, fell 6, WRONG 0
+    V3: crossings before the fit SUPPORT 0, LIMIT 135, none 65; WRONG (SUPPORT) 0 (0.000); after the fit: SUPPORT 0, LIMIT 129, fell 6, WRONG 0
+    V2S: crossings before the fit SUPPORT 0, LIMIT 138, none 62; WRONG (SUPPORT) 0 (0.000); after the fit: SUPPORT 0, LIMIT 132, fell 6, WRONG 0
+    V2G (in force): crossings before the fit SUPPORT 0, LIMIT 138, none 62; WRONG (SUPPORT) 0 (0.000); after the fit: SUPPORT 0, LIMIT 132, fell 6, WRONG 0
+
+  MIX-L (amplitude of the draw 1; n 200; seeds 7020277223..7020277422; no line): median T +11.9 / +12.3; T_close median +0.12, min -1.93, max +2.23; median S +12.2 / +12.4; median G +11.8 / +11.5 (H0 674 / 730 reading); offsets applied (f_w - f_c after land) +0.00: 200; f_w inside the fitted box 200 of 200; a node clipped at a grid end in 0
+    V1: crossings before the fit SUPPORT 116, LIMIT 0, none 84; WRONG (LIMIT) 0 (0.000); after the fit: SUPPORT 114, LIMIT 0, fell 2, WRONG 0
+    V2: crossings before the fit SUPPORT 116, LIMIT 0, none 84; WRONG (LIMIT) 0 (0.000); after the fit: SUPPORT 114, LIMIT 0, fell 2, WRONG 0
+    V3: crossings before the fit SUPPORT 118, LIMIT 0, none 82; WRONG (LIMIT) 0 (0.000); after the fit: SUPPORT 115, LIMIT 0, fell 3, WRONG 0
+    V2S: crossings before the fit SUPPORT 116, LIMIT 0, none 84; WRONG (LIMIT) 0 (0.000); after the fit: SUPPORT 114, LIMIT 0, fell 2, WRONG 0
+    V2G (in force): crossings before the fit SUPPORT 116, LIMIT 0, none 84; WRONG (LIMIT) 0 (0.000); after the fit: SUPPORT 114, LIMIT 0, fell 2, WRONG 0
+
+  N-farfield (amplitude of the draw 0; n 200; seeds 7020278223..7020278422; no line): median T -20.5 / -22.8; T_close median -0.01, min -1.55, max +2.30; median S -20.5 / -22.6; median G -19.8 / -22.0 (H0 674 / 730 reading); offsets applied (f_w - f_c after land) +0.00: 200; f_w inside the fitted box 200 of 200; a node clipped at a grid end in 18
+    V1: crossings before the fit SUPPORT 0, LIMIT 178, none 22; WRONG (SUPPORT) 0 (0.000); after the fit: SUPPORT 0, LIMIT 177, fell 1, WRONG 0
+    V2: crossings before the fit SUPPORT 0, LIMIT 178, none 22; WRONG (SUPPORT) 0 (0.000); after the fit: SUPPORT 0, LIMIT 177, fell 1, WRONG 0
+    V3: crossings before the fit SUPPORT 0, LIMIT 181, none 19; WRONG (SUPPORT) 0 (0.000); after the fit: SUPPORT 0, LIMIT 180, fell 1, WRONG 0
+    V2S: crossings before the fit SUPPORT 0, LIMIT 178, none 22; WRONG (SUPPORT) 0 (0.000); after the fit: SUPPORT 0, LIMIT 177, fell 1, WRONG 0
+    V2G (in force): crossings before the fit SUPPORT 0, LIMIT 178, none 22; WRONG (SUPPORT) 0 (0.000); after the fit: SUPPORT 0, LIMIT 177, fell 1, WRONG 0
+
+  SPLIT-LN (amplitude of the draw 1; n 200; seeds 7020279223..7020279422; no line): median T -20.6 / -23.6; T_close median +0.14, min -1.99, max +1.85; median S -20.9 / -23.9; median G -20.1 / -22.9 (H0 674 / 730 reading); offsets applied (f_w - f_c after land) +0.00: 200; f_w inside the fitted box 200 of 200; a node clipped at a grid end in 0
+    V1: crossings before the fit SUPPORT 0, LIMIT 178, none 22; WRONG (SUPPORT) 0 (0.000); after the fit: SUPPORT 0, LIMIT 177, fell 1, WRONG 0
+    V2: crossings before the fit SUPPORT 0, LIMIT 178, none 22; WRONG (SUPPORT) 0 (0.000); after the fit: SUPPORT 0, LIMIT 177, fell 1, WRONG 0
+    V3: crossings before the fit SUPPORT 0, LIMIT 181, none 19; WRONG (SUPPORT) 0 (0.000); after the fit: SUPPORT 0, LIMIT 180, fell 1, WRONG 0
+    V2S: crossings before the fit SUPPORT 0, LIMIT 178, none 22; WRONG (SUPPORT) 0 (0.000); after the fit: SUPPORT 0, LIMIT 177, fell 1, WRONG 0
+    V2G (in force): crossings before the fit SUPPORT 0, LIMIT 178, none 22; WRONG (SUPPORT) 0 (0.000); after the fit: SUPPORT 0, LIMIT 177, fell 1, WRONG 0
+
+  SPLIT-NL (amplitude of the draw 0; n 200; seeds 7020280223..7020280422; no line): median T +18.0 / +17.7; T_close median +0.05, min -2.26, max +1.71; median S +18.1 / +17.5; median G +17.6 / +17.4 (H0 674 / 730 reading); offsets applied (f_w - f_c after land) +0.00: 200; f_w inside the fitted box 200 of 200; a node clipped at a grid end in 0
+    V1: crossings before the fit SUPPORT 155, LIMIT 0, none 45; WRONG (LIMIT) 0 (0.000); after the fit: SUPPORT 155, LIMIT 0, fell 0, WRONG 0
+    V2: crossings before the fit SUPPORT 155, LIMIT 0, none 45; WRONG (LIMIT) 0 (0.000); after the fit: SUPPORT 155, LIMIT 0, fell 0, WRONG 0
+    V3: crossings before the fit SUPPORT 153, LIMIT 0, none 47; WRONG (LIMIT) 0 (0.000); after the fit: SUPPORT 153, LIMIT 0, fell 0, WRONG 0
+    V2S: crossings before the fit SUPPORT 155, LIMIT 0, none 45; WRONG (LIMIT) 0 (0.000); after the fit: SUPPORT 155, LIMIT 0, fell 0, WRONG 0
+    V2G (in force): crossings before the fit SUPPORT 155, LIMIT 0, none 45; WRONG (LIMIT) 0 (0.000); after the fit: SUPPORT 155, LIMIT 0, fell 0, WRONG 0
+
+STRESS, the lined truths: V1 FAIL; V2 FAIL; V3 FAIL; V2S FAIL; V2G PASS (in force) (wrong letters before the fit at most 0.05 of the skies of every lined truth); parts 160; compute 2661 s in the parts

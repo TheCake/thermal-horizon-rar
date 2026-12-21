@@ -1,0 +1,27 @@
+WB5 THE READ, THE DECIDING RECORD (class rehearsal; rule V2G).
+program calcs/dr4_wb5_read.py 7fe67eb8db1afae1c8bc201186c25f33b17f1ad368b210a76a4c475c0ebdc183; guard module calcs/dr4_wb5_free.py 4b0d8a983c018b4dc5f51ec652dc9fdf657af3acb29514ead3202eb9b0e59df7; frozen library calcs/dr4_wb4_decide.py dc75475a1958e5b7f51d1927625d40f6e7c56c2f68e5a232be1c42c7b6201be4; engine calcs/dr4_wb1_power_full.py cb75d41efcdc0f1e9d5bdf34091ebe20502bfd5c2986c2dbafa9ba46aff92f21. G = t_free(offsets=(-2, -1, 0, 1, 2)) of calcs/dr4_wb5_free.py; clean strata of the configuration (T, T_close, S, G and the deviances): Q1, Q2
+reference ensemble data/dr4_wb4_decide_mark3.pkl a6b86d0cf502157d95d548f89768d353030418cbe432b30d2184c8479cecf8c7; data <stand-in> 1e9462b659e7e0fc73fc5d426c50c090f2e3e8f6afa1fcfb0eddee756a09507a; gate daec26dfe39977d42366c636b1639133a0eebf6f83f3f4080163483ecc3a4c0a (PASS, read first)
+lock configuration: PASS: calcs/dr4_wb4_cfg.json 7145caa660edfa05e8de15089ac437f3c15a40519f1028a0b7c50fe4590dbd29
+lock structure: PASS: H0 tables (674, 730), rho (n,), amplitudes beginning (0, 1), clean strata (0, 1)
+lock tables: PASS: tables hash 211b407f04540813b2339c87f8cc98659d074aa1352a6ca003325afe03591610
+lock tables-list: PASS: every table file named in data/dr4_wb4_tables.sha256 with its SHA-256 (24 files)
+lock zero-cells: PASS: non-finite entries of the tables (every row): 0
+lock reference-deviances: PASS: the 500 reference deviances present and finite in every reading, both hypotheses
+lock candidate-list: PASS: list hash recomputed df46c118e218d09a6bccd09747f1599ba088d0be91a8a65f7baef3a1acb1eae7 (38772 pairs)
+lock data-files: PASS: the data file and its status file (DONE, class, the npz's SHA-256)
+lock data-list: PASS: the data name the list
+lock data-gate: PASS: the data side recorded the gate's SHA-256
+lock cells-in-range: PASS: every cell index within (4, 4, 20, 6), none negative; npz pairs and pairs file each rebuild the counts
+lock pair-ids: PASS: pair ids unique (a stand-in has no star ids: list membership not tried in class rehearsal)
+lock close-bin: PASS: the close-bin counts are those of WB4's close-pair step (SHA-256)
+lock wide-lost: PASS: wide pairs lost 5 (at most 56; at most 0.01 of every clean stratum x wide bin); per stratum and bin (tables, lost): Q1 b1 (2758, 1), Q1 b2 (1422, 0), Q1 b3 (321, 0), Q2 b1 (2297, 0), Q2 b2 (1040, 2), Q2 b3 (217, 1), Q3 b1 (1158, 0), Q3 b2 (474, 0), Q3 b3 (90, 0), Q4 b1 (1137, 1), Q4 b2 (401, 0), Q4 b3 (33, 0)
+wide pairs lost at the fetch 5; their pair ids [900000, 900001, 900002, 900003, 900004]
+archive jobs of the data (id, creation time): {"stand-in": [{"creation_time": "none", "job_id": "none"}]}
+LETTER (rule V2G): LIMIT; CELL -3
+  H0 674 A->B: T -38.6763; T_close -1.2040; S -37.4723; G -35.7282; wide-pair fit of the letter's hypothesis: k 404 of 500 (deviance 669.765)
+  H0 674 B->A: T -35.1272; T_close -0.1217; S -35.0055; G -29.4381; wide-pair fit of the letter's hypothesis: k 402 of 500 (deviance 671.013)
+  H0 730 A->B: T -39.2383; T_close -0.9779; S -38.2605; G -37.5187; wide-pair fit of the letter's hypothesis: k 394 of 500 (deviance 669.765)
+  H0 730 B->A: T -38.7585; T_close +0.1683; S -38.9268; G -33.1621; wide-pair fit of the letter's hypothesis: k 407 of 500 (deviance 671.013)
+  binding: the wide-pair fit of the letter's hypothesis only: Newton. Reference deviances: the 500 stored reference skies thinned to the read counts per stratum and bin (without replacement, seeds 7021061223 + 100 i_H0 + 10 d + a) and refitted. T at or above 25 in all four: no (a fact; it waives nothing; DETECTION_ON False). The other hypothesis's fit and the variant rules: in the second record (beside).
+attempt file: 0 resume or failure lines
+record complete 2026-12-21 22:36:43 UTC
