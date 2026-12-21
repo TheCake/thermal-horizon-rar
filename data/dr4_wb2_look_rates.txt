@@ -1,0 +1,582 @@
+A LOOK AT THE MOCK SKIES OF THE ERROR RATES OF TEST WB2 (DR4-WB2-RATES-LOOK.md, questions 1 and 2): descriptive tables
+program calcs/dr4_wb2_look_rates.py SHA-256 d05f529f7354af4e07ac960c1fdc136be2a1fb4e87595f319423d9730d1026cd
+run started 2026-12-21T00:02:46Z (UTC)
+reads: the stored parts (plain pickles; no program of WB1 or WB2 imported) and the part records; no motion of any pair; recomputes nothing
+
+CHECKS
+parts-count PASS: 48 stored parts, 48 part records (48 each expected)
+parts-identity PASS: every part written by the rates program 4965a0bc0b75..., on the close-pair result de6704801b7f... and configuration fea0f58b9238...
+parts-truths PASS: the parts hold the 15 truths ['N', 'CT1', 'CT08', 'N-ecc', 'CT1-ecc', 'CT08-ecc', 'N-ecc2', 'CT1-ecc2', 'CT08-ecc2', 'N-wq', 'CT1-wq', 'CT08-wq', 'N-wl', 'CT1-wl', 'CT08-wl']
+parts-cover PASS: each truth's skies once (200 per registered truth, 50 otherwise)
+status-values PASS: status values {'read': 759, 'stop': 441}
+  stored per sky (read skies): ['DETECTION', 'LIMIT', 'SUPPORT', 'T', 'clamped', 'd', 'delta', 'gof', 'gof_stop', 'k', 'side_word', 'status', 'stopped_by', 'truth', 'word']
+  stored per sky (stopped skies): ['DETECTION', 'LIMIT', 'SUPPORT', 'T', 'clamped', 'd', 'delta', 'gof', 'gof_stop', 'k', 'side_word', 'status', 'stop_detail', 'stopped_by', 'truth', 'word']
+  stopped skies with a stored T: 0; with a stored word: 0 (both None by construction: the step stops before the reference skies are drawn)
+  posterior shares are stored ONLY in stop_detail, i.e. for stopped skies and only for the clause(s) and half/halves that fired; no share on an end node is stored for a read sky, nor for a half in which the clause did not fire
+records-match-parts PASS: the per-sky lines of the 48 part records agree with the parts (truth line: drawing half, scale, second width; read line: T to 0.01 and word; stop line: status): 1200 truth lines, 759 read, 441 stop, of 1200 skies
+  truth nodes found in the parts (close bin): companion scale ['0.5', '0.7', '1', '1.4']; second width ['0', '0.045', '0.1', '0.2']
+clause-names PASS: every stored clause is one of ['kw_stop', 'ws_stop', 'w_stop', 'sq_stop', 'fc_grown_high']
+combine-parsed PASS: the combine record holds a count line for each of the 15 truths (found 15), and 15 bucket entries
+xcheck-combine-all PASS: per truth, every count the combine record prints (skies, completed, stopped, clamped, stops per clause where printed, words, letters) equals the count from the parts
+xcheck-spec PASS: the numbers named in the SPEC (N 118/82, CT1 130/70, CT08 129/71; kw_stop 68/59/54; ws_stop 22/22/27) equal the counts from the parts
+xcheck-buckets PASS: the stops by clause, end and share bucket of the combine record equal those from the stored shares
+
+TABLE 1. Per truth: skies, read, stopped, and stops by clause (a sky stopped by several clauses counts under each; kw_stop split by the end that fired; "several" = skies stopped by more than one clause)
+  truth         n  read  stop  kw_hi  kw_lo   ws    w   sq fcgrow several
+  N           200   118    82     68      0   22    0    0      0       8
+  CT1         200   130    70     59      0   22    3    0      0      13
+  CT08        200   129    71     54      0   27    0    0      0      10
+  N-ecc        50    33    17     13      0    8    1    0      0       5
+  CT1-ecc      50    30    20     16      0    7    0    0      0       3
+  CT08-ecc     50    33    17     12      0    4    1    0      0       0
+  N-ecc2       50    23    27     24      0    7    0    0      0       4
+  CT1-ecc2     50    36    14      9      0    6    1    0      0       1
+  CT08-ecc2    50    30    20     15      0    8    1    0      0       4
+  N-wq         50    36    14     12      0    4    0    0      0       2
+  CT1-wq       50    31    19     18      0    3    1    0      0       2
+  CT08-wq      50    29    21     16      0   15    3    0      0      12
+  N-wl         50    35    15     11      0    9    0    0      0       5
+  CT1-wl       50    29    21     13      0   10    1    0      0       3
+  CT08-wl      50    37    13     10      0    6    0    0      0       3
+
+TABLE 2. Stops against the truth node of the COMPANION SCALE the sky was drawn with (close bin)
+  N:
+    node   0.5      : skies   1, read   1, stopped   0 (share 0.00); by clause 
+    node   0.7      : skies  21, read  18, stopped   3 (share 0.14); by clause kw_stop 1, ws_stop 3
+    node     1      : skies  79, read  62, stopped  17 (share 0.22); by clause kw_stop 10, ws_stop 8
+    node   1.4 (end): skies  99, read  37, stopped  62 (share 0.63); by clause kw_stop 57, ws_stop 11
+  CT1:
+    node   0.7      : skies  22, read  19, stopped   3 (share 0.14); by clause ws_stop 3, w_stop 1
+    node     1      : skies  80, read  69, stopped  11 (share 0.14); by clause kw_stop 8, ws_stop 4, w_stop 1
+    node   1.4 (end): skies  98, read  42, stopped  56 (share 0.57); by clause kw_stop 51, ws_stop 15, w_stop 1
+  CT08:
+    node   0.7      : skies  26, read  21, stopped   5 (share 0.19); by clause kw_stop 2, ws_stop 5
+    node     1      : skies 104, read  87, stopped  17 (share 0.16); by clause kw_stop 11, ws_stop 6
+    node   1.4 (end): skies  70, read  21, stopped  49 (share 0.70); by clause kw_stop 41, ws_stop 16
+  N-ecc:
+    node   0.7      : skies   4, read   4, stopped   0 (share 0.00); by clause 
+    node     1      : skies  27, read  24, stopped   3 (share 0.11); by clause kw_stop 2, ws_stop 1
+    node   1.4 (end): skies  19, read   5, stopped  14 (share 0.74); by clause kw_stop 11, ws_stop 7, w_stop 1
+  CT1-ecc:
+    node   0.7      : skies   3, read   3, stopped   0 (share 0.00); by clause 
+    node     1      : skies  24, read  19, stopped   5 (share 0.21); by clause kw_stop 4, ws_stop 1
+    node   1.4 (end): skies  23, read   8, stopped  15 (share 0.65); by clause kw_stop 12, ws_stop 6
+  CT08-ecc:
+    node   0.7      : skies   8, read   6, stopped   2 (share 0.25); by clause ws_stop 1, w_stop 1
+    node     1      : skies  25, read  20, stopped   5 (share 0.20); by clause kw_stop 3, ws_stop 2
+    node   1.4 (end): skies  17, read   7, stopped  10 (share 0.59); by clause kw_stop 9, ws_stop 1
+  N-ecc2:
+    node   0.7      : skies   3, read   3, stopped   0 (share 0.00); by clause 
+    node     1      : skies  19, read  12, stopped   7 (share 0.37); by clause kw_stop 6, ws_stop 1
+    node   1.4 (end): skies  28, read   8, stopped  20 (share 0.71); by clause kw_stop 18, ws_stop 6
+  CT1-ecc2:
+    node   0.5      : skies   1, read   1, stopped   0 (share 0.00); by clause 
+    node   0.7      : skies   7, read   6, stopped   1 (share 0.14); by clause ws_stop 1
+    node     1      : skies  24, read  21, stopped   3 (share 0.12); by clause ws_stop 3
+    node   1.4 (end): skies  18, read   8, stopped  10 (share 0.56); by clause kw_stop 9, ws_stop 2, w_stop 1
+  CT08-ecc2:
+    node   0.7      : skies   4, read   3, stopped   1 (share 0.25); by clause ws_stop 1
+    node     1      : skies  26, read  20, stopped   6 (share 0.23); by clause kw_stop 4, ws_stop 4, w_stop 1
+    node   1.4 (end): skies  20, read   7, stopped  13 (share 0.65); by clause kw_stop 11, ws_stop 3
+  N-wq:
+    node   0.7      : skies   6, read   6, stopped   0 (share 0.00); by clause 
+    node     1      : skies  27, read  21, stopped   6 (share 0.22); by clause kw_stop 4, ws_stop 2
+    node   1.4 (end): skies  17, read   9, stopped   8 (share 0.47); by clause kw_stop 8, ws_stop 2
+  CT1-wq:
+    node   0.7      : skies   6, read   6, stopped   0 (share 0.00); by clause 
+    node     1      : skies  20, read  16, stopped   4 (share 0.20); by clause kw_stop 3, ws_stop 3, w_stop 1
+    node   1.4 (end): skies  24, read   9, stopped  15 (share 0.62); by clause kw_stop 15
+  CT08-wq:
+    node   0.5      : skies   1, read   1, stopped   0 (share 0.00); by clause 
+    node   0.7      : skies   5, read   4, stopped   1 (share 0.20); by clause ws_stop 1
+    node     1      : skies  21, read  16, stopped   5 (share 0.24); by clause kw_stop 2, ws_stop 5, w_stop 2
+    node   1.4 (end): skies  23, read   8, stopped  15 (share 0.65); by clause kw_stop 14, ws_stop 9, w_stop 1
+  N-wl:
+    node   0.7      : skies   3, read   3, stopped   0 (share 0.00); by clause 
+    node     1      : skies  31, read  25, stopped   6 (share 0.19); by clause kw_stop 3, ws_stop 5
+    node   1.4 (end): skies  16, read   7, stopped   9 (share 0.56); by clause kw_stop 8, ws_stop 4
+  CT1-wl:
+    node   0.7      : skies   3, read   2, stopped   1 (share 0.33); by clause ws_stop 1
+    node     1      : skies  22, read  15, stopped   7 (share 0.32); by clause kw_stop 3, ws_stop 4, w_stop 1
+    node   1.4 (end): skies  25, read  12, stopped  13 (share 0.52); by clause kw_stop 10, ws_stop 5
+  CT08-wl:
+    node   0.7      : skies   6, read   6, stopped   0 (share 0.00); by clause 
+    node     1      : skies  24, read  18, stopped   6 (share 0.25); by clause kw_stop 5, ws_stop 3
+    node   1.4 (end): skies  20, read  13, stopped   7 (share 0.35); by clause kw_stop 5, ws_stop 3
+  pooled, the three registered truths (N, CT1, CT08):
+    node   0.5      : skies   1, read   1, stopped   0 (share 0.00); by clause 
+    node   0.7      : skies  69, read  58, stopped  11 (share 0.16); by clause kw_stop 3, ws_stop 11, w_stop 1
+    node     1      : skies 263, read 218, stopped  45 (share 0.17); by clause kw_stop 29, ws_stop 18, w_stop 1
+    node   1.4 (end): skies 267, read 100, stopped 167 (share 0.63); by clause kw_stop 149, ws_stop 42, w_stop 1
+
+TABLE 3. Stops against the truth node of the SECOND WIDTH the sky was drawn with (close bin; the width truths -wq/-wl have their own wide-bin width, not used here)
+  N:
+    node     0      : skies  18, read  12, stopped   6 (share 0.33); by clause kw_stop 4, ws_stop 2
+    node 0.045      : skies  18, read  12, stopped   6 (share 0.33); by clause kw_stop 6, ws_stop 2
+    node   0.1      : skies 161, read  94, stopped  67 (share 0.42); by clause kw_stop 56, ws_stop 15
+    node   0.2 (end): skies   3, read   0, stopped   3 (share 1.00); by clause kw_stop 2, ws_stop 3
+  CT1:
+    node     0      : skies  13, read   6, stopped   7 (share 0.54); by clause kw_stop 6, ws_stop 3
+    node 0.045      : skies  14, read  13, stopped   1 (share 0.07); by clause ws_stop 1
+    node   0.1      : skies 171, read 111, stopped  60 (share 0.35); by clause kw_stop 51, ws_stop 16, w_stop 3
+    node   0.2 (end): skies   2, read   0, stopped   2 (share 1.00); by clause kw_stop 2, ws_stop 2
+  CT08:
+    node     0      : skies  17, read   9, stopped   8 (share 0.47); by clause kw_stop 7, ws_stop 1
+    node 0.045      : skies  25, read  19, stopped   6 (share 0.24); by clause kw_stop 6, ws_stop 2
+    node   0.1      : skies 155, read 101, stopped  54 (share 0.35); by clause kw_stop 39, ws_stop 21
+    node   0.2 (end): skies   3, read   0, stopped   3 (share 1.00); by clause kw_stop 2, ws_stop 3
+  N-ecc:
+    node     0      : skies   4, read   4, stopped   0 (share 0.00); by clause 
+    node 0.045      : skies   4, read   4, stopped   0 (share 0.00); by clause 
+    node   0.1      : skies  38, read  25, stopped  13 (share 0.34); by clause kw_stop 11, ws_stop 4, w_stop 1
+    node   0.2 (end): skies   4, read   0, stopped   4 (share 1.00); by clause kw_stop 2, ws_stop 4
+  CT1-ecc:
+    node     0      : skies   5, read   3, stopped   2 (share 0.40); by clause kw_stop 1, ws_stop 2
+    node 0.045      : skies   6, read   3, stopped   3 (share 0.50); by clause kw_stop 2, ws_stop 1
+    node   0.1      : skies  39, read  24, stopped  15 (share 0.38); by clause kw_stop 13, ws_stop 4
+  CT08-ecc:
+    node     0      : skies   5, read   3, stopped   2 (share 0.40); by clause kw_stop 2
+    node 0.045      : skies   9, read   9, stopped   0 (share 0.00); by clause 
+    node   0.1      : skies  35, read  21, stopped  14 (share 0.40); by clause kw_stop 10, ws_stop 3, w_stop 1
+    node   0.2 (end): skies   1, read   0, stopped   1 (share 1.00); by clause ws_stop 1
+  N-ecc2:
+    node     0      : skies   6, read   2, stopped   4 (share 0.67); by clause kw_stop 2, ws_stop 2
+    node 0.045      : skies   6, read   2, stopped   4 (share 0.67); by clause kw_stop 4, ws_stop 1
+    node   0.1      : skies  36, read  19, stopped  17 (share 0.47); by clause kw_stop 16, ws_stop 2
+    node   0.2 (end): skies   2, read   0, stopped   2 (share 1.00); by clause kw_stop 2, ws_stop 2
+  CT1-ecc2:
+    node     0      : skies   3, read   2, stopped   1 (share 0.33); by clause kw_stop 1
+    node 0.045      : skies   2, read   1, stopped   1 (share 0.50); by clause ws_stop 1
+    node   0.1      : skies  45, read  33, stopped  12 (share 0.27); by clause kw_stop 8, ws_stop 5, w_stop 1
+  CT08-ecc2:
+    node     0      : skies   5, read   3, stopped   2 (share 0.40); by clause kw_stop 2
+    node 0.045      : skies   5, read   3, stopped   2 (share 0.40); by clause kw_stop 2
+    node   0.1      : skies  38, read  24, stopped  14 (share 0.37); by clause kw_stop 11, ws_stop 6, w_stop 1
+    node   0.2 (end): skies   2, read   0, stopped   2 (share 1.00); by clause ws_stop 2
+  N-wq:
+    node     0      : skies   5, read   4, stopped   1 (share 0.20); by clause kw_stop 1, ws_stop 1
+    node 0.045      : skies   4, read   1, stopped   3 (share 0.75); by clause kw_stop 3, ws_stop 1
+    node   0.1      : skies  41, read  31, stopped  10 (share 0.24); by clause kw_stop 8, ws_stop 2
+  CT1-wq:
+    node     0      : skies   3, read   3, stopped   0 (share 0.00); by clause 
+    node 0.045      : skies   6, read   4, stopped   2 (share 0.33); by clause kw_stop 2
+    node   0.1      : skies  40, read  24, stopped  16 (share 0.40); by clause kw_stop 16, ws_stop 2, w_stop 1
+    node   0.2 (end): skies   1, read   0, stopped   1 (share 1.00); by clause ws_stop 1
+  CT08-wq:
+    node     0      : skies   5, read   1, stopped   4 (share 0.80); by clause kw_stop 3, ws_stop 3, w_stop 1
+    node 0.045      : skies   6, read   6, stopped   0 (share 0.00); by clause 
+    node   0.1      : skies  38, read  22, stopped  16 (share 0.42); by clause kw_stop 12, ws_stop 11, w_stop 2
+    node   0.2 (end): skies   1, read   0, stopped   1 (share 1.00); by clause kw_stop 1, ws_stop 1
+  N-wl:
+    node     0      : skies   4, read   3, stopped   1 (share 0.25); by clause ws_stop 1
+    node 0.045      : skies  10, read   8, stopped   2 (share 0.20); by clause kw_stop 2, ws_stop 1
+    node   0.1      : skies  33, read  24, stopped   9 (share 0.27); by clause kw_stop 6, ws_stop 4
+    node   0.2 (end): skies   3, read   0, stopped   3 (share 1.00); by clause kw_stop 3, ws_stop 3
+  CT1-wl:
+    node     0      : skies   6, read   1, stopped   5 (share 0.83); by clause kw_stop 4, ws_stop 1
+    node 0.045      : skies   5, read   5, stopped   0 (share 0.00); by clause 
+    node   0.1      : skies  38, read  23, stopped  15 (share 0.39); by clause kw_stop 9, ws_stop 8, w_stop 1
+    node   0.2 (end): skies   1, read   0, stopped   1 (share 1.00); by clause ws_stop 1
+  CT08-wl:
+    node     0      : skies   4, read   4, stopped   0 (share 0.00); by clause 
+    node 0.045      : skies   6, read   5, stopped   1 (share 0.17); by clause kw_stop 1, ws_stop 1
+    node   0.1      : skies  40, read  28, stopped  12 (share 0.30); by clause kw_stop 9, ws_stop 5
+  pooled, the three registered truths (N, CT1, CT08):
+    node     0      : skies  48, read  27, stopped  21 (share 0.44); by clause kw_stop 17, ws_stop 6
+    node 0.045      : skies  57, read  44, stopped  13 (share 0.23); by clause kw_stop 12, ws_stop 5
+    node   0.1      : skies 487, read 306, stopped 181 (share 0.37); by clause kw_stop 146, ws_stop 52, w_stop 3
+    node   0.2 (end): skies   8, read   0, stopped   8 (share 1.00); by clause kw_stop 6, ws_stop 8
+
+TABLE 4. Joint: companion scale x second width truth nodes, stopped / skies (and kw_stop, ws_stop among them)
+  registered (N, CT1, CT08):
+    kw  0.5: ws 0.1: 0/1 (kw 0, ws 0)
+    kw  0.7: ws 0: 0/2 (kw 0, ws 0); ws 0.045: 2/19 (kw 1, ws 2); ws 0.1: 9/48 (kw 2, ws 9)
+    kw    1: ws 0: 3/18 (kw 1, ws 2); ws 0.045: 2/17 (kw 2, ws 0); ws 0.1: 39/227 (kw 26, ws 15); ws 0.2: 1/1 (kw 0, ws 1)
+    kw  1.4: ws 0: 18/28 (kw 16, ws 4); ws 0.045: 9/21 (kw 9, ws 3); ws 0.1: 133/211 (kw 118, ws 28); ws 0.2: 7/7 (kw 6, ws 7)
+  all 15 truths:
+    kw  0.5: ws 0.045: 0/1 (kw 0, ws 0); ws 0.1: 0/2 (kw 0, ws 0)
+    kw  0.7: ws 0: 0/9 (kw 0, ws 0); ws 0.045: 2/32 (kw 1, ws 2); ws 0.1: 15/86 (kw 2, ws 14)
+    kw    1: ws 0: 10/37 (kw 5, ws 5); ws 0.045: 5/46 (kw 5, ws 1); ws 0.1: 88/465 (kw 57, ws 41); ws 0.2: 5/5 (kw 1, ws 5)
+    kw  1.4: ws 0: 33/57 (kw 28, ws 11); ws 0.045: 24/47 (kw 22, ws 8); ws 0.1: 241/395 (kw 216, ws 53); ws 0.2: 18/18 (kw 13, ws 18)
+
+TABLE 5. Stops against the drawing half of the sky (half A for even k, B for odd)
+  N          half A: stopped 46 of 100; half B: stopped 36 of 100
+  CT1        half A: stopped 28 of 100; half B: stopped 42 of 100
+  CT08       half A: stopped 34 of 100; half B: stopped 37 of 100
+  N-ecc      half A: stopped 9 of 25; half B: stopped 8 of 25
+  CT1-ecc    half A: stopped 8 of 25; half B: stopped 12 of 25
+  CT08-ecc   half A: stopped 10 of 25; half B: stopped 7 of 25
+  N-ecc2     half A: stopped 12 of 25; half B: stopped 15 of 25
+  CT1-ecc2   half A: stopped 5 of 25; half B: stopped 9 of 25
+  CT08-ecc2  half A: stopped 12 of 25; half B: stopped 8 of 25
+  N-wq       half A: stopped 7 of 25; half B: stopped 7 of 25
+  CT1-wq     half A: stopped 6 of 25; half B: stopped 13 of 25
+  CT08-wq    half A: stopped 7 of 25; half B: stopped 14 of 25
+  N-wl       half A: stopped 6 of 25; half B: stopped 9 of 25
+  CT1-wl     half A: stopped 5 of 25; half B: stopped 16 of 25
+  CT08-wl    half A: stopped 5 of 25; half B: stopped 8 of 25
+
+TABLE 6. The stored posterior share on the end node, STOPPED skies only (larger share of the two halves where both fired; one share where one half fired). Read skies: NOT STORED (no share is kept for a sky that was read).
+  N:
+    kw high end 1.4, truth on the end node: median 0.692, range 0.500 to 0.997 (n 57); fired in both halves 32 of 57
+    kw high end 1.4, truth off the end node: median 0.647, range 0.586 to 0.888 (n 11); fired in both halves 6 of 11
+    ws high end 0.2, truth on the end node: median 0.949, range 0.908 to 0.988 (n 3); fired in both halves 3 of 3
+    ws high end 0.2, truth off the end node: median 0.219, range 0.102 to 0.923 (n 19); fired in both halves 10 of 19
+  CT1:
+    kw high end 1.4, truth on the end node: median 0.756, range 0.509 to 0.979 (n 51); fired in both halves 31 of 51
+    kw high end 1.4, truth off the end node: median 0.650, range 0.538 to 0.778 (n 8); fired in both halves 4 of 8
+    ws high end 0.2, truth on the end node: median 0.853, range 0.725 to 0.981 (n 2); fired in both halves 2 of 2
+    ws high end 0.2, truth off the end node: median 0.390, range 0.107 to 0.962 (n 20); fired in both halves 14 of 20
+    other fired (clause, end, value): ('w_stop', 'high', 0.25) x4
+  CT08:
+    kw high end 1.4, truth on the end node: median 0.731, range 0.505 to 0.972 (n 41); fired in both halves 22 of 41
+    kw high end 1.4, truth off the end node: median 0.643, range 0.505 to 0.886 (n 13); fired in both halves 6 of 13
+    ws high end 0.2, truth on the end node: median 0.925, range 0.923 to 0.951 (n 3); fired in both halves 3 of 3
+    ws high end 0.2, truth off the end node: median 0.227, range 0.107 to 0.988 (n 24); fired in both halves 11 of 24
+  N-ecc:
+    kw high end 1.4, truth on the end node: median 0.750, range 0.608 to 0.925 (n 11); fired in both halves 7 of 11
+    kw high end 1.4, truth off the end node: median 0.615, range 0.572 to 0.658 (n 2); fired in both halves 0 of 2
+    ws high end 0.2, truth on the end node: median 0.865, range 0.499 to 0.966 (n 4); fired in both halves 4 of 4
+    ws high end 0.2, truth off the end node: median 0.256, range 0.244 to 0.286 (n 4); fired in both halves 2 of 4
+    other fired (clause, end, value): ('w_stop', 'high', 0.25) x1
+  CT1-ecc:
+    kw high end 1.4, truth on the end node: median 0.846, range 0.512 to 0.983 (n 12); fired in both halves 9 of 12
+    kw high end 1.4, truth off the end node: median 0.574, range 0.551 to 0.846 (n 4); fired in both halves 1 of 4
+    ws high end 0.2, truth off the end node: median 0.144, range 0.118 to 0.660 (n 7); fired in both halves 3 of 7
+  CT08-ecc:
+    kw high end 1.4, truth on the end node: median 0.639, range 0.504 to 0.920 (n 9); fired in both halves 4 of 9
+    kw high end 1.4, truth off the end node: median 0.894, range 0.646 to 0.982 (n 3); fired in both halves 2 of 3
+    ws high end 0.2, truth on the end node: median 0.880, range 0.880 to 0.880 (n 1); fired in both halves 1 of 1
+    ws high end 0.2, truth off the end node: median 0.331, range 0.180 to 0.384 (n 3); fired in both halves 2 of 3
+    other fired (clause, end, value): ('w_stop', 'high', 0.25) x2
+  N-ecc2:
+    kw high end 1.4, truth on the end node: median 0.756, range 0.529 to 0.985 (n 18); fired in both halves 13 of 18
+    kw high end 1.4, truth off the end node: median 0.598, range 0.525 to 0.933 (n 6); fired in both halves 3 of 6
+    ws high end 0.2, truth on the end node: median 0.989, range 0.987 to 0.991 (n 2); fired in both halves 2 of 2
+    ws high end 0.2, truth off the end node: median 0.282, range 0.138 to 0.740 (n 5); fired in both halves 3 of 5
+  CT1-ecc2:
+    kw high end 1.4, truth on the end node: median 0.796, range 0.536 to 0.996 (n 9); fired in both halves 6 of 9
+    ws high end 0.2, truth off the end node: median 0.284, range 0.102 to 0.797 (n 6); fired in both halves 4 of 6
+    other fired (clause, end, value): ('w_stop', 'high', 0.25) x1
+  CT08-ecc2:
+    kw high end 1.4, truth on the end node: median 0.707, range 0.512 to 0.964 (n 11); fired in both halves 5 of 11
+    kw high end 1.4, truth off the end node: median 0.587, range 0.508 to 0.868 (n 4); fired in both halves 2 of 4
+    ws high end 0.2, truth on the end node: median 0.918, range 0.900 to 0.937 (n 2); fired in both halves 2 of 2
+    ws high end 0.2, truth off the end node: median 0.351, range 0.109 to 0.670 (n 6); fired in both halves 3 of 6
+    other fired (clause, end, value): ('w_stop', 'high', 0.25) x2
+  N-wq:
+    kw high end 1.4, truth on the end node: median 0.775, range 0.557 to 0.968 (n 8); fired in both halves 5 of 8
+    kw high end 1.4, truth off the end node: median 0.730, range 0.593 to 0.902 (n 4); fired in both halves 1 of 4
+    ws high end 0.2, truth off the end node: median 0.376, range 0.108 to 0.809 (n 4); fired in both halves 1 of 4
+  CT1-wq:
+    kw high end 1.4, truth on the end node: median 0.833, range 0.541 to 0.997 (n 15); fired in both halves 10 of 15
+    kw high end 1.4, truth off the end node: median 0.744, range 0.523 to 0.761 (n 3); fired in both halves 1 of 3
+    ws high end 0.2, truth on the end node: median 0.899, range 0.899 to 0.899 (n 1); fired in both halves 1 of 1
+    ws high end 0.2, truth off the end node: median 0.418, range 0.265 to 0.570 (n 2); fired in both halves 1 of 2
+    other fired (clause, end, value): ('w_stop', 'high', 0.25) x1
+  CT08-wq:
+    kw high end 1.4, truth on the end node: median 0.683, range 0.501 to 0.906 (n 14); fired in both halves 5 of 14
+    kw high end 1.4, truth off the end node: median 0.591, range 0.514 to 0.668 (n 2); fired in both halves 1 of 2
+    ws high end 0.2, truth on the end node: median 0.494, range 0.494 to 0.494 (n 1); fired in both halves 1 of 1
+    ws high end 0.2, truth off the end node: median 0.420, range 0.136 to 0.913 (n 14); fired in both halves 10 of 14
+    other fired (clause, end, value): ('w_stop', 'high', 0.25) x5
+  N-wl:
+    kw high end 1.4, truth on the end node: median 0.819, range 0.647 to 0.971 (n 8); fired in both halves 7 of 8
+    kw high end 1.4, truth off the end node: median 0.606, range 0.533 to 0.985 (n 3); fired in both halves 2 of 3
+    ws high end 0.2, truth on the end node: median 0.992, range 0.966 to 0.999 (n 3); fired in both halves 3 of 3
+    ws high end 0.2, truth off the end node: median 0.293, range 0.107 to 0.866 (n 6); fired in both halves 3 of 6
+  CT1-wl:
+    kw high end 1.4, truth on the end node: median 0.830, range 0.570 to 0.987 (n 10); fired in both halves 9 of 10
+    kw high end 1.4, truth off the end node: median 0.711, range 0.620 to 0.754 (n 3); fired in both halves 2 of 3
+    ws high end 0.2, truth on the end node: median 0.102, range 0.102 to 0.102 (n 1); fired in both halves 0 of 1
+    ws high end 0.2, truth off the end node: median 0.287, range 0.107 to 0.657 (n 9); fired in both halves 6 of 9
+    other fired (clause, end, value): ('w_stop', 'high', 0.25) x1
+  CT08-wl:
+    kw high end 1.4, truth on the end node: median 0.683, range 0.505 to 0.983 (n 5); fired in both halves 2 of 5
+    kw high end 1.4, truth off the end node: median 0.682, range 0.541 to 0.899 (n 5); fired in both halves 3 of 5
+    ws high end 0.2, truth off the end node: median 0.505, range 0.143 to 0.653 (n 6); fired in both halves 4 of 6
+
+TABLE 7. Read skies: words and letters by the truth node (words: LIKE THE LAW / LIKE NEWTON / LIKE NEITHER / UNDECIDED; letters: DETECTION / SUPPORT / LIMIT as stored, conjunction on the sky in its one direction)
+  N:
+    scale   0.5: read   1; words 0/1/0/0; letters 0/0/1
+    scale   0.7: read  18; words 0/18/0/0; letters 0/0/17
+    scale     1: read  62; words 1/60/0/1; letters 0/0/51
+    scale   1.4 (end): read  37; words 1/31/0/5; letters 0/0/24
+    second width     0: read  12; words 0/12/0/0; letters 0/0/11
+    second width 0.045: read  12; words 0/12/0/0; letters 0/0/11
+    second width   0.1: read  94; words 2/86/0/6; letters 0/0/71
+  CT1:
+    scale   0.7: read  19; words 18/0/0/1; letters 3/13/0
+    scale     1: read  69; words 69/0/0/0; letters 11/46/0
+    scale   1.4 (end): read  42; words 42/0/0/0; letters 8/29/0
+    second width     0: read   6; words 6/0/0/0; letters 1/2/0
+    second width 0.045: read  13; words 13/0/0/0; letters 2/8/0
+    second width   0.1: read 111; words 110/0/0/1; letters 19/78/0
+  CT08:
+    scale   0.7: read  21; words 20/0/0/1; letters 2/9/0
+    scale     1: read  87; words 83/1/0/3; letters 3/35/0
+    scale   1.4 (end): read  21; words 17/0/0/4; letters 0/3/0
+    second width     0: read   9; words 7/0/0/2; letters 0/0/0
+    second width 0.045: read  19; words 17/0/0/2; letters 2/8/0
+    second width   0.1: read 101; words 96/1/0/4; letters 3/39/0
+  N-ecc:
+    scale   0.7: read   4; words 0/4/0/0; letters 0/0/4
+    scale     1: read  24; words 0/24/0/0; letters 0/0/24
+    scale   1.4 (end): read   5; words 0/5/0/0; letters 0/0/5
+    second width     0: read   4; words 0/4/0/0; letters 0/0/4
+    second width 0.045: read   4; words 0/4/0/0; letters 0/0/4
+    second width   0.1: read  25; words 0/25/0/0; letters 0/0/25
+  CT1-ecc:
+    scale   0.7: read   3; words 3/0/0/0; letters 1/3/0
+    scale     1: read  19; words 19/0/0/0; letters 7/16/0
+    scale   1.4 (end): read   8; words 8/0/0/0; letters 0/8/0
+    second width     0: read   3; words 3/0/0/0; letters 2/3/0
+    second width 0.045: read   3; words 3/0/0/0; letters 1/3/0
+    second width   0.1: read  24; words 24/0/0/0; letters 5/21/0
+  CT08-ecc:
+    scale   0.7: read   6; words 6/0/0/0; letters 2/5/0
+    scale     1: read  20; words 20/0/0/0; letters 2/14/0
+    scale   1.4 (end): read   7; words 7/0/0/0; letters 1/4/0
+    second width     0: read   3; words 3/0/0/0; letters 0/2/0
+    second width 0.045: read   9; words 9/0/0/0; letters 4/7/0
+    second width   0.1: read  21; words 21/0/0/0; letters 1/14/0
+  N-ecc2:
+    scale   0.7: read   3; words 0/3/0/0; letters 0/0/3
+    scale     1: read  12; words 0/12/0/0; letters 0/0/12
+    scale   1.4 (end): read   8; words 0/8/0/0; letters 0/0/8
+    second width     0: read   2; words 0/2/0/0; letters 0/0/2
+    second width 0.045: read   2; words 0/2/0/0; letters 0/0/2
+    second width   0.1: read  19; words 0/19/0/0; letters 0/0/19
+  CT1-ecc2:
+    scale   0.5: read   1; words 1/0/0/0; letters 0/1/0
+    scale   0.7: read   6; words 6/0/0/0; letters 3/6/0
+    scale     1: read  21; words 21/0/0/0; letters 10/20/0
+    scale   1.4 (end): read   8; words 8/0/0/0; letters 2/5/0
+    second width     0: read   2; words 2/0/0/0; letters 0/2/0
+    second width 0.045: read   1; words 1/0/0/0; letters 0/1/0
+    second width   0.1: read  33; words 33/0/0/0; letters 15/29/0
+  CT08-ecc2:
+    scale   0.7: read   3; words 3/0/0/0; letters 1/3/0
+    scale     1: read  20; words 20/0/0/0; letters 2/14/0
+    scale   1.4 (end): read   7; words 7/0/0/0; letters 1/4/0
+    second width     0: read   3; words 3/0/0/0; letters 1/2/0
+    second width 0.045: read   3; words 3/0/0/0; letters 1/2/0
+    second width   0.1: read  24; words 24/0/0/0; letters 2/17/0
+  N-wq:
+    scale   0.7: read   6; words 0/4/2/0; letters 0/0/4
+    scale     1: read  21; words 0/1/20/0; letters 0/0/1
+    scale   1.4 (end): read   9; words 0/0/9/0; letters 0/0/0
+    second width     0: read   4; words 0/0/4/0; letters 0/0/0
+    second width 0.045: read   1; words 0/0/1/0; letters 0/0/0
+    second width   0.1: read  31; words 0/5/26/0; letters 0/0/5
+  CT1-wq:
+    scale   0.7: read   6; words 6/0/0/0; letters 5/5/0
+    scale     1: read  16; words 12/0/4/0; letters 10/12/0
+    scale   1.4 (end): read   9; words 6/0/3/0; letters 5/5/0
+    second width     0: read   3; words 2/0/1/0; letters 2/2/0
+    second width 0.045: read   4; words 4/0/0/0; letters 4/4/0
+    second width   0.1: read  24; words 18/0/6/0; letters 14/16/0
+  CT08-wq:
+    scale   0.5: read   1; words 1/0/0/0; letters 0/1/0
+    scale   0.7: read   4; words 4/0/0/0; letters 2/3/0
+    scale     1: read  16; words 16/0/0/0; letters 6/12/0
+    scale   1.4 (end): read   8; words 7/0/0/1; letters 3/7/0
+    second width     0: read   1; words 1/0/0/0; letters 0/1/0
+    second width 0.045: read   6; words 5/0/0/1; letters 1/4/0
+    second width   0.1: read  22; words 22/0/0/0; letters 10/18/0
+  N-wl:
+    scale   0.7: read   3; words 1/1/0/1; letters 0/0/1
+    scale     1: read  25; words 5/11/1/8; letters 0/0/6
+    scale   1.4 (end): read   7; words 2/3/0/2; letters 0/1/2
+    second width     0: read   3; words 1/2/0/0; letters 0/0/1
+    second width 0.045: read   8; words 3/2/1/2; letters 0/0/1
+    second width   0.1: read  24; words 4/11/0/9; letters 0/1/7
+  CT1-wl:
+    scale   0.7: read   2; words 2/0/0/0; letters 0/2/0
+    scale     1: read  15; words 11/0/0/4; letters 0/3/0
+    scale   1.4 (end): read  12; words 3/1/0/8; letters 0/1/1
+    second width     0: read   1; words 1/0/0/0; letters 0/1/0
+    second width 0.045: read   5; words 4/0/0/1; letters 0/2/0
+    second width   0.1: read  23; words 11/1/0/11; letters 0/3/1
+  CT08-wl:
+    scale   0.7: read   6; words 3/0/0/3; letters 0/0/0
+    scale     1: read  18; words 14/2/0/2; letters 0/0/0
+    scale   1.4 (end): read  13; words 8/0/0/5; letters 0/0/0
+    second width     0: read   4; words 4/0/0/0; letters 0/0/0
+    second width 0.045: read   5; words 5/0/0/0; letters 0/0/0
+    second width   0.1: read  28; words 16/2/0/10; letters 0/0/0
+
+TABLE 8. The statistic T (question 2): read skies per truth, and by the companion-scale node; stopped skies: T NOT STORED (None in every stopped sky; the step stops before the read), so no comparison is made and nothing is recomputed
+  N          read: T median -18.252, range -42.641 to 4.069 (n 118)
+    scale  0.5: T median -15.011, range -15.011 to -15.011 (n 1)
+    scale  0.7: T median -21.057, range -33.531 to -7.734 (n 18)
+    scale    1: T median -19.618, range -42.641 to 2.130 (n 62)
+    scale  1.4: T median -15.002, range -38.162 to 4.069 (n 37)
+  CT1        read: T median 19.057, range -1.028 to 37.076 (n 130)
+    scale  0.7: T median 16.921, range -1.028 to 37.076 (n 19)
+    scale    1: T median 18.554, range 4.241 to 35.814 (n 69)
+    scale  1.4: T median 19.464, range 7.531 to 33.510 (n 42)
+  CT08       read: T median 9.765, range -6.734 to 31.692 (n 129)
+    scale  0.7: T median 11.258, range -0.239 to 31.692 (n 21)
+    scale    1: T median 10.194, range -6.734 to 31.030 (n 87)
+    scale  1.4: T median 7.136, range -2.019 to 24.491 (n 21)
+  N-ecc      read: T median -28.350, range -58.520 to -11.044 (n 33)
+    scale  0.7: T median -27.993, range -58.520 to -11.044 (n 4)
+    scale    1: T median -25.530, range -41.598 to -15.578 (n 24)
+    scale  1.4: T median -32.355, range -42.917 to -28.576 (n 5)
+  CT1-ecc    read: T median 20.451, range 11.680 to 49.705 (n 30)
+    scale  0.7: T median 16.827, range 11.680 to 49.705 (n 3)
+    scale    1: T median 23.335, range 13.908 to 33.548 (n 19)
+    scale  1.4: T median 18.345, range 15.693 to 21.071 (n 8)
+  CT08-ecc   read: T median 14.022, range 2.010 to 31.298 (n 33)
+    scale  0.7: T median 18.382, range 7.462 to 28.657 (n 6)
+    scale    1: T median 14.704, range 2.010 to 31.298 (n 20)
+    scale  1.4: T median 12.498, range 7.823 to 30.751 (n 7)
+  N-ecc2     read: T median -29.707, range -46.227 to -12.204 (n 23)
+    scale  0.7: T median -25.325, range -31.917 to -23.679 (n 3)
+    scale    1: T median -28.993, range -46.227 to -12.204 (n 12)
+    scale  1.4: T median -34.499, range -45.518 to -12.482 (n 8)
+  CT1-ecc2   read: T median 23.735, range 5.121 to 37.984 (n 36)
+    scale  0.5: T median 11.868, range 11.868 to 11.868 (n 1)
+    scale  0.7: T median 24.713, range 15.326 to 31.053 (n 6)
+    scale    1: T median 24.670, range 5.121 to 37.984 (n 21)
+    scale  1.4: T median 21.582, range 12.707 to 32.944 (n 8)
+  CT08-ecc2  read: T median 16.103, range -0.799 to 34.612 (n 30)
+    scale  0.7: T median 20.947, range 18.902 to 26.216 (n 3)
+    scale    1: T median 13.984, range -0.446 to 34.612 (n 20)
+    scale  1.4: T median 18.278, range -0.799 to 25.298 (n 7)
+  N-wq       read: T median -114.550, range -142.638 to -76.672 (n 36)
+    scale  0.7: T median -84.070, range -108.617 to -76.672 (n 6)
+    scale    1: T median -118.551, range -142.638 to -99.887 (n 21)
+    scale  1.4: T median -118.909, range -127.780 to -110.646 (n 9)
+  CT1-wq     read: T median 37.823, range 6.322 to 53.015 (n 31)
+    scale  0.7: T median 37.387, range 6.322 to 43.535 (n 6)
+    scale    1: T median 33.481, range 19.759 to 53.015 (n 16)
+    scale  1.4: T median 39.374, range 12.593 to 51.557 (n 9)
+  CT08-wq    read: T median 21.195, range -7.187 to 41.573 (n 29)
+    scale  0.5: T median 21.805, range 21.805 to 21.805 (n 1)
+    scale  0.7: T median 21.635, range 3.731 to 27.472 (n 4)
+    scale    1: T median 21.567, range 4.691 to 41.573 (n 16)
+    scale  1.4: T median 17.089, range -7.187 to 35.902 (n 8)
+  N-wl       read: T median -6.429, range -17.523 to 10.639 (n 35)
+    scale  0.7: T median -9.170, range -16.277 to 2.036 (n 3)
+    scale    1: T median -6.429, range -17.523 to 9.565 (n 25)
+    scale  1.4: T median -5.750, range -13.311 to 10.639 (n 7)
+  CT1-wl     read: T median 3.259, range -12.822 to 17.239 (n 29)
+    scale  0.7: T median 13.851, range 13.307 to 14.395 (n 2)
+    scale    1: T median 3.938, range -5.047 to 17.239 (n 15)
+    scale  1.4: T median -2.316, range -12.822 to 15.688 (n 12)
+  CT08-wl    read: T median 2.212, range -9.914 to 9.495 (n 37)
+    scale  0.7: T median 1.897, range -6.945 to 8.101 (n 6)
+    scale    1: T median 2.332, range -9.914 to 9.495 (n 18)
+    scale  1.4: T median 0.865, range -5.370 to 8.245 (n 13)
+
+inputs-unchanged PASS: the 103 inputs (with data/dr4_wb2_decide_b1_all.txt, data/dr4_wb2_decide_b1_all.pkl, data/dr4_wb2_gate_B1.txt) hashed at start and end, identical
+
+INPUTS (SHA-256 at the start of the run)
+  data/dr4_wb2_decide_rates_work_265584df5169e7bf/rates_CT08-ecc2_0_25.pkl 287bdf9dd972ece1646a4b0280aa9ddffb6431caecd6f7247e0f71554043d7e4
+  data/dr4_wb2_decide_rates_work_265584df5169e7bf/rates_CT08-ecc2_25_50.pkl eec99e36f3c6d8d83e3f77bdbefb0006e77f43416e537cc5709985348a401934
+  data/dr4_wb2_decide_rates_work_265584df5169e7bf/rates_CT08-ecc_0_25.pkl eb083e93cc78eef5abff7851380edeafa5db1f19a6ae35909000c48db44a6025
+  data/dr4_wb2_decide_rates_work_265584df5169e7bf/rates_CT08-ecc_25_50.pkl d9ecae85e04975300d996f2d577f83d798e2510e3d1e7d6a9cbce355e6919cd4
+  data/dr4_wb2_decide_rates_work_265584df5169e7bf/rates_CT08-wl_0_25.pkl c6cbf61b2f1e1e18b2ad1f449d89619d95c99d0148c9cae7398dfe547942dbb2
+  data/dr4_wb2_decide_rates_work_265584df5169e7bf/rates_CT08-wl_25_50.pkl c7be34d55785633649dabf6d7817aaa30651f16fa901367167172e47920295d7
+  data/dr4_wb2_decide_rates_work_265584df5169e7bf/rates_CT08-wq_0_25.pkl 356d64f1cdd626c18105ad25483f225e22101dde62ade50716278d51f34936b2
+  data/dr4_wb2_decide_rates_work_265584df5169e7bf/rates_CT08-wq_25_50.pkl 32d82e41cfb00fcc01d06e46ab9e728c465432f49b8ee8545be06b5533eea15c
+  data/dr4_wb2_decide_rates_work_265584df5169e7bf/rates_CT08_0_25.pkl 5a6d00288127d27f9de14fb341c8494223cbd608d73dac1427f9b6bb1753d307
+  data/dr4_wb2_decide_rates_work_265584df5169e7bf/rates_CT08_100_125.pkl 3b652f446a976a5c2d5f42f87ed2bee69b90350e41e4966ab41418c5d61a104e
+  data/dr4_wb2_decide_rates_work_265584df5169e7bf/rates_CT08_125_150.pkl 7a918faaa48b035f12180cf6da500987fc45e32ba49fcca2fccc12e5e383a559
+  data/dr4_wb2_decide_rates_work_265584df5169e7bf/rates_CT08_150_175.pkl 0730653b87a7e8b6853c81ce186136bf74ebf58ba544594e2b421a1280a229c7
+  data/dr4_wb2_decide_rates_work_265584df5169e7bf/rates_CT08_175_200.pkl 794df69e5b26e5849b04f629f9ee469d868b005b51b9b0a65165387da306111e
+  data/dr4_wb2_decide_rates_work_265584df5169e7bf/rates_CT08_25_50.pkl 47c6b793673b468915d46e3067921af307c07697cc332e2c284866048d2abd6b
+  data/dr4_wb2_decide_rates_work_265584df5169e7bf/rates_CT08_50_75.pkl 5f6ac22ca9f83e1c9cc9bac5124d49a506cf0353ed6a833bae3b0befe09e4833
+  data/dr4_wb2_decide_rates_work_265584df5169e7bf/rates_CT08_75_100.pkl 609695c71ae9376a9479c994b14eb080eaf566e4f14b93f11977a569412534ee
+  data/dr4_wb2_decide_rates_work_265584df5169e7bf/rates_CT1-ecc2_0_25.pkl 0aa14fb356c4f93fa4d497a6f5a782c51a2a1a410a6beea4a8085e5db9d33fa4
+  data/dr4_wb2_decide_rates_work_265584df5169e7bf/rates_CT1-ecc2_25_50.pkl 190abf0404f8741c4ec001a68f2b01ff1e519de3c459997ad791c7e4b7723b7d
+  data/dr4_wb2_decide_rates_work_265584df5169e7bf/rates_CT1-ecc_0_25.pkl 31b2cee7035a0a5139d2b3794da55bc70b4bbef9a068605e4b15e851ac781867
+  data/dr4_wb2_decide_rates_work_265584df5169e7bf/rates_CT1-ecc_25_50.pkl 6e9cd35cb1a019a983662531e984068ddb1e8e92292cbb1c83b4ff2a4362eba5
+  data/dr4_wb2_decide_rates_work_265584df5169e7bf/rates_CT1-wl_0_25.pkl ba234856b9bc6f3951b1339dd30fb9a2bbdab9a89454618b0c69bd36d2a723e3
+  data/dr4_wb2_decide_rates_work_265584df5169e7bf/rates_CT1-wl_25_50.pkl d4aee1be1334daf9800b91e7f320a17f0ae2e5f2afa14bc44e35229f6cffc76a
+  data/dr4_wb2_decide_rates_work_265584df5169e7bf/rates_CT1-wq_0_25.pkl ab797391177501d7c6df98c507d08694a11343fc07c747390dca9f5083ba568d
+  data/dr4_wb2_decide_rates_work_265584df5169e7bf/rates_CT1-wq_25_50.pkl 3c8f951f96ab86f965dba4c121bd3062d75bcf6d50f3e30cde6076fdb23af430
+  data/dr4_wb2_decide_rates_work_265584df5169e7bf/rates_CT1_0_25.pkl 53e34fcfd33852fc5e65306b5b9d9c6f77009adc1c169c405816f783a4e47d41
+  data/dr4_wb2_decide_rates_work_265584df5169e7bf/rates_CT1_100_125.pkl ab0b52f63ac369db4c2f76809639dbf5ab12503237e11ee2b77936150c060b51
+  data/dr4_wb2_decide_rates_work_265584df5169e7bf/rates_CT1_125_150.pkl 56a7f8d663892564b6a98f70f2315898f47f27a1d5fa89c9b11791161fa8270f
+  data/dr4_wb2_decide_rates_work_265584df5169e7bf/rates_CT1_150_175.pkl 88c343716a025b2a7dc043d8516dbf25fae0550218ea1757f1d0a39de543703b
+  data/dr4_wb2_decide_rates_work_265584df5169e7bf/rates_CT1_175_200.pkl 81c2f0bd914d86948418c02930cf37e692e3db07cfb0b1d973a309d557ddc0b0
+  data/dr4_wb2_decide_rates_work_265584df5169e7bf/rates_CT1_25_50.pkl 6d18199c01b4ff6dc75a7485d4b68deede9111926a2cc2ad7ab2b58450884eb0
+  data/dr4_wb2_decide_rates_work_265584df5169e7bf/rates_CT1_50_75.pkl 8dac66f3b6973f3bc1aaec253fdd4c3eaebaf1f4882a945c375fcea12c410249
+  data/dr4_wb2_decide_rates_work_265584df5169e7bf/rates_CT1_75_100.pkl 0ce8fbedfe307de6c8125a9c7037e16cb3f8581dee3844a5d5d96e5eb8f421e8
+  data/dr4_wb2_decide_rates_work_265584df5169e7bf/rates_N-ecc2_0_25.pkl ba13a120fd5669afbf84e0c1275b50a3a6f6e2ab2bbe70429d6be1880d73b4b8
+  data/dr4_wb2_decide_rates_work_265584df5169e7bf/rates_N-ecc2_25_50.pkl 2f075bd43a891f6e4a2d4f0a065cddfd877f588438ed77fdccf4d381c7311c67
+  data/dr4_wb2_decide_rates_work_265584df5169e7bf/rates_N-ecc_0_25.pkl 9ed467c1fa7fc37161b9f2cc98a330bb3bc0f4403f271f3f2d6407c67640dc20
+  data/dr4_wb2_decide_rates_work_265584df5169e7bf/rates_N-ecc_25_50.pkl 4b103b18bf19905a336ed0b0cf3752429ee6fafb43a3d6e05971348222df6648
+  data/dr4_wb2_decide_rates_work_265584df5169e7bf/rates_N-wl_0_25.pkl 70a5e39f8803b1e4f69145b80415ec0ea8da051f01ebdebcbc51187f5754f147
+  data/dr4_wb2_decide_rates_work_265584df5169e7bf/rates_N-wl_25_50.pkl 53d7c85c6d6b06ea63b378f0107f3a351627c0d54a5e10c19e170f76e73829b9
+  data/dr4_wb2_decide_rates_work_265584df5169e7bf/rates_N-wq_0_25.pkl 24e8dea58dd5e1055479e0ae7af4c0f084942f8bdf5e967cb2bb21b84242b584
+  data/dr4_wb2_decide_rates_work_265584df5169e7bf/rates_N-wq_25_50.pkl dfddb3f5b675048a4d34b4ce43d02afd58a0baf2470c826514f7af4c52fa7f9e
+  data/dr4_wb2_decide_rates_work_265584df5169e7bf/rates_N_0_25.pkl 482efd1bfa75edf7472346ca6b0e9ced28c5b11a1339572394e8d412303daf8c
+  data/dr4_wb2_decide_rates_work_265584df5169e7bf/rates_N_100_125.pkl d1f12a6b7aca0872a45da9c514a2baa8ef9d2c241ffd265eea650e26516023af
+  data/dr4_wb2_decide_rates_work_265584df5169e7bf/rates_N_125_150.pkl 083137d6d43c1a7f1202fecf8a77fb4696a3ed09554ddcf267aed361a8cc54c6
+  data/dr4_wb2_decide_rates_work_265584df5169e7bf/rates_N_150_175.pkl c6356642fb6a03a86c657d6f295d8a1f9da2065902e5809550b0594c3f9f496b
+  data/dr4_wb2_decide_rates_work_265584df5169e7bf/rates_N_175_200.pkl b87973c043433f9a3a7d0f5a8cfbfb5411a61290b03279ac9f6ee38f57593d14
+  data/dr4_wb2_decide_rates_work_265584df5169e7bf/rates_N_25_50.pkl c200cfc956979e4997d114228413d27dcd49b2167d2f7a7b66a833cac24085e4
+  data/dr4_wb2_decide_rates_work_265584df5169e7bf/rates_N_50_75.pkl b577179a4730924e6be75e8dd6bbb51c8fa0dbfc83582c1fcfbdf99de7c4b169
+  data/dr4_wb2_decide_rates_work_265584df5169e7bf/rates_N_75_100.pkl be690287ef48d3819d2dbcc37fd4729d78ca0309c3768e6c4a1b78e7d5d9e828
+  data/dr4_wb2_decide_rates_CT08-ecc2_0_25.txt f1a2d3ac6f01df95d5eaec7d04c3c86d4ef59299e6476ecc2dbc49bb5b0ce7bd
+  data/dr4_wb2_decide_rates_CT08-ecc2_25_50.txt 744601de8a9c3a78f9fa428ad87391657a8466e2d91e468470867f94e69f158c
+  data/dr4_wb2_decide_rates_CT08-ecc_0_25.txt 3e4e7eb0bf76e000dd8d6f7e17331c02754f165ca253c28875589abc1010a403
+  data/dr4_wb2_decide_rates_CT08-ecc_25_50.txt 89109f358849680644026178efd4dd8cb5d6bfbf9f4fe0b31a5000249979e367
+  data/dr4_wb2_decide_rates_CT08-wl_0_25.txt 10a0cc31b12941db2a1b45ed145740cca0f50aaf35f298b56c3bd849bbf7236a
+  data/dr4_wb2_decide_rates_CT08-wl_25_50.txt c2635e1f9068e89c357047ad2b520cf0314d0829e7b658bbb0c30b43bfc888b5
+  data/dr4_wb2_decide_rates_CT08-wq_0_25.txt d7951c6e2236dce0a85c0f207730b15095f4b2b5d0c4045f8b1c5ea55d245047
+  data/dr4_wb2_decide_rates_CT08-wq_25_50.txt 6993fa3202acd61e06db8f9f8dde12724e723e31d751ca6ba60d96af35dd7132
+  data/dr4_wb2_decide_rates_CT08_0_25.txt 37848191125616b7fab5a779cd7a8a84df052d60d298cd93bdc2fbd82cc8ed77
+  data/dr4_wb2_decide_rates_CT08_100_125.txt 24485fe723ff2a073965615fe81f8f01b25631d7a0ca5b7f4f15b01bae03cb9b
+  data/dr4_wb2_decide_rates_CT08_125_150.txt 458c7153a2e93c9d0c8d9268c1b8cf1cfe2d2f1a39746b640c46366bee43a20b
+  data/dr4_wb2_decide_rates_CT08_150_175.txt 6985e672529a87753c28bf0b39e24726cc2f52a04b12c8d160e831c89ace8c4d
+  data/dr4_wb2_decide_rates_CT08_175_200.txt 0ab86837c65c09936078195ca5375b3cc8c14b8567fd070d52a27372f3afb6ee
+  data/dr4_wb2_decide_rates_CT08_25_50.txt 94ac4dc8434957e22c92985e224a732529244cefcbfe9d8eb6ca71b5cc84924a
+  data/dr4_wb2_decide_rates_CT08_50_75.txt a96279dcf9c205a20147778b28d39eaad450980fcd132b60df605599a8c92552
+  data/dr4_wb2_decide_rates_CT08_75_100.txt 6fb8121322c8a31540f4f785eb9ab94f448ee307eeb32d1cc231093f379eb122
+  data/dr4_wb2_decide_rates_CT1-ecc2_0_25.txt f9ca170784804f31ff36b184f308fe66b3c8e269afd20701b983f1962cca52d5
+  data/dr4_wb2_decide_rates_CT1-ecc2_25_50.txt 641f6281b1413123212d72f9ce84505e6a28266ea73a46c87e5a6e9fb973a602
+  data/dr4_wb2_decide_rates_CT1-ecc_0_25.txt 7d805a55532c3b2f353c4cd9360243e8374941bc9811052603886bccb3864a62
+  data/dr4_wb2_decide_rates_CT1-ecc_25_50.txt 42fae32f9794891ba90602644e227c8d354a818a03fa49af4223e07db0c74281
+  data/dr4_wb2_decide_rates_CT1-wl_0_25.txt e78be954f1be8b5fe11743904954da7bf02f4e6f2e75f1ade89a2d28b61c8a47
+  data/dr4_wb2_decide_rates_CT1-wl_25_50.txt e021c3e2ee9ac8c9874cc6e5d8bf084bab0f963526e27fd701161e56b6f956f4
+  data/dr4_wb2_decide_rates_CT1-wq_0_25.txt 07c5f9c585f07f991fc69f9e493063d700c185a0c476b0fca46392ab2a546cbd
+  data/dr4_wb2_decide_rates_CT1-wq_25_50.txt bbff4806ea6dde04e2c52e7fa876bd37e05acb3753d3ba3e8241aa558f49fb2f
+  data/dr4_wb2_decide_rates_CT1_0_25.txt 80174b9893b50ed3bfc75f289ad52caf78a107425b4ed0fe63b48f15de4c4e56
+  data/dr4_wb2_decide_rates_CT1_100_125.txt 411df253bd17b225940366120d8c0b1435df00c129ea0ad349e1c32a9eb15fb0
+  data/dr4_wb2_decide_rates_CT1_125_150.txt f9ed4945e55d165b976bf9a1b9138431c73b513601c9bfa63517788f7e97ff13
+  data/dr4_wb2_decide_rates_CT1_150_175.txt fc9ca39eeeacbc28e9510a0f50a2a3a170196d753b6291b1b1f1ae190bbe79ce
+  data/dr4_wb2_decide_rates_CT1_175_200.txt 59dd5a7351ea6cb1ee908552782890e3c252d5ec821400b14170cd414ccef5c8
+  data/dr4_wb2_decide_rates_CT1_25_50.txt 44fff2e1331fbdb7581063c2b8b6824e18759691d1fed6cae061e281f4267a8b
+  data/dr4_wb2_decide_rates_CT1_50_75.txt 520d786ea2fc5105e40116d540929e1b79382bf9663a3f98a1bd9078b5c4ba29
+  data/dr4_wb2_decide_rates_CT1_75_100.txt 6d1d30befb53f1df7f2f7845f2259271d7974145108dc4172c73eb99bb2f0746
+  data/dr4_wb2_decide_rates_N-ecc2_0_25.txt b99e15b768fdecb06b3cadd1a656c5f668e07b8601f59f60d082ad4421b2301b
+  data/dr4_wb2_decide_rates_N-ecc2_25_50.txt 792d1b0f0fd649e5b92052f8dfc4c0199298e379b4c73f23181f7190840e599a
+  data/dr4_wb2_decide_rates_N-ecc_0_25.txt 25edafc778d7ce6a3cf2ae21210f5befdb00b7ff92cc9bcc92a6e6ef244e88b6
+  data/dr4_wb2_decide_rates_N-ecc_25_50.txt 1066a56b0b42eb66db61842ab7d04b695df5276fdade38221b1c90b8c2855f0b
+  data/dr4_wb2_decide_rates_N-wl_0_25.txt dbc9866b360a415d8d885f29c7bef793b7e55dc187f2b11a6aeaeff7717137bf
+  data/dr4_wb2_decide_rates_N-wl_25_50.txt 048e0330a7986f89b9cda8e0f98661e2809c01cb24a995bc6dd379c62534e973
+  data/dr4_wb2_decide_rates_N-wq_0_25.txt 8cd1a0be4d9f763d0143d234b44dc6be030cbc9d7ab786061d63df534a959dcc
+  data/dr4_wb2_decide_rates_N-wq_25_50.txt 8ee07499f1c994fced8d571f21c4e766f3a780fe82642735bdfb2937a69ee16e
+  data/dr4_wb2_decide_rates_N_0_25.txt 02bbcf793f8376c0b9fa8ad36b323ab341f4e4bc06e4ae75c60cc5531430eb2c
+  data/dr4_wb2_decide_rates_N_100_125.txt 2cac30931c8f8e7fd37821208e0b07ff1408082b603d86df713b7e1b0b26db32
+  data/dr4_wb2_decide_rates_N_125_150.txt dd566dfc224ab7f8b693610d3f208fb141e3f4fcb5fcd978b0fff298fcb9a14e
+  data/dr4_wb2_decide_rates_N_150_175.txt fb0567b12252591bfebcdf62ef6fb520e4cea74b886e38cfdfa8de8074fd2254
+  data/dr4_wb2_decide_rates_N_175_200.txt 6cf7106201d51c750b75d50677bb4e995c55489665650d0db777f53e1566ede2
+  data/dr4_wb2_decide_rates_N_25_50.txt e20421a586cebc846f01a8dffbb04153a616e4b0c9dfd3492b7f8b3d13163aee
+  data/dr4_wb2_decide_rates_N_50_75.txt 9ce764871e4864945d313bba27e58c7431d6471c294f71063e9bacab8ec10d8c
+  data/dr4_wb2_decide_rates_N_75_100.txt 974f2c3f228e77969e9ce2b4d12ff6476c13ecc07ba57aaec8edb7bf427085e6
+  data/dr4_wb2_decide_rates_combine.txt 4d52868e40802392fc7372b28ef1d9362d04eb0761239a87480a458f44e3078d
+  data/dr4_wb2_decide_rates_combine.pkl 6b7a6e7ddc94fdcd0c3a8812e3c07aa59dd9d465d876704ecd462f152bd99979
+  data/dr4_wb2_decide_b1_all.txt 7eb49c617c0e40834f468e0a925ca98fea50340e04f0ee0cd22d3c71000e7bd1
+  data/dr4_wb2_decide_b1_all.pkl de6704801b7fca869a38ee217aab03b0462cb96e9eaf055c7242e3df906a8b18
+  data/dr4_wb2_gate_B1.txt af44015f558dea091ad50197278ef80f656c5b548d409d8f22586dfab0f051c0
+  calcs/dr4_wb2_decide.py 4965a0bc0b756877f3a563d91e72f0042e92e4eda2b979f2faf4115cb0f02df6
+  calcs/dr4_wb2_cfg.json fea0f58b923821bc21a6932763d80c4d0160ff78211d40d31f7ce2faaf186c0f
+
+checks: 12 of 12 PASS
+run ended 2026-12-21T00:02:46Z (UTC); program SHA-256 d05f529f7354af4e07ac960c1fdc136be2a1fb4e87595f319423d9730d1026cd
