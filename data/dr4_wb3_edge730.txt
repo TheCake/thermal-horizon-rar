@@ -1,0 +1,27 @@
+WB3: the edge rule on the real close pairs at both boost tables (calcs/dr4_wb3_edge730.py)
+machine clock at start 2026-12-21 10:01:55 UTC
+program SHA-256s: dr4_wb3_edge730.py 3e2bcdf0a541f5cacb758be4e71fa636de0a688ab2c6b9151a595f73d1f8934e, dr4_wb3_regress.py 48df382e46705f9e5419981a42f912116ec0cb08e6ceff15f5738a1e7589e4c4, dr4_wb3_decide.py cb45188240a594ff8354c65eb9a6832a18b8349ffa9e4499354eb8e019d83757, dr4_wb3_cfg.json 247b16515e8fe9c8cbb3d5e3e0bb927114274400a46642f146147eae2ccf28be
+table list data/dr4_wb3_tables.sha256 SHA-256 83dccac25bb1bce61ac997785418ab981905933eb0947eeb9441327e4fc8a027
+grid [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0] x [0.0, 0.045, 0.1, 0.2, 0.3, 0.45]; weights [0.2]; hs [674, 730]; truth amplitudes [0.0, 1.0, 0.8]
+CHECK H0 67.4: the edge rule on the real close pairs, grid 7 x 6, both halves (amplitudes 0 and 1 averaged): clauses fired {'A': [], 'B': []} -> PASS (no clause fires)  (33 s)
+  H0 67.4 half A (averaged): companion scale 0.5:0.002, 0.7:0.095, 1:0.288, 1.4:0.347, 2:0.182, 2.8:0.068, 4:0.017; second width 0:0.104, 0.045:0.108, 0.1:0.729, 0.2:0.059, 0.3:0.000, 0.45:0.000; top spread Q1 0.000, Q2 0.000
+  H0 67.4 half A law 0: companion scale 0.5:0.002, 0.7:0.103, 1:0.296, 1.4:0.334, 2:0.171, 2.8:0.074, 4:0.021; second width 0:0.151, 0.045:0.137, 0.1:0.622, 0.2:0.090, 0.3:0.000, 0.45:0.000
+  H0 67.4 half A law 1: companion scale 0.5:0.001, 0.7:0.087, 1:0.281, 1.4:0.360, 2:0.194, 2.8:0.063, 4:0.014; second width 0:0.056, 0.045:0.080, 0.1:0.837, 0.2:0.028, 0.3:0.000, 0.45:0.000
+  H0 67.4 half A law 0.8: companion scale 0.5:0.001, 0.7:0.098, 1:0.291, 1.4:0.302, 2:0.205, 2.8:0.083, 4:0.021; second width 0:0.092, 0.045:0.146, 0.1:0.681, 0.2:0.080, 0.3:0.000, 0.45:0.000
+  H0 67.4 half B (averaged): companion scale 0.5:0.002, 0.7:0.064, 1:0.346, 1.4:0.312, 2:0.178, 2.8:0.070, 4:0.028; second width 0:0.119, 0.045:0.090, 0.1:0.723, 0.2:0.069, 0.3:0.000, 0.45:0.000; top spread Q1 0.000, Q2 0.000
+  H0 67.4 half B law 0: companion scale 0.5:0.003, 0.7:0.078, 1:0.359, 1.4:0.281, 2:0.180, 2.8:0.068, 4:0.031; second width 0:0.112, 0.045:0.098, 0.1:0.693, 0.2:0.097, 0.3:0.000, 0.45:0.000
+  H0 67.4 half B law 1: companion scale 0.5:0.001, 0.7:0.050, 1:0.333, 1.4:0.343, 2:0.176, 2.8:0.072, 4:0.025; second width 0:0.125, 0.045:0.082, 0.1:0.752, 0.2:0.041, 0.3:0.000, 0.45:0.000
+  H0 67.4 half B law 0.8: companion scale 0.5:0.001, 0.7:0.075, 1:0.376, 1.4:0.276, 2:0.181, 2.8:0.067, 4:0.024; second width 0:0.103, 0.045:0.106, 0.1:0.729, 0.2:0.062, 0.3:0.000, 0.45:0.000
+CHECK H0 73: the edge rule on the real close pairs, grid 7 x 6, both halves (amplitudes 0 and 1 averaged): clauses fired {'A': [], 'B': []} -> PASS (no clause fires)  (33 s)
+  H0 73 half A (averaged): companion scale 0.5:0.002, 0.7:0.090, 1:0.281, 1.4:0.349, 2:0.185, 2.8:0.073, 4:0.020; second width 0:0.099, 0.045:0.106, 0.1:0.728, 0.2:0.067, 0.3:0.000, 0.45:0.000; top spread Q1 0.000, Q2 0.000
+  H0 73 half A law 0: companion scale 0.5:0.002, 0.7:0.103, 1:0.296, 1.4:0.334, 2:0.171, 2.8:0.074, 4:0.021; second width 0:0.151, 0.045:0.137, 0.1:0.622, 0.2:0.090, 0.3:0.000, 0.45:0.000
+  H0 73 half A law 1: companion scale 0.5:0.001, 0.7:0.077, 1:0.266, 1.4:0.365, 2:0.200, 2.8:0.073, 4:0.019; second width 0:0.046, 0.045:0.075, 0.1:0.835, 0.2:0.044, 0.3:0.000, 0.45:0.000
+  H0 73 half A law 0.8: companion scale 0.5:0.001, 0.7:0.092, 1:0.244, 1.4:0.357, 2:0.213, 2.8:0.073, 4:0.019; second width 0:0.075, 0.045:0.110, 0.1:0.750, 0.2:0.064, 0.3:0.000, 0.45:0.000
+  H0 73 half B (averaged): companion scale 0.5:0.002, 0.7:0.059, 1:0.335, 1.4:0.311, 2:0.199, 2.8:0.067, 4:0.027; second width 0:0.109, 0.045:0.088, 0.1:0.740, 0.2:0.063, 0.3:0.000, 0.45:0.000; top spread Q1 0.000, Q2 0.000
+  H0 73 half B law 0: companion scale 0.5:0.003, 0.7:0.078, 1:0.359, 1.4:0.281, 2:0.180, 2.8:0.068, 4:0.031; second width 0:0.112, 0.045:0.098, 0.1:0.693, 0.2:0.097, 0.3:0.000, 0.45:0.000
+  H0 73 half B law 1: companion scale 0.5:0.001, 0.7:0.041, 1:0.311, 1.4:0.340, 2:0.218, 2.8:0.067, 4:0.023; second width 0:0.106, 0.045:0.078, 0.1:0.787, 0.2:0.028, 0.3:0.000, 0.45:0.000
+  H0 73 half B law 0.8: companion scale 0.5:0.001, 0.7:0.044, 1:0.335, 1.4:0.339, 2:0.192, 2.8:0.065, 4:0.024; second width 0:0.087, 0.045:0.092, 0.1:0.759, 0.2:0.062, 0.3:0.000, 0.45:0.000
+CHECK loader: the decision program's checks while loading (grid-<tag>, probs-<tag>, data locks): 25 run, failed [] -> PASS
+CHECK identity at H0 67.4: the two lines of the averaged marginals equal those printed in data/dr4_wb3_regress.txt: PASS
+run time 66 s
+VERDICT: PASS (4 of 4 checks)

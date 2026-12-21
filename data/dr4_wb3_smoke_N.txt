@@ -1,0 +1,53 @@
+# WB3 smoke run, truth N, seed base 1600000000, program SHA-256 cb45188240a594ff8354c65eb9a6832a18b8349ffa9e4499354eb8e019d83757, start 2026-12-21 07:25:57 UTC
+truth=N	k=0	half=A	delta=-0.10	scale=1.4	width=0.1	status=read	clauses=-	T=-34.70462107201456	pN=0.905	pL=0.0	word=LIKE NEWTON	side=LIKE NEWTON	letters=LIMIT	sec=127
+truth=N	k=1	half=B	delta=+0.00	scale=2.0	width=0.1	status=read	clauses=-	T=-17.929714300029445	pN=0.345	pL=0.0	word=LIKE NEWTON	side=LIKE NEWTON	letters=-	sec=151
+truth=N	k=2	half=A	delta=+0.10	scale=2.0	width=0.2	status=read	clauses=-	T=-8.261397099355236	pN=0.165	pL=0.01	word=LIKE NEWTON	side=UNDECIDED	letters=-	sec=178
+truth=N	k=3	half=B	delta=-0.10	scale=2.0	width=0.2	status=read	clauses=-	T=-18.080981607665308	pN=0.91	pL=0.0	word=LIKE NEWTON	side=LIKE NEWTON	letters=LIMIT	sec=183
+truth=N	k=4	half=A	delta=+0.00	scale=1.4	width=0.1	status=read	clauses=-	T=-13.657707333826693	pN=0.28	pL=0.0	word=LIKE NEWTON	side=LIKE NEWTON	letters=LIMIT	sec=174
+truth=N	k=5	half=B	delta=+0.10	scale=1.0	width=0.1	status=read	clauses=-	T=-22.04467074321292	pN=0.775	pL=0.0	word=LIKE NEWTON	side=LIKE NEWTON	letters=LIMIT	sec=152
+truth=N	k=6	half=A	delta=-0.10	scale=0.7	width=0.045	status=read	clauses=-	T=-20.186822763615055	pN=0.365	pL=0.0	word=LIKE NEWTON	side=LIKE NEWTON	letters=LIMIT	sec=178
+truth=N	k=7	half=B	delta=+0.00	scale=4.0	width=0.1	status=stop	clauses=kw_stop	T=-	pN=-	pL=-	word=None	side=None	letters=-	sec=9
+truth=N	k=8	half=A	delta=+0.10	scale=2.8	width=0.1	status=stop	clauses=kw_stop	T=-	pN=-	pL=-	word=None	side=None	letters=-	sec=8
+truth=N	k=9	half=B	delta=-0.10	scale=1.0	width=0.0	status=read	clauses=-	T=-33.094774697878165	pN=0.895	pL=0.0	word=LIKE NEWTON	side=LIKE NEWTON	letters=LIMIT	sec=183
+truth=N	k=10	half=A	delta=+0.00	scale=1.4	width=0.1	status=read	clauses=-	T=-25.490216934864293	pN=0.585	pL=0.0	word=LIKE NEWTON	side=LIKE NEWTON	letters=LIMIT	sec=177
+truth=N	k=11	half=B	delta=+0.10	scale=1.4	width=0.1	status=read	clauses=-	T=-25.238847085041925	pN=0.515	pL=0.0	word=LIKE NEWTON	side=LIKE NEWTON	letters=LIMIT	sec=152
+truth=N	k=12	half=A	delta=-0.10	scale=1.0	width=0.1	status=read	clauses=-	T=-20.400338982552057	pN=0.56	pL=0.0	word=LIKE NEWTON	side=LIKE NEWTON	letters=-	sec=177
+truth=N	k=13	half=B	delta=+0.00	scale=1.0	width=0.1	status=read	clauses=-	T=-18.27239442920836	pN=0.08	pL=0.0	word=LIKE NEWTON	side=UNDECIDED	letters=LIMIT	sec=182
+truth=N	k=14	half=A	delta=+0.10	scale=1.0	width=0.1	status=read	clauses=-	T=-4.612118889883277	pN=0.06	pL=0.005	word=LIKE NEWTON	side=LIKE NEITHER	letters=-	sec=175
+truth=N	k=15	half=B	delta=-0.10	scale=2.8	width=0.1	status=stop	clauses=kw_stop	T=-	pN=-	pL=-	word=None	side=None	letters=-	sec=8
+truth=N	k=16	half=A	delta=+0.00	scale=2.0	width=0.1	status=read	clauses=-	T=-26.885114401287865	pN=0.9	pL=0.0	word=LIKE NEWTON	side=LIKE NEWTON	letters=LIMIT	sec=150
+truth=N	k=17	half=B	delta=+0.10	scale=1.0	width=0.1	status=read	clauses=-	T=-23.351577014444047	pN=0.735	pL=0.0	word=LIKE NEWTON	side=LIKE NEWTON	letters=LIMIT	sec=173
+truth=N	k=18	half=A	delta=-0.10	scale=2.0	width=0.0	status=read	clauses=-	T=-24.564351234934293	pN=0.92	pL=0.0	word=LIKE NEWTON	side=LIKE NEWTON	letters=LIMIT	sec=179
+truth=N	k=19	half=B	delta=+0.00	scale=1.0	width=0.1	status=read	clauses=-	T=-18.25278410302417	pN=0.39	pL=0.0	word=LIKE NEWTON	side=LIKE NEWTON	letters=LIMIT	sec=176
+truth=N	k=20	half=A	delta=+0.10	scale=2.0	width=0.2	status=read	clauses=-	T=-9.034663539001485	pN=0.415	pL=0.015	word=UNDECIDED	side=LIKE NEWTON	letters=-	sec=151
+truth=N	k=21	half=B	delta=-0.10	scale=2.0	width=0.1	status=read	clauses=-	T=-17.161576732207322	pN=0.255	pL=0.0	word=LIKE NEWTON	side=LIKE NEWTON	letters=-	sec=169
+truth=N	k=22	half=A	delta=+0.00	scale=1.4	width=0.1	status=read	clauses=-	T=-18.25811151304515	pN=0.645	pL=0.0	word=LIKE NEWTON	side=LIKE NEWTON	letters=LIMIT	sec=182
+truth=N	k=23	half=B	delta=+0.10	scale=1.4	width=0.1	status=read	clauses=-	T=-24.733104752915096	pN=0.425	pL=0.0	word=LIKE NEWTON	side=LIKE NEWTON	letters=LIMIT	sec=180
+truth=N	k=24	half=A	delta=-0.10	scale=1.4	width=0.1	status=read	clauses=-	T=-26.709441993618384	pN=0.78	pL=0.0	word=LIKE NEWTON	side=LIKE NEWTON	letters=LIMIT	sec=158
+truth=N	k=25	half=B	delta=+0.00	scale=1.0	width=0.1	status=stop	clauses=kw_stop	T=-	pN=-	pL=-	word=None	side=None	letters=-	sec=6
+truth=N	k=26	half=A	delta=+0.10	scale=1.0	width=0.1	status=read	clauses=-	T=-17.538928172114538	pN=0.46	pL=0.0	word=LIKE NEWTON	side=LIKE NEWTON	letters=LIMIT	sec=162
+truth=N	k=27	half=B	delta=-0.10	scale=4.0	width=0.045	status=read	clauses=-	T=-15.109416958453949	pN=0.565	pL=0.0	word=LIKE NEWTON	side=LIKE NEWTON	letters=LIMIT	sec=180
+truth=N	k=28	half=A	delta=+0.00	scale=1.4	width=0.0	status=read	clauses=-	T=-25.313542405550834	pN=0.88	pL=0.0	word=LIKE NEWTON	side=LIKE NEWTON	letters=LIMIT	sec=179
+truth=N	k=29	half=B	delta=+0.10	scale=2.8	width=0.2	status=read	clauses=-	T=-15.498612877097912	pN=0.725	pL=0.0	word=LIKE NEWTON	side=LIKE NEWTON	letters=LIMIT	sec=162
+truth=N	k=30	half=A	delta=-0.10	scale=0.7	width=0.045	status=read	clauses=-	T=-9.173504357109778	pN=0.145	pL=0.005	word=LIKE NEWTON	side=UNDECIDED	letters=-	sec=156
+truth=N	k=31	half=B	delta=+0.00	scale=1.0	width=0.1	status=read	clauses=-	T=-26.87289321847493	pN=0.835	pL=0.0	word=LIKE NEWTON	side=LIKE NEWTON	letters=LIMIT	sec=180
+truth=N	k=32	half=A	delta=+0.10	scale=1.0	width=0.1	status=read	clauses=-	T=-19.265660512130125	pN=0.495	pL=0.0	word=LIKE NEWTON	side=LIKE NEWTON	letters=LIMIT	sec=181
+truth=N	k=33	half=B	delta=-0.10	scale=0.7	width=0.0	status=read	clauses=-	T=-97.71934820256138	pN=1.0	pL=0.0	word=LIKE NEWTON	side=LIKE NEITHER	letters=LIMIT	sec=170
+truth=N	k=34	half=A	delta=+0.00	scale=2.0	width=0.2	status=read	clauses=-	T=-15.879049735915032	pN=0.89	pL=0.005	word=LIKE NEWTON	side=LIKE NEWTON	letters=LIMIT	sec=153
+truth=N	k=35	half=B	delta=+0.10	scale=1.0	width=0.1	status=read	clauses=-	T=-9.770937498207786	pN=0.175	pL=0.0	word=LIKE NEWTON	side=UNDECIDED	letters=-	sec=183
+truth=N	k=36	half=A	delta=-0.10	scale=2.0	width=0.2	status=stop	clauses=kw_stop	T=-	pN=-	pL=-	word=None	side=None	letters=-	sec=8
+truth=N	k=37	half=B	delta=+0.00	scale=1.4	width=0.1	status=read	clauses=-	T=-18.319470491667744	pN=0.515	pL=0.0	word=LIKE NEWTON	side=LIKE NEWTON	letters=LIMIT	sec=180
+truth=N	k=38	half=A	delta=+0.10	scale=0.7	width=0.1	status=read	clauses=-	T=-3.2726190155372024	pN=0.03	pL=0.015	word=UNDECIDED	side=UNDECIDED	letters=-	sec=173
+truth=N	k=39	half=B	delta=-0.10	scale=1.4	width=0.1	status=read	clauses=-	T=-20.06756724929437	pN=0.745	pL=0.0	word=LIKE NEWTON	side=LIKE NEWTON	letters=LIMIT	sec=150
+truth=N	k=40	half=A	delta=+0.00	scale=1.0	width=0.1	status=read	clauses=-	T=-10.495691205302137	pN=0.13	pL=0.0	word=LIKE NEWTON	side=LIKE NEWTON	letters=-	sec=181
+truth=N	k=41	half=B	delta=+0.10	scale=1.0	width=0.1	status=read	clauses=-	T=-17.549925127299502	pN=0.165	pL=0.0	word=LIKE NEWTON	side=LIKE NEWTON	letters=LIMIT	sec=183
+truth=N	k=42	half=A	delta=-0.10	scale=2.0	width=0.2	status=read	clauses=-	T=-11.683864480801276	pN=0.615	pL=0.005	word=LIKE NEWTON	side=LIKE NEWTON	letters=LIMIT	sec=177
+truth=N	k=43	half=B	delta=+0.00	scale=1.4	width=0.045	status=read	clauses=-	T=-27.24560003040824	pN=0.84	pL=0.0	word=LIKE NEWTON	side=LIKE NEWTON	letters=LIMIT	sec=150
+truth=N	k=44	half=A	delta=+0.10	scale=1.0	width=0.045	status=read	clauses=-	T=-25.79930208766018	pN=0.765	pL=0.0	word=LIKE NEWTON	side=LIKE NEWTON	letters=LIMIT	sec=180
+truth=N	k=45	half=B	delta=-0.10	scale=2.0	width=0.1	status=read	clauses=-	T=-22.346139854053035	pN=0.985	pL=0.0	word=LIKE NEWTON	side=LIKE NEWTON	letters=LIMIT	sec=184
+truth=N	k=46	half=A	delta=+0.00	scale=1.0	width=0.045	status=read	clauses=-	T=-22.300812144210795	pN=0.69	pL=0.0	word=LIKE NEWTON	side=LIKE NEWTON	letters=LIMIT	sec=176
+truth=N	k=47	half=B	delta=+0.10	scale=1.0	width=0.1	status=read	clauses=-	T=-31.804110878918436	pN=0.805	pL=0.0	word=LIKE NEWTON	side=LIKE NEWTON	letters=LIMIT	sec=152
+truth=N	k=48	half=A	delta=-0.10	scale=1.4	width=0.045	status=read	clauses=-	T=-19.40694999526022	pN=0.78	pL=0.0	word=LIKE NEWTON	side=LIKE NEWTON	letters=LIMIT	sec=175
+truth=N	k=49	half=B	delta=+0.00	scale=1.0	width=0.045	status=read	clauses=-	T=-30.982857154056546	pN=0.41	pL=0.0	word=LIKE NEWTON	side=LIKE NEWTON	letters=LIMIT	sec=182
+truth=N	k=50	half=A	delta=+0.10	scale=1.4	width=0.045	status=read	clauses=-	T=-10.907618598546833	pN=0.53	pL=0.005	word=LIKE NEWTON	side=None	letters=LIMIT	sec=126
+# end 2026-12-21 09:36:18 UTC after 51 skies

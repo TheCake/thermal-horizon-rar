@@ -1,0 +1,42 @@
+WB3 TABLES, H0 73.0: THE BUILT TABLES wb3q730w20rnp<P> CHECKED (not joined)
+program calcs/dr4_wb3_join.py SHA-256 229c554c6c7876ac6302952e4f4a51bb6cc5b6df5fd48e97c78373896b1657bb; run 2026-12-21 10:00:59 UTC
+axis order (lpp): amplitude, stratum, f_c, far-star, noise factor, companion scale (5), spread, second width (7), bin, v, angle; STD and SYN: the first eight
+grid: companion scale [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0]; second width [0.0, 0.045, 0.1, 0.2, 0.3, 0.45] km/s; mark 1e-09
+CHECK meta-wb3q730w20rnp31: against wb1q730w20rnp31: keys differing []; (eta, wr) [(1.05, 0.2)] -> PASS
+CHECK kw-wb3q730w20rnp31: KW stored [np.float64(0.5), np.float64(0.7), np.float64(1.0), np.float64(1.4), np.float64(2.0), np.float64(2.8), np.float64(4.0)] (need [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0]); WS [np.float64(0.0), np.float64(0.045), np.float64(0.1), np.float64(0.2), np.float64(0.3), np.float64(0.45)] -> PASS
+CHECK shape-wb3q730w20rnp31: lpp (3, 4, 12, 2, 12, 7, 4, 6, 4, 20, 6), stored (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6); STD (3, 4, 12, 2, 12, 7, 4, 6) -> PASS
+CHECK subgrid-wb3q730w20rnp31: scale 0.5-1.4 x widths 0-0.2 against wb1q730w20rnp31: largest |difference| 0.00e+00; NaN alike True -> PASS
+CHECK probs-wb3q730w20rnp31: largest |sum - 1| 5.55e-16; bins partly NaN 0 -> PASS
+  data/stage9i_lpp_t3wb3q730w20rnp31_31_BE.npy SHA-256 be0bfca425aaf7ef26c37bbd7dd2068dcaf7c587e9b99ce415d950da63634336; data/stage9i_tables_t3wb3q730w20rnp31_31_BE.npz SHA-256 bce50f1333d237cc2d4c764fc87339847b70000d35ec5e97685f1b9bf43e1c8c
+CHECK meta-wb3q730w20rnp101: against wb1q730w20rnp101: keys differing []; (eta, wr) [(1.05, 0.2)] -> PASS
+CHECK kw-wb3q730w20rnp101: KW stored [np.float64(0.5), np.float64(0.7), np.float64(1.0), np.float64(1.4), np.float64(2.0), np.float64(2.8), np.float64(4.0)] (need [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0]); WS [np.float64(0.0), np.float64(0.045), np.float64(0.1), np.float64(0.2), np.float64(0.3), np.float64(0.45)] -> PASS
+CHECK shape-wb3q730w20rnp101: lpp (3, 4, 12, 2, 12, 7, 4, 6, 4, 20, 6), stored (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6); STD (3, 4, 12, 2, 12, 7, 4, 6) -> PASS
+CHECK subgrid-wb3q730w20rnp101: scale 0.5-1.4 x widths 0-0.2 against wb1q730w20rnp101: largest |difference| 0.00e+00; NaN alike True -> PASS
+CHECK probs-wb3q730w20rnp101: largest |sum - 1| 5.55e-16; bins partly NaN 0 -> PASS
+  data/stage9i_lpp_t3wb3q730w20rnp101_101_BE.npy SHA-256 51d38ab19d21eee6204c79f91efdf8260d24a95ff68a25e1830663a3c6822246; data/stage9i_tables_t3wb3q730w20rnp101_101_BE.npz SHA-256 e3752a03f7332af900957801318da26a96dfe61d4f5b024a7a81517b8acc8f4d
+CHECK meta-wb3q730w20rnp202: against wb1q730w20rnp202: keys differing []; (eta, wr) [(1.05, 0.2)] -> PASS
+CHECK kw-wb3q730w20rnp202: KW stored [np.float64(0.5), np.float64(0.7), np.float64(1.0), np.float64(1.4), np.float64(2.0), np.float64(2.8), np.float64(4.0)] (need [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0]); WS [np.float64(0.0), np.float64(0.045), np.float64(0.1), np.float64(0.2), np.float64(0.3), np.float64(0.45)] -> PASS
+CHECK shape-wb3q730w20rnp202: lpp (3, 4, 12, 2, 12, 7, 4, 6, 4, 20, 6), stored (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6); STD (3, 4, 12, 2, 12, 7, 4, 6) -> PASS
+CHECK subgrid-wb3q730w20rnp202: scale 0.5-1.4 x widths 0-0.2 against wb1q730w20rnp202: largest |difference| 0.00e+00; NaN alike True -> PASS
+CHECK probs-wb3q730w20rnp202: largest |sum - 1| 5.55e-16; bins partly NaN 0 -> PASS
+  data/stage9i_lpp_t3wb3q730w20rnp202_202_BE.npy SHA-256 965b7d165724dccfbf54021399b87cc074b2ee7a92d2ab523d404376fcfbb887; data/stage9i_tables_t3wb3q730w20rnp202_202_BE.npz SHA-256 aa374769b7271426335272f9533d2885f0b5e428803ab554ba0771b8908cf2f2
+CHECK meta-wb3q730w20rnp303: against wb1q730w20rnp303: keys differing []; (eta, wr) [(1.05, 0.2)] -> PASS
+CHECK kw-wb3q730w20rnp303: KW stored [np.float64(0.5), np.float64(0.7), np.float64(1.0), np.float64(1.4), np.float64(2.0), np.float64(2.8), np.float64(4.0)] (need [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0]); WS [np.float64(0.0), np.float64(0.045), np.float64(0.1), np.float64(0.2), np.float64(0.3), np.float64(0.45)] -> PASS
+CHECK shape-wb3q730w20rnp303: lpp (3, 4, 12, 2, 12, 7, 4, 6, 4, 20, 6), stored (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6); STD (3, 4, 12, 2, 12, 7, 4, 6) -> PASS
+CHECK subgrid-wb3q730w20rnp303: scale 0.5-1.4 x widths 0-0.2 against wb1q730w20rnp303: largest |difference| 0.00e+00; NaN alike True -> PASS
+CHECK probs-wb3q730w20rnp303: largest |sum - 1| 5.55e-16; bins partly NaN 0 -> PASS
+  data/stage9i_lpp_t3wb3q730w20rnp303_303_BE.npy SHA-256 576184af9dfb432bab39dee00c1bcf6ea201f95df22c115849c98bc890b0aa06; data/stage9i_tables_t3wb3q730w20rnp303_303_BE.npz SHA-256 3a53b0c845969f421a6b35f0b89c30fc3cb88d91603a216f90ae840f34943e17
+CHECK meta-wb3q730w20rnp404: against wb1q730w20rnp404: keys differing []; (eta, wr) [(1.05, 0.2)] -> PASS
+CHECK kw-wb3q730w20rnp404: KW stored [np.float64(0.5), np.float64(0.7), np.float64(1.0), np.float64(1.4), np.float64(2.0), np.float64(2.8), np.float64(4.0)] (need [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0]); WS [np.float64(0.0), np.float64(0.045), np.float64(0.1), np.float64(0.2), np.float64(0.3), np.float64(0.45)] -> PASS
+CHECK shape-wb3q730w20rnp404: lpp (3, 4, 12, 2, 12, 7, 4, 6, 4, 20, 6), stored (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6); STD (3, 4, 12, 2, 12, 7, 4, 6) -> PASS
+CHECK subgrid-wb3q730w20rnp404: scale 0.5-1.4 x widths 0-0.2 against wb1q730w20rnp404: largest |difference| 0.00e+00; NaN alike True -> PASS
+CHECK probs-wb3q730w20rnp404: largest |sum - 1| 6.66e-16; bins partly NaN 0 -> PASS
+  data/stage9i_lpp_t3wb3q730w20rnp404_404_BE.npy SHA-256 18a58661a15146da7d61da1f1fe7f27336d80a181e4515ff3a84863f848ce185; data/stage9i_tables_t3wb3q730w20rnp404_404_BE.npz SHA-256 6a2e1fbad13c544c77848c53b8a998572ed39d2c24a3641a094625ab159a07be
+CHECK meta-wb3q730w20rnp505: against wb1q730w20rnp505: keys differing []; (eta, wr) [(1.05, 0.2)] -> PASS
+CHECK kw-wb3q730w20rnp505: KW stored [np.float64(0.5), np.float64(0.7), np.float64(1.0), np.float64(1.4), np.float64(2.0), np.float64(2.8), np.float64(4.0)] (need [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0]); WS [np.float64(0.0), np.float64(0.045), np.float64(0.1), np.float64(0.2), np.float64(0.3), np.float64(0.45)] -> PASS
+CHECK shape-wb3q730w20rnp505: lpp (3, 4, 12, 2, 12, 7, 4, 6, 4, 20, 6), stored (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6); STD (3, 4, 12, 2, 12, 7, 4, 6) -> PASS
+CHECK subgrid-wb3q730w20rnp505: scale 0.5-1.4 x widths 0-0.2 against wb1q730w20rnp505: largest |difference| 0.00e+00; NaN alike True -> PASS
+CHECK probs-wb3q730w20rnp505: largest |sum - 1| 5.55e-16; bins partly NaN 0 -> PASS
+  data/stage9i_lpp_t3wb3q730w20rnp505_505_BE.npy SHA-256 5c4e36b062ea4f4080661ff3b8c0c4b61987c451ffba8788c6971fb91318572a; data/stage9i_tables_t3wb3q730w20rnp505_505_BE.npz SHA-256 3f1ca714998044711bba693ba3a42f789e9ddc0134da1fc16da244b0e50a7ce4
+checks: 30 of 30 PASS; run time 25 s
+VERDICT: PASS

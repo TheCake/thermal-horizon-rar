@@ -1,0 +1,15 @@
+{
+  "_about": "WB3 configuration, read by calcs/dr4_wb3_decide.py at start; its SHA-256 is printed in every output. As WB2's configuration (calcs/dr4_wb2_cfg.json) with one eccentricity weight, 0.20. A value NOT FIXED refuses every step but `setting`. Strata are numbered from 0 (Q1 = 0).",
+  "clean": [
+    0,
+    1
+  ],
+  "weights": [
+    0.2
+  ],
+  "box": [
+    0.0,
+    0.35
+  ],
+  "t4_clause": false
+}

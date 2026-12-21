@@ -1,0 +1,30 @@
+CHECK rates-skies-present: the copy holds skies [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24] of N; needed 0-24 -> PASS
+  sky 0: WB2 status read word LIKE NEWTON T [-24.60484107962111] | copy status read word LIKE NEWTON T [-24.60484107962111]
+  sky 1: WB2 status read word LIKE NEWTON T [-24.331974520770018] | copy status read word LIKE NEWTON T [-24.331974520770018]
+  sky 2: WB2 status read word LIKE NEWTON T [-27.952518803664134] | copy status read word LIKE NEWTON T [-27.952518803664134]
+  sky 3: WB2 status read word LIKE NEWTON T [-19.02932974907162] | copy status read word LIKE NEWTON T [-19.02932974907162]
+  sky 4: WB2 status read word LIKE NEWTON T [-18.424194460429135] | copy status read word LIKE NEWTON T [-18.424194460429135]
+  sky 5: WB2 status read word LIKE NEWTON T [-15.010698551224777] | copy status read word LIKE NEWTON T [-15.010698551224777]
+  sky 6: WB2 status stop word None T None | copy status stop word None T None
+  sky 7: WB2 status read word LIKE NEWTON T [-28.68431445454189] | copy status read word LIKE NEWTON T [-28.68431445454189]
+  sky 8: WB2 status read word LIKE NEWTON T [-23.042038250510814] | copy status read word LIKE NEWTON T [-23.042038250510814]
+  sky 9: WB2 status stop word None T None | copy status stop word None T None
+  sky 10: WB2 status read word LIKE NEWTON T [-19.5418778876774] | copy status read word LIKE NEWTON T [-19.5418778876774]
+  sky 11: WB2 status read word LIKE NEWTON T [-17.685655333989416] | copy status read word LIKE NEWTON T [-17.685655333989416]
+  sky 12: WB2 status read word UNDECIDED T [-9.903929558509844] | copy status read word UNDECIDED T [-9.903929558509844]
+  sky 13: WB2 status read word LIKE NEWTON T [-21.915654870826984] | copy status read word LIKE NEWTON T [-21.915654870826984]
+  sky 14: WB2 status stop word None T None | copy status stop word None T None
+  sky 15: WB2 status read word LIKE NEWTON T [-42.641436018413515] | copy status read word LIKE NEWTON T [-42.641436018413515]
+  sky 16: WB2 status stop word None T None | copy status stop word None T None
+  sky 17: WB2 status read word LIKE NEWTON T [-12.559841971495189] | copy status read word LIKE NEWTON T [-12.559841971495189]
+  sky 18: WB2 status stop word None T None | copy status stop word None T None
+  sky 19: WB2 status stop word None T None | copy status stop word None T None
+  sky 20: WB2 status read word LIKE NEWTON T [-15.390942580881529] | copy status read word LIKE NEWTON T [-15.390942580881529]
+  sky 21: WB2 status read word LIKE NEWTON T [-26.94828634960868] | copy status read word LIKE NEWTON T [-26.94828634960868]
+  sky 22: WB2 status stop word None T None | copy status stop word None T None
+  sky 23: WB2 status read word LIKE NEWTON T [-13.380592871253612] | copy status read word LIKE NEWTON T [-13.380592871253612]
+  sky 24: WB2 status read word LIKE NEWTON T [-10.723626026068814] | copy status read word LIKE NEWTON T [-10.723626026068814]
+CHECK rates-results: 25 skies: stored result (truth, status, clauses, T, word, side word, letters, goodness of fit) equal in 25 -> PASS
+CHECK rates-record-lines: 82 lines of WB2's record name a sky of the range; equal in the copy's records for 25 of 25 skies -> PASS
+checks: 3 of 3 PASS
+IDENTITY rates_N_0_25: PASS

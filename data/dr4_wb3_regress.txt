@@ -1,0 +1,64 @@
+WB3 NEW-MODE REGRESSION (all): the decision program calcs/dr4_wb3_decide.py, H0 67.4
+program SHA-256s: dr4_wb3_regress.py 48df382e46705f9e5419981a42f912116ec0cb08e6ceff15f5738a1e7589e4c4, dr4_wb3_decide.py cb45188240a594ff8354c65eb9a6832a18b8349ffa9e4499354eb8e019d83757, dr4_wb2_decide.py 4965a0bc0b756877f3a563d91e72f0042e92e4eda2b979f2faf4115cb0f02df6
+CHECK edge-weight-clause: hand-made posteriors (all mass on one end of the weight axis): with two and three weight nodes the copy's edge_clauses_detail and stop_set equal WB2's (True) and fire the weight clause (True); with one node WB2's fires it (True), the copy's does not (True), every other clause unchanged (True) -> PASS
+    (1, 'high', 'detail'): WB2 [('w_stop', 'high', 0.2, 1.0), ('fc_high', 'high', 0.35, 0.2)] | WB3 [('fc_high', 'high', 0.35, 0.2)]
+    (1, 'high', 'stop'): WB2 ["('w', None, 'high')", "('w', None, 'low')"] | WB3 []
+    (1, 'low', 'detail'): WB2 [('w_stop', 'high', 0.2, 1.0), ('fc_high', 'high', 0.35, 0.2)] | WB3 [('fc_high', 'high', 0.35, 0.2)]
+    (1, 'low', 'stop'): WB2 ["('w', None, 'high')", "('w', None, 'low')"] | WB3 []
+    (2, 'high', 'detail'): WB2 [('w_stop', 'high', 0.2, 1.0), ('fc_high', 'high', 0.35, 0.2)] | WB3 [('w_stop', 'high', 0.2, 1.0), ('fc_high', 'high', 0.35, 0.2)]
+    (2, 'high', 'stop'): WB2 ["('w', None, 'high')"] | WB3 ["('w', None, 'high')"]
+    (2, 'low', 'detail'): WB2 [('w_stop', 'low', 0.15, 1.0), ('fc_high', 'high', 0.35, 0.2)] | WB3 [('w_stop', 'low', 0.15, 1.0), ('fc_high', 'high', 0.35, 0.2)]
+    (2, 'low', 'stop'): WB2 ["('w', None, 'low')"] | WB3 ["('w', None, 'low')"]
+    (3, 'high', 'detail'): WB2 [('w_stop', 'high', 0.2, 1.0), ('fc_high', 'high', 0.35, 0.2)] | WB3 [('w_stop', 'high', 0.2, 1.0), ('fc_high', 'high', 0.35, 0.2)]
+    (3, 'high', 'stop'): WB2 ["('w', None, 'high')"] | WB3 ["('w', None, 'high')"]
+    (3, 'low', 'detail'): WB2 [('w_stop', 'low', 0.1, 1.0), ('fc_high', 'high', 0.35, 0.2)] | WB3 [('w_stop', 'low', 0.1, 1.0), ('fc_high', 'high', 0.35, 0.2)]
+    (3, 'low', 'stop'): WB2 ["('w', None, 'low')"] | WB3 ["('w', None, 'low')"]
+CHECK ref-loader: this program's arithmetic equals WB2's load_run_x bit for bit on wb1q674w20rnp31 -> PASS
+CHECK look-fit-long: the companion-scale marginal on nine nodes per half and law (WB2's module, stored sources) against data/dr4_wb2_look_fit_long.txt: 6 of 6 found, largest |difference| 0.0005 (print precision, mark 0.0005) -> PASS; clauses on nine nodes {'A': ['w_stop'], 'B': ['w_stop']}
+CHECK ref-checks: WB2's module's own checks in the ref process: 3 run, failed [] -> PASS
+the copy's loader on the merged tables (H0 67.4, six populations): 64 s; grid [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0] x [0.0, 0.045, 0.1, 0.2, 0.3, 0.45]; weights [0.2]; hs [674, 730]
+CHECK (i) tables: the merged tables through the copy's loader and averaging, widths 0-0.2, against the stored sources joined by WB2's arithmetic: largest |difference| 0.00e+00 (mark 1e-09); skipped bins and non-finite cells alike True -> PASS
+  WB2's module on the one-node weight axis fires the weight clause (removed from the comparison, the one intended difference): {'A': [('w_stop', 0.2, 1.0)], 'B': [('w_stop', 0.2, 1.0)]}
+CHECK (ii) posteriors on the sub-grid 7 x 4 (weight 0.20, H0 67.4, both halves, truth amplitudes [0.0, 1.0, 0.8]): the copy's close_posterior, amp_posteriors and edge clauses against WB2's module on the stored sources: largest |difference| 0.00e+00 (mark 1e-09); structural defects []; grids passed equal True -> PASS
+CHECK (iii) the edge rule on the real close pairs, H0 67.4, grid 7 x 6, both halves (amplitudes 0 and 1 averaged): clauses fired {'A': [], 'B': []} -> PASS (no clause fires)
+  half A (averaged): companion scale 0.5:0.002, 0.7:0.095, 1:0.288, 1.4:0.347, 2:0.182, 2.8:0.068, 4:0.017; second width 0:0.104, 0.045:0.108, 0.1:0.729, 0.2:0.059, 0.3:0.000, 0.45:0.000; top spread Q1 0.000, Q2 0.000
+  half A law 0: companion scale 0.5:0.002, 0.7:0.103, 1:0.296, 1.4:0.334, 2:0.171, 2.8:0.074, 4:0.021; second width 0:0.151, 0.045:0.137, 0.1:0.622, 0.2:0.090, 0.3:0.000, 0.45:0.000
+  half A law 1: companion scale 0.5:0.001, 0.7:0.087, 1:0.281, 1.4:0.360, 2:0.194, 2.8:0.063, 4:0.014; second width 0:0.056, 0.045:0.080, 0.1:0.837, 0.2:0.028, 0.3:0.000, 0.45:0.000
+  half A law 0.8: companion scale 0.5:0.001, 0.7:0.098, 1:0.291, 1.4:0.302, 2:0.205, 2.8:0.083, 4:0.021; second width 0:0.092, 0.045:0.146, 0.1:0.681, 0.2:0.080, 0.3:0.000, 0.45:0.000
+  half B (averaged): companion scale 0.5:0.002, 0.7:0.064, 1:0.346, 1.4:0.312, 2:0.178, 2.8:0.070, 4:0.028; second width 0:0.119, 0.045:0.090, 0.1:0.723, 0.2:0.069, 0.3:0.000, 0.45:0.000; top spread Q1 0.000, Q2 0.000
+  half B law 0: companion scale 0.5:0.003, 0.7:0.078, 1:0.359, 1.4:0.281, 2:0.180, 2.8:0.068, 4:0.031; second width 0:0.112, 0.045:0.098, 0.1:0.693, 0.2:0.097, 0.3:0.000, 0.45:0.000
+  half B law 1: companion scale 0.5:0.001, 0.7:0.050, 1:0.333, 1.4:0.343, 2:0.176, 2.8:0.072, 4:0.025; second width 0:0.125, 0.045:0.082, 0.1:0.752, 0.2:0.041, 0.3:0.000, 0.45:0.000
+  half B law 0.8: companion scale 0.5:0.001, 0.7:0.075, 1:0.376, 1.4:0.276, 2:0.181, 2.8:0.067, 4:0.024; second width 0:0.103, 0.045:0.106, 0.1:0.729, 0.2:0.062, 0.3:0.000, 0.45:0.000
+data/dr4_wb2_look_width.txt exists: its lines on the scale / width marginals, listed for the reader (not parsed):
+      companion scale: 0.5:0.002, 0.7:0.103, 1:0.296, 1.4:0.334, 2:0.171, 2.8:0.074, 4:0.021; ends 0.5 0.002 / 4 0.021
+      second width (km/s): 0:0.151, 0.045:0.137, 0.1:0.622, 0.2:0.090, 0.3:0.000, 0.45:0.000; ends 0 0.151 / 0.45 0.000
+      joint best node: f_c 0.05, far-star 0.05, companion scale 1.4, second width 0.1 km/s; Q1 factor 6 spread 0.1, Q2 factor 11.8 spread 0.1, Q3 factor 16.5 spread 0.2, Q4 factor 16.5 spread 0.3
+      companion scale: 0.5:0.001, 0.7:0.087, 1:0.281, 1.4:0.360, 2:0.194, 2.8:0.063, 4:0.014; ends 0.5 0.001 / 4 0.014
+      second width (km/s): 0:0.056, 0.045:0.080, 0.1:0.837, 0.2:0.028, 0.3:0.000, 0.45:0.000; ends 0 0.056 / 0.45 0.000
+      joint best node: f_c 0.05, far-star 0.05, companion scale 1.4, second width 0.1 km/s; Q1 factor 4.2 spread 0.1, Q2 factor 11.8 spread 0.1, Q3 factor 16.5 spread 0.2, Q4 factor 16.5 spread 0.3
+      companion scale: 0.5:0.001, 0.7:0.098, 1:0.291, 1.4:0.302, 2:0.205, 2.8:0.083, 4:0.021; ends 0.5 0.001 / 4 0.021
+      second width (km/s): 0:0.092, 0.045:0.146, 0.1:0.681, 0.2:0.080, 0.3:0.000, 0.45:0.000; ends 0 0.092 / 0.45 0.000
+      joint best node: f_c 0.05, far-star 0.05, companion scale 1.4, second width 0.1 km/s; Q1 factor 4.2 spread 0.1, Q2 factor 11.8 spread 0.1, Q3 factor 16.5 spread 0.2, Q4 factor 16.5 spread 0.3
+      companion scale: 0.5:0.002, 0.7:0.095, 1:0.288, 1.4:0.347, 2:0.182, 2.8:0.068, 4:0.017; ends 0.5 0.002 / 4 0.017
+      second width (km/s): 0:0.104, 0.045:0.108, 0.1:0.729, 0.2:0.059, 0.3:0.000, 0.45:0.000; ends 0 0.104 / 0.45 0.000
+      companion scale: 0.5:0.003, 0.7:0.078, 1:0.359, 1.4:0.281, 2:0.180, 2.8:0.068, 4:0.031; ends 0.5 0.003 / 4 0.031
+      second width (km/s): 0:0.112, 0.045:0.098, 0.1:0.693, 0.2:0.097, 0.3:0.000, 0.45:0.000; ends 0 0.112 / 0.45 0.000
+      joint best node: f_c 0.05, far-star 0.05, companion scale 1.4, second width 0.1 km/s; Q1 factor 6 spread 0.1, Q2 factor 11.8 spread 0.1, Q3 factor 16.5 spread 0.2, Q4 factor 16.5 spread 0.3
+      companion scale: 0.5:0.001, 0.7:0.050, 1:0.333, 1.4:0.343, 2:0.176, 2.8:0.072, 4:0.025; ends 0.5 0.001 / 4 0.025
+      second width (km/s): 0:0.125, 0.045:0.082, 0.1:0.752, 0.2:0.041, 0.3:0.000, 0.45:0.000; ends 0 0.125 / 0.45 0.000
+      joint best node: f_c 0.05, far-star 0.05, companion scale 1.4, second width 0.1 km/s; Q1 factor 6 spread 0.1, Q2 factor 11.8 spread 0.1, Q3 factor 16.5 spread 0.2, Q4 factor 16.5 spread 0.3
+      companion scale: 0.5:0.001, 0.7:0.075, 1:0.376, 1.4:0.276, 2:0.181, 2.8:0.067, 4:0.024; ends 0.5 0.001 / 4 0.024
+      second width (km/s): 0:0.103, 0.045:0.106, 0.1:0.729, 0.2:0.062, 0.3:0.000, 0.45:0.000; ends 0 0.103 / 0.45 0.000
+      joint best node: f_c 0.05, far-star 0.05, companion scale 1.4, second width 0.1 km/s; Q1 factor 8.4 spread 0, Q2 factor 11.8 spread 0.1, Q3 factor 16.5 spread 0.2, Q4 factor 16.5 spread 0.3
+      companion scale: 0.5:0.002, 0.7:0.064, 1:0.346, 1.4:0.312, 2:0.178, 2.8:0.070, 4:0.028; ends 0.5 0.002 / 4 0.028
+      second width (km/s): 0:0.119, 0.045:0.090, 0.1:0.723, 0.2:0.069, 0.3:0.000, 0.45:0.000; ends 0 0.119 / 0.45 0.000
+      half A: second width 0.104/0.108/0.729/0.059/0.000/0.000; companion scale 0.002/0.095/0.288/0.347/0.182/0.068/0.017; Q1 spread 0.368/0.632/0.000/0.000; Q2 spread 0.361/0.639/0.000/0.000; f_c 0.000/0.269/0.001/0.000/0.7
+        joint best node at law 0 / law 1: scale 1.4 / 1.4, second width 0.1 / 0.1, Q1 spread 0.1 / 0.1, Q2 spread 0.1 / 0.1
+      half B: second width 0.119/0.090/0.723/0.069/0.000/0.000; companion scale 0.002/0.064/0.346/0.312/0.178/0.070/0.028; Q1 spread 0.474/0.526/0.000/0.000; Q2 spread 0.401/0.599/0.000/0.000; f_c 0.000/0.283/0.001/0.000/0.6
+        joint best node at law 0 / law 1: scale 1.4 / 1.4, second width 0.1 / 0.1, Q1 spread 0.1 / 0.1, Q2 spread 0.1 / 0.1
+    stops by the truth node of the second width (stopped / skies with that node), per trigger:
+    stops by the truth node of the companion scale (stopped / skies with that node), per trigger:
+    one line per mock sky (seven-by-six grid): truth, k, half, truth scale, truth second width, then status [stop clauses] under R0, R1, R2, R3
+CHECK loader: the copy's checks while loading (grid-<tag>, probs-<tag>, data locks): 13 run, failed [] -> PASS
+run time 221 s
+REGRESSION: PASS (8 of 8 checks)

@@ -1,0 +1,84 @@
+WB3 TABLES, H0 67.4: MERGED FROM THREE STORED SETS (wb1q, wb2xq, wb2yq) UNDER wb3q674w20rnp<P>
+program calcs/dr4_wb3_join.py SHA-256 229c554c6c7876ac6302952e4f4a51bb6cc5b6df5fd48e97c78373896b1657bb; run 2026-12-21 05:40:41 UTC
+axis order (lpp): amplitude, stratum, f_c, far-star, noise factor, companion scale (5), spread, second width (7), bin, v, angle; STD and SYN: the first eight
+grid: companion scale [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0]; second width [0.0, 0.045, 0.1, 0.2, 0.3, 0.45] km/s; mark 1e-09
+  wb2y builder, population 31: complete (last line ['saved: data/stage9i_finealpha_t3wb2yq674w20rnp31.txt'])
+  wb2y builder, population 101: complete (last line ['saved: data/stage9i_finealpha_t3wb2yq674w20rnp101.txt'])
+  wb2y builder, population 202: complete (last line ['saved: data/stage9i_finealpha_t3wb2yq674w20rnp202.txt'])
+  wb2y builder, population 303: complete (last line ['saved: data/stage9i_finealpha_t3wb2yq674w20rnp303.txt'])
+  wb2y builder, population 404: complete (last line ['saved: data/stage9i_finealpha_t3wb2yq674w20rnp404.txt'])
+  wb2y builder, population 505: complete (last line ['saved: data/stage9i_finealpha_t3wb2yq674w20rnp505.txt'])
+CHECK meta-wb3q674w20rnp31: wb1q674w20rnp31, wb2xq674w20rnp31, wb2yq674w20rnp31: amplitude nodes, priors, pair counts, noise factors, spreads, eta / wr equal (keys differing []; (eta, wr) [(1.05, 0.2)]) -> PASS
+CHECK shapes-wb3q674w20rnp31: (scale, width) nodes of the three sources (6, 4, 4, 4, 7, 3) (need (6, 4, 4, 4, 7, 3)); lpp (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6) / (3, 4, 12, 2, 12, 4, 4, 4, 4, 20, 6) / (3, 4, 12, 2, 12, 7, 4, 3, 4, 20, 6) -> PASS
+CHECK STD-overlap-wb3q674w20rnp31: STD: second set at scale 1.4 against the first 0.00e+00, third set at width 0.2 against the merged 0.00e+00; NaN alike True -> PASS
+CHECK SYN-overlap-wb3q674w20rnp31: SYN: second set at scale 1.4 against the first 0.00e+00, third set at width 0.2 against the merged 0.00e+00; NaN alike True -> PASS
+CHECK slice-first-wb3q674w20rnp31: scale 0.5-1.4 x widths 0-0.2 against wb1q674w20rnp31: largest |difference| 0.00e+00; NaN alike True -> PASS
+CHECK slice-second-wb3q674w20rnp31: scale 2.0-4.0 x widths 0-0.2 against wb2xq674w20rnp31: largest |difference| 0.00e+00; NaN alike True -> PASS
+CHECK slice-third-wb3q674w20rnp31: all scales x widths 0.3, 0.45 against wb2yq674w20rnp31: largest |difference| 0.00e+00; NaN alike True -> PASS
+CHECK overlap-1.4-wb3q674w20rnp31: wb2xq674w20rnp31 at scale 1.4 against wb1q674w20rnp31 at 1.4 (every width): 0.00e+00; NaN alike True -> PASS
+CHECK overlap-0.2-wb3q674w20rnp31: wb2yq674w20rnp31 at width 0.2 against the merged slice at 0.2 (seven scale nodes): 0.00e+00; NaN alike True -> PASS
+CHECK probs-wb3q674w20rnp31: exp(lpp) sums to 1 over (v, angle): largest |sum - 1| 5.55e-16; bins partly NaN 0; bins all NaN 0 -> PASS
+CHECK written-wb3q674w20rnp31: data/stage9i_tables_t3wb3q674w20rnp31_31_BE.npz: KW [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0], WS [0.0, 0.045, 0.1, 0.2, 0.3, 0.45] stored; STD (scale, width) nodes (7, 6); lpp shape (3, 4, 12, 2, 12, 7, 4, 6, 4, 20, 6) -> PASS
+  data/stage9i_lpp_t3wb3q674w20rnp31_31_BE.npy SHA-256 0874d19870b289f5ed84817cb68d73bc9060990cd550cf6faae4bc03cd5c4ac4; data/stage9i_tables_t3wb3q674w20rnp31_31_BE.npz SHA-256 8216df186ff14e3fba4843e350335dd9b1f120ded6960c643b45eef3dcb98e85
+CHECK meta-wb3q674w20rnp101: wb1q674w20rnp101, wb2xq674w20rnp101, wb2yq674w20rnp101: amplitude nodes, priors, pair counts, noise factors, spreads, eta / wr equal (keys differing []; (eta, wr) [(1.05, 0.2)]) -> PASS
+CHECK shapes-wb3q674w20rnp101: (scale, width) nodes of the three sources (6, 4, 4, 4, 7, 3) (need (6, 4, 4, 4, 7, 3)); lpp (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6) / (3, 4, 12, 2, 12, 4, 4, 4, 4, 20, 6) / (3, 4, 12, 2, 12, 7, 4, 3, 4, 20, 6) -> PASS
+CHECK STD-overlap-wb3q674w20rnp101: STD: second set at scale 1.4 against the first 0.00e+00, third set at width 0.2 against the merged 0.00e+00; NaN alike True -> PASS
+CHECK SYN-overlap-wb3q674w20rnp101: SYN: second set at scale 1.4 against the first 0.00e+00, third set at width 0.2 against the merged 0.00e+00; NaN alike True -> PASS
+CHECK slice-first-wb3q674w20rnp101: scale 0.5-1.4 x widths 0-0.2 against wb1q674w20rnp101: largest |difference| 0.00e+00; NaN alike True -> PASS
+CHECK slice-second-wb3q674w20rnp101: scale 2.0-4.0 x widths 0-0.2 against wb2xq674w20rnp101: largest |difference| 0.00e+00; NaN alike True -> PASS
+CHECK slice-third-wb3q674w20rnp101: all scales x widths 0.3, 0.45 against wb2yq674w20rnp101: largest |difference| 0.00e+00; NaN alike True -> PASS
+CHECK overlap-1.4-wb3q674w20rnp101: wb2xq674w20rnp101 at scale 1.4 against wb1q674w20rnp101 at 1.4 (every width): 0.00e+00; NaN alike True -> PASS
+CHECK overlap-0.2-wb3q674w20rnp101: wb2yq674w20rnp101 at width 0.2 against the merged slice at 0.2 (seven scale nodes): 0.00e+00; NaN alike True -> PASS
+CHECK probs-wb3q674w20rnp101: exp(lpp) sums to 1 over (v, angle): largest |sum - 1| 5.55e-16; bins partly NaN 0; bins all NaN 0 -> PASS
+CHECK written-wb3q674w20rnp101: data/stage9i_tables_t3wb3q674w20rnp101_101_BE.npz: KW [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0], WS [0.0, 0.045, 0.1, 0.2, 0.3, 0.45] stored; STD (scale, width) nodes (7, 6); lpp shape (3, 4, 12, 2, 12, 7, 4, 6, 4, 20, 6) -> PASS
+  data/stage9i_lpp_t3wb3q674w20rnp101_101_BE.npy SHA-256 f0c8b6dbcbbd0203bc3e37f0c0f80d6d8550c17f02a3e7d63dab89ca7ccce70f; data/stage9i_tables_t3wb3q674w20rnp101_101_BE.npz SHA-256 07a284dd30ada77ce98ce9e4272f03fe388586326df69efca0c7259156173034
+CHECK meta-wb3q674w20rnp202: wb1q674w20rnp202, wb2xq674w20rnp202, wb2yq674w20rnp202: amplitude nodes, priors, pair counts, noise factors, spreads, eta / wr equal (keys differing []; (eta, wr) [(1.05, 0.2)]) -> PASS
+CHECK shapes-wb3q674w20rnp202: (scale, width) nodes of the three sources (6, 4, 4, 4, 7, 3) (need (6, 4, 4, 4, 7, 3)); lpp (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6) / (3, 4, 12, 2, 12, 4, 4, 4, 4, 20, 6) / (3, 4, 12, 2, 12, 7, 4, 3, 4, 20, 6) -> PASS
+CHECK STD-overlap-wb3q674w20rnp202: STD: second set at scale 1.4 against the first 0.00e+00, third set at width 0.2 against the merged 0.00e+00; NaN alike True -> PASS
+CHECK SYN-overlap-wb3q674w20rnp202: SYN: second set at scale 1.4 against the first 0.00e+00, third set at width 0.2 against the merged 0.00e+00; NaN alike True -> PASS
+CHECK slice-first-wb3q674w20rnp202: scale 0.5-1.4 x widths 0-0.2 against wb1q674w20rnp202: largest |difference| 0.00e+00; NaN alike True -> PASS
+CHECK slice-second-wb3q674w20rnp202: scale 2.0-4.0 x widths 0-0.2 against wb2xq674w20rnp202: largest |difference| 0.00e+00; NaN alike True -> PASS
+CHECK slice-third-wb3q674w20rnp202: all scales x widths 0.3, 0.45 against wb2yq674w20rnp202: largest |difference| 0.00e+00; NaN alike True -> PASS
+CHECK overlap-1.4-wb3q674w20rnp202: wb2xq674w20rnp202 at scale 1.4 against wb1q674w20rnp202 at 1.4 (every width): 0.00e+00; NaN alike True -> PASS
+CHECK overlap-0.2-wb3q674w20rnp202: wb2yq674w20rnp202 at width 0.2 against the merged slice at 0.2 (seven scale nodes): 0.00e+00; NaN alike True -> PASS
+CHECK probs-wb3q674w20rnp202: exp(lpp) sums to 1 over (v, angle): largest |sum - 1| 5.55e-16; bins partly NaN 0; bins all NaN 0 -> PASS
+CHECK written-wb3q674w20rnp202: data/stage9i_tables_t3wb3q674w20rnp202_202_BE.npz: KW [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0], WS [0.0, 0.045, 0.1, 0.2, 0.3, 0.45] stored; STD (scale, width) nodes (7, 6); lpp shape (3, 4, 12, 2, 12, 7, 4, 6, 4, 20, 6) -> PASS
+  data/stage9i_lpp_t3wb3q674w20rnp202_202_BE.npy SHA-256 b8118082c3fc133c26ceaf2b7f45ae18c0290b10c613018c8d73bdf27dbcd31d; data/stage9i_tables_t3wb3q674w20rnp202_202_BE.npz SHA-256 ddabaacf119e97864009f683a5fad2b32948c034650985c13f9f5907b6b26336
+CHECK meta-wb3q674w20rnp303: wb1q674w20rnp303, wb2xq674w20rnp303, wb2yq674w20rnp303: amplitude nodes, priors, pair counts, noise factors, spreads, eta / wr equal (keys differing []; (eta, wr) [(1.05, 0.2)]) -> PASS
+CHECK shapes-wb3q674w20rnp303: (scale, width) nodes of the three sources (6, 4, 4, 4, 7, 3) (need (6, 4, 4, 4, 7, 3)); lpp (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6) / (3, 4, 12, 2, 12, 4, 4, 4, 4, 20, 6) / (3, 4, 12, 2, 12, 7, 4, 3, 4, 20, 6) -> PASS
+CHECK STD-overlap-wb3q674w20rnp303: STD: second set at scale 1.4 against the first 0.00e+00, third set at width 0.2 against the merged 0.00e+00; NaN alike True -> PASS
+CHECK SYN-overlap-wb3q674w20rnp303: SYN: second set at scale 1.4 against the first 0.00e+00, third set at width 0.2 against the merged 0.00e+00; NaN alike True -> PASS
+CHECK slice-first-wb3q674w20rnp303: scale 0.5-1.4 x widths 0-0.2 against wb1q674w20rnp303: largest |difference| 0.00e+00; NaN alike True -> PASS
+CHECK slice-second-wb3q674w20rnp303: scale 2.0-4.0 x widths 0-0.2 against wb2xq674w20rnp303: largest |difference| 0.00e+00; NaN alike True -> PASS
+CHECK slice-third-wb3q674w20rnp303: all scales x widths 0.3, 0.45 against wb2yq674w20rnp303: largest |difference| 0.00e+00; NaN alike True -> PASS
+CHECK overlap-1.4-wb3q674w20rnp303: wb2xq674w20rnp303 at scale 1.4 against wb1q674w20rnp303 at 1.4 (every width): 0.00e+00; NaN alike True -> PASS
+CHECK overlap-0.2-wb3q674w20rnp303: wb2yq674w20rnp303 at width 0.2 against the merged slice at 0.2 (seven scale nodes): 0.00e+00; NaN alike True -> PASS
+CHECK probs-wb3q674w20rnp303: exp(lpp) sums to 1 over (v, angle): largest |sum - 1| 5.55e-16; bins partly NaN 0; bins all NaN 0 -> PASS
+CHECK written-wb3q674w20rnp303: data/stage9i_tables_t3wb3q674w20rnp303_303_BE.npz: KW [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0], WS [0.0, 0.045, 0.1, 0.2, 0.3, 0.45] stored; STD (scale, width) nodes (7, 6); lpp shape (3, 4, 12, 2, 12, 7, 4, 6, 4, 20, 6) -> PASS
+  data/stage9i_lpp_t3wb3q674w20rnp303_303_BE.npy SHA-256 5ca448f4440fb9269b425b6b46c4fff02a65749a8f007794631a2c18880a46f2; data/stage9i_tables_t3wb3q674w20rnp303_303_BE.npz SHA-256 45ba4e6896157838de7b8f69487de38de012460ce689a60c27ef47d3ef748468
+CHECK meta-wb3q674w20rnp404: wb1q674w20rnp404, wb2xq674w20rnp404, wb2yq674w20rnp404: amplitude nodes, priors, pair counts, noise factors, spreads, eta / wr equal (keys differing []; (eta, wr) [(1.05, 0.2)]) -> PASS
+CHECK shapes-wb3q674w20rnp404: (scale, width) nodes of the three sources (6, 4, 4, 4, 7, 3) (need (6, 4, 4, 4, 7, 3)); lpp (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6) / (3, 4, 12, 2, 12, 4, 4, 4, 4, 20, 6) / (3, 4, 12, 2, 12, 7, 4, 3, 4, 20, 6) -> PASS
+CHECK STD-overlap-wb3q674w20rnp404: STD: second set at scale 1.4 against the first 0.00e+00, third set at width 0.2 against the merged 0.00e+00; NaN alike True -> PASS
+CHECK SYN-overlap-wb3q674w20rnp404: SYN: second set at scale 1.4 against the first 0.00e+00, third set at width 0.2 against the merged 0.00e+00; NaN alike True -> PASS
+CHECK slice-first-wb3q674w20rnp404: scale 0.5-1.4 x widths 0-0.2 against wb1q674w20rnp404: largest |difference| 0.00e+00; NaN alike True -> PASS
+CHECK slice-second-wb3q674w20rnp404: scale 2.0-4.0 x widths 0-0.2 against wb2xq674w20rnp404: largest |difference| 0.00e+00; NaN alike True -> PASS
+CHECK slice-third-wb3q674w20rnp404: all scales x widths 0.3, 0.45 against wb2yq674w20rnp404: largest |difference| 0.00e+00; NaN alike True -> PASS
+CHECK overlap-1.4-wb3q674w20rnp404: wb2xq674w20rnp404 at scale 1.4 against wb1q674w20rnp404 at 1.4 (every width): 0.00e+00; NaN alike True -> PASS
+CHECK overlap-0.2-wb3q674w20rnp404: wb2yq674w20rnp404 at width 0.2 against the merged slice at 0.2 (seven scale nodes): 0.00e+00; NaN alike True -> PASS
+CHECK probs-wb3q674w20rnp404: exp(lpp) sums to 1 over (v, angle): largest |sum - 1| 6.66e-16; bins partly NaN 0; bins all NaN 0 -> PASS
+CHECK written-wb3q674w20rnp404: data/stage9i_tables_t3wb3q674w20rnp404_404_BE.npz: KW [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0], WS [0.0, 0.045, 0.1, 0.2, 0.3, 0.45] stored; STD (scale, width) nodes (7, 6); lpp shape (3, 4, 12, 2, 12, 7, 4, 6, 4, 20, 6) -> PASS
+  data/stage9i_lpp_t3wb3q674w20rnp404_404_BE.npy SHA-256 22ea7b55339f774abc4d4fdb4a8a13151312f2da29f598820c1ed270f859288b; data/stage9i_tables_t3wb3q674w20rnp404_404_BE.npz SHA-256 dcffa88b10e77a0f0f6afb9a8bf21028d4257cb97ba7ba3c6029ed85f7992a65
+CHECK meta-wb3q674w20rnp505: wb1q674w20rnp505, wb2xq674w20rnp505, wb2yq674w20rnp505: amplitude nodes, priors, pair counts, noise factors, spreads, eta / wr equal (keys differing []; (eta, wr) [(1.05, 0.2)]) -> PASS
+CHECK shapes-wb3q674w20rnp505: (scale, width) nodes of the three sources (6, 4, 4, 4, 7, 3) (need (6, 4, 4, 4, 7, 3)); lpp (3, 4, 12, 2, 12, 6, 4, 4, 4, 20, 6) / (3, 4, 12, 2, 12, 4, 4, 4, 4, 20, 6) / (3, 4, 12, 2, 12, 7, 4, 3, 4, 20, 6) -> PASS
+CHECK STD-overlap-wb3q674w20rnp505: STD: second set at scale 1.4 against the first 0.00e+00, third set at width 0.2 against the merged 0.00e+00; NaN alike True -> PASS
+CHECK SYN-overlap-wb3q674w20rnp505: SYN: second set at scale 1.4 against the first 0.00e+00, third set at width 0.2 against the merged 0.00e+00; NaN alike True -> PASS
+CHECK slice-first-wb3q674w20rnp505: scale 0.5-1.4 x widths 0-0.2 against wb1q674w20rnp505: largest |difference| 0.00e+00; NaN alike True -> PASS
+CHECK slice-second-wb3q674w20rnp505: scale 2.0-4.0 x widths 0-0.2 against wb2xq674w20rnp505: largest |difference| 0.00e+00; NaN alike True -> PASS
+CHECK slice-third-wb3q674w20rnp505: all scales x widths 0.3, 0.45 against wb2yq674w20rnp505: largest |difference| 0.00e+00; NaN alike True -> PASS
+CHECK overlap-1.4-wb3q674w20rnp505: wb2xq674w20rnp505 at scale 1.4 against wb1q674w20rnp505 at 1.4 (every width): 0.00e+00; NaN alike True -> PASS
+CHECK overlap-0.2-wb3q674w20rnp505: wb2yq674w20rnp505 at width 0.2 against the merged slice at 0.2 (seven scale nodes): 0.00e+00; NaN alike True -> PASS
+CHECK probs-wb3q674w20rnp505: exp(lpp) sums to 1 over (v, angle): largest |sum - 1| 5.55e-16; bins partly NaN 0; bins all NaN 0 -> PASS
+CHECK written-wb3q674w20rnp505: data/stage9i_tables_t3wb3q674w20rnp505_505_BE.npz: KW [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0], WS [0.0, 0.045, 0.1, 0.2, 0.3, 0.45] stored; STD (scale, width) nodes (7, 6); lpp shape (3, 4, 12, 2, 12, 7, 4, 6, 4, 20, 6) -> PASS
+  data/stage9i_lpp_t3wb3q674w20rnp505_505_BE.npy SHA-256 7c026b377481e12f9efd489663d1e33de24363dec6b20b52475f8381a3baacb9; data/stage9i_tables_t3wb3q674w20rnp505_505_BE.npz SHA-256 0731a537697d955ced5d563cee4d588cf8ed21ebd79b70d940e09ef611560565
+checks: 66 of 66 PASS; run time 100 s
+VERDICT: PASS

@@ -1,0 +1,32 @@
+WB3: ARITHMETIC OF THE LINES ON WRONG WORDS AND WRONG LETTERS (binomial; no pair is read)
+program calcs/dr4_wb3_lines.py SHA-256 ad91432d2e110244dfe9ac216439f5d3599c4af6839b673e18f9121066ad63a6
+
+observed in the gate of WB2, with exact 95 per cent intervals:
+  wrong words, Newton: 2 of 118 = 0.0169 [0.0021, 0.0599]
+  wrong words, the law at 1: 0 of 130 = 0.0000 [0.0000, 0.0280]
+  wrong words, the law at 0.8: 1 of 129 = 0.0078 [0.0002, 0.0424]
+  wrong words, pooled: 3 of 377 = 0.0080 [0.0016, 0.0231]
+  wrong letters, the 377 skies read of the three truths: 0 of 377 = 0.0000 [0.0000, 0.0097]
+
+chance that ONE truth passes a line "at most m wrong of 200", by the true rate per sky:
+  m     0.003   0.005   0.008   0.010   0.017   0.030   0.050
+  1     0.878   0.736   0.524   0.405   0.145   0.016   0.000
+  2     0.977   0.920   0.784   0.677   0.337   0.059   0.002
+  4     1.000   0.996   0.977   0.948   0.745   0.281   0.026
+  5     1.000   0.999   0.994   0.984   0.872   0.443   0.062
+  6     1.000   1.000   0.999   0.996   0.944   0.606   0.124
+
+chance that THREE truths all pass (the same rate under each), by the true rate per sky:
+  m     0.003   0.005   0.008   0.010   0.017   0.030   0.050
+  1     0.678   0.398   0.144   0.066   0.003   0.000   0.000
+  2     0.933   0.779   0.481   0.310   0.038   0.000   0.000
+  4     0.999   0.989   0.932   0.853   0.414   0.022   0.000
+  5     1.000   0.998   0.983   0.953   0.664   0.087   0.000
+  6     1.000   1.000   0.996   0.987   0.841   0.223   0.002
+
+at the designed rate of 0.010 a correct test passes the line of 2 under all three truths with 0.310, the line of 5 with 0.953
+a test with a wrong-word rate of 0.050 passes the line of 5 under one truth with 0.062
+a test with a wrong-letter rate of 0.020 passes the line of 1 under one truth with 0.089
+CHECK cdf-sums: -> PASS
+CHECK line-order: -> PASS
+checks: 2 of 2 PASS

@@ -1,0 +1,49 @@
+# WB3 smoke run, truth CT08, seed base 2000000000, program SHA-256 cb45188240a594ff8354c65eb9a6832a18b8349ffa9e4499354eb8e019d83757, start 2026-12-21 07:25:57 UTC
+truth=CT08	k=0	half=A	delta=-0.10	scale=1.0	width=0.1	status=read	clauses=-	T=24.826879409971298	pN=0.0	pL=0.985	word=LIKE THE LAW	side=LIKE THE LAW	letters=-	sec=128
+truth=CT08	k=1	half=B	delta=+0.00	scale=1.4	width=0.1	status=read	clauses=-	T=17.268275165799423	pN=0.0	pL=0.85	word=LIKE THE LAW	side=LIKE THE LAW	letters=-	sec=152
+truth=CT08	k=2	half=A	delta=+0.10	scale=1.0	width=0.1	status=read	clauses=-	T=-6.097762937628431	pN=0.075	pL=0.0	word=LIKE NEWTON	side=LIKE NEITHER	letters=-	sec=179
+truth=CT08	k=3	half=B	delta=-0.10	scale=1.4	width=0.1	status=read	clauses=-	T=14.523836412001401	pN=0.0	pL=0.765	word=LIKE THE LAW	side=LIKE THE LAW	letters=SUPPORT	sec=182
+truth=CT08	k=4	half=A	delta=+0.00	scale=2.0	width=0.1	status=read	clauses=-	T=16.683749823539983	pN=0.0	pL=0.67	word=LIKE THE LAW	side=LIKE THE LAW	letters=-	sec=175
+truth=CT08	k=5	half=B	delta=+0.10	scale=1.4	width=0.1	status=read	clauses=-	T=17.1508594659972	pN=0.0	pL=0.935	word=LIKE THE LAW	side=LIKE THE LAW	letters=SUPPORT	sec=151
+truth=CT08	k=6	half=A	delta=-0.10	scale=1.0	width=0.1	status=read	clauses=-	T=25.84651666719583	pN=0.0	pL=0.97	word=LIKE THE LAW	side=LIKE THE LAW	letters=DETECTION,SUPPORT	sec=178
+truth=CT08	k=7	half=B	delta=+0.00	scale=1.0	width=0.1	status=read	clauses=-	T=13.986208486559917	pN=0.0	pL=0.79	word=LIKE THE LAW	side=LIKE THE LAW	letters=-	sec=183
+truth=CT08	k=8	half=A	delta=+0.10	scale=2.0	width=0.1	status=read	clauses=-	T=19.223134426545585	pN=0.0	pL=0.79	word=LIKE THE LAW	side=LIKE THE LAW	letters=SUPPORT	sec=177
+truth=CT08	k=9	half=B	delta=-0.10	scale=2.0	width=0.1	status=read	clauses=-	T=11.633532459163689	pN=0.0	pL=0.655	word=LIKE THE LAW	side=LIKE THE LAW	letters=-	sec=153
+truth=CT08	k=10	half=A	delta=+0.00	scale=1.4	width=0.1	status=read	clauses=-	T=3.736757728664088	pN=0.0	pL=0.09	word=LIKE THE LAW	side=LIKE NEITHER	letters=-	sec=177
+truth=CT08	k=11	half=B	delta=+0.10	scale=1.0	width=0.1	status=read	clauses=-	T=12.886067123166868	pN=0.0	pL=0.73	word=LIKE THE LAW	side=LIKE THE LAW	letters=SUPPORT	sec=183
+truth=CT08	k=12	half=A	delta=-0.10	scale=1.0	width=0.1	status=read	clauses=-	T=17.90404587131343	pN=0.0	pL=0.805	word=LIKE THE LAW	side=LIKE THE LAW	letters=-	sec=177
+truth=CT08	k=13	half=B	delta=+0.00	scale=2.0	width=0.1	status=read	clauses=-	T=11.457676716643618	pN=0.0	pL=0.935	word=LIKE THE LAW	side=LIKE THE LAW	letters=-	sec=151
+truth=CT08	k=14	half=A	delta=+0.10	scale=1.4	width=0.1	status=read	clauses=-	T=18.27004458475858	pN=0.0	pL=0.775	word=LIKE THE LAW	side=LIKE THE LAW	letters=SUPPORT	sec=171
+truth=CT08	k=15	half=B	delta=-0.10	scale=2.0	width=0.1	status=read	clauses=-	T=2.306310382395168	pN=0.0	pL=0.16	word=LIKE THE LAW	side=LIKE NEITHER	letters=-	sec=180
+truth=CT08	k=16	half=A	delta=+0.00	scale=1.4	width=0.1	status=read	clauses=-	T=8.006579191962373	pN=0.0	pL=0.255	word=LIKE THE LAW	side=UNDECIDED	letters=-	sec=178
+truth=CT08	k=17	half=B	delta=+0.10	scale=1.4	width=0.0	status=read	clauses=-	T=17.10998066236789	pN=0.0	pL=0.91	word=LIKE THE LAW	side=LIKE THE LAW	letters=SUPPORT	sec=154
+truth=CT08	k=18	half=A	delta=-0.10	scale=1.4	width=0.1	status=read	clauses=-	T=10.471078567687073	pN=0.0	pL=0.36	word=LIKE THE LAW	side=UNDECIDED	letters=SUPPORT	sec=166
+truth=CT08	k=19	half=B	delta=+0.00	scale=1.0	width=0.1	status=read	clauses=-	T=12.713473374693422	pN=0.0	pL=0.695	word=LIKE THE LAW	side=LIKE THE LAW	letters=SUPPORT	sec=182
+truth=CT08	k=20	half=A	delta=+0.10	scale=1.0	width=0.1	status=read	clauses=-	T=4.975149412945029	pN=0.0	pL=0.1	word=LIKE THE LAW	side=LIKE NEITHER	letters=-	sec=181
+truth=CT08	k=21	half=B	delta=-0.10	scale=1.0	width=0.0	status=read	clauses=-	T=23.233137470742804	pN=0.0	pL=0.96	word=LIKE THE LAW	side=LIKE THE LAW	letters=SUPPORT	sec=162
+truth=CT08	k=22	half=A	delta=+0.00	scale=1.4	width=0.1	status=read	clauses=-	T=14.534592650903505	pN=0.0	pL=0.835	word=LIKE THE LAW	side=LIKE THE LAW	letters=SUPPORT	sec=158
+truth=CT08	k=23	half=B	delta=+0.10	scale=2.0	width=0.2	status=read	clauses=-	T=4.881168822234031	pN=0.0	pL=0.435	word=LIKE THE LAW	side=LIKE THE LAW	letters=-	sec=182
+truth=CT08	k=24	half=A	delta=-0.10	scale=1.4	width=0.045	status=read	clauses=-	T=32.185362951262505	pN=0.0	pL=0.95	word=LIKE THE LAW	side=LIKE THE LAW	letters=DETECTION,SUPPORT	sec=181
+truth=CT08	k=25	half=B	delta=+0.00	scale=1.4	width=0.1	status=read	clauses=-	T=10.282140795112355	pN=0.0	pL=0.47	word=LIKE THE LAW	side=LIKE THE LAW	letters=SUPPORT	sec=166
+truth=CT08	k=26	half=A	delta=+0.10	scale=2.8	width=0.1	status=read	clauses=-	T=15.870668514020508	pN=0.0	pL=0.875	word=LIKE THE LAW	side=LIKE THE LAW	letters=-	sec=153
+truth=CT08	k=27	half=B	delta=-0.10	scale=1.0	width=0.1	status=stop	clauses=kw_stop	T=-	pN=-	pL=-	word=None	side=None	letters=-	sec=9
+truth=CT08	k=28	half=A	delta=+0.00	scale=2.8	width=0.2	status=read	clauses=-	T=6.565083807421615	pN=0.0	pL=0.73	word=LIKE THE LAW	side=LIKE THE LAW	letters=-	sec=182
+truth=CT08	k=29	half=B	delta=+0.10	scale=1.0	width=0.1	status=read	clauses=-	T=22.609515095391544	pN=0.0	pL=0.92	word=LIKE THE LAW	side=LIKE THE LAW	letters=-	sec=181
+truth=CT08	k=30	half=A	delta=-0.10	scale=1.0	width=0.045	status=read	clauses=-	T=27.401464986120118	pN=0.0	pL=0.985	word=LIKE THE LAW	side=LIKE THE LAW	letters=DETECTION,SUPPORT	sec=171
+truth=CT08	k=31	half=B	delta=+0.00	scale=1.0	width=0.045	status=read	clauses=-	T=20.797323152364697	pN=0.0	pL=0.835	word=LIKE THE LAW	side=LIKE THE LAW	letters=SUPPORT	sec=150
+truth=CT08	k=32	half=A	delta=+0.10	scale=1.4	width=0.045	status=read	clauses=-	T=19.858343500090996	pN=0.0	pL=0.88	word=LIKE THE LAW	side=LIKE THE LAW	letters=SUPPORT	sec=182
+truth=CT08	k=33	half=B	delta=-0.10	scale=1.0	width=0.1	status=read	clauses=-	T=18.282306992288795	pN=0.0	pL=0.85	word=LIKE THE LAW	side=LIKE THE LAW	letters=SUPPORT	sec=181
+truth=CT08	k=34	half=A	delta=+0.00	scale=1.0	width=0.1	status=read	clauses=-	T=20.03547967565828	pN=0.0	pL=0.95	word=LIKE THE LAW	side=LIKE THE LAW	letters=SUPPORT	sec=174
+truth=CT08	k=35	half=B	delta=+0.10	scale=1.4	width=0.1	status=read	clauses=-	T=14.0855921938346	pN=0.0	pL=0.79	word=LIKE THE LAW	side=LIKE THE LAW	letters=SUPPORT	sec=149
+truth=CT08	k=36	half=A	delta=-0.10	scale=1.0	width=0.1	status=read	clauses=-	T=22.834218385221902	pN=0.0	pL=0.93	word=LIKE THE LAW	side=LIKE THE LAW	letters=SUPPORT	sec=180
+truth=CT08	k=37	half=B	delta=+0.00	scale=1.4	width=0.1	status=read	clauses=-	T=7.931369704150711	pN=0.0	pL=0.41	word=LIKE THE LAW	side=LIKE THE LAW	letters=-	sec=183
+truth=CT08	k=38	half=A	delta=+0.10	scale=0.7	width=0.1	status=read	clauses=-	T=11.913689529013936	pN=0.0	pL=0.5	word=LIKE THE LAW	side=LIKE THE LAW	letters=SUPPORT	sec=175
+truth=CT08	k=39	half=B	delta=-0.10	scale=2.8	width=0.2	status=read	clauses=-	T=-1.479171500657685	pN=0.055	pL=0.225	word=UNDECIDED	side=UNDECIDED	letters=-	sec=152
+truth=CT08	k=40	half=A	delta=+0.00	scale=0.7	width=0.1	status=read	clauses=-	T=11.640697630937211	pN=0.0	pL=0.405	word=LIKE THE LAW	side=LIKE THE LAW	letters=-	sec=179
+truth=CT08	k=41	half=B	delta=+0.10	scale=1.0	width=0.045	status=read	clauses=-	T=12.702140931723989	pN=0.0	pL=0.615	word=LIKE THE LAW	side=LIKE THE LAW	letters=SUPPORT	sec=183
+truth=CT08	k=42	half=A	delta=-0.10	scale=2.0	width=0.045	status=read	clauses=-	T=15.290957204822917	pN=0.0	pL=0.525	word=LIKE THE LAW	side=LIKE THE LAW	letters=SUPPORT	sec=175
+truth=CT08	k=43	half=B	delta=+0.00	scale=2.0	width=0.1	status=read	clauses=-	T=13.015185385360382	pN=0.0	pL=0.7	word=LIKE THE LAW	side=LIKE THE LAW	letters=SUPPORT	sec=157
+truth=CT08	k=44	half=A	delta=+0.10	scale=2.0	width=0.1	status=read	clauses=-	T=18.396442300931085	pN=0.0	pL=0.71	word=LIKE THE LAW	side=LIKE THE LAW	letters=SUPPORT	sec=169
+truth=CT08	k=45	half=B	delta=-0.10	scale=1.0	width=0.1	status=read	clauses=-	T=11.6248556276405	pN=0.0	pL=0.465	word=LIKE THE LAW	side=LIKE THE LAW	letters=-	sec=182
+truth=CT08	k=46	half=A	delta=+0.00	scale=1.0	width=0.1	status=read	clauses=-	T=18.498754114611074	pN=0.0	pL=0.83	word=LIKE THE LAW	side=LIKE THE LAW	letters=SUPPORT	sec=173
+# end 2026-12-21 09:36:44 UTC after 47 skies

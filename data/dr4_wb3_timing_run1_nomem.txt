@@ -1,0 +1,8 @@
+WB3 TIMING OF ONE MOCK SKY (calcs/dr4_wb3_timing.py); decision program SHA-256 2ab08ffecedadce297aae581129162a268a2182a99f3dac37916ea4150b674cc; rates seed base moved to 1600000000 (outside every registered range)
+tables loaded (H0 674, merged, 7 x 6, weight [0.2]): 51 s; memory peak / now / peak commit 0.0 / 0.0 / 0.0 GB
+  half A: edge clauses on the real close pairs []
+  half B: edge clauses on the real close pairs []
+close-pair posterior (fpm_fix None): 21 s
+  sky N 0: status read []; word LIKE NEWTON; T [-34.70462107201456]; 127 s; memory peak 0.0 GB, now 0.0 GB
+ONE MOCK SKY READ IN FULL (k < 50: side reading and goodness of fit included): 127 s; skies stopped: 0 of 1 tried; peak working set of the process 0.0 GB, peak commit 0.0 GB; total 200 s
+checks of the copy during the run: 68, failed []

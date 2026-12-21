@@ -1,0 +1,7 @@
+WB3 TABLES: THE SHA-256 LIST OF THE TWELVE TABLES (both H0, six populations)
+program calcs/dr4_wb3_join.py SHA-256 229c554c6c7876ac6302952e4f4a51bb6cc5b6df5fd48e97c78373896b1657bb; run 2026-12-21 09:58:16 UTC
+axis order (lpp): amplitude, stratum, f_c, far-star, noise factor, companion scale (5), spread, second width (7), bin, v, angle; STD and SYN: the first eight
+grid: companion scale [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0]; second width [0.0, 0.045, 0.1, 0.2, 0.3, 0.45] km/s; mark 1e-09
+CHECK records: data/dr4_wb3_join_674.txt and data/dr4_wb3_join_check730.txt end in VERDICT: PASS -> FAIL
+checks: 0 of 1 PASS; run time 0 s
+VERDICT: FAIL
