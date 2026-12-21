@@ -9,32 +9,33 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-21 03:32 UTC = 04:32 CET; state: private/t3_prep/STATE.md)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-21 10:13 UTC = 11:13 CET; state: private/t3_prep/STATE.md)
 
 - Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8),
   §9B (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions (a3d2a43, 1a235e7).
-- **Test 3 STOPPED: contributes 0, never restarted, Test 4 not run.** DESCRIPTIVE READ (14,070
-  pairs): **no letter; 35 and 8 do not move.** 35 moves only by a NEW test on unread pairs (own
-  registration + dated amendment of §9A), 8 only by Test 5 or P10. A larger sample needs his YES.
-- **PAPER 1 (0.22): NEW TITLE ("... and a forward-model test of the low-acceleration velocity boost"),
-  notice 28 + dated addition (bbd7334); limit still withdrawn; revised draft the author's; count 27.**
-- **MODEL DEFECT (5b2c6b0) corrected in STAGE 4QK (SMOOTH); old non-zero amplitudes superseded.
-  STAGE 4QL: calibrated read, LIKE NEWTON for the occupation law at 0.9 (p_L below 0.002, p_N 0.19 /
-  0.06), simple UNDECIDED at 0.9, LIKE NEWTON at 0.8; NOT BLIND; 0.5 and below not resolved.
-  STAGE 4QM: weight BRACKETED AT 0.15 (0.10 lower by 29 / 28, 0.20 by 11 / 10): condition met.**
-- **DR4 (WB1, signed 12-19; §9C 00a0e75, registration 0e54dee): STOPPED 12-20 04:27 UTC at its
-  close-pair step; contributes 0; nothing of it is rerun.** Its look: 694bd33, 6e3d7dc.
-- **DR4 (WB2, successor on the 11,348 UNREAD wide pairs; author 12-20 "Ok, keep going ... re-run if
-  worth it"; §9D 230e089, registration 1bb1655): STOPPED 12-20 23:55 UTC at gate 2, the error
-  rates (309ebf3): the edge rule stopped a third of the mock skies (read 118 / 130 / 129 of 200,
-  line 160; companion scale end 1.4, second width 0.2); wrong word 2 / 0 / 1, no wrong letter.
-  Contributes 0; nothing of it is rerun. FROZEN: every calcs/dr4_wb2_* file and the 262 hash
-  lines: never edit, checkout or stash them. The wide pairs are UNREAD; 35 and 8 unmoved.**
-  Gate 1 had passed (df34c36). LOOK (DR4-WB2-RATES-LOOK.md, to 8ed7cb0): scale nodes to 4.0 let only 150 / 161 /
-  162 of 200 mock skies pass; width nodes 0.3, 0.45 building (question 8). Successor: his yes + own registration + 9E.
-- **IDEA-INDEX.md** (726 rows): grep before any new test; one row per verdict (calcs/index_add.py).
-- **THE OBJECT TABLE**: 149 disks + 93 dwarfs halved by SHA-256 of the name; **2 of 6 locked tests
-  spent; never rerun object_locked.py except with `check`**.
+- **Test 3 STOPPED: contributes 0, never restarted, Test 4 not run; DESCRIPTIVE READ (14,070
+  pairs): no letter.** 35 moves only by a NEW registered test on unread pairs, 8 only by Test 5 or P10.
+- **PAPER 1 (0.22): new title, notice 28 + dated addition (bbd7334); limit still withdrawn; revised
+  draft the author's; count 27.**
+- **MODEL DEFECT (5b2c6b0) corrected in STAGE 4QK; old non-zero amplitudes superseded. 4QL: LIKE
+  NEWTON for the occupation law at 0.9, simple UNDECIDED at 0.9; NOT BLIND. 4QM: weight at 0.15.**
+- **DR4 (WB1, signed 12-19; §9C 00a0e75, 0e54dee) STOPPED 12-20 04:27 UTC at its close-pair step.
+  DR4 (WB2; §9D 230e089, 1bb1655) STOPPED 12-20 23:55 UTC at gate 2, the error rates (309ebf3: the
+  edge rule stopped a third of the mock skies). Each contributes 0; nothing of them is rerun.
+  FROZEN: every calcs/dr4_wb1_* and calcs/dr4_wb2_* file and WB2's 262 hash lines.** Look after
+  WB2: DR4-WB2-RATES-LOOK.md (to b081f23).
+- **DR4 (WB3, successor on the same 11,348 UNREAD wide pairs; author 12-21 "lets move closer to DR4
+  finally ... Discuss with other models"; NOT signed by him, each change put to him with a veto
+  before the fetch; §9E d68d0cf, registration PREREG-DR4-WB3.md 3f3cb7f, 170 hash lines): one
+  eccentricity weight (0.20), scale nodes 0.5-4.0, widths to 0.45, both H0; rates lines 150 of 200
+  read, at most 5 wrong words, at most 2 wrong letters. GATE 1 PASSED 10:10 UTC (979a5df).
+  RUNNING since 10:11 UTC: power mark 3 (s04, detached; private/t3_prep/run_1221/sched_mark3/).
+  THEN: commit its record; error rates (s03, about 6 h); s06a; s06b (ONE fetch); s07; s08 (the
+  read); s09 on an upward letter; s10. A STOP at a gate leaves the wide pairs unread: report, wait.
+  FROZEN from 3f3cb7f: every calcs/dr4_wb3_* file and the 170 listed files: never edit, checkout
+  or stash them. Runbook and step scripts: private/t3_prep/run_1221/. 35 and 8 unmoved.**
+- **IDEA-INDEX.md**: grep before any new test; one row per verdict (calcs/index_add.py). **OBJECT
+  TABLE: 2 of 6 locked tests spent; never rerun object_locked.py except with `check`.**
 
 ## What binds (quote DR4.md, never paraphrase it from memory)
 

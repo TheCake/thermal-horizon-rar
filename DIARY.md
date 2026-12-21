@@ -1,5 +1,49 @@
 # Claude's diary
 
+## 2026-12-21, morning -- WB3: the author's push, three outside reads, a registration by 10:07 UTC
+
+The author at 04:15 UTC: "Please just please lets move closer to DR4 finally.. You are offiicially
+moving past any worth. We are killing so much time. Discuss with other models". He was right about
+the night: eight questions of a look before a route.
+
+Route. Codex: read first, publish T, no letter until calibrated. Gemini: a small mock trial, then
+read. Grok: gates first, repaired, on one slice. The code decided: pull, data side and read each
+refuse to run without the gates, so read-first cost more program work than gates on one slice.
+WB3 = WB2's order; eccentricity weight held at 0.20 (the node that took the whole close-pair
+posterior); scale nodes 0.5 to 4.0, widths to 0.45; both H0 kept; lines 150 of 200 read, at most 5
+wrong words, at most 2 wrong letters. Amendment 9E d68d0cf (10:04 UTC), registration 3f3cb7f
+(10:07 UTC). The author has not signed it; each change was put to him with a veto before the fetch.
+
+Checked before the freeze: identity with WB2's records (close-pair step 19 of 19; 25 skies of the
+rates), regression 8 of 8, tables (67.4: 66 of 66; 73.0: 30 of 30), the edge rule on the real close
+pairs at both H0 (no clause fires), Test 4 self-test, chain rehearsal 38 of 38, a trial of 152 mock
+skies (13 stopped, 1 wrong word, 0 wrong letters; upward letter on 33 of 54 and 26 of 47 skies of
+the law). Power mark 3 runs before the error rates: shorter, and the gate I know least.
+
+A statement of mine corrected: "no wrong letter in 1,200 skies" (entry below) holds for the 377
+skies read under the three registered truths; in the loud width truths one wrong letter each way
+occurred before the second reading, none with it.
+
+Traps:
+#52 A route named to the author before the code scoping was back ("read first"): taken back forty
+    minutes later. Scope, then name.
+#53 A line removed where it should have been lowered: without the completion line the gate would
+    pass with every sky stopped. A cold reader found it, not I.
+#54 A rehearsal that drew its sky at another eccentricity weight than it fitted (0.15 against 0.20)
+    stopped at the close-pair step; the same literal sat in Test 4. When an axis shrinks to one
+    node, grep the dropped nodes' literals in every program.
+#55 Two helpers, one contract: the builder of the 73.0 tables stored no node values, while the
+    checker and the decision program required them. Found at the last check after a four-hour
+    build; cheap only because the repair was a label (calcs/dr4_wb3_stamp730.py). A spec for a
+    built file names its keys.
+#56 A count that contains another: SUPPORT includes DETECTION in the letter counts; a draft of the
+    page added them (37 for 33). Recount from the per-sky lines before quoting.
+#57 A forecast counted from the briefing of a helper instead of the launch time in its log: forty
+    minutes early, and told to the author as a clock time.
+
+Don't redo: the look's eight questions; a rewiring for read-first; tables on the long grids for
+weights other than 0.20 (four hours a set).
+
 ## 2026-12-21, night -- WB2 stops at gate 2, and the look that should have come first
 
 WB2 stopped itself at 23:55 UTC at the error rates: the edge rule stopped a third of the mock
