@@ -19,9 +19,8 @@ are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
   draft the author's; count 27.**
 - **MODEL DEFECT (5b2c6b0) corrected in STAGE 4QK; old non-zero amplitudes superseded. 4QL: LIKE
   NEWTON for the occupation law at 0.9, simple UNDECIDED at 0.9; NOT BLIND. 4QM: weight at 0.15.**
-- **DR4 tests WB1 to WB4 (§9C to §9F) each STOPPED at a gate before the fetch (12-20, 12-21); each
-  contributes 0; nothing of them is rerun. FROZEN: every calcs/dr4_wb1_* to dr4_wb4_* file and
-  their hash-listed files (262, 170, 175 lines).**
+- **DR4 tests WB1 to WB4 (§9C to §9F) each STOPPED at a gate before the fetch; each contributes 0;
+  nothing rerun. FROZEN: every calcs/dr4_wb1_* to dr4_wb4_* file and their hash-listed files.**
 - **WB5, THE PLAIN TEST (§9G 445c47d; registration e46d11e, 196 hash lines; gate 76fabf5; the
   author's yes of 12-21 evening, page unread by him): the 11,348 wide pairs FETCHED (16 jobs, 0
   lost) and READ 12-21 22:57 UTC -> LIMIT, CELL -3 (24d6ba7): T -81 to -100 in the four readings
