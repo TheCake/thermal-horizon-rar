@@ -1,5 +1,47 @@
 # Claude's diary
 
+## 2026-12-21, night -- WB2 stops at gate 2, and the look that should have come first
+
+WB2 stopped itself at 23:55 UTC at the error rates: the edge rule stopped a third of the mock
+skies (118 / 130 / 129 of 200 read, line 160). No wrong letter in 1,200 skies; wrong words
+2 / 0 / 1. The wide pairs are unread, 35 and 8 unmoved. The author has not answered since "keep
+going"; I told him I would not start a third attempt on my own reading.
+
+The look (plan and four dated additions, each public before its step; mock skies and the close
+pairs only; DR4-WB2-RATES-LOOK.md):
+- The stops sit on truths drawn at the end node 1.4 of the companion scale (167 of 267), where
+  the real close pairs' best node also sat.
+- The companion term is no formula slip (brute force over coded term 1.001 for circular orbits).
+- On nine nodes to 4.0 the close pairs settle (1.0 to 2.0 hold four fifths, the end 0.02).
+- A close-only trial reproduces the gate's 600 skies exactly and runs in minutes. On nine nodes
+  150 / 161 / 162 go on to be read: the stops move to the second-width clause (0.10 on the top node).
+- Four triggers of the rule: none reaches 180 under each truth. Under Newton a tenth of the truths
+  are drawn on the top width node. Question 8 (widths 0.3 and 0.45 added) is building.
+
+Trap fingerprints.
+#47 Gate 1 passing at 0.43 to 0.49 on an end node, against a line of 0.5, implied the failure of
+gate 2: truths drawn from that posterior land on the end node half the time, and a truth on an end
+node stops six times in ten. The number was in my own registration and I still started nine hours
+of gate. Before a long gate run its cheap part alone (the close-pair step: 600 skies in minutes).
+#48 A share line on an end node cannot tell "at the end" from "past the end" when the node spacing
+is about the posterior's width. Run the grid until the real posterior is near zero on the end,
+plus a node; then the line can stay as it is.
+#49 Lengthening one axis moved mass onto the neighbour: the share on the top second width rose
+from 0.02-0.03 to 0.06-0.07 on the real pairs when the companion scale was freed. After any grid
+change read every end share again.
+#50 A count line set below the design's own rate: the word rule gives a wrong word about once in
+100 by construction, the gate allowed 2 in 200, which a correct instrument fails 20 to 70 per
+cent of the time over three truths. Compute the pass chance of every count line before signing.
+#51 I told the author the close pairs "really do contain more fast outliers than the companion
+model produces" before the outer cells were fitted: clean strata 0.0069 against 0.0070. Corrected
+in the next message. Never characterise before the read (again).
+
+What held up: plans before looks, the control arm (600 of 600), an independent recount, and three
+outside models that all said: probe a subset before the long gate.
+
+The fork in plain terms: a third registered attempt needs longer rulers on two axes (tables of
+half a day) and a word line only the author can sign; or the registered test is parked.
+
 ## 2026-12-20, afternoon -- the look, the successor, and gate 1 passes where WB1 stopped
 
 The author's answer to the stop was one line: keep going, ping me if it fails again, rerun if

@@ -9,7 +9,7 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-21 00:00 UTC = 01:00 CET)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-21 03:32 UTC = 04:32 CET; state: private/t3_prep/STATE.md)
 
 - Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8),
   §9B (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions (a3d2a43, 1a235e7).
@@ -30,8 +30,8 @@ are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
   line 160; companion scale end 1.4, second width 0.2); wrong word 2 / 0 / 1, no wrong letter.
   Contributes 0; nothing of it is rerun. FROZEN: every calcs/dr4_wb2_* file and the 262 hash
   lines: never edit, checkout or stash them. The wide pairs are UNREAD; 35 and 8 unmoved.**
-  Gate 1 had passed (df34c36). Look at the stops: plan 5ecef44 (DR4-WB2-RATES-LOOK.md). A successor
-  needs its own registration + amendment (9E) before any gate. State: private/t3_prep/STATE.md.
+  Gate 1 had passed (df34c36). LOOK (DR4-WB2-RATES-LOOK.md, to 8ed7cb0): scale nodes to 4.0 let only 150 / 161 /
+  162 of 200 mock skies pass; width nodes 0.3, 0.45 building (question 8). Successor: his yes + own registration + 9E.
 - **IDEA-INDEX.md** (726 rows): grep before any new test; one row per verdict (calcs/index_add.py).
 - **THE OBJECT TABLE**: 149 disks + 93 dwarfs halved by SHA-256 of the name; **2 of 6 locked tests
   spent; never rerun object_locked.py except with `check`**.
