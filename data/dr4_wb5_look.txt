@@ -1,0 +1,358 @@
+WB5 LOOK (plan DR4-WB5-LOOK.md, "What is computed"; a description of data already read: no letter, no cell, nothing fitted anew; the record of WB5 stands)
+program calcs/dr4_wb5_look.py 3beaf84e93254d8c6459b2b9f13b0b9e3acb23de9a5de7b593559a4919917013; started 2026-12-21 23:28:57 UTC
+input frozen read program calcs/dr4_wb5_read.py 7fe67eb8db1afae1c8bc201186c25f33b17f1ad368b210a76a4c475c0ebdc183
+input frozen library calcs/dr4_wb4_decide.py dc75475a1958e5b7f51d1927625d40f6e7c56c2f68e5a232be1c42c7b6201be4
+input engine calcs/dr4_wb1_power_full.py cb75d41efcdc0f1e9d5bdf34091ebe20502bfd5c2986c2dbafa9ba46aff92f21
+input configuration calcs/dr4_wb4_cfg.json 7145caa660edfa05e8de15089ac437f3c15a40519f1028a0b7c50fe4590dbd29
+input table list data/dr4_wb4_tables.sha256 53c57afdc4a731b560b8774274267930d51012a319451ed5c5e5064c1c352588
+input reference ensemble data/dr4_wb4_decide_mark3.pkl a6b86d0cf502157d95d548f89768d353030418cbe432b30d2184c8479cecf8c7
+input data data/dr4_wb5_data_all.npz bd78756011c111bdf387808c81f77175492b6c44cf07d64d1a56529169635a8a
+input read record pkl data/dr4_wb5_read.pkl 0df9dcc8ccdfdebbd6d1adf4bb7ddf1395c5d4547a3507fdd96679dd2d04e26e
+input read record txt data/dr4_wb5_read.txt 14e151f384f6ea7fab439b9f8e9ba8d2f3553be5585677b3a12857840edf0ce9
+input beside record txt data/dr4_wb5_beside.txt d23b7b618a436a51c3fc74946986562aea806f1dcaa573154bb00012632992f5
+input close-pair result data/dr4_wb4_decide_b1_all.pkl 052de6c1978d98afd64e77c2c9969b3c940cc28f7b23153fcc8f615577adc3ae
+close-pair result usable (published SHA-256): True
+velocity cells: edges of the scaled velocity (VE of calcs/dr4_t3_loader.py; cell i = [VE[i], VE[i+1]), the last closed; speeds clipped to 0.021-5.9):
+  0:0.020 1:0.027 2:0.035 3:0.047 4:0.063 5:0.083 6:0.111 7:0.147 8:0.196 9:0.260
+  10:0.346 11:0.461 12:0.613 13:0.815 14:1.084 15:1.442 16:1.917 17:2.550 18:3.392 19:4.511 20:6.000
+angle cells: edges in degrees 0 15 30 45 60 75 90; separation bins (SBINS of the loader, bin 0 = close) 0: 0.2-2, 1: 2-6, 2: 6-20, 3: 20-50
+
+IDENTITY CHECKS (the program stops before any table if one fails)
+check ii observed counts: PASS: per clean stratum and bin (record in brackets); Q3, Q4 wide bins compared too
+  Q1 b0 5181 (5181), Q1 b1 2758 (2758), Q1 b2 1422 (1422), Q1 b3 321 (321)
+  Q2 b0 6128 (6128), Q2 b1 2297 (2297), Q2 b2 1040 (1040), Q2 b3 217 (217)
+check i, per reading and hypothesis: the deviance from the per-cell sum, -2 (sum n ln p - saturated) over the wide bins (clean strata), beside the frozen deviance() and the beside record
+check i H0 674 A->B Newton: PASS: per-cell 736.133335; frozen deviance() 736.133335; record 736.133; difference to the record +0.000335
+check i H0 674 A->B law: PASS: per-cell 891.845583; frozen deviance() 891.845583; record 891.846; difference to the record -0.000417
+check i H0 674 B->A Newton: PASS: per-cell 714.978330; frozen deviance() 714.978330; record 714.978; difference to the record +0.000330
+check i H0 674 B->A law: PASS: per-cell 892.375631; frozen deviance() 892.375631; record 892.376; difference to the record -0.000369
+check i H0 730 A->B Newton: PASS: per-cell 736.133335; frozen deviance() 736.133335; record 736.133; difference to the record +0.000335
+check i H0 730 A->B law: PASS: per-cell 915.153991; frozen deviance() 915.153991; record 915.154; difference to the record -0.000009
+check i H0 730 B->A Newton: PASS: per-cell 714.978330; frozen deviance() 714.978330; record 714.978; difference to the record +0.000330
+check i H0 730 B->A law: PASS: per-cell 922.429623; frozen deviance() 922.429623; record 922.43; difference to the record -0.000377
+check iii expected sums: PASS: largest |sum of p - 1| over every stratum, bin, reading and hypothesis 3.33e-16 (so N p sums to N to 3.3e-16 N); expected counts are N p unrenormalised
+
+BEST NODES (joint best node of the fit on all four bins, frozen profile_fit; flat, ties to the first). Axes: weight w, companion share close fc_c and wide fc_w, far-field share ff,
+  companion scale kw, second width ws (km/s); per stratum noise factor fpm and spread sq. In brackets: the node rank by value on the axis
+  H0 674 A->B Newton all bins: w 0.2; fc_c 0.2 [4]; fc_w 0.1 [2]; ff 0.05 [0]; kw 0.5 [0]; ws 0 [0]; Q1 fpm 3 [6] sq 0; Q2 fpm 6 [8] sq 0.1
+  H0 674 A->B Newton close only (b1, half B): w 0.2; fc_c 0.05 [1]; ff 0.05 [0]; kw 1.4 [3]; ws 0.1 [2]; Q1 fpm 6 [8] sq 0.1; Q2 fpm 11.8 [10] sq 0.1
+  H0 674 A->B law    all bins: w 0.2; fc_c 0.15 [3]; fc_w 0.05 [1]; ff 0.05 [0]; kw 0.7 [1]; ws 0 [0]; Q1 fpm 0.9 [0] sq 0; Q2 fpm 4.2 [7] sq 0.1
+  H0 674 A->B law    close only (b1, half B): w 0.2; fc_c 0.05 [1]; ff 0.05 [0]; kw 1.4 [3]; ws 0.1 [2]; Q1 fpm 6 [8] sq 0.1; Q2 fpm 11.8 [10] sq 0.1
+  H0 674 A->B: axes on which law and Newton differ by more than one node (law minus Newton, in ranks): {'Q1 fpm': -6}; differ by one node: {'fc_c': -1, 'fc_w': -1, 'kw': 1, 'Q2 fpm': -1}
+  H0 674 B->A Newton all bins: w 0.2; fc_c 0.2 [4]; fc_w 0.1 [2]; ff 0.05 [0]; kw 0.5 [0]; ws 0 [0]; Q1 fpm 3 [6] sq 0; Q2 fpm 4.2 [7] sq 0.1
+  H0 674 B->A Newton close only (b1, half A): w 0.2; fc_c 0.05 [1]; ff 0.05 [0]; kw 1.4 [3]; ws 0.1 [2]; Q1 fpm 6 [8] sq 0.1; Q2 fpm 11.8 [10] sq 0.1
+  H0 674 B->A law    all bins: w 0.2; fc_c 0.15 [3]; fc_w 0.05 [1]; ff 0.05 [0]; kw 0.7 [1]; ws 0 [0]; Q1 fpm 1.2 [1] sq 0; Q2 fpm 4.2 [7] sq 0.1
+  H0 674 B->A law    close only (b1, half A): w 0.2; fc_c 0.05 [1]; ff 0.05 [0]; kw 1.4 [3]; ws 0.1 [2]; Q1 fpm 4.2 [7] sq 0.1; Q2 fpm 11.8 [10] sq 0.1
+  H0 674 B->A: axes on which law and Newton differ by more than one node (law minus Newton, in ranks): {'Q1 fpm': -5}; differ by one node: {'fc_c': -1, 'fc_w': -1, 'kw': 1}
+  H0 730 A->B Newton all bins: w 0.2; fc_c 0.2 [4]; fc_w 0.1 [2]; ff 0.05 [0]; kw 0.5 [0]; ws 0 [0]; Q1 fpm 3 [6] sq 0; Q2 fpm 6 [8] sq 0.1
+  H0 730 A->B Newton close only (b1, half B): w 0.2; fc_c 0.05 [1]; ff 0.05 [0]; kw 1.4 [3]; ws 0.1 [2]; Q1 fpm 6 [8] sq 0.1; Q2 fpm 11.8 [10] sq 0.1
+  H0 730 A->B law    all bins: w 0.2; fc_c 0.15 [3]; fc_w 0.05 [1]; ff 0.05 [0]; kw 0.7 [1]; ws 0 [0]; Q1 fpm 0.9 [0] sq 0; Q2 fpm 4.2 [7] sq 0.1
+  H0 730 A->B law    close only (b1, half B): w 0.2; fc_c 0.05 [1]; ff 0.05 [0]; kw 1.4 [3]; ws 0.1 [2]; Q1 fpm 4.2 [7] sq 0.1; Q2 fpm 11.8 [10] sq 0.1
+  H0 730 A->B: axes on which law and Newton differ by more than one node (law minus Newton, in ranks): {'Q1 fpm': -6}; differ by one node: {'fc_c': -1, 'fc_w': -1, 'kw': 1, 'Q2 fpm': -1}
+  H0 730 B->A Newton all bins: w 0.2; fc_c 0.2 [4]; fc_w 0.1 [2]; ff 0.05 [0]; kw 0.5 [0]; ws 0 [0]; Q1 fpm 3 [6] sq 0; Q2 fpm 4.2 [7] sq 0.1
+  H0 730 B->A Newton close only (b1, half A): w 0.2; fc_c 0.05 [1]; ff 0.05 [0]; kw 1.4 [3]; ws 0.1 [2]; Q1 fpm 6 [8] sq 0.1; Q2 fpm 11.8 [10] sq 0.1
+  H0 730 B->A law    all bins: w 0.2; fc_c 0.15 [3]; fc_w 0.05 [1]; ff 0.05 [0]; kw 0.7 [1]; ws 0 [0]; Q1 fpm 0.9 [0] sq 0; Q2 fpm 4.2 [7] sq 0.1
+  H0 730 B->A law    close only (b1, half A): w 0.2; fc_c 0.05 [1]; ff 0.05 [0]; kw 1.4 [3]; ws 0.1 [2]; Q1 fpm 4.2 [7] sq 0.1; Q2 fpm 11.8 [10] sq 0.1
+  H0 730 B->A: axes on which law and Newton differ by more than one node (law minus Newton, in ranks): {'Q1 fpm': -6}; differ by one node: {'fc_c': -1, 'fc_w': -1, 'kw': 1}
+check i-b H0 674 A->B wide total: PASS: sum of wide contributions -77.8561 = -(dev law - dev Newton)/2 -77.8561; all four bins -81.0142
+check i-b H0 674 B->A wide total: PASS: sum of wide contributions -88.6987 = -(dev law - dev Newton)/2 -88.6987; all four bins -85.6359
+check i-b H0 730 A->B wide total: PASS: sum of wide contributions -89.5103 = -(dev law - dev Newton)/2 -89.5103; all four bins -92.1321
+check i-b H0 730 B->A wide total: PASS: sum of wide contributions -103.7256 = -(dev law - dev Newton)/2 -103.7256; all four bins -100.9283
+
+FULL TABLES, reading H0 674 A->B. Columns: cell, observed, expected Newton, expected law, contribution n (ln p_law - ln p_Newton) (negative = favours Newton), obs-Newton, obs-law
+-- Q1 bin 0 (close) N 5181: contribution total -0.518
+   v  0:    10      9.51      9.02   -0.502      +0.49    +0.98
+   v  1:     5      7.23      7.27   -0.289      -2.23    -2.27
+   v  2:    11     13.26     13.39   +0.001      -2.26    -2.39
+   v  3:    24     23.20     23.65   +0.586      +0.80    +0.35
+   v  4:    41     42.00     42.50   +0.510      -1.00    -1.50
+   v  5:    81     73.01     75.56   +2.712      +7.99    +5.44
+   v  6:   119    124.41    127.52   +2.964      -5.41    -8.52
+   v  7:   199    203.32    207.04   +3.576      -4.32    -8.04
+   v  8:   317    314.56    317.18   +2.501      +2.44    -0.18
+   v  9:   526    485.00    487.98   +2.688     +41.00   +38.02
+   v 10:   748    725.95    724.65   -1.311     +22.05   +23.35
+   v 11:   970    988.37    990.18   +1.791     -18.37   -20.18
+   v 12:  1066   1115.03   1115.01   +0.085     -49.03   -49.01
+   v 13:   818    807.54    791.20  -16.889     +10.46   +26.80
+   v 14:   210    217.38    208.71   -8.575      -7.38    +1.29
+   v 15:    31     28.05     34.27   +6.303      +2.95    -3.27
+   v 16:     4      2.24      4.93   +3.325      +1.76    -0.93
+   v 17:     1      0.32      0.33   +0.005      +0.68    +0.67
+   v 18:     0      0.31      0.31   +0.000      -0.31    -0.31
+   v 19:     0      0.31      0.31   +0.000      -0.31    -0.31
+   angle  0:  1001   1015.92   1017.22   +0.785     -14.92   -16.22
+   angle  1:   957    928.53    933.80   +4.713     +28.47   +23.20
+   angle  2:   862    830.55    827.99   -3.557     +31.45   +34.01
+   angle  3:   755    808.98    806.76   -1.177     -53.98   -51.76
+   angle  4:   817    799.95    799.26   -1.290     +17.05   +17.74
+   angle  5:   789    797.07    795.96   +0.008      -8.07    -6.96
+-- Q1 bin 1 N 2758: contribution total -20.388
+   v  0:     9      5.85      5.13   -0.562      +3.15    +3.87
+   v  1:     3      4.17      3.94   -0.292      -1.17    -0.94
+   v  2:     8      7.35      7.70   +0.779      +0.65    +0.30
+   v  3:    15     13.08     12.56   -0.378      +1.92    +2.44
+   v  4:    28     23.20     22.28   -1.115      +4.80    +5.72
+   v  5:    43     40.26     40.31   +0.546      +2.74    +2.69
+   v  6:    73     67.12     69.14   +1.506      +5.88    +3.86
+   v  7:   118    113.88    116.60   +2.771      +4.12    +1.40
+   v  8:   168    182.21    174.39   -8.577     -14.21    -6.39
+   v  9:   274    274.82    260.59  -14.772      -0.82   +13.41
+   v 10:   419    401.51    384.78  -17.902     +17.49   +34.22
+   v 11:   537    528.31    508.76  -19.615      +8.69   +28.24
+   v 12:   549    566.30    563.46   -6.101     -17.30   -14.46
+   v 13:   394    391.03    420.82  +25.001      +2.97   -26.82
+   v 14:    99    107.37    146.42  +27.605      -8.37   -47.42
+   v 15:    16     24.31     14.53   -8.552      -8.31    +1.47
+   v 16:     5      6.02      5.02   -0.728      -1.02    -0.02
+   v 17:     0      0.87      1.14   +0.000      -0.87    -1.14
+   v 18:     0      0.18      0.27   +0.000      -0.18    -0.27
+   v 19:     0      0.17      0.17   +0.000      -0.17    -0.17
+   angle  0:   522    550.20    584.66  +21.654     -28.20   -62.66
+   angle  1:   478    497.62    519.78  +17.587     -19.62   -41.78
+   angle  2:   446    448.69    448.71   +1.628      -2.69    -2.71
+   angle  3:   450    429.00    417.94  -13.294     +21.00   +32.06
+   angle  4:   454    418.99    395.38  -25.921     +35.01   +58.62
+   angle  5:   408    413.51    391.54  -22.042      -5.51   +16.46
+-- Q1 bin 2 N 1422: contribution total -30.625
+   v  0:     1      3.39      3.27   -0.063      -2.39    -2.27
+   v  1:     2      3.06      2.76   +0.359      -1.06    -0.76
+   v  2:     2      4.46      4.03   -0.201      -2.46    -2.03
+   v  3:     8      7.02      6.47   -1.124      +0.98    +1.53
+   v  4:     7     11.08     10.65   -0.563      -4.08    -3.65
+   v  5:    20     19.16     18.31   -0.467      +0.84    +1.69
+   v  6:    26     31.38     30.75   -0.597      -5.38    -4.75
+   v  7:    42     52.13     51.31   -0.969     -10.13    -9.31
+   v  8:    72     88.26     81.29   -6.148     -16.26    -9.29
+   v  9:   125    132.79    121.84  -11.330      -7.79    +3.16
+   v 10:   213    199.43    178.81  -25.228     +13.57   +34.19
+   v 11:   297    267.99    249.13  -24.251     +29.01   +47.87
+   v 12:   292    292.64    290.90   -4.432      -0.64    +1.10
+   v 13:   230    212.66    251.89  +35.889     +17.34   -21.89
+   v 14:    56     68.24    103.07  +21.980     -12.24   -47.07
+   v 15:    20     17.80     11.12   -9.613      +2.20    +8.88
+   v 16:     8      7.55      4.54   -3.868      +0.45    +3.46
+   v 17:     0      2.34      1.39   +0.000      -2.34    -1.39
+   v 18:     0      0.49      0.30   +0.000      -0.49    -0.30
+   v 19:     1      0.14      0.16   -0.000      +0.86    +0.84
+   angle  0:   248    277.93    309.73  +18.761     -29.93   -61.73
+   angle  1:   240    254.06    260.76   +7.249     -14.06   -20.76
+   angle  2:   243    231.28    226.24   -7.924     +11.72   +16.76
+   angle  3:   241    223.31    213.37  -18.687     +17.69   +27.63
+   angle  4:   229    218.49    209.98  -10.967     +10.51   +19.02
+   angle  5:   221    216.92    201.92  -19.056      +4.08   +19.08
+-- Q1 bin 3 N 321: contribution total -0.413
+   v  0:     1      2.29      2.37   -0.027      -1.29    -1.37
+   v  1:     0      2.20      2.13   +0.000      -2.20    -2.13
+   v  2:     1      2.35      2.38   -0.002      -1.35    -1.38
+   v  3:     3      2.79      2.85   +0.272      +0.21    +0.15
+   v  4:     2      3.64      3.59   +0.308      -1.64    -1.59
+   v  5:     2      4.74      4.49   -0.489      -2.74    -2.49
+   v  6:     9      6.76      6.41   -0.448      +2.24    +2.59
+   v  7:    10     10.32      9.82   -1.240      -0.32    +0.18
+   v  8:    24     15.53     15.30   -0.317      +8.47    +8.70
+   v  9:    30     25.08     23.85   -1.850      +4.92    +6.15
+   v 10:    43     37.19     34.66   -2.591      +5.81    +8.34
+   v 11:    49     54.37     52.39   -2.207      -5.37    -3.39
+   v 12:    65     61.36     63.47   +1.827      +3.64    +1.53
+   v 13:    55     52.73     57.90   +4.848      +2.27    -2.90
+   v 14:    20     23.66     27.38   +2.822      -3.66    -7.38
+   v 15:     4      9.69      6.92   -1.700      -5.69    -2.92
+   v 16:     2      4.56      3.76   -0.815      -2.56    -1.76
+   v 17:     0      1.50      1.10   +0.000      -1.50    -1.10
+   v 18:     0      0.21      0.19   +0.000      -0.21    -0.19
+   v 19:     1      0.03      0.05   +1.197      +0.97    +0.95
+   angle  0:    47     68.50     71.54   +1.717     -21.50   -24.54
+   angle  1:    54     56.39     58.47   +4.100      -2.39    -4.47
+   angle  2:    46     50.49     49.20   -2.006      -4.49    -3.20
+   angle  3:    56     50.14     47.90   -2.199      +5.86    +8.10
+   angle  4:    50     48.29     47.33   -0.941      +1.71    +2.67
+   angle  5:    68     47.20     46.56   -1.084     +20.80   +21.44
+-- Q2 bin 0 (close) N 6128: contribution total -2.640
+   v  0:    11     11.42     11.79   +0.356      -0.42    -0.79
+   v  1:     5      8.98      8.94   -0.089      -3.98    -3.94
+   v  2:    13     15.95     15.53   -0.519      -2.95    -2.53
+   v  3:    20     27.93     28.02   +0.331      -7.93    -8.02
+   v  4:    46     48.61     50.30   +1.607      -2.61    -4.30
+   v  5:    63     85.11     88.50   +2.539     -22.11   -25.50
+   v  6:   132    144.94    149.14   +3.670     -12.94   -17.14
+   v  7:   213    238.64    243.47   +4.411     -25.64   -30.47
+   v  8:   393    373.01    379.14   +6.461     +19.99   +13.86
+   v  9:   581    576.59    580.24   +3.178      +4.41    +0.76
+   v 10:   883    859.58    861.96   +2.274     +23.42   +21.04
+   v 11:  1151   1156.88   1157.86   +0.457      -5.88    -6.86
+   v 12:  1296   1284.85   1281.95   -3.170     +11.15   +14.05
+   v 13:   954    938.93    921.65  -17.787     +15.07   +32.35
+   v 14:   314    307.09    291.14  -17.406      +6.91   +22.86
+   v 15:    41     44.24     49.29   +4.203      -3.24    -8.29
+   v 16:    11      4.12      7.74   +6.200      +6.88    +3.26
+   v 17:     1      0.38      0.62   +0.643      +0.62    +0.38
+   v 18:     0      0.37      0.37   +0.000      -0.37    -0.37
+   v 19:     0      0.37      0.37   +0.000      -0.37    -0.37
+   angle  0:  1108   1197.71   1203.11   +5.835     -89.71   -95.11
+   angle  1:  1107   1095.29   1100.15   +4.885     +11.71    +6.85
+   angle  2:  1030    983.93    980.26   -4.437     +46.07   +49.74
+   angle  3:   961    958.89    955.37   -3.534      +2.11    +5.63
+   angle  4:   977    949.76    947.30   -3.004     +27.24   +29.70
+   angle  5:   945    942.41    941.80   -2.386      +2.59    +3.20
+-- Q2 bin 1 N 2297: contribution total -18.033
+   v  0:     6      4.50      4.40   -0.114      +1.50    +1.60
+   v  1:     2      3.32      3.59   +0.480      -1.32    -1.59
+   v  2:     5      6.02      5.65   -0.161      -1.02    -0.65
+   v  3:    10     10.28     10.92   +0.983      -0.28    -0.92
+   v  4:    13     18.65     18.27   -0.029      -5.65    -5.27
+   v  5:    35     30.57     30.52   +0.093      +4.43    +4.48
+   v  6:    52     52.97     54.97   +1.877      -0.97    -2.97
+   v  7:    93     88.14     88.61   +0.068      +4.86    +4.39
+   v  8:   124    144.09    147.06   +2.686     -20.09   -23.06
+   v  9:   240    223.83    215.09  -10.375     +16.17   +24.91
+   v 10:   321    325.27    314.82  -10.852      -4.27    +6.18
+   v 11:   404    426.17    417.83   -9.718     -22.17   -13.83
+   v 12:   453    464.68    459.32   -7.358     -11.68    -6.32
+   v 13:   352    337.43    353.00  +14.095     +14.57    -1.00
+   v 14:   134    126.21    143.97  +12.872      +7.79    -9.97
+   v 15:    46     27.04     22.87   -9.712     +18.96   +23.13
+   v 16:     7      6.57      4.77   -2.868      +0.43    +2.23
+   v 17:     0      0.95      0.93   +0.000      -0.95    -0.93
+   v 18:     0      0.18      0.27   +0.000      -0.18    -0.27
+   v 19:     0      0.14      0.14   +0.000      -0.14    -0.14
+   angle  0:   414    450.46    482.06  +25.720     -36.46   -68.06
+   angle  1:   389    411.33    426.08  +13.438     -22.33   -37.08
+   angle  2:   370    377.87    374.92   -4.732      -7.87    -4.92
+   angle  3:   386    356.73    349.50  -10.203     +29.27   +36.50
+   angle  4:   361    351.88    335.08  -18.067      +9.12   +25.92
+   angle  5:   377    348.73    329.36  -24.189     +28.27   +47.64
+-- Q2 bin 2 N 1040: contribution total -12.926
+   v  0:     2      2.37      2.49   -0.036      -0.37    -0.49
+   v  1:     2      1.69      1.71   -0.450      +0.31    +0.29
+   v  2:     1      3.02      2.74   -0.290      -2.02    -1.74
+   v  3:     3      4.50      4.67   +0.013      -1.50    -1.67
+   v  4:     7      7.47      6.76   -0.796      -0.47    +0.24
+   v  5:    15     12.07     12.12   +0.065      +2.93    +2.88
+   v  6:    24     20.63     20.52   -0.156      +3.37    +3.48
+   v  7:    31     33.73     31.96   -1.809      -2.73    -0.96
+   v  8:    60     55.91     53.20   -3.264      +4.09    +6.80
+   v  9:    90     86.87     85.27   -2.228      +3.13    +4.73
+   v 10:   152    133.39    127.11   -6.107     +18.61   +24.89
+   v 11:   178    182.66    174.70   -8.103      -4.66    +3.30
+   v 12:   213    206.95    208.43   +0.817      +6.05    +4.57
+   v 13:   177    169.43    186.18  +13.334      +7.57    -9.18
+   v 14:    53     83.79     95.71   +6.248     -30.79   -42.71
+   v 15:    25     25.41     20.88   -5.273      -0.41    +4.12
+   v 16:     6      7.71      4.15   -4.047      -1.71    +1.85
+   v 17:     1      1.86      1.01   -0.844      -0.86    -0.01
+   v 18:     0      0.40      0.20   +0.000      -0.40    -0.20
+   v 19:     0      0.13      0.15   +0.000      -0.13    -0.15
+   angle  0:   164    194.20    216.15  +15.225     -30.20   -52.15
+   angle  1:   176    181.91    187.98   +3.448      -5.91   -11.98
+   angle  2:   187    171.16    167.58   -4.782     +15.84   +19.42
+   angle  3:   186    168.20    161.87   -6.615     +17.80   +24.13
+   angle  4:   175    162.72    154.31   -9.671     +12.28   +20.69
+   angle  5:   152    161.81    152.11  -10.530      -9.81    -0.11
+-- Q2 bin 3 N 217: contribution total +4.529
+   v  0:     0      1.43      1.47   +0.000      -1.43    -1.47
+   v  1:     1      1.42      1.42   +0.055      -0.42    -0.42
+   v  2:     0      1.67      1.57   +0.000      -1.67    -1.57
+   v  3:     1      1.78      1.74   -0.045      -0.78    -0.74
+   v  4:     5      2.02      2.17   +0.325      +2.98    +2.83
+   v  5:     2      2.74      2.81   +0.002      -0.74    -0.81
+   v  6:     3      3.94      3.66   -0.160      -0.94    -0.66
+   v  7:     5      5.64      5.64   +0.142      -0.64    -0.64
+   v  8:     8      8.81      9.07   +0.062      -0.81    -1.07
+   v  9:    20     13.48     13.55   -0.040      +6.52    +6.45
+   v 10:    24     20.50     21.34   +0.964      +3.50    +2.66
+   v 11:    49     31.67     32.16   +0.703     +17.33   +16.84
+   v 12:    44     38.44     40.42   +2.252      +5.56    +3.58
+   v 13:    39     37.19     39.06   +1.937      +1.81    -0.06
+   v 14:    11     25.77     25.75   -0.075     -14.77   -14.75
+   v 15:     4     13.07     10.61   -0.972      -9.07    -6.61
+   v 16:     1      5.69      3.48   -0.623      -4.69    -2.48
+   v 17:     0      1.43      0.93   +0.000      -1.43    -0.93
+   v 18:     0      0.23      0.12   +0.000      -0.23    -0.12
+   v 19:     0      0.05      0.03   +0.000      -0.05    -0.03
+   angle  0:    24     44.98     46.74   +1.666     -20.98   -22.74
+   angle  1:    46     38.34     38.99   +2.105      +7.66    +7.01
+   angle  2:    38     34.36     33.97   +0.637      +3.64    +4.03
+   angle  3:    41     32.35     33.29   +1.460      +8.65    +7.71
+   angle  4:    37     33.47     31.87   -1.028      +3.53    +5.13
+   angle  5:    31     33.49     32.14   -0.311      -2.49    -1.14
+
+TOTALS by bin and stratum (law minus Newton, n dlnp summed), every reading; then the three velocity cells of largest |contribution| per stratum and bin (cell: contribution, obs, exp N, exp L)
+  H0 674 A->B: Q1 b0 -0.52 b1 -20.39 b2 -30.63 b3 -0.41; Q2 b0 -2.64 b1 -18.03 b2 -12.93 b3 +4.53; total all bins -81.01, wide -77.86
+  H0 674 B->A: Q1 b0 +2.00 b1 -21.82 b2 -32.11 b3 -3.84; Q2 b0 +1.06 b1 -9.29 b2 -17.03 b3 -4.61; total all bins -85.64, wide -88.70
+    Q1 b0: v13 -15.32 (818, 809.1, 794.1); v14 -9.34 (210, 218.6, 208.9); v15 +6.90 (31, 27.2, 33.5)
+    Q1 b1: v14 +29.20 (99, 107.6, 149.0); v13 +23.07 (394, 402.2, 430.1); v11 -19.13 (537, 527.7, 508.4)
+    Q1 b2: v13 +38.67 (230, 213.0, 254.3); v11 -25.79 (297, 265.8, 245.4); v14 +22.85 (56, 69.0, 105.9)
+    Q1 b3: v13 +5.96 (55, 51.2, 57.5); v14 +2.64 (20, 23.8, 27.1); v8 -2.64 (24, 16.1, 14.7)
+    Q2 b0: v13 -14.56 (954, 934.4, 920.2); v16 +6.80 (11, 3.7, 7.3); v14 -6.63 (314, 299.3, 293.5)
+    Q2 b1: v14 +33.09 (134, 109.7, 146.1); v13 +23.56 (352, 334.2, 358.1); v11 -17.53 (404, 433.8, 415.9)
+    Q2 b2: v13 +27.00 (177, 159.5, 188.9); v14 +21.01 (53, 65.0, 98.3); v10 -18.34 (152, 143.0, 126.4)
+    Q2 b3: v13 +4.59 (39, 35.3, 39.7); v11 -4.04 (49, 34.9, 32.4); v9 -2.56 (20, 16.0, 14.0)
+  H0 730 A->B: Q1 b0 -0.06 b1 -23.87 b2 -34.73 b3 -2.39; Q2 b0 -2.57 b1 -16.43 b2 -15.12 b3 +3.03; total all bins -92.13, wide -89.51
+    Q1 b0: v13 -16.39 (818, 807.5, 791.7); v14 -7.90 (210, 217.4, 209.4); v15 +6.21 (31, 28.0, 34.2)
+    Q1 b1: v14 +31.89 (99, 107.4, 153.7); v13 +29.48 (394, 391.0, 425.2); v10 -22.19 (419, 401.5, 380.9)
+    Q1 b2: v13 +38.55 (230, 212.7, 254.7); v11 -29.15 (297, 268.0, 245.4); v14 +25.53 (56, 68.2, 109.8)
+    Q1 b3: v13 +5.25 (55, 52.7, 58.8); v14 +3.91 (20, 23.7, 29.0); v9 -3.20 (30, 25.1, 22.8)
+    Q2 b0: v13 -17.30 (954, 938.9, 922.0); v14 -16.44 (314, 307.1, 292.0); v8 +6.26 (393, 373.0, 378.9)
+    Q2 b1: v13 +19.22 (352, 337.4, 358.1); v14 +16.25 (134, 126.2, 148.0); v9 -11.93 (240, 223.8, 213.7)
+    Q2 b2: v13 +15.93 (177, 169.4, 189.5); v11 -9.39 (178, 182.7, 173.7); v14 +8.56 (53, 83.8, 99.8)
+    Q2 b3: v13 +2.34 (39, 37.2, 39.4); v12 +2.14 (44, 38.4, 40.4); v15 -1.01 (4, 13.1, 10.7)
+  H0 730 B->A: Q1 b0 +1.52 b1 -25.95 b2 -37.48 b3 -5.92; Q2 b0 +1.28 b1 -9.66 b2 -20.44 b3 -4.27; total all bins -100.93, wide -103.73
+    Q1 b0: v13 -15.47 (818, 809.1, 793.9); v14 -9.10 (210, 218.6, 209.3); v15 +6.79 (31, 27.2, 33.6)
+    Q1 b1: v14 +32.29 (99, 107.6, 154.0); v13 +26.38 (394, 402.2, 434.3); v11 -22.64 (537, 527.7, 505.0)
+    Q1 b2: v13 +40.07 (230, 213.0, 256.3); v14 +26.22 (56, 69.0, 111.9); v11 -25.92 (297, 265.8, 245.6)
+    Q1 b3: v13 +6.66 (55, 51.2, 59.0); v9 -3.26 (30, 24.8, 22.6); v14 +3.11 (20, 23.8, 27.8)
+    Q2 b0: v13 -14.20 (954, 934.4, 920.4); v16 +6.72 (11, 3.7, 7.2); v15 +6.06 (41, 42.5, 49.1)
+    Q2 b1: v14 +37.15 (134, 109.7, 151.0); v13 +28.30 (352, 334.2, 362.8); v11 -17.87 (404, 433.8, 415.8)
+    Q2 b2: v13 +27.87 (177, 159.5, 190.5); v14 +22.28 (53, 65.0, 100.5); v10 -21.65 (152, 143.0, 123.7)
+    Q2 b3: v13 +5.06 (39, 35.3, 40.2); v11 -4.66 (49, 34.9, 31.9); v14 +2.59 (11, 20.5, 26.2)
+
+NEWTON AS A DESCRIPTION OF FIT (part 3): velocity and angle cells of the clean strata where |observed - expected under Newton's best node| > 2 sqrt(expected)
+  H0 674 A->B: 16 of 208 cells
+    Q1 b2 v19 1 vs 0.1 (+2.3 sd); Q1 b3 v8 24 vs 15.5 (+2.1 sd); Q1 b3 v19 1 vs 0.0 (+5.5 sd); Q1 b3 a0 47 vs 68.5 (-2.6 sd)
+    Q1 b3 a5 68 vs 47.2 (+3.0 sd); Q2 b0 v5 63 vs 85.1 (-2.4 sd); Q2 b0 v16 11 vs 4.1 (+3.4 sd); Q2 b0 a0 1108 vs 1197.7 (-2.6 sd)
+    Q2 b1 v15 46 vs 27.0 (+3.6 sd); Q2 b2 v14 53 vs 83.8 (-3.4 sd); Q2 b2 a0 164 vs 194.2 (-2.2 sd); Q2 b3 v4 5 vs 2.0 (+2.1 sd)
+    Q2 b3 v11 49 vs 31.7 (+3.1 sd); Q2 b3 v14 11 vs 25.8 (-2.9 sd); Q2 b3 v15 4 vs 13.1 (-2.5 sd); Q2 b3 a0 24 vs 45.0 (-3.1 sd)
+  H0 674 B->A: 15 of 208 cells
+    Q1 b2 v19 1 vs 0.2 (+2.1 sd); Q1 b2 a0 248 vs 282.0 (-2.0 sd); Q1 b3 v19 1 vs 0.1 (+2.8 sd); Q1 b3 a0 47 vs 68.0 (-2.5 sd)
+    Q1 b3 a5 68 vs 47.8 (+2.9 sd); Q2 b0 v5 63 vs 86.1 (-2.5 sd); Q2 b0 v16 11 vs 3.7 (+3.8 sd); Q2 b0 a0 1108 vs 1204.0 (-2.8 sd)
+    Q2 b1 v8 124 vs 148.7 (-2.0 sd); Q2 b1 v14 134 vs 109.7 (+2.3 sd); Q2 b1 v15 46 vs 22.4 (+5.0 sd); Q2 b2 a0 164 vs 204.3 (-2.8 sd)
+    Q2 b3 v11 49 vs 34.9 (+2.4 sd); Q2 b3 v14 11 vs 20.5 (-2.1 sd); Q2 b3 a0 24 vs 44.9 (-3.1 sd)
+  H0 730 A->B: 16 of 208 cells
+    Q1 b2 v19 1 vs 0.1 (+2.3 sd); Q1 b3 v8 24 vs 15.5 (+2.1 sd); Q1 b3 v19 1 vs 0.0 (+5.5 sd); Q1 b3 a0 47 vs 68.5 (-2.6 sd)
+    Q1 b3 a5 68 vs 47.2 (+3.0 sd); Q2 b0 v5 63 vs 85.1 (-2.4 sd); Q2 b0 v16 11 vs 4.1 (+3.4 sd); Q2 b0 a0 1108 vs 1197.7 (-2.6 sd)
+    Q2 b1 v15 46 vs 27.0 (+3.6 sd); Q2 b2 v14 53 vs 83.8 (-3.4 sd); Q2 b2 a0 164 vs 194.2 (-2.2 sd); Q2 b3 v4 5 vs 2.0 (+2.1 sd)
+    Q2 b3 v11 49 vs 31.7 (+3.1 sd); Q2 b3 v14 11 vs 25.8 (-2.9 sd); Q2 b3 v15 4 vs 13.1 (-2.5 sd); Q2 b3 a0 24 vs 45.0 (-3.1 sd)
+  H0 730 B->A: 15 of 208 cells
+    Q1 b2 v19 1 vs 0.2 (+2.1 sd); Q1 b2 a0 248 vs 282.0 (-2.0 sd); Q1 b3 v19 1 vs 0.1 (+2.8 sd); Q1 b3 a0 47 vs 68.0 (-2.5 sd)
+    Q1 b3 a5 68 vs 47.8 (+2.9 sd); Q2 b0 v5 63 vs 86.1 (-2.5 sd); Q2 b0 v16 11 vs 3.7 (+3.8 sd); Q2 b0 a0 1108 vs 1204.0 (-2.8 sd)
+    Q2 b1 v8 124 vs 148.7 (-2.0 sd); Q2 b1 v14 134 vs 109.7 (+2.3 sd); Q2 b1 v15 46 vs 22.4 (+5.0 sd); Q2 b2 a0 164 vs 204.3 (-2.8 sd)
+    Q2 b3 v11 49 vs 34.9 (+2.4 sd); Q2 b3 v14 11 vs 20.5 (-2.1 sd); Q2 b3 a0 24 vs 44.9 (-3.1 sd)
+
+SUM (law minus Newton; negative favours Newton). Shares are of the total over all four bins of the clean strata
+  H0 674 A->B: total -81.01; close -3.16 (0.039); wide b1 -38.42 (0.474), b2 -43.55 (0.538), b3 +4.12 (-0.051); wide v0-9 -58.09 (0.717), v10-19 -19.76 (0.244)
+    concentration (120 velocity cells = 2 strata x 3 wide bins x 20): 2 cells hold half of the wide -77.86: Q1b2v10 -25.23, Q1b2v11 -24.25
+    summed over the wide bins and clean strata, per velocity cell: 0:-0.8 1:+0.2 2:+0.1 3:-0.3 4:-1.9 5:-0.3 6:+2.0 7:-1.0 8:-15.6 9:-40.6
+      10:-61.7 11:-63.2 12:-13.0 13:+95.1 14:+71.5 15:-35.8 16:-12.9 17:-0.8 18:+0.0 19:+1.2
+    1 of these 20 cells hold half: [11]; positive cells (favouring the law) sum +170.05, negative -247.91
+    per angle cell (wide bins, clean strata): 0:+84.7 1:+47.9 2:-17.2 3:-49.5 4:-66.6 5:-77.2
+  H0 674 B->A: total -85.64; close +3.06 (-0.036); wide b1 -31.11 (0.363), b2 -49.14 (0.574), b3 -8.45 (0.099); wide v0-9 -113.51 (1.325), v10-19 +24.81 (-0.290)
+    concentration (120 velocity cells = 2 strata x 3 wide bins x 20): 2 cells hold half of the wide -88.70: Q1b2v11 -25.79, Q1b2v10 -20.98
+    summed over the wide bins and clean strata, per velocity cell: 0:+0.4 1:-1.8 2:+0.2 3:-0.0 4:-2.9 5:-2.8 6:-5.0 7:-16.1 8:-31.9 9:-53.5
+      10:-78.6 11:-81.0 12:-18.4 13:+122.9 14:+111.2 15:-15.9 16:-12.6 17:-0.5 18:+0.0 19:-2.2
+    1 of these 20 cells hold half: [11]; positive cells (favouring the law) sum +234.62, negative -323.32
+    per angle cell (wide bins, clean strata): 0:+69.1 1:+33.6 2:-2.9 3:-52.6 4:-63.9 5:-72.0
+  H0 730 A->B: total -92.13; close -2.62 (0.028); wide b1 -40.30 (0.437), b2 -49.85 (0.541), b3 +0.64 (-0.007); wide v0-9 -78.22 (0.849), v10-19 -11.29 (0.122)
+    concentration (120 velocity cells = 2 strata x 3 wide bins x 20): 2 cells hold half of the wide -89.51: Q1b2v11 -29.15, Q1b2v10 -25.47
+    summed over the wide bins and clean strata, per velocity cell: 0:-1.2 1:+0.0 2:-0.2 3:-2.5 4:-0.1 5:-1.0 6:+1.9 7:+1.2 8:-23.9 9:-52.4
+      10:-69.4 11:-73.0 12:-24.3 13:+110.8 14:+86.5 15:-31.5 16:-11.0 17:-1.2 18:+0.0 19:+1.8
+    1 of these 20 cells hold half: [11]; positive cells (favouring the law) sum +202.32, negative -291.83
+    per angle cell (wide bins, clean strata): 0:+87.4 1:+47.7 2:-15.2 3:-59.7 4:-61.0 5:-88.8
+  H0 730 B->A: total -100.93; close +2.80 (-0.028); wide b1 -35.61 (0.353), b2 -57.92 (0.574), b3 -10.19 (0.101); wide v0-9 -131.21 (1.300), v10-19 +27.48 (-0.272)
+    concentration (120 velocity cells = 2 strata x 3 wide bins x 20): 3 cells hold half of the wide -103.73: Q1b2v11 -25.92, Q1b2v10 -25.89, Q1b1v11 -22.64
+    summed over the wide bins and clean strata, per velocity cell: 0:+1.5 1:-1.6 2:-0.7 3:+0.1 4:-2.7 5:-2.4 6:-11.0 7:-13.4 8:-35.9 9:-65.2
+      10:-88.3 11:-88.4 12:-27.6 13:+134.4 14:+123.6 15:-11.3 16:-12.2 17:-0.4 18:+0.0 19:-2.2
+    1 of these 20 cells hold half: [11]; positive cells (favouring the law) sum +259.58, negative -363.30
+    per angle cell (wide bins, clean strata): 0:+69.7 1:+34.0 2:+2.9 3:-56.7 4:-76.6 5:-77.1
+
+checks of the frozen module after loading the tables: none failed; run time 73 s; finished 2026-12-21 23:30:10 UTC
