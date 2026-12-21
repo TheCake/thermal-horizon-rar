@@ -49,3 +49,25 @@ successor's own gate and not to this look.
 
 Programs calcs/dr4_wb2_look_rates.py (questions 1 and 2) and calcs/dr4_wb2_look_fit.py (questions 3 to 5); outputs
 data/dr4_wb2_look_rates.txt and data/dr4_wb2_look_fit*.txt. Published with their results, whatever they are.
+
+## Dated addition 1 (2026-12-21, before any program of questions 3 to 5 is run)
+
+Read in the code before a run: the companion scale and the second width are axes of the model tables of the test (six and four
+nodes; calcs/dr4_wb2_decide.py, the table loader; calcs/stage9i_finealpha.py, the fill loop). A longer grid is therefore not a matter
+of the fit alone: tables have to be built for the new nodes. Questions 3 and 4 change as follows; questions 1, 2 and 5 stand.
+
+- Question 3 is answered on a part of the registered close-pair step: the eccentricity weight held at 0.20 (the registered step puts
+  its joint best node at weight 0.20 and at companion scale 1.4 in all twelve of its printed cases, data/dr4_wb2_decide_b1_all.txt)
+  and H0 = 67.4 only. For the six populations of that part, tables are built for the companion-scale nodes 1.4, 2.0, 2.8 and 4.0 by
+  the builder of the test with nothing changed but the list of nodes, under new names (no stored table is written to).
+- Two checks, with their marks fixed here. (a) The new tables' slice at 1.4 equals the stored tables' slice at 1.4: largest absolute
+  difference of the log-probabilities at most 1e-9. (b) On the registered six nodes, with the weight held at 0.20 and H0 = 67.4, the
+  program of the look returns the marginal posteriors of the registered step for that H0 to 0.005 absolute (the registered step sums
+  over the weight; the mark allows for what the other weights hold). If a check fails, it is reported as failed and the longer grid
+  is read only as far as the failure allows, which is said beside it.
+- Then the posterior on the nine nodes 0.25 to 4.0, per half: the marginal of every axis, the share on each end node, and the joint
+  best node.
+- Question 4 (a node 0.15 in the second width) is not answered now: it needs tables of its own and is left for a successor's design.
+
+Cost, stated before the build: one table is built alone first to measure the time; the six follow only if that one takes less than
+90 minutes.
