@@ -101,3 +101,35 @@ here first.
 Program calcs/dr4_wb2_look_trial.py, output data/dr4_wb2_look_trial.txt. No table is built and no file of the test is changed.
 Cost: minutes of computing. This is a look, like the rest of this plan: it gives no letter and moves no credence, and it is not a
 gate of any test.
+
+## Dated addition 3 (2026-12-21, after question 6 was read and before any program of question 7 is written or run)
+
+Question 6 is answered (data/dr4_wb2_look_trial.txt, both marks PASS): on the nine nodes 150 / 161 / 162 of 200 mock skies go on to
+be read against the line 160, and the stops have moved to the clause of the second width (49 / 35 / 36; share above 0.10 on its
+highest node 0.2). So a longer grid alone does not meet the line. One more question, fixed here first.
+
+7. How do other triggers of the same safety rule behave on the same mock skies? Close-pair step of mock skies only, as in question 6:
+   no wide pair, no reference sky, no word, no letter. The axes and ends the rule reads stay as registered (companion scale, second
+   width at its highest node, spread; the weight axis is not read here, it has one node). Four triggers:
+   - R0, as registered: second width above 0.10 on its highest node; the other axes above 0.5 on an end.
+   - R1: above 0.5 on the end node, for every axis.
+   - R2: the end node is the most probable node of its axis.
+   - R3: the end node holds more than 0.20, or it is in the joint best node.
+   Four sets of mock skies, 200 per registered truth with the seeds of the gate:
+   - S1, truths inside the grid: the skies of arm C of question 6 (nine scale nodes, four widths). Counted: skies that go on to be
+     read, of 200 per truth, under each trigger. Under R0 this must return arm C's counts 150 / 161 / 162 (a check).
+   - S2, the companion scale one node beyond the grid: truths drawn as in arm C, then the scale set to 2.8; fitted on the grid cut
+     at 2.0 (seven nodes). Counted: the share of skies the trigger stops by the clause of the scale.
+   - S3, two nodes beyond: the same with the scale set to 4.0.
+   - S4, the second width beyond the grid: truths drawn as in arm C, then the second width set to 0.2; fitted on the widths cut at
+     0.1 (three nodes). Counted: the share of skies the trigger stops by the clause of the width.
+   The reading, fixed here: a trigger meets the completion need of this look if at least 180 of 200 skies of S1 go on to be read
+   under each of the three truths. Among the triggers that do, the one with the highest share of stops pooled over S2, S3 and S4 is
+   the one put before the author as a candidate; the shares of S2, S3 and S4 are printed for every trigger. If no trigger reaches
+   180, none is put forward and the width axis needs a further node, which needs tables.
+   - What this cannot say: what a sky with a truth beyond the grid would do to the test statistic when it is not stopped (that
+     needs the full read of each mock sky); wrong words; power; the weight clause; the other value of H0. A trigger chosen here is a
+     candidate for a successor's registration, which is the author's to sign; it changes nothing in WB2, which stays stopped.
+
+Program calcs/dr4_wb2_look_rules.py, output data/dr4_wb2_look_rules.txt. No table is built; no file of the test is changed.
+Cost: minutes of computing.
