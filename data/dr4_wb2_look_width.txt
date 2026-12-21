@@ -1,0 +1,873 @@
+WB2 LOOK, QUESTION 8: A LONGER WIDTH AXIS (SEVEN SCALE NODES BY SIX WIDTHS), THE REAL CLOSE PAIRS AND 600 MOCK SKIES UNDER FOUR TRIGGERS OF THE EDGE RULE (DR4-WB2-RATES-LOOK.md, dated addition 4)
+program calcs/dr4_wb2_look_width.py SHA-256 b582b80c2c7b78ba02f408108607a08be5fd7ed7cb87b1a44133e9e7bfffd16e; run started 2026-12-21 05:40:38 UTC
+gate-1 files at start: data/dr4_wb2_decide_b1_all.txt 7eb49c617c0e40834f468e0a925ca98fea50340e04f0ee0cd22d3c71000e7bd1; data/dr4_wb2_decide_b1_all.pkl de6704801b7fca869a38ee217aab03b0462cb96e9eaf055c7242e3df906a8b18; data/dr4_wb2_gate_B1.txt af44015f558dea091ad50197278ef80f656c5b548d409d8f22586dfab0f051c0
+close bin only; no real wide pair is read; no reference sky, word or letter is computed; the weight clause is not read (one weight node). Triggers as in question 7: R0 as registered (edge_clauses_detail); R1 more than 0.5 on the end node, every axis; R2 the end node is the most probable node of its axis (a tie at the top fires); R3 more than 0.20 on the end node, or the end node is the axis's node in the joint best node (profile_fit) of that half at law 0 or at law 1. The width clause reads the highest width node of the grid of the run.
+CHECK config: cfg_of('q') equals the registered close-pair step's on every key (differing: []); scales [0.25, 0.35, 0.5, 0.7, 1.0, 1.4]; widths [0.0, 0.045, 0.1, 0.2]; amplitudes [0.0, 1.0, 0.8]; box start (0, 0.35); clean strata [0, 1]; STOP_KINDS ['ws_stop', 'w_stop', 'sq_stop', 'kw_stop']; shares edge 0.1 stop 0.5 -> PASS
+grids: nine-by-four (check (d)) scales [0.25, 0.35, 0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0] widths [0.0, 0.045, 0.1, 0.2]; seven-by-six (question 8) scales [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0] widths [0.0, 0.045, 0.1, 0.2, 0.3, 0.45]; weight 0.2 held; H0 67.4; amplitudes read [0.0, 1.0, 0.8]; truths [0.0, 1.0, 0.8]
+CHECK trial-lines: data/dr4_wb2_look_trial.txt holds 600 per-sky lines of arm C (needed 600) -> PASS
+CHECK rules-lines: data/dr4_wb2_look_rules.txt holds 600 per-sky lines of S1 (needed 600) and the shares of stops of S2, S3, S4 and pooled for ['R0', 'R1', 'R2', 'R3'] -> PASS
+CHECK pairs-close-only: manifest of pull A: 27379 kept pairs in the close bin; the pairs csv holds 27379 rows, all of separation bin 0: True (needed 27379, all 0) -> PASS
+CHECK data-as-b1: npz and pairs csv as the status file and the registered close-pair step name them; the pairs rebuild the counts; pairs in other bins 0 -> PASS
+
+CHECK (c): the wb2y tables' slice at width 0.2 against the existing slice (stored tables at scale 0.5 .. 1.4, wb2x tables at 2.0 .. 4.0), every amplitude, stratum and cell of the arrays
+  population 31: wb2y shape (3, 4, 12, 2, 12, 7, 4, 3, 4, 20, 6) (ok True); A_FINE, LNPI, FPM, SQ, D2 equal to the stored table's: True; cells compared 46448640; largest |difference| 0.000e+00; NaN cells the same: True
+  population 202: wb2y shape (3, 4, 12, 2, 12, 7, 4, 3, 4, 20, 6) (ok True); A_FINE, LNPI, FPM, SQ, D2 equal to the stored table's: True; cells compared 46448640; largest |difference| 0.000e+00; NaN cells the same: True
+  population 404: wb2y shape (3, 4, 12, 2, 12, 7, 4, 3, 4, 20, 6) (ok True); A_FINE, LNPI, FPM, SQ, D2 equal to the stored table's: True; cells compared 46448640; largest |difference| 0.000e+00; NaN cells the same: True
+  population 101: wb2y shape (3, 4, 12, 2, 12, 7, 4, 3, 4, 20, 6) (ok True); A_FINE, LNPI, FPM, SQ, D2 equal to the stored table's: True; cells compared 46448640; largest |difference| 0.000e+00; NaN cells the same: True
+  population 303: wb2y shape (3, 4, 12, 2, 12, 7, 4, 3, 4, 20, 6) (ok True); A_FINE, LNPI, FPM, SQ, D2 equal to the stored table's: True; cells compared 46448640; largest |difference| 0.000e+00; NaN cells the same: True
+  population 505: wb2y shape (3, 4, 12, 2, 12, 7, 4, 3, 4, 20, 6) (ok True); A_FINE, LNPI, FPM, SQ, D2 equal to the stored table's: True; cells compared 46448640; largest |difference| 0.000e+00; NaN cells the same: True
+CHECK (c): wb2y slice at width 0.2 = the existing slice on the seven scale nodes in all six tables: largest |difference| of the log-probabilities 0.000e+00 (mark 1e-09); NaN cells the same: True; shapes and stored axes as expected: True -> PASS
+check (c) time 25 s
+
+CHECK (d): the nine-by-four grid (scales [0.25, 0.35, 0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0], widths [0.0, 0.045, 0.1, 0.2]), truths from its posterior, as arm C of question 6
+CHECK probs-94-31: nine-by-four table of population 31: probabilities finite, summing to 1 per row, stratum and bin (strata failing: []) -> PASS
+CHECK probs-94-202: nine-by-four table of population 202: probabilities finite, summing to 1 per row, stratum and bin (strata failing: []) -> PASS
+CHECK probs-94-404: nine-by-four table of population 404: probabilities finite, summing to 1 per row, stratum and bin (strata failing: []) -> PASS
+CHECK probs-94-101: nine-by-four table of population 101: probabilities finite, summing to 1 per row, stratum and bin (strata failing: []) -> PASS
+CHECK probs-94-303: nine-by-four table of population 303: probabilities finite, summing to 1 per row, stratum and bin (strata failing: []) -> PASS
+CHECK probs-94-505: nine-by-four table of population 505: probabilities finite, summing to 1 per row, stratum and bin (strata failing: []) -> PASS
+CHECK tables-counts-94: the nine-by-four tables' close-bin pair counts per stratum equal the data's; read in 48 s -> PASS
+CHECK (d): under R0 the per-sky line (half, truth scale and width, status, stop clauses, every clause fired on the start box) equals arm C's in 600 of 600 skies (mark 600 of 600); every drawn sky holds the registered close-bin count: 600 of 600 -> PASS
+  information: under R0 to R3 the per-sky lines equal question 7's S1 lines in 600 of 600 skies; skies read R0 150/161/162; R1 166/180/180; R2 160/164/175; R3 140/142/157 (question 7: R0 150/161/162; R1 166/180/180; R2 160/164/175; R3 140/142/157); run time 122 s
+CHECK d-counts: skies read under R0 150/161/162 (mark 150/161/162, arm C); the lines of R0 to R3 equal question 7's S1 in 600 of 600 -> PASS
+
+THE SEVEN-BY-SIX GRID: scales [0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0] (0.5 .. 1.4 stored, 2.0 .. 4.0 wb2x), widths [0.0, 0.045, 0.1, 0.2, 0.3, 0.45] (0 .. 0.2 stored and wb2x, 0.3 and 0.45 wb2y)
+CHECK probs-76-31: seven-by-six table of population 31: probabilities finite, summing to 1 per row, stratum and bin (strata failing: []) -> PASS
+CHECK probs-76-202: seven-by-six table of population 202: probabilities finite, summing to 1 per row, stratum and bin (strata failing: []) -> PASS
+CHECK probs-76-404: seven-by-six table of population 404: probabilities finite, summing to 1 per row, stratum and bin (strata failing: []) -> PASS
+CHECK probs-76-101: seven-by-six table of population 101: probabilities finite, summing to 1 per row, stratum and bin (strata failing: []) -> PASS
+CHECK probs-76-303: seven-by-six table of population 303: probabilities finite, summing to 1 per row, stratum and bin (strata failing: []) -> PASS
+CHECK probs-76-505: seven-by-six table of population 505: probabilities finite, summing to 1 per row, stratum and bin (strata failing: []) -> PASS
+CHECK tables-counts-76: the seven-by-six tables' close-bin pair counts per stratum equal the data's; read in 72 s; shape per stratum (3, 12, 2, 12, 7, 4, 6) x 4 bins -> PASS
+CHECK old-subgrid: the seven-by-six tables (averaged per half) on the scales 0.5 .. 4.0 and the widths 0 .. 0.2 equal the nine-by-four tables' slice bit for bit, every stratum, both halves -> PASS
+
+THE REAL CLOSE PAIRS on the seven-by-six grid (weight 0.2 held, box (0.0, 0.35) as the registered step; close bin only)
+
+half A, law 0:
+  f_c: 0:0.000, 0.1:0.298, 0.2:0.001, 0.35:0.000, 0.05:0.673, 0.15:0.028, 0.25:0.000, 0.3:0.000; ends 0 0.000 / 0.35 0.000
+  far-star: 0.05:0.503, 0.1:0.497; ends 0.05 0.503 / 0.1 0.497
+  companion scale: 0.5:0.002, 0.7:0.103, 1:0.296, 1.4:0.334, 2:0.171, 2.8:0.074, 4:0.021; ends 0.5 0.002 / 4 0.021
+  second width (km/s): 0:0.151, 0.045:0.137, 0.1:0.622, 0.2:0.090, 0.3:0.000, 0.45:0.000; ends 0 0.151 / 0.45 0.000
+  Q1 noise factor: 0.9:0.076, 1.2:0.066, 1.5:0.067, 1.8:0.071, 2.1:0.068, 2.4:0.065, 3:0.070, 4.2:0.085, 6:0.144, 8.4:0.188, 11.8:0.101, 16.5:0.000; ends 0.9 0.076 / 16.5 0.000
+  Q1 spread: 0:0.424, 0.1:0.576, 0.2:0.000, 0.3:0.000; ends 0 0.424 / 0.3 0.000
+  Q2 noise factor: 0.9:0.012, 1.2:0.013, 1.5:0.010, 1.8:0.010, 2.1:0.010, 2.4:0.009, 3:0.012, 4.2:0.010, 6:0.015, 8.4:0.063, 11.8:0.573, 16.5:0.263; ends 0.9 0.012 / 16.5 0.263
+  Q2 spread: 0:0.426, 0.1:0.574, 0.2:0.000, 0.3:0.000; ends 0 0.426 / 0.3 0.000
+  Q3 noise factor: 0.9:0.000, 1.2:0.000, 1.5:0.000, 1.8:0.000, 2.1:0.000, 2.4:0.000, 3:0.000, 4.2:0.000, 6:0.000, 8.4:0.000, 11.8:0.000, 16.5:1.000; ends 0.9 0.000 / 16.5 1.000
+  Q3 spread: 0:0.000, 0.1:0.162, 0.2:0.838, 0.3:0.000; ends 0 0.000 / 0.3 0.000
+  Q4 noise factor: 0.9:0.000, 1.2:0.000, 1.5:0.000, 1.8:0.000, 2.1:0.000, 2.4:0.000, 3:0.000, 4.2:0.000, 6:0.000, 8.4:0.000, 11.8:0.000, 16.5:1.000; ends 0.9 0.000 / 16.5 1.000
+  Q4 spread: 0:0.000, 0.1:0.000, 0.2:0.000, 0.3:1.000; ends 0 0.000 / 0.3 1.000
+  end shares: width 0.45 0.000, width 0.3 0.000, width 0.2 0.090; scale 4.0 0.021, scale 0.5 0.002
+  joint best node: f_c 0.05, far-star 0.05, companion scale 1.4, second width 0.1 km/s; Q1 factor 6 spread 0.1, Q2 factor 11.8 spread 0.1, Q3 factor 16.5 spread 0.2, Q4 factor 16.5 spread 0.3
+  close-bin log-evidence, seven-by-six minus nine-by-four (weight held): summed likelihood -0.000; flat prior on each grid (minus ln(42/36)) -0.154; combinations at zero likelihood 0 (nine-by-four) / 0 (seven-by-six)
+
+half A, law 1:
+  f_c: 0:0.000, 0.1:0.239, 0.2:0.000, 0.35:0.000, 0.05:0.743, 0.15:0.018, 0.25:0.000, 0.3:0.000; ends 0 0.000 / 0.35 0.000
+  far-star: 0.05:0.503, 0.1:0.497; ends 0.05 0.503 / 0.1 0.497
+  companion scale: 0.5:0.001, 0.7:0.087, 1:0.281, 1.4:0.360, 2:0.194, 2.8:0.063, 4:0.014; ends 0.5 0.001 / 4 0.014
+  second width (km/s): 0:0.056, 0.045:0.080, 0.1:0.837, 0.2:0.028, 0.3:0.000, 0.45:0.000; ends 0 0.056 / 0.45 0.000
+  Q1 noise factor: 0.9:0.099, 1.2:0.088, 1.5:0.078, 1.8:0.092, 2.1:0.079, 2.4:0.070, 3:0.089, 4.2:0.130, 6:0.118, 8.4:0.123, 11.8:0.034, 16.5:0.000; ends 0.9 0.099 / 16.5 0.000
+  Q1 spread: 0:0.311, 0.1:0.689, 0.2:0.000, 0.3:0.000; ends 0 0.311 / 0.3 0.000
+  Q2 noise factor: 0.9:0.004, 1.2:0.004, 1.5:0.003, 1.8:0.004, 2.1:0.005, 2.4:0.004, 3:0.005, 4.2:0.007, 6:0.007, 8.4:0.066, 11.8:0.782, 16.5:0.109; ends 0.9 0.004 / 16.5 0.109
+  Q2 spread: 0:0.295, 0.1:0.705, 0.2:0.000, 0.3:0.000; ends 0 0.295 / 0.3 0.000
+  Q3 noise factor: 0.9:0.000, 1.2:0.000, 1.5:0.000, 1.8:0.000, 2.1:0.000, 2.4:0.000, 3:0.000, 4.2:0.000, 6:0.000, 8.4:0.000, 11.8:0.000, 16.5:1.000; ends 0.9 0.000 / 16.5 1.000
+  Q3 spread: 0:0.000, 0.1:0.140, 0.2:0.860, 0.3:0.000; ends 0 0.000 / 0.3 0.000
+  Q4 noise factor: 0.9:0.000, 1.2:0.000, 1.5:0.000, 1.8:0.000, 2.1:0.000, 2.4:0.000, 3:0.000, 4.2:0.000, 6:0.000, 8.4:0.000, 11.8:0.000, 16.5:1.000; ends 0.9 0.000 / 16.5 1.000
+  Q4 spread: 0:0.000, 0.1:0.000, 0.2:0.000, 0.3:1.000; ends 0 0.000 / 0.3 1.000
+  end shares: width 0.45 0.000, width 0.3 0.000, width 0.2 0.028; scale 4.0 0.014, scale 0.5 0.001
+  joint best node: f_c 0.05, far-star 0.05, companion scale 1.4, second width 0.1 km/s; Q1 factor 4.2 spread 0.1, Q2 factor 11.8 spread 0.1, Q3 factor 16.5 spread 0.2, Q4 factor 16.5 spread 0.3
+  close-bin log-evidence, seven-by-six minus nine-by-four (weight held): summed likelihood -0.000; flat prior on each grid (minus ln(42/36)) -0.154; combinations at zero likelihood 0 (nine-by-four) / 0 (seven-by-six)
+
+half A, law 0.8:
+  f_c: 0:0.000, 0.1:0.287, 0.2:0.000, 0.35:0.000, 0.05:0.689, 0.15:0.025, 0.25:0.000, 0.3:0.000; ends 0 0.000 / 0.35 0.000
+  far-star: 0.05:0.503, 0.1:0.497; ends 0.05 0.503 / 0.1 0.497
+  companion scale: 0.5:0.001, 0.7:0.098, 1:0.291, 1.4:0.302, 2:0.205, 2.8:0.083, 4:0.021; ends 0.5 0.001 / 4 0.021
+  second width (km/s): 0:0.092, 0.045:0.146, 0.1:0.681, 0.2:0.080, 0.3:0.000, 0.45:0.000; ends 0 0.092 / 0.45 0.000
+  Q1 noise factor: 0.9:0.087, 1.2:0.082, 1.5:0.079, 1.8:0.081, 2.1:0.075, 2.4:0.061, 3:0.079, 4.2:0.113, 6:0.110, 8.4:0.167, 11.8:0.065, 16.5:0.000; ends 0.9 0.087 / 16.5 0.000
+  Q1 spread: 0:0.439, 0.1:0.561, 0.2:0.000, 0.3:0.000; ends 0 0.439 / 0.3 0.000
+  Q2 noise factor: 0.9:0.010, 1.2:0.010, 1.5:0.009, 1.8:0.009, 2.1:0.008, 2.4:0.009, 3:0.009, 4.2:0.013, 6:0.013, 8.4:0.054, 11.8:0.678, 16.5:0.178; ends 0.9 0.010 / 16.5 0.178
+  Q2 spread: 0:0.414, 0.1:0.586, 0.2:0.000, 0.3:0.000; ends 0 0.414 / 0.3 0.000
+  Q3 noise factor: 0.9:0.000, 1.2:0.000, 1.5:0.000, 1.8:0.000, 2.1:0.000, 2.4:0.000, 3:0.000, 4.2:0.000, 6:0.000, 8.4:0.000, 11.8:0.000, 16.5:1.000; ends 0.9 0.000 / 16.5 1.000
+  Q3 spread: 0:0.000, 0.1:0.218, 0.2:0.782, 0.3:0.000; ends 0 0.000 / 0.3 0.000
+  Q4 noise factor: 0.9:0.000, 1.2:0.000, 1.5:0.000, 1.8:0.000, 2.1:0.000, 2.4:0.000, 3:0.000, 4.2:0.000, 6:0.000, 8.4:0.000, 11.8:0.000, 16.5:1.000; ends 0.9 0.000 / 16.5 1.000
+  Q4 spread: 0:0.000, 0.1:0.000, 0.2:0.000, 0.3:1.000; ends 0 0.000 / 0.3 1.000
+  end shares: width 0.45 0.000, width 0.3 0.000, width 0.2 0.080; scale 4.0 0.021, scale 0.5 0.001
+  joint best node: f_c 0.05, far-star 0.05, companion scale 1.4, second width 0.1 km/s; Q1 factor 4.2 spread 0.1, Q2 factor 11.8 spread 0.1, Q3 factor 16.5 spread 0.2, Q4 factor 16.5 spread 0.3
+  close-bin log-evidence, seven-by-six minus nine-by-four (weight held): summed likelihood -0.000; flat prior on each grid (minus ln(42/36)) -0.154; combinations at zero likelihood 0 (nine-by-four) / 0 (seven-by-six)
+
+half A, laws 0 and 1 averaged:
+  f_c: 0:0.000, 0.1:0.269, 0.2:0.001, 0.35:0.000, 0.05:0.708, 0.15:0.023, 0.25:0.000, 0.3:0.000; ends 0 0.000 / 0.35 0.000
+  far-star: 0.05:0.503, 0.1:0.497; ends 0.05 0.503 / 0.1 0.497
+  companion scale: 0.5:0.002, 0.7:0.095, 1:0.288, 1.4:0.347, 2:0.182, 2.8:0.068, 4:0.017; ends 0.5 0.002 / 4 0.017
+  second width (km/s): 0:0.104, 0.045:0.108, 0.1:0.729, 0.2:0.059, 0.3:0.000, 0.45:0.000; ends 0 0.104 / 0.45 0.000
+  Q1 noise factor: 0.9:0.087, 1.2:0.077, 1.5:0.073, 1.8:0.082, 2.1:0.073, 2.4:0.067, 3:0.080, 4.2:0.107, 6:0.131, 8.4:0.156, 11.8:0.067, 16.5:0.000; ends 0.9 0.087 / 16.5 0.000
+  Q1 spread: 0:0.368, 0.1:0.632, 0.2:0.000, 0.3:0.000; ends 0 0.368 / 0.3 0.000
+  Q2 noise factor: 0.9:0.008, 1.2:0.008, 1.5:0.007, 1.8:0.007, 2.1:0.008, 2.4:0.007, 3:0.008, 4.2:0.008, 6:0.011, 8.4:0.064, 11.8:0.677, 16.5:0.186; ends 0.9 0.008 / 16.5 0.186
+  Q2 spread: 0:0.361, 0.1:0.639, 0.2:0.000, 0.3:0.000; ends 0 0.361 / 0.3 0.000
+  Q3 noise factor: 0.9:0.000, 1.2:0.000, 1.5:0.000, 1.8:0.000, 2.1:0.000, 2.4:0.000, 3:0.000, 4.2:0.000, 6:0.000, 8.4:0.000, 11.8:0.000, 16.5:1.000; ends 0.9 0.000 / 16.5 1.000
+  Q3 spread: 0:0.000, 0.1:0.151, 0.2:0.849, 0.3:0.000; ends 0 0.000 / 0.3 0.000
+  Q4 noise factor: 0.9:0.000, 1.2:0.000, 1.5:0.000, 1.8:0.000, 2.1:0.000, 2.4:0.000, 3:0.000, 4.2:0.000, 6:0.000, 8.4:0.000, 11.8:0.000, 16.5:1.000; ends 0.9 0.000 / 16.5 1.000
+  Q4 spread: 0:0.000, 0.1:0.000, 0.2:0.000, 0.3:1.000; ends 0 0.000 / 0.3 1.000
+  end shares: width 0.45 0.000, width 0.3 0.000, width 0.2 0.059; scale 4.0 0.017, scale 0.5 0.002
+
+half B, law 0:
+  f_c: 0:0.000, 0.1:0.341, 0.2:0.002, 0.35:0.000, 0.05:0.622, 0.15:0.036, 0.25:0.000, 0.3:0.000; ends 0 0.000 / 0.35 0.000
+  far-star: 0.05:0.503, 0.1:0.497; ends 0.05 0.503 / 0.1 0.497
+  companion scale: 0.5:0.003, 0.7:0.078, 1:0.359, 1.4:0.281, 2:0.180, 2.8:0.068, 4:0.031; ends 0.5 0.003 / 4 0.031
+  second width (km/s): 0:0.112, 0.045:0.098, 0.1:0.693, 0.2:0.097, 0.3:0.000, 0.45:0.000; ends 0 0.112 / 0.45 0.000
+  Q1 noise factor: 0.9:0.059, 1.2:0.060, 1.5:0.061, 1.8:0.059, 2.1:0.066, 2.4:0.071, 3:0.081, 4.2:0.130, 6:0.121, 8.4:0.190, 11.8:0.102, 16.5:0.000; ends 0.9 0.059 / 16.5 0.000
+  Q1 spread: 0:0.532, 0.1:0.468, 0.2:0.000, 0.3:0.000; ends 0 0.532 / 0.3 0.000
+  Q2 noise factor: 0.9:0.011, 1.2:0.012, 1.5:0.011, 1.8:0.011, 2.1:0.012, 2.4:0.011, 3:0.012, 4.2:0.015, 6:0.014, 8.4:0.054, 11.8:0.657, 16.5:0.179; ends 0.9 0.011 / 16.5 0.179
+  Q2 spread: 0:0.447, 0.1:0.553, 0.2:0.000, 0.3:0.000; ends 0 0.447 / 0.3 0.000
+  Q3 noise factor: 0.9:0.000, 1.2:0.000, 1.5:0.000, 1.8:0.000, 2.1:0.000, 2.4:0.000, 3:0.000, 4.2:0.000, 6:0.000, 8.4:0.000, 11.8:0.000, 16.5:1.000; ends 0.9 0.000 / 16.5 1.000
+  Q3 spread: 0:0.000, 0.1:0.180, 0.2:0.820, 0.3:0.000; ends 0 0.000 / 0.3 0.000
+  Q4 noise factor: 0.9:0.000, 1.2:0.000, 1.5:0.000, 1.8:0.000, 2.1:0.000, 2.4:0.000, 3:0.000, 4.2:0.000, 6:0.000, 8.4:0.000, 11.8:0.000, 16.5:1.000; ends 0.9 0.000 / 16.5 1.000
+  Q4 spread: 0:0.000, 0.1:0.000, 0.2:0.000, 0.3:1.000; ends 0 0.000 / 0.3 1.000
+  end shares: width 0.45 0.000, width 0.3 0.000, width 0.2 0.097; scale 4.0 0.031, scale 0.5 0.003
+  joint best node: f_c 0.05, far-star 0.05, companion scale 1.4, second width 0.1 km/s; Q1 factor 6 spread 0.1, Q2 factor 11.8 spread 0.1, Q3 factor 16.5 spread 0.2, Q4 factor 16.5 spread 0.3
+  close-bin log-evidence, seven-by-six minus nine-by-four (weight held): summed likelihood -0.000; flat prior on each grid (minus ln(42/36)) -0.154; combinations at zero likelihood 0 (nine-by-four) / 0 (seven-by-six)
+
+half B, law 1:
+  f_c: 0:0.000, 0.1:0.226, 0.2:0.000, 0.35:0.000, 0.05:0.757, 0.15:0.017, 0.25:0.000, 0.3:0.000; ends 0 0.000 / 0.35 0.000
+  far-star: 0.05:0.503, 0.1:0.497; ends 0.05 0.503 / 0.1 0.497
+  companion scale: 0.5:0.001, 0.7:0.050, 1:0.333, 1.4:0.343, 2:0.176, 2.8:0.072, 4:0.025; ends 0.5 0.001 / 4 0.025
+  second width (km/s): 0:0.125, 0.045:0.082, 0.1:0.752, 0.2:0.041, 0.3:0.000, 0.45:0.000; ends 0 0.125 / 0.45 0.000
+  Q1 noise factor: 0.9:0.045, 1.2:0.050, 1.5:0.058, 1.8:0.057, 2.1:0.065, 2.4:0.069, 3:0.110, 4.2:0.131, 6:0.178, 8.4:0.146, 11.8:0.091, 16.5:0.000; ends 0.9 0.045 / 16.5 0.000
+  Q1 spread: 0:0.416, 0.1:0.584, 0.2:0.000, 0.3:0.000; ends 0 0.416 / 0.3 0.000
+  Q2 noise factor: 0.9:0.005, 1.2:0.005, 1.5:0.005, 1.8:0.005, 2.1:0.005, 2.4:0.006, 3:0.007, 4.2:0.006, 6:0.012, 8.4:0.051, 11.8:0.727, 16.5:0.165; ends 0.9 0.005 / 16.5 0.165
+  Q2 spread: 0:0.356, 0.1:0.644, 0.2:0.000, 0.3:0.000; ends 0 0.356 / 0.3 0.000
+  Q3 noise factor: 0.9:0.000, 1.2:0.000, 1.5:0.000, 1.8:0.000, 2.1:0.000, 2.4:0.000, 3:0.000, 4.2:0.000, 6:0.000, 8.4:0.000, 11.8:0.000, 16.5:1.000; ends 0.9 0.000 / 16.5 1.000
+  Q3 spread: 0:0.000, 0.1:0.191, 0.2:0.809, 0.3:0.000; ends 0 0.000 / 0.3 0.000
+  Q4 noise factor: 0.9:0.000, 1.2:0.000, 1.5:0.000, 1.8:0.000, 2.1:0.000, 2.4:0.000, 3:0.000, 4.2:0.000, 6:0.000, 8.4:0.000, 11.8:0.000, 16.5:1.000; ends 0.9 0.000 / 16.5 1.000
+  Q4 spread: 0:0.000, 0.1:0.000, 0.2:0.000, 0.3:1.000; ends 0 0.000 / 0.3 1.000
+  end shares: width 0.45 0.000, width 0.3 0.000, width 0.2 0.041; scale 4.0 0.025, scale 0.5 0.001
+  joint best node: f_c 0.05, far-star 0.05, companion scale 1.4, second width 0.1 km/s; Q1 factor 6 spread 0.1, Q2 factor 11.8 spread 0.1, Q3 factor 16.5 spread 0.2, Q4 factor 16.5 spread 0.3
+  close-bin log-evidence, seven-by-six minus nine-by-four (weight held): summed likelihood -0.000; flat prior on each grid (minus ln(42/36)) -0.154; combinations at zero likelihood 0 (nine-by-four) / 0 (seven-by-six)
+
+half B, law 0.8:
+  f_c: 0:0.000, 0.1:0.308, 0.2:0.001, 0.35:0.000, 0.05:0.663, 0.15:0.028, 0.25:0.000, 0.3:0.000; ends 0 0.000 / 0.35 0.000
+  far-star: 0.05:0.503, 0.1:0.497; ends 0.05 0.503 / 0.1 0.497
+  companion scale: 0.5:0.001, 0.7:0.075, 1:0.376, 1.4:0.276, 2:0.181, 2.8:0.067, 4:0.024; ends 0.5 0.001 / 4 0.024
+  second width (km/s): 0:0.103, 0.045:0.106, 0.1:0.729, 0.2:0.062, 0.3:0.000, 0.45:0.000; ends 0 0.103 / 0.45 0.000
+  Q1 noise factor: 0.9:0.050, 1.2:0.052, 1.5:0.060, 1.8:0.061, 2.1:0.073, 2.4:0.074, 3:0.100, 4.2:0.121, 6:0.163, 8.4:0.172, 11.8:0.074, 16.5:0.000; ends 0.9 0.050 / 16.5 0.000
+  Q1 spread: 0:0.501, 0.1:0.499, 0.2:0.000, 0.3:0.000; ends 0 0.501 / 0.3 0.000
+  Q2 noise factor: 0.9:0.007, 1.2:0.007, 1.5:0.007, 1.8:0.008, 2.1:0.010, 2.4:0.010, 3:0.010, 4.2:0.007, 6:0.016, 8.4:0.057, 11.8:0.736, 16.5:0.125; ends 0.9 0.007 / 16.5 0.125
+  Q2 spread: 0:0.387, 0.1:0.613, 0.2:0.000, 0.3:0.000; ends 0 0.387 / 0.3 0.000
+  Q3 noise factor: 0.9:0.000, 1.2:0.000, 1.5:0.000, 1.8:0.000, 2.1:0.000, 2.4:0.000, 3:0.000, 4.2:0.000, 6:0.000, 8.4:0.000, 11.8:0.000, 16.5:1.000; ends 0.9 0.000 / 16.5 1.000
+  Q3 spread: 0:0.000, 0.1:0.243, 0.2:0.757, 0.3:0.000; ends 0 0.000 / 0.3 0.000
+  Q4 noise factor: 0.9:0.000, 1.2:0.000, 1.5:0.000, 1.8:0.000, 2.1:0.000, 2.4:0.000, 3:0.000, 4.2:0.000, 6:0.000, 8.4:0.000, 11.8:0.000, 16.5:1.000; ends 0.9 0.000 / 16.5 1.000
+  Q4 spread: 0:0.000, 0.1:0.000, 0.2:0.000, 0.3:1.000; ends 0 0.000 / 0.3 1.000
+  end shares: width 0.45 0.000, width 0.3 0.000, width 0.2 0.062; scale 4.0 0.024, scale 0.5 0.001
+  joint best node: f_c 0.05, far-star 0.05, companion scale 1.4, second width 0.1 km/s; Q1 factor 8.4 spread 0, Q2 factor 11.8 spread 0.1, Q3 factor 16.5 spread 0.2, Q4 factor 16.5 spread 0.3
+  close-bin log-evidence, seven-by-six minus nine-by-four (weight held): summed likelihood -0.000; flat prior on each grid (minus ln(42/36)) -0.154; combinations at zero likelihood 0 (nine-by-four) / 0 (seven-by-six)
+
+half B, laws 0 and 1 averaged:
+  f_c: 0:0.000, 0.1:0.283, 0.2:0.001, 0.35:0.000, 0.05:0.689, 0.15:0.026, 0.25:0.000, 0.3:0.000; ends 0 0.000 / 0.35 0.000
+  far-star: 0.05:0.503, 0.1:0.497; ends 0.05 0.503 / 0.1 0.497
+  companion scale: 0.5:0.002, 0.7:0.064, 1:0.346, 1.4:0.312, 2:0.178, 2.8:0.070, 4:0.028; ends 0.5 0.002 / 4 0.028
+  second width (km/s): 0:0.119, 0.045:0.090, 0.1:0.723, 0.2:0.069, 0.3:0.000, 0.45:0.000; ends 0 0.119 / 0.45 0.000
+  Q1 noise factor: 0.9:0.052, 1.2:0.055, 1.5:0.060, 1.8:0.058, 2.1:0.066, 2.4:0.070, 3:0.095, 4.2:0.130, 6:0.149, 8.4:0.168, 11.8:0.096, 16.5:0.000; ends 0.9 0.052 / 16.5 0.000
+  Q1 spread: 0:0.474, 0.1:0.526, 0.2:0.000, 0.3:0.000; ends 0 0.474 / 0.3 0.000
+  Q2 noise factor: 0.9:0.008, 1.2:0.008, 1.5:0.008, 1.8:0.008, 2.1:0.009, 2.4:0.008, 3:0.009, 4.2:0.010, 6:0.013, 8.4:0.053, 11.8:0.692, 16.5:0.172; ends 0.9 0.008 / 16.5 0.172
+  Q2 spread: 0:0.401, 0.1:0.599, 0.2:0.000, 0.3:0.000; ends 0 0.401 / 0.3 0.000
+  Q3 noise factor: 0.9:0.000, 1.2:0.000, 1.5:0.000, 1.8:0.000, 2.1:0.000, 2.4:0.000, 3:0.000, 4.2:0.000, 6:0.000, 8.4:0.000, 11.8:0.000, 16.5:1.000; ends 0.9 0.000 / 16.5 1.000
+  Q3 spread: 0:0.000, 0.1:0.185, 0.2:0.815, 0.3:0.000; ends 0 0.000 / 0.3 0.000
+  Q4 noise factor: 0.9:0.000, 1.2:0.000, 1.5:0.000, 1.8:0.000, 2.1:0.000, 2.4:0.000, 3:0.000, 4.2:0.000, 6:0.000, 8.4:0.000, 11.8:0.000, 16.5:1.000; ends 0.9 0.000 / 16.5 1.000
+  Q4 spread: 0:0.000, 0.1:0.000, 0.2:0.000, 0.3:1.000; ends 0 0.000 / 0.3 1.000
+  end shares: width 0.45 0.000, width 0.3 0.000, width 0.2 0.069; scale 4.0 0.028, scale 0.5 0.002
+
+the four triggers on the real close pairs (edge posterior: laws 0 and 1 averaged, as the rule reads it):
+  half A: second width 0.104/0.108/0.729/0.059/0.000/0.000; companion scale 0.002/0.095/0.288/0.347/0.182/0.068/0.017; Q1 spread 0.368/0.632/0.000/0.000; Q2 spread 0.361/0.639/0.000/0.000; f_c 0.000/0.269/0.001/0.000/0.708/0.023/0.000/0.000
+    joint best node at law 0 / law 1: scale 1.4 / 1.4, second width 0.1 / 0.1, Q1 spread 0.1 / 0.1, Q2 spread 0.1 / 0.1
+    R0: no stop clause fires
+    R1: no stop clause fires
+    R2: no stop clause fires
+    R3: no stop clause fires
+  half B: second width 0.119/0.090/0.723/0.069/0.000/0.000; companion scale 0.002/0.064/0.346/0.312/0.178/0.070/0.028; Q1 spread 0.474/0.526/0.000/0.000; Q2 spread 0.401/0.599/0.000/0.000; f_c 0.000/0.283/0.001/0.000/0.689/0.026/0.000/0.000
+    joint best node at law 0 / law 1: scale 1.4 / 1.4, second width 0.1 / 0.1, Q1 spread 0.1 / 0.1, Q2 spread 0.1 / 0.1
+    R0: no stop clause fires
+    R1: no stop clause fires
+    R2: no stop clause fires
+    R3: no stop clause fires
+
+MOCK SKIES on the seven-by-six grid: 200 per truth, the gate's seeds, truths one joint draw from the real close pairs' seven-by-six posterior at the truth's amplitude; close-bin rows from the seven-by-six tables; read under R0 to R3
+CHECK drawn-76: every drawn sky holds the registered close-bin count: 600 of 600 -> PASS
+
+RESULT: skies that go on to be read, of 200 per truth (exact 95 per cent interval); the chance that a fresh gate of 200 reaches its line 160 (betabinom.sf(159, 200, read + 1, 200 - read + 1)); this look's line 180
+  R0: N 176 [165.3, 184.3] P(reach 160) 0.986; CT1 186 [177.1, 192.2] P(reach 160) 1.000; CT08 181 [171.1, 188.4] P(reach 160) 0.999; at or above 180 under all three: no
+  R1: N 176 [165.3, 184.3] P(reach 160) 0.986; CT1 186 [177.1, 192.2] P(reach 160) 1.000; CT08 181 [171.1, 188.4] P(reach 160) 0.999; at or above 180 under all three: no
+  R2: N 165 [153.0, 175.0] P(reach 160) 0.746; CT1 171 [159.7, 180.1] P(reach 160) 0.929; CT08 173 [161.9, 181.8] P(reach 160) 0.960; at or above 180 under all three: no
+  R3: N 143 [129.4, 155.3] P(reach 160) 0.026; CT1 132 [118.0, 145.1] P(reach 160) 0.001; CT08 133 [119.0, 146.0] P(reach 160) 0.001; at or above 180 under all three: no
+stops per clause (a sky stopped by two clauses counts under both):
+  R0: N kw_stop 24, ws_stop 0, sq_stop 0, fc_grown_high 0; CT1 kw_stop 14, ws_stop 0, sq_stop 0, fc_grown_high 0; CT08 kw_stop 19, ws_stop 0, sq_stop 0, fc_grown_high 0
+  R1: N kw_stop 24, ws_stop 0, sq_stop 0, fc_grown_high 0; CT1 kw_stop 14, ws_stop 0, sq_stop 0, fc_grown_high 0; CT08 kw_stop 19, ws_stop 0, sq_stop 0, fc_grown_high 0
+  R2: N kw_stop 35, ws_stop 0, sq_stop 0, fc_grown_high 0; CT1 kw_stop 29, ws_stop 0, sq_stop 0, fc_grown_high 0; CT08 kw_stop 27, ws_stop 0, sq_stop 0, fc_grown_high 0
+  R3: N kw_stop 57, ws_stop 0, sq_stop 0, fc_grown_high 0; CT1 kw_stop 68, ws_stop 0, sq_stop 0, fc_grown_high 0; CT08 kw_stop 67, ws_stop 0, sq_stop 0, fc_grown_high 0
+stops by the truth node of the second width (stopped / skies with that node), per trigger:
+  R0: N 0: 4/23, 0.045: 2/19, 0.1: 12/137, 0.2: 6/21, 0.3: 0/0, 0.45: 0/0; CT1 0: 3/22, 0.045: 0/19, 0.1: 8/155, 0.2: 3/4, 0.3: 0/0, 0.45: 0/0; CT08 0: 2/16, 0.045: 4/33, 0.1: 12/143, 0.2: 1/8, 0.3: 0/0, 0.45: 0/0
+  R1: N 0: 4/23, 0.045: 2/19, 0.1: 12/137, 0.2: 6/21, 0.3: 0/0, 0.45: 0/0; CT1 0: 3/22, 0.045: 0/19, 0.1: 8/155, 0.2: 3/4, 0.3: 0/0, 0.45: 0/0; CT08 0: 2/16, 0.045: 4/33, 0.1: 12/143, 0.2: 1/8, 0.3: 0/0, 0.45: 0/0
+  R2: N 0: 6/23, 0.045: 4/19, 0.1: 14/137, 0.2: 11/21, 0.3: 0/0, 0.45: 0/0; CT1 0: 7/22, 0.045: 2/19, 0.1: 17/155, 0.2: 3/4, 0.3: 0/0, 0.45: 0/0; CT08 0: 3/16, 0.045: 7/33, 0.1: 15/143, 0.2: 2/8, 0.3: 0/0, 0.45: 0/0
+  R3: N 0: 10/23, 0.045: 6/19, 0.1: 26/137, 0.2: 15/21, 0.3: 0/0, 0.45: 0/0; CT1 0: 8/22, 0.045: 9/19, 0.1: 47/155, 0.2: 4/4, 0.3: 0/0, 0.45: 0/0; CT08 0: 6/16, 0.045: 15/33, 0.1: 41/143, 0.2: 5/8, 0.3: 0/0, 0.45: 0/0
+stops by the truth node of the companion scale (stopped / skies with that node), per trigger:
+  R0: N 0.5: 1/1, 0.7: 4/13, 1: 5/61, 1.4: 4/68, 2: 5/37, 2.8: 2/16, 4: 3/4; CT1 0.5: 0/0, 0.7: 3/10, 1: 2/53, 1.4: 2/76, 2: 2/33, 2.8: 4/23, 4: 1/5; CT08 0.5: 0/0, 0.7: 7/20, 1: 6/74, 1.4: 3/53, 2: 1/40, 2.8: 1/12, 4: 1/1
+  R1: N 0.5: 1/1, 0.7: 4/13, 1: 5/61, 1.4: 4/68, 2: 5/37, 2.8: 2/16, 4: 3/4; CT1 0.5: 0/0, 0.7: 3/10, 1: 2/53, 1.4: 2/76, 2: 2/33, 2.8: 4/23, 4: 1/5; CT08 0.5: 0/0, 0.7: 7/20, 1: 6/74, 1.4: 3/53, 2: 1/40, 2.8: 1/12, 4: 1/1
+  R2: N 0.5: 1/1, 0.7: 4/13, 1: 6/61, 1.4: 9/68, 2: 7/37, 2.8: 4/16, 4: 4/4; CT1 0.5: 0/0, 0.7: 4/10, 1: 3/53, 1.4: 5/76, 2: 6/33, 2.8: 10/23, 4: 1/5; CT08 0.5: 0/0, 0.7: 8/20, 1: 6/74, 1.4: 7/53, 2: 1/40, 2.8: 4/12, 4: 1/1
+  R3: N 0.5: 1/1, 0.7: 5/13, 1: 9/61, 1.4: 19/68, 2: 13/37, 2.8: 6/16, 4: 4/4; CT1 0.5: 0/0, 0.7: 7/10, 1: 14/53, 1.4: 15/76, 2: 14/33, 2.8: 17/23, 4: 1/5; CT08 0.5: 0/0, 0.7: 16/20, 1: 18/74, 1.4: 12/53, 2: 11/40, 2.8: 9/12, 4: 1/1
+stop clauses by end (count of half-fires that stopped a sky; median share on the end):
+  R0: kw_stop kw high (4) 34, median share 0.669; kw_stop kw low (0.5) 44, median share 0.682
+  R1: kw_stop kw high (4) 34, median share 0.669; kw_stop kw low (0.5) 44, median share 0.682
+  R2: kw_stop kw high (4) 76, median share 0.478; kw_stop kw low (0.5) 57, median share 0.628
+  R3: kw_stop kw high (4) 175, median share 0.288; kw_stop kw low (0.5) 135, median share 0.394
+mock-sky run time 143 s
+
+THE READING (fixed in dated addition 4): a trigger meets the completion need of this look if at least 180 of 200 skies go on to be read under each of the three truths; R0 first
+  R0: read 176/186/181; meets 180: no; question 7 shares of stops by the moved axis's clause: S2 0.803, S3 0.825, S4 1.000, pooled 1577/1800 = 0.876
+  R1: read 176/186/181; meets 180: no; question 7 shares of stops by the moved axis's clause: S2 0.803, S3 0.825, S4 0.953, pooled 1549/1800 = 0.861
+  R2: read 165/171/173; meets 180: no; question 7 shares of stops by the moved axis's clause: S2 0.857, S3 0.863, S4 0.988, pooled 1625/1800 = 0.903
+  R3: read 143/132/133; meets 180: no; question 7 shares of stops by the moved axis's clause: S2 0.958, S3 0.945, S4 0.995, pooled 1739/1800 = 0.966
+  OUTCOME: none. No trigger reaches 180 of 200 under each truth on the longer grids.
+
+one line per mock sky (seven-by-six grid): truth, k, half, truth scale, truth second width, then status [stop clauses] under R0, R1, R2, R3
+  W N 0 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 1 B kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 2 A kw 0.7 ws 0.045 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 3 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 4 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 5 B kw 0.5 ws 0.1 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W N 6 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 7 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 8 A kw 0.7 ws 0.1 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W N 9 B kw 2.8 ws 0.2 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W N 10 A kw 2 ws 0.2 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W N 11 B kw 2.8 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 12 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 13 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 14 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 15 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 16 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 17 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 18 A kw 1.4 ws 0 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 19 B kw 4 ws 0.2 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W N 20 A kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 21 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 22 A kw 1.4 ws 0.045 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 23 B kw 1.4 ws 0.1 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W N 24 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 25 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 26 A kw 2 ws 0.2 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 27 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 28 A kw 1.4 ws 0 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W N 29 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 30 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 31 B kw 2.8 ws 0.045 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W N 32 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 33 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 34 A kw 2.8 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 35 B kw 2 ws 0.2 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W N 36 A kw 0.7 ws 0.045 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W N 37 B kw 0.7 ws 0.1 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W N 38 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 39 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 40 A kw 4 ws 0.2 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W N 41 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:stop[kw_stop] R3:stop[kw_stop]
+  W N 42 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 43 B kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 44 A kw 2 ws 0.2 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 45 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 46 A kw 2.8 ws 0.2 R0:read[] R1:read[] R2:stop[kw_stop] R3:stop[kw_stop]
+  W N 47 B kw 1 ws 0 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W N 48 A kw 1.4 ws 0.2 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W N 49 B kw 2.8 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 50 A kw 1 ws 0.045 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 51 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 52 A kw 2 ws 0 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 53 B kw 1.4 ws 0.1 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W N 54 A kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 55 B kw 1 ws 0 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 56 A kw 0.7 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 57 B kw 2.8 ws 0 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 58 A kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W N 59 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W N 60 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 61 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 62 A kw 0.7 ws 0.045 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 63 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 64 A kw 1.4 ws 0 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 65 B kw 1.4 ws 0.2 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 66 A kw 2 ws 0 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 67 B kw 0.7 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 68 A kw 2 ws 0.2 R0:read[] R1:read[] R2:stop[kw_stop] R3:stop[kw_stop]
+  W N 69 B kw 2.8 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W N 70 A kw 2 ws 0 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 71 B kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 72 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 73 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 74 A kw 0.7 ws 0.045 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 75 B kw 2.8 ws 0.045 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 76 A kw 1.4 ws 0.045 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 77 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 78 A kw 1.4 ws 0.2 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W N 79 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W N 80 A kw 1.4 ws 0 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W N 81 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 82 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 83 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 84 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 85 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 86 A kw 1.4 ws 0.045 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 87 B kw 4 ws 0.2 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W N 88 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 89 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 90 A kw 1.4 ws 0.2 R0:read[] R1:read[] R2:stop[kw_stop] R3:stop[kw_stop]
+  W N 91 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 92 A kw 2.8 ws 0.045 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 93 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 94 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 95 B kw 1.4 ws 0 R0:read[] R1:read[] R2:stop[kw_stop] R3:stop[kw_stop]
+  W N 96 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 97 B kw 2 ws 0.2 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 98 A kw 2 ws 0 R0:read[] R1:read[] R2:stop[kw_stop] R3:stop[kw_stop]
+  W N 99 B kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 100 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 101 B kw 2 ws 0.045 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W N 102 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 103 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 104 A kw 0.7 ws 0 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W N 105 B kw 2.8 ws 0.045 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 106 A kw 1.4 ws 0.1 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W N 107 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 108 A kw 2.8 ws 0 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 109 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W N 110 A kw 1 ws 0 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 111 B kw 2.8 ws 0.2 R0:read[] R1:read[] R2:stop[kw_stop] R3:stop[kw_stop]
+  W N 112 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 113 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 114 A kw 2 ws 0.2 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W N 115 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 116 A kw 1.4 ws 0 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 117 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 118 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 119 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 120 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 121 B kw 4 ws 0.2 R0:read[] R1:read[] R2:stop[kw_stop] R3:stop[kw_stop]
+  W N 122 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 123 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 124 A kw 0.7 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W N 125 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 126 A kw 2 ws 0.2 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 127 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 128 A kw 1 ws 0 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W N 129 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 130 A kw 2 ws 0 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 131 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 132 A kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 133 B kw 1 ws 0.1 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W N 134 A kw 1 ws 0.1 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W N 135 B kw 1.4 ws 0.1 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W N 136 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 137 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 138 A kw 2.8 ws 0.2 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 139 B kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W N 140 A kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W N 141 B kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 142 A kw 1.4 ws 0.045 R0:read[] R1:read[] R2:stop[kw_stop] R3:stop[kw_stop]
+  W N 143 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 144 A kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 145 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 146 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 147 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 148 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 149 B kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 150 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 151 B kw 1 ws 0.045 R0:read[] R1:read[] R2:stop[kw_stop] R3:stop[kw_stop]
+  W N 152 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:stop[kw_stop] R3:stop[kw_stop]
+  W N 153 B kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 154 A kw 0.7 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 155 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 156 A kw 2 ws 0 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 157 B kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 158 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 159 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 160 A kw 2 ws 0.1 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W N 161 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 162 A kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W N 163 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 164 A kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 165 B kw 2 ws 0.2 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W N 166 A kw 2.8 ws 0.1 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W N 167 B kw 1 ws 0 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W N 168 A kw 1.4 ws 0 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 169 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W N 170 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 171 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 172 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W N 173 B kw 2.8 ws 0.045 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 174 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 175 B kw 0.7 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 176 A kw 2 ws 0.045 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 177 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 178 A kw 1 ws 0.1 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W N 179 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 180 A kw 1 ws 0.045 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W N 181 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 182 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 183 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W N 184 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 185 B kw 2 ws 0 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W N 186 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 187 B kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 188 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 189 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 190 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 191 B kw 1.4 ws 0 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W N 192 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 193 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 194 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 195 B kw 0.7 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 196 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 197 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 198 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W N 199 B kw 1.4 ws 0.045 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 0 A kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 1 B kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 2 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 3 B kw 1.4 ws 0 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 4 A kw 2.8 ws 0.1 R0:read[] R1:read[] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT1 5 B kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 6 A kw 2 ws 0.2 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT1 7 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 8 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT1 9 B kw 2.8 ws 0.045 R0:read[] R1:read[] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT1 10 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT1 11 B kw 2 ws 0.045 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT1 12 A kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 13 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 14 A kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT1 15 B kw 2.8 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 16 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT1 17 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT1 18 A kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 19 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 20 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 21 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 22 A kw 1 ws 0 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT1 23 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 24 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 25 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 26 A kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 27 B kw 2.8 ws 0.045 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 28 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 29 B kw 1 ws 0.045 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 30 A kw 1.4 ws 0 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 31 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 32 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 33 B kw 4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 34 A kw 2.8 ws 0.045 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT1 35 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 36 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 37 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 38 A kw 1.4 ws 0.1 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT1 39 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 40 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 41 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 42 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT1 43 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 44 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 45 B kw 2 ws 0 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 46 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 47 B kw 1.4 ws 0.045 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 48 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 49 B kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 50 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT1 51 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 52 A kw 2.8 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT1 53 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 54 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 55 B kw 1 ws 0.045 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 56 A kw 0.7 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 57 B kw 1 ws 0 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 58 A kw 0.7 ws 0.1 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT1 59 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 60 A kw 0.7 ws 0.1 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT1 61 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 62 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT1 63 B kw 2.8 ws 0.2 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT1 64 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 65 B kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 66 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 67 B kw 4 ws 0 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 68 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 69 B kw 2 ws 0 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT1 70 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 71 B kw 2.8 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT1 72 A kw 1 ws 0 R0:read[] R1:read[] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT1 73 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 74 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 75 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 76 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT1 77 B kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 78 A kw 0.7 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 79 B kw 4 ws 0 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 80 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 81 B kw 4 ws 0 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 82 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 83 B kw 2.8 ws 0 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 84 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 85 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 86 A kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 87 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 88 A kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 89 B kw 2.8 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 90 A kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 91 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 92 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT1 93 B kw 2.8 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT1 94 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 95 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT1 96 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 97 B kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT1 98 A kw 2 ws 0.045 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT1 99 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT1 100 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 101 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT1 102 A kw 1 ws 0.1 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT1 103 B kw 0.7 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT1 104 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 105 B kw 2.8 ws 0.2 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT1 106 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 107 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 108 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT1 109 B kw 1.4 ws 0.045 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 110 A kw 1.4 ws 0.045 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 111 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 112 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 113 B kw 1.4 ws 0 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 114 A kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 115 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT1 116 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 117 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT1 118 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 119 B kw 2.8 ws 0 R0:read[] R1:read[] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT1 120 A kw 1.4 ws 0.1 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT1 121 B kw 1.4 ws 0 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 122 A kw 0.7 ws 0.045 R0:read[] R1:read[] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT1 123 B kw 2 ws 0 R0:read[] R1:read[] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT1 124 A kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT1 125 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 126 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 127 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 128 A kw 2.8 ws 0 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT1 129 B kw 1.4 ws 0 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 130 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 131 B kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 132 A kw 1 ws 0.045 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 133 B kw 2 ws 0.1 R0:read[] R1:read[] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT1 134 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 135 B kw 2.8 ws 0.2 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT1 136 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 137 B kw 2.8 ws 0.1 R0:read[] R1:read[] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT1 138 A kw 1.4 ws 0 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 139 B kw 2.8 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 140 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 141 B kw 1.4 ws 0.045 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 142 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 143 B kw 2 ws 0.045 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT1 144 A kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 145 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 146 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 147 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 148 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 149 B kw 2 ws 0.1 R0:read[] R1:read[] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT1 150 A kw 2.8 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT1 151 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 152 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 153 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 154 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 155 B kw 2.8 ws 0 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT1 156 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT1 157 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT1 158 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT1 159 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 160 A kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 161 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT1 162 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 163 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 164 A kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 165 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 166 A kw 1.4 ws 0.045 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT1 167 B kw 2.8 ws 0.1 R0:read[] R1:read[] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT1 168 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 169 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 170 A kw 2.8 ws 0 R0:read[] R1:read[] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT1 171 B kw 2.8 ws 0.1 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT1 172 A kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT1 173 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 174 A kw 0.7 ws 0.1 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT1 175 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT1 176 A kw 2 ws 0.1 R0:read[] R1:read[] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT1 177 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 178 A kw 1.4 ws 0.045 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT1 179 B kw 0.7 ws 0.045 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 180 A kw 0.7 ws 0.045 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT1 181 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 182 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 183 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 184 A kw 0.7 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT1 185 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT1 186 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 187 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 188 A kw 2 ws 0.045 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 189 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 190 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 191 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 192 A kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT1 193 B kw 2.8 ws 0 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 194 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 195 B kw 4 ws 0.1 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT1 196 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT1 197 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 198 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT1 199 B kw 1.4 ws 0 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 0 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 1 B kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 2 A kw 0.7 ws 0.1 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT08 3 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 4 A kw 1 ws 0.045 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 5 B kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 6 A kw 0.7 ws 0.045 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT08 7 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 8 A kw 1.4 ws 0.045 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 9 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 10 A kw 1.4 ws 0.045 R0:read[] R1:read[] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT08 11 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 12 A kw 0.7 ws 0.1 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT08 13 B kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 14 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 15 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 16 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 17 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 18 A kw 0.7 ws 0.1 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT08 19 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 20 A kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT08 21 B kw 2 ws 0.045 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT08 22 A kw 0.7 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT08 23 B kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 24 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 25 B kw 2.8 ws 0.2 R0:read[] R1:read[] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT08 26 A kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 27 B kw 0.7 ws 0.045 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 28 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 29 B kw 2 ws 0 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT08 30 A kw 1.4 ws 0.045 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 31 B kw 1 ws 0.1 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT08 32 A kw 2 ws 0.045 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 33 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT08 34 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 35 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 36 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 37 B kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 38 A kw 2.8 ws 0.045 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 39 B kw 1.4 ws 0 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 40 A kw 0.7 ws 0.1 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT08 41 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 42 A kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 43 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 44 A kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 45 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 46 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 47 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT08 48 A kw 2.8 ws 0.2 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT08 49 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 50 A kw 0.7 ws 0.045 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT08 51 B kw 1.4 ws 0.045 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 52 A kw 2 ws 0 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 53 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 54 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 55 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 56 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 57 B kw 0.7 ws 0.045 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT08 58 A kw 1 ws 0 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT08 59 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 60 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 61 B kw 1.4 ws 0 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT08 62 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 63 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 64 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 65 B kw 4 ws 0 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT08 66 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 67 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT08 68 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 69 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 70 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT08 71 B kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 72 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT08 73 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 74 A kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 75 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT08 76 A kw 2 ws 0.045 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 77 B kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 78 A kw 0.7 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT08 79 B kw 2.8 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT08 80 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 81 B kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 82 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 83 B kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 84 A kw 2.8 ws 0.2 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT08 85 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 86 A kw 1.4 ws 0.045 R0:read[] R1:read[] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT08 87 B kw 0.7 ws 0.1 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT08 88 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT08 89 B kw 1.4 ws 0 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 90 A kw 1.4 ws 0.045 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 91 B kw 0.7 ws 0.045 R0:read[] R1:read[] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT08 92 A kw 1.4 ws 0.045 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 93 B kw 1 ws 0.045 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 94 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 95 B kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 96 A kw 0.7 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 97 B kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT08 98 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 99 B kw 1 ws 0.045 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 100 A kw 1.4 ws 0.045 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT08 101 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT08 102 A kw 2 ws 0 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 103 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT08 104 A kw 0.7 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT08 105 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 106 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 107 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 108 A kw 2.8 ws 0.2 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 109 B kw 0.7 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 110 A kw 2 ws 0 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 111 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 112 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 113 B kw 2.8 ws 0.2 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT08 114 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 115 B kw 2.8 ws 0.2 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT08 116 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 117 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT08 118 A kw 1.4 ws 0.2 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 119 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 120 A kw 2.8 ws 0.045 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT08 121 B kw 2 ws 0.2 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 122 A kw 1 ws 0.045 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT08 123 B kw 2 ws 0.1 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT08 124 A kw 0.7 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 125 B kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT08 126 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 127 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT08 128 A kw 1.4 ws 0.045 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT08 129 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 130 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 131 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 132 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 133 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 134 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 135 B kw 0.7 ws 0.045 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT08 136 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 137 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 138 A kw 2 ws 0 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 139 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 140 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 141 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT08 142 A kw 2 ws 0.045 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 143 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 144 A kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 145 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 146 A kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT08 147 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 148 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 149 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT08 150 A kw 0.7 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT08 151 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 152 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 153 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT08 154 A kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT08 155 B kw 1.4 ws 0.1 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT08 156 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT08 157 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 158 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 159 B kw 1 ws 0 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 160 A kw 2 ws 0.045 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT08 161 B kw 1 ws 0 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 162 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 163 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 164 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 165 B kw 1 ws 0.045 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 166 A kw 0.7 ws 0.045 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT08 167 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 168 A kw 1 ws 0.1 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT08 169 B kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 170 A kw 1.4 ws 0.045 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 171 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 172 A kw 2.8 ws 0 R0:read[] R1:read[] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT08 173 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 174 A kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 175 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 176 A kw 1.4 ws 0 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 177 B kw 2.8 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 178 A kw 1 ws 0.1 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT08 179 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 180 A kw 1 ws 0 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT08 181 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 182 A kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 183 B kw 0.7 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT08 184 A kw 1 ws 0.045 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 185 B kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 186 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 187 B kw 2 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT08 188 A kw 2.8 ws 0.1 R0:read[] R1:read[] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT08 189 B kw 2 ws 0 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 190 A kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 191 B kw 1.4 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 192 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT08 193 B kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 194 A kw 1 ws 0.1 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 195 B kw 2 ws 0.045 R0:read[] R1:read[] R2:read[] R3:stop[kw_stop]
+  W CT08 196 A kw 2 ws 0.045 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 197 B kw 1 ws 0.045 R0:read[] R1:read[] R2:read[] R3:read[]
+  W CT08 198 A kw 1.4 ws 0.1 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+  W CT08 199 B kw 1 ws 0.1 R0:stop[kw_stop] R1:stop[kw_stop] R2:stop[kw_stop] R3:stop[kw_stop]
+
+CHECK gate1-unchanged: the three gate-1 files hash the same at the end: data/dr4_wb2_decide_b1_all.txt 7eb49c617c0e40834f468e0a925ca98fea50340e04f0ee0cd22d3c71000e7bd1; data/dr4_wb2_decide_b1_all.pkl de6704801b7fca869a38ee217aab03b0462cb96e9eaf055c7242e3df906a8b18; data/dr4_wb2_gate_B1.txt af44015f558dea091ad50197278ef80f656c5b548d409d8f22586dfab0f051c0 -> PASS
+CHECK no-file-written: data/: no file changed ([]) and none added (['dr4_wb3_join_674.txt', 'dr4_wb3_regress_run1_FAIL.txt', 'dr4_wb3_tables_console_wb3q730w20rnp101.err.txt']) before the output of this program -> FAIL
+CHECK frozen-checks: the frozen program's own checks during this run: 0, failed [] -> PASS
+inputs: data/dr4_wb1_data_B1.npz SHA-256 8d89b33fa392e461bae3be1ed6089d2e715bc8876525cf218f509472f07b2f1e; data/dr4_wb1_data_B1_pairs.csv SHA-256 9cef0bc5f4acd80d45df990b9824bc2f2b4a3bcf6bb55c8b71894dac53b24e81; data/dr4_wb1_data_B1_status.txt SHA-256 092f94d89171629b239966c788e387a7464196197750185dace77b75e7b0de38; data/dr4_wb2_decide_b1_all.pkl SHA-256 de6704801b7fca869a38ee217aab03b0462cb96e9eaf055c7242e3df906a8b18; data/dr4_wb1_pull_A_20261219T112642Z/kept_pairs.csv SHA-256 456790b6556f9dba219eee2cba46bd6c1d225beb6ff386f6d64db4204d0fc33e; data/dr4_wb2_look_trial.txt SHA-256 e5549f132dcbd1558de25f22d4cf3f286f66796ecfc64fbcef92dfc54a05f76d; data/dr4_wb2_look_rules.txt SHA-256 6f32449fe4a5b1eebbc677958c52ba2626c3a41922bd59ed7abe09fa91fda92a; the decision program calcs/dr4_wb2_decide.py SHA-256 4965a0bc0b756877f3a563d91e72f0042e92e4eda2b979f2faf4115cb0f02df6; calcs/dr4_wb2_look_rules.py SHA-256 917f23a39de07ed79e7cb5088102168d97e9f857c11146027ec0a97571f0b5a6; calcs/dr4_wb2_look_tables_ws.py SHA-256 1f234637f1a45c0feca313403415ea783c60de0821690500150ef1e98bbf571f
+  table data/stage9i_tables_t3wb1q674w20rnp31_31_BE.npz 4674416 bytes
+  table data/stage9i_lpp_t3wb1q674w20rnp31_31_BE.npy 1274019968 bytes
+  table data/stage9i_tables_t3wb2xq674w20rnp31_31_BE.npz 3126128 bytes SHA-256 a5d0ce0d1df6fb42c800adf3f1756047257c13b0eb86a50bd47a59857f126496
+  table data/stage9i_lpp_t3wb2xq674w20rnp31_31_BE.npy 849346688 bytes SHA-256 4c56eaeab2c112d3be0dafa6c3c1f27056cb03c1a06a07c4689309069b694f2f
+  table data/stage9i_tables_t3wb1q674w20rnp202_202_BE.npz 4674416 bytes
+  table data/stage9i_lpp_t3wb1q674w20rnp202_202_BE.npy 1274019968 bytes
+  table data/stage9i_tables_t3wb2xq674w20rnp202_202_BE.npz 3126128 bytes SHA-256 18b7b47d661e103fc564380c207296faebcbeac6a319d6ef9e96de7731c87fb7
+  table data/stage9i_lpp_t3wb2xq674w20rnp202_202_BE.npy 849346688 bytes SHA-256 22001d2eef9b0cbf185c5167f16e3762f67ef002156a1e8114451253c2cc4d8b
+  table data/stage9i_tables_t3wb1q674w20rnp404_404_BE.npz 4674416 bytes
+  table data/stage9i_lpp_t3wb1q674w20rnp404_404_BE.npy 1274019968 bytes
+  table data/stage9i_tables_t3wb2xq674w20rnp404_404_BE.npz 3126128 bytes SHA-256 7016ddd64d175dcb8b30c29c4ffa97415693b37a7326e4fce532e484034dc27f
+  table data/stage9i_lpp_t3wb2xq674w20rnp404_404_BE.npy 849346688 bytes SHA-256 8f45df8e7141ea991638b1a1894941d74f5d8dee4dfe68756ee43908f2f43100
+  table data/stage9i_tables_t3wb1q674w20rnp101_101_BE.npz 4674416 bytes
+  table data/stage9i_lpp_t3wb1q674w20rnp101_101_BE.npy 1274019968 bytes
+  table data/stage9i_tables_t3wb2xq674w20rnp101_101_BE.npz 3126128 bytes SHA-256 74c6eb6255d7532c7e8ecbe719af42a21c91f5fea713640d42dd22087ab7dceb
+  table data/stage9i_lpp_t3wb2xq674w20rnp101_101_BE.npy 849346688 bytes SHA-256 a367c6bbe46e629f1be53f88a2fcf5e934ccbedca681ef0aac9c7f5c0173b07d
+  table data/stage9i_tables_t3wb1q674w20rnp303_303_BE.npz 4674416 bytes
+  table data/stage9i_lpp_t3wb1q674w20rnp303_303_BE.npy 1274019968 bytes
+  table data/stage9i_tables_t3wb2xq674w20rnp303_303_BE.npz 3126128 bytes SHA-256 2c682798b2d68361fc9648e5f7cfe06773d9e4f70bf45c48562a50e24363edef
+  table data/stage9i_lpp_t3wb2xq674w20rnp303_303_BE.npy 849346688 bytes SHA-256 83462d9cadca566042fc418323bbc9a4992400a52027d4d4f32832e01afc4438
+  table data/stage9i_tables_t3wb1q674w20rnp505_505_BE.npz 4674416 bytes
+  table data/stage9i_lpp_t3wb1q674w20rnp505_505_BE.npy 1274019968 bytes
+  table data/stage9i_tables_t3wb2xq674w20rnp505_505_BE.npz 3126128 bytes SHA-256 309f1ec593f51d08e0f81532bed64f8fb90f73767325e740d1a73adb3710426b
+  table data/stage9i_lpp_t3wb2xq674w20rnp505_505_BE.npy 849346688 bytes SHA-256 e78d7aff7f9f4a0ad89e978858f0dccd1390b3a74ab3312c4fa8b382bf1874da
+  table data/stage9i_tables_t3wb2yq674w20rnp31_31_BE.npz 4093808 bytes SHA-256 93b8a67014fcf3b9898f5092516d4b9f51bc3623d9a4d8c14e1f987a8eebebd1
+  table data/stage9i_lpp_t3wb2yq674w20rnp31_31_BE.npy 1114767488 bytes SHA-256 76090a937d663a12b7404e77ac027811b4c15a523767c7e9e52362f4f4ecefe3
+  table data/stage9i_tables_t3wb2yq674w20rnp202_202_BE.npz 4093808 bytes SHA-256 e94cd89cfaaa2b92575a3919d2514c3e5a92adcd8821fe44ad488e51594cf9c8
+  table data/stage9i_lpp_t3wb2yq674w20rnp202_202_BE.npy 1114767488 bytes SHA-256 531e92ff51873fe950e8640483bc4897e8771acc013bfb1a2b351979fc6dcb30
+  table data/stage9i_tables_t3wb2yq674w20rnp404_404_BE.npz 4093808 bytes SHA-256 fb63d808bea62c90d9c886365d45a77a60535e146810fa14b9c8fa80722fced5
+  table data/stage9i_lpp_t3wb2yq674w20rnp404_404_BE.npy 1114767488 bytes SHA-256 e477778eb1587f21952cb38e689b2763f70a93e2aceaf04951001f68569772c2
+  table data/stage9i_tables_t3wb2yq674w20rnp101_101_BE.npz 4093808 bytes SHA-256 cc22850f705ea0b9601cf37dbf01044fd145336b2379c8f9d366d6638a4060e0
+  table data/stage9i_lpp_t3wb2yq674w20rnp101_101_BE.npy 1114767488 bytes SHA-256 27d1a6c2791ca026c727c3bd3c976256f6de2165196e2884fb3aab4f32a23d16
+  table data/stage9i_tables_t3wb2yq674w20rnp303_303_BE.npz 4093808 bytes SHA-256 7d9208cdbce22bc1d4a021c5f89cb3e73c73ce9f4aff59c2076898671847c42f
+  table data/stage9i_lpp_t3wb2yq674w20rnp303_303_BE.npy 1114767488 bytes SHA-256 b7322c0f256ebf2befbe562b3d5d996632987bce09c87cdd8f708cbcc1689bca
+  table data/stage9i_tables_t3wb2yq674w20rnp505_505_BE.npz 4093808 bytes SHA-256 d13c7f2a4ce1c16ed2e580a6c69c5a2607356c6378086d06bd4588eedd6177c2
+  table data/stage9i_lpp_t3wb2yq674w20rnp505_505_BE.npy 1114767488 bytes SHA-256 fdab5fa62b4a1dcf5e316af961c7620fa00585614b1c355213aa88d64fef85fe
+run times (s): check (c) and loading 413 in all; nine-by-four skies 122; seven-by-six skies 143
+run ended 2026-12-21 05:47:39 UTC; run time 422 s
+checks: 26 of 27 PASS; FAILED: ['no-file-written']
