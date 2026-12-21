@@ -1278,6 +1278,35 @@ amendment.
    (interruptions), 7 (the readings: the letter is decided on the four values of T) and 8; and item 5 as far as item 4 of this amendment does not
    change it (the companion fraction, its box, and every nuisance of a mock sky drawn from the fit of the close pairs).
 
+## 9F. Amendment of 2026-12-21 (second of that day): test WB3 stopped; its cells are carried, unchanged, to test WB4 on the same unread wide pairs
+
+**Status: dated amendment.** §9A to §9E are not edited. Committed alone and pushed before the registration it serves (PREREG-DR4-WB4.md) and before
+any motion of a wide pair of that test is requested from the archive. Written after test WB3 stopped at its power mark 3, a gate on mock skies, on
+2026-12-21 (commits 882868a and 0e45381). §9D, and through it §9E, carries the rule of §9C that after a stop the wide pairs "may enter a later test
+only under a new registration and a new dated amendment, both public before those pairs are pulled". This is that amendment; a reader should weigh it
+as the fourth of its kind, written after three stops. The stop of WB3 was reported to the author on 2026-12-21 with the plan of WB4; the author has
+not signed this amendment. Where this amendment and the registration's page differ on how a rule is applied, the page holds; the cells and their
+amounts are those of this amendment.
+
+1. **WB3.** It stopped before its wide pairs were pulled and contributes 0 (§9C item 2: "a stop, an unnamed outcome or a test not run: 0"). The
+   anomaly-real number stays 35 and the mechanism number 8.
+2. **The new test.** WB4: Newton against the Cadoni-Tuveri law at its predicted strength, on the same 11,348 wide pairs of the list frozen for WB1,
+   none of whose motions has been read in DR4 or in EDR3. The close pairs of that list, which are read, fit the nuisances.
+3. **Its cells.** Those of §9C item 2, unchanged: DETECTION +6, SUPPORT +3, LIMIT -3; a stop, an unnamed outcome or a test not run: 0. Its cell is the
+   total movement of the anomaly-real number from 35 on DR4 binary kinematics; WB1, WB2, WB3 and WB4 together cannot move it by more than one cell.
+   Test 4 is read beside an upward letter and moves no cell, as in §9C.
+4. **What changes against WB3.** One grid: the noise factor of each stratum runs to 32.3, by two nodes more than in WB3 (16.5). The gate that stopped
+   WB3 found up to 0.275 of the mock skies stopped at the read (0.290 in its repeat), against a line of 0.20; the share is counted in the one
+   direction in which a mock sky can be read and is an upper value of what the rule of the real read would stop. By a count made after the verdict,
+   most of those stops came from the end of that grid, next to which the real close pairs sit. Every random number of the mock and reference skies is
+   drawn anew. The two gates on mock skies run in a fixed order, power mark 3 first, and the error rates only after it has passed. No line of WB3 is
+   moved: the lines of §9E item 5 and those of power mark 3 (the hypotheses resolved, LIMIT and the upward letter within reach of at least 0.50 with
+   the band and the one repeat, at most 0.20 of the mock skies stopped at the read) hold as they stood.
+5. **What a reader should know of its power.** In WB3's power mark 3 the upward letter SUPPORT was within reach by 0.510 in its weakest case in the
+   first run and by 0.520 in the repeat, against the line of 0.50, and DETECTION was not within reach. WB4 is about as likely to stop at the same gate
+   as to pass it; a stop leaves the wide pairs unread and is cell 0.
+6. **Unchanged from §9E:** items 4 and 5 as far as item 4 of this amendment does not change them, and item 6.
+
 ## 10. Build list (revised)
 
 Blocking items are marked ⛔ — no DR4 sky read until they pass.
