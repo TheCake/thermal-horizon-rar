@@ -9,7 +9,7 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-21 15:09 UTC = 16:09 CET; state: private/t3_prep/STATE.md)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-21 16:52 UTC = 17:52 CET; state: private/t3_prep/STATE.md)
 
 - Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8),
   §9B (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions (a3d2a43, 1a235e7).
@@ -28,12 +28,12 @@ are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
   mark 3 (0e45381): 0.115-0.290 of the mock skies stopped at the read (line 0.20; top node 16.5 of
   the noise factor of stratum Q2). Contributes 0; nothing of it is rerun. FROZEN: every
   calcs/dr4_wb3_* file, its 170 hash lines.**
-- **DR4 (WB4; §9F 1b51c87, registration 31f407e, not signed by the author; WB3 with the noise
-  grid to 32.3, fresh seeds, no line moved): gate 1 PASSED (b7ae079); POWER MARK 3 RUNNING since
-  12-21 15:08 UTC (verdict about 16:50; NEAR -> s04r; PASS -> s03 rates about 7 h, then s06a, s06b
-  ONE fetch, s07, s08; STOP -> ping, no fetch). Step scripts private/t3_prep/run_1222/ (never run
-  one twice). FROZEN: every calcs/dr4_wb4_* file, its 175 hash lines. ASKED (no answer): after a
-  stop, a descriptive read with all cells 0 (needs his YES) or close. Wide pairs UNREAD; 35, 8.**
+- **DR4 (WB4; §9F 1b51c87, registration 31f407e, not signed by the author; noise grid to 32.3,
+  fresh seeds, no line moved): gate 1 PASSED (b7ae079); POWER MARK 3 first run NEAR (f8def15: stop
+  shares 0.040-0.105 pass; SUPPORT weakest 0.500); REPEAT s04r RUNNING since 16:49 UTC (ends about
+  18:35; PASS -> s03 rates about 9 h, s06a, s06b ONE fetch, s07, s08 resolved; STOP -> ping, no
+  fetch). Steps private/t3_prep/run_1222/ (never one twice). FROZEN: calcs/dr4_wb4_*, 175 hash lines.
+  ASKED (no answer): after a stop a descriptive read, all cells 0 (his YES), or close. UNREAD; 35, 8.**
 - **IDEA-INDEX.md**: grep before any new test; one row per verdict (calcs/index_add.py). **OBJECT
   TABLE: 2 of 6 locked tests spent; never rerun object_locked.py except with `check`.**
 
