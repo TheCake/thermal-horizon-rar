@@ -9,7 +9,7 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-20 14:40 UTC = 15:40 CET)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-21 00:00 UTC = 01:00 CET)
 
 - Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8),
   §9B (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions (a3d2a43, 1a235e7).
@@ -23,16 +23,15 @@ are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
   0.06), simple UNDECIDED at 0.9, LIKE NEWTON at 0.8; NOT BLIND; 0.5 and below not resolved.
   STAGE 4QM: weight BRACKETED AT 0.15 (0.10 lower by 29 / 28, 0.20 by 11 / 10): condition met.**
 - **DR4 (WB1, signed 12-19; §9C 00a0e75, registration 0e54dee): STOPPED 12-20 04:27 UTC at its
-  close-pair step; contributes 0; nothing of it is rerun.** The look at its close pairs (694bd33,
-  6e3d7dc): data sound; the third ruwe quartile holds real excess motion; the noise and the
-  eccentricity weight lie outside WB1's grids.
+  close-pair step; contributes 0; nothing of it is rerun.** Its look: 694bd33, 6e3d7dc.
 - **DR4 (WB2, successor on the 11,348 UNREAD wide pairs; author 12-20 "Ok, keep going ... re-run if
-  worth it"; §9D 230e089, registration 1bb1655): RUNNING. Gate 1 (close pairs) PASS 14:33 UTC
-  (df34c36). Error rates started 14:35 UTC (48 parts, 9-13 h), then power mark 3 (3.3 h), list
-  check, pull B2 (ONCE; from its first job the pairs are spent), read, Test 4, cells (§9C unchanged).
-  FROZEN: every calcs/dr4_wb2_* file and the 262 hash lines: never edit, checkout or stash them.
-  A STOP before pull B2: ping the author, re-evaluate; a rerun needs a new registration + amendment.
-  35 and 8 unmoved.** Step scripts, runbook, state: private/t3_prep/ (run_1220/, STATE.md).
+  worth it"; §9D 230e089, registration 1bb1655): STOPPED 12-20 23:55 UTC at gate 2, the error
+  rates (309ebf3): the edge rule stopped a third of the mock skies (read 118 / 130 / 129 of 200,
+  line 160; companion scale end 1.4, second width 0.2); wrong word 2 / 0 / 1, no wrong letter.
+  Contributes 0; nothing of it is rerun. FROZEN: every calcs/dr4_wb2_* file and the 262 hash
+  lines: never edit, checkout or stash them. The wide pairs are UNREAD; 35 and 8 unmoved.**
+  Gate 1 had passed (df34c36). Look at the stops: plan 5ecef44 (DR4-WB2-RATES-LOOK.md). A successor
+  needs its own registration + amendment (9E) before any gate. State: private/t3_prep/STATE.md.
 - **IDEA-INDEX.md** (726 rows): grep before any new test; one row per verdict (calcs/index_add.py).
 - **THE OBJECT TABLE**: 149 disks + 93 dwarfs halved by SHA-256 of the name; **2 of 6 locked tests
   spent; never rerun object_locked.py except with `check`**.
