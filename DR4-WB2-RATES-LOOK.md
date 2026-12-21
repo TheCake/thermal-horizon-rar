@@ -133,3 +133,33 @@ highest node 0.2). So a longer grid alone does not meet the line. One more quest
 
 Program calcs/dr4_wb2_look_rules.py, output data/dr4_wb2_look_rules.txt. No table is built; no file of the test is changed.
 Cost: minutes of computing.
+
+## Dated addition 4 (2026-12-21, after question 7 was read and before any program of question 8 is written or run)
+
+Question 7 is answered (data/dr4_wb2_look_rules.txt): no trigger reaches 180 of 200 under each truth (best: R1 with 166 / 180 /
+180), and under Newton 21 of the 200 truths are drawn on the end node 0.2 of the second width. By the reading fixed in addition 3
+the width axis needs a further node. One last question, fixed here first.
+
+8. Do mock skies get through the safety rule when the width axis is longer as well? As questions 6 and 7: close-pair step of mock
+   skies only, the weight held at 0.20, H0 as the gate's, the six populations; no wide pair, no reference sky, no word, no letter.
+   - Tables: for the companion-scale nodes 0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0 the second widths 0.2, 0.3 and 0.45 km/s, built by
+     the builder of the test with nothing changed but the two node lists, under new names. The two lowest scale nodes (0.25 and
+     0.35, which hold 0.000 of the real close pairs' posterior) are left out. The grid of this question is then seven scale nodes
+     by six widths (0, 0.045, 0.1, 0.2, 0.3, 0.45).
+   - Two checks, marks fixed here. (c) The new tables' slice at width 0.2 equals the existing tables' slice at 0.2 on the seven
+     scale nodes: largest absolute difference of the log-probabilities at most 1e-9. (d) On the nine scale nodes and four widths
+     the program of this question returns, under the registered trigger, the 600 mock skies of question 6 sky by sky (600 of 600).
+   - Then, on the seven-by-six grid: the real close pairs' marginal posteriors, the share on every end node, and what each trigger
+     R0 to R3 of question 7 says on them; and 200 mock skies per registered truth with the gate's seeds, truths drawn from that
+     posterior, read under R0 to R3: skies that go on to be read, per truth, with exact 95 per cent intervals, and stops per clause.
+   - The reading, fixed here: the longer grids meet the completion need of this look under a trigger if at least 180 of 200 skies
+     go on to be read under each of the three truths. If the registered trigger R0 does, the safety rule needs no change and that is
+     what is put before the author; if R0 does not and another trigger does, that trigger is put forward with its shares of stops
+     from question 7 beside it; if none does, that is said. Printed as information for every trigger: the chance that a fresh gate
+     of 200 skies reaches its line of 160 under each truth (flat prior on the share of read skies).
+   - What this cannot say: wrong words, power, the weight clause, the other value of H0, and what the wide pairs hold. Whatever it
+     shows is a candidate for a successor's registration, which is the author's to sign; WB2 stays stopped.
+
+Programs calcs/dr4_wb2_look_tables_ws.py (the build) and calcs/dr4_wb2_look_width.py, output data/dr4_wb2_look_width.txt.
+Cost, stated before the build: six tables side by side, about two hours (21 combinations of scale and width per table, against 16
+in the build of addition 1, which took 89 to 96 minutes side by side); the mock skies take minutes.
