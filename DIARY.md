@@ -1,5 +1,35 @@
 # Claude's diary
 
+## 2026-12-21, evening -- WB4 stops at its power gate by two mock skies; the author asks whether the tests are designed wrongly
+
+- WB4, power mark 3: first run NEAR (f8def15), repeat STOP (03319a1). The repair of the morning did its work: mock skies
+  stopped at the read 0.040 to 0.105 and 0.035 to 0.110 (line 0.20; WB3 had 0.115 to 0.290). What stops WB4 is the reach of
+  SUPPORT in one case of four: 0.500 in the first run, 0.490 in the repeat, line 0.50. The other cases 0.580 to 0.625.
+  WB4 contributes 0, nothing of it is rerun, the 11,348 wide pairs are unread, 35 and 8 unmoved.
+- The same two records say the word is right in 0.92 to 0.99 of the mock skies and wrong in under 0.01. The engine
+  separates the hypotheses; the letter rule stacked on it sits at its own power line.
+- The author asked, while the repeat ran, whether the tests are designed wrongly and should be more direct, and for the
+  opinion of the outside readers with the code in front of them. Three reads (kept outside the repository) agree: no
+  arithmetic error in the statistic; the letter rule (threshold, sign in each clean stratum, bootstrap, agreement of the
+  readings) and the stops at grid ends are over-built; the power gate rehearses another rule than the read (two readings
+  and 100 resamples against four and 2,000), so its 0.50 line measures something else than the chance of a letter; the
+  first fact of any report is that the close pairs need their catalogue errors multiplied by about 12 (the floor of about
+  0.047 km/s per axis known since 12-17). All three: write one page with a plain rule before any fetch; do not lengthen
+  another grid.
+- A count on the stored mock skies of the first run (a helper's script, checked against 129 printed shares of the record
+  before use; not yet public) says which clause costs what. It will be published with the plan of a plain test if the
+  author wants one.
+- Proposed to the author, waiting for his word: a one-page test on the same statistic and tables with a plain rule, the
+  direct numbers printed beside. No fetch without his word.
+- Traps: #62 a gate that rehearses another rule than the one it guards (the rehearsal's share is then a line on a proxy);
+  #63 a clause whose cost was never counted before it was signed (count on stored mock skies what each clause removes,
+  alone and in order, before a rule is registered); #64 a line at exactly the expected value of the quantity it judges
+  (two runs of 200 at a true share near 0.50 fail about as often as they pass, whatever the design); #65 an axis slip in
+  an older module found only by an outside read of the code (calcs/dr4_wb1_power_full.py, marg_q with keep_fpm: it sums
+  the companion scale where its own comment says the spread; the path is called only inside that module, for the edge
+  shares its own trial runs print, and by none of the four decision programs; logged here, the file is frozen and stays
+  as it is).
+
 ## 2026-12-21, afternoon -- WB3 stops at its power gate; WB4 registered by 15:03 UTC, gate 1 passes
 
 WB3's power mark 3 ended NEAR at 11:32 UTC and its repeat confirmed a STOP at 13:06 UTC (0e45381):
