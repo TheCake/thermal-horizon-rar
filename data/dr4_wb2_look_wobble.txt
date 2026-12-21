@@ -1,0 +1,135 @@
+dr4_wb2_look_wobble: question 5 of DR4-WB2-RATES-LOOK.md, the wobble term against a brute-force straight-line fit
+program calcs/dr4_wb2_look_wobble.py sha256 252b15a77d0ede387fcab138ea5ca5b4c819d14dc9fb624b132fd66b31efa746
+start UTC 2026-12-21T00:18:11Z
+guard input data/dr4_wb2_decide_b1_all.txt sha256 7eb49c617c0e40834f468e0a925ca98fea50340e04f0ee0cd22d3c71000e7bd1
+guard input data/dr4_wb2_decide_b1_all.pkl sha256 de6704801b7fca869a38ee217aab03b0462cb96e9eaf055c7242e3df906a8b18
+guard input data/dr4_wb2_gate_B1.txt sha256 af44015f558dea091ad50197278ef80f656c5b548d409d8f22586dfab0f051c0
+seed 20261221; pairs 160000 x 2 slots; bootstrap 200; windows [2.83, 5.28, 5.5] yr; O side 5.28 yr centred 1.43 yr later; thermal e = sqrt(U) clipped at 0.99
+model expression copied verbatim from calcs/stage9i_finealpha.py L311-L325 (not imported: the module runs its builder on import)
+units: speeds printed in km/s (AU/yr x 4.74047)
+
+valid companions (model rule L315): 180315 of 320000; simulated 174231; not simulated (P < 0.0055 yr = W_max/1000) 6084
+  model 3D wobble of the skipped systems at W = 2.83 yr: max 6.8e-05 km/s, rms 1.07e-05 km/s
+
+=== circular inner orbits ===
+ window W = 2.83 yr (brute force 7 s)
+  2D speed |slope| (brute) vs |w (wd_0, wd_1)| (model, its own direction draw)
+      log10 P/d       N   rms brute   rms model         rms ratio      median ratio  within 2 sd / nearest
+            all  174231       1.324       1.323    1.0011+-0.0015     1.0006+-0.0028   rms: 1 / 1 (z +0.8)
+             <1    6278   0.0001739   0.0001708    1.0182+-0.0103     1.0201+-0.0148   rms: 1 / 1 (z +1.8)
+            1-2   17280    0.006723    0.006733    0.9984+-0.0065     0.9958+-0.0103   rms: 1 / 1 (z -0.2)
+            2-3   30104      0.3001      0.2994    1.0023+-0.0054     1.0062+-0.0081   rms: 1 / 1 (z +0.4)
+            3-4   44775       2.134       2.132    1.0008+-0.0020     1.0024+-0.0041   rms: 1 / 1 (z +0.4)
+            4-5   52721       1.299       1.296    1.0022+-0.0020     1.0004+-0.0034   rms: 1 / 1 (z +1.1)
+            5-6   23073      0.6583      0.6606    0.9966+-0.0031     0.9879+-0.0066   rms: 1 / 1 (z -1.1)
+  aligned: model kernel S(u) x the system's own projected velocity at mid-window: rms ratio 0.999701; max |diff| 0.00758 km/s; rms diff 0.00105 km/s
+  note: model v_orb (29.78 sqrt(M/a)) / (2 pi a/P x 4.74047) = 0.999824
+ window W = 5.28 yr (brute force 8 s)
+  2D speed |slope| (brute) vs |w (wd_0, wd_1)| (model, its own direction draw)
+      log10 P/d       N   rms brute   rms model         rms ratio      median ratio  within 2 sd / nearest
+            all  174231       1.092        1.09    1.0014+-0.0014     0.9967+-0.0037   rms: 1 / 1 (z +1.0)
+             <1    6278   5.017e-05   4.971e-05    1.0091+-0.0120     1.0004+-0.0146   rms: 1 / 1 (z +0.8)
+            1-2   17280    0.001957    0.001963    0.9972+-0.0065     0.9868+-0.0119   rms: 1 / 1 (z -0.4)
+            2-3   30104     0.09429     0.09388    1.0043+-0.0054     0.9992+-0.0074   rms: 1 / 1 (z +0.8)
+            3-4   44775       1.566       1.565    1.0012+-0.0023     0.9965+-0.0050   rms: 1 / 1 (z +0.5)
+            4-5   52721       1.288       1.286    1.0023+-0.0019     1.0002+-0.0037   rms: 1 / 1 (z +1.2)
+            5-6   23073      0.6583      0.6605    0.9966+-0.0029     0.9878+-0.0061   rms: 1 / 1 (z -1.2)
+  aligned: model kernel S(u) x the system's own projected velocity at mid-window: rms ratio 0.999678; max |diff| 0.00622 km/s; rms diff 0.000894 km/s
+ window W = 5.5 yr (brute force 8 s)
+  2D speed |slope| (brute) vs |w (wd_0, wd_1)| (model, its own direction draw)
+      log10 P/d       N   rms brute   rms model         rms ratio      median ratio  within 2 sd / nearest
+            all  174231       1.077       1.076    1.0014+-0.0014     0.9965+-0.0035   rms: 1 / 1 (z +1.1)
+             <1    6278   4.588e-05   4.568e-05    1.0045+-0.0098     0.9943+-0.0150   rms: 1 / 1 (z +0.5)
+            1-2   17280    0.001817    0.001823    0.9965+-0.0063     1.0056+-0.0113   rms: 1 / 1 (z -0.5)
+            2-3   30104     0.08139     0.08137    1.0003+-0.0051     0.9936+-0.0068   rms: 1 / 1 (z +0.1)
+            3-4   44775       1.529       1.527    1.0012+-0.0023     0.9938+-0.0052   rms: 1 / 1 (z +0.5)
+            4-5   52721       1.287       1.284    1.0023+-0.0018     1.0000+-0.0037   rms: 1 / 1 (z +1.2)
+            5-6   23073      0.6583      0.6605    0.9966+-0.0028     0.9878+-0.0055   rms: 1 / 1 (z -1.2)
+  aligned: model kernel S(u) x the system's own projected velocity at mid-window: rms ratio 0.999677; max |diff| 0.00612 km/s; rms diff 0.000885 km/s
+ O side (5.28 yr centred 1.43 yr later) minus S side (2.83 yr) (brute force 8 s)
+  2D speed of the O side (brute vs model, wd_O turned by 2 pi DT/P)
+      log10 P/d       N   rms brute   rms model         rms ratio      median ratio  within 2 sd / nearest
+            all  174231       1.091        1.09    1.0003+-0.0014     0.9940+-0.0036   rms: 1 / 1 (z +0.2)
+             <1    6278   5.009e-05   5.025e-05    0.9969+-0.0100     1.0038+-0.0161   rms: 1 / 1 (z -0.3)
+            1-2   17280    0.001974    0.001962    1.0059+-0.0060     1.0099+-0.0129   rms: 1 / 1 (z +1.0)
+            2-3   30104     0.09398     0.09399    0.9999+-0.0057     0.9951+-0.0074   rms: 1 / 1 (z -0.0)
+            3-4   44775       1.565       1.566    0.9997+-0.0021     0.9914+-0.0050   rms: 1 / 1 (z -0.2)
+            4-5   52721       1.287       1.285    1.0017+-0.0018     1.0023+-0.0032   rms: 1 / 1 (z +0.9)
+            5-6   23073      0.6583      0.6605    0.9966+-0.0029     0.9885+-0.0052   rms: 1 / 1 (z -1.2)
+  2D |O - S| difference vector
+      log10 P/d       N   rms brute   rms model         rms ratio      median ratio  within 2 sd / nearest
+            all  174231      0.9263      0.9269    0.9993+-0.0023     0.9954+-0.0037   rms: 1 / 1 (z -0.3)
+             <1    6278   0.0001821   0.0001797    1.0132+-0.0097     1.0065+-0.0147   rms: 1 / 1 (z +1.4)
+            1-2   17280    0.006532    0.006515    1.0025+-0.0063     1.0005+-0.0106   rms: 1 / 1 (z +0.4)
+            2-3   30104      0.2539      0.2541    0.9992+-0.0041     1.0074+-0.0075   rms: 1 / 1 (z -0.2)
+            3-4   44775       1.797       1.798    0.9992+-0.0025     1.0014+-0.0042   rms: 1 / 1 (z -0.3)
+            4-5   52721      0.2381      0.2372    1.0040+-0.0032     0.9941+-0.0052   rms: 1 / 1 (z +1.2)
+            5-6   23073      0.0142     0.01417    1.0024+-0.0037     1.0008+-0.0064   rms: 1 / 1 (z +0.7)
+  correlation of the two epochs' vectors: brute 0.7219, model 0.7209
+  pair sums of both slots (every valid companion active), W = 2.83 yr: 126162 pairs
+    rms ratio 0.9993 +- 0.0022; median ratio 0.9997 +- 0.0031; rms within 2 sd: 1 / nearest 1 (z -0.3)
+
+=== thermal inner orbits ===
+ window W = 2.83 yr (brute force 189 s)
+  2D speed |slope| (brute) vs |w (wd_0, wd_1)| (model, its own direction draw)
+      log10 P/d       N   rms brute   rms model         rms ratio      median ratio  within 2 sd / nearest
+            all  174231       1.153       1.323    0.8712+-0.0020     0.6519+-0.0027   rms: none / sqrt(2/3) (z +27.4)
+             <1    6278   0.0001322   0.0001708    0.7740+-0.0095     0.7488+-0.0139   rms: pi/4 / pi/4 (z -1.2)
+            1-2   17280    0.005148    0.006733    0.7646+-0.0062     0.7354+-0.0085   rms: none / pi/4 (z -3.3)
+            2-3   30104        0.23      0.2994    0.7682+-0.0051     0.7447+-0.0067   rms: none / pi/4 (z -3.3)
+            3-4   44775       1.761       2.132    0.8259+-0.0027     0.6890+-0.0036   rms: none / sqrt(2/3) (z +3.5)
+            4-5   52721       1.242       1.296    0.9578+-0.0041     0.6871+-0.0034   rms: none / 1 (z -10.2)
+            5-6   23073      0.6496      0.6606    0.9833+-0.0072     0.6851+-0.0060   rms: none / 1 (z -2.3)
+ window W = 5.28 yr (brute force 232 s)
+  2D speed |slope| (brute) vs |w (wd_0, wd_1)| (model, its own direction draw)
+      log10 P/d       N   rms brute   rms model         rms ratio      median ratio  within 2 sd / nearest
+            all  174231      0.9441        1.09    0.8660+-0.0020     0.6302+-0.0027   rms: none / sqrt(2/3) (z +24.6)
+             <1    6278   3.829e-05   4.971e-05    0.7702+-0.0093     0.7332+-0.0118   rms: pi/4 / pi/4 (z -1.6)
+            1-2   17280     0.00149    0.001963    0.7592+-0.0071     0.7293+-0.0084   rms: none / pi/4 (z -3.7)
+            2-3   30104     0.07214     0.09388    0.7684+-0.0056     0.7277+-0.0054   rms: none / pi/4 (z -3.0)
+            3-4   44775       1.252       1.565    0.8003+-0.0024     0.6618+-0.0039   rms: none / pi/4 (z +6.2)
+            4-5   52721       1.195       1.286    0.9296+-0.0036     0.6881+-0.0036   rms: none / 1 (z -19.6)
+            5-6   23073      0.6469      0.6605    0.9795+-0.0074     0.6853+-0.0052   rms: none / 1 (z -2.8)
+ window W = 5.5 yr (brute force 238 s)
+  2D speed |slope| (brute) vs |w (wd_0, wd_1)| (model, its own direction draw)
+      log10 P/d       N   rms brute   rms model         rms ratio      median ratio  within 2 sd / nearest
+            all  174231      0.9313       1.076    0.8657+-0.0022     0.6297+-0.0031   rms: none / sqrt(2/3) (z +22.3)
+             <1    6278   3.519e-05   4.568e-05    0.7704+-0.0092     0.7307+-0.0118   rms: pi/4 / pi/4 (z -1.6)
+            1-2   17280    0.001386    0.001823    0.7601+-0.0060     0.7367+-0.0092   rms: none / pi/4 (z -4.2)
+            2-3   30104     0.06234     0.08137    0.7661+-0.0054     0.7271+-0.0052   rms: none / pi/4 (z -3.6)
+            3-4   44775        1.22       1.527    0.7985+-0.0026     0.6600+-0.0036   rms: none / pi/4 (z +5.1)
+            4-5   52721       1.191       1.284    0.9273+-0.0034     0.6882+-0.0034   rms: none / 1 (z -21.2)
+            5-6   23073      0.6467      0.6605    0.9791+-0.0070     0.6853+-0.0054   rms: none / 1 (z -3.0)
+ O side (5.28 yr centred 1.43 yr later) minus S side (2.83 yr) (brute force 235 s)
+  2D speed of the O side (brute vs model, wd_O turned by 2 pi DT/P)
+      log10 P/d       N   rms brute   rms model         rms ratio      median ratio  within 2 sd / nearest
+            all  174231      0.9443        1.09    0.8660+-0.0021     0.6310+-0.0030   rms: none / sqrt(2/3) (z +23.7)
+             <1    6278   3.826e-05   5.025e-05    0.7615+-0.0083     0.7380+-0.0119   rms: none / pi/4 (z -2.9)
+            1-2   17280    0.001512    0.001962    0.7705+-0.0061     0.7470+-0.0102   rms: none / pi/4 (z -2.4)
+            2-3   30104     0.07195     0.09399    0.7655+-0.0056     0.7306+-0.0068   rms: none / pi/4 (z -3.6)
+            3-4   44775       1.253       1.566    0.8002+-0.0029     0.6609+-0.0042   rms: none / pi/4 (z +5.2)
+            4-5   52721       1.195       1.285    0.9294+-0.0033     0.6902+-0.0036   rms: none / 1 (z -21.7)
+            5-6   23073      0.6488      0.6605    0.9823+-0.0074     0.6850+-0.0054   rms: none / 1 (z -2.4)
+  2D |O - S| difference vector
+      log10 P/d       N   rms brute   rms model         rms ratio      median ratio  within 2 sd / nearest
+            all  174231      0.8161      0.9269    0.8804+-0.0033     0.7248+-0.0037   rms: none / sqrt(2/3) (z +19.6)
+             <1    6278   0.0001386   0.0001797    0.7712+-0.0114     0.7316+-0.0126   rms: pi/4 / pi/4 (z -1.2)
+            1-2   17280    0.005002    0.006515    0.7678+-0.0063     0.7166+-0.0079   rms: none / pi/4 (z -2.8)
+            2-3   30104      0.1951      0.2541    0.7678+-0.0043     0.7228+-0.0058   rms: none / pi/4 (z -4.1)
+            3-4   44775       1.523       1.798    0.8470+-0.0030     0.7388+-0.0041   rms: none / sqrt(2/3) (z +10.2)
+            4-5   52721      0.4529      0.2372    1.9096+-0.0257     0.7079+-0.0050   rms: none / 2 (z -3.5)
+            5-6   23073      0.0926     0.01417    6.5356+-0.7363     0.6678+-0.0068   rms: none / 2 (z +6.2)
+  correlation of the two epochs' vectors: brute 0.7140, model 0.7209
+  pair sums of both slots (every valid companion active), W = 2.83 yr: 126162 pairs
+    rms ratio 0.8706 +- 0.0025; median ratio 0.6892 +- 0.0029; rms within 2 sd: none / nearest sqrt(2/3) (z +21.3)
+
+checks (pass marks fixed in the program before the run):
+  PASS  C1 linear motion recovered by the least-squares slope (rel. err < 1e-9): value 1.11e-16
+  PASS  C2 long-period limit (P = 1e7 W), circular: brute force = instantaneous projected velocity (max rel. err < 1e-6): value 4.38e-10
+  PASS  C2 long-period limit (P = 1e7 W), thermal: brute force = instantaneous projected velocity (max rel. err < 1e-6): value 2.51e-09
+  PASS  C3 circular, W = 2.83: brute force = S(u) x instantaneous velocity (rms ratio within 2e-3 of 1): value 0.000299
+  PASS  C3 circular, W = 5.28: brute force = S(u) x instantaneous velocity (rms ratio within 2e-3 of 1): value 0.000322
+  PASS  C3 circular, W = 5.5: brute force = S(u) x instantaneous velocity (rms ratio within 2e-3 of 1): value 0.000323
+  PASS  C4 Kepler residual max |E - e sinE - M| < 1e-10: value 4.44e-16
+  PASS  C5 guard inputs unchanged from start to end: value 0
+end UTC 2026-12-21T00:34:02Z; wall 951 s
