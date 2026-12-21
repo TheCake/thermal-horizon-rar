@@ -1307,6 +1307,44 @@ amounts are those of this amendment.
    as to pass it; a stop leaves the wide pairs unread and is cell 0.
 6. **Unchanged from §9E:** items 4 and 5 as far as item 4 of this amendment does not change them, and item 6.
 
+## 9G. Amendment of 2026-12-21 (third of that day): test WB4 stopped; test WB5 reads the same unread wide pairs under a plain rule, without the cell of +6
+
+**Status: dated amendment.** §9A to §9F are not edited. Committed alone and pushed before the registration it serves (PREREG-DR4-WB5.md) and before
+any motion of a wide pair of that test is requested from the archive. Written after test WB4 stopped at its power mark 3, a gate on mock skies, on
+2026-12-21 (commits f8def15 and 03319a1). §9F carries the rule of §9C that after a stop the wide pairs "may enter a later test only under a new
+registration and a new dated amendment, both public before those pairs are pulled". This is that amendment. A reader should weigh it as the fifth
+of its kind, written after four stops, and as the first that changes what a letter requires: §9C to §9F carried the cells unchanged to tests
+whose letters were defined alike; this one does not. The stop of WB4 was reported to the author on 2026-12-21 with a count of what each condition of
+the letter rule had cost on the stored mock skies and with the proposal of WB5; the author answered yes and left the remaining choices, the cells
+among them, to the program. He has not read this amendment. Where this amendment and the registration's page differ on how a rule is applied, the
+page holds; the cells and their amounts are those of this amendment.
+
+1. **WB4.** It stopped before its wide pairs were pulled and contributes 0 (§9C item 2: "a stop, an unnamed outcome or a test not run: 0"). The
+   anomaly-real number stays 35 and the mechanism number 8.
+2. **The new test.** WB5: Newton against the Cadoni-Tuveri law at its predicted strength, on the same 11,348 wide pairs of the list frozen for WB1,
+   whose DR4 motions have not been requested and of which no relative velocity, from DR4 or from EDR3, has been computed or looked at, with the
+   statistic, tables, grids and close-pair fit of WB4.
+3. **What a letter requires now.** In each of the four readings of the real sky: for SUPPORT the statistic at least 10, the part of it that the
+   wide pairs add to the close pairs above 0, and the statistic with the wide pairs' noise set free by up to two grid nodes at least 5; for LIMIT
+   the same three with the signs turned (at most -10, below 0, at most -5). One condition more: the letter falls if the wide pairs fit the letter's
+   hypothesis worse than all but 4 of 500 reference skies in both halves of the simulated populations, for either boost table (the page's section 3
+   states both exactly). The conditions that the letters of §9C carried beyond their thresholds (the word of the reading, the signs in the clean
+   strata, the resamples, the second reading), the stop at the read and the gates on mock skies before the pull are no longer conditions; the page
+   prints beside the letter what the first of these would have said. They are dropped after four tests stopped at gates built on them or beside
+   them, not because a wide pair was seen.
+4. **Its cells.** SUPPORT +3, LIMIT -3, anything else 0. There is no DETECTION letter and no cell of +6: the largest upward cell is +3, half of the
+   largest that §9C allowed, as the price of the dropped conditions. The cell is the total movement of the anomaly-real number from 35 on DR4
+   binary kinematics; WB1 to WB5 together cannot move it by more than one cell. The mechanism number 8 does not move. Test 4, which §9C to §9F read
+   beside an upward letter, is not run by WB5: a change, though it moved no cell.
+5. **What a reader should know of its power and its errors.** The page's section 5 gives the counts made on mock skies before it was committed.
+   They ask agreement of two readings where the real read asks four. The rule without its third number gave an upward letter in three tenths of
+   Newtonian mock skies whose wide pairs were made about twice as noisy as their close pairs (noise factor two grid nodes higher). By the rule fixed before those counts SUPPORT then
+   carried cell 0. The third number was declared after that failure, sized to the failing case, and counted once on new mock skies under a
+   condition fixed before that count (at most 10 wrong letters in 200; it gave 3). On that the cell of +3 rests.
+6. **After WB5.** Once its data step has opened the motions, the 11,348 wide pairs are read, whatever follows. If the test ends before that (the
+   page's section 7), they stay unread and may enter a later test only under a new registration and a new dated amendment. The anomaly-real number
+   can move again on DR4 binary kinematics only through a new registered test on pairs not read by then, under a new dated amendment.
+
 ## 10. Build list (revised)
 
 Blocking items are marked ⛔ — no DR4 sky read until they pass.
