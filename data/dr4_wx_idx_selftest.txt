@@ -1,0 +1,51 @@
+dr4_wx_idx.py mode selftest; started 2026-12-22T22:31:47Z (UTC, from the clock)
+program calcs/dr4_wx_idx.py SHA-256 0daf60dac902300c4fdeb67ac69daeb3cf32c93f737baf0eed24258c65f31b2c
+imported calcs/dr4_wx_read.py SHA-256 aa5a2525c6da6aa8ee4e44074e2e53edc169c2a0d65d8e7e73b69ede2380ace2 (asserted)
+imported calcs/dr4_wx_common.py SHA-256 9d2aae6c52f46f9a0823794efbfcd80cfcf01730c7e354f708412fa0b75d758a (asserted)
+imported calcs/dr4_wx_e3.py SHA-256 c053408a8f365602465915e6852b7c0d4cb83442d69d2b6cdb8a9591912b1a54
+imported calcs/dr4_wx_match.py SHA-256 951dd7e20fc1953cce10552752e00b2c3d23148779b151112a0dace29eb5536c
+imported calcs/dr4_wx_p1pairs.py SHA-256 1fc72798883325c6d9c749300804e5aafa9834f63d01e999712e79c376f551d9
+imported calcs/dr4_wx_noise.py SHA-256 8ac6112d5c7352875097142050ab2a19447ca695861e97c085b6f7a392acb83a
+(i) with_rv4 on the paper's pair dict; its measured velocities were removed at loading and replaced by random numbers
+  [PASS] keys that differ: exactly vt, gam, has_rv, pmcor; dropped: u_par, u_perp
+  [PASS] the four keys hold the rv4 values
+  [PASS] rv4 keys set equal to the catalogue keys: the switch is the identity
+  [PASS] prep(): arrays that differ between the two variants: ['pfix', 'has_rv']
+(ii) numbers at an imposed index; one simulated sky per sample on the real pairs' properties
+factor file data/dr4_wx_factors_kke.txt sha256 1a082660e2242b6ef033c0e8308a4d21ba3bccfde0a8778ef678eeb127a2f87f: k [1.054, 1.208, 1.112, 1.078, 1.062], kE [1.499, 1.449, 1.416, 1.449, 1.424] (by angular slice)
+sample wb5: calcs/dr4_wx_common.load_pairs() (properties only; measured velocities removed); main sample 15555 pairs; bins 7741/4904/2384/526; pairs without a surviving reference draw 0
+sample p1: calcs/dr4_wx_p1pairs.load_pairs_p1() (properties only; measured velocities removed); main sample 6154 pairs; bins 3550/1672/779/153; pairs without a surviving reference draw 0
+pairs in both samples: 0
+  [PASS] wb5: imposed index = fitted index returns dr4_wx_read.estimate, bit for bit
+  [PASS] wb5: imposed 1.5, 0.9, 2.0, 0.4 returns estimate(ia_c = the same), bit for bit
+  [PASS] p1: imposed index = fitted index returns dr4_wx_read.estimate, bit for bit
+  [PASS] p1: imposed 1.5, 0.9, 2.0, 0.4 returns estimate(ia_c = the same), bit for bit
+(iii) pooled fit, refit, fits of parts
+  [PASS] pooled_fit == dr4_wx_match.Design.ia_common
+  [PASS] pooled_fit of one sample, tables form == the share fitted by dr4_wx_read.fit_alpha
+  [PASS] wb5: refit at unit multiplicities returns the fitted index
+  [PASS] wb5: resample 0: refit == dr4_wx_read.Tables + fit_alpha on the resampled pairs
+  [PASS] wb5: resample 1: refit == dr4_wx_read.Tables + fit_alpha on the resampled pairs
+  [PASS] wb5: split (a) part 1, alpha: PartRef.fit == Tables + fit_alpha on that part
+  [PASS] wb5: split (b) part 1, alpha: PartRef.fit == Tables + fit_alpha on that part
+  [PASS] wb5: split (c) part 1, share: PartRef.fit == Tables + fit_alpha on that part
+  [PASS] p1: refit at unit multiplicities returns the fitted index
+  [PASS] p1: resample 0: refit == dr4_wx_read.Tables + fit_alpha on the resampled pairs
+  [PASS] p1: resample 1: refit == dr4_wx_read.Tables + fit_alpha on the resampled pairs
+  [PASS] p1: split (a) part 1, alpha: PartRef.fit == Tables + fit_alpha on that part
+  [PASS] p1: split (b) part 1, alpha: PartRef.fit == Tables + fit_alpha on that part
+  [PASS] p1: split (c) part 1, share: PartRef.fit == Tables + fit_alpha on that part
+  [PASS] number_refit with a constant index == Contrast.lnb
+(iv) I5
+  [PASS] group 0: sky shares set equal to the reference's: the reference median of step R at the start index (difference 0.0e+00)
+  [PASS] group 1: sky shares set equal to the reference's: the reference median of step R at the start index (difference 0.0e+00)
+  [PASS] the resamples of I5 lie around the point value (within 0.03)
+  [PASS] the resampling code at unit multiplicities returns the point value to 1e-6
+(v) one sky read twice
+  [PASS] has_rv4 = has_rv: both readings identical
+  [PASS] the catalogue reading == dr4_wx_read.sim_sky
+  [PASS] has_rv4 of the loader: v~ changes for exactly the 1347 pairs whose flag differs
+(vi) flags of split (d) on simulated motions
+  [PASS] D drawn with covariance kE^2 (C_E - C_D): share above the cut 0.0034 enlarged (0.0027 expected), 0.0570 formal
+SELFTEST: 31 of 31 PASS
+finished 2026-12-22T22:33:00Z; total run time 73.1 s

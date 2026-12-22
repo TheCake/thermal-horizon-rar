@@ -1,0 +1,322 @@
+dr4_wx_idx.py mode sky --synthetic; started 2026-12-22T22:34:17Z (UTC, from the clock)
+program calcs/dr4_wx_idx.py SHA-256 0daf60dac902300c4fdeb67ac69daeb3cf32c93f737baf0eed24258c65f31b2c
+imported calcs/dr4_wx_read.py SHA-256 aa5a2525c6da6aa8ee4e44074e2e53edc169c2a0d65d8e7e73b69ede2380ace2 (asserted)
+imported calcs/dr4_wx_common.py SHA-256 9d2aae6c52f46f9a0823794efbfcd80cfcf01730c7e354f708412fa0b75d758a (asserted)
+imported calcs/dr4_wx_e3.py SHA-256 c053408a8f365602465915e6852b7c0d4cb83442d69d2b6cdb8a9591912b1a54
+imported calcs/dr4_wx_match.py SHA-256 951dd7e20fc1953cce10552752e00b2c3d23148779b151112a0dace29eb5536c
+imported calcs/dr4_wx_p1pairs.py SHA-256 1fc72798883325c6d9c749300804e5aafa9834f63d01e999712e79c376f551d9
+imported calcs/dr4_wx_noise.py SHA-256 8ac6112d5c7352875097142050ab2a19447ca695861e97c085b6f7a392acb83a
+gates record data/dr4_wx_idx_gates.txt (this version of the program), 400 mock skies: GATES SUMMARY: b PASS; c PASS; d PASS; e FAILED; f FAILED (gate (a) is made in mode sky, before any new number; e and f count bin by bin, lines I5 GATE)
+factor file data/dr4_wx_factors_kke.txt sha256 1a082660e2242b6ef033c0e8308a4d21ba3bccfde0a8778ef678eeb127a2f87f: k [1.054, 1.208, 1.112, 1.078, 1.062], kE [1.499, 1.449, 1.416, 1.449, 1.424] (by angular slice)
+sample wb5: calcs/dr4_wx_common.load_pairs() (properties only; measured velocities removed); main sample 15555 pairs; bins 7741/4904/2384/526; pairs without a surviving reference draw 0
+sample p1: calcs/dr4_wx_p1pairs.load_pairs_p1() (properties only; measured velocities removed); main sample 6154 pairs; bins 3550/1672/779/153; pairs without a surviving reference draw 0
+pairs in both samples: 0
+paper's pairs: 14070; without a radial velocity: catalogue 3780, DR4 rule 89; with one in the catalogue but not under the DR4 rule 0; samples main 6154 (without: 1388, 41), q123 10552 (without: 2839, 72), all 14070 (without: 3780, 89)
+SIMULATED: the sky of data/dr4_wx_match_skytest.txt (seed 4242) for the two clean samples, read twice for the paper's pairs; the paper's other pairs from seed 4243 without offset; motions of the two releases for split (d) simulated, 5 per cent changed
+set up in 50 s
+
+(a) IDENTITY [SIMULATED SKY, NOT DATA], catalogue's radial velocities; numbers to 4 decimals, index to 1; the run stops here if a line fails
+      wb5: 0.9596, 0.9998, 0.9504; index 1.6, 1.3, 1.2, 1.1; recorded 0.9596, 0.9998, 0.9504; 1.6, 1.3, 1.2, 1.1 (data/dr4_wx_match_skytest.txt (i))  PASS
+       p1: 0.9971, 0.9478, 0.9352; index 1.5, 2.1, 1.2, 0.5; recorded 0.9971, 0.9478, 0.9352; 1.5, 2.1, 1.2, 0.5 (data/dr4_wx_match_skytest.txt (i))  PASS
+     both: 0.9861, 1.0037, 0.9700; index 1.6, 1.5, 1.2, 1.0; recorded 0.9861, 1.0037, 0.9700; 1.6, 1.5, 1.2, 1.0 (data/dr4_wx_match_skytest.txt (vi), (ix))  PASS
+  the clean sample built twice (dr4_wx_match.load_samples and this program): equal, PASS
+
+I1 [SIMULATED SKY, NOT DATA]: THE PAPER'S PAIRS WITH DR4 RADIAL VELOCITIES; 2000 resamples, the same for both variants; [5th, 95th]; index held in the resamples unless "refit" is written; change = rv4 minus catalogue; bins 0.2-2 kAU | 2-6 kAU | 6-20 kAU | 20-50 kAU
+  clean sample: 6154 pairs, bins 3550/1672/779/153
+    index, catalogue, no companions: 1.5 (1.5-1.6) chi2 0.7 | 2.1 (1.9-2.3) chi2 9.4 | 1.2 (1.0-1.4) chi2 2.4 | 0.5 (0.2-0.9) chi2 3.9
+    index, catalogue, matched share: 1.6 (1.5-1.7) chi2 0.7 | 2.2 (2.0-2.4) chi2 9.6 | 1.2 (1.0-1.4) chi2 2.4 | 0.5 (0.2-0.9) chi2 3.9
+    index,    DR4 RV, no companions: 1.5 (1.5-1.6) chi2 0.6 | 2.1 (1.9-2.3) chi2 9.0 | 1.3 (1.1-1.5) chi2 4.0 | 0.5 (0.2-0.9) chi2 4.2
+    index,    DR4 RV, matched share: 1.6 (1.5-1.7) chi2 0.6 | 2.2 (2.0-2.4) chi2 9.2 | 1.3 (1.1-1.5) chi2 3.9 | 0.5 (0.1-0.9) chi2 4.3
+    index, refit in every resample: catalogue [1.3, 1.7], [1.7, 2.5], [0.8, 1.6], [0.0, 1.3]; DR4 RV [1.3, 1.7], [1.7, 2.5], [0.9, 1.7], [0.0, 1.2]; change +0.0 [+0.0, +0.0], +0.0 [-0.1, +0.0], +0.1 [+0.0, +0.1], +0.0 [-0.3, +0.1]
+    number, no companions,                  catalogue: 0.9971 [0.9600, 1.0316] | 0.9478 [0.9020, 0.9851] | 0.9352 [0.8363, 1.0020]
+    number, no companions,          DR4 RV, own index: 0.9986 [0.9602, 1.0324] change +0.0015 [-0.0014, +0.0055] | 0.9587 [0.9134, 0.9993] change +0.0110 [+0.0046, +0.0251] | 0.9268 [0.8240, 0.9950] change -0.0084 [-0.0462, +0.0157]
+    number, no companions,  DR4 RV, catalogue's index: 0.9986 [0.9602, 1.0324] change +0.0015 [-0.0014, +0.0055] | 0.9517 [0.9066, 0.9920] change +0.0040 [-0.0023, +0.0179] | 0.9268 [0.8240, 0.9950] change -0.0084 [-0.0462, +0.0157]
+    number, matched share,                  catalogue: 0.9850 [0.9435, 1.0236] | 0.9382 [0.8896, 0.9818] | 0.9199 [0.8136, 0.9976]
+    number, matched share,          DR4 RV, own index: 0.9865 [0.9443, 1.0243] change +0.0015 [-0.0013, +0.0056] | 0.9495 [0.9013, 0.9958] change +0.0113 [+0.0045, +0.0250] | 0.9109 [0.8036, 0.9856] change -0.0090 [-0.0482, +0.0137]
+    number, matched share,  DR4 RV, catalogue's index: 0.9865 [0.9443, 1.0243] change +0.0015 [-0.0013, +0.0056] | 0.9428 [0.8950, 0.9886] change +0.0046 [-0.0023, +0.0182] | 0.9109 [0.8036, 0.9856] change -0.0090 [-0.0482, +0.0137]
+    companion share matched per bin: catalogue [0.12, 0.12, 0.09, 0.11]; DR4 RV [0.12, 0.12, 0.09, 0.11]
+  quality quartiles 1 to 3: 10552 pairs, bins 7058/2233/1064/197
+    index, catalogue, no companions: 1.5 (1.5-1.6) chi2 3.2 | 2.0 (1.8-2.1) chi2 11.1 | 1.3 (1.2-1.5) chi2 2.0 | 0.6 (0.3-1.0) chi2 4.1
+    index, catalogue, matched share: 1.5 (1.5-1.6) chi2 3.5 | 2.0 (1.9-2.2) chi2 11.2 | 1.3 (1.2-1.5) chi2 2.0 | 0.5 (0.2-1.0) chi2 4.2
+    index,    DR4 RV, no companions: 1.5 (1.5-1.6) chi2 3.2 | 2.0 (1.8-2.1) chi2 10.7 | 1.4 (1.2-1.5) chi2 3.7 | 0.5 (0.3-0.9) chi2 4.3
+    index,    DR4 RV, matched share: 1.5 (1.5-1.6) chi2 3.4 | 2.0 (1.9-2.2) chi2 10.7 | 1.4 (1.2-1.6) chi2 3.7 | 0.5 (0.2-0.8) chi2 4.4
+    index, refit in every resample: catalogue [1.4, 1.7], [1.7, 2.3], [1.0, 1.7], [0.1, 1.4]; DR4 RV [1.4, 1.7], [1.7, 2.3], [1.0, 1.8], [0.1, 1.2]; change +0.0 [+0.0, +0.0], +0.0 [-0.1, +0.0], +0.1 [+0.0, +0.1], -0.1 [-0.3, +0.1]
+    number, no companions,                  catalogue: 1.0013 [0.9765, 1.0333] | 0.9685 [0.9323, 1.0022] | 0.9316 [0.8464, 1.0155]
+    number, no companions,          DR4 RV, own index: 1.0028 [0.9768, 1.0344] change +0.0016 [-0.0017, +0.0058] | 0.9863 [0.9473, 1.0182] change +0.0178 [+0.0062, +0.0250] | 0.9294 [0.8241, 0.9984] change -0.0022 [-0.0537, +0.0051]
+    number, no companions,  DR4 RV, catalogue's index: 1.0028 [0.9768, 1.0344] change +0.0016 [-0.0017, +0.0058] | 0.9793 [0.9405, 1.0109] change +0.0108 [-0.0008, +0.0180] | 0.9373 [0.8312, 1.0067] change +0.0057 [-0.0462, +0.0130]
+    number, matched share,                  catalogue: 0.9885 [0.9623, 1.0245] | 0.9534 [0.9127, 0.9930] | 0.8949 [0.8076, 0.9866]
+    number, matched share,          DR4 RV, own index: 0.9899 [0.9621, 1.0259] change +0.0015 [-0.0017, +0.0057] | 0.9677 [0.9261, 1.0088] change +0.0143 [+0.0045, +0.0238] | 0.8976 [0.7925, 0.9730] change +0.0028 [-0.0464, +0.0116]
+    number, matched share,  DR4 RV, catalogue's index: 0.9899 [0.9621, 1.0259] change +0.0015 [-0.0017, +0.0057] | 0.9614 [0.9201, 1.0020] change +0.0080 [-0.0016, +0.0174] | 0.8976 [0.7925, 0.9730] change +0.0028 [-0.0464, +0.0116]
+    companion share matched per bin: catalogue [0.1, 0.11, 0.11, 0.16]; DR4 RV [0.1, 0.11, 0.12, 0.17]
+  all pairs: 14070 pairs, bins 9949/2684/1223/214
+    index, catalogue, no companions: 1.6 (1.6-1.6) chi2 2.2 | 2.1 (1.9-2.2) chi2 12.9 | 1.3 (1.1-1.4) chi2 4.3 | 0.6 (0.3-1.0) chi2 3.8
+    index, catalogue, matched share: 1.6 (1.6-1.6) chi2 2.3 | 2.1 (2.0-2.3) chi2 12.9 | 1.3 (1.1-1.4) chi2 4.2 | 0.6 (0.3-1.0) chi2 3.9
+    index,    DR4 RV, no companions: 1.6 (1.6-1.6) chi2 2.4 | 2.0 (1.9-2.2) chi2 12.1 | 1.3 (1.2-1.5) chi2 5.4 | 0.5 (0.3-0.9) chi2 4.3
+    index,    DR4 RV, matched share: 1.6 (1.6-1.6) chi2 2.4 | 2.1 (2.0-2.2) chi2 12.3 | 1.3 (1.2-1.5) chi2 5.3 | 0.5 (0.2-0.8) chi2 4.3
+    index, refit in every resample: catalogue [1.5, 1.7], [1.8, 2.4], [1.0, 1.6], [0.1, 1.4]; DR4 RV [1.5, 1.7], [1.8, 2.3], [1.0, 1.7], [0.1, 1.2]; change +0.0 [+0.0, +0.0], -0.1 [-0.1, +0.0], +0.0 [+0.0, +0.1], -0.1 [-0.3, +0.1]
+    number, no companions,                  catalogue: 0.9998 [0.9707, 1.0222] | 0.9800 [0.9410, 1.0102] | 0.9590 [0.8754, 1.0234]
+    number, no companions,          DR4 RV, own index: 0.9947 [0.9659, 1.0185] change -0.0051 [-0.0078, -0.0005] | 0.9852 [0.9468, 1.0181] change +0.0052 [-0.0013, +0.0168] | 0.9417 [0.8482, 1.0099] change -0.0173 [-0.0568, +0.0019]
+    number, no companions,  DR4 RV, catalogue's index: 1.0004 [0.9715, 1.0244] change +0.0006 [-0.0022, +0.0052] | 0.9852 [0.9468, 1.0181] change +0.0052 [-0.0013, +0.0168] | 0.9501 [0.8561, 1.0185] change -0.0089 [-0.0483, +0.0102]
+    number, matched share,                  catalogue: 0.9893 [0.9584, 1.0144] | 0.9671 [0.9242, 0.9965] | 0.9435 [0.8503, 1.0215]
+    number, matched share,          DR4 RV, own index: 0.9899 [0.9587, 1.0163] change +0.0006 [-0.0022, +0.0052] | 0.9694 [0.9285, 1.0053] change +0.0024 [-0.0023, +0.0162] | 0.9246 [0.8231, 0.9963] change -0.0188 [-0.0600, -0.0003]
+    number, matched share,  DR4 RV, catalogue's index: 0.9899 [0.9587, 1.0163] change +0.0006 [-0.0022, +0.0052] | 0.9694 [0.9285, 1.0053] change +0.0024 [-0.0023, +0.0162] | 0.9318 [0.8291, 1.0039] change -0.0116 [-0.0535, +0.0062]
+    companion share matched per bin: catalogue [0.1, 0.1, 0.1, 0.11]; DR4 RV [0.1, 0.1, 0.11, 0.12]
+  both samples as one, matched in the common cells, index held in the resamples: common index 1.6, 1.5, 1.2, 1.0 (catalogue), 1.6, 1.5, 1.2, 1.0 (DR4 RV)
+      2-6 kAU,                  one common index: catalogue 0.9861 [0.9624, 1.0053]; DR4 RV 0.9867 [0.9632, 1.0056]; change +0.0005 [-0.0003, +0.0018]
+      2-6 kAU,              own index per sample: catalogue 0.9865 [0.9626, 1.0058]; DR4 RV 0.9870 [0.9631, 1.0059]; change +0.0005 [-0.0003, +0.0017]
+      2-6 kAU,  catalogue's common index in both: catalogue 0.9861 [0.9624, 1.0053]; DR4 RV 0.9867 [0.9632, 1.0056]; change +0.0005 [-0.0003, +0.0018]
+     6-20 kAU,                  one common index: catalogue 1.0037 [0.9768, 1.0236]; DR4 RV 1.0045 [0.9794, 1.0258]; change +0.0008 [-0.0003, +0.0061]
+     6-20 kAU,              own index per sample: catalogue 1.0055 [0.9785, 1.0255]; DR4 RV 1.0082 [0.9830, 1.0295]; change +0.0027 [+0.0015, +0.0080]
+     6-20 kAU,  catalogue's common index in both: catalogue 1.0037 [0.9768, 1.0236]; DR4 RV 1.0045 [0.9794, 1.0258]; change +0.0008 [-0.0003, +0.0061]
+    20-50 kAU,                  one common index: catalogue 0.9700 [0.9299, 1.0156]; DR4 RV 0.9691 [0.9262, 1.0120]; change -0.0009 [-0.0117, +0.0057]
+    20-50 kAU,              own index per sample: catalogue 0.9686 [0.9285, 1.0139]; DR4 RV 0.9675 [0.9252, 1.0108]; change -0.0011 [-0.0119, +0.0055]
+    20-50 kAU,  catalogue's common index in both: catalogue 0.9700 [0.9299, 1.0156]; DR4 RV 0.9691 [0.9262, 1.0120]; change -0.0009 [-0.0117, +0.0057]
+  (I1 done at 84 s)
+
+I2 [SIMULATED SKY, NOT DATA]: THE DIFFERENCE OF THE FITTED INDICES against 400 Newtonian skies with one common index (1.6, 1.6, 1.3, 0.8)
+  index: p1 (DR4 RV) 1.5, 2.1, 1.3, 0.5; wb5 1.6, 1.3, 1.2, 1.1; difference -0.1, +0.8, +0.1, -0.6
+  no companions in the truth: scatter of the difference in the wide bins 0.229, 0.307, 0.506; difference over scatter +3.50, +0.33, -1.19
+    share (i), 2-6 kAU, |difference| >= the sky's, either direction: 0.0000 (0 of 400, s.e. 0.0000); share (ii), largest of the three wide bins >= the sky's 3.50: 0.0025 (1 of 400, s.e. 0.0025)
+  companions at the matched share in the truth, read without: scatter of the difference in the wide bins 0.229, 0.314, 0.509; difference over scatter +3.50, +0.32, -1.18
+    share (i), 2-6 kAU, |difference| >= the sky's, either direction: 0.0025 (1 of 400, s.e. 0.0025); share (ii), largest of the three wide bins >= the sky's 3.50: 0.0050 (2 of 400, s.e. 0.0035)
+  pull of unseen companions on the index, wb5: -0.0108, -0.0170, -0.0103, +0.0050
+  pull of unseen companions on the index, p1: -0.0017, -0.0200, -0.0093, +0.0000
+  pull of unseen companions on the index, difference: +0.0090, -0.0030, +0.0010, -0.0050
+  pull of unseen companions on the index, pooled: -0.0080, -0.0140, -0.0085, +0.0005
+  READING I2 (share (ii) 0.0025, below 0.05): "the two samples' angles differ beyond chance at that level"
+
+I3 [SIMULATED SKY, NOT DATA]: HOW FAR THE READ LEANS ON THE INDEX; a description; the paper's pairs with DR4 radial velocities; no companions in the reference
+  index at the fit, WB5 clean pairs: 1.6, 1.3, 1.2, 1.1
+  index at the fit, paper's clean pairs: 1.5, 2.1, 1.3, 0.5
+  index at the fit, both as one, matched: 1.6, 1.5, 1.2, 1.0
+  TABLE 1, each wide bin's index imposed, close bin at its fit; columns per object: 2-6 kAU, 6-20 kAU, 20-50 kAU
+    index         WB5 clean pairs |    paper's clean pairs |   both as one, matched
+     0.0   0.8395 0.8876 0.8649   | 0.8263 0.8426 0.8831   | 0.8500 0.8912 0.8882  
+     0.1   0.8505 0.8991 0.8743   | 0.8374 0.8538 0.8927   | 0.8612 0.9028 0.8978  
+     0.2   0.8615 0.9101 0.8835   | 0.8484 0.8645 0.9016   | 0.8724 0.9139 0.9070  
+     0.3   0.8719 0.9205 0.8925   | 0.8592 0.8746 0.9097   | 0.8831 0.9244 0.9160  
+     0.4   0.8822 0.9307 0.9006   | 0.8692 0.8845 0.9179   | 0.8935 0.9347 0.9247  
+     0.5   0.8919 0.9405 0.9086   | 0.8792 0.8941 0.9268   | 0.9034 0.9447 0.9329  
+     0.6   0.9014 0.9502 0.9161   | 0.8886 0.9032 0.9339   | 0.9131 0.9543 0.9404  
+     0.7   0.9106 0.9593 0.9238   | 0.8977 0.9120 0.9409   | 0.9223 0.9636 0.9482  
+     0.8   0.9193 0.9683 0.9310   | 0.9065 0.9206 0.9484   | 0.9312 0.9726 0.9556  
+     0.9   0.9278 0.9763 0.9376   | 0.9150 0.9289 0.9555   | 0.9399 0.9808 0.9625  
+     1.0   0.9363 0.9845 0.9439   | 0.9233 0.9371 0.9622   | 0.9484 0.9891 0.9691  
+     1.1   0.9441 0.9921 0.9504   | 0.9315 0.9443 0.9686   | 0.9565 0.9968 0.9755  
+     1.2   0.9520 0.9998 0.9565   | 0.9392 0.9517 0.9744   | 0.9645 1.0045 0.9819  
+     1.3   0.9596 1.0074 0.9619   | 0.9468 0.9587 0.9805   | 0.9722 1.0121 0.9877  
+     1.4   0.9669 1.0147 0.9671   | 0.9541 0.9659 0.9867   | 0.9796 1.0195 0.9931  
+     1.5   0.9738 1.0217 0.9719   | 0.9609 0.9726 0.9926   | 0.9867 1.0265 0.9983  
+     1.6   0.9807 1.0283 0.9764   | 0.9679 0.9790 0.9981   | 0.9936 1.0332 1.0030  
+     1.7   0.9873 1.0351 0.9807   | 0.9744 0.9855 1.0034   | 1.0003 1.0401 1.0076  
+     1.8   0.9937 1.0417 0.9852   | 0.9807 0.9913 1.0076   | 1.0069 1.0466 1.0120  
+     1.9   1.0001 1.0477 0.9900   | 0.9872 0.9972 1.0117   | 1.0133 1.0527 1.0168  
+     2.0   1.0060 1.0538 0.9948   | 0.9930 1.0031 1.0157   | 1.0194 1.0588 1.0213  
+     2.1   1.0118 1.0595 0.9997   | 0.9986 1.0087 1.0193   | 1.0252 1.0646 1.0265  
+     2.2   1.0175 1.0650 1.0043   | 1.0042 1.0138 1.0246   | 1.0309 1.0701 1.0311  
+     2.3   1.0230 1.0705 1.0086   | 1.0097 1.0190 1.0286   | 1.0366 1.0755 1.0355  
+     2.4   1.0284 1.0758 1.0127   | 1.0149 1.0241 1.0325   | 1.0420 1.0809 1.0394  
+     2.5   1.0336 1.0808 1.0170   | 1.0202 1.0290 1.0360   | 1.0472 1.0859 1.0434  
+     2.6   1.0385 1.0856 1.0213   | 1.0254 1.0340 1.0388   | 1.0523 1.0908 1.0477  
+     2.7   1.0435 1.0900 1.0252   | 1.0306 1.0388 1.0421   | 1.0574 1.0955 1.0517  
+     2.8   1.0483 1.0947 1.0289   | 1.0354 1.0431 1.0457   | 1.0623 1.1002 1.0555  
+     2.9   1.0530 1.0993 1.0322   | 1.0401 1.0470 1.0487   | 1.0672 1.1047 1.0591  
+     3.0   1.0576 1.1038 1.0353   | 1.0445 1.0509 1.0520   | 1.0718 1.1091 1.0625  
+  TABLE 2, the close bin's index imposed, the wide bins at their fits
+    index         WB5 clean pairs |    paper's clean pairs |   both as one, matched
+     0.0   1.1217 1.1687 1.1110   | 1.1602 1.1139 1.0768   | 1.1540 1.1748 1.1335  
+     0.1   1.1069 1.1532 1.0963   | 1.1446 1.0989 1.0623   | 1.1386 1.1592 1.1183  
+     0.2   1.0929 1.1387 1.0825   | 1.1299 1.0848 1.0487   | 1.1242 1.1445 1.1042  
+     0.3   1.0797 1.1249 1.0694   | 1.1162 1.0716 1.0360   | 1.1105 1.1306 1.0908  
+     0.4   1.0672 1.1119 1.0570   | 1.1031 1.0591 1.0238   | 1.0976 1.1174 1.0781  
+     0.5   1.0555 1.0996 1.0454   | 1.0909 1.0473 1.0125   | 1.0855 1.1051 1.0662  
+     0.6   1.0443 1.0880 1.0343   | 1.0792 1.0361 1.0016   | 1.0740 1.0934 1.0549  
+     0.7   1.0338 1.0771 1.0239   | 1.0680 1.0254 0.9912   | 1.0630 1.0822 1.0441  
+     0.8   1.0237 1.0665 1.0139   | 1.0574 1.0152 0.9814   | 1.0525 1.0716 1.0338  
+     0.9   1.0140 1.0565 1.0043   | 1.0477 1.0059 0.9724   | 1.0426 1.0614 1.0240  
+     1.0   1.0050 1.0471 0.9954   | 1.0385 0.9970 0.9638   | 1.0334 1.0520 1.0149  
+     1.1   0.9965 1.0382 0.9870   | 1.0296 0.9885 0.9556   | 1.0246 1.0431 1.0063  
+     1.2   0.9884 1.0298 0.9790   | 1.0213 0.9805 0.9479   | 1.0163 1.0347 0.9982  
+     1.3   0.9807 1.0218 0.9713   | 1.0132 0.9727 0.9403   | 1.0083 1.0265 0.9903  
+     1.4   0.9733 1.0140 0.9640   | 1.0058 0.9656 0.9335   | 1.0007 1.0188 0.9829  
+     1.5   0.9663 1.0067 0.9570   | 0.9986 0.9587 0.9268   | 0.9935 1.0115 0.9758  
+     1.6   0.9596 0.9998 0.9504   | 0.9918 0.9522 0.9205   | 0.9867 1.0045 0.9691  
+     1.7   0.9533 0.9932 0.9442   | 0.9848 0.9455 0.9140   | 0.9801 0.9978 0.9626  
+     1.8   0.9472 0.9868 0.9381   | 0.9784 0.9393 0.9081   | 0.9737 0.9914 0.9564  
+     1.9   0.9413 0.9807 0.9323   | 0.9723 0.9335 0.9024   | 0.9677 0.9852 0.9505  
+     2.0   0.9357 0.9748 0.9267   | 0.9666 0.9280 0.8971   | 0.9619 0.9793 0.9448  
+     2.1   0.9303 0.9692 0.9214   | 0.9609 0.9226 0.8919   | 0.9564 0.9738 0.9394  
+     2.2   0.9253 0.9640 0.9164   | 0.9555 0.9174 0.8869   | 0.9512 0.9684 0.9343  
+     2.3   0.9203 0.9588 0.9114   | 0.9503 0.9124 0.8820   | 0.9460 0.9632 0.9292  
+     2.4   0.9153 0.9536 0.9065   | 0.9453 0.9076 0.8774   | 0.9410 0.9580 0.9243  
+     2.5   0.9106 0.9487 0.9018   | 0.9404 0.9029 0.8728   | 0.9362 0.9531 0.9196  
+     2.6   0.9062 0.9441 0.8975   | 0.9355 0.8982 0.8683   | 0.9316 0.9485 0.9151  
+     2.7   0.9018 0.9396 0.8932   | 0.9311 0.8939 0.8642   | 0.9271 0.9439 0.9106  
+     2.8   0.8975 0.9350 0.8889   | 0.9268 0.8898 0.8601   | 0.9227 0.9394 0.9063  
+     2.9   0.8935 0.9308 0.8849   | 0.9226 0.8858 0.8563   | 0.9185 0.9351 0.9021  
+     3.0   0.8894 0.9266 0.8809   | 0.9184 0.8818 0.8524   | 0.9143 0.9309 0.8980  
+  TABLE 3, all four bins moved from their fits by one common shift (- : the shift leaves the grid)
+    shift         WB5 clean pairs |    paper's clean pairs |   both as one, matched
+    -1.5      -      -      -     | 1.0324    -      -     | 0.9808    -      -    
+    -1.4      -      -      -     | 1.0289    -      -     | 0.9812    -      -    
+    -1.3   0.9445    -      -     | 1.0257 0.9534    -     | 0.9818    -      -    
+    -1.2   0.9459 0.9871    -     | 1.0228 0.9543    -     | 0.9823 0.9914    -    
+    -1.1   0.9475 0.9889 0.9513   | 1.0200 0.9550    -     | 0.9829 0.9932    -    
+    -1.0   0.9489 0.9904 0.9515   | 1.0176 0.9555    -     | 0.9833 0.9948 0.9668  
+    -0.9   0.9504 0.9917 0.9517   | 1.0150 0.9559    -     | 0.9837 0.9959 0.9673  
+    -0.8   0.9515 0.9928 0.9521   | 1.0126 0.9562    -     | 0.9839 0.9971 0.9676  
+    -0.7   0.9525 0.9939 0.9517   | 1.0103 0.9565    -     | 0.9840 0.9982 0.9680  
+    -0.6   0.9536 0.9951 0.9516   | 1.0082 0.9569    -     | 0.9843 0.9995 0.9685  
+    -0.5   0.9546 0.9962 0.9513   | 1.0066 0.9574 0.9184   | 0.9849 1.0006 0.9687  
+    -0.4   0.9556 0.9973 0.9516   | 1.0047 0.9578 0.9205   | 0.9852 1.0018 0.9686  
+    -0.3   0.9569 0.9978 0.9514   | 1.0030 0.9584 0.9221   | 0.9856 1.0023 0.9690  
+    -0.2   0.9576 0.9985 0.9509   | 1.0016 0.9581 0.9230   | 0.9860 1.0032 0.9693  
+    -0.1   0.9586 0.9990 0.9505   | 1.0001 0.9586 0.9245   | 0.9863 1.0037 0.9692  
+    +0.0   0.9596 0.9998 0.9504   | 0.9986 0.9587 0.9268   | 0.9867 1.0045 0.9691  
+    +0.1   0.9605 1.0007 0.9502   | 0.9974 0.9593 0.9276   | 0.9869 1.0053 0.9690  
+    +0.2   0.9612 1.0015 0.9494   | 0.9958 0.9592 0.9280   | 0.9872 1.0061 0.9690  
+    +0.3   0.9620 1.0022 0.9486   | 0.9944 0.9592 0.9292   | 0.9875 1.0068 0.9687  
+    +0.4   0.9626 1.0026 0.9476   | 0.9934 0.9595 0.9304   | 0.9879 1.0073 0.9682  
+    +0.5   0.9634 1.0035 0.9465   | 0.9925 0.9595 0.9313   | 0.9881 1.0082 0.9678  
+    +0.6   0.9643 1.0044 0.9456   | 0.9917 0.9596 0.9321   | 0.9883 1.0090 0.9671  
+    +0.7   0.9648 1.0048 0.9448   | 0.9908 0.9599 0.9324   | 0.9884 1.0093 0.9661  
+    +0.8   0.9651 1.0051 0.9443   | 0.9899 0.9600 0.9332   | 0.9886 1.0098 0.9652  
+    +0.9   0.9655 1.0053 0.9439   | 0.9888 0.9597 0.9340   | 0.9886 1.0101 0.9649  
+    +1.0   0.9661 1.0057 0.9441   |    -   0.9597 0.9348   | 0.9888 1.0104 0.9644  
+    +1.1   0.9665 1.0060 0.9438   |    -   0.9595 0.9351   | 0.9887 1.0106 0.9646  
+    +1.2   0.9666 1.0061 0.9433   |    -   0.9595 0.9356   | 0.9888 1.0108 0.9643  
+    +1.3   0.9669 1.0063 0.9429   |    -   0.9596 0.9351   | 0.9889 1.0109 0.9640  
+    +1.4   0.9672 1.0062 0.9426   |    -   0.9597 0.9347   | 0.9889 1.0108 0.9633  
+    +1.5      -      -      -     |    -   0.9594 0.9342   |    -      -      -    
+  derivative with respect to the close bin's index at its fit (central difference over +-0.2, per unit of index):
+           WB5 clean pairs: -0.0654, -0.0681, -0.0647
+       paper's clean pairs: -0.0709, -0.0680, -0.0658
+      both as one, matched: -0.0674, -0.0686, -0.0662
+  the fitted index per bin (0.2-2 kAU | 2-6 kAU | 6-20 kAU | 20-50 kAU), half-unit likelihood interval, chi-square (6 cells per sample; pooled: the two summed)
+    pooled,  no companions, noise x1: 1.6 (1.6-1.6) chi2 4.8 | 1.5 (1.5-1.5) chi2 22.4 | 1.2 (1.1-1.3) chi2 4.8 | 1.0 (0.8-1.2) chi2 8.3
+       wb5,  no companions, noise x1: 1.6 (1.6-1.6) chi2 4.0 | 1.3 (1.3-1.4) chi2 2.6 | 1.2 (1.1-1.3) chi2 0.7 | 1.1 (0.9-1.4) chi2 2.5
+        p1,  no companions, noise x1: 1.5 (1.5-1.6) chi2 0.6 | 2.1 (1.9-2.3) chi2 9.0 | 1.3 (1.1-1.5) chi2 4.0 | 0.5 (0.2-0.9) chi2 4.2
+    pooled,  matched companion share: 1.6 (1.6-1.6) chi2 4.6 | 1.5 (1.5-1.6) chi2 22.9 | 1.2 (1.1-1.3) chi2 4.7 | 1.0 (0.8-1.2) chi2 8.3
+       wb5,  matched companion share: 1.6 (1.6-1.7) chi2 4.0 | 1.3 (1.3-1.4) chi2 2.6 | 1.2 (1.1-1.3) chi2 0.7 | 1.1 (0.9-1.4) chi2 2.5
+        p1,  matched companion share: 1.6 (1.5-1.7) chi2 0.6 | 2.2 (2.0-2.4) chi2 9.2 | 1.3 (1.1-1.5) chi2 3.9 | 0.5 (0.1-0.9) chi2 4.3
+    pooled,       noise factor x1.25: 1.6 (1.6-1.6) chi2 5.0 | 1.5 (1.4-1.5) chi2 22.7 | 1.2 (1.1-1.3) chi2 5.0 | 1.0 (0.8-1.2) chi2 7.3
+       wb5,       noise factor x1.25: 1.6 (1.6-1.6) chi2 4.0 | 1.3 (1.3-1.4) chi2 2.6 | 1.2 (1.1-1.3) chi2 0.8 | 1.2 (0.9-1.4) chi2 1.8
+        p1,       noise factor x1.25: 1.5 (1.5-1.6) chi2 0.8 | 2.1 (1.9-2.3) chi2 8.8 | 1.3 (1.1-1.5) chi2 4.1 | 0.5 (0.2-0.9) chi2 4.0
+    pooled,        noise factor x0.8: 1.6 (1.5-1.6) chi2 5.1 | 1.5 (1.4-1.5) chi2 22.5 | 1.2 (1.1-1.3) chi2 5.1 | 1.0 (0.8-1.2) chi2 7.3
+       wb5,        noise factor x0.8: 1.6 (1.6-1.6) chi2 4.2 | 1.3 (1.3-1.4) chi2 2.4 | 1.2 (1.1-1.3) chi2 0.9 | 1.1 (0.9-1.4) chi2 1.8
+        p1,        noise factor x0.8: 1.5 (1.5-1.6) chi2 0.7 | 2.1 (1.9-2.3) chi2 8.8 | 1.3 (1.1-1.5) chi2 4.0 | 0.5 (0.2-0.9) chi2 4.0
+    companion shares of the pooled fit: wb5 [0.12, 0.09, 0.1, 0.06], p1 [0.12, 0.12, 0.09, 0.11]
+  index refitted in each of 2000 resamples, [5th, 95th]: wb5 [1.5, 1.8], [1.2, 1.5], [0.9, 1.4], [0.7, 1.7]; p1 [1.3, 1.8], [1.7, 2.5], [0.9, 1.7], [0.0, 1.3]; pooled [1.5, 1.7], [1.4, 1.7], [1.0, 1.4], [0.6, 1.4]
+  pull of unseen companions on the pooled index (gates record): -0.0080, -0.0140, -0.0085, +0.0005
+  ADMITTED RANGE of the pooled index: 0.2-2 kAU 1.500 to 1.708 (upper end before the pull 1.7); 2-6 kAU 1.400 to 1.714 (upper end before the pull 1.7); 6-20 kAU 1.000 to 1.408 (upper end before the pull 1.4); 20-50 kAU 0.600 to 1.400 (upper end before the pull 1.4)
+  THE POOLED NUMBERS, to be quoted with these ranges beside them:
+      2-6 kAU: 0.9867 [0.9632, 1.0056] (index held); at the two ends of its index 0.9796, 1.0012; with the close bin's index at its two ends 0.9935, 0.9796; resamples with both indices refitted [0.9595, 1.0117]
+     6-20 kAU: 1.0045 [0.9794, 1.0258] (index held); at the two ends of its index 0.9891, 1.0201; with the close bin's index at its two ends 1.0115, 0.9973; resamples with both indices refitted [0.9742, 1.0341]
+    20-50 kAU: 0.9691 [0.9262, 1.0120] (index held); at the two ends of its index 0.9404, 0.9931; with the close bin's index at its two ends 0.9758, 0.9621; resamples with both indices refitted [0.9170, 1.0170]
+  (I3 done at 130 s)
+
+I5 [SIMULATED SKY, NOT DATA]: THE READ WITHOUT A FITTED INDEX; the reference takes the sky's shares of the folded angle, cell by cell, weights recomputed in each of 2000 resamples; [5th, 95th]; bins 2-6 kAU | 6-20 kAU | 20-50 kAU
+  WB5 clean pairs
+         with the fitted index: 0.9596 [0.9351, 0.9833] | 0.9998 [0.9700, 1.0261] | 0.9504 [0.9010, 0.9954]
+        I5, 6 cells, start 1.0: not read: gate failed | not read: gate failed | not read: gate failed
+        I5, 6 cells, start 1.6: not read: gate failed | not read: gate failed | not read: gate failed
+        I5, 6 cells, start 2.4: not read: gate failed | not read: gate failed | not read: gate failed
+       I5, 18 cells, start 1.0: not read: gate failed | not read: gate failed | not read: gate failed
+       I5, 18 cells, start 1.6: not read: gate failed | not read: gate failed | not read: gate failed
+       I5, 18 cells, start 2.4: not read: gate failed | not read: gate failed | not read: gate failed
+  paper's clean pairs
+         with the fitted index: 0.9986 [0.9622, 1.0323] | 0.9587 [0.9146, 1.0011] | 0.9268 [0.8281, 0.9969]
+        I5, 6 cells, start 1.0: not read: gate failed | not read: gate failed | not read: gate failed
+        I5, 6 cells, start 1.6: not read: gate failed | not read: gate failed | not read: gate failed
+        I5, 6 cells, start 2.4: not read: gate failed | not read: gate failed | not read: gate failed
+       I5, 18 cells, start 1.0: not read: gate failed | not read: gate failed | not read: gate failed
+       I5, 18 cells, start 1.6: not read: gate failed | not read: gate failed | not read: gate failed
+       I5, 18 cells, start 2.4: not read: gate failed | not read: gate failed | not read: gate failed
+  both as one, matched
+         with the fitted index: 0.9867 [0.9632, 1.0056] | 1.0045 [0.9794, 1.0258] | 0.9691 [0.9262, 1.0120]
+        I5, 6 cells, start 1.0: not read: gate failed | not read: gate failed | not read: gate failed
+        I5, 6 cells, start 1.6: not read: gate failed | not read: gate failed | not read: gate failed
+        I5, 6 cells, start 2.4: not read: gate failed | not read: gate failed | not read: gate failed
+       I5, 18 cells, start 1.0: not read: gate failed | not read: gate failed | not read: gate failed
+       I5, 18 cells, start 1.6: not read: gate failed | not read: gate failed | not read: gate failed
+       I5, 18 cells, start 2.4: not read: gate failed | not read: gate failed | not read: gate failed
+  both as one, I5 (six cells, start 1.6) minus the number with the fitted index:
+      2-6 kAU: not read: gate failed
+     6-20 kAU: not read: gate failed
+    20-50 kAU: not read: gate failed
+  (I5 done at 132 s)
+
+I4 [SIMULATED SKY, NOT DATA]: WHAT GOES WITH THE INDEX; each part fitted against the reference of its own pairs; scatter = of the same part on the mock skies; the paper's pairs with DR4 radial velocities
+  split (d), wb5: changed 784 (enlarged errors), 1573 (formal) of 15553 pairs with a positive definite C_E - C_D; 2 without are in neither part
+  split (d), p1: changed 333 (enlarged errors), 653 (formal) of 6153 pairs with a positive definite C_E - C_D; 1 without are in neither part
+  (a) mass ratio >= 0.9 | the rest
+     wb5 0.2-2 kAU: 1.4 +- 0.23 (n 1161, chi2 3.2) | 1.6 +- 0.10 (n 6580, chi2 3.4) | difference -0.2, scatter 0.258 (mock mean +0.018), ratio -0.78
+     wb5   2-6 kAU: 1.5 +- 0.31 (n 667, chi2 14.7) | 1.3 +- 0.13 (n 4237, chi2 4.8) | difference +0.2, scatter 0.336 (mock mean -0.026), ratio +0.60
+     wb5  6-20 kAU: 1.6 +- 0.44 (n 283, chi2 1.9) | 1.1 +- 0.15 (n 2101, chi2 1.4) | difference +0.5, scatter 0.463 (mock mean +0.106), ratio +1.08
+     wb5 20-50 kAU: 1.2 +- 0.76 (n 71, chi2 1.5) | 1.1 +- 0.28 (n 455, chi2 2.5) | difference +0.1, scatter 0.814 (mock mean +0.119), ratio +0.12
+      p1 0.2-2 kAU: 1.5 +- 0.27 (n 848, chi2 1.6) | 1.5 +- 0.15 (n 2702, chi2 0.5) | difference +0.0, scatter 0.307 (mock mean -0.046), ratio +0.00
+      p1   2-6 kAU: 1.7 +- 0.45 (n 309, chi2 0.6) | 2.2 +- 0.21 (n 1363, chi2 9.1) | difference -0.5, scatter 0.497 (mock mean -0.058), ratio -1.01
+      p1  6-20 kAU: 1.9 +- 0.67 (n 125, chi2 3.8) | 1.1 +- 0.29 (n 654, chi2 2.4) | difference +0.8, scatter 0.715 (mock mean +0.054), ratio +1.12
+      p1 20-50 kAU: 0.6 +- 1.03 (n 20, chi2 4.1) | 0.5 +- 0.47 (n 133, chi2 3.7) | difference +0.1, scatter 1.140 (mock mean +0.151), ratio +0.09
+  (b) nearer half | farther half
+     wb5 0.2-2 kAU: 1.5 +- 0.13 (n 3871, chi2 11.0) | 1.7 +- 0.13 (n 3870, chi2 1.2) | difference -0.2, scatter 0.183 (mock mean -0.005), ratio -1.09
+     wb5   2-6 kAU: 1.3 +- 0.16 (n 2452, chi2 1.6) | 1.4 +- 0.16 (n 2452, chi2 1.7) | difference -0.1, scatter 0.216 (mock mean +0.024), ratio -0.46
+     wb5  6-20 kAU: 1.2 +- 0.21 (n 1192, chi2 3.7) | 1.1 +- 0.22 (n 1192, chi2 4.6) | difference +0.1, scatter 0.326 (mock mean -0.038), ratio +0.31
+     wb5 20-50 kAU: 1.1 +- 0.39 (n 263, chi2 1.7) | 1.1 +- 0.36 (n 263, chi2 2.2) | difference +0.0, scatter 0.543 (mock mean +0.068), ratio +0.00
+      p1 0.2-2 kAU: 1.6 +- 0.19 (n 1775, chi2 0.7) | 1.5 +- 0.19 (n 1775, chi2 2.7) | difference +0.1, scatter 0.271 (mock mean -0.037), ratio +0.37
+      p1   2-6 kAU: 1.8 +- 0.27 (n 836, chi2 13.0) | 2.4 +- 0.28 (n 836, chi2 2.4) | difference -0.6, scatter 0.402 (mock mean -0.037), ratio -1.49
+      p1  6-20 kAU: 1.0 +- 0.35 (n 390, chi2 12.6) | 1.7 +- 0.39 (n 389, chi2 2.5) | difference -0.7, scatter 0.501 (mock mean -0.027), ratio -1.40
+      p1 20-50 kAU: 0.4 +- 0.66 (n 77, chi2 1.4) | 0.6 +- 0.62 (n 76, chi2 5.1) | difference -0.2, scatter 0.939 (mock mean -0.002), ratio -0.21
+  (c) brighter half | fainter half (EDR3 G of the fainter star)
+     wb5 0.2-2 kAU: 1.6 +- 0.13 (n 3871, chi2 3.7) | 1.6 +- 0.12 (n 3870, chi2 5.8) | difference +0.0, scatter 0.179 (mock mean +0.004), ratio +0.00
+     wb5   2-6 kAU: 1.3 +- 0.17 (n 2452, chi2 8.0) | 1.4 +- 0.17 (n 2452, chi2 6.5) | difference -0.1, scatter 0.243 (mock mean +0.004), ratio -0.41
+     wb5  6-20 kAU: 1.1 +- 0.21 (n 1192, chi2 2.0) | 1.2 +- 0.20 (n 1192, chi2 2.9) | difference -0.1, scatter 0.292 (mock mean -0.019), ratio -0.34
+     wb5 20-50 kAU: 1.0 +- 0.37 (n 263, chi2 2.6) | 1.3 +- 0.39 (n 263, chi2 1.4) | difference -0.3, scatter 0.552 (mock mean -0.071), ratio -0.54
+      p1 0.2-2 kAU: 1.8 +- 0.19 (n 1775, chi2 0.7) | 1.3 +- 0.18 (n 1775, chi2 0.4) | difference +0.5, scatter 0.255 (mock mean +0.038), ratio +1.96
+      p1   2-6 kAU: 2.3 +- 0.28 (n 836, chi2 4.6) | 1.9 +- 0.26 (n 836, chi2 20.0) | difference +0.4, scatter 0.395 (mock mean +0.051), ratio +1.01
+      p1  6-20 kAU: 1.2 +- 0.36 (n 390, chi2 1.2) | 1.4 +- 0.39 (n 389, chi2 8.7) | difference -0.2, scatter 0.518 (mock mean -0.130), ratio -0.39
+      p1 20-50 kAU: 1.0 +- 0.62 (n 77, chi2 2.2) | 0.1 +- 0.67 (n 76, chi2 3.9) | difference +0.9, scatter 0.936 (mock mean -0.075), ratio +0.96
+  (d) motion changed between releases, enlarged errors | the rest; mock scatter: random subset of the same size, interpolated
+     wb5 0.2-2 kAU: 1.9 +- 0.40 (n 394, chi2 7.6) | 1.6 +- 0.10 (n 7345, chi2 3.5) | difference +0.3, scatter 0.406 (mock mean +0.028), ratio +0.74
+     wb5   2-6 kAU: 1.3 +- 0.52 (n 249, chi2 6.8) | 1.3 +- 0.12 (n 4655, chi2 2.2) | difference +0.0, scatter 0.533 (mock mean +0.024), ratio +0.00
+     wb5  6-20 kAU: 1.0 +- 0.66 (n 118, chi2 3.9) | 1.2 +- 0.15 (n 2266, chi2 1.1) | difference -0.2, scatter 0.686 (mock mean +0.069), ratio -0.29
+     wb5 20-50 kAU: 2.0 +- 1.08 (n 23, chi2 1.2) | 1.1 +- 0.26 (n 503, chi2 3.3) | difference +0.9, scatter 1.101 (mock mean +0.322), ratio +0.82
+      p1 0.2-2 kAU: 1.7 +- 0.55 (n 208, chi2 5.7) | 1.5 +- 0.14 (n 3342, chi2 1.1) | difference +0.2, scatter 0.563 (mock mean +0.008), ratio +0.36
+      p1   2-6 kAU: 1.6 +- 0.77 (n 78, chi2 2.4) | 2.1 +- 0.19 (n 1593, chi2 8.2) | difference -0.5, scatter 0.794 (mock mean +0.079), ratio -0.63
+      p1  6-20 kAU: 1.5 +- 0.95 (n 40, chi2 3.2) | 1.3 +- 0.27 (n 739, chi2 4.3) | difference +0.2, scatter 0.980 (mock mean +0.092), ratio +0.20
+      p1 20-50 kAU: 0.0 +- 1.20 (n 7, chi2 7.4) | 0.6 +- 0.44 (n 146, chi2 2.9) | difference -0.6, scatter 1.294 (mock mean +0.383), ratio -0.46; FEWER THAN 20 PAIRS in a part
+  (d_formal) motion changed between releases, formal errors | the rest; mock scatter: random subset of the same size, interpolated
+     wb5 0.2-2 kAU: 1.5 +- 0.28 (n 795, chi2 3.5) | 1.6 +- 0.10 (n 6944, chi2 4.0) | difference -0.1, scatter 0.286 (mock mean +0.026), ratio -0.35
+     wb5   2-6 kAU: 1.2 +- 0.36 (n 507, chi2 2.9) | 1.3 +- 0.12 (n 4397, chi2 2.1) | difference -0.1, scatter 0.383 (mock mean +0.007), ratio -0.26
+     wb5  6-20 kAU: 0.8 +- 0.47 (n 232, chi2 2.5) | 1.2 +- 0.15 (n 2152, chi2 0.7) | difference -0.4, scatter 0.495 (mock mean +0.039), ratio -0.81
+     wb5 20-50 kAU: 1.2 +- 0.94 (n 39, chi2 1.8) | 1.1 +- 0.27 (n 487, chi2 3.1) | difference +0.1, scatter 0.977 (mock mean +0.233), ratio +0.10
+      p1 0.2-2 kAU: 1.6 +- 0.40 (n 383, chi2 5.8) | 1.5 +- 0.14 (n 3167, chi2 1.1) | difference +0.1, scatter 0.412 (mock mean +0.022), ratio +0.24
+      p1   2-6 kAU: 2.7 +- 0.58 (n 179, chi2 2.4) | 2.0 +- 0.20 (n 1492, chi2 7.6) | difference +0.7, scatter 0.617 (mock mean +0.039), ratio +1.13
+      p1  6-20 kAU: 1.5 +- 0.77 (n 78, chi2 2.7) | 1.2 +- 0.28 (n 701, chi2 3.9) | difference +0.3, scatter 0.802 (mock mean +0.084), ratio +0.37
+      p1 20-50 kAU: 0.6 +- 1.13 (n 13, chi2 5.9) | 0.5 +- 0.46 (n 140, chi2 2.6) | difference +0.1, scatter 1.241 (mock mean +0.367), ratio +0.08; FEWER THAN 20 PAIRS in a part
+  READING I4 (2-6 kAU; a lead only if the parts differ by more than twice the scatter of their difference in BOTH samples with the same sign):
+    (a) mass ratio >= 0.9 | the rest: wb5 +0.2 over 0.336 (within twice), p1 -0.5 over 0.497 (within twice) => not a lead
+    (b) nearer half | farther half: wb5 -0.1 over 0.216 (within twice), p1 -0.6 over 0.402 (within twice) => not a lead
+    (c) brighter half | fainter half (EDR3 G of the fainter star): wb5 -0.1 over 0.243 (within twice), p1 +0.4 over 0.395 (within twice) => not a lead
+    (d) motion changed between releases, enlarged errors | the rest: wb5 +0.0 over 0.533 (within twice), p1 -0.5 over 0.794 (within twice) => not a lead
+    (the version of (d) with formal errors is shown above and is not read)
+  FIFTH LINE, the tables form (share of orbits at e 0.95 to 0.995) beside the power law; share or index (half-unit interval), chi-square (6 cells per sample); a description; bins 0.2-2 kAU | 2-6 kAU | 6-20 kAU | 20-50 kAU
+       wb5, tables form: 0.06 (0.06-0.06) chi2 16.2 | 0.04 (0.02-0.04) chi2 5.6 | 0.02 (0.00-0.02) chi2 1.0 | 0.02 (0.00-0.06) chi2 2.4
+       wb5, power law  : 1.6 (1.6-1.6) chi2 4.0 | 1.3 (1.3-1.4) chi2 2.6 | 1.2 (1.1-1.3) chi2 0.7 | 1.1 (0.9-1.4) chi2 2.5
+        p1, tables form: 0.06 (0.04-0.06) chi2 7.5 | 0.12 (0.10-0.14) chi2 18.2 | 0.02 (0.00-0.04) chi2 4.6 | 0.00 (0.00-0.02) chi2 5.9
+        p1, power law  : 1.5 (1.5-1.6) chi2 0.6 | 2.1 (1.9-2.3) chi2 9.0 | 1.3 (1.1-1.5) chi2 4.0 | 0.5 (0.2-0.9) chi2 4.2
+    pooled, tables form: 0.06 (0.06-0.06) chi2 23.7 | 0.06 (0.04-0.06) chi2 31.3 | 0.02 (0.00-0.02) chi2 5.7 | 0.00 (0.00-0.02) chi2 8.5
+    pooled, power law  : 1.6 (1.6-1.6) chi2 4.8 | 1.5 (1.5-1.5) chi2 22.4 | 1.2 (1.1-1.3) chi2 4.8 | 1.0 (0.8-1.2) chi2 8.3
+    parts of I4: share, chi-square (index, chi-square) of part 1 / part 2
+    (a)  wb5: 0.04, 4.4 (1.4, 3.2) / 0.08, 13.6 (1.6, 3.4) | 0.12, 8.1 (1.5, 14.7) / 0.02, 9.2 (1.3, 4.8) | 0.04, 3.2 (1.6, 1.9) / 0.00, 1.5 (1.1, 1.4) | 0.04, 1.5 (1.2, 1.5) / 0.02, 2.4 (1.1, 2.5)
+    (a)   p1: 0.02, 3.9 (1.5, 1.6) / 0.06, 4.4 (1.5, 0.5) | 0.06, 2.1 (1.7, 0.6) / 0.12, 16.6 (2.2, 9.1) | 0.06, 5.2 (1.9, 3.8) / 0.00, 2.6 (1.1, 2.4) | 0.00, 4.5 (0.6, 4.1) / 0.00, 4.9 (0.5, 3.7)
+    (b)  wb5: 0.06, 11.9 (1.5, 11.0) / 0.08, 13.1 (1.7, 1.2) | 0.04, 1.6 (1.3, 1.6) / 0.02, 4.7 (1.4, 1.7) | 0.04, 2.3 (1.2, 3.7) / 0.00, 4.7 (1.1, 4.6) | 0.06, 1.4 (1.1, 1.7) / 0.00, 2.2 (1.1, 2.2)
+    (b)   p1: 0.06, 4.1 (1.6, 0.7) / 0.04, 6.4 (1.5, 2.7) | 0.08, 17.5 (1.8, 13.0) / 0.14, 7.8 (2.4, 2.4) | 0.00, 12.7 (1.0, 12.6) / 0.06, 3.2 (1.7, 2.5) | 0.00, 2.4 (0.4, 1.4) / 0.00, 6.0 (0.6, 5.1)
+    (c)  wb5: 0.08, 7.1 (1.6, 3.7) / 0.06, 13.3 (1.6, 5.8) | 0.04, 4.2 (1.3, 8.0) / 0.02, 12.4 (1.4, 6.5) | 0.00, 2.2 (1.1, 2.0) / 0.02, 2.9 (1.2, 2.9) | 0.00, 2.6 (1.0, 2.6) / 0.06, 0.7 (1.3, 1.4)
+    (c)   p1: 0.06, 8.4 (1.8, 0.7) / 0.04, 1.2 (1.3, 0.4) | 0.16, 5.9 (2.3, 4.6) / 0.08, 27.0 (1.9, 20.0) | 0.04, 0.5 (1.2, 1.2) / 0.00, 9.4 (1.4, 8.7) | 0.00, 2.2 (1.0, 2.2) / 0.00, 6.6 (0.1, 3.9)
+    (d)  wb5: 0.10, 7.9 (1.9, 7.6) / 0.06, 14.9 (1.6, 3.5) | 0.00, 7.5 (1.3, 6.8) / 0.04, 4.4 (1.3, 2.2) | 0.00, 3.9 (1.0, 3.9) / 0.02, 1.2 (1.2, 1.1) | 0.04, 1.5 (2.0, 1.2) / 0.00, 3.3 (1.1, 3.3)
+    (d)   p1: 0.16, 1.8 (1.7, 5.7) / 0.04, 9.6 (1.5, 1.1) | 0.08, 2.9 (1.6, 2.4) / 0.12, 17.3 (2.1, 8.2) | 0.00, 3.3 (1.5, 3.2) / 0.02, 4.7 (1.3, 4.3) | 0.00, 8.5 (0.0, 7.4) / 0.00, 4.0 (0.6, 2.9)
+    (d_formal)  wb5: 0.04, 4.7 (1.5, 3.5) / 0.06, 15.2 (1.6, 4.0) | 0.02, 3.1 (1.2, 2.9) / 0.04, 4.8 (1.3, 2.1) | 0.00, 3.1 (0.8, 2.5) / 0.02, 1.0 (1.2, 0.7) | 0.00, 1.9 (1.2, 1.8) / 0.00, 3.1 (1.1, 3.1)
+    (d_formal)   p1: 0.12, 3.0 (1.6, 5.8) / 0.04, 9.4 (1.5, 1.1) | 0.12, 5.8 (2.7, 2.4) / 0.12, 14.1 (2.0, 7.6) | 0.02, 3.0 (1.5, 2.7) / 0.02, 4.2 (1.2, 3.9) | 0.00, 6.2 (0.6, 5.9) / 0.00, 4.1 (0.5, 2.6)
+SIMULATED SKY, NOT DATA: done in 134 s
+finished 2026-12-22T22:36:32Z; total run time 134.5 s

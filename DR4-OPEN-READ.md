@@ -1175,3 +1175,59 @@ Weakness, stated now. A third of the pairs carry J1, so its range is wider. The 
 along the line are those to which the radial-velocity term and any error of position angle
 matter most; gate (e) measures the first. The property was seen in one bin of one sample's
 reference; gate (a) is what tests it in the others.
+
+## Dated addition, 2026-12-22, 22:40 UTC: step I, the program and its gates, before its sky run
+
+The program is calcs/dr4_wx_idx.py (SHA-256 0daf60dac902300c4fdeb67ac69daeb3cf32c93f737baf0eed24
+258c65f31b2c, one string). It imports the earlier programs of this record unchanged. Records, all
+on simulated skies or on the pairs' properties: data/dr4_wx_idx_selftest.txt (31 of 31 pass),
+data/dr4_wx_idx_gates.txt, data/dr4_wx_idx_skytest.txt (one simulated sky per sample through the
+code path of the run). Nothing of step I has been run on the sky.
+
+Gates (200 skies; 400 for I2 and I4).
+(b) PASS. Skies drawn with an index of 2.1 at 2 to 6 kAU return 2.15 (WB5 pairs) and 2.16 (the
+    paper's), scatter 0.13 and 0.22. The fit runs high by about 0.05 in both samples, at 1.6 too
+    (1.65, 1.66).
+(c) PASS. Replacing the catalogue's radial velocities by DR4's changes the number by +0.0003 and
+    +0.0011 at 2 to 6 and 6 to 20 kAU (scatter 0.003, 0.007) and by -0.0006 at 20 to 50 kAU
+    (scatter 0.021); the index is unchanged in 93 per cent of the skies at 2 to 6 kAU. With a
+    true dispersion of 70 km/s where the reference has 35: -0.0001, -0.004, -0.021.
+(d) PASS. A sky of index 2.1 read with 1.6 gives 0.967 at 2 to 6 kAU in each sample (0.998 when
+    read with 2.1); the ratio equals the table's to fifteen decimals.
+(e) FAILED, in every wide bin, from every start, in both samples. I5 on skies of index 2.1,
+    1.3, 0.8, read from a reference at 1.6: 0.967, 1.022, 1.053 (WB5 pairs), 0.968, 1.019, 1.052
+    (the paper's); pass mark 1 within 0.01.
+(f) FAILED likewise: 1.016, 1.072, 1.101 and 1.017, 1.069, 1.100 for a factor of 1.05.
+    By the plan I5 is not read in any bin. The code does what the twelfth addition describes:
+    where the index of the reference is the sky's, I5 returns 1.002, 0.997, 0.995 and 1.051,
+    1.046, 1.040. The method fails: matching the angles leaves the number where it was (0.967
+    with the weights and 0.967 without), because the index acts on the speeds at a given angle.
+    The table behind that statement is quoted in the thirteenth addition.
+(g) Scatter of I5, both samples as one: 0.010, 0.014, 0.025; of the number with a fitted
+    index: 0.015, 0.019, 0.027.
+
+Three results of the simulated skies that bear on the readings, stated before the run.
+1. Two samples of these sizes drawn with one index differ in fitted index with a scatter of
+   0.23, 0.31 and 0.51 in the three wide bins (0.16 in the close bin). The difference of 0.6
+   at 2 to 6 kAU found with the catalogue's velocities is 2.6 times its scatter.
+2. Unseen companions at the matched share lower a fitted index by 0.02 at most (pooled: 0.008,
+   0.014, 0.009 in the three closer bins, none in the widest), and the two samples alike to
+   within 0.01. Companions at that share are not what separates the two samples' indices.
+3. I4 has little power. At 2 to 6 kAU the scatter of the difference between two halves is 0.22
+   to 0.34 on the WB5 pairs and 0.40 to 0.50 on the paper's, so a lead there needs a difference
+   of 0.8 to 1.0 on the paper's pairs.
+
+Choices made in the program where the plan left room.
+- I4 (c): the apparent EDR3 magnitude of the fainter star. I4 (d): step N-a had used formal
+  errors (chi-square above 11.829 for the difference of the two covariances); the enlarged
+  version divides that chi-square by the square of the EDR3 factor of the pair's angular slice,
+  the factors measured on the WB5 pairs being used for both samples; the formal version is
+  printed beside it. Its scatter on simulated skies is that of random subsets of the same
+  share, since the simulated releases hold no pair that changed.
+- The companion shares put into the simulated skies of the paper's pairs are those of its EDR3
+  read; its DR4 read did not print them.
+- The admitted range of I3 is widened by the pull on the pooled index, and the noise variants
+  act on the DR4 factor.
+- The identity check inside the run also covers the paper's quartiles 1 to 3 and all its pairs.
+- The run is made once: py -X utf8 calcs/dr4_wx_idx.py sky; about three minutes; its record is
+  data/dr4_wx_idx_sky.txt.
