@@ -768,3 +768,82 @@ None of this is a test; no probability moves.
    with their conditions, and item 2 above in the papers' own terms.
 
 Nothing here is a test; no probability moves.
+
+## Dated addition, 2026-12-22, 17:07 UTC: step M, the anchor matched in mass and distance; plan
+
+Why. The number of step R compares each wide bin with all close pairs. The close pairs lie above the
+reference by an amount that depends on the stars (in the close separation bin 0.101 in the lighter
+half and 0.049 in the heavier, 0.084 in the nearer and 0.070 in the farther half, third addition),
+and a wide bin has another mix of mass and distance than the close pairs. The sixth addition found
+two samples of one catalogue apart by 0.09 to 0.10 at 2 to 6 kAU and together at 6 to 20 kAU. Step M
+asks how much of that is composition. One thing is known beforehand and stated here: the ratio of
+the two samples' numbers at 2 to 6 kAU over the same ratio at 6 to 20 kAU is 1.106, and in it both
+close anchors cancel. No change of one anchor as a whole can remove it; only different mixes of
+stars inside the wide bins can, which is what matching bin by bin tests.
+
+Nothing here is blind: every velocity used was read before. Step M is descriptive, moves no
+probability, and makes no archive query. The design was shown to outside readers before this page
+was written; the estimator, the control M4 and the comparison M3 follow their objections.
+
+M1, the matched number (primary). The statistic of step R unchanged, four medians, with the close
+pairs reweighted to the wide bin's composition. Cells: terciles of total mass times terciles of
+distance, edges fixed from the sample's close pairs. A close pair in cell c gets the weight (share
+of the bin's pairs in c) / (share of the close pairs in c), applied alike to its observed velocity
+and to its reference draws. A cell with fewer than 30 close pairs is unusable; pairs in unusable
+cells, wide or close, are dropped and their share is printed. Intervals: 2,000 resamples of the
+pairs, edges and usable cells held, weights and medians recomputed. Printed first, before any
+matched number: the correction per bin and sample, which needs the close pairs and the wide pairs'
+masses and distances only. Variants: mass alone; distance alone; the absolute magnitude of the
+fainter star in place of total mass; a third axis, the formal velocity error in km/s (two halves);
+each of the two clean quartiles alone; the reference with matched companions; an anchor of close
+pairs above 1e-8 m/s^2 only. Never matched on: separation, angular separation, acceleration, noise
+over orbital speed, or anything formed from the observed velocity.
+
+M2, a second estimator beside it. Per pair, ln v~ minus the median of that pair's own reference
+draws; on the close pairs a median regression of this residual on ln mass, ln distance and their
+product; the wide bin's number is the median of residual minus fit. Its value without any fit is
+printed too, so that the change of estimator and the effect of matching are seen apart.
+
+M3, the two samples like for like. In each wide bin both samples' wide pairs are reweighted to one
+common composition (the pooled occupancy of the mass-distance cells), each sample's close pairs to
+the same, and the difference of ln of the two numbers is formed with a joint resampling interval.
+Repeated with the eccentricity index exchanged between the samples and with one common index per
+bin, since the two samples ask for 2.1 and 1.5 at 2 to 6 kAU and a difference of reference must not
+be credited to matching.
+
+M4, a control where no law acts. Inside the close bin, the outer half in separation against the
+inner half, matched as in M1. A reference that transfers in separation at fixed stellar properties
+gives 1.
+
+M5, what the offset is, on the close pairs alone. The 25th, 50th, 75th and 90th percentile of ln v~
+minus the same percentile of the reference, in the four quadrants lighter or heavier, nearer or
+farther, and by quality quartile.
+
+Gates on simulated skies built on the real pairs' properties, pass marks fixed here (medians over
+200 skies). (a) With uniform weights M1 equals the number of step R exactly. (b) Newtonian skies with
+an offset in ln v~ of +0.11 in the lighter and +0.04 in the heavier half, +0.03 nearer and -0.03
+farther: M1 reads 1 within 0.02 in every wide bin of both samples; the unmatched number is printed.
+(c) A factor of 1.05 and of 1.10 beyond 2 kAU on top of that offset: recovered within 0.02 at 2 to 6
+and 6 to 20 kAU and within 0.03 at 20 to 50 kAU (0.03 and 0.04 in the smaller sample). (d) A factor
+that depends on acceleration only (1 above 1e-8 m/s^2, 1.10 below 1e-10, linear in the logarithm
+between), applied to every pair, the close ones included: M1 with the offset lies within 0.02 of M1
+on the same sky without the offset, and the share of the factor that matching itself removes is
+printed. (e) Two-sample skies: with a common stellar offset and no other difference, reading 1 below
+must come out in at least 90 per cent; with no offset and one sample's bin at 2 to 6 kAU multiplied
+by 1.10, reading 2 in at least 90 per cent. (f) M4 on Newtonian skies: 1 within 0.02.
+
+Readings fixed now, on the difference d of M3 at 2 to 6 kAU.
+1. "Consistent with composition": the 5-to-95 interval of d holds 0 and |d| is 0.04 or less, and
+   at 6 to 20 kAU the interval still holds 0.
+2. "A gap that composition does not remove": |d| is 0.07 or more and its interval excludes 0.
+3. Otherwise undecided.
+4. Nothing is interpreted if a gate fails, if a sample keeps fewer than 90 per cent of its pairs at
+   2 to 6 kAU in usable cells, or if M4 falls outside 0.95 to 1.05 in either sample.
+5. M5: "a mass scale" if in each distance half the lighter-minus-heavier difference of the 25th
+   percentile equals that of the median within 0.02; "added motion" (companions) if the median's
+   difference exceeds the 25th percentile's by 0.03 or more; otherwise neither.
+The law's values of step L (1.05, 1.10, 1.08) belong to the unmatched statistic on the WB5 pairs;
+beside the matched numbers they are an orientation, not a comparison.
+
+Program: calcs/dr4_wx_match.py, importing calcs/dr4_wx_read.py, calcs/dr4_wx_common.py and
+calcs/dr4_wx_p1pairs.py unchanged; committed with its gates before its one run on the sky.
