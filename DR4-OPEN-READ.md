@@ -283,3 +283,144 @@ pairs exceeds the share among the others by more than three times the combined r
 the fast tail is tied to stars whose own motion is disturbed, which means companions; if it does
 not, the fast tail has another origin. N-e is computed after step R has been run on the sky, so
 that R is run without knowledge of it.
+
+## Dated addition, 2026-12-22, 09:08 UTC: outcome of steps E, R and L, and of N-e
+
+Records: data/dr4_wx_gates.txt and data/dr4_wx_gates_v2.txt (simulated skies, first and second
+version of the program), data/dr4_wx_skytest.txt, data/dr4_wx_sky.txt (the sky: one run, 08:55 to
+08:59 UTC, with the program committed before it), data/dr4_wx_lawread.txt, data/dr4_wx_fast.txt.
+Figure: figures/dr4_wx_gamma.png. Intervals in square brackets are the 5th and 95th percentiles of
+the resamples; the 16th and 84th are in the record.
+
+Before the sky run. The program of steps E and R was read for defects before it saw the sky, and
+corrected: the catalogue's cut acts on raw motions, which contain an axis-turn term that the first
+version of the reference left out; the catalogue's literal coefficient replaced a rounded one; every
+variant received its own resampling interval; a group of all pairs below 1e-10 m/s^2 was added.
+The gates on simulated skies, second record: 1a, 1b, 1c and 2a pass. Gate 2b passes at injected
+factors of 1.03, 1.05 and 1.10 and fails at 1.20, where the matched estimate reads 0.03 to 0.04
+low. By the plan's rule the matched estimate is given below without an interpretation. It is used
+for one question only, whether there is a lead, because a number that reads low by at most 0.04
+cannot hide one here: the lower ends in question are 0.92 and 0.80. Reach of the number without
+companions (gate 3): 1.05, 1.07 and 1.12 in the three wide separation bins, 1.09 for all pairs
+below 1e-10 together. Newtonian simulated skies exceed 1.025, 1.033 and 1.052 in those bins in 5
+per cent of cases. The resampling intervals quoted below hold the eccentricity law fixed; with the
+eccentricity law refitted in every resample they are wider by factors of 1.30, 1.34 and 1.21 in the
+separation bins, 1.14 in the pooled group and at most 1.17 in the acceleration bins (measured on
+the sky's main sample).
+
+Step E, the eccentricities. The power law f(e) proportional to e^alpha gives alpha = 1.6 (1.5 to
+1.6), 1.5 (1.4 to 1.5), 1.3 (1.2 to 1.4) and 0.9 (0.6 to 1.1) in the bins 0.2 to 2, 2 to 6, 6 to
+20 and 20 to 50 kAU, with chi-square in six cells (four degrees of freedom) of 22.3, 11.5, 1.8 and
+6.2: a poor fit in the two closer bins. The form of WB5's tables fits those two better (6.1, 2.8;
+then 4.1, 7.0), with the share of orbits at eccentricity 0.95 to 0.995 at 0.08 (0.08 to 0.10),
+0.08, 0.02 (0.02 to 0.04) and 0.00 (the end of its grid). The share of 0.20 that WB5 held fixed is
+not what the angles of the sky ask for. (The eccentricities of the reference stop at 0.995, so
+these alpha are not to be compared with published ones.)
+
+Step R, the read. Main sample: 15,555 pairs (clean strata, wider than 4 arcseconds, no companion
+flag). No bin had to be merged. In each line: pairs; the number without companions; the
+companion-matched number.
+
+    log10 g_N          pairs   without companions       companion-matched
+    above -8 (anchor)   1,436  1                        1
+    -8.5 to -8          4,199  1.001 [0.972, 1.047]     0.994 [0.965, 1.039]
+    -9 to -8.5          3,488  0.969 [0.937, 1.015]     0.958 [0.927, 1.005]
+    -9.5 to -9          2,645  0.968 [0.938, 1.020]     0.946 [0.916, 0.996]
+    -10 to -9.5         1,739  0.989 [0.954, 1.035]     0.961 [0.927, 1.009]
+    -10.5 to -10        1,132  1.024 [0.983, 1.074]     1.004 [0.963, 1.057]
+    below -10.5           916  0.927 [0.888, 0.983]     0.901 [0.860, 0.955]
+    all below -10       2,048  0.976 [0.945, 1.027]     0.952 [0.923, 1.005]
+
+    separation         pairs   without companions       companion-matched
+    0.2 to 2 kAU        7,741  1 (anchor)               1
+    2 to 6 kAU          4,904  0.966 [0.947, 0.991]     0.955 [0.937, 0.981]
+    6 to 20 kAU         2,384  0.991 [0.956, 1.015]     0.973 [0.940, 0.998]
+    20 to 50 kAU          526  0.904 [0.879, 0.975]     0.887 [0.859, 0.959]
+
+Over the variants the number without companions ranges from 0.952 to 0.990, from 0.978 to 1.015
+and from 0.869 to 0.944 in the three separation bins, and from 0.941 to 1.037 for all pairs below
+1e-10 together; the lowest values are those of Q1 alone and the highest those of Q2 alone (or, in
+the 6 to 20 kAU bin, of the tables' eccentricity form with the share 0.20: 1.015). The ranges of
+the matched number and of the single acceleration bins are in the record. The matched companion
+shares are 0.04 in the close bin and 0.06 to 0.08 in the wide bins, set by 8 to 29 fast pairs per
+bin; the anchor of the acceleration bins has one fast pair. The four splits, for all pairs below
+1e-10 together (number without companions): nearer half 0.969 and farther half 1.017; lighter half
+0.973 and heavier half 0.999; lower and upper half of noise over orbital speed 0.985 and 0.986; Q1
+0.941 and Q2 1.037.
+
+By the definitions fixed in the plan this is not a lead: the matched estimate, at its lowest
+variant (Q1 alone), has its lower 95 per cent end below 1 in every bin (0.92 and 0.80 in the two
+bins below 1e-10). The bound, as defined, is the upper 95 per cent end of the number without
+companions, taken at the variant where that end is highest, which is Q2 alone in every case: 1.03,
+1.05 and 1.05 in the three wide separation bins, 1.16 and 1.06 in the two acceleration bins below
+1e-10, and 1.10 for all pairs below 1e-10 together. For the main sample the same ends are 0.99,
+1.02 and 0.98, then 1.07 and 0.98, and 1.03. One half of the sample stands out in one bin: Q2 alone
+reads 1.080 [1.016, 1.157] between -10.5 and -10, with its lower end above 1, where Q1 alone reads
+0.983 [0.938, 1.075]; the bins of Q2 on either side read 0.987 and 0.972.
+
+What the bound is conditional on. (1) In absolute terms the reference is too slow. The pairs of
+the anchor (above 1e-8 m/s^2) have a median of ln v~ that is 0.081 above the reference's, and the
+offset depends on the stars: 0.098 in the nearer half and 0.036 in the farther, 0.110 in the
+lighter half and 0.042 in the heavier. For the close separation bin as a whole the same offsets
+are 0.081, then 0.084 and 0.070, and 0.101 and 0.049. The masses, or companions too close to be
+seen, are the candidates; neither is shown. A reference that is off by 4 to 12 per cent,
+differently for different stars, can be off by a few per cent between bins: the bin at 2 to 6 kAU
+reads 0.966 with an upper end of 0.991, below the 1 that Newton gives. (2) The widest bin reads
+0.90 and the bin of lowest acceleration 0.93. The variants of the separation law move the widest
+bin between 0.884 and 0.906 and those of alpha between 0.890 and 0.917; the low value is not
+explained. (3) The addition of 08:23 applies: a number without companions is a ceiling only as far
+as the anchor is clean.
+
+Step L, the law. For the bins 2 to 6, 6 to 20 and 20 to 50 kAU the law predicts 1.048, 1.105 and
+1.084 at full strength and 1.039, 1.087 and 1.071 at strength 0.8 (at the settings of Newton's
+best fit; at the law's own best fit the values are equal or higher: 1.050, 1.112, 1.104 and 1.039,
+1.090, 1.087, and the numbers below were not recomputed with them). The tables give no prediction
+for acceleration bins or for the pooled group. The sky reads 0.966, 0.991 and 0.904, with upper 95
+per cent ends of 0.991, 1.015 and 0.975 (0.999, 1.024 and 0.990 when widened for the refitted
+eccentricity law). The law at full strength lies above the upper end in every bin, for the main
+sample and for the variant with the highest upper end (Q2 alone), as printed and widened. At
+strength 0.8 it lies above the upper end in every bin as printed, and in the 6 to 20 kAU bin also
+when the upper end of Q2 alone is widened (1.063); in the other two bins it then does not (1.041
+and 1.074). The largest strength each bin allows, by the straight interpolation of the plan: for
+the main sample 0, 0.14 (0.22 widened) and 0; for Q2 alone 0.59, 0.45 and 0.58 (0.84, 0.58 and
+0.85 widened). The bin where the law's effect is largest, 6 to 20 kAU, allows 0.14 to 0.22 of its
+strength in the main sample and 0.45 to 0.58 for Q2 alone.
+
+N-e, where the fast pairs are. 12,148 pairs are on the chi-square list ("listed"), 5,449 carry a
+companion flag ("flagged"), 3,702 both, 24,832 neither. The reading fixed beforehand (share above
+1.7 in the clean strata, three combined errors) is met in 1 of its 20 lines, a line for all bins
+together (Q2, flagged pairs: 3.3 per cent against 0.5). By the wording fixed beforehand the fast
+tail of the clean strata is therefore not tied to the listed or flagged pairs. Added after the
+read: that tail holds 0.4 to 0.5 per cent of the pairs with neither mark, a few pairs per cell, so
+the reading had little power to decide either way. Beside it, and not fixed beforehand, the
+medians. Flagged pairs are faster than pairs with neither mark by a factor of 1.21 in Q1 (median
+of ln v~ -0.427 +- 0.051 against -0.618 +- 0.008) and 1.22 in Q2 (-0.396 +- 0.033 against -0.598
++- 0.009). Listed pairs are not faster in Q1 (-0.603 +- 0.020) and slightly in Q2 (-0.564 +-
+0.017). In the two less clean strata all groups are faster: the pairs with neither mark have
+medians of -0.547 and -0.436 and fast tails of 1.5 and 4.4 per cent, the listed pairs medians of
+-0.394 and -0.221, and in the wide bins of the least clean stratum the listed pairs have a median
+v~ near 1 (ln v~ of +0.02, +0.08 and +0.22), twice that of clean pairs.
+
+What the steps say together.
+1. On clean pairs the DR4 parallax errors are the formal ones to within 5 to 21 per cent by angular
+   separation, about 10 per cent beyond 4 arcseconds. Carried over to the proper motions, which is
+   an assumption of the plan, the measurement noise is a few per cent of the orbital speed. A
+   noise factor of 3 to 12 cannot have been measurement noise.
+2. Velocities rise with the signs of a disturbed star: the median of ln v~ of pairs with neither
+   mark goes from -0.62 in Q1 to -0.44 in Q4; pairs with DR4's companion flag are faster by a
+   factor of about 1.2 in the clean strata; in the two less clean strata the listed pairs are
+   faster than those with neither mark. Unseen companions would produce this pattern. The reading
+   fixed for N-e does not establish it, and no record here ties these medians to the noise factor
+   that the fits of WB1 to WB5 carried.
+3. In the clean pairs, read against a Newtonian reference with the measured noise and with the
+   eccentricities taken from the sky's own angles, the wide pairs are not faster than the close
+   ones: 0.97, 0.99 and 0.90 in the three wide bins, 0.98 [0.94, 1.03] for all pairs below 1e-10
+   m/s^2 together. At full strength the law (1.05, 1.10, 1.08) lies above the upper 95 per cent
+   end in every wide bin, in the main sample and for Q2 alone; at strength 0.8 it does so in the
+   main sample, and in one of the three bins for Q2 alone once widened. This agrees with the
+   direction of WB5. The reference uses neither the tables of WB5, nor a fitted noise, nor its
+   fixed share of very eccentric orbits; the law's predicted values still come from those tables.
+4. Not explained: the reference is slow in absolute terms by 4 to 12 per cent depending on mass
+   and distance, and the widest bin reads 10 per cent low.
+
+None of this is a test: the pairs were read before. The record of WB5 is unchanged.

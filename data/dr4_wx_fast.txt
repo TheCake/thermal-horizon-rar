@@ -1,0 +1,102 @@
+dr4_wx_fast.py: step N-e, where the fast pairs are
+UTC (clock): 2026-12-22T09:01:02Z
+sha256 calcs/dr4_wx_fast.py 75be6252e1626844f3ebc291bfcec83b693db2d21829c5bb70055cd54b0c3b2c
+sha256 calcs/dr4_wx_common.py 9d2aae6c52f46f9a0823794efbfcd80cfcf01730c7e354f708412fa0b75d758a
+sha256 data/dr4_wx_dflag_pairs.txt 1257363138bdac3465673cb47178d79586e01d1770784d85302e6531b3eff5be
+pairs 38727; listed 12148; flagged 5449; both 3702; neither 24832
+v~ above 1.7 is the fast tail of step R; errors from 500 resamples
+
+stratum 0
+bin        group          N  med ln v     se     >1.7     se
+0.2-2 kAU  listed       439    -0.626  0.030   0.0023 0.0023
+0.2-2 kAU  flagged       58    -0.405  0.059   0.0345 0.0237
+0.2-2 kAU  neither     4707    -0.613  0.012   0.0015 0.0006
+2-6 kAU    listed       344    -0.594  0.032   0.0058 0.0040
+2-6 kAU    flagged       37    -0.518  0.128   0.0270 0.0268
+2-6 kAU    neither     2389    -0.652  0.017   0.0042 0.0013
+6-20 kAU   listed       191    -0.591  0.043   0.0209 0.0102
+6-20 kAU   flagged       18    -0.400  0.125   0.0556 0.0503
+6-20 kAU   neither     1218    -0.575  0.021   0.0090 0.0028
+20-50 kAU  listed        44    -0.652  0.195   0.0227 0.0217
+20-50 kAU  flagged        6    -0.072  0.187   0.0000 0.0000
+20-50 kAU  neither      271    -0.582  0.042   0.0185 0.0082
+all bins   listed      1018    -0.603  0.020   0.0079 0.0029
+all bins   flagged      119    -0.427  0.051   0.0336 0.0170
+all bins   neither     8585    -0.618  0.008   0.0038 0.0007
+
+stratum 1
+bin        group          N  med ln v     se     >1.7     se
+0.2-2 kAU  listed       835    -0.561  0.021   0.0060 0.0029
+0.2-2 kAU  flagged      276    -0.440  0.038   0.0254 0.0097
+0.2-2 kAU  neither     5139    -0.606  0.009   0.0033 0.0008
+2-6 kAU    listed       314    -0.559  0.039   0.0096 0.0056
+2-6 kAU    flagged      114    -0.338  0.072   0.0351 0.0184
+2-6 kAU    neither     1924    -0.602  0.021   0.0088 0.0021
+6-20 kAU   listed       152    -0.555  0.083   0.0329 0.0146
+6-20 kAU   flagged       60    -0.224  0.103   0.0667 0.0298
+6-20 kAU   neither      854    -0.556  0.028   0.0082 0.0031
+20-50 kAU  listed        28    -0.626  0.091   0.0000 0.0000
+20-50 kAU  flagged        6    -0.593  0.240   0.0000 0.0000
+20-50 kAU  neither      186    -0.532  0.053   0.0108 0.0075
+all bins   listed      1329    -0.564  0.017   0.0098 0.0027
+all bins   flagged      456    -0.396  0.033   0.0329 0.0083
+all bins   neither     8103    -0.598  0.009   0.0053 0.0008
+
+stratum 2
+bin        group          N  med ln v     se     >1.7     se
+0.2-2 kAU  listed      2804    -0.452  0.014   0.0239 0.0029
+0.2-2 kAU  flagged     1406    -0.354  0.018   0.0327 0.0049
+0.2-2 kAU  neither     4635    -0.567  0.009   0.0041 0.0009
+2-6 kAU    listed       473    -0.148  0.038   0.1078 0.0145
+2-6 kAU    flagged      368    -0.180  0.047   0.1114 0.0166
+2-6 kAU    neither      552    -0.432  0.044   0.0562 0.0095
+6-20 kAU   listed       163    -0.178  0.050   0.1534 0.0286
+6-20 kAU   flagged      128    -0.278  0.067   0.1016 0.0274
+6-20 kAU   neither      265    -0.322  0.052   0.1170 0.0201
+20-50 kAU  listed        27    -0.096  0.133   0.1481 0.0670
+20-50 kAU  flagged       29    -0.333  0.099   0.1034 0.0598
+20-50 kAU  neither       48    -0.366  0.100   0.0417 0.0271
+all bins   listed      3467    -0.394  0.013   0.0424 0.0036
+all bins   flagged     1931    -0.326  0.014   0.0533 0.0053
+all bins   neither     5500    -0.547  0.009   0.0151 0.0017
+
+stratum 3
+bin        group          N  med ln v     se     >1.7     se
+0.2-2 kAU  listed      5229    -0.267  0.009   0.0729 0.0037
+0.2-2 kAU  flagged     2304    -0.230  0.016   0.0872 0.0060
+0.2-2 kAU  neither     2311    -0.485  0.016   0.0312 0.0034
+2-6 kAU    listed       825    +0.019  0.024   0.1939 0.0137
+2-6 kAU    flagged      471    -0.149  0.031   0.1571 0.0162
+2-6 kAU    neither      221    -0.103  0.034   0.1312 0.0225
+6-20 kAU   listed       258    +0.077  0.066   0.2442 0.0277
+6-20 kAU   flagged      155    -0.146  0.061   0.2129 0.0303
+6-20 kAU   neither      103    -0.092  0.116   0.1262 0.0335
+20-50 kAU  listed        22    +0.221  0.251   0.4091 0.1059
+20-50 kAU  flagged       13    +0.050  0.414   0.3077 0.1270
+20-50 kAU  neither        9    +0.130  0.179   0.1111 0.1051
+all bins   listed      6334    -0.221  0.010   0.0968 0.0035
+all bins   flagged     2943    -0.211  0.013   0.1060 0.0055
+all bins   neither     2644    -0.436  0.015   0.0435 0.0039
+
+the reading (clean strata): share above 1.7 in the group against the pairs with neither mark,
+difference over the combined resampling error; "yes" if above 3
+  stratum 0 0.2-2 kAU  listed   0.0023 against 0.0015  ratio   +0.3  no
+  stratum 0 0.2-2 kAU  flagged  0.0345 against 0.0015  ratio   +1.4  no
+  stratum 0 2-6 kAU    listed   0.0058 against 0.0042  ratio   +0.4  no
+  stratum 0 2-6 kAU    flagged  0.0270 against 0.0042  ratio   +0.9  no
+  stratum 0 6-20 kAU   listed   0.0209 against 0.0090  ratio   +1.1  no
+  stratum 0 6-20 kAU   flagged  0.0556 against 0.0090  ratio   +0.9  no
+  stratum 0 20-50 kAU  listed   0.0227 against 0.0185  ratio   +0.2  no
+  stratum 0 20-50 kAU  flagged  0.0000 against 0.0185  ratio   -2.2  no
+  stratum 0 all bins   listed   0.0079 against 0.0038  ratio   +1.4  no
+  stratum 0 all bins   flagged  0.0336 against 0.0038  ratio   +1.7  no
+  stratum 1 0.2-2 kAU  listed   0.0060 against 0.0033  ratio   +0.9  no
+  stratum 1 0.2-2 kAU  flagged  0.0254 against 0.0033  ratio   +2.3  no
+  stratum 1 2-6 kAU    listed   0.0096 against 0.0088  ratio   +0.1  no
+  stratum 1 2-6 kAU    flagged  0.0351 against 0.0088  ratio   +1.4  no
+  stratum 1 6-20 kAU   listed   0.0329 against 0.0082  ratio   +1.7  no
+  stratum 1 6-20 kAU   flagged  0.0667 against 0.0082  ratio   +1.9  no
+  stratum 1 20-50 kAU  listed   0.0000 against 0.0108  ratio   -1.4  no
+  stratum 1 20-50 kAU  flagged  0.0000 against 0.0108  ratio   -1.4  no
+  stratum 1 all bins   listed   0.0098 against 0.0053  ratio   +1.6  no
+  stratum 1 all bins   flagged  0.0329 against 0.0053  ratio   +3.3  yes

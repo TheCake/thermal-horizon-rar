@@ -1,0 +1,42 @@
+dr4_wx_lawread.py: step L, the sky per separation bin beside the law
+UTC (clock): 2026-12-22T09:01:42Z
+sha256 calcs/dr4_wx_lawread.py d2725f8f77493d5e65dbdcbf7bedff5ef34a80f1002641a142e4bab7c2fca639
+sha256 data/dr4_wx_sky.txt c7c97a7115b8dca70cfa0d2f6cc5181709dc60d35e1f65f49775452e79875809
+sha256 data/dr4_wx_law.txt 3310bff064b4de611c9af2cff24838554627f931fba7d8dde705e1e084c69a91
+law (Newton node, pooled, median): strength 0.8: [1.0389, 1.0869, 1.0711]; strength 1: [1.0477, 1.1045, 1.0844]
+widening ratios (alpha refitted / alpha fixed), ceiling, separation bins: [1.3, 1.34, 1.21]
+variants read: 18 (ceiling), 18 (matched)
+
+2-6 kAU
+  sky, reference without companions: 0.9658 [0.9473, 0.9910]; companion-matched: 0.9552 [0.9368, 0.9811]
+  law: 1.0389 at strength 0.8, 1.0477 at strength 1
+  matched estimate, lowest variant (Q1_only): 0.9425, lower 95 per cent end 0.9156 -> lead condition (above 1): no
+  upper 95 per cent end of the ceiling, main sample: 0.9910; widened by 1.30: 0.9986
+    largest strength allowed (as printed, by interpolation): 0 (upper end below 1); law at 0.8 above, law at 1 above the upper end
+    largest strength allowed (widened, by interpolation): 0 (upper end below 1); law at 0.8 above, law at 1 above the upper end
+  upper 95 per cent end of the ceiling, highest variant (Q2_only): 1.0289; widened by 1.30: 1.0407
+    largest strength allowed (as printed, by interpolation): 0.59; law at 0.8 above, law at 1 above the upper end
+    largest strength allowed (widened, by interpolation): 0.84; law at 0.8 not above, law at 1 above the upper end
+
+6-20 kAU
+  sky, reference without companions: 0.9907 [0.9560, 1.0153]; companion-matched: 0.9733 [0.9398, 0.9982]
+  law: 1.0869 at strength 0.8, 1.1045 at strength 1
+  matched estimate, lowest variant (Q1_only): 0.9526, lower 95 per cent end 0.9171 -> lead condition (above 1): no
+  upper 95 per cent end of the ceiling, main sample: 1.0153; widened by 1.34: 1.0237
+    largest strength allowed (as printed, by interpolation): 0.14; law at 0.8 above, law at 1 above the upper end
+    largest strength allowed (widened, by interpolation): 0.22; law at 0.8 above, law at 1 above the upper end
+  upper 95 per cent end of the ceiling, highest variant (Q2_only): 1.0485; widened by 1.34: 1.0631
+    largest strength allowed (as printed, by interpolation): 0.45; law at 0.8 above, law at 1 above the upper end
+    largest strength allowed (widened, by interpolation): 0.58; law at 0.8 above, law at 1 above the upper end
+
+20-50 kAU
+  sky, reference without companions: 0.9042 [0.8788, 0.9754]; companion-matched: 0.8868 [0.8587, 0.9587]
+  law: 1.0711 at strength 0.8, 1.0844 at strength 1
+  matched estimate, lowest variant (Q1_only): 0.8453, lower 95 per cent end 0.7926 -> lead condition (above 1): no
+  upper 95 per cent end of the ceiling, main sample: 0.9754; widened by 1.21: 0.9904
+    largest strength allowed (as printed, by interpolation): 0 (upper end below 1); law at 0.8 above, law at 1 above the upper end
+    largest strength allowed (widened, by interpolation): 0 (upper end below 1); law at 0.8 above, law at 1 above the upper end
+  upper 95 per cent end of the ceiling, highest variant (Q2_only): 1.0516; widened by 1.21: 1.0742
+    largest strength allowed (as printed, by interpolation): 0.58; law at 0.8 above, law at 1 above the upper end
+    largest strength allowed (widened, by interpolation): 0.85; law at 0.8 not above, law at 1 above the upper end
+
