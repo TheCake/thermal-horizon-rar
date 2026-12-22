@@ -992,3 +992,104 @@ decimals. Intervals are the 5th and 95th percentile over 2,000 resamples of the 
        offset.
 
 None of this is a test; no probability moves.
+
+## Dated addition, 2026-12-22, 22:21 UTC: step I, the eccentricity index; plan before its look
+
+Written and published before the look it describes. Descriptive; no archive query; no test.
+
+Why. Item 7(d) of the tenth addition: the angles of the paper's clean pairs ask for an index of
+2.1 at 2 to 6 kAU, those of the WB5 pairs for 1.5, and the read of that bin moves by about 0.045
+when the index moves by 0.6. The step proposed after the tenth addition was to read the paper's
+pairs with DR4 radial velocities: the WB5 pairs were read with them, the paper's pairs with the
+catalogue's, which 27 per cent of its pairs lack (3,780 of 14,070; 89 lack one in DR4).
+
+0. What arithmetic on the pairs' properties says (no velocity of the sky enters; computed
+   between 22:12 and 22:18 UTC). For a pair without a radial velocity the uncorrected term is
+   the line-of-sight speed times the angle between the two stars. At 35 km/s (the dispersion
+   the reference uses), in units of each pair's circular speed, the paper's clean pairs without
+   a catalogue radial velocity have a median term of 0.001, 0.010, 0.043 and 0.198 in the four
+   bins (90th percentile 0.004, 0.024, 0.119, 0.506); they are 880 of 3,550, 339 of 1,672, 148
+   of 779 and 21 of 153 pairs. The term lies along the line joining the stars with either sign,
+   so it changes a median and a folded angle at second order in (term / speed of the pair): a
+   few parts in 10,000 at 2 to 6 kAU for a typical pair, more for the slowest, and only a fifth
+   of the pairs carry it. Expectation, stated now: DR4 radial velocities change neither the
+   index nor the read at 2 to 6 kAU by a visible amount. The step was proposed before this
+   arithmetic was done; that was a lapse. The check is kept: it costs minutes, it puts both
+   samples on one convention, and the term is not small in the widest bin. Three further parts
+   address 7(d) directly. The public record already shows that the paper's bin stands out
+   against its own neighbours (1.5, 2.1, 1.3, 0.6; ranges 1.4-1.6, 1.9-2.3, 1.1-1.5, 0.2-1.0)
+   while the WB5 pairs run smoothly (1.6, 1.5, 1.3, 0.9).
+
+1. I1, the paper's pairs with DR4 radial velocities. Velocities vt_rv4, gam_rv4 of
+   calcs/dr4_wx_p1pairs.py (perspective term removed with the DR4 radial velocity where value
+   and error are finite, else with the catalogue's; the rule of the WB5 data; third pull of
+   2026-12-11, job ids in data/dr4_t3_jobs.json), the reference built with has_rv4 and
+   pmcor_rv4. Printed for the clean sample, quality quartiles 1 to 3 and all pairs: the index
+   per bin, the numbers of step R without companions and with the matched share, each beside
+   its value with the catalogue's radial velocities (clean: index 1.5, 2.1, 1.3, 0.6; numbers
+   1.061, 0.984, 1.018), and the paired change with its 5th to 95th range over 2,000 resamples,
+   once with each variant's own index and once with one index imposed on both. The pooled
+   numbers of the tenth addition are printed again with these velocities.
+
+2. I2, is the difference between the two samples' indices more than chance? 400 simulated
+   Newtonian skies of both samples are drawn with ONE index per bin (the pooled fit 1.6, 1.6,
+   1.3, 0.8) and each is read as the real one. From them: the scatter of the difference
+   (paper's index minus WB5 index) in each wide bin, and the share of skies in which that
+   difference is as large as the sky's or larger, in either direction, (i) at 2 to 6 kAU and
+   (ii) for the largest of the three wide bins, each difference divided by its own scatter. The
+   sky's differences are those found with the velocities of I1. The bin at 2 to 6 kAU was
+   singled out after it had been seen, so (ii) is the share that counts and (i) is printed
+   beside it. With 400 skies a share of 0.05 is known to 0.011.
+   Reading fixed now. Share (ii) of 0.05 or more: "a difference of this size between two
+   samples with the same orbits is not unusual; this record holds no evidence that the two
+   samples' orbits differ". That is not a statement that they are the same. Below 0.05: "the
+   two samples' angles differ beyond chance at that level". The same count is made on skies
+   whose truth holds unseen companions at the matched share, read without them, to measure how
+   far companions pull a fitted index and whether they pull the two samples differently.
+
+3. I3, how far does the read lean on the index? A description, without a pass mark. For each
+   sample and for both as one (anchor matched, as in the tenth addition), the three numbers are
+   recomputed with the index imposed: each wide bin's index over the fit's own grid from 0.0 to
+   3.0 in steps of 0.1 with the close bin held at its fit; the close bin's index moved alone;
+   all four moved together. Beside the tables: the 5th to 95th range of the pooled index of
+   each bin over resamples with the index refitted in each; the index fitted with the matched
+   companion share in the reference, and with the noise factor times 1.25 and times 0.8; the
+   chi-square of each fit; the pull measured in I2. The admitted range of the index, bin by
+   bin, is the union of the resampling range and the three variant fits, widened toward higher
+   values by the pull if companions lower a fitted index. Printed: each pooled number at the
+   two ends of that range. From then on the pooled numbers are quoted with these ranges beside
+   them. The values computed for the law in the third addition (1.05, 1.10, 1.08) belong to
+   another statistic and to the WB5 pairs alone; no verdict on the law is drawn from I3.
+
+4. I4, a look for what goes with the index. For each sample, the index of each bin fitted in
+   two halves, four ways: (a) pairs of nearly equal masses (mass ratio 0.9 or more) against the
+   others; (b) the nearer against the farther half; (c) the brighter against the fainter half,
+   by the magnitude of the fainter star; (d) pairs whose relative motion changed between the
+   releases (chi-square above 11.83 with the errors enlarged by the factors of step N-a,
+   computed the same way for both samples) against the others. Halves by the median within
+   sample and bin except in (a) and (d). Each half's index is quoted with the scatter of the
+   same half on the simulated skies of I2. Reading fixed now: a split counts as a lead only if
+   the two halves differ by more than twice the scatter of their difference at 2 to 6 kAU in
+   BOTH samples with the same sign. Eight comparisons are made there; one that passes in one
+   sample only is to be expected by chance and is not a lead. A lead is a thing to check, not
+   a result.
+
+5. Gates, on simulated skies before the sky. (b) Skies drawn with an index of 2.1 at 2 to 6
+   kAU: the fit returns 2.1 within 0.1 in the mean, for each sample. (c) The paired change of
+   index and number, when DR4 radial velocities replace the catalogue's, with its scatter, for
+   a true dispersion of 35 km/s and of 70 km/s; pass mark for the mean change of the number at
+   35 km/s: within 0.005 of zero in the two closer wide bins. (d) Skies drawn with 2.1 and read
+   with 1.6: the mean number is printed (it describes what a wrong index does); the ratio to
+   the same skies read with 2.1 equals the ratio in the table of I3 to nine decimals, as it
+   must with a fixed reference. A failed gate is reported as failed and what rests on it is not
+   read. Inside the run on the sky, before any new number is printed: (a) with the catalogue's
+   radial velocities the program returns the numbers of the sixth and tenth additions (the
+   paper's clean pairs 1.0607, 0.9841, 1.0178 with index 1.5, 2.1, 1.3, 0.6; WB5 0.9658, 0.9907,
+   0.9042; both samples as one 0.9881, 0.9892, 0.9340); the run stops if it does not.
+
+6. What this step cannot do. It does not test a law of gravity and moves no probability. An
+   index fitted on angles describes the reference's form f(e) proportional to e^alpha, cut at
+   0.995; it is not a measurement of the stars' eccentricities and is not compared with
+   published ones. The sentence of the tenth addition that half of the samples' difference
+   "belongs to" the fitted indices states how the reference responds to the index; it does not
+   say what causes the indices to differ.
