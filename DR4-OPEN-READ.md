@@ -271,3 +271,15 @@ Three changes to step R, made now. None uses the velocities of the sky.
 3. The noise factors are those of data/dr4_wx_factors_kke.txt: 1.054, 1.208, 1.112, 1.078, 1.062 on
    the DR4 errors and 1.499, 1.449, 1.416, 1.449, 1.424 on the EDR3 errors, for angular separations
    below 2, 2 to 4, 4 to 10, 10 to 30 and above 30 arcseconds.
+
+## Dated addition, 2026-12-22, 08:33 UTC: one more measurement, defined before step R's sky run
+
+N-e. Where the fast pairs are. Three groups of pairs: those on the chi-square list of N-a (their
+relative motion changed between the releases), those with a companion flag of N-d, and those with
+neither. Per stratum and separation bin, for each group: the number of pairs, the median of ln v~,
+and the share of pairs above v~ = 1.7 (the fast tail that step R uses), each with a resampling
+error. Reading fixed now: if in the clean strata the share above 1.7 among the listed or flagged
+pairs exceeds the share among the others by more than three times the combined resampling error,
+the fast tail is tied to stars whose own motion is disturbed, which means companions; if it does
+not, the fast tail has another origin. N-e is computed after step R has been run on the sky, so
+that R is run without knowledge of it.
