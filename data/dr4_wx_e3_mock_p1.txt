@@ -1,0 +1,60 @@
+dr4_wx_e3.py mode mock (loader p1); started 2026-12-22T15:14:37Z (UTC, from the clock)
+program calcs/dr4_wx_e3.py SHA-256 c053408a8f365602465915e6852b7c0d4cb83442d69d2b6cdb8a9591912b1a54
+imported calcs/dr4_wx_read.py SHA-256 aa5a2525c6da6aa8ee4e44074e2e53edc169c2a0d65d8e7e73b69ede2380ace2 (asserted)
+imported calcs/dr4_wx_common.py SHA-256 9d2aae6c52f46f9a0823794efbfcd80cfcf01730c7e354f708412fa0b75d758a (asserted)
+NOTE: in EDR3 mode the 20-50 kAU number is printed DESCRIPTIVELY: gate G3 at factor 1.10 FAILED there (1.10 read as 1.064, data/dr4_wx_e3_gates_n200.txt); a boost in that bin is under-read
+NOTE (p1): an earlier measurement of the two-release difference on these pairs (LEDGER.csv row bin-c28-releases, calcs/stage4qg_releases.py) gave 1.85, 1.92, 1.90, 1.77 times the nested formal width per separation bin (quartiles 1-3 pooled), larger than the factors 1.42-1.50 carried over from the WB5 clean pairs; hence the EDR3 variants kE x 1.25 (and x 0.8) on every p1 sample and the extra X3 line with kE x 1.25
+  sbin of the loader == bins of s_kau (edges 2, 6, 20 kAU) for 14070 of 14070 pairs
+X3 MOCK (Newtonian reference only; no sky velocities). pairs: calcs/dr4_wx_p1pairs.load_pairs_p1(); pairs in the union of the samples 14070
+  factors: k [1.054, 1.208, 1.112, 1.078, 1.062], kE [1.499, 1.449, 1.416, 1.449, 1.424]; eccentricity index per bin for steps (ii)-(iv): [1.6, 1.5, 1.3, 0.9]; separation law 1.6; K 200, reference bank 101, draws seed 303
+  reference "zero" (DR4 mode): built 0.8 s, positive-part clips 179
+  reference "DR4" (DR4 mode): built 0.7 s, positive-part clips 107
+  reference "EDR3 meas" (EDR3 mode): built 1.1 s, positive-part clips 107
+  reference "EDR3 formal" (EDR3 mode): built 1.1 s, positive-part clips 222
+  reference "EDR3 x1.25" (EDR3 mode): built 1.1 s, positive-part clips 62
+
+  sample "main": 6154 pairs; index per bin [1.6, 1.5, 1.3, 0.9]; per bin 0.2-2 3550, 2-6 1672, 6-20 779, 20-50 153, 6-30 875, 0.2-2(P1) 3550
+    step                                   | median v~ 0.2-2  2-6    6-20   20-50 | ratio to 0.2-2: 2-6  6-20  20-50 | 6-30/0.2-2 | moved by (6-20 ratio, 6-30 stat)
+    (i) index 1.0, noise ~0, no cut        | 0.5278 0.5278 0.5367 0.5801 | 1.0000 1.0168 1.0990 | 1.0230 | 
+    (ii) index per bin, noise ~0, no cut   | 0.5041 0.5073 0.5245 0.5842 | 1.0065 1.0405 1.1590 | 1.0501 | +0.0237, +0.0271 (vs (i))
+    (iii) + DR4 noise (k)                  | 0.5041 0.5073 0.5245 0.5842 | 1.0063 1.0405 1.1588 | 1.0500 | -0.0001, -0.0002 (vs (ii))
+    (iii) + EDR3 noise, measured kE        | 0.5044 0.5090 0.5291 0.5940 | 1.0091 1.0490 1.1777 | 1.0591 | +0.0085, +0.0089 (vs (ii))
+    (iii) + EDR3 noise, formal kE=1        | 0.5041 0.5084 0.5268 0.5881 | 1.0085 1.0450 1.1666 | 1.0544 | +0.0045, +0.0043 (vs (ii))
+    (iv) + cut, DR4 noise                  | 0.5041 0.5073 0.5243 0.5818 | 1.0063 1.0401 1.1540 | 1.0495 | -0.0003, -0.0005 (vs (iii))
+    (iv) + cut, EDR3 measured              | 0.5044 0.5090 0.5290 0.5915 | 1.0091 1.0487 1.1727 | 1.0586 | -0.0003, -0.0005 (vs (iii))
+    (iv) + cut, EDR3 formal                | 0.5041 0.5084 0.5266 0.5855 | 1.0085 1.0447 1.1615 | 1.0539 | -0.0003, -0.0005 (vs (iii))
+    (iii) + EDR3 noise, kE x 1.25          | 0.5048 0.5100 0.5319 0.5996 | 1.0102 1.0536 1.1878 | 1.0633 | +0.0131, +0.0132 (vs (ii))
+    (iv) + cut, EDR3 kE x 1.25             | 0.5048 0.5100 0.5317 0.5974 | 1.0102 1.0533 1.1834 | 1.0628 | -0.0003, -0.0005 (vs (iii))
+
+  sample "q123": 10552 pairs; index per bin [1.6, 1.5, 1.3, 0.9]; per bin 0.2-2 7058, 2-6 2233, 6-20 1064, 20-50 197, 6-30 1190, 0.2-2(P1) 7058
+    step                                   | median v~ 0.2-2  2-6    6-20   20-50 | ratio to 0.2-2: 2-6  6-20  20-50 | 6-30/0.2-2 | moved by (6-20 ratio, 6-30 stat)
+    (i) index 1.0, noise ~0, no cut        | 0.5287 0.5286 0.5388 0.5844 | 0.9999 1.0190 1.1053 | 1.0248 | 
+    (ii) index per bin, noise ~0, no cut   | 0.5047 0.5081 0.5266 0.5882 | 1.0067 1.0435 1.1656 | 1.0525 | +0.0245, +0.0277 (vs (i))
+    (iii) + DR4 noise (k)                  | 0.5047 0.5080 0.5266 0.5888 | 1.0066 1.0434 1.1666 | 1.0528 | -0.0001, +0.0003 (vs (ii))
+    (iii) + EDR3 noise, measured kE        | 0.5050 0.5098 0.5308 0.5988 | 1.0094 1.0511 1.1856 | 1.0608 | +0.0076, +0.0083 (vs (ii))
+    (iii) + EDR3 noise, formal kE=1        | 0.5048 0.5091 0.5286 0.5935 | 1.0086 1.0472 1.1757 | 1.0565 | +0.0037, +0.0039 (vs (ii))
+    (iv) + cut, DR4 noise                  | 0.5047 0.5080 0.5264 0.5855 | 1.0066 1.0430 1.1600 | 1.0523 | -0.0004, -0.0006 (vs (iii))
+    (iv) + cut, EDR3 measured              | 0.5050 0.5098 0.5306 0.5955 | 1.0094 1.0507 1.1792 | 1.0602 | -0.0004, -0.0006 (vs (iii))
+    (iv) + cut, EDR3 formal                | 0.5048 0.5091 0.5284 0.5902 | 1.0086 1.0468 1.1691 | 1.0559 | -0.0004, -0.0006 (vs (iii))
+    (iii) + EDR3 noise, kE x 1.25          | 0.5053 0.5108 0.5337 0.6044 | 1.0107 1.0561 1.1961 | 1.0660 | +0.0126, +0.0135 (vs (ii))
+    (iv) + cut, EDR3 kE x 1.25             | 0.5053 0.5108 0.5335 0.6007 | 1.0107 1.0557 1.1888 | 1.0654 | -0.0004, -0.0006 (vs (iii))
+
+  sample "all": 14070 pairs; index per bin [1.6, 1.5, 1.3, 0.9]; per bin 0.2-2 9949, 2-6 2684, 6-20 1223, 20-50 214, 6-30 1361, 0.2-2(P1) 9949
+    step                                   | median v~ 0.2-2  2-6    6-20   20-50 | ratio to 0.2-2: 2-6  6-20  20-50 | 6-30/0.2-2 | moved by (6-20 ratio, 6-30 stat)
+    (i) index 1.0, noise ~0, no cut        | 0.5288 0.5296 0.5400 0.5880 | 1.0015 1.0211 1.1120 | 1.0263 | 
+    (ii) index per bin, noise ~0, no cut   | 0.5047 0.5090 0.5277 0.5914 | 1.0084 1.0455 1.1716 | 1.0538 | +0.0244, +0.0274 (vs (i))
+    (iii) + DR4 noise (k)                  | 0.5048 0.5089 0.5276 0.5921 | 1.0082 1.0452 1.1730 | 1.0542 | -0.0003, +0.0005 (vs (ii))
+    (iii) + EDR3 noise, measured kE        | 0.5051 0.5109 0.5322 0.6024 | 1.0113 1.0536 1.1925 | 1.0628 | +0.0081, +0.0090 (vs (ii))
+    (iii) + EDR3 noise, formal kE=1        | 0.5049 0.5101 0.5297 0.5972 | 1.0102 1.0491 1.1829 | 1.0579 | +0.0036, +0.0041 (vs (ii))
+    (iv) + cut, DR4 noise                  | 0.5048 0.5089 0.5275 0.5888 | 1.0082 1.0449 1.1663 | 1.0537 | -0.0003, -0.0005 (vs (iii))
+    (iv) + cut, EDR3 measured              | 0.5051 0.5109 0.5320 0.5984 | 1.0113 1.0532 1.1846 | 1.0622 | -0.0004, -0.0005 (vs (iii))
+    (iv) + cut, EDR3 formal                | 0.5049 0.5101 0.5295 0.5933 | 1.0102 1.0487 1.1752 | 1.0573 | -0.0004, -0.0006 (vs (iii))
+    (iii) + EDR3 noise, kE x 1.25          | 0.5054 0.5118 0.5348 0.6084 | 1.0126 1.0581 1.2037 | 1.0675 | +0.0126, +0.0137 (vs (ii))
+    (iv) + cut, EDR3 kE x 1.25             | 0.5054 0.5118 0.5346 0.6042 | 1.0126 1.0577 1.1954 | 1.0669 | -0.0004, -0.0006 (vs (iii))
+
+READING "Paper 1's gap" (1.060 against 1.010-1.020): Newtonian raw ratio 6-30 over 0.2-2 kAU with the index per bin, EDR3 noise (measured kE; Paper 1 read EDR3 motions) and the cut: >= 1.04 "a matter of the reference"; < 1.03 "not closed by the reference"; between: neither
+  main: 1.0586 -> a matter of the reference (p1 main sample: not the composition of the paper's statistic; not the reading)
+  q123: 1.0602 -> a matter of the reference (READING 4: the pairs concerned)
+  all: 1.0622 -> a matter of the reference (READING 4: the pairs concerned)
+X3 done in 9.3 s
+finished 2026-12-22T15:14:46Z; total run time 9.3 s

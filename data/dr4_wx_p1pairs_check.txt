@@ -1,0 +1,43 @@
+Paper 1's pairs in the keys of the WX loader: identity gates, 2026-12-22 14:43:51 UTC
+calcs/dr4_wx_p1pairs.py check; no archive query; statistics of real velocities printed: only those of gates 2 and 3 (already public)
+
+  loader PASS cached frozen rows: source ids == data/dr4_t0_ids.csv (14071 pairs, same order)
+  loader PASS kept pairs 14070 == 14070 (rule src)
+  loader PASS pull A rows of the kept stars: astro_pipeline == 3
+  loader PASS pull A ref_epoch == 2017.5 for the kept stars
+  loader PASS pull B: DR4 pmra, pmdec finite for all kept stars
+  loader PASS environment untouched
+  loader PASS pull C: source ids unique
+  loader PASS pull C: every kept star found by DR4 source id
+  loader PASS plx (mean EDR3 parallax) == the velocity block's
+  loader PASS astrometry_origin present for every kept star
+  loader PASS stratum 0..3 == the masks Q1..Q4 of t3_strata (pair max DR4 ruwe, percentile edges 1.0226, 1.0540, 1.1270)
+  loader PASS every s_kau in [0.2, 50): sbin 0..3 for every pair
+  loader PASS pairs without a real catalogue radial velocity (3780): |pmcor| of the old loader < 1e-6 mas/yr (max 6.4e-10)
+  loader PASS m1 + m2 == mtot of the velocity block
+  loader PASS epmra1_d finite for all 14070
+  loader PASS epmra2_d finite for all 14070
+  loader PASS epmdec1_d finite for all 14070
+  loader PASS epmdec2_d finite for all 14070
+  loader PASS corr1_d finite for all 14070
+  loader PASS corr2_d finite for all 14070
+  loader PASS epmra1_e finite for all 14070
+  loader PASS epmra2_e finite for all 14070
+  loader PASS epmdec1_e finite for all 14070
+  loader PASS epmdec2_e finite for all 14070
+  loader PASS corr1_e finite for all 14070
+  loader PASS corr2_e finite for all 14070
+  loader PASS |(u_par, u_perp)| == vt: max rel diff 6.66e-16
+  loader PASS gam from (u_par, u_perp) == gam
+  loader PASS every key has length 14070
+GATE 1 pair count 14070 == 14070: PASS
+GATE 2 DR4 median vt 6-30 / 0.2-2 kAU: all 1.0467 (1361/9949), quartiles 1-3 1.0600 (1190/7058); record data/dr4_t3_rot_ratio.txt 1.0467 (1361/9949), 1.0600 (1190/7058): PASS
+GATE 3 EDR3 median vt 6-30 / 0.2-2 kAU: recorded value data/dr4_t3_rot_ratio_edr3.txt and data/stage4qb_rotation.txt 1.0600 on 14,071 pairs (1361/9950); old loader rerun on 14,071: 1.0600 (1361/9950) reproduced; this dict (14,070): 1.0601 (1361/9949), difference +0.0001: PASS
+GATE 4 vt recomputed from the dict's inputs through calcs/dr4_wx_common.py _vel_block against the old loader t3_load(dr4, T3_MATCH=src, T3_ROT=1): same catalogue rows True; s_kau, mtot, quality statistic identical True; strata == t3_strata masks True; DR4 vt max rel diff 0.00e+00, gam max diff 0.00e+00 deg; EDR3 vt_e (t3_load edr3, T3_ROT=1) max rel diff 0.00e+00, gam_e 0.00e+00 deg: PASS
+GATE 5 pm_cov(P, d) and pm_cov(P, e) positive definite: not so for 0 and 0 pairs: PASS
+GATE 6 prep(P, k=1.1, kE=1.45) of calcs/dr4_wx_read.py: arrays ['CE', 'LD', 'LX', 'cut', 'gb', 'has_rv', 'k', 'kE', 'pfix', 'sb', 'sd', 'th', 'turn', 'vc', 'vtan']; non-finite: none; nneg 101: PASS
+
+side information: DR4 radial velocities of pull C per star {'star 1: DR4': 13758, 'star 1: catalogue only': 49, 'star 1: none': 263, 'star 2: DR4': 12676, 'star 2: catalogue only': 29, 'star 2: none': 1365}; quartile edges [1.0226, 1.054, 1.127]; flag_comp pairs 1460, flag_env pairs 104; has_rv (catalogue) pairs 10290, has_rv4 pairs 13981; keys 76
+inputs: catalogue SHA-256 6d67d12bf15f6c579e4072aecbb995e8ce13f057ba1dc83115e7046d9c13bacf; data/dr4_t0_ids.csv SHA-256 1d06e423bdb6e121e442bb53fd36d18db19c8cb8f5579b71bbdce46a9af97ac5; data/dr4_t3_pull/pullA.vot SHA-256 953b8eca22a1732dd283fbd30a0c71160b865b2262e2efea414f5c6fbc3ae989; data/dr4_t3_pull/pullB.vot SHA-256 a5de0087ac68e6ecea2a0417372c0e1eb3bccc9c014e9fd1b1ebeba0edf974db; data/dr4_t3_pull/pullC.vot SHA-256 1b51e8386d338be1862c30797f54ffbd54c02efdb07a11d3293583ac62a2d846
+archive job ids and creation times: data/dr4_t3_jobs.json (pullA1/pullA2/pullB parts of 2026-12-08, pullC parts of 2026-12-11)
+ALL GATES PASS (6 of 6); 16 s

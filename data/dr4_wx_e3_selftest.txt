@@ -1,0 +1,26 @@
+dr4_wx_e3.py mode selftest (loader wb5); started 2026-12-22T15:14:22Z (UTC, from the clock)
+program calcs/dr4_wx_e3.py SHA-256 c053408a8f365602465915e6852b7c0d4cb83442d69d2b6cdb8a9591912b1a54
+imported calcs/dr4_wx_read.py SHA-256 aa5a2525c6da6aa8ee4e44074e2e53edc169c2a0d65d8e7e73b69ede2380ace2 (asserted)
+imported calcs/dr4_wx_common.py SHA-256 9d2aae6c52f46f9a0823794efbfcd80cfcf01730c7e354f708412fa0b75d758a (asserted)
+NOTE: in EDR3 mode the 20-50 kAU number is printed DESCRIPTIVELY: gate G3 at factor 1.10 FAILED there (1.10 read as 1.064, data/dr4_wx_e3_gates_n200.txt); a boost in that bin is under-read
+(a) identity gate of the EDR3 mode (synthetic pairs, synth_pairs seed 7; C_E := C_D, kE := k, so x = 0)
+  [PASS] Ref.l0 array-equal (N 38727, K 50)
+  [PASS] Ref.l1 array-equal (N 38727, K 50)
+  [PASS] Ref.c0 array-equal (N 38727, K 50)
+  [PASS] Ref.c1 array-equal (N 38727, K 50)
+  [PASS] Ref.p0 array-equal (N 38727, K 50)
+  [PASS] Ref.p1 array-equal (N 38727, K 50)
+  info: share of draws passing the selection 0.9977
+(a2) with the real form (C_E the EDR3 errors, kE = 1.45 > k): selection flags equal dr4_wx_read.Ref, velocities differ
+  [PASS] Ref.p0 array-equal
+  [PASS] Ref.p1 array-equal
+  [PASS] EDR3-mode ln vt differs from the DR4 one (median |difference| 0.0510)
+  [PASS] uOE == uE - turn - where(has_rv, pfix, 0) to rounding: max |diff| 3.55e-15
+  [PASS] trace of the empirical covariance of uOE - uO / trace of kE^2 C_E - k^2 C_D: 1.0046 (within 0.01)
+(a) done in 2.9 s
+(b) velocity builder on the real pairs
+  pairs: calcs/dr4_wx_common.load_pairs(); 38727 pairs (load 2.7 s)
+  [PASS] builder on the DR4 motions reproduces the loader's vt and gam (np.array_equal), 38727 pairs
+  EDR3 vt and gam formed with the same builder: finite for 38727 of 38727 pairs (nothing else printed)
+selftest PASS in 5.6 s
+finished 2026-12-22T15:14:28Z; total run time 5.6 s

@@ -493,3 +493,69 @@ Readings fixed now.
 
 Not done by step X: no new archive query; no fit of the law; no change to the paper (a notice in the
 paper follows separately, by the author's decision of today).
+
+## Dated addition, 2026-12-22, 15:37 UTC: step X, the program and its gates, before its run on the sky
+
+Program: calcs/dr4_wx_e3.py (SHA-256 c053408a8f365602465915e6852b7c0d4cb83442d69d2b6cdb8a9591912b1a54).
+It imports calcs/dr4_wx_read.py and calcs/dr4_wx_common.py unchanged (it asserts their hashes). Loader
+of the paper's pairs: calcs/dr4_wx_p1pairs.py (SHA-256 1fc72798883325c6d9c749300804e5aafa9834f63d01
+e999712e79c376f551d9, written here over two lines). Records: data/dr4_wx_e3_selftest.txt,
+dr4_wx_e3_gates_n200.txt (and _n40), dr4_wx_e3_mock.txt, dr4_wx_e3_mock_p1.txt, dr4_wx_e3_skytest.txt,
+dr4_wx_e3_skytest_p1.txt (one simulated sky through the whole path), dr4_wx_p1pairs_check.txt.
+
+Gates, 200 simulated skies each. The new mode equals the old reference array by array when the EDR3
+covariance is set to the DR4 one: PASS. The velocity builder on DR4 motions reproduces the stored DR4
+velocities of all 38,727 pairs exactly: PASS. Newtonian skies with EDR3 noise read 1.000, 1.000 and
+0.991 in the three wide bins: PASS. An injected factor of 1.05 is read as 1.048, 1.048, 1.034: PASS.
+An injected factor of 1.10 is read as 1.095 and 1.085 in the first two bins (PASS) and as 1.064 at 20
+to 50 kAU: FAILED. With EDR3 errors the noise in that bin is comparable to the orbital speed and does
+not grow with the factor. Consequence: on EDR3 motions the number at 20 to 50 kAU is printed and not
+read. The 95th percentile of Newtonian skies is 1.029, 1.026, 1.055.
+
+What the gates say about the readings of the fourth addition. Reading 1 compares, in its first
+clause, the number with formal errors and the number with the measured factor. Both use the same
+sky, so their difference is a property of the two references: on Newtonian simulated skies it is
++0.009, +0.028 and +0.057 in the three wide bins, whatever the sky does. The threshold of 0.03 at 6
+to 20 kAU was set without this knowledge and lies at the edge of that value. Reading 1 is kept as
+written, and its outcome will be reported with this sentence beside it. Reading 2 compares with an
+interval from the same pairs, which is not a paired comparison. One quantity is therefore added,
+without a pass mark: the median over pairs of ln(v~ EDR3 / v~ DR4) per bin on the sky, beside the
+value that the Newtonian reference expects for it, once with the measured factor and once with the
+formal errors. It tests the EDR3 noise model directly.
+
+The paper's pairs. The loader reproduces the two recorded DR4 ratios (1.0467 for all pairs, 1.0600
+for quartiles 1 to 3) and gives 1.0601 for the EDR3 ratio where the record has 1.0600 on 14,071
+pairs; its six checks pass. So part XP is run. DR4 errors, ruwe and the astrometric-solution flag of
+these pairs are on disk from the queries of 2026-12-08 (job ids and creation times in
+data/dr4_t3_jobs.json). The velocities keep the conventions of the read of 2026-12-10 (catalogue
+radial velocities; strata are quartiles of the larger DR4 ruwe, edges 1.0226, 1.0540, 1.1270).
+Samples: the clean sample as in step R (6,154 pairs), quartiles 1 to 3 (10,552, the composition of
+the recorded 1.0600), and all 14,070. For these pairs the difference between the releases was
+measured before, on 2026-12-16 (LEDGER.csv, row bin-c28-releases): 1.8 to 1.9 times its formal width
+pooled over quartiles 1 to 3, against the 1.42 to 1.50 carried over from the WB5 clean pairs. The
+EDR3 reads are therefore also made with the factor times 1.25 and times 0.8. Both releases are read
+against the reference for these pairs, since no DR4 number of step R exists for them.
+
+Part X3 uses simulated pairs only and is known before the sky. The ratio of medians, 6 to 30 kAU
+over 0.2 to 2 kAU, of a Newtonian sky:
+
+    pairs                      thermal,    index per   + noise and cut
+                               no noise    bin         DR4     EDR3    EDR3 formal
+    WB5 main sample            1.012       1.039       1.046   1.109   1.076
+    paper, quartiles 1 to 3    1.025       1.053       1.052   1.060   1.056
+    paper, all                 1.026       1.054       1.054   1.062   1.057
+
+"Thermal, no noise" still holds the two geometric terms that the data hold (the depth term, and the
+radial-velocity term of pairs without a radial velocity); they alone give 1.01 to 1.03. The index
+per bin is that of step E (1.6, 1.5, 1.3, 0.9); for the paper's pairs it is provisional, and the run
+refits it on their own angles before reading 4 is decided. With the EDR3 factor times 1.25 the last
+two rows give 1.065 and 1.067. Not reconciled: the paper's own injection of the two geometric terms
+(its Section 6.4) moved its model ratio by 0.014, from 0.996 to 1.010, where this reference gives
+0.023 to 0.026 for them.
+
+Limits of the new mode, known before the run: where the EDR3 covariance times its factor is not
+larger than the DR4 one in every direction, the difference is cut at zero (1 pair of the WB5 main
+sample, 107 of the paper's pairs); the reference's axis-turn and depth terms use DR4 motions; in the
+simulated skies 0.15 pairs per sky, all at 6 to 20 kAU, keep a draw that fails the catalogue's cut.
+
+Next: one run on the sky for each set of pairs (`sky`, then `sky --loader p1`).
