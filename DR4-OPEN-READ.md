@@ -1231,3 +1231,60 @@ Choices made in the program where the plan left room.
 - The identity check inside the run also covers the paper's quartiles 1 to 3 and all its pairs.
 - The run is made once: py -X utf8 calcs/dr4_wx_idx.py sky; about three minutes; its record is
   data/dr4_wx_idx_sky.txt.
+
+## Dated addition, 2026-12-22, 22:47 UTC: step J, the program and its gates; one reading changed
+
+The program is calcs/dr4_wx_rad.py (SHA-256 7e5fed1ed96a7f953f797200a8d1045eb33abeb6111eaffa7f34
+a2cd7341b9e2, one string); it imports the earlier programs unchanged. Records on simulated skies:
+data/dr4_wx_rad_selftest.txt (22 of 22 pass), data/dr4_wx_rad_gates.txt, data/dr4_wx_rad_skytest.txt.
+Nothing of step J has been run on the sky. Columns below: 2 to 6, 6 to 20, 20 to 50 kAU.
+
+The property of the thirteenth addition holds in every bin and in both samples' references:
+for an index of 1.0, 1.6, 2.1 and 2.4 the median speed of the simulated pairs with folded angle
+below 15 degrees stays within 0.01 (for instance 0.533, 0.536, 0.539, 0.540 in the WB5 close
+bin), and between 75 and 90 degrees it falls by a quarter (0.527 to 0.401).
+
+Gates (200 skies; truth index 1.6, 2.1, 1.3, 0.8).
+(a) PASS in every bin, from every start, for each sample and both as one. Both as one, start
+    1.6: 1.0005, 0.9938, 0.9986 (WB5 pairs 1.002, 0.995, 0.999; the paper's 1.000, 0.992,
+    0.996). The same skies read on the pairs of 60 to 90 degrees from a reference at 1.6 give
+    0.92, 1.05, 1.12: the dependence on the index sits in the pairs that move across the line.
+(b) PASS at 2 to 6 and 6 to 20 kAU: a factor of 1.05 returns 1.0503 and 1.0425 (both as one),
+    that is, the whole factor on a null that sits 0.006 low at 6 to 20 kAU. FAILED at 20 to 50
+    kAU for the paper's pairs (1.0395 and 1.0374 from the starts 1.6 and 2.4; pass mark 1.04 to
+    1.06; 153 pairs in that bin). By the plan J1 is not read at 20 to 50 kAU.
+(c) Unseen companions at the matched share in the truth, none in the reference: J1 rises by
+    +0.010, +0.011, +0.005 (both as one), as the number with all angles does (+0.011, +0.010,
+    +0.003). (d) True noise 1.25 times the reference's: +0.001, +0.002, +0.005. (e) A true
+    line-of-sight dispersion of 70 km/s against 35: 0.000, +0.001, +0.005.
+(f) Scatter per sky, both as one: J1 0.018, 0.023, 0.046; the number with all angles and a
+    fitted index 0.016, 0.018, 0.032.
+J2. With the reference's index 0.5 below the truth the slope of sky minus reference across
+    the angle is -0.11 per 90 degrees, with it 0.5 above +0.15, in every bin; with the index
+    right it is below +0.01, and +0.02 to 0.00 when the index is fitted on the same sky.
+    Scatter of the
+    slope, both as one, index fitted: 0.030, 0.037, 0.053, 0.100 (close bin first). A factor
+    on the speeds does not change the slope. J2 therefore measures the index from the speeds,
+    independently of the count of angles that the fits of step E use.
+
+One reading changed before the look. The thirteenth addition said that a bin "depends on the
+form assumed for the eccentricities" if J1 and the fitted-index number differ by more than
+0.02. On Newtonian skies that difference scatters by 0.018 and 0.021 (both as one), so the line
+would be crossed by chance in about a quarter and a third of such skies. It is withdrawn. In
+its place: the difference is quoted in units of that scatter, and beyond twice it (0.035 and
+0.041) the bin is said to depend on the form assumed for the eccentricities.
+The other sentence of that reading, that the three starts agree within 0.01, is kept as a
+check of the code only: on simulated skies they agree within 0.001 by the construction of the
+selection, so their agreement on the sky says nothing new. That J1 does not depend on the
+index rests on gate (a).
+
+Choices made in the program. Reference draws are selected by their own simulated angle, after
+noise, geometry and the catalogue's cut. J2 for both samples as one pools the pairs without
+the matching in mass and distance. The fitted-index number that J1 is compared with is that of
+the tenth addition (0.9881, 0.9892); the one with DR4 radial velocities for the paper's pairs
+(0.9881, 0.9886) is printed beside it. J2 prints the cells below 30 degrees at 20 to 50 kAU
+as it does elsewhere; they are not J1 and are not to be quoted as J1. In the resamples the
+pairs are redrawn and the reference follows them; the index is held. A marker file blocks a
+second run on the sky.
+The run is made once: py -X utf8 calcs/dr4_wx_rad.py sky; about one minute; its record is
+data/dr4_wx_rad_sky.txt.

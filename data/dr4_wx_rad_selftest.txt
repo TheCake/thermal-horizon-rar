@@ -1,0 +1,41 @@
+dr4_wx_rad.py mode selftest; started 2026-12-22T22:41:58Z (UTC, from the clock)
+program calcs/dr4_wx_rad.py SHA-256 7e5fed1ed96a7f953f797200a8d1045eb33abeb6111eaffa7f34a2cd7341b9e2
+imported calcs/dr4_wx_idx.py SHA-256 0daf60dac902300c4fdeb67ac69daeb3cf32c93f737baf0eed24258c65f31b2c
+imported calcs/dr4_wx_read.py SHA-256 aa5a2525c6da6aa8ee4e44074e2e53edc169c2a0d65d8e7e73b69ede2380ace2 (asserted)
+imported calcs/dr4_wx_common.py SHA-256 9d2aae6c52f46f9a0823794efbfcd80cfcf01730c7e354f708412fa0b75d758a (asserted)
+imported calcs/dr4_wx_e3.py SHA-256 c053408a8f365602465915e6852b7c0d4cb83442d69d2b6cdb8a9591912b1a54
+imported calcs/dr4_wx_match.py SHA-256 951dd7e20fc1953cce10552752e00b2c3d23148779b151112a0dace29eb5536c
+imported calcs/dr4_wx_p1pairs.py SHA-256 1fc72798883325c6d9c749300804e5aafa9834f63d01e999712e79c376f551d9
+imported calcs/dr4_wx_noise.py SHA-256 8ac6112d5c7352875097142050ab2a19447ca695861e97c085b6f7a392acb83a
+factor file data/dr4_wx_factors_kke.txt sha256 1a082660e2242b6ef033c0e8308a4d21ba3bccfde0a8778ef678eeb127a2f87f: k [1.054, 1.208, 1.112, 1.078, 1.062], kE [1.499, 1.449, 1.416, 1.449, 1.424] (by angular slice)
+sample wb5: calcs/dr4_wx_common.load_pairs() (properties only; measured velocities removed); main sample 15555 pairs; bins 7741/4904/2384/526; pairs without a surviving reference draw 0
+sample p1: calcs/dr4_wx_p1pairs.load_pairs_p1() (properties only; measured velocities removed); main sample 6154 pairs; bins 3550/1672/779/153; pairs without a surviving reference draw 0
+pairs in both samples: 0
+(i) all angles kept: the standard number
+  [PASS] wb5: J1 with cells 0 to 5 == Contrast.ln, largest difference 0.0e+00
+  [PASS] wb5: and == dr4_wx_read.estimate, largest difference 0.0e+00
+  [PASS] p1: J1 with cells 0 to 5 == Contrast.ln, largest difference 0.0e+00
+  [PASS] p1: and == dr4_wx_read.estimate, largest difference 0.0e+00
+  [PASS] both: J1 with cells 0 to 5 == Contrast.ln, largest difference 0.0e+00
+  [PASS] wb5: resamples with all angles == Contrast.lnb, largest difference 2.4e-08
+  [PASS] p1: resamples with all angles == Contrast.lnb, largest difference 3.8e-08
+  [PASS] both: resamples with all angles == Contrast.lnb, largest difference 3.6e-08
+(ii) the six cells
+  [PASS] wb5: every pair in one cell; cells 0 and 1 == folded angle below 30 degrees
+  [PASS] wb5: the three ranges partition the pairs of each group
+  [PASS] p1: every pair in one cell; cells 0 and 1 == folded angle below 30 degrees
+  [PASS] p1: the three ranges partition the pairs of each group
+  [PASS] the draws' weights over the six cells add up to the number of pairs (6576.000000, 6576)
+(iii) J1 against a direct count of draws (no histogram)
+  [PASS] wb5, 2-6 kAU: +0.01204 against +0.01202 (within 0.003)
+  [PASS] wb5, J2, 75 to 90 degrees: +0.00304, the direct count agrees within 0.003
+  [PASS] p1, 2-6 kAU: -0.04425 against -0.04383 (within 0.003)
+  [PASS] p1, J2, 75 to 90 degrees: +0.09882, the direct count agrees within 0.003
+(iv) resampling at unit multiplicities; slope; guard
+  [PASS] wb5: J1 and J2 return their point values (0.0e+00, 0.0e+00)
+  [PASS] p1: J1 and J2 return their point values (0.0e+00, 0.0e+00)
+  [PASS] both: J1 and J2 return their point values (0.0e+00, 0.0e+00)
+  [PASS] slope of a straight line of -0.07 per 90 degrees
+  [PASS] guard: free at first; blocked by the marker and by a stopped record; freed by --after-stop; a finished record blocks always
+SELFTEST: 22 of 22 PASS
+finished 2026-12-22T22:42:23Z; total run time 25.1 s

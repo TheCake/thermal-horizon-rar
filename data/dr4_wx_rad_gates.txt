@@ -1,0 +1,153 @@
+dr4_wx_rad.py mode gates; started 2026-12-22T22:42:29Z (UTC, from the clock)
+program calcs/dr4_wx_rad.py SHA-256 7e5fed1ed96a7f953f797200a8d1045eb33abeb6111eaffa7f34a2cd7341b9e2
+imported calcs/dr4_wx_idx.py SHA-256 0daf60dac902300c4fdeb67ac69daeb3cf32c93f737baf0eed24258c65f31b2c
+imported calcs/dr4_wx_read.py SHA-256 aa5a2525c6da6aa8ee4e44074e2e53edc169c2a0d65d8e7e73b69ede2380ace2 (asserted)
+imported calcs/dr4_wx_common.py SHA-256 9d2aae6c52f46f9a0823794efbfcd80cfcf01730c7e354f708412fa0b75d758a (asserted)
+imported calcs/dr4_wx_e3.py SHA-256 c053408a8f365602465915e6852b7c0d4cb83442d69d2b6cdb8a9591912b1a54
+imported calcs/dr4_wx_match.py SHA-256 951dd7e20fc1953cce10552752e00b2c3d23148779b151112a0dace29eb5536c
+imported calcs/dr4_wx_p1pairs.py SHA-256 1fc72798883325c6d9c749300804e5aafa9834f63d01e999712e79c376f551d9
+imported calcs/dr4_wx_noise.py SHA-256 8ac6112d5c7352875097142050ab2a19447ca695861e97c085b6f7a392acb83a
+factor file data/dr4_wx_factors_kke.txt sha256 1a082660e2242b6ef033c0e8308a4d21ba3bccfde0a8778ef678eeb127a2f87f: k [1.054, 1.208, 1.112, 1.078, 1.062], kE [1.499, 1.449, 1.416, 1.449, 1.424] (by angular slice)
+sample wb5: calcs/dr4_wx_common.load_pairs() (properties only; measured velocities removed); main sample 15555 pairs; bins 7741/4904/2384/526; pairs without a surviving reference draw 0
+sample p1: calcs/dr4_wx_p1pairs.load_pairs_p1() (properties only; measured velocities removed); main sample 6154 pairs; bins 3550/1672/779/153; pairs without a surviving reference draw 0
+pairs in both samples: 0
+paper's pairs: 14070; without a radial velocity: catalogue 3780, DR4 rule 89; with one in the catalogue but not under the DR4 rule 0; samples main 6154 (without: 1388, 41)
+  companion share wb5: [0.04, 0.07, 0.08, 0.06] (data/dr4_wx_sky.txt L66-69; step R, separation bins)
+  companion share p1: [0.01, 0.1, 0.03, 0.0] (data/dr4_wx_e3_sky_p1.txt L55-58; EDR3 mode, kE measured; the DR4-mode share is not in that record)
+setup 27.1 s; 200 skies per truth, the same seeds in (a) to (e); index of the truth (1.6, 2.1, 1.3, 0.8); the paper's pairs with DR4 radial velocities; bins 0.2-2 kAU | 2-6 kAU | 6-20 kAU | 20-50 kAU
+
+THE REFERENCE ALONE: median v~ by folded angle (0-15, 15-30, ..., 75-90 degrees); no velocity of any sky
+   wb5 0.2-2 kAU index 1.0: 0.533, 0.530, 0.531, 0.528, 0.528, 0.527
+   wb5 0.2-2 kAU index 1.6: 0.536, 0.528, 0.520, 0.500, 0.481, 0.462
+   wb5 0.2-2 kAU index 2.1: 0.539, 0.526, 0.510, 0.479, 0.447, 0.422
+   wb5 0.2-2 kAU index 2.4: 0.540, 0.524, 0.505, 0.467, 0.430, 0.401
+   wb5   2-6 kAU index 1.0: 0.531, 0.531, 0.531, 0.529, 0.529, 0.527
+   wb5   2-6 kAU index 1.6: 0.534, 0.529, 0.520, 0.502, 0.482, 0.464
+   wb5   2-6 kAU index 2.1: 0.537, 0.527, 0.509, 0.481, 0.449, 0.424
+   wb5   2-6 kAU index 2.4: 0.537, 0.526, 0.504, 0.469, 0.432, 0.405
+   wb5  6-20 kAU index 1.0: 0.537, 0.540, 0.537, 0.534, 0.535, 0.535
+   wb5  6-20 kAU index 1.6: 0.540, 0.539, 0.526, 0.508, 0.489, 0.472
+   wb5  6-20 kAU index 2.1: 0.542, 0.537, 0.516, 0.488, 0.458, 0.433
+   wb5  6-20 kAU index 2.4: 0.543, 0.536, 0.511, 0.477, 0.440, 0.414
+   wb5 20-50 kAU index 1.0: 0.569, 0.572, 0.567, 0.574, 0.568, 0.565
+   wb5 20-50 kAU index 1.6: 0.571, 0.570, 0.557, 0.551, 0.527, 0.509
+   wb5 20-50 kAU index 2.1: 0.572, 0.568, 0.551, 0.534, 0.499, 0.477
+   wb5 20-50 kAU index 2.4: 0.572, 0.567, 0.547, 0.523, 0.483, 0.460
+    p1 0.2-2 kAU index 1.0: 0.533, 0.528, 0.530, 0.527, 0.525, 0.526
+    p1 0.2-2 kAU index 1.6: 0.537, 0.525, 0.518, 0.499, 0.477, 0.461
+    p1 0.2-2 kAU index 2.1: 0.539, 0.523, 0.510, 0.478, 0.444, 0.421
+    p1 0.2-2 kAU index 2.4: 0.541, 0.521, 0.504, 0.466, 0.427, 0.402
+    p1   2-6 kAU index 1.0: 0.532, 0.529, 0.530, 0.526, 0.525, 0.527
+    p1   2-6 kAU index 1.6: 0.535, 0.526, 0.519, 0.499, 0.478, 0.461
+    p1   2-6 kAU index 2.1: 0.538, 0.524, 0.509, 0.478, 0.445, 0.421
+    p1   2-6 kAU index 2.4: 0.539, 0.522, 0.503, 0.466, 0.426, 0.402
+    p1  6-20 kAU index 1.0: 0.542, 0.538, 0.538, 0.533, 0.532, 0.535
+    p1  6-20 kAU index 1.6: 0.544, 0.536, 0.527, 0.507, 0.487, 0.473
+    p1  6-20 kAU index 2.1: 0.546, 0.534, 0.518, 0.488, 0.456, 0.431
+    p1  6-20 kAU index 2.4: 0.547, 0.533, 0.511, 0.476, 0.440, 0.412
+    p1 20-50 kAU index 1.0: 0.577, 0.565, 0.567, 0.587, 0.574, 0.567
+    p1 20-50 kAU index 1.6: 0.582, 0.564, 0.558, 0.569, 0.535, 0.506
+    p1 20-50 kAU index 2.1: 0.584, 0.562, 0.551, 0.549, 0.508, 0.468
+    p1 20-50 kAU index 2.4: 0.586, 0.561, 0.547, 0.542, 0.491, 0.453
+  (skies of (a): 25 s)
+  (skies of (b): 11 s)
+  (skies of (c): 11 s)
+  (skies of (d): 11 s)
+  (skies of (e): 11 s)
+
+GATE (a): Newtonian skies; pass: mean J1 within 0.01 of 1; every start, each sample and both as one; columns 2-6 kAU | 6-20 kAU | 20-50 kAU
+  (a)  wb5, start 1.0: 1.0020 (s.e. 0.0015) PASS | 0.9955 (s.e. 0.0018) PASS | 0.9989 (s.e. 0.0037) PASS
+  (a)  wb5, start 1.6: 1.0021 (s.e. 0.0015) PASS | 0.9953 (s.e. 0.0018) PASS | 0.9995 (s.e. 0.0037) PASS
+  (a)  wb5, start 2.4: 1.0023 (s.e. 0.0015) PASS | 0.9952 (s.e. 0.0018) PASS | 1.0008 (s.e. 0.0037) PASS
+  (a)  wb5, fitted   : 1.0021 (s.e. 0.0015) | 0.9958 (s.e. 0.0018) | 1.0007 (s.e. 0.0037) (information); number with all angles and the fitted index 1.0026 | 0.9959 | 0.9972
+  (a)   p1, start 1.0: 0.9996 (s.e. 0.0023) PASS | 0.9920 (s.e. 0.0033) PASS | 0.9982 (s.e. 0.0069) PASS
+  (a)   p1, start 1.6: 1.0003 (s.e. 0.0023) PASS | 0.9921 (s.e. 0.0033) PASS | 0.9961 (s.e. 0.0068) PASS
+  (a)   p1, start 2.4: 1.0010 (s.e. 0.0023) PASS | 0.9925 (s.e. 0.0033) PASS | 0.9941 (s.e. 0.0068) PASS
+  (a)   p1, fitted   : 1.0007 (s.e. 0.0023) | 0.9925 (s.e. 0.0033) | 1.0017 (s.e. 0.0069) (information); number with all angles and the fitted index 1.0013 | 0.9940 | 0.9975
+  (a) both, start 1.0: 1.0003 (s.e. 0.0013) PASS | 0.9941 (s.e. 0.0016) PASS | 0.9987 (s.e. 0.0033) PASS
+  (a) both, start 1.6: 1.0005 (s.e. 0.0013) PASS | 0.9938 (s.e. 0.0016) PASS | 0.9986 (s.e. 0.0033) PASS
+  (a) both, start 2.4: 1.0007 (s.e. 0.0013) PASS | 0.9939 (s.e. 0.0016) PASS | 0.9992 (s.e. 0.0033) PASS
+  (a) both, fitted   : 1.0005 (s.e. 0.0013) | 0.9943 (s.e. 0.0016) | 1.0006 (s.e. 0.0033) (information); number with all angles and the fitted index 1.0017 | 0.9945 | 0.9966
+
+GATE (b): wide pairs' speeds times 1.05; pass: mean J1 within 0.01 of 1.05; every start, each sample and both as one; columns 2-6 kAU | 6-20 kAU | 20-50 kAU
+  (b)  wb5, start 1.0: 1.0517 (s.e. 0.0016) PASS | 1.0441 (s.e. 0.0019) PASS | 1.0441 (s.e. 0.0037) PASS
+  (b)  wb5, start 1.6: 1.0518 (s.e. 0.0016) PASS | 1.0439 (s.e. 0.0019) PASS | 1.0447 (s.e. 0.0037) PASS
+  (b)  wb5, start 2.4: 1.0520 (s.e. 0.0016) PASS | 1.0438 (s.e. 0.0019) PASS | 1.0460 (s.e. 0.0038) PASS
+  (b)  wb5, fitted   : 1.0517 (s.e. 0.0016) | 1.0444 (s.e. 0.0019) | 1.0460 (s.e. 0.0038) (information); number with all angles and the fitted index 1.0525 | 1.0445 | 1.0424
+  (b)   p1, start 1.0: 1.0495 (s.e. 0.0023) PASS | 1.0401 (s.e. 0.0034) PASS | 1.0417 (s.e. 0.0071) PASS
+  (b)   p1, start 1.6: 1.0502 (s.e. 0.0024) PASS | 1.0402 (s.e. 0.0034) PASS | 1.0395 (s.e. 0.0071) FAILED
+  (b)   p1, start 2.4: 1.0509 (s.e. 0.0024) PASS | 1.0405 (s.e. 0.0034) PASS | 1.0374 (s.e. 0.0071) FAILED
+  (b)   p1, fitted   : 1.0507 (s.e. 0.0024) | 1.0406 (s.e. 0.0034) | 1.0454 (s.e. 0.0071) (information); number with all angles and the fitted index 1.0515 | 1.0429 | 1.0428
+  (b) both, start 1.0: 1.0501 (s.e. 0.0013) PASS | 1.0427 (s.e. 0.0017) PASS | 1.0434 (s.e. 0.0033) PASS
+  (b) both, start 1.6: 1.0503 (s.e. 0.0013) PASS | 1.0425 (s.e. 0.0017) PASS | 1.0432 (s.e. 0.0033) PASS
+  (b) both, start 2.4: 1.0505 (s.e. 0.0013) PASS | 1.0425 (s.e. 0.0017) PASS | 1.0439 (s.e. 0.0033) PASS
+  (b) both, fitted   : 1.0503 (s.e. 0.0013) | 1.0430 (s.e. 0.0017) | 1.0454 (s.e. 0.0033) (information); number with all angles and the fitted index 1.0514 | 1.0431 | 1.0413
+
+  information, Newtonian skies: mean number from the other angles
+    30 to 60 degrees,  wb5: start 1.0 0.9710 | 1.0209 | 1.0517; start 1.6 0.9716 | 1.0198 | 1.0421; start 2.4 0.9722 | 1.0186 | 1.0301
+    30 to 60 degrees,   p1: start 1.0 0.9683 | 1.0181 | 1.0400; start 1.6 0.9685 | 1.0155 | 1.0273; start 2.4 0.9692 | 1.0137 | 1.0144
+    30 to 60 degrees, both: start 1.0 0.9696 | 1.0194 | 1.0462; start 1.6 0.9698 | 1.0176 | 1.0364; start 2.4 0.9704 | 1.0164 | 1.0225
+    60 to 90 degrees,  wb5: start 1.0 0.9235 | 1.0519 | 1.1486; start 1.6 0.9225 | 1.0471 | 1.1220; start 2.4 0.9213 | 1.0412 | 1.0891
+    60 to 90 degrees,   p1: start 1.0 0.9236 | 1.0486 | 1.1601; start 1.6 0.9241 | 1.0405 | 1.1361; start 2.4 0.9246 | 1.0345 | 1.1015
+    60 to 90 degrees, both: start 1.0 0.9238 | 1.0512 | 1.1503; start 1.6 0.9235 | 1.0458 | 1.1248; start 2.4 0.9227 | 1.0398 | 1.0918
+
+(c) SHIFT of J1, unseen companions at the matched share in the truth, none in the reference; mean change against the skies of (a), same seeds (s.e.); no pass mark
+  (c)  wb5, start 1.6: +0.0069 (0.0005) | +0.0114 (0.0008) | +0.0081 (0.0014)
+  (c)  wb5, fitted   : +0.0069 (0.0005) | +0.0114 (0.0008) | +0.0080 (0.0014)
+  (c)  wb5, all angles, fitted index: +0.0078 (0.0005) | +0.0115 (0.0006) | +0.0038 (0.0009)
+  (c)   p1, start 1.6: +0.0172 (0.0009) | +0.0054 (0.0009) | -0.0015 (0.0002)
+  (c)   p1, fitted   : +0.0172 (0.0009) | +0.0054 (0.0009) | -0.0015 (0.0002)
+  (c)   p1, all angles, fitted index: +0.0193 (0.0007) | +0.0042 (0.0005) | -0.0018 (0.0002)
+  (c) both, start 1.6: +0.0103 (0.0005) | +0.0105 (0.0006) | +0.0054 (0.0011)
+  (c) both, fitted   : +0.0103 (0.0005) | +0.0105 (0.0006) | +0.0054 (0.0011)
+  (c) both, all angles, fitted index: +0.0112 (0.0004) | +0.0102 (0.0005) | +0.0029 (0.0007)
+
+(d) SHIFT of J1, true DR4 noise 1.25 times the reference's; mean change against the skies of (a), same seeds (s.e.); no pass mark
+  (d)  wb5, start 1.6: +0.0007 (0.0003) | +0.0022 (0.0005) | +0.0066 (0.0014)
+  (d)  wb5, fitted   : +0.0007 (0.0003) | +0.0022 (0.0005) | +0.0066 (0.0014)
+  (d)  wb5, all angles, fitted index: +0.0000 (0.0002) | +0.0019 (0.0003) | +0.0054 (0.0006)
+  (d)   p1, start 1.6: +0.0003 (0.0003) | -0.0000 (0.0005) | +0.0010 (0.0016)
+  (d)   p1, fitted   : +0.0003 (0.0003) | -0.0001 (0.0005) | +0.0010 (0.0016)
+  (d)   p1, all angles, fitted index: +0.0002 (0.0002) | +0.0003 (0.0003) | +0.0011 (0.0006)
+  (d) both, start 1.6: +0.0009 (0.0002) | +0.0017 (0.0004) | +0.0046 (0.0011)
+  (d) both, fitted   : +0.0009 (0.0002) | +0.0017 (0.0004) | +0.0046 (0.0011)
+  (d) both, all angles, fitted index: +0.0004 (0.0002) | +0.0016 (0.0002) | +0.0044 (0.0005)
+
+(e) SHIFT of J1, line-of-sight dispersion 70 km/s in the truth, 35 in the reference; mean change against the skies of (a), same seeds (s.e.); no pass mark
+  (e)  wb5, start 1.6: -0.0000 (0.0001) | +0.0014 (0.0002) | +0.0074 (0.0008)
+  (e)  wb5, fitted   : +0.0000 (0.0001) | +0.0013 (0.0002) | +0.0073 (0.0008)
+  (e)  wb5, all angles, fitted index: +0.0000 (0.0001) | +0.0010 (0.0002) | +0.0047 (0.0004)
+  (e)   p1, start 1.6: +0.0000 (0.0001) | +0.0000 (0.0000) | +0.0000 (0.0000)
+  (e)   p1, fitted   : +0.0000 (0.0001) | +0.0000 (0.0000) | +0.0000 (0.0000)
+  (e)   p1, all angles, fitted index: -0.0000 (0.0001) | -0.0000 (0.0001) | -0.0000 (0.0000)
+  (e) both, start 1.6: +0.0000 (0.0001) | +0.0010 (0.0002) | +0.0051 (0.0006)
+  (e) both, fitted   : +0.0000 (0.0001) | +0.0010 (0.0002) | +0.0050 (0.0006)
+  (e) both, all angles, fitted index: +0.0000 (0.0001) | +0.0007 (0.0001) | +0.0031 (0.0003)
+
+(f) SCATTER per sky on the skies of (a)
+  (f)  wb5: J1 start 1.0 0.0213 | 0.0260 | 0.0522; start 1.6 0.0213 | 0.0260 | 0.0523; start 2.4 0.0213 | 0.0260 | 0.0523; all angles with the fitted index 0.0183 | 0.0196 | 0.0354
+      J1 (start 1.6) minus that number: mean -0.0005 | -0.0006 | +0.0023; scatter 0.0213 | 0.0233 | 0.0476
+  (f)   p1: J1 start 1.0 0.0320 | 0.0462 | 0.0970; start 1.6 0.0320 | 0.0462 | 0.0968; start 2.4 0.0320 | 0.0462 | 0.0966; all angles with the fitted index 0.0288 | 0.0350 | 0.0701
+      J1 (start 1.6) minus that number: mean -0.0010 | -0.0019 | -0.0013; scatter 0.0336 | 0.0418 | 0.0854
+  (f) both: J1 start 1.0 0.0181 | 0.0228 | 0.0460; start 1.6 0.0181 | 0.0228 | 0.0460; start 2.4 0.0181 | 0.0228 | 0.0460; all angles with the fitted index 0.0157 | 0.0175 | 0.0316
+      J1 (start 1.6) minus that number: mean -0.0012 | -0.0007 | +0.0020; scatter 0.0175 | 0.0206 | 0.0425
+
+J2, SLOPES per 90 degrees of sky minus reference, reference at (1.6, 1.6, 1.3, 0.8): truth equal to it, 0.5 above it, 0.5 below it in every bin; mean (scatter per sky); "fitted" = truth equal to it, reference at the fitted index; columns 0.2-2 kAU | 2-6 kAU | 6-20 kAU | 20-50 kAU
+SLOPE wb5 equal: +0.0053 (0.0271) | +0.0024 (0.0323) | +0.0062 (0.0488) | +0.0019 (0.1047)
+SLOPE p1 equal: +0.0106 (0.0417) | +0.0131 (0.0579) | +0.0140 (0.0873) | +0.0271 (0.1974)
+SLOPE both equal: +0.0074 (0.0233) | +0.0050 (0.0271) | +0.0084 (0.0416) | +0.0035 (0.0943)
+SLOPE wb5 fitted: +0.0161 (0.0371) | +0.0156 (0.0433) | +0.0076 (0.0631) | -0.0013 (0.1123)
+SLOPE p1 fitted: +0.0243 (0.0553) | +0.0282 (0.0751) | +0.0190 (0.1115) | +0.0307 (0.2387)
+SLOPE both fitted: +0.0202 (0.0295) | +0.0184 (0.0369) | +0.0092 (0.0532) | -0.0000 (0.1001)
+SLOPE wb5 above: -0.1121 (0.0289) | -0.1148 (0.0357) | -0.1131 (0.0486) | -0.1180 (0.1135)
+SLOPE p1 above: -0.1088 (0.0410) | -0.1081 (0.0606) | -0.1091 (0.0975) | -0.0910 (0.1972)
+SLOPE both above: -0.1116 (0.0228) | -0.1133 (0.0305) | -0.1119 (0.0442) | -0.1104 (0.1031)
+SLOPE wb5 below: +0.1466 (0.0253) | +0.1396 (0.0321) | +0.1455 (0.0472) | +0.1501 (0.1002)
+SLOPE p1 below: +0.1531 (0.0388) | +0.1618 (0.0542) | +0.1539 (0.0848) | +0.1523 (0.1781)
+SLOPE both below: +0.1487 (0.0219) | +0.1450 (0.0264) | +0.1475 (0.0433) | +0.1542 (0.0862)
+
+J1 GATE 2-6 kAU: a PASS, b PASS
+J1 GATE 6-20 kAU: a PASS, b PASS
+J1 GATE 20-50 kAU: a PASS, b FAILED
+GATES SUMMARY: a PASS; b FAILED (they count bin by bin, lines J1 GATE)
+finished 2026-12-22T22:44:30Z; total run time 122.0 s
