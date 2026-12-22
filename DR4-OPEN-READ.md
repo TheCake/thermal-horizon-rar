@@ -1877,3 +1877,115 @@ withheld. The part of the pairs of unequal masses (F3) has no gates of its own a
 description.
 The run is made once: py -X utf8 calcs/dr4_wx_form.py sky; about two minutes; its record is
 data/dr4_wx_form_sky.txt; a marker file blocks a second run.
+
+## Dated addition, 2026-12-22, 23:30 UTC: outcome of step F (two-part reference; direction of errors)
+
+One run, 2026-12-22 23:24:52 to 23:26:39 UTC, record data/dr4_wx_form_sky.txt (program of the
+twenty-third addition, unchanged). The identity lines passed before any new number. Ranges are
+5th to 95th over 2,000 resamples, with the form refitted in each unless said. The paper's pairs
+are read with DR4 radial velocities. Descriptive; no test; no probability moves.
+
+1. F1, the fit of the two-part form (a power law of index a with a share w of orbits at
+   eccentricity 0.95 to 0.995) to the counts of angles and the speeds by angle. Both samples
+   together; chi-square = term of the counts + term of the speeds; beside it the best single
+   power law on the same two terms:
+       0.2 to 2 kAU   a 1.1 [1.0, 1.2]  w 0.08 [0.06, 0.10]   38.4 = 19.1 + 19.2   (a 1.3: 96.0)
+       2 to 6 kAU     a 1.0 [0.9, 1.1]  w 0.10 [0.08, 0.12]   28.8 = 22.4 +  6.4   (a 1.3: 69.6)
+       6 to 20 kAU    a 1.1 [0.9, 1.2]  w 0.02 [0.00, 0.06]   16.8 = 11.3 +  5.5   (a 1.2: 18.5)
+       20 to 50 kAU   a 0.6 [0.3, 0.9]  w 0.00 [0.00, 0.08]   16.6 =  7.5 +  9.0   (edge of the grid)
+   With a held at 1.05, the value of WB5's tables, the chi-square rises by about 1 at most in
+   the three closer bins (38.7, 29.8, 17.0). The samples apart: WB5 (1.0, 0.10), (1.0, 0.08),
+   (1.1, 0.02), (0.7, 0.00); the paper's (1.1, 0.06), (0.9, 0.16), (1.0, 0.06), (0.5, 0.00). In
+   the bin at 2 to 6 kAU the paper's share is 0.16 [0.10, 0.20] and that of the WB5 pairs 0.08
+   [0.04, 0.10] (the ranges touch at 0.10): the difference between the two samples' angles
+   (step I) appears in this form mainly as a difference of the share.
+   The sky's median speed by angle (0 to 15, ..., 75 to 90 degrees), both samples, at 2 to 6
+   kAU: 0.540, 0.524, 0.528, 0.535, 0.539, 0.541, against 0.536, 0.502, 0.504, 0.512, 0.515,
+   0.516 of the fitted reference: the reconstruction of step K is confirmed at 2 to 6 kAU, to
+   0.01. In the close bin:
+   0.574, 0.535, 0.524, 0.521, 0.537, 0.544 against 0.538, 0.506, 0.508, 0.510, 0.509, 0.506.
+   The slope of the tilt that is left: +0.003 [-0.040, +0.025], +0.035 [-0.006, +0.079], +0.074
+   [-0.008, +0.113], +0.069 [-0.129, +0.187] from the close bin outward, where one power law on
+   the counts left +0.138, +0.197, +0.128, +0.119. At 6 to 20 kAU the slope left is still 2.2
+   times the scatter above that of simulated skies of the form.
+   Reading on the form, by the rule of the twenty-second addition (in brackets the 95th
+   percentile on simulated skies of the form):
+       0.2 to 2 kAU   total 38.4 (31.0), counts 19.15 (18.47), speeds 19.2 (20.1)
+                      "the two-part form does not describe this bin": total and counts
+       2 to 6 kAU     total 28.8 (29.7), counts 22.4 (16.7), speeds 6.4 (17.5)
+                      "the two-part form does not describe this bin": counts
+       6 to 20 kAU    total 16.8 (30.2), counts 11.3 (16.4), speeds 5.5 (16.8)
+                      "no discrepancy is detected" (the reading has little power in this bin,
+                      twenty-third addition)
+   Taken apart (no reading was fixed for the samples), the WB5 pairs meet all three conditions
+   in both closer bins; the paper's pairs fail on the counts in both (12.7 against 9.0; 12.1
+   against 9.4) and on the total in the close bin (23.6 against 17.3).
+   In the two closer bins the two-part form fits far better than one power law (chi-square 38
+   against 96 and 29 against 70, for one more parameter), and no discrepancy is detected in
+   the speeds by angle in the three closer bins (the close bin near its limit, 19.2 against
+   20.1). The counts of the six cells are still not described in the two closer bins. Beyond 6
+   kAU no share is required (0.02 [0.00, 0.06]; 0.00 [0.00, 0.08]) and one power law does as
+   well (18.5 against 16.8 at 6 to 20 kAU).
+
+2. F2, the number of step R against the two-part reference, at 2 to 6 and 6 to 20 kAU (in
+   brackets on the right the number with one power law fitted on the counts):
+       both samples as one   0.9865 [0.966, 1.014]   0.9947 [0.964, 1.023]   (0.988, 0.989)
+       WB5 clean pairs       0.968  [0.942, 0.993]   0.999  [0.959, 1.025]   (0.966, 0.991)
+       the paper's           1.036  [1.000, 1.086]   0.987  [0.924, 1.034]   (1.061, 0.980)
+   It was not read at 20 to 50 kAU (gate). Reading: against its mean on Newtonian skies of the
+   two-part kind (1.001 and 0.996, scatter 0.015 and 0.016) the pooled number lies 1.0 and 0.1
+   times the scatter below: it does not differ from 1 in either bin. It rests on a form that
+   is not validated in the close bin (both numbers) and at 2 to 6 kAU (the first). Apart, at
+   2 to 6 kAU, the WB5 pairs lie 2.2 times their scatter below their Newtonian mean and the
+   paper's 1.2 above.
+   The paper's number at 2 to 6 kAU comes down from 1.061 to 1.036; the two samples there now
+   differ by 0.068 in the logarithm, against 0.094 with one power law each.
+   J1 with the fitted form held: 0.964 [0.941, 0.999] and 0.957 [0.920, 1.001] for both as one.
+
+3. F3, the pairs of unequal masses (a description; no gates of their own). Fit, both samples
+   together: (1.1, 0.06), (0.9, 0.08), (1.1, 0.02), (0.7, 0.00). The share is 0.02 lower in the
+   two closer bins than with all pairs (0.08, 0.10, 0.02, 0.00): the orbits of the share are
+   not the pairs of nearly equal masses alone. Number: 0.973 [0.956, 1.005] and 0.981
+   [0.952, 1.014] (with one power law 0.984 and 0.983).
+
+4. F4, the direction of the errors: robust width of the difference between the releases along
+   the line joining the stars over its width across it, each in formal errors; all pairs of
+   each sample, by angular separation:
+                              WB5 (38,727 pairs)       the paper's (14,070 pairs)
+       below 2 arcsec         0.62 [0.59, 0.65]        0.61 [0.52, 0.69]
+       2 to 4 arcsec          0.75 [0.73, 0.77]        0.75 [0.71, 0.80]
+       4 to 10 arcsec         0.95 [0.93, 0.97]        0.98 [0.94, 1.01]
+       10 to 30 arcsec        0.98 [0.95, 1.00]        1.01 [0.97, 1.06]
+       above 30 arcsec        1.01 [0.97, 1.04]        0.94 [0.90, 0.98]
+   Reading, by the rule fixed beforehand: below 4 arcseconds the errors point across the line,
+   in both samples; at 4 arcseconds and beyond "no preferred direction is seen" in any slice.
+   Five ranges there lie below 1 without lying below 0.95 (WB5 at 4 to 10, the paper's above
+   30; and, on the clean samples, WB5 at 4 to 10 with 0.97 [0.94, 0.99], WB5 at 10 to 30 with
+   0.95 [0.92, 0.99] and the paper's above 30 with 0.92 [0.88, 0.99]): a slight excess across
+   the line, never along it. The clean samples hold no pair below 4 arcseconds. The ratio
+   gives the direction only: both widths are 1.8 to 2.4 formal errors for all pairs, where the
+   simulated releases give about 1.5. Errors along the joining line, which would pass for a
+   share of very eccentric orbits, are not larger than those across it; errors common to both
+   releases are not tested.
+
+5. What stands.
+   (a) A reference with a base of index 1.0 to 1.1 and a share of 0.08 to 0.10 of orbits at
+       eccentricity 0.95 to 0.995 inside 6 kAU fits far better than one power law in the two
+       closer bins, and no discrepancy is detected in the speeds by angle in the three closer
+       bins. It does not describe the counts of angles in the two closer bins, on the paper's
+       pairs in particular, so it is not validated there. Beyond 6 kAU no share is required.
+   (b) Against it both samples as one read 0.9865 [0.966, 1.014] and 0.9947 [0.964, 1.023] at
+       2 to 6 and 6 to 20 kAU, within one scatter of the Newtonian value. Three central values
+       of the pooled number now stand side by side (one power law on the counts; without the
+       pairs of nearly equal masses; the two-part form): 0.988, 0.984, 0.9865 and 0.989,
+       0.983, 0.995. The two-part form without those pairs gives 0.973 and 0.981 (no gates of
+       its own); J1 gives 0.964 and 0.957.
+   (c) The paper's bin at 2 to 6 kAU asks for about twice the share of the WB5 pairs (0.16
+       [0.10, 0.20] against 0.08 [0.04, 0.10]), and with the two-part reference its number is
+       1.036 [1.000, 1.086] where one power law gave 1.061.
+   (d) Errors along the line joining the stars are not larger than those across it at 4
+       arcseconds and beyond; errors common to both releases are not tested.
+   (e) Not explained: the counts of angles in the two closer bins; the general excess of the
+       close pairs' speeds over the reference (2 to 8 per cent by angle; the cell below 15
+       degrees, 7 per cent, no longer stands apart); why the paper's bin holds twice the
+       share. The widest bin was not read against this reference.

@@ -1,0 +1,174 @@
+dr4_wx_form.py mode sky; started 2026-12-22T23:24:52Z (UTC, from the clock)
+program calcs/dr4_wx_form.py SHA-256 efb529fe38a527d81733b3c7016fd1fb12797dde0a66b8ba921ec9c9151b07fa
+imported calcs/dr4_wx_uneq.py SHA-256 3999b6b119758422a197ef03a00853e6197a517a6bed0840e977f5ee7dd33b39
+imported calcs/dr4_wx_rad.py SHA-256 7e5fed1ed96a7f953f797200a8d1045eb33abeb6111eaffa7f34a2cd7341b9e2
+imported calcs/dr4_wx_idx.py SHA-256 0daf60dac902300c4fdeb67ac69daeb3cf32c93f737baf0eed24258c65f31b2c
+imported calcs/dr4_wx_read.py SHA-256 aa5a2525c6da6aa8ee4e44074e2e53edc169c2a0d65d8e7e73b69ede2380ace2 (asserted)
+imported calcs/dr4_wx_common.py SHA-256 9d2aae6c52f46f9a0823794efbfcd80cfcf01730c7e354f708412fa0b75d758a (asserted)
+imported calcs/dr4_wx_e3.py SHA-256 c053408a8f365602465915e6852b7c0d4cb83442d69d2b6cdb8a9591912b1a54
+imported calcs/dr4_wx_match.py SHA-256 951dd7e20fc1953cce10552752e00b2c3d23148779b151112a0dace29eb5536c
+imported calcs/dr4_wx_p1pairs.py SHA-256 1fc72798883325c6d9c749300804e5aafa9834f63d01e999712e79c376f551d9
+imported calcs/dr4_wx_noise.py SHA-256 8ac6112d5c7352875097142050ab2a19447ca695861e97c085b6f7a392acb83a
+gates record data/dr4_wx_form_gates.txt (this version of the program): GATES SUMMARY: 0.2-2 kAU PASS; 2-6 kAU PASS; 6-20 kAU PASS; 20-50 kAU FAILED; F4 PASS
+factor file data/dr4_wx_factors_kke.txt sha256 1a082660e2242b6ef033c0e8308a4d21ba3bccfde0a8778ef678eeb127a2f87f: k [1.054, 1.208, 1.112, 1.078, 1.062], kE [1.499, 1.449, 1.416, 1.449, 1.424] (by angular slice)
+sample wb5: calcs/dr4_wx_common.load_pairs(); main sample 15555 pairs; bins 7741/4904/2384/526; pairs without a surviving reference draw 0
+sample p1: calcs/dr4_wx_p1pairs.load_pairs_p1(); main sample 6154 pairs; bins 3550/1672/779/153; pairs without a surviving reference draw 0
+pairs in both samples: 0
+paper's pairs: 14070; without a radial velocity: catalogue 3780, DR4 rule 89; with one in the catalogue but not under the DR4 rule 0; samples main 6154 (without: 1388, 41)
+
+IDENTITY [REAL SKY]; numbers to 4 decimals, index to 1; the run stops here if a line fails
+   wb5, catalogue's radial velocities, number: 0.9658, 0.9907, 0.9042; recorded 0.9658, 0.9907, 0.9042 (data/dr4_wx_match_sky.txt (i))  PASS
+   wb5, index: 1.6, 1.5, 1.3, 0.9; recorded 1.6, 1.5, 1.3, 0.9 (data/dr4_wx_match_sky.txt (i))  PASS
+    p1, catalogue's radial velocities, number: 1.0607, 0.9841, 1.0178; recorded 1.0607, 0.9841, 1.0178 (data/dr4_wx_match_sky.txt (i))  PASS
+    p1, index: 1.5, 2.1, 1.3, 0.6; recorded 1.5, 2.1, 1.3, 0.6 (data/dr4_wx_match_sky.txt (i))  PASS
+  both, catalogue's radial velocities, number: 0.9881, 0.9892, 0.9340; recorded 0.9881, 0.9892, 0.9340 (data/dr4_wx_match_sky.txt (vi), (ix))  PASS
+  both, index: 1.6, 1.6, 1.3, 0.8; recorded 1.6, 1.6, 1.3, 0.8 (data/dr4_wx_match_sky.txt (vi), (ix))  PASS
+  both as one, DR4 radial velocities, tables of the form at w = 0 and a = the fitted index: 0.9881, 0.9886, 0.9356; recorded 0.9881, 0.9886, 0.9356 (data/dr4_wx_idx_sky.txt)  PASS
+  (tables of the grid 8 s)
+
+F1 AND F2 [REAL SKY], all pairs; 2000 resamples, the form refitted in each
+  FIT (all pairs): a, w at the best fit (half-unit ranges) [5th, 95th over 2000 resamples]; least chi-square = counts' term G + medians' term Q (Pearson's chi-square of the counts); then the restricted fits
+    WB5 clean pairs
+      0.2-2 kAU: a 1.0 (1.0-1.1) [0.9, 1.2], w 0.10 (0.08-0.10) [0.06, 0.12]; 13.8 = 5.7 + 8.0 (5.7) | w = 0: a 1.3; 62.4 = 35.4 + 27.0 (35.6) | a = 1.05: w 0.10 (0.10-0.10); 13.7 = 5.5 + 8.1 (5.5)
+        2-6 kAU: a 1.0 (1.0-1.1) [0.8, 1.2], w 0.08 (0.06-0.08) [0.04, 0.10]; 4.7 = 2.9 + 1.8 (3.0) | w = 0: a 1.3; 22.7 = 14.1 + 8.6 (14.4) | a = 1.05: w 0.08 (0.06-0.08); 5.3 = 2.8 + 2.5 (2.8)
+       6-20 kAU: a 1.1 (1.0-1.2) [0.9, 1.3], w 0.02 (0.00-0.02) [0.00, 0.06]; 6.6 = 3.4 + 3.1 (3.4) | w = 0: a 1.1; 7.0 = 3.9 + 3.1 (3.9) | a = 1.05: w 0.02 (0.00-0.04); 6.7 = 4.1 + 2.6 (4.1)
+      20-50 kAU: a 0.7 (0.5-0.8) [0.3, 1.0], w 0.00 (0.00-0.04) [0.00, 0.08]; 10.5 = 6.0 + 4.5 (6.0) AT AN EDGE OF THE GRID | w = 0: a 0.7; 10.5 = 6.0 + 4.5 (6.0) | a = 1.05: w 0.00 (0.00-0.00); 13.2 = 7.1 + 6.1 (7.0)
+    the paper's clean pairs (DR4 radial velocities)
+      0.2-2 kAU: a 1.1 (1.1-1.2) [0.9, 1.3], w 0.06 (0.06-0.08) [0.04, 0.10]; 23.6 = 12.7 + 10.9 (12.6) | w = 0: a 1.3; 33.5 = 16.0 + 17.5 (15.7) | a = 1.05: w 0.08 (0.06-0.08); 24.0 = 14.0 + 10.0 (14.0)
+        2-6 kAU: a 0.9 (0.8-1.1) [0.8, 1.3], w 0.16 (0.14-0.18) [0.10, 0.20]; 16.3 = 12.1 + 4.1 (11.8) | w = 0: a 1.5; 44.9 = 31.1 + 13.7 (30.7) | a = 1.05: w 0.16 (0.14-0.16); 16.8 = 11.8 + 5.0 (11.5)
+       6-20 kAU: a 1.0 (0.8-1.1) [0.6, 1.3], w 0.06 (0.04-0.10) [0.00, 0.14]; 9.0 = 6.3 + 2.7 (6.2) | w = 0: a 1.2; 11.5 = 9.0 + 2.6 (8.9) | a = 1.05: w 0.06 (0.04-0.08); 9.2 = 6.4 + 2.8 (6.3)
+      20-50 kAU: a 0.5 (0.2-0.8) [0.0, 1.0], w 0.00 (0.00-0.06) [0.00, 0.14]; 5.8 = 1.1 + 4.7 (1.1) AT AN EDGE OF THE GRID | w = 0: a 0.5; 5.8 = 1.1 + 4.7 (1.1) | a = 1.05: w 0.00 (0.00-0.02); 8.5 = 2.6 + 5.9 (2.6)
+    both samples together
+      0.2-2 kAU: a 1.1 (1.1-1.1) [1.0, 1.2], w 0.08 (0.08-0.08) [0.06, 0.10]; 38.4 = 19.1 + 19.2 (19.1) | w = 0: a 1.3; 96.0 = 51.4 + 44.6 (51.3) | a = 1.05: w 0.08 (0.08-0.08); 38.7 = 20.1 + 18.6 (20.1)
+        2-6 kAU: a 1.0 (1.0-1.0) [0.9, 1.1], w 0.10 (0.10-0.10) [0.08, 0.12]; 28.8 = 22.4 + 6.4 (21.8) | w = 0: a 1.3; 69.6 = 52.2 + 17.4 (52.2) | a = 1.05: w 0.10 (0.08-0.10); 29.8 = 22.2 + 7.6 (21.7)
+       6-20 kAU: a 1.1 (1.0-1.1) [0.9, 1.2], w 0.02 (0.02-0.04) [0.00, 0.06]; 16.8 = 11.3 + 5.5 (11.2) | w = 0: a 1.2; 18.5 = 11.3 + 7.2 (11.2) | a = 1.05: w 0.04 (0.02-0.04); 17.0 = 11.8 + 5.2 (11.7)
+      20-50 kAU: a 0.6 (0.5-0.7) [0.3, 0.9], w 0.00 (0.00-0.02) [0.00, 0.08]; 16.6 = 7.5 + 9.0 (7.7) AT AN EDGE OF THE GRID | w = 0: a 0.6; 16.6 = 7.5 + 9.0 (7.7) | a = 1.05: w 0.00 (0.00-0.00); 21.7 = 9.7 + 12.0 (9.6)
+  MEDIAN v~ BY FOLDED ANGLE (all pairs): sky / reference of the fitted form; 0-15 | 15-30 | 30-45 | 45-60 | 60-75 | 75-90 degrees
+     wb5 0.2-2 kAU: 0.580 / 0.539 | 0.541 / 0.501 | 0.540 / 0.505 | 0.516 / 0.512 | 0.558 / 0.515 | 0.549 / 0.516
+     wb5   2-6 kAU: 0.539 / 0.535 | 0.521 / 0.509 | 0.534 / 0.510 | 0.527 / 0.516 | 0.538 / 0.519 | 0.540 / 0.519
+     wb5  6-20 kAU: 0.559 / 0.539 | 0.571 / 0.535 | 0.564 / 0.530 | 0.539 / 0.527 | 0.564 / 0.524 | 0.580 / 0.521
+     wb5 20-50 kAU: 0.564 / 0.567 | 0.541 / 0.572 | 0.512 / 0.572 | 0.633 / 0.587 | 0.626 / 0.590 | 0.570 / 0.599
+      p1 0.2-2 kAU: 0.567 / 0.537 | 0.522 / 0.510 | 0.506 / 0.513 | 0.528 / 0.513 | 0.480 / 0.509 | 0.536 / 0.508
+      p1   2-6 kAU: 0.543 / 0.538 | 0.531 / 0.481 | 0.498 / 0.486 | 0.546 / 0.503 | 0.564 / 0.511 | 0.544 / 0.522
+      p1  6-20 kAU: 0.510 / 0.544 | 0.500 / 0.519 | 0.566 / 0.523 | 0.548 / 0.524 | 0.531 / 0.524 | 0.529 / 0.529
+      p1 20-50 kAU: 0.519 / 0.572 | 0.628 / 0.565 | 0.724 / 0.571 | 0.594 / 0.602 | 0.579 / 0.614 | 0.691 / 0.632
+    both 0.2-2 kAU: 0.574 / 0.538 | 0.535 / 0.506 | 0.524 / 0.508 | 0.521 / 0.510 | 0.537 / 0.509 | 0.544 / 0.506
+    both   2-6 kAU: 0.540 / 0.536 | 0.524 / 0.502 | 0.528 / 0.504 | 0.535 / 0.512 | 0.539 / 0.515 | 0.541 / 0.516
+    both  6-20 kAU: 0.542 / 0.540 | 0.548 / 0.535 | 0.564 / 0.531 | 0.540 / 0.526 | 0.555 / 0.524 | 0.563 / 0.521
+    both 20-50 kAU: 0.559 / 0.568 | 0.548 / 0.571 | 0.555 / 0.573 | 0.602 / 0.592 | 0.609 / 0.598 | 0.625 / 0.613
+  NUMBER (all pairs), all angles, reference of the fitted form in every bin; columns 2-6 kAU | 6-20 kAU | 20-50 kAU
+    WB5 clean pairs; form 1.0, 0.10 | 1.0, 0.08 | 1.1, 0.02 | 0.7, 0.00
+      number, form refitted in the resamples: 0.9677 [0.9416, 0.9934] | 0.9994 [0.9586, 1.0254] | not read: gate failed
+      its range with the form held:           [0.9493, 0.9929] | [0.9643, 1.0244] | not read: gate failed
+      one power law on the counts (as so far): 0.9658 | 0.9907 | not read: gate failed
+      J1 at the fitted form (form held):      0.9471 [0.9188, 0.9845] | 0.9787 [0.9246, 1.0168] | not read: gate failed
+      slope of the tilt left (0.2-2 kAU | 2-6 kAU | 6-20 kAU | 20-50 kAU): -0.0192 [-0.0399, +0.0304] | +0.0304 [-0.0125, +0.0828] | +0.0573 [-0.0031, +0.1214] | +0.0538 [-0.1747, +0.1874]
+    the paper's clean pairs (DR4 radial velocities); form 1.1, 0.06 | 0.9, 0.16 | 1.0, 0.06 | 0.5, 0.00
+      number, form refitted in the resamples: 1.0355 [1.0003, 1.0856] | 0.9869 [0.9239, 1.0340] | not read: gate failed
+      its range with the form held:           [1.0028, 1.0750] | [0.9362, 1.0311] | not read: gate failed
+      one power law on the counts (as so far): 1.0606 | 0.9798 | not read: gate failed
+      J1 at the fitted form (form held):      1.0004 [0.9528, 1.0714] | 0.9131 [0.8141, 0.9911] | not read: gate failed
+      slope of the tilt left (0.2-2 kAU | 2-6 kAU | 6-20 kAU | 20-50 kAU): -0.0342 [-0.0754, +0.0206] | +0.0380 [-0.0348, +0.1223] | +0.0757 [-0.0763, +0.1857] | +0.0310 [-0.3548, +0.2440]
+    both as one, matched in mass and distance; form 1.1, 0.08 | 1.0, 0.10 | 1.1, 0.02 | 0.6, 0.00
+      number, form refitted in the resamples: 0.9865 [0.9662, 1.0135] | 0.9947 [0.9636, 1.0233] | not read: gate failed
+      its range with the form held:           [0.9707, 1.0100] | [0.9662, 1.0183] | not read: gate failed
+      one power law on the counts (as so far): 0.9881 | 0.9886 | not read: gate failed
+      J1 at the fitted form (form held):      0.9643 [0.9408, 0.9992] | 0.9568 [0.9204, 1.0005] | not read: gate failed
+      slope of the tilt left, samples together, not matched (0.2-2 kAU | 2-6 kAU | 6-20 kAU | 20-50 kAU): +0.0030 [-0.0402, +0.0248] | +0.0347 [-0.0056, +0.0788] | +0.0735 [-0.0078, +0.1127] | +0.0690 [-0.1285, +0.1870]
+  (done at 77 s)
+
+F3 [REAL SKY], A DESCRIPTION: the pairs of unequal masses (ratio below 0.9)
+  FIT (unequal masses): a, w at the best fit (half-unit ranges) [5th, 95th over 2000 resamples]; least chi-square = counts' term G + medians' term Q (Pearson's chi-square of the counts); then the restricted fits
+    WB5 clean pairs
+      0.2-2 kAU: a 1.1 (1.1-1.1) [1.0, 1.2], w 0.06 (0.06-0.06) [0.04, 0.08]; 13.2 = 3.0 + 10.1 (3.0) | w = 0: a 1.3; 32.9 = 11.7 + 21.3 (11.6) | a = 1.05: w 0.06 (0.06-0.08); 13.7 = 3.6 + 10.1 (3.6)
+        2-6 kAU: a 0.9 (0.9-1.0) [0.8, 1.1], w 0.06 (0.06-0.08) [0.04, 0.10]; 7.2 = 5.8 + 1.4 (5.8) | w = 0: a 1.1; 20.0 = 14.8 + 5.2 (15.0) | a = 1.05: w 0.06 (0.04-0.06); 8.8 = 4.2 + 4.6 (4.2)
+       6-20 kAU: a 1.1 (1.0-1.2) [0.9, 1.3], w 0.00 (0.00-0.02) [0.00, 0.04]; 5.4 = 3.4 + 2.0 (3.4) AT AN EDGE OF THE GRID | w = 0: a 1.1; 5.4 = 3.4 + 2.0 (3.4) | a = 1.05: w 0.00 (0.00-0.02); 5.7 = 4.2 + 1.6 (4.1)
+      20-50 kAU: a 0.7 (0.5-0.9) [0.3, 1.1], w 0.00 (0.00-0.04) [0.00, 0.10]; 11.9 = 6.6 + 5.4 (6.6) AT AN EDGE OF THE GRID | w = 0: a 0.7; 11.9 = 6.6 + 5.4 (6.6) | a = 1.05: w 0.00 (0.00-0.02); 13.3 = 6.7 + 6.6 (6.7)
+    the paper's clean pairs (DR4 radial velocities)
+      0.2-2 kAU: a 1.1 (1.0-1.2) [0.9, 1.3], w 0.02 (0.02-0.04) [0.00, 0.06]; 20.4 = 14.6 + 5.8 (14.3) | w = 0: a 1.2; 21.5 = 14.7 + 6.8 (14.3) | a = 1.05: w 0.04 (0.02-0.04); 20.6 = 15.3 + 5.3 (15.1)
+        2-6 kAU: a 0.9 (0.8-1.0) [0.6, 1.1], w 0.14 (0.12-0.18) [0.10, 0.20]; 14.0 = 11.3 + 2.8 (11.2) | w = 0: a 1.3; 36.0 = 25.7 + 10.3 (25.5) | a = 1.05: w 0.12 (0.10-0.14); 15.6 = 11.9 + 3.8 (11.9)
+       6-20 kAU: a 0.9 (0.8-1.2) [0.5, 1.3], w 0.06 (0.02-0.10) [0.00, 0.14]; 9.5 = 4.8 + 4.7 (4.8) | w = 0: a 1.2; 11.2 = 6.6 + 4.6 (6.5) | a = 1.05: w 0.06 (0.02-0.08); 9.7 = 4.7 + 5.0 (4.7)
+      20-50 kAU: a 0.6 (0.3-1.0) [0.0, 1.3], w 0.00 (0.00-0.06) [0.00, 0.12]; 5.0 = 0.7 + 4.3 (0.7) AT AN EDGE OF THE GRID | w = 0: a 0.6; 5.0 = 0.7 + 4.3 (0.7) | a = 1.05: w 0.00 (0.00-0.04); 6.1 = 1.9 + 4.2 (2.0)
+    both samples together
+      0.2-2 kAU: a 1.1 (1.1-1.1) [1.0, 1.2], w 0.06 (0.06-0.06) [0.04, 0.08]; 36.0 = 21.2 + 14.8 (21.3) | w = 0: a 1.3; 55.4 = 26.2 + 29.2 (26.1) | a = 1.05: w 0.06 (0.06-0.06); 36.0 = 21.1 + 14.9 (21.0)
+        2-6 kAU: a 0.9 (0.9-0.9) [0.8, 1.0], w 0.08 (0.08-0.10) [0.06, 0.12]; 27.2 = 21.7 + 5.5 (21.6) | w = 0: a 1.2; 56.7 = 39.4 + 17.3 (39.4) | a = 1.05: w 0.08 (0.06-0.08); 30.7 = 20.9 + 9.8 (20.9)
+       6-20 kAU: a 1.1 (1.0-1.2) [0.9, 1.2], w 0.02 (0.00-0.02) [0.00, 0.06]; 16.6 = 10.0 + 6.6 (10.0) | w = 0: a 1.1; 16.7 = 10.4 + 6.3 (10.4) | a = 1.05: w 0.02 (0.00-0.02); 16.5 = 10.5 + 6.0 (10.5)
+      20-50 kAU: a 0.7 (0.6-0.9) [0.3, 1.0], w 0.00 (0.00-0.02) [0.00, 0.08]; 16.9 = 7.4 + 9.5 (7.5) AT AN EDGE OF THE GRID | w = 0: a 0.7; 16.9 = 7.4 + 9.5 (7.5) | a = 1.05: w 0.00 (0.00-0.00); 19.4 = 8.6 + 10.8 (8.7)
+  MEDIAN v~ BY FOLDED ANGLE (unequal masses): sky / reference of the fitted form; 0-15 | 15-30 | 30-45 | 45-60 | 60-75 | 75-90 degrees
+     wb5 0.2-2 kAU: 0.588 / 0.537 | 0.555 / 0.512 | 0.537 / 0.514 | 0.521 / 0.513 | 0.564 / 0.512 | 0.551 / 0.509
+     wb5   2-6 kAU: 0.534 / 0.534 | 0.521 / 0.514 | 0.534 / 0.518 | 0.538 / 0.524 | 0.539 / 0.530 | 0.552 / 0.533
+     wb5  6-20 kAU: 0.558 / 0.537 | 0.570 / 0.540 | 0.563 / 0.535 | 0.543 / 0.530 | 0.574 / 0.527 | 0.573 / 0.523
+     wb5 20-50 kAU: 0.573 / 0.564 | 0.538 / 0.571 | 0.502 / 0.571 | 0.642 / 0.588 | 0.634 / 0.586 | 0.574 / 0.599
+      p1 0.2-2 kAU: 0.566 / 0.534 | 0.537 / 0.522 | 0.526 / 0.524 | 0.538 / 0.519 | 0.493 / 0.513 | 0.546 / 0.512
+      p1   2-6 kAU: 0.562 / 0.537 | 0.526 / 0.486 | 0.496 / 0.493 | 0.553 / 0.507 | 0.566 / 0.515 | 0.548 / 0.525
+      p1  6-20 kAU: 0.473 / 0.542 | 0.480 / 0.522 | 0.566 / 0.525 | 0.539 / 0.527 | 0.530 / 0.533 | 0.505 / 0.540
+      p1 20-50 kAU: 0.550 / 0.579 | 0.685 / 0.575 | 0.729 / 0.578 | 0.594 / 0.605 | 0.559 / 0.611 | 0.691 / 0.624
+    both 0.2-2 kAU: 0.579 / 0.536 | 0.549 / 0.512 | 0.535 / 0.514 | 0.529 / 0.513 | 0.548 / 0.511 | 0.550 / 0.509
+    both   2-6 kAU: 0.540 / 0.535 | 0.523 / 0.507 | 0.528 / 0.512 | 0.545 / 0.520 | 0.540 / 0.527 | 0.549 / 0.531
+    both  6-20 kAU: 0.534 / 0.539 | 0.542 / 0.535 | 0.564 / 0.531 | 0.543 / 0.526 | 0.562 / 0.523 | 0.558 / 0.521
+    both 20-50 kAU: 0.573 / 0.567 | 0.547 / 0.572 | 0.558 / 0.572 | 0.608 / 0.591 | 0.609 / 0.590 | 0.629 / 0.602
+  NUMBER (unequal masses), all angles, reference of the fitted form in every bin; columns 2-6 kAU | 6-20 kAU | 20-50 kAU
+    WB5 clean pairs; form 1.1, 0.06 | 0.9, 0.06 | 1.1, 0.00 | 0.7, 0.00
+      number, form refitted in the resamples: 0.9540 [0.9325, 0.9840] | 0.9915 [0.9550, 1.0258] | not read: gate failed
+      its range with the form held:           [0.9323, 0.9758] | [0.9565, 1.0203] | not read: gate failed
+      one power law on the counts (as so far): 0.9627 | 0.9916 | not read: gate failed
+      J1 at the fitted form (form held):      0.9322 [0.8977, 0.9689] | 0.9670 [0.9038, 1.0086] | not read: gate failed
+      slope of the tilt left (0.2-2 kAU | 2-6 kAU | 6-20 kAU | 20-50 kAU): -0.0063 [-0.0442, +0.0298] | +0.0300 [-0.0116, +0.0812] | +0.0575 [-0.0107, +0.1403] | +0.0566 [-0.1796, +0.2358]
+    the paper's clean pairs (DR4 radial velocities); form 1.1, 0.02 | 0.9, 0.14 | 0.9, 0.06 | 0.6, 0.00
+      number, form refitted in the resamples: 1.0358 [0.9856, 1.0765] | 0.9490 [0.8737, 0.9994] | not read: gate failed
+      its range with the form held:           [0.9948, 1.0712] | [0.8840, 0.9882] | not read: gate failed
+      one power law on the counts (as so far): 1.0606 | 0.9614 | not read: gate failed
+      J1 at the fitted form (form held):      1.0112 [0.9547, 1.0831] | 0.8446 [0.7645, 0.9545] | not read: gate failed
+      slope of the tilt left (0.2-2 kAU | 2-6 kAU | 6-20 kAU | 20-50 kAU): -0.0241 [-0.0695, +0.0331] | +0.0210 [-0.0688, +0.0755] | +0.0909 [-0.0513, +0.2578] | -0.0474 [-0.4486, +0.2540]
+    both as one, matched in mass and distance; form 1.1, 0.06 | 0.9, 0.08 | 1.1, 0.02 | 0.7, 0.00
+      number, form refitted in the resamples: 0.9732 [0.9563, 1.0045] | 0.9806 [0.9516, 1.0139] | not read: gate failed
+      its range with the form held:           [0.9545, 0.9951] | [0.9570, 1.0111] | not read: gate failed
+      one power law on the counts (as so far): 0.9837 | 0.9831 | not read: gate failed
+      J1 at the fitted form (form held):      0.9538 [0.9232, 0.9850] | 0.9333 [0.8940, 0.9842] | not read: gate failed
+      slope of the tilt left, samples together, not matched (0.2-2 kAU | 2-6 kAU | 6-20 kAU | 20-50 kAU): +0.0003 [-0.0409, +0.0297] | +0.0199 [-0.0128, +0.0685] | +0.0904 [-0.0031, +0.1441] | +0.0790 [-0.1521, +0.2308]
+  (done at 99 s)
+
+F4 [REAL SKY]: THE DIRECTION OF THE ERRORS; D = EDR3 minus DR4 relative proper motion; robust widths in formal errors, along and across the line joining the stars; ratio [5th, 95th over 2000 resamples]
+   wb5,                   all pairs,  below 2 arcsec: n  3842 (114 left out): along 2.365, across 3.794, ratio 0.6232 [0.5932, 0.6513]
+   wb5,                   all pairs,   2 to 4 arcsec: n  9501 (239 left out): along 2.109, across 2.819, ratio 0.7481 [0.7254, 0.7659]
+   wb5,                   all pairs,  4 to 10 arcsec: n 11391 (196 left out): along 2.049, across 2.153, ratio 0.9516 [0.9285, 0.9734]
+   wb5,                   all pairs, 10 to 30 arcsec: n  8372 (65 left out): along 1.977, across 2.020, ratio 0.9788 [0.9481, 1.0024]
+   wb5,                   all pairs, above 30 arcsec: n  4997 (10 left out): along 1.777, across 1.765, ratio 1.0067 [0.9746, 1.0382]
+   wb5,   clean pairs (description),  below 2 arcsec: n     0 (0 left out): fewer than 20 pairs, not formed
+   wb5,   clean pairs (description),   2 to 4 arcsec: n     0 (0 left out): fewer than 20 pairs, not formed
+   wb5,   clean pairs (description),  4 to 10 arcsec: n  6636 (2 left out): along 1.426, across 1.475, ratio 0.9662 [0.9384, 0.9923]
+   wb5,   clean pairs (description), 10 to 30 arcsec: n  5408 (0 left out): along 1.411, across 1.486, ratio 0.9496 [0.9234, 0.9866]
+   wb5,   clean pairs (description), above 30 arcsec: n  3509 (0 left out): along 1.477, across 1.462, ratio 1.0101 [0.9715, 1.0497]
+    p1,                   all pairs,  below 2 arcsec: n   265 (3 left out): along 2.109, across 3.466, ratio 0.6084 [0.5174, 0.6916]
+    p1,                   all pairs,   2 to 4 arcsec: n  2348 (31 left out): along 1.945, across 2.578, ratio 0.7544 [0.7107, 0.8007]
+    p1,                   all pairs,  4 to 10 arcsec: n  4495 (68 left out): along 2.045, across 2.095, ratio 0.9761 [0.9379, 1.0111]
+    p1,                   all pairs, 10 to 30 arcsec: n  3884 (38 left out): along 2.156, across 2.128, ratio 1.0131 [0.9687, 1.0599]
+    p1,                   all pairs, above 30 arcsec: n  2922 (16 left out): along 2.014, across 2.153, ratio 0.9356 [0.8984, 0.9770]
+    p1,   clean pairs (description),  below 2 arcsec: n     0 (0 left out): fewer than 20 pairs, not formed
+    p1,   clean pairs (description),   2 to 4 arcsec: n     0 (0 left out): fewer than 20 pairs, not formed
+    p1,   clean pairs (description),  4 to 10 arcsec: n  2260 (0 left out): along 1.652, across 1.695, ratio 0.9747 [0.9268, 1.0294]
+    p1,   clean pairs (description), 10 to 30 arcsec: n  2189 (0 left out): along 1.763, across 1.730, ratio 1.0186 [0.9688, 1.0789]
+    p1,   clean pairs (description), above 30 arcsec: n  1704 (1 left out): along 1.707, across 1.848, ratio 0.9235 [0.8830, 0.9853]
+  (done at 107 s)
+
+READINGS OF F [REAL SKY], both samples together, all pairs
+  the form: least chi-square and its two terms against their 95th percentiles on the skies of gate (a)
+    0.2-2 kAU: total 38.37 (95th 31.03), counts 19.15 (95th 18.47), medians 19.23 (95th 20.11) => "the two-part form does not describe this bin": total, counts
+      2-6 kAU: total 28.75 (95th 29.73), counts 22.38 (95th 16.69), medians 6.37 (95th 17.52) => "the two-part form does not describe this bin": counts
+     6-20 kAU: total 16.83 (95th 30.21), counts 11.31 (95th 16.43), medians 5.52 (95th 16.82) => "no discrepancy is detected between the two-part form and the counts and speeds by angle in this bin"
+  the number,   2-6 kAU: 0.9865 [0.9662, 1.0135]; Newtonian skies of (a): mean 1.0010, scatter 0.0146; distance -0.99 scatters => it does not differ from 1; it rests on a form not validated in: 0.2-2 kAU, 2-6 kAU
+  the number,  6-20 kAU: 0.9947 [0.9636, 1.0233]; Newtonian skies of (a): mean 0.9960, scatter 0.0164; distance -0.08 scatters => it does not differ from 1; it rests on a form not validated in: 0.2-2 kAU
+  the number, 20-50 kAU: not read: gate failed
+  the direction of the errors, all pairs of each sample
+     wb5,  below 2 arcsec: 0.6232 [0.5932, 0.6513] => "across it"
+     wb5,   2 to 4 arcsec: 0.7481 [0.7254, 0.7659] => "across it"
+     wb5,  4 to 10 arcsec: 0.9516 [0.9285, 0.9734] => "no preferred direction is seen"
+     wb5, 10 to 30 arcsec: 0.9788 [0.9481, 1.0024] => "no preferred direction is seen"
+     wb5, above 30 arcsec: 1.0067 [0.9746, 1.0382] => "no preferred direction is seen"
+      p1,  below 2 arcsec: 0.6084 [0.5174, 0.6916] => "across it"
+      p1,   2 to 4 arcsec: 0.7544 [0.7107, 0.8007] => "across it"
+      p1,  4 to 10 arcsec: 0.9761 [0.9379, 1.0111] => "no preferred direction is seen"
+      p1, 10 to 30 arcsec: 1.0131 [0.9687, 1.0599] => "no preferred direction is seen"
+      p1, above 30 arcsec: 0.9356 [0.8984, 0.9770] => "no preferred direction is seen"
+REAL SKY: done in 107 s
+finished 2026-12-22T23:26:39Z; total run time 107.4 s
