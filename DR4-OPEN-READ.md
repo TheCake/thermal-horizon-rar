@@ -1121,3 +1121,57 @@ I4, a fifth line. The second form of the third addition (the form of WB5's table
 share of orbits at eccentricity 0.95 to 0.995) is fitted to the paper's pairs, to both samples
 as one and to each half of I4, as it was to the WB5 pairs: share and chi-square per bin beside
 those of the power law. A description; no reading rests on it.
+
+## Dated addition, 2026-12-22, 22:39 UTC: step J, pairs moving along the line joining them; plan
+
+Written and published before the look it describes, and before step I has been run on the
+sky. Descriptive; no archive query; no test.
+
+Where it comes from. The gates of step I were run on simulated skies (their record and the
+program follow in the next addition). Two of them failed: weighting the reference so that its
+angles match the sky's (I5) does not free the read from the eccentricity index, because the
+index acts on the speeds at a given angle. A table printed with that failure, for the
+reference alone (WB5 pairs, 2 to 6 kAU, simulated), shows where it acts. Median speed of the
+pairs by folded angle, for an index of 1.0, 1.6, 2.1 and 2.4:
+   below 15 degrees:      0.531, 0.534, 0.537, 0.537
+   15 to 30 degrees:      0.531, 0.529, 0.527, 0.526
+   75 to 90 degrees:      0.527, 0.464, 0.424, 0.405
+The index moves the pairs that move across the line joining the two stars and hardly those
+that move along it. No speed of the sky has been looked at by angle in this record.
+
+J1. The number of step R formed with the pairs whose folded angle lies below 30 degrees only,
+sky and reference alike, in the close bin and in each wide bin, for each sample and for both
+as one (anchor matched as in the tenth addition; the paper's pairs with the velocities of I1).
+The reference is taken at an index of 1.0, 1.6 and 2.4 in every bin, and at the fitted ones.
+Beside it, as a description, the same for 30 to 60 and 60 to 90 degrees, which lean on the
+index.
+
+J2. The tilt. With the reference at the fitted index: sky minus reference in the logarithm of
+the median speed, in each of the six cells of the angle, per bin. A reference of the right
+form gives a flat line; a factor on the speeds lifts the line whole; a wrong index tilts it.
+Printed with 5th to 95th ranges over 2,000 resamples, and the slope across the cells beside
+the slope that simulated skies give when the index is wrong by 0.5.
+
+Gates on simulated skies, before the sky. (a) Newtonian skies drawn with an index of 2.1 at 2
+to 6 kAU and the pooled fit elsewhere, J1 read from references at 1.0, 1.6 and 2.4: the mean
+lies within 0.01 of 1 in each wide bin, for each start, each sample and both as one. (b) The
+wide pairs' speeds multiplied by 1.05: the mean lies within 0.01 of 1.05. Where (a) or (b)
+fails for a bin, J1 is not read in that bin. Printed without a pass mark: (c) the shift of J1
+when the truth holds unseen companions at the matched share and the reference none; (d) its
+shift when the true noise is 1.25 times the reference's; (e) its shift when the line-of-sight
+dispersion of the truth is 70 km/s and the reference's 35, since the term of a missing radial
+velocity lies along the line joining the stars; (f) its scatter beside that of the number
+with a fitted index.
+
+Reading fixed now, for both samples as one, in the bins where the gates pass. J1 is quoted
+from the three starts with its 5th to 95th range. If the three starts agree within 0.01 on the
+sky, J1 is called the read that does not depend on the index, and from then on it is quoted
+beside the fitted-index number of the tenth addition. If J1 and that number differ by more
+than 0.02 in a bin, the bin is said to depend on the form assumed for the eccentricities, and
+J2 is the place to look for why. No verdict on a law of gravity is drawn; the values computed
+for the law in the third addition belong to another statistic and to the WB5 pairs alone.
+
+Weakness, stated now. A third of the pairs carry J1, so its range is wider. The pairs moving
+along the line are those to which the radial-velocity term and any error of position angle
+matter most; gate (e) measures the first. The property was seen in one bin of one sample's
+reference; gate (a) is what tests it in the others.
