@@ -559,3 +559,174 @@ sample, 107 of the paper's pairs); the reference's axis-turn and depth terms use
 simulated skies 0.15 pairs per sky, all at 6 to 20 kAU, keep a draw that fails the catalogue's cut.
 
 Next: one run on the sky for each set of pairs (`sky`, then `sky --loader p1`).
+
+## Dated addition, 2026-12-22, 15:55 UTC: outcome of step X (the two releases side by side)
+
+Runs, one each: `sky` on the WB5 pairs, 15:37:31 to 15:42:35 UTC (data/dr4_wx_e3_sky.txt), and
+`sky --loader p1` on the paper's pairs, 15:42:35 to 15:44:12 UTC (data/dr4_wx_e3_sky_p1.txt), with
+the program of the fifth addition. No archive query was made for step X. The DR4 data of the
+paper's pairs come from the queries of 2026-12-08 and 2026-12-11 (job ids and creation times in
+data/dr4_t3_jobs.json), those of the WB5 pairs from the queries listed in data/dr4_wb5_read.txt.
+Intervals in brackets are the 5th and
+95th percentile over resamples of the pairs unless a 68 per cent interval is named.
+
+A. The two releases without a model (X1). The paper's statistic is the median scaled velocity at 6
+to 30 kAU over that at 0.2 to 2 kAU.
+
+    pairs                        DR4 motions            EDR3 motions           EDR3 over DR4, paired
+    WB5 main sample (15,555)     1.019 (1.004-1.037)    1.097 (1.074-1.118)    1.077 (1.060-1.090)
+    paper, quartiles 1 to 3      1.060 (1.039-1.078)    1.064 (1.042-1.091)    1.004 (0.994-1.018)
+    paper, all 14,070            1.047 (1.019-1.067)    1.060 (1.037-1.081)    1.013 (1.002-1.029)
+
+(68 per cent intervals.) The medians of the WB5 main sample in the four separation bins are 0.548,
+0.533, 0.563, 0.562 with DR4 motions and 0.548, 0.540, 0.599, 0.647 with EDR3 motions. The WB5 pairs
+pass the paper's other cuts but fail its precision cut of 0.03 km/s on EDR3 errors, or lie beyond
+its distance limit, between 200 and 250 pc; on them the EDR3 velocities raise the ratio by 8 per
+cent. On the paper's pairs, which passed that cut, they raise it by 0.4 per cent (quartiles 1 to
+3) to 1.3 per cent (all pairs; 1.6 per cent in the clean sample). EDR3 noise accounts for about 0.01
+of the paper's ratio at most.
+
+B. The EDR3 noise model, tested pair by pair. Median over pairs of ln(v~ EDR3 / v~ DR4), WB5 main
+sample, beside what the Newtonian reference expects for it:
+
+    bin          sky                        expected, measured factor    expected, formal errors
+    0.2-2 kAU    +0.004 [+0.002, +0.007]    +0.008                       +0.004
+    2-6 kAU      +0.018 [+0.014, +0.021]    +0.020                       +0.009
+    6-20 kAU     +0.040 [+0.031, +0.050]    +0.054                       +0.025
+    20-50 kAU    +0.116 [+0.088, +0.145]    +0.103                       +0.049
+
+In the close bin the formal EDR3 errors match the sky and the factor of step N-a (1.42 to 1.50)
+expects twice the shift seen. In every wide bin the formal errors expect about half of the shift
+that the sky shows; the measured factor lies inside the sky's interval at 2 to 6 and at 20 to 50
+kAU and expects 0.013 more than the sky shows at 6 to 20 kAU, outside the interval. On the
+paper's pairs (quartiles 1 to 3) the sky shows +0.000, +0.001, +0.013 [+0.007, +0.022] and +0.015
+where the measured factor expects +0.001, +0.003, +0.007 and +0.014: at 6 to 20 kAU the sky is
+above (by 0.011 for all 14,070 pairs), the direction of the larger factor measured on these pairs on
+2026-12-16. So one factor does not describe the EDR3 errors: the close pairs ask for little more
+than the formal errors, the wide pairs for a factor near the measured one. The measured factor is
+the better description where it matters for this read, in the wide bins.
+
+C. The read of step R on EDR3 motions, WB5 main sample (X2). Number without companions.
+
+    bin                   DR4 (third addition)    EDR3, measured factor    EDR3, formal errors
+    2-6 kAU               0.966 [0.947, 0.991]    0.955 [0.933, 0.977]     0.963 [0.940, 0.986]
+    6-20 kAU              0.991 [0.956, 1.015]    0.993 [0.961, 1.024]     1.021 [0.988, 1.053]
+    20-50 kAU (printed)   0.904 [0.879, 0.975]    0.931 [0.876, 0.994]     0.981 [0.923, 1.047]
+    below 1e-10 m/s^2     0.976 [0.945, 1.027]    0.995 [0.952, 1.041]     1.038 [0.992, 1.086]
+    log g_N -10.5..-10    1.024 [0.983, 1.074]    1.036 [0.978, 1.081]     1.071 [1.011, 1.118]
+
+The eccentricity index from the EDR3 angles is 1.6, 1.4, 1.2, 0.8 (DR4: 1.6, 1.5, 1.3, 0.9); with
+the index held at the DR4 values the EDR3 numbers are 0.961, 0.999, 0.936 and 1.001 below 1e-10.
+With the EDR3 factor times 0.8 they are 0.960, 1.012, 0.966 and 1.025 [0.980, 1.072]; times 1.25,
+0.947, 0.967, 0.885 and 0.954 [0.912, 0.998]. When its noise factor moves by a quarter the EDR3
+read moves by less than 0.01 at 2 to 6 kAU, by 0.02 to 0.03 at 6 to 20 kAU and by 0.03 to 0.04
+below 1e-10 m/s^2; the DR4 read moves by at most 0.009 under the same change of its factor (third
+addition), which is why DR4 and not EDR3 is the instrument here. The index fit of the close bin is
+poor (chi-square 24 on 6 cells), as it was on DR4 angles.
+
+The readings fixed in the fourth addition. 1, "the errors of EDR3 made an excess": NOT MET as
+written (formal minus measured at 6 to 20 kAU is +0.028 against the 0.03 asked; the measured number
+lies inside the DR4 interval). As the fifth addition said before the run, that difference is a
+property of the two references. 2, "the releases agree": MET (0.955, 0.993 and 0.931 lie inside the
+DR4 intervals). 3, "EDR3 reads faster than its measured noise allows": NOT MET. On the paper's
+clean sample, against its own DR4 intervals: 1 NOT MET (difference +0.004); 2 NOT MET, because at
+20 to 50 kAU the EDR3 number, 0.927, lies below the DR4 interval [0.937, 1.123] (a bin that is not
+read in EDR3; the two other bins lie inside); 3 NOT MET.
+
+What the table shows beyond the readings: read with the errors that the catalogue states, EDR3
+motions put the pairs below 1e-10 m/s^2 at 1.04 [0.99, 1.09] and those at log g_N -10.5 to -10 at
+1.07 [1.01, 1.12]. With the measured factor the same motions give 1.00 and 1.04, and DR4 motions
+0.98 and 1.02. Newtonian simulated skies with EDR3 noise at the measured factor, read with formal
+errors, give 1.036 below 1e-10 m/s^2 (gates of the fifth addition). So on these pairs an apparent
+excess of about 4 per cent at low acceleration is what EDR3 errors too small by 1.4 produce in the
+number without companions. With the companion share matched to the fast tail the formal-error
+numbers are 1.01 [0.97, 1.06] and 1.05 [0.99, 1.10].
+
+D. The paper's own pairs (XP).
+
+D1. The eccentricity index from their own DR4 angles: 1.6 (1.6-1.6), 2.0 (1.9-2.2), 1.2 (1.1-1.4),
+0.7 (0.4-1.1) for quartiles 1 to 3; 1.4, 1.8, 1.2, 0.7 for all pairs; 1.5, 2.1, 1.3, 0.6 for the
+clean sample (6,154 pairs). It falls from the close bin to the bins beyond 6 kAU, as on the WB5
+pairs, and is highest at 2 to 6 kAU, where the WB5 pairs give 1.5.
+
+D2. The ratio of medians that a Newtonian sky gives for these pairs (X3, with that index):
+
+    pairs               thermal,    index per   + noise and cut
+                        no noise    bin         DR4     EDR3    EDR3 formal   EDR3 x 1.25
+    quartiles 1 to 3    1.025       1.061       1.061   1.069   1.065         1.074
+    all 14,070          1.026       1.048       1.047   1.056   1.051         1.060
+
+Reading 4, on the pairs concerned: 1.069 and 1.056 are both at or above 1.04. The paper's gap is
+"a matter of the reference".
+
+D3. The sky's ratio over the reference's ratio, release by release (the reference held fixed in the
+resampling; its own uncertainty is not included):
+
+    pairs               DR4: sky / reference                  EDR3: sky / reference
+    quartiles 1 to 3    1.060 / 1.061 = 0.999 [0.969, 1.037]  1.064 / 1.086 = 0.980 [0.952, 1.023]
+    all 14,070          1.047 / 1.047 = 0.999 [0.962, 1.042]  1.060 / 1.070 = 0.991 [0.953, 1.023]
+    clean sample        1.032 / 1.045 = 0.987 [0.954, 1.031]  1.048 / 1.078 = 0.973 [0.938, 1.014]
+
+(The EDR3 reference here uses the index fitted on the EDR3 angles, 1.6, 2.0, 1.0, 0.5, hence 1.086
+and not the 1.069 of D2.) With a companion share matched to the fast tail the references are 1.091
+and 1.063 in DR4 and the ratios 0.972 [0.942, 1.009] and 0.985 [0.947, 1.027]. With the EDR3 factor
+times 1.25 the EDR3 ratios are 0.976 and 0.986.
+
+So the ratio of 1.060 that the paper reports as a residual is the ratio that a Newtonian reference
+built pair by pair gives for these pairs. Of the 0.04 to 0.05 between the paper's model (1.010 to
+1.020) and the sky, about 0.025 are the two geometric terms that the data hold and the paper's model
+did not, and 0.02 to 0.04 are the fall of the eccentricity index with separation, which the paper's
+model did not have either; DR4 noise adds nothing and EDR3 noise 0.008. Three conditions. The index
+per bin is taken from the angles of the same pairs, read as Newtonian orbits; with thermal
+eccentricities in every bin the reference gives 1.03 and an excess of about 0.03 would remain. The
+paper's own injection of the two geometric terms gave 0.014 where this reference gives 0.025; the
+two are not reconciled. And the reference without companions is not an estimate: with the matched
+share the sky lies 0.02 to 0.03 below it.
+
+D4. The paper's pairs bin by bin with DR4 motions, number without companions. The clean sample is
+defined as the WB5 main sample is (two cleanest quartiles, more than 4 arcsec, no companion flag).
+
+    bin          paper, clean sample     paper, quartiles 1 to 3   WB5 main sample
+    2-6 kAU      1.061 [1.026, 1.102]    1.062 [1.026, 1.090]      0.966 [0.947, 0.991]
+    6-20 kAU     0.984 [0.929, 1.022]    0.985 [0.953, 1.020]      0.991 [0.956, 1.015]
+    20-50 kAU    1.018 [0.937, 1.123]    1.028 [0.970, 1.113]      0.904 [0.879, 0.975]
+
+For all 14,070 pairs the numbers are 1.069 [1.039, 1.096], 0.984 [0.951, 1.021], 0.995 [0.936,
+1.067]. With EDR3 motions quartiles 1 to 3 give 1.052 [1.018, 1.082] and 0.973 [0.945, 1.015].
+Stated and not interpreted: at 2 to 6 kAU the paper's pairs read 1.05 to 1.07, the lower end above 1
+in all three samples and in both releases, while the WB5 pairs read 0.97 with the upper end below
+1. With the companion share matched to the fast tail the paper's pairs read 1.03 to 1.05 there,
+with lower ends of 0.995 to 1.013 in DR4 and 0.982 to 1.006 in EDR3. The two sets come from one
+catalogue and differ in the precision of their EDR3 motions and in distance; the law's values for
+the paper's pairs were not computed. Their difference of 0.09 to 0.10 in this bin is larger than
+either set's 5-to-95 interval is wide (0.04 to 0.08) and is not understood. Part of it is the
+index: the paper's pairs ask for 2.0 in this bin, and with the WB5 value of 1.5 their reference
+ratio would be 1.007 (data/dr4_wx_e3_mock_p1.txt) against a sky ratio of 1.035, a number near 1.03.
+At 6 to 20 kAU the two sets agree: 0.98 to 0.99, upper ends 1.015 to 1.022. At 20 to 50 kAU they
+differ again (1.02 to 1.03 against 0.90), with intervals that overlap.
+
+E. What stands, and what this changes in the third addition.
+
+1. EDR3 errors of relative proper motions are too small by about 1.4, now also seen pair by pair
+   in the velocities of the wide bins (B; the close pairs ask for less). On pairs whose EDR3
+   errors are large against the orbital speed, reading EDR3 with its formal errors produces an
+   apparent excess of about 4 per cent below 1e-10 m/s^2 in the number without companions (C). It
+   is absent with the measured errors and absent in DR4.
+2. The residual of the paper's Section 6.4 is a matter of the reference (D2, D3): against the
+   reference of step R the paper's ratio is 1.00 [0.97, 1.04] in DR4, under the three conditions
+   of D3. EDR3 noise is at most 0.01 of it (A).
+3. A caution on the third addition. Its intervals are resampling intervals of one set of pairs.
+   Two disjoint sets from the same catalogue differ by 0.09 to 0.10 at 2 to 6 kAU (D4), so a
+   difference between samples of that size exists that those intervals do not hold. The sentence
+   "the law lies above the upper 95 per cent end in every bin" is true of the WB5 pairs. It is not
+   true of the paper's pairs at 2 to 6 kAU, which read 1.06 where the law gives 1.05 for the WB5
+   pairs, nor at 20 to 50 kAU, where their intervals reach 1.11 to 1.12 and the law gives 1.08 (the
+   law's values for the paper's pairs were not computed). At 6 to 20 kAU, where the law gives its
+   largest value (1.10), both sets read 0.98 to 0.99 with upper ends at 1.02.
+4. Not explained: why the paper's pairs read high and ask for a high index at 2 to 6 kAU; the size
+   of the geometric terms (0.014 against 0.025); and, as before, the absolute offset of the
+   reference (the close bin lies above the reference by 0.036 and 0.046 in ln v~ for the paper's
+   clean sample and quartiles 1 to 3, by 0.080 for all its pairs and by 0.071 for the WB5 main
+   sample, all in the EDR3 read).
+
+None of this is a test; no probability moves.
