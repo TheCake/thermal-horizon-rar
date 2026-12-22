@@ -1426,3 +1426,54 @@ Ranges are 5th to 95th over 2,000 resamples. Descriptive; no test; no probabilit
    (e) Not done: a reference that gives pairs of nearly equal masses their own index; the
        read on unequal pairs alone. Step J (thirteenth addition), which is built to avoid
        the index, comes next.
+
+## Dated addition, 2026-12-22, 22:51 UTC: step K, the reads without pairs of nearly equal masses; plan
+
+Written and published before the look it describes. Descriptive; no archive query; no test.
+Step J has been run (22:47 UTC) and its outcome follows in an addition of its own; this plan is
+written with its record in hand, and says so where it leans on it.
+
+Why. Step I found that pairs of nearly equal masses (mass ratio 0.9 or more) ask for a much
+higher eccentricity index than other pairs, out to 6 kAU, in both samples. The record of step J
+shows that the speeds, taken by angle, do not agree with the power law that the count of angles
+asks for, in every bin out to 20 kAU (slope of sky minus reference across the angle: +0.14,
++0.20, +0.13 per 90 degrees for both samples together, where a right index gives +0.02), and
+that the number on pairs moving along the line (J1) is 0.959 and 0.970. Two candidates were
+named for the slope: a minority of very eccentric orbits over a less eccentric majority, and
+unseen companions. The split by mass ratio was fixed in the plan of step I before its look.
+
+K1. The number of step R (all angles, index fitted on the part's own angles) and J1 (folded
+    angle below 30 degrees, reference at 1.6 in every bin) for the pairs of mass ratio below
+    0.9, close and wide alike: each sample and both as one (anchor matched). Beside them, as a
+    description, the same for the pairs of mass ratio 0.9 or more.
+K2. The tilt of step J (sky minus reference in the logarithm of the median speed, by angle,
+    reference at the part's own fitted index; slope per 90 degrees) for the pairs of unequal
+    masses and for those of nearly equal masses, per bin, each sample and both together.
+K3. On simulated skies only: the slope of the tilt and the shift of J1 when the truth holds
+    unseen companions at the matched share, at twice and at four times that share, and the
+    reference none.
+
+Gates. Inside the run on the sky, before any new number: with all pairs kept the program
+returns 0.9881, 0.9892, 0.9340 (tenth addition) and J1 = 0.9589, 0.9698 (record of step J); the
+run stops if not. On simulated skies with the properties of the pairs of unequal masses: (a)
+Newtonian skies, J1 within 0.01 of 1 in the mean; (b) speeds of the wide pairs times 1.05, J1
+within 0.01 of 1.05; where either fails in a bin, J1 of that part is not read in that bin.
+Printed without a pass mark: the scatter per sky of the number, of J1 and of the slope, for
+each part.
+
+Readings fixed now, for both samples together.
+- The tilt, in the three closer bins. If the slope of the pairs of unequal masses lies within
+  twice its scatter of the value that a right index gives on simulated skies, in each of the
+  three bins: "the tilt belongs to the pairs of nearly equal masses". If it lies beyond in each
+  of the three: "the form is wrong for the pairs of unequal masses too". Otherwise the bins
+  are listed and nothing is concluded.
+- J1 of the pairs of unequal masses, at 2 to 6 and 6 to 20 kAU: quoted with its range; within
+  twice its scatter of its Newtonian mean it is said not to differ from 1, otherwise it is
+  said to differ, with the sign.
+- K3: if companions at up to four times the matched share give a slope of at least half the
+  sky's (0.07, 0.10, 0.06 in the three closer bins), "unseen companions can make the tilt",
+  with the share needed; otherwise "companions at up to four times the matched share do
+  not".
+No verdict on a law of gravity is drawn. Weakness, stated now: the masses come from the G
+magnitudes, so "nearly equal masses" means nearly equal brightness; a pair of unequal masses
+with an unseen companion in the fainter star can pass for an equal one and the reverse.
