@@ -1788,3 +1788,43 @@ Readings fixed now, for both samples together.
 Weakness, stated now. The window of the share (0.95 to 0.995) is taken from WB5's tables and
 is not fitted. Errors of the proper motions that point along the line joining two stars would
 pass for a share. Two more parameters per bin widen every range.
+
+## Dated addition, 2026-12-22, 23:11 UTC: step F, the plan amended before any look; a part F4 added
+
+Nothing of step F has been run on the sky. Four changes to the plan of the twenty-first
+addition, and one part added.
+
+1. The reading on the form. As written it looked at the speeds' term of the chi-square alone,
+   which can pass beside counts that fit badly. It is replaced: in each of the three closer
+   bins the minimised total chi-square and each of its two terms are set against their 95th
+   percentiles on the simulated skies of gate (a), fitted in the same way. All three below:
+   "no discrepancy is detected between the two-part form and the counts and speeds by angle in
+   this bin". Otherwise: "the two-part form does not describe this bin", with the term that
+   fails, and the number of that bin rests on a form that is not validated. Passing is not
+   proof of the form.
+2. One more gate, (a2): skies whose two-part truth differs from bin to bin and lies off the
+   grid (a = 1.25, 0.85, 1.15, 0.95 and w = 0.13, 0.05, 0.09, 0.03 from the close bin outward).
+   The number must lie within 0.01 of 1 in the mean, as in (a); a bin that fails is not read.
+   Printed with every gate: the number of skies, the standard error of each mean, the share of
+   fits that end at an edge of the grid, and the correlation of the fitted a and w.
+3. Corrections of the plan's text. The grid of a (steps of 0.1) does not contain 1.05; the
+   second form is evaluated at a = 1.05 beside the grid. Against the power law the two-part
+   form has one more parameter per bin, not two. The factor of 1.05 in the gates multiplies
+   the orbital speeds before noise, geometric terms and the catalogue's cut are applied, as in
+   every gate of this record.
+4. The statement of step K that the sky's median speed is the same at every angle was an
+   approximate reconstruction; F1 prints the medians themselves.
+
+F4, the direction of the errors. The alternative to a share of very eccentric orbits is an
+error of the proper motions that points along the line joining the two stars. The difference
+between the two releases, D = relative proper motion in EDR3 minus that in DR4 (step N-a),
+holds errors and almost no orbital motion. For each sample and all its pairs, by angular
+separation (below 2, 2 to 4, 4 to 10, 10 to 30, above 30 arcseconds): the robust width (half
+the 16th to 84th percentile range) of the component of D along the line joining the stars and
+of the component across it, each divided by its formal error (from the difference of the two
+covariances), and their ratio, with a 5th to 95th range over 2,000 resamples. Gate on simulated
+releases, whose errors have no preferred direction beyond their covariances: the ratio is 1
+within 0.02 in the mean in every slice; a slice that fails is not read. Reading fixed now: a
+ratio whose range lies wholly above 1.05 in a slice: "the errors point along the line in this
+slice"; wholly below 0.95: "across it"; otherwise "no preferred direction is seen". Errors
+common to both releases do not show in D; this check cannot exclude them.
