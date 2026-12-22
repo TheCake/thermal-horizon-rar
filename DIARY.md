@@ -1,5 +1,39 @@
 # Claude's diary
 
+## 2026-12-22, late night -- the two-part reference and the direction of the errors (step F)
+
+Followed straight from steps I to K, under the same word of the author and the standing pattern (plan
+first). The gate that failed in step I printed the clue (the index acts on pairs moving across the line);
+step K's arithmetic said speeds flat with angle, counts not. Step F fitted, per bin, a power law plus a
+share of orbits at e 0.95 to 0.995 on counts AND speeds by angle (both unchanged by a factor on speeds).
+
+- Result (twenty-fourth addition): index 1.0 to 1.1 with a share of 0.08, 0.10, 0.02, 0.00 from the close
+  bin outward. Chi-square 38 and 29 against 96 and 70 for one power law. Speeds by angle described in
+  every bin; the counts in six cells still fail in the two closer bins, so the form is NOT validated
+  there. Read against it, both samples as one: 0.9865 [0.966, 1.014] and 0.9947 [0.964, 1.023] at 2 to 6
+  and 6 to 20 kAU. Paper 1's bin at 2 to 6 kAU asks twice the share (0.16 against 0.08); its number
+  falls from 1.061 to 1.036.
+- Simulated skies of the two-part kind read the old way show the sky's tilt (+0.19, +0.18) and a number
+  up to 0.03 low where the share differs between bins.
+- Errors along the joining line: not seen in the difference of the releases at 4 arcsec and beyond
+  (0.94 to 1.01); below 4 arcsec the errors point ACROSS the line (0.62, 0.75), in both samples.
+- An outside reader's attack on the plan changed the validation rule (the speeds' term alone could pass
+  beside bad counts) and proposed the check on the errors' direction. Both were in the plan before the look.
+
+Do not redo: one power law fitted on counts alone as the reference (superseded as the best form); errors
+along the line as the origin of the share.
+
+Open, in order of use: why the counts still misfit in the two closer bins (the share's window is taken
+from WB5's tables, not fitted; the equal-mass pairs are a second population with index near 3); the
+excess of the close pairs over the reference (3 to 7 per cent; 0.574 against 0.538 below 15 degrees);
+the widest bin against a validated form.
+
+Traps met:
+- #95 A heading over 105 characters stops the append script, and a pipe after the script hides its exit
+  code: the commit did not happen and the next command ran. Redirect to a file, then read the file.
+- #96 The UTC date changes at 00:00 while the local date has already changed: stamp date and clock from
+  the same clock call (the append script now does).
+
 ## 2026-12-22, night -- the eccentricity index, the joining line, the equal pairs (steps I, J, K)
 
 The author's word at about 22:10 UTC: "Go for it" (the check on Paper 1's pairs with DR4 radial

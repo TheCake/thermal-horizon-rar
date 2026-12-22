@@ -9,7 +9,7 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-22 23:08 UTC = 00:08 CET; state: private/t3_prep/STATE.md)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-22 23:31 UTC = 00:31 CET; state: private/t3_prep/STATE.md)
 
 - Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8),
   §9B (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions (a3d2a43, 1a235e7).
@@ -19,22 +19,21 @@ are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
   24d6ba7, 12-21 22:57 UTC): LIMIT, CELL -3 (a cell of the 12-02 table, carried over by §9C),
   ANOMALY-REAL 35 -> 32, mechanism 8. The wide pairs are READ. FROZEN: every calcs/dr4_wb1_* to
   dr4_wb5_* file, their records and hash-listed files; nothing of them is rerun.**
-- **OPEN READ (DR4-OPEN-READ.md, twenty dated additions; DESCRIPTIVE, no letter, no cell, 32 and 8
-  unchanged). Clean wide pairs of two disjoint samples as one against a pair-by-pair Newtonian
-  reference, relative to close pairs (step M df61e10): 0.99 [0.97, 1.02], 0.99 [0.96, 1.02], 0.94
-  [0.89, 1.00] with indices refitted (step I b421056); on pairs moving within 30 deg of the joining
-  line, index-free on mocks (step J 3191cd7): 0.96, 0.97; without pairs of mass ratio >= 0.9 (step
-  K e766593): 0.98, 0.98, 0.98 (half of the widest bin's rise is refitted indices). DR4 RVs: no change.
-  THE REFERENCE'S FORM IS WRONG: speeds by v-r angle are flat (as index 1.0) while angle counts ask
-  1.6; slope +0.14, +0.20, +0.13 per 90 deg; not companions (to 4x matched share), not only the
-  equal-mass pairs. The read leans on a wide bin's index RELATIVE to the close bin's (0.07/unit).
-  Never run `sky` of calcs/dr4_wx_read.py, _e3, _match, _idx, _rad or _uneq again. NEXT (proposed,
-  not run): a reference of the second form (index 1.05 + a share at e 0.95-0.995) fitted on counts
-  AND speeds by angle, the read against it; and whether close pairs' errors point along the line.**
-- **PAPERS: notices of 2026-12-22 in Papers 1 (904 words, df61e10), 2, 3, F and the README, NOT
-  updated for steps I to K (the author's call); 18 ledger rows of the DR4 reads; all eleven suites
-  passed at 239b1ab (0818 span fixed; tex regenerated from draft 0.22, it carries no notice). Paper
-  1 stays 0.22, count 27, limit withdrawn; revised draft the author's.**
+- **OPEN READ (DR4-OPEN-READ.md, twenty-four dated additions; DESCRIPTIVE, no letter, no cell, 32
+  and 8 unchanged). Clean wide pairs of two disjoint samples as one against a pair-by-pair Newtonian
+  reference, relative to close pairs, at 2-6 / 6-20 kAU: 0.99 [0.97, 1.02] / 0.99 [0.96, 1.02] (one
+  power law, indices refitted; step I b421056); 0.98 / 0.98 without mass ratio >= 0.9 (step K
+  e766593); 0.9865 [0.966, 1.014] / 0.9947 [0.964, 1.023] against a TWO-PART reference (index 1.0-1.1
+  + a share 0.08-0.10 of orbits at e 0.95-0.995 inside 6 kAU; step F f1489b7): the best reference
+  so far; speeds by angle fit, angle counts do NOT in the two closer bins (WB5 alone passes, Paper
+  1's pairs fail). 20-50 kAU: 0.94 [0.89, 1.00], not read against the two-part form (gate). Paper
+  1's 2-6 kAU bin asks twice the share (0.16 vs 0.08): 1.061 -> 1.036. Not companions, not DR4 RVs,
+  not errors along the joining line. Never run `sky` of calcs/dr4_wx_read.py, _e3, _match, _idx,
+  _rad, _uneq or _form again. NEXT (proposed): why Paper 1's angle counts misfit (the share's
+  window; equal pairs apart); the close pairs' excess; the author's call on the notices.**
+- **PAPERS: notices of 2026-12-22 in Papers 1 (904 words, df61e10), 2, 3, F and the README quote
+  step M's numbers and are NOT updated for steps I to F (the author's call); 19 ledger rows of the
+  DR4 reads; eleven suites passed at 239b1ab. Paper 1 stays 0.22, count 27, limit withdrawn.**
 - **IDEA-INDEX.md**: grep before any new test; one row per verdict (calcs/index_add.py). **OBJECT
   TABLE: 2 of 6 locked tests spent; never rerun object_locked.py except with `check`.**
 
