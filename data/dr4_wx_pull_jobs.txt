@@ -1,0 +1,52 @@
+# DR4 wide pairs, quality pull WX (calcs/dr4_wx_pull.py)
+endpoint: https://gea.esac.esa.int/tap-server/tap (anonymous asynchronous jobs, FORMAT votable_plain, upload table t3cp)
+statement:
+  SELECT u.star, a.source_id, a.parallax, a.parallax_error, a.astrometric_excess_noise, a.ipd_frac_multi_peak, a.ipd_gof_harmonic_amplitude, a.ipd_frac_odd_win, a.blended_transits, a.matched_transits, a.tentative_parallax_bias
+  FROM TAP_UPLOAD.t3cp AS u
+  JOIN gaiadr4.all_source_astrometry AS a ON a.source_id = u.source_id
+  WHERE a.astro_pipeline = 3
+star list: data/dr4_wb1_pull_A_20261219T112642Z/kept_pairs.csv; 77454 stars; 26 parts of at most 3000 rows; upload.csv SHA-256 f8a921972a27f0f9b92c9d320cb0a521d9a5fd255cfaf45b32b30e1be89b1018
+records: data/dr4_wx_pull_20261222T080749Z/
+UTC start (clock): 2026-12-22 08:07:49
+UTC end (clock): 2026-12-22 08:21:14
+jobs (id, creation time as the archive returned it, rows):
+  part 000  c7e3dd76-fdde-11f1-85cb-bc97e148b76b-O  2026-12-22T08:07:50.336Z  COMPLETED  rows 3000
+  part 001  d3ec9e25-fdde-11f1-85cb-bc97e148b76b-O  2026-12-22T08:08:10.526Z  COMPLETED  rows 3000
+  part 002  e2f1fd4a-fdde-11f1-85cb-bc97e148b76b-O  2026-12-22T08:08:35.727Z  COMPLETED  rows 3000
+  part 003  f31e50a1-fdde-11f1-85cb-bc97e148b76b-O  2026-12-22T08:09:02.861Z  COMPLETED  rows 3000
+  part 004  00dbc633-fddf-11f1-85cb-bc97e148b76b-O  2026-12-22T08:09:25.913Z  COMPLETED  rows 3000
+  part 005  14a1943d-fddf-11f1-85cb-bc97e148b76b-O  2026-12-22T08:09:59.086Z  COMPLETED  rows 3000
+  part 006  2f7f070d-fddf-11f1-85cb-bc97e148b76b-O  2026-12-22T08:10:44.158Z  COMPLETED  rows 3000
+  part 007  394578ec-fddf-11f1-85cb-bc97e148b76b-O  2026-12-22T08:11:00.558Z  COMPLETED  rows 3000
+  part 008  531b3fa8-fddf-11f1-85cb-bc97e148b76b-O  2026-12-22T08:11:43.902Z  COMPLETED  rows 3000
+  part 009  5eec75e6-fddf-11f1-85cb-bc97e148b76b-O  2026-12-22T08:12:03.728Z  COMPLETED  rows 3000
+  part 010  7366c6a4-fddf-11f1-85cb-bc97e148b76b-O  2026-12-22T08:12:38.084Z  COMPLETED  rows 3000
+  part 011  82dcc21d-fddf-11f1-85cb-bc97e148b76b-O  2026-12-22T08:13:04.023Z  COMPLETED  rows 3000
+  part 012  8dd9df14-fddf-11f1-85cb-bc97e148b76b-O  2026-12-22T08:13:22.459Z  COMPLETED  rows 3000
+  part 013  a6b651dc-fddf-11f1-85cb-bc97e148b76b-O  2026-12-22T08:14:04.169Z  COMPLETED  rows 3000
+  part 014  b595643e-fddf-11f1-85cb-bc97e148b76b-O  2026-12-22T08:14:29.119Z  COMPLETED  rows 3000
+  part 015  c015fe6d-fddf-11f1-85cb-bc97e148b76b-O  2026-12-22T08:14:46.739Z  COMPLETED  rows 3000
+  part 016  d5738397-fddf-11f1-85cb-bc97e148b76b-O  2026-12-22T08:15:22.584Z  COMPLETED  rows 3000
+  part 017  f12a1967-fddf-11f1-85cb-bc97e148b76b-O  2026-12-22T08:16:09.079Z  COMPLETED  rows 3000
+  part 018  03e7ed23-fde0-11f1-85cb-bc97e148b76b-O  2026-12-22T08:16:40.522Z  COMPLETED  rows 3000
+  part 019  10413f1d-fde0-11f1-85cb-bc97e148b76b-O  2026-12-22T08:17:01.240Z  COMPLETED  rows 3000
+  part 020  1f6438d2-fde0-11f1-85cb-bc97e148b76b-O  2026-12-22T08:17:26.635Z  COMPLETED  rows 3000
+  part 021  2eee0a6a-fde0-11f1-85cb-bc97e148b76b-O  2026-12-22T08:17:52.704Z  COMPLETED  rows 3000
+  part 022  4731bfb6-fde0-11f1-85cb-bc97e148b76b-O  2026-12-22T08:18:33.414Z  COMPLETED  rows 3000
+  part 023  5e2c0588-fde0-11f1-85cb-bc97e148b76b-O  2026-12-22T08:19:11.964Z  COMPLETED  rows 3000
+  part 024  76672ef7-fde0-11f1-85cb-bc97e148b76b-O  2026-12-22T08:19:52.617Z  COMPLETED  rows 3000
+  part 025  9de361d2-fde0-11f1-85cb-bc97e148b76b-O  2026-12-22T08:20:58.862Z  COMPLETED  rows 2454
+totals: 26 jobs; 77454 rows returned; 0 stars missing
+SHA-256 pull.csv: 38fe69f0e4f00c5d2d53cf0f98b649537844f0f2ca265385d3ad60b28cf62202
+SHA-256 calcs/dr4_wx_pull.py: de10f87db767e300b2703c59d79d48be2135d22770f5ba9ff0f34d089ba3d56a
+checks:
+  PASS  every part asked and read (26 of 26)
+  PASS  every returned star uploaded and returned once (77454 rows, 77454 distinct)
+  PASS  returned source_id equals the uploaded one (0 differ)
+  PASS  parallax equals the earlier pulls to 1e-09 for every returned star (0 differ, 0 null, 0 not in the earlier pulls; largest difference 0 mas)
+  PASS  no forbidden column in any downloaded file header
+  PASS  the statement the archive echoes (INFO QUERY) is ours
+  PASS  every job on record with its id and creation time (26 jobs)
+  INFO  missing stars (no pipeline-3 row returned): 0 of 77454 (listed in missing.csv)
+  INFO  earlier pull dr4_wb1_pull_B1_20261220T040924Z: uploaded 54758, returned 54758 rows, lost 0; gaps.csv absent; nulls.txt parallax: masked 0, 1e20 0
+  INFO  earlier pull dr4_wb5_pull_B2_20261221T224729Z: uploaded 22696, returned 22696 rows, lost 0; gaps.csv 0 rows; nulls.txt parallax: masked 0, 1e20 0

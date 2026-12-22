@@ -1,0 +1,52 @@
+dr4_wx_noise.py mode selftest (synthetic data only; no input file is read)
+start UTC (clock): 2026-12-22T08:08:19Z
+sha256 program calcs/dr4_wx_noise.py 8ac6112d5c7352875097142050ab2a19447ca695861e97c085b6f7a392acb83a
+sha256 program calcs/dr4_wx_common.py cd8e7b1ca4d59fda60f8f56a9547e6127262dde601b78ec3eeda1dd0d4b35158
+
+1. na with nested releases: DR4 error ~ N(0, kD^2 C_D), EDR3 = DR4 + N(0, kE^2 C_E - kD^2 C_D); 20000 pairs, C_E/C_D median trace ratio f = 7.27
+   whitening by W = C_E - C_D. For C_E = f C_D the expected width is sqrt((kE^2 f - kD^2)/(f - 1)).
+   kE   kD  drawable    z1     z2     par    perp   expected(f median)
+   1.0  1.0   20000  1.015  0.990  1.002  0.997   1.000
+PASS kE = kD = 1.0: all four widths within 3% of 1.0
+   1.0  1.5   20000  0.896  0.889  0.894  0.892   0.895
+   1.0  3.0    1978  0.288  0.291  0.290  0.297   n/a
+   1.5  1.0   20000  1.560  1.544  1.559  1.542   1.565
+   1.5  1.5   20000  1.503  1.512  1.492  1.512   1.500
+PASS kE = kD = 1.5: all four widths within 3% of 1.5
+   1.5  3.0   20000  1.051  1.043  1.047  1.045   1.083
+   3.0  1.0   20000  3.198  3.220  3.155  3.225   3.206
+   3.0  1.5   20000  3.163  3.166  3.124  3.224   3.174
+   3.0  3.0   20000  3.016  3.009  2.994  3.028   3.000
+PASS kE = kD = 3.0: all four widths within 3% of 3.0
+   reading: equal inflation of both releases returns k; an inflation of EDR3 alone returns MORE than kE (the DR4 part is subtracted as if correct); of DR4 alone, LESS than 1 or no drawable pair.
+
+2. contamination: k = 1, a share eps of 200000 pairs drawn with 5 times the formal errors (5-sigma outliers, Gaussian)
+   eps 0.05: widths 1.054 1.047 1.047 1.051; analytic MAD width 1.048; share >3 0.031 0.030 0.030 0.030
+PASS eps 0.05: widths within 0.02 of the analytic mixture value 1.048
+   eps 0.10: widths 1.106 1.100 1.102 1.100; analytic MAD width 1.101; share >3 0.058 0.057 0.057 0.057
+PASS eps 0.10: widths within 0.02 of the analytic mixture value 1.101
+FAIL eps 0.10 (contract): widths within 0.05 of 1 [the analytic value is 1.101: a 10 per cent contamination moves the MAD width by 0.101, so this line cannot pass]
+
+PASS 3. bootstrap s.e. of the width 0.00795 vs asymptotic 0.00825 (N 20000, 500 resamples), within 20%
+
+4. nc: synthetic parallax pairs with a true depth (isotropic orientation, line-of-sight offset = s * cot(i))
+   share of synthetic pairs with r < 0.3: 0.781
+   k    width(r<0.3)  width(all r)  width(r<0.3, |z|<3 kept, as the list cut)
+   1.0  1.008         1.060         1.004
+PASS nc k 1.0: low-r width 1.008 within 0.03 of 1.0
+   1.3  1.302         1.354         1.268
+PASS nc k 1.3: low-r width 1.302 within 0.03 of 1.3
+   2.0  1.985         2.057         1.682
+PASS nc k 2.0: low-r width 1.985 within 0.03 of 2.0
+
+5. MAD width of N(0, k^2) kept only where |z| < 3 (the list v4 cut on EDR3 parallaxes), 200,000 draws each:
+   k 1.0: width 0.999   kept share 0.997
+   k 1.1: width 1.095   kept share 0.994
+   k 1.2: width 1.181   kept share 0.988
+   k 1.3: width 1.277   kept share 0.978
+   k 1.5: width 1.420   kept share 0.955
+   k 2.0: width 1.695   kept share 0.866
+   k 3.0: width 1.966   kept share 0.684
+
+selftest: 1 FAIL line(s): eps 0.10 (contract): widths within 0.05 of 1 [the analytic value is 1.101: a 10 per cent contamination moves the MAD width by 0.101, so this line cannot pass]
+end UTC (clock): 2026-12-22T08:08:25Z

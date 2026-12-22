@@ -1,0 +1,31 @@
+dr4_wx_noise_check.py: EDR3 parallax differences against the published calibration
+UTC (clock): 2026-12-22T08:15:40Z
+sha256 calcs/dr4_wx_noise_check.py 4ade1780ee6ef1aaf66d0a414af0660d2b9cdb6710d8016b3ca1e4c1c8acf9d2
+sha256 calcs/dr4_wx_common.py cd8e7b1ca4d59fda60f8f56a9547e6127262dde601b78ec3eeda1dd0d4b35158
+function: f(G) = 0.21 exp[-(G - 12.65)^2 / 0.90^2] + 1.141 + 0.0040 G + (-0.00062) G^2
+sample: depth ratio < 0.05, DR4 ruwe < 1.4 for both stars; median of z removed per set;
+ours = width of a normal cut at |z| < 3 by maximum likelihood; published = rms over the
+pairs of sqrt((f1^2 e1^2 + f2^2 e2^2)/(e1^2 + e2^2)); se = 300 resamples
+pairs: all 38727; depth ratio < 0.05: 37091; and ruwe: 27080
+
+set                                     N    ours     se published    diff
+theta > 5 arcsec                    16529   1.185  0.008     1.070  +0.115
+theta > 4 arcsec                    18868   1.192  0.008     1.071  +0.122
+theta 2-4 arcsec                     6781   1.405  0.018     1.075  +0.330
+theta < 2 arcsec                     1376   1.472  0.044     1.095  +0.377
+theta > 5, fainter G 9-10              28   (fewer than 100 pairs)
+theta > 5, fainter G 10-11            121   1.119  0.097     1.118  +0.002
+theta > 5, fainter G 11-12            324   1.169  0.055     1.141  +0.028
+theta > 5, fainter G 12-13            499   1.408  0.063     1.218  +0.191
+theta > 5, fainter G 13-14            808   1.266  0.038     1.174  +0.092
+theta > 5, fainter G 14-15           1679   1.190  0.023     1.100  +0.090
+theta > 5, fainter G 15-16           4679   1.178  0.015     1.067  +0.110
+theta > 5, fainter G 16-17           6277   1.145  0.011     1.046  +0.099
+theta > 5, fainter G 17-18           1969   1.145  0.021     1.028  +0.117
+theta > 5, fainter G 18-19            135   1.093  0.075     1.011  +0.082
+theta > 5, stratum 0 (no ruwe cut)   6991   1.136  0.012     1.071  +0.065
+theta > 5, stratum 1 (no ruwe cut)   6165   1.179  0.013     1.069  +0.110
+theta > 5, stratum 2 (no ruwe cut)   3499   1.304  0.020     1.071  +0.233
+theta > 5, stratum 3 (no ruwe cut)   3614   1.885  0.048     1.112  +0.774
+
+pass mark of the plan: pairs wider than 4 arcsec, |ours - published| <= 0.15: 1.192 against 1.071 -> PASS

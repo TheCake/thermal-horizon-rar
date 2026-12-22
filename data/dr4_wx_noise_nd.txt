@@ -1,0 +1,32 @@
+dr4_wx_noise.py mode nd
+start UTC (clock): 2026-12-22T08:12:18Z
+sha256 program calcs/dr4_wx_noise.py 8ac6112d5c7352875097142050ab2a19447ca695861e97c085b6f7a392acb83a
+sha256 program calcs/dr4_wx_common.py cd8e7b1ca4d59fda60f8f56a9547e6127262dde601b78ec3eeda1dd0d4b35158
+sha256 input data/dr4_t3b_sample_candidates_v4.csv 4e715f43767f81b14be152f5b1d69090b5f430b17ac5a80d2cc1e69a5ae44c52
+sha256 input data/dr4_wb1_pull_A_20261219T112642Z/kept_pairs.csv 456790b6556f9dba219eee2cba46bd6c1d225beb6ff386f6d64db4204d0fc33e
+sha256 input data/dr4_wb1_pull_A_20261219T112642Z/pullA.vot 2b7f6d3849477553500d420c05973e26559eeaaec30747bd3cf0cf97493a84b5
+sha256 input data/dr4_wb1_pull_B1_20261220T040924Z/pullB.vot cc3536f0afb9ab5c6e787fb4f09617db7cad03c2af05650e4911e15c31d42092
+sha256 input data/dr4_wb5_pull_B2_20261221T224729Z/pullB.vot 5d07b8e56be0eb15b8c277a79754422b73c8c37db75b8242b52d55c7fb5f2a69
+sha256 input data/dr4_wb5_data_all_pairs.csv d7881391618e856d215c5c15641b0141c59049303e250d23ed7c6e05f8dc2234
+sha256 input data/dr4_wb5_data_all.npz bd78756011c111bdf387808c81f77175492b6c44cf07d64d1a56529169635a8a
+sha256 input data/dr4_wx_edr3_cols.npz 7788c53d2f269108798dac6112980f89dfa45d9c92a3e34f62e6788e34254947
+flag_comp = either star has an astrometry_origin starting with 'nss_'; flag_env = either star 'gaia_source_environment' (not counted as a companion)
+
+pairs with flag_comp / all pairs, stratum x separation bin:
+stratum                0.2-2 kAU               2-6 kAU              6-20 kAU             20-50 kAU                 all
+0               58/5181  (0.011)      37/2758  (0.013)      18/1422  (0.013)       6/321   (0.019)     119/9682  (0.012)
+1              276/6128  (0.045)     114/2297  (0.050)      60/1040  (0.058)       6/217   (0.028)     456/9682  (0.047)
+2             1406/7959  (0.177)     368/1158  (0.318)     128/474   (0.270)      29/90    (0.322)    1931/9681  (0.199)
+3             2304/8111  (0.284)     471/1137  (0.414)     155/401   (0.387)      13/33    (0.394)    2943/9682  (0.304)
+all           4044/27379 (0.148)     990/7350  (0.135)     361/3337  (0.108)      54/661   (0.082)    5449/38727 (0.141)
+
+flag_env pairs per separation bin: 0.2-2 kAU 879/27379, 2-6 kAU 125/7350, 6-20 kAU 52/3337, 20-50 kAU 2/661
+
+astrometry_origin: stars, and pairs with at least one star of it
+  all_source_astrometry        stars  70643  pairs  38357
+  gaia_source_environment      stars   1099  pairs   1058
+  nss_acceleration_astro       stars   2891  pairs   2817
+  nss_multiple_orbits          stars    335  pairs    329
+  nss_two_body_orbit           stars   2484  pairs   2426
+  nss_vim_fl                   stars      2  pairs      2
+end UTC (clock): 2026-12-22T08:12:18Z

@@ -1,0 +1,27 @@
+dr4_wx_factors.py: the inputs of step R from step N
+UTC (clock): 2026-12-22T08:22:26Z
+sha256 calcs/dr4_wx_factors.py c4f244746a08994d967ed6ca315338ffed0efc966da0b13faf708f4196e3aba8
+sha256 calcs/dr4_wx_noise.py 8ac6112d5c7352875097142050ab2a19447ca695861e97c085b6f7a392acb83a
+sha256 calcs/dr4_wx_common.py cd8e7b1ca4d59fda60f8f56a9547e6127262dde601b78ec3eeda1dd0d4b35158
+sha256 data/dr4_wx_pull_20261222T080749Z/pull.csv 38fe69f0e4f00c5d2d53cf0f98b649537844f0f2ca265385d3ad60b28cf62202
+r = variance of the relative proper motion in DR4 over that in EDR3 (traces): median 0.119, 16th to 84th percentile 0.076 to 0.181 (all pairs)
+
+sample: strata 0 and 1, no companion flag; 18789 pairs
+theta (arcsec)          N  k (N-b)     se |      N     par    perp      kE
+0-2                   118    1.054  0.115 |    118   1.360   1.626   1.499
+2-4                  3116    1.208  0.028 |   3116   1.299   1.584   1.449
+4-10                 6638    1.112  0.018 |   6636   1.379   1.452   1.416
+10-30                5408    1.078  0.017 |   5408   1.418   1.479   1.449
+30-inf               3424    1.062  0.021 |   3509   1.438   1.410   1.424
+
+k  (DR4 factor per slice):  1.054 1.208 1.112 1.078 1.062
+kE (EDR3 factor per slice): 1.499 1.449 1.416 1.449 1.424
+
+pairs with chi-square of D above 11.829: 12148 of 38010 with a positive definite covariance (717 without one are not listed)
+share per stratum and separation bin (listed / evaluable):
+  stratum 0:   439/5179  (0.085)    344/2758  (0.125)    191/1422  (0.134)     44/321   (0.137)
+  stratum 1:   835/6128  (0.136)    314/2297  (0.137)    152/1040  (0.146)     28/217   (0.129)
+  stratum 2:  2804/7941  (0.353)    473/1158  (0.408)    163/474   (0.344)     27/90    (0.300)
+  stratum 3:  5229/7465  (0.700)    825/1098  (0.751)    258/390   (0.662)     22/32    (0.688)
+in the main sample of step R (clean strata, theta > 4, no companion flag): 1741 of 15555
+overlap with the companion flags of DR4: 3702 of the 12148 listed pairs carry one

@@ -200,3 +200,74 @@ ceiling, taken at its highest variant. Anything between the two is reported as u
 No registered test, no fit of evidence between hypotheses on these pairs, no new kinematic data, no
 change to the tables, programs and records of WB1 to WB5. New programs and records carry the names
 calcs/dr4_wx_* and data/dr4_wx_*.
+
+## Dated addition, 2026-12-22, 08:23 UTC: outcome of step N, the law's numbers, changes to step R
+
+Written after step N and before step R is run on the sky. Records: data/dr4_wx_noise_na.txt,
+data/dr4_wx_noise_nb.txt, data/dr4_wx_noise_nc.txt, data/dr4_wx_noise_nd.txt,
+data/dr4_wx_noise_check.txt, data/dr4_wx_factors.txt, data/dr4_wx_law.txt. The archive query of N-b:
+26 jobs on 2026-12-22 from 08:07:49 to 08:21:14 UTC, 77,454 stars, none missing, every returned
+parallax equal to the one already on disk; job ids and creation times in data/dr4_wx_pull_jobs.txt.
+
+N-c, the check of the method. On EDR3 values, treated as the catalogue's paper treats them (depth
+ratio below 0.05, ruwe below 1.4, a normal distribution cut at 3 fitted by maximum likelihood), the
+18,868 pairs wider than 4 arcseconds give a width of 1.192 against 1.071 from the paper's function
+(arXiv:2101.05282v3, equation 16). The difference, 0.12, is inside the pass mark of 0.15. It has one
+sign at every magnitude (0.00 to 0.19), and the paper's rise near G = 12 to 13 is reproduced (1.41
+against 1.22). The method is trusted, with the note that our widths may be high by about 0.1. Two
+differences from the paper may contribute: no parallax zero point is applied here, and the ruwe is
+DR4's.
+
+N-b, the DR4 parallaxes. Clean pairs without a companion flag, by angular separation: 1.05 below 2
+arcseconds (118 pairs), 1.21 at 2 to 4, 1.11 at 4 to 10, 1.08 at 10 to 30, 1.06 above 30. Reading (i)
+of the plan applies: the formal DR4 errors of the clean pairs are right to within about 10 per cent,
+and fitted factors of 3 to 12 are not astrometric noise. Reading (iv) does not apply to the clean
+strata (the slice at 2 to 4 arcseconds exceeds the wider ones by 0.10 to 0.15, below the mark of
+0.3). Over all strata the picture is different: 2.06 below 2 arcseconds, 1.65 at 2 to 4, 1.19 above
+30; by stratum 1.09, 1.13, 1.54 and 2.35, with 0.5, 1.4, 7.3 and 23 per cent of pairs beyond 3. Pairs
+whose stars have no astrometric excess noise give 1.08, pairs with more than 0.2 mas give 2.08.
+
+N-a, the proper motions of the two releases. The variance ratio r has a median of 0.119. For clean
+pairs without a companion flag the width is 1.42 to 1.50 in every slice of angular separation: the
+EDR3 errors of the relative proper motion are too small by a factor of about 1.4. By stratum (all
+pairs, component along the separation) the widths are 1.38, 1.43, 1.92 and 4.51, and the shares
+beyond 3 are 5.8, 7.0, 18 and 51 per cent. A normal distribution of width 1.4 has 3.2 per cent beyond
+3, so even in the cleanest stratum a few per cent of the pairs changed their relative motion between
+the releases by more than noise explains, and in the least clean stratum half of them did. Pairs
+with one star on each side of G = 13 (wider than 4 arcseconds, no flag) have widths of 2.00 and
+2.11 against 1.30 and 1.34 for pairs with both stars fainter: the difference of the EDR3 reference
+frame across that magnitude is visible in the relative motions of pairs. The chi-square of D exceeds
+the value that a normal vector exceeds in 0.27 per cent of cases for 12,148 of 38,010 pairs (8.5 to
+14.6 per cent in the clean strata, 30 to 75 per cent in the other two), and for 1,741 of the 15,555
+pairs of step R's main sample.
+
+N-d, the companions DR4 reports. 5,449 of the 38,727 pairs (14.1 per cent) contain a star whose
+adopted DR4 solution is one with an acceleration or an orbit: 1.2, 4.7, 19.9 and 30.4 per cent by
+stratum.
+
+What step N says. On the clean pairs the measurement noise of DR4 is the formal noise to within
+about 10 per cent. In scaled units the formal error per axis has medians of 0.011, 0.023, 0.039 and
+0.062 in the four separation bins, a few per cent of the orbital speed. The factor of 3 to 6 that
+the model of WB1 to WB5 fitted is therefore not measurement noise. What does change between the
+releases, in several per cent of the clean pairs and in half of the least clean ones, is the motion
+itself, as hidden companions make it change.
+
+The law's numbers for step L (data/dr4_wx_law.txt, from the tables alone). At the settings of
+Newton's best fit, the law at strength 1 gives gamma_law = 1.048, 1.105 and 1.084 in the bins 2 to
+6, 6 to 20 and 20 to 50 kAU (clean strata pooled), and at strength 0.8 it gives 1.039, 1.087 and
+1.071; at the law's own best fit 1.050, 1.112, 1.104 and 1.039, 1.090, 1.087. The response is not
+linear in strength (0.8 gives 80 to 85 per cent of the shift), so the "largest strength allowed" of
+step L is approximate, as an interpolation is.
+
+Three changes to step R, made now. None uses the velocities of the sky.
+1. Beside every gamma, the offset m_sky - m_ref of the bin and of the anchor is printed, for both
+   references. Reason: a hidden companion whose added velocity is comparable with the orbital speed
+   of a close pair survives the catalogue's cut in the close bin, while in the wide bins the same
+   velocity puts the pair beyond the cut. Such companions therefore raise the anchor more than the
+   wide bins, which lowers every gamma. The plan's sentence that the first number is a ceiling holds
+   only as far as the anchor is clean, and the anchor's own offset and matched share are the check
+   on that.
+2. One more variant: without the pairs of the chi-square list of N-a (data/dr4_wx_dflag_pairs.txt).
+3. The noise factors are those of data/dr4_wx_factors_kke.txt: 1.054, 1.208, 1.112, 1.078, 1.062 on
+   the DR4 errors and 1.499, 1.449, 1.416, 1.449, 1.424 on the EDR3 errors, for angular separations
+   below 2, 2 to 4, 4 to 10, 10 to 30 and above 30 arcseconds.
