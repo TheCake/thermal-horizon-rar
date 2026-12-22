@@ -847,3 +847,58 @@ beside the matched numbers they are an orientation, not a comparison.
 
 Program: calcs/dr4_wx_match.py, importing calcs/dr4_wx_read.py, calcs/dr4_wx_common.py and
 calcs/dr4_wx_p1pairs.py unchanged; committed with its gates before its one run on the sky.
+
+## Dated addition, 2026-12-22, 17:31 UTC: step M: a failed gate; readings changed before the look
+
+Program: calcs/dr4_wx_match.py (SHA-256 951dd7e20fc1953cce10552752e00b2c3d23148779b151112a0dace29eb5
+536c, written here over two lines), importing the programs of steps R and X unchanged. Records:
+data/dr4_wx_match_selftest.txt, dr4_wx_match_gates.txt, dr4_wx_match_skytest.txt (one simulated sky
+per sample through the whole path). No velocity of the sky was used.
+
+Gates, 200 simulated skies each, on the properties of the real pairs of both samples.
+(a) Uniform weights give the number of step R bit for bit: PASS.
+(b) Newtonian skies with the stellar offset: the matched number reads 0.999, 0.996, 0.993 on the WB5
+    pairs and 1.003, 0.989, 0.981 on the paper's pairs: PASS. Unmatched, the same skies read 0.981,
+    0.974, 0.965 and 0.991, 0.975, 0.957: an offset of the size seen on the close pairs lowers the
+    unmatched number of step R by 0.01 to 0.04.
+(c) An injected factor of 1.05 is read as 1.054, 1.040, 1.036 and 1.045, 1.045, 1.026; one of 1.10 as
+    1.100, 1.095, 1.081 and 1.102, 1.096, 1.067: PASS within the marks.
+(d) A factor that depends on acceleration only, on every pair: with the offset the matched number
+    lies within 0.010 of the one without it, and matching removes at most 1.4 per cent of the
+    factor: PASS. Matching on mass and distance does not absorb a law of acceleration.
+(f) The control inside the close bin reads 0.999 and 1.003: PASS. On Newtonian skies it leaves the
+    range 0.95 to 1.05 in 0.5 per cent of cases for the WB5 pairs and in 7 per cent for the paper's.
+(e) FAILED. On two-sample skies with a common stellar offset and nothing else, reading 1 came out
+    in 54 per cent where 90 were asked; with one sample's bin multiplied by 1.10, reading 2 in 63
+    per cent. The like-for-like difference d of M3 is unbiased (-0.002) but scatters by 0.048 at 2
+    to 6 kAU, and its interval holds the truth in 84 per cent where 90 are nominal. With these
+    numbers of pairs M3 cannot decide a difference of 0.04.
+
+Changed before the look, for that reason. Readings 1 to 3 of the eighth addition are withdrawn; M3
+is printed as description. Reading 5 is withdrawn too: on skies that carry a pure offset it says "a
+mass scale" in 24 and 12 per cent only, so it cannot recognise what it was meant to recognise; M5 is
+printed with resampling intervals as description. In their place, on a quantity the data measure
+well: S, the change that matching (M1) makes to the difference between the two samples at 2 to 6
+kAU, S = d(matched) - d(unmatched), d = ln(paper's number) - ln(WB5 number). S depends on the close
+pairs' velocities and on the wide pairs' masses and distances only.
+1'. "The mix of mass and distance accounts for the gap": matching removes at least half of the
+    unmatched difference (S <= -0.5 d(unmatched), d(unmatched) > 0).
+2'. "It does not": the 5-to-95 interval of S lies inside -0.03 to +0.03.
+3'. Otherwise undecided.
+4.  As before without the withdrawn parts: nothing is interpreted if one of the gates (a), (b), (c),
+    (d), (f), (e') fails, if a sample keeps fewer than 90 per cent of its pairs at 2 to 6 kAU in
+    usable cells, or if the control M4 leaves 0.95 to 1.05 in either sample.
+Gate (e') counted the new readings before this page was written: with the offset multiplied by 5,
+which opens a median gap of 0.059, reading 1' came out in 93 per cent of the skies with a gap above
+0.03 (137 of 200); with one sample's bin multiplied by 1.10, reading 2' in 100 per cent: PASS.
+
+Known from the simulated skies before the look, and stated now. The unmatched difference between
+the two samples scatters by 0.034 at 2 to 6 kAU on Newtonian skies, so the 0.094 of the sixth
+addition is 2.7 times that scatter, not "several times" an interval as that addition's draft put
+it. A stellar offset of the size seen on the close pairs opens a gap of 0.008 (16 to 84 per cent:
+-0.024 to +0.041) and matching moves it by -0.007. So the outcome of reading 1' is nearly known:
+for it the real S would have to be -0.047 or lower, which simulated skies reach only with an offset
+five times the one seen. And reading 2', if it comes out, says that the mix of mass and distance
+does not account for the gap; it does not say that the gap is real.
+
+Next: one run on the sky (`sky`), which reads the DR4 velocities of both samples already read.

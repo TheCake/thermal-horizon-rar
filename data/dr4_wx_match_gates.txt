@@ -1,0 +1,105 @@
+dr4_wx_match.py mode gates; started 2026-12-22T17:24:05Z (UTC, from the clock)
+program calcs/dr4_wx_match.py SHA-256 951dd7e20fc1953cce10552752e00b2c3d23148779b151112a0dace29eb5536c
+imported calcs/dr4_wx_read.py SHA-256 aa5a2525c6da6aa8ee4e44074e2e53edc169c2a0d65d8e7e73b69ede2380ace2 (asserted)
+imported calcs/dr4_wx_common.py SHA-256 9d2aae6c52f46f9a0823794efbfcd80cfcf01730c7e354f708412fa0b75d758a (asserted)
+imported calcs/dr4_wx_p1pairs.py SHA-256 1fc72798883325c6d9c749300804e5aafa9834f63d01e999712e79c376f551d9
+imported calcs/dr4_wx_e3.py SHA-256 c053408a8f365602465915e6852b7c0d4cb83442d69d2b6cdb8a9591912b1a54
+factor file data/dr4_wx_factors_kke.txt sha256 1a082660e2242b6ef033c0e8308a4d21ba3bccfde0a8778ef678eeb127a2f87f: k [1.054, 1.208, 1.112, 1.078, 1.062], kE [1.499, 1.449, 1.416, 1.449, 1.424] (by angular slice)
+sample wb5: calcs/dr4_wx_common.load_pairs() (properties only; measured velocities removed); main sample 15555 pairs; bins 7741/4904/2384/526; pairs without a surviving reference draw 0
+sample p1: calcs/dr4_wx_p1pairs.load_pairs_p1() (properties only; measured velocities removed); main sample 6154 pairs; bins 3550/1672/779/153; pairs without a surviving reference draw 0
+pairs in both samples: 0
+truth of the skies: Newton, index per bin (1.6, 1.5, 1.3, 0.9) in both samples, separation law 1.6, no companions, k and kE of the factor file, the catalogue cut; 200 skies per truth (200 in gate (e), 1000 resamples per sky, the same multiplicities for every sky)
+setup 16.8 s
+support of the real pairs (properties only):
+  sample bin | cells (usable) | share dropped wide, close | n close, effective n after weighting, largest weight over mean | mean ln mass: bin, anchor weighted, anchor unweighted | mean ln distance: the same
+  wb5   2-6 kAU | 9 (9) | 0.0000, 0.0000 | 7741, 6708, 1.65 | +0.1424, +0.1288, -0.0051 | +5.1448, +5.1334, +5.0328
+  wb5  6-20 kAU | 9 (9) | 0.0000, 0.0000 | 7741, 6473, 1.68 | +0.1561, +0.1463, -0.0051 | +5.1626, +5.1475, +5.0328
+  wb5 20-50 kAU | 9 (9) | 0.0000, 0.0000 | 7741, 5778, 1.95 | +0.2048, +0.1824, -0.0051 | +5.2011, +5.1864, +5.0328
+   p1   2-6 kAU | 9 (9) | 0.0000, 0.0000 | 3550, 3244, 1.40 | +0.3111, +0.3015, +0.2258 | +4.7446, +4.7181, +4.5997
+   p1  6-20 kAU | 9 (9) | 0.0000, 0.0000 | 3550, 2997, 1.57 | +0.3368, +0.3357, +0.2258 | +4.7795, +4.7587, +4.5997
+   p1 20-50 kAU | 9 (9) | 0.0000, 0.0000 | 3550, 2587, 1.81 | +0.3749, +0.3631, +0.2258 | +4.8559, +4.8288, +4.5997
+  M3, common cells (edges: terciles of the pooled close pairs; mass [0.91  1.315], distance [117.7 169.3] pc; usable: >= 30 close and >= 5 wide pairs in BOTH samples):
+        2-6 kAU: usable 8 of 9; share kept p1 wide 1.0000 close 1.0000, wb5 wide 0.9486 close 0.9487; effective n p1 476/1672, 735/3550; wb5 3601/4904, 5332/7741
+       6-20 kAU: usable 8 of 9; share kept p1 wide 1.0000 close 1.0000, wb5 wide 0.9497 close 0.9487; effective n p1 230/779, 697/3550; wb5 1671/2384, 5246/7741
+      20-50 kAU: usable 5 of 9; share kept p1 wide 0.7843 close 0.7575, wb5 wide 0.6103 close 0.5616; effective n p1 75/153, 952/3550; wb5 279/526, 3161/7741
+
+GATE (a): uniform weights against the unchanged functions of step R (one simulated sky per sample)
+  wb5 without companions: M1 uniform 0.9752221765, 0.9909134004, 1.0414930107; step R 0.9752221765, 0.9909134004, 1.0414930107; equal
+  wb5 matched companions: M1 uniform 0.9752221765, 0.9874162429, 1.0414930107; step R 0.9752221765, 0.9874162429, 1.0414930107; equal (information)
+  p1 without companions: M1 uniform 0.9773620205, 0.9800948669, 1.0086806126; step R 0.9773620205, 0.9800948669, 1.0086806126; equal
+  p1 matched companions: M1 uniform 0.9773620205, 0.9770763476, 0.9981768372; step R 0.9773620205, 0.9770763476, 0.9981768372; equal (information)
+  PASS
+
+  ran null: 16 s
+  ran null, own index: 9 s
+  ran c1.05: 8 s
+  ran c1.10: 8 s
+  ran d: 9 s
+
+GATE (b): Newtonian skies with the offset in ln v~ (+0.11 lighter, +0.04 heavier, +0.03 nearer, -0.03 farther; halves at the medians of the sample's main pairs); median over skies of M1 within 0.02 of 1
+  wb5   2-6 kAU: M1 0.9994 (scatter 0.0180) PASS; unmatched 0.9812 (scatter 0.0173); M2 0.9982, without its fit 0.9796; without the offset M1 1.0012, unmatched 1.0023
+  wb5  6-20 kAU: M1 0.9960 (scatter 0.0220) PASS; unmatched 0.9743 (scatter 0.0217); M2 0.9983, without its fit 0.9767; without the offset M1 0.9975, unmatched 0.9990
+  wb5 20-50 kAU: M1 0.9932 (scatter 0.0377) PASS; unmatched 0.9647 (scatter 0.0368); M2 0.9925, without its fit 0.9657; without the offset M1 0.9972, unmatched 0.9968
+   p1   2-6 kAU: M1 1.0028 (scatter 0.0275) PASS; unmatched 0.9907 (scatter 0.0269); M2 1.0025, without its fit 0.9886; without the offset M1 1.0044, unmatched 1.0035; truth index (1.5, 2.1, 1.3, 0.6): M1 0.9998
+   p1  6-20 kAU: M1 0.9885 (scatter 0.0369) PASS; unmatched 0.9750 (scatter 0.0359); M2 0.9887, without its fit 0.9720; without the offset M1 0.9912, unmatched 0.9902; truth index (1.5, 2.1, 1.3, 0.6): M1 0.9933
+   p1 20-50 kAU: M1 0.9813 (scatter 0.0598) PASS; unmatched 0.9565 (scatter 0.0578); M2 0.9891, without its fit 0.9628; without the offset M1 0.9915, unmatched 0.9903; truth index (1.5, 2.1, 1.3, 0.6): M1 0.9927
+  information, reading 5 on these skies (true: an offset common to all percentiles), wb5: "a mass scale" 0.235, "added motion" (companions) 0.025, neither 0.740
+  information, reading 5 on these skies (true: an offset common to all percentiles), p1: "a mass scale" 0.115, "added motion" (companions) 0.060, neither 0.825
+  reading 5 is withdrawn before the look: this count shows that it cannot recognise a pure mass-scale offset
+  the gap an offset of the size seen on the close pairs opens (these skies, thresholds of each sample's own; no pass mark): median (16-84) over skies
+      2-6 kAU: d_un +0.0078 (-0.0242 to +0.0411); S -0.0073 (-0.0119 to -0.0010)
+     6-20 kAU: d_un -0.0031 (-0.0439 to +0.0463); S -0.0041 (-0.0105 to +0.0034)
+    20-50 kAU: d_un -0.0078 (-0.0771 to +0.0608); S -0.0054 (-0.0142 to +0.0044)
+
+GATE (c): a factor on the orbital velocity beyond 2 kAU on top of the offset; M1 within 0.02, 0.02, 0.03 (wb5), 0.03, 0.03, 0.04 (p1)
+  factor 1.05 wb5   2-6 kAU: M1 1.0537 (+0.0037) PASS; unmatched 1.0326
+  factor 1.05 wb5  6-20 kAU: M1 1.0399 (-0.0101) PASS; unmatched 1.0197
+  factor 1.05 wb5 20-50 kAU: M1 1.0364 (-0.0136) PASS; unmatched 1.0107
+  factor 1.05  p1   2-6 kAU: M1 1.0453 (-0.0047) PASS; unmatched 1.0346
+  factor 1.05  p1  6-20 kAU: M1 1.0450 (-0.0050) PASS; unmatched 1.0258
+  factor 1.05  p1 20-50 kAU: M1 1.0260 (-0.0240) PASS; unmatched 1.0037
+  factor 1.10 wb5   2-6 kAU: M1 1.1001 (+0.0001) PASS; unmatched 1.0796
+  factor 1.10 wb5  6-20 kAU: M1 1.0947 (-0.0053) PASS; unmatched 1.0719
+  factor 1.10 wb5 20-50 kAU: M1 1.0809 (-0.0191) PASS; unmatched 1.0521
+  factor 1.10  p1   2-6 kAU: M1 1.1016 (+0.0016) PASS; unmatched 1.0867
+  factor 1.10  p1  6-20 kAU: M1 1.0963 (-0.0037) PASS; unmatched 1.0766
+  factor 1.10  p1 20-50 kAU: M1 1.0672 (-0.0328) PASS; unmatched 1.0463
+
+GATE (d): a factor of acceleration only, on every pair; M1 with the offset within 0.02 of M1 on the same skies without it. Share removed: 1 - (ln M1 factor - ln M1 Newton)/(ln unmatched factor - ln unmatched Newton), paired skies, no offset
+  wb5   2-6 kAU: M1 without offset 1.0450, with offset 1.0432, difference -0.0018 (median per sky -0.0028) PASS; gain in ln: matched +0.0422, unmatched +0.0416, share removed by matching -0.014
+  wb5  6-20 kAU: M1 without offset 1.0770, with offset 1.0727, difference -0.0043 (median per sky -0.0027) PASS; gain in ln: matched +0.0744, unmatched +0.0741, share removed by matching -0.003
+  wb5 20-50 kAU: M1 without offset 1.0707, with offset 1.0677, difference -0.0030 (median per sky -0.0042) PASS; gain in ln: matched +0.0720, unmatched +0.0720, share removed by matching -0.000
+   p1   2-6 kAU: M1 without offset 1.0507, with offset 1.0475, difference -0.0032 (median per sky -0.0005) PASS; gain in ln: matched +0.0449, unmatched +0.0449, share removed by matching -0.000
+   p1  6-20 kAU: M1 without offset 1.0738, with offset 1.0710, difference -0.0028 (median per sky +0.0016) PASS; gain in ln: matched +0.0800, unmatched +0.0797, share removed by matching -0.004
+   p1 20-50 kAU: M1 without offset 1.0673, with offset 1.0578, difference -0.0095 (median per sky -0.0069) PASS; gain in ln: matched +0.0764, unmatched +0.0764, share removed by matching -0.001
+
+GATE (e): the readings on two-sample skies (before reading 4); the wanted reading in at least 90 per cent
+  common stellar offset, no other difference: reading 1 0.540, reading 2 0.145, undecided 0.315 of 200 skies; reading 1 FAILED (56 s)
+      d at 2-6 kAU: median -0.0015, scatter 0.0484, mean half width of the 5-95 interval 0.0743 (1.53 sigma; 1.64 expected); at 6-20 kAU +0.0062, 0.0622, 0.0964 (1.55 sigma)
+      clauses one by one: |d| <= 0.04 0.605, |d| >= 0.07 0.170, interval holds 0 at 2-6 kAU 0.835, at 6-20 kAU 0.880; M4 inside 0.95-1.05 in both samples 0.950 (reading 4 would block the others)
+      information, d without any matching at 2-6 kAU: median +0.0070, scatter 0.0343, |d| <= 0.04 0.710, |d| >= 0.07 0.050; at 6-20 kAU +0.0117, 0.0396
+      COVERAGE of the M3 interval (truth 0; 0.90 nominal): 2-6 kAU 0.835, 6-20 kAU 0.880
+  no offset, p1 at 2-6 kAU x 1.10 (orbital velocity): reading 1 0.090, reading 2 0.630, undecided 0.280 of 200 skies; reading 2 FAILED (54 s)
+      d at 2-6 kAU: median +0.0955, scatter 0.0517, mean half width of the 5-95 interval 0.0752 (1.45 sigma; 1.64 expected); at 6-20 kAU +0.0105, 0.0655, 0.0943 (1.44 sigma)
+      clauses one by one: |d| <= 0.04 0.110, |d| >= 0.07 0.695, interval holds 0 at 2-6 kAU 0.355, at 6-20 kAU 0.820; M4 inside 0.95-1.05 in both samples 0.935 (reading 4 would block the others)
+      information, d without any matching at 2-6 kAU: median +0.0951, scatter 0.0317, |d| <= 0.04 0.030, |d| >= 0.07 0.785; at 6-20 kAU +0.0002, 0.0435
+  GATE (e) RESULT: FAILED; readings 1 to 3 withdrawn before the look; M3 is description only
+
+GATE (e'): readings 1' to 3' on the shift S = d_M1 - d_un at 2-6 kAU
+  part A: Newtonian skies, the offset of gate (b) times 5, thresholds common to both samples
+      skies with d_un > 0.03: 137 of 200; all skies: d_un +0.0449 (+0.0154 to +0.0759), S -0.0485 (-0.0572 to -0.0409); qualifying skies: median d_un +0.0589, median S -0.0492, median S/d_un -0.808
+      reading 1' 0.934, reading 2' 0.000, undecided 0.066 of 137 skies; both conditions at once 0.000; mean half width of the 5-95 interval of S 0.0189; wanted reading 1': PASS (58 s)
+  part B: no offset, p1 at 2-6 kAU x 1.10 (orbital velocity)
+      d_un +0.0942 (+0.0653 to +0.1267), S +0.0007 (-0.0048 to +0.0060)
+      reading 1' 0.000, reading 2' 1.000, undecided 0.000 of 200 skies; both conditions at once 0.000; mean half width of the 5-95 interval of S 0.0091; wanted reading 2': PASS (58 s)
+
+GATE (f): M4 (outer against inner half of the close bin, matched) on the Newtonian skies of (b); median within 0.02 of 1
+  wb5: without offset 0.9988 PASS; with the offset 0.9977 PASS; scatter 0.0174; share of skies inside 0.95-1.05 0.995
+       share of Newtonian skies in which M4 LEAVES 0.95-1.05: 0.005 without offset, 0.005 with it
+   p1: without offset 1.0026 PASS; with the offset 1.0001 PASS; scatter 0.0276; share of skies inside 0.95-1.05 0.930
+       share of Newtonian skies in which M4 LEAVES 0.95-1.05: 0.070 without offset, 0.065 with it
+
+for reading 4: share of pairs at 2-6 kAU in usable cells (M1 cells, M3 cells): wb5 1.0000, 0.9486; p1 1.0000, 1.0000
+GATES SUMMARY: a PASS; b PASS; c PASS; d PASS; e FAILED; e' PASS; f PASS
+gates total 294 s
+finished 2026-12-22T17:28:59Z; total run time 294.4 s

@@ -1,0 +1,47 @@
+dr4_wx_match.py mode selftest; started 2026-12-22T17:23:44Z (UTC, from the clock)
+program calcs/dr4_wx_match.py SHA-256 951dd7e20fc1953cce10552752e00b2c3d23148779b151112a0dace29eb5536c
+imported calcs/dr4_wx_read.py SHA-256 aa5a2525c6da6aa8ee4e44074e2e53edc169c2a0d65d8e7e73b69ede2380ace2 (asserted)
+imported calcs/dr4_wx_common.py SHA-256 9d2aae6c52f46f9a0823794efbfcd80cfcf01730c7e354f708412fa0b75d758a (asserted)
+imported calcs/dr4_wx_p1pairs.py SHA-256 1fc72798883325c6d9c749300804e5aafa9834f63d01e999712e79c376f551d9
+imported calcs/dr4_wx_e3.py SHA-256 c053408a8f365602465915e6852b7c0d4cb83442d69d2b6cdb8a9591912b1a54
+unit checks
+  [PASS] weighted median against brute force (400 draws, real and integer weights): max difference 0.0e+00
+  [PASS] uniform weights == numpy.median: 300 of 300 equal
+  [PASS] integer weights == dr4_wx_read.weighted_median_rows: 300 resamples
+  [PASS] percentiles with multiplicities against numpy.percentile: max difference 0.0e+00
+  [PASS] median regression against linear programming (6 fits, n 1500): largest coefficient difference 1.3e-03, relative excess of the loss 5.8e-07
+GATE (a) on simulated skies, 3 per sample (one of them with companions 0.10)
+factor file data/dr4_wx_factors_kke.txt sha256 1a082660e2242b6ef033c0e8308a4d21ba3bccfde0a8778ef678eeb127a2f87f: k [1.054, 1.208, 1.112, 1.078, 1.062], kE [1.499, 1.449, 1.416, 1.449, 1.424] (by angular slice)
+sample wb5: calcs/dr4_wx_common.load_pairs() (properties only; measured velocities removed); main sample 15555 pairs; bins 7741/4904/2384/526; pairs without a surviving reference draw 0
+sample p1: calcs/dr4_wx_p1pairs.load_pairs_p1() (properties only; measured velocities removed); main sample 6154 pairs; bins 3550/1672/779/153; pairs without a surviving reference draw 0
+pairs in both samples: 0
+  wb5 without companions: M1 uniform 0.9912810169, 1.0029019403, 1.0777809444; step R 0.9912810169, 1.0029019403, 1.0777809444; equal
+  wb5 matched companions: M1 uniform 0.9912810169, 1.0029019403, 1.0777809444; step R 0.9912810169, 1.0029019403, 1.0777809444; equal (information)
+  p1 without companions: M1 uniform 0.9938821214, 1.0017965796, 1.0697825385; step R 0.9938821214, 1.0017965796, 1.0697825385; equal
+  p1 matched companions: M1 uniform 0.9938821214, 1.0017965796, 1.0697825385; step R 0.9938821214, 1.0017965796, 1.0697825385; equal (information)
+  [PASS] gate (a), sky 0: M1 with uniform weights == dr4_wx_read.estimate, bit for bit
+  wb5 without companions: M1 uniform 0.9804084973, 0.9883876183, 0.9629788124; step R 0.9804084973, 0.9883876183, 0.9629788124; equal
+  wb5 matched companions: M1 uniform 0.9804084973, 0.9883876183, 0.9629788124; step R 0.9804084973, 0.9883876183, 0.9629788124; equal (information)
+  p1 without companions: M1 uniform 1.0228432532, 1.0063419403, 0.9974612544; step R 1.0228432532, 1.0063419403, 0.9974612544; equal
+  p1 matched companions: M1 uniform 1.0228432532, 1.0088602219, 0.9865617268; step R 1.0228432532, 1.0088602219, 0.9865617268; equal (information)
+  [PASS] gate (a), sky 1: M1 with uniform weights == dr4_wx_read.estimate, bit for bit
+  wb5 without companions: M1 uniform 1.0071905601, 0.9998508311, 0.9950245957; step R 1.0071905601, 0.9998508311, 0.9950245957; equal
+  wb5 matched companions: M1 uniform 1.0111555725, 0.9977995220, 0.9795628204; step R 1.0111555725, 0.9977995220, 0.9795628204; equal (information)
+  p1 without companions: M1 uniform 0.9957498754, 0.9956441114, 0.9670363048; step R 0.9957498754, 0.9956441114, 0.9670363048; equal
+  p1 matched companions: M1 uniform 0.9797073981, 0.9861899232, 0.9798018295; step R 0.9797073981, 0.9861899232, 0.9798018295; equal (information)
+  [PASS] gate (a), sky 2: M1 with uniform weights == dr4_wx_read.estimate, bit for bit
+  [PASS] uniform weights, 200 resamples against dr4_wx_read.bootstrap (same seed): max difference 0.0e+00
+support of the real pairs (properties only):
+  sample bin | cells (usable) | share dropped wide, close | n close, effective n after weighting, largest weight over mean | mean ln mass: bin, anchor weighted, anchor unweighted | mean ln distance: the same
+  wb5   2-6 kAU | 9 (9) | 0.0000, 0.0000 | 7741, 6708, 1.65 | +0.1424, +0.1288, -0.0051 | +5.1448, +5.1334, +5.0328
+  wb5  6-20 kAU | 9 (9) | 0.0000, 0.0000 | 7741, 6473, 1.68 | +0.1561, +0.1463, -0.0051 | +5.1626, +5.1475, +5.0328
+  wb5 20-50 kAU | 9 (9) | 0.0000, 0.0000 | 7741, 5778, 1.95 | +0.2048, +0.1824, -0.0051 | +5.2011, +5.1864, +5.0328
+   p1   2-6 kAU | 9 (9) | 0.0000, 0.0000 | 3550, 3244, 1.40 | +0.3111, +0.3015, +0.2258 | +4.7446, +4.7181, +4.5997
+   p1  6-20 kAU | 9 (9) | 0.0000, 0.0000 | 3550, 2997, 1.57 | +0.3368, +0.3357, +0.2258 | +4.7795, +4.7587, +4.5997
+   p1 20-50 kAU | 9 (9) | 0.0000, 0.0000 | 3550, 2587, 1.81 | +0.3749, +0.3631, +0.2258 | +4.8559, +4.8288, +4.5997
+  M3, common cells (edges: terciles of the pooled close pairs; mass [0.91  1.315], distance [117.7 169.3] pc; usable: >= 30 close and >= 5 wide pairs in BOTH samples):
+        2-6 kAU: usable 8 of 9; share kept p1 wide 1.0000 close 1.0000, wb5 wide 0.9486 close 0.9487; effective n p1 476/1672, 735/3550; wb5 3601/4904, 5332/7741
+       6-20 kAU: usable 8 of 9; share kept p1 wide 1.0000 close 1.0000, wb5 wide 0.9497 close 0.9487; effective n p1 230/779, 697/3550; wb5 1671/2384, 5246/7741
+      20-50 kAU: usable 5 of 9; share kept p1 wide 0.7843 close 0.7575, wb5 wide 0.6103 close 0.5616; effective n p1 75/153, 952/3550; wb5 279/526, 3161/7741
+SELFTEST PASS
+finished 2026-12-22T17:24:05Z; total run time 20.7 s
