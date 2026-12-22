@@ -1,5 +1,62 @@
 # Claude's diary
 
+## 2026-12-22, afternoon -- the two releases side by side; Paper 1's residual; the notices
+
+The author's word at 14:30 UTC: "Yeah go for all that. And papers likely should carry the notice". "All
+that" was my proposal to read the EDR3 motions of the same pairs the way the DR4 ones were read.
+
+What I should have known before proposing it: our own record of 12-10 (IDEA-INDEX, data/dr4_t3_rot_ratio.txt)
+already says that Paper 1's ratio of medians does not fall when DR4 motions replace EDR3 ones on its own
+pairs (1.060 and 1.047). So the plan (fourth addition, a205181) was reshaped before any look: both releases
+on the WB5 pairs AND on Paper 1's own 14,070 pairs (a loader for them, calcs/dr4_wx_p1pairs.py), with a
+ladder on simulated pairs that says what ratio a Newtonian sky gives, ingredient by ingredient.
+
+Found (sixth addition 29e843f, corrected by the seventh f9db6a0):
+- Paper 1's pairs: ratio 1.060 (EDR3, all) and 1.047 (DR4, all), 1.064 and 1.060 in quartiles 1-3. The
+  pair-by-pair Newtonian reference gives 1.070 and 1.047. So no excess against THIS reference; but the
+  Newtonian value itself runs from 1.02-1.03 (thermal) over 1.05-1.06 (index fitted on the angles) to
+  1.06-1.09 (matched companions). The honest sentence: the residual does not establish an excess.
+- Composition: the two geometric terms 0.023-0.025 (checked by switching them off, calcs/dr4_wx_e3_geom.py),
+  the eccentricity index falling with separation 0.02-0.04, DR4 noise nil, EDR3 noise 0.008.
+- WB5 pairs (large EDR3 errors): the ratio is 1.019 in DR4 and 1.097 in EDR3; read with formal EDR3 errors
+  the pairs below 1e-10 m/s2 show 1.04 [0.99, 1.09], with the measured factor 1.00, in DR4 0.98.
+- The caution: Paper 1's clean pairs read 1.06 [1.03, 1.10] at 2-6 kAU, the WB5 clean pairs 0.97 [0.95,
+  0.99]. Same catalogue, same method. At 6-20 kAU both read 0.98-0.99. The morning's intervals do not
+  hold a difference between samples of that size.
+
+The notices (f9db6a0): Paper 1 header (long: 1,350 words), Papers 2, 3, F one each, README paragraph, 14
+ledger rows. Three readers before placement, a fourth after; each round found a different false sentence.
+
+Traps met (continuing the count):
+- #78 I recommended a run whose premise our record had already answered. Grep IDEA-INDEX before
+  RECOMMENDING a test to the author, not only before running one.
+- #79 A reading fixed beforehand whose first clause compared two references on one sky ("formal minus
+  measured"): the gates on simulated skies decided it before the sky did (+0.028 against a mark of 0.03).
+  Count a reading on mocks before fixing it; if mocks alone decide it, it is not a reading of the sky.
+- #80 Where the three-point step was fixed: wrong in three successive drafts (9G; then 9C; right: a cell
+  of the 12-02 table, carried over by 9C on 12-19). A helper's inventory had it wrong and I copied it.
+  Open DR4.md at the line before writing any sentence about what a signed table says.
+- #81 An attribution read off a ladder ("0.025 are the geometric terms") without the run that switches
+  the ingredient off. The run took 20 seconds. Make it before the sentence.
+- #82 "These pairs failed the paper's precision cut": the list also moved the distance limit. Read the
+  registration's Sample section before describing a sample in one clause.
+- #83 `git checkout -- file` gives the working copy CRLF endings; my placing script asserts LF. Convert
+  back first. And calcs/convert_p1_mnras.py writes the tex BEFORE its assertion fails: it left a changed
+  tex behind (restored). It lacks three Greek letters since draft 0.22; the tex is at correction 25.
+- #84 The intervals of the morning's read are resampling intervals of one sample; two samples of one
+  catalogue differ by more. A bound from one sample needs a second sample before it is called a bound.
+
+Do not redo: `sky` of calcs/dr4_wx_e3.py (either loader); the geometry check; the notices' gate runs
+(scratch records gates_before, gates_after2). Suite 0818 fails on one 70-word sentence since before today.
+
+The fork, in plain terms: the method reads wide against close pairs, so any difference in mass or distance
+between a bin and the close pairs leaks into the answer (the reference is 4-12 per cent slow, by mass and
+distance). Next step proposed to the author: take the close-pair anchor matched in mass and distance to
+each bin, on both samples together (53,000 pairs). If the two samples then agree at 2-6 kAU, the read is
+worth trusting bin by bin; if not, the reference needs its masses fixed first. Second thread: the index
+that falls with separation against the published superthermal law; an oversized radial geometric term in
+the reference would produce exactly that (0.014 in Paper 1's injection against 0.025 here).
+
 ## 2026-12-22, morning -- after WB5: the noise found, the pairs read against Newton, no boost
 
 The author's word after WB5's LIMIT: "find the noise and move towards trying to read what is actually

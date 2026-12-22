@@ -9,31 +9,31 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-22 09:09 UTC = 10:09 CET; state: private/t3_prep/STATE.md)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-22 16:19 UTC = 17:19 CET; state: private/t3_prep/STATE.md)
 
 - Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8),
   §9B (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions (a3d2a43, 1a235e7).
 - **Test 3 STOPPED: contributes 0, never restarted, Test 4 not run; DESCRIPTIVE READ (14,070
   pairs): no letter.** 8 moves only by Test 5 or P10.
-- **PAPER 1 (0.22): new title, notice 28 + dated addition (bbd7334); limit still withdrawn; revised
-  draft the author's; count 27.** MODEL DEFECT (5b2c6b0) corrected in STAGE 4QK (4QL, 4QM).
-- **DR4 tests WB1 to WB4 (§9C to §9F) each STOPPED at a gate; contribute 0. WB5, THE PLAIN TEST
-  (§9G 445c47d; registration e46d11e; read 24d6ba7, 12-21 22:57 UTC): LIMIT, CELL -3, ANOMALY-REAL
-  35 -> 32, mechanism 8; T 4-5x beyond Newtonian mocks (second record 87286a9, look fc665cf);
-  ledger note 3c27083. The wide pairs are READ. FROZEN: every calcs/dr4_wb1_* to dr4_wb5_* file,
-  their records and hash-listed files; nothing of them is rerun.**
-- **OPEN READ after WB5 (DR4-OPEN-READ.md; plan 1afedc9 before every look; author 12-22: find the
-  noise, read what is there; DESCRIPTIVE, no letter, no cell, 32 and 8 unchanged). NOISE (33124a3):
-  DR4 errors of clean pairs are the formal ones to about 10 per cent (parallax differences 1.05-1.21;
-  one new archive query), so the fitted factor of 3-12 was never noise; DR4 flags a companion in 14
-  per cent of pairs. READ (program a1ab85b before its ONE sky run; outcome 0c1d2a8; figure
-  figures/dr4_wx_gamma.png): against a pair-by-pair Newtonian reference the clean wide pairs read
-  0.97, 0.99, 0.90 of the close pairs' velocity scale (2-6, 6-20, 20-50 kAU), 0.98 [0.94, 1.03]
-  below 1e-10 m/s2; the law predicts 1.05, 1.10, 1.08: above the upper 95 per cent end in every bin;
-  6-20 kAU allows 0.14-0.22 of its strength (0.45-0.58 for Q2 alone). Angles ask for a very-eccentric
-  share of 0.00-0.10, not 0.20. CONDITIONAL: reference 4-12 per cent slow in absolute terms by mass
-  and distance; widest bin 10 per cent low, unexplained. Never run `sky` of calcs/dr4_wx_read.py
-  again. OWED: the author's reading; no paper edit before he calls it.**
+- **DR4 tests WB1 to WB4 (§9C to §9F) each STOPPED; 0. WB5 (§9G 445c47d; registration e46d11e; read
+  24d6ba7, 12-21 22:57 UTC): LIMIT, CELL -3 (a cell of the 12-02 table, carried over by §9C),
+  ANOMALY-REAL 35 -> 32, mechanism 8. The wide pairs are READ. FROZEN: every calcs/dr4_wb1_* to
+  dr4_wb5_* file, their records and hash-listed files; nothing of them is rerun.**
+- **OPEN READ (DR4-OPEN-READ.md, seven dated additions; DESCRIPTIVE, no letter, no cell, 32 and 8
+  unchanged). Morning (0c1d2a8): DR4 errors formal to 10 per cent; clean wide pairs 0.97, 0.99, 0.90
+  of the close pairs' scale against a pair-by-pair Newtonian reference; law 1.05, 1.10, 1.08.
+  Afternoon, STEP X (plan a205181, program 4f71c72, outcome 29e843f, corrections f9db6a0): Paper 1's
+  ratio 1.060 is the same in EDR3 and DR4 on its own 14,070 pairs; its Newtonian value is 1.02-1.03
+  (thermal), 1.05-1.06 (index fitted on the angles), 1.06-1.09 (matched companions): THE RESIDUAL
+  DOES NOT ESTABLISH AN EXCESS; weakest element: an eccentricity index that falls with separation.
+  On the WB5 pairs EDR3 read with formal errors shows a false 4 per cent excess below 1e-10.
+  CAUTION: Paper 1's clean pairs read 1.06 [1.03, 1.10] at 2-6 kAU where WB5's read 0.97 [0.95,
+  0.99]; at 6-20 kAU both 0.98-0.99. Never run `sky` of calcs/dr4_wx_read.py or calcs/dr4_wx_e3.py
+  again. NEXT (proposed, not run): the same read with the close-pair anchor matched in mass and
+  distance, on both samples together.**
+- **PAPERS: notices of 2026-12-22 in Papers 1, 2, 3, F and the README (f9db6a0); 14 ledger rows;
+  Paper 1 stays 0.22, count 27, limit withdrawn, revised draft the author's. Predating the edit: suite
+  0818 fails on a 70-word sentence; convert_p1_mnras.py lacks 3 Greek letters; README L130 "our upper limit".**
 - **IDEA-INDEX.md**: grep before any new test; one row per verdict (calcs/index_add.py). **OBJECT
   TABLE: 2 of 6 locked tests spent; never rerun object_locked.py except with `check`.**
 
