@@ -902,3 +902,93 @@ five times the one seen. And reading 2', if it comes out, says that the mix of m
 does not account for the gap; it does not say that the gap is real.
 
 Next: one run on the sky (`sky`), which reads the DR4 velocities of both samples already read.
+
+## Dated addition, 2026-12-22, 17:39 UTC: outcome of step M (the anchor matched in mass and distance)
+
+Run: `sky`, 17:31:34 to 17:32:53 UTC, record data/dr4_wx_match_sky.txt, with the program of the
+ninth addition. No archive query. The unmatched numbers of both samples came out again to four
+decimals. Intervals are the 5th and 95th percentile over 2,000 resamples of the pairs.
+
+1. Matching changes almost nothing.
+
+    sample, bin                 unmatched (step R)       matched in mass and distance (M1)
+    WB5 main, 2-6 kAU           0.966 [0.947, 0.991]     0.972 [0.952, 0.997]
+    WB5 main, 6-20 kAU          0.991 [0.956, 1.015]     0.998 [0.962, 1.023]
+    WB5 main, 20-50 kAU         0.904 [0.879, 0.975]     0.911 [0.884, 0.981]
+    paper's clean, 2-6 kAU      1.061 [1.026, 1.101]     1.061 [1.027, 1.101]
+    paper's clean, 6-20 kAU     0.984 [0.928, 1.024]     0.985 [0.930, 1.027]
+    paper's clean, 20-50 kAU    1.018 [0.932, 1.122]     1.018 [0.932, 1.124]
+
+   The correction is -0.006 to -0.007 in the logarithm for the WB5 pairs and below 0.001 for the
+   paper's pairs. No pair was dropped by M1 (9 of 9 cells usable in every bin). The variants (mass
+   alone,
+   distance alone, the fainter star's absolute magnitude, a third axis of velocity error, an anchor
+   above 1e-8 m/s^2 only, the reference with matched companions) give corrections between -0.010
+   and +0.007; a quality quartile taken alone gives up to 0.018. The second estimator (M2) reads
+   0.971, 0.999, 0.930 on the WB5 pairs and 1.076, 1.001, 1.012 on the paper's, within 0.02 of M1.
+   Its fit on the close pairs has a slope in ln mass of -0.062 [-0.104, -0.019] (WB5) and -0.045
+   [-0.109, +0.003] (paper's): lighter pairs lie higher above the reference. The slope in ln
+   distance is +0.024 [-0.026, +0.078] and +0.018 [-0.024, +0.077]: none is shown.
+
+2. The reading. The conditions of reading 4 were met (gates; no pair lost in the cells of M1, 0.949
+   of the WB5 pairs kept in the common cells of M3; the control of item 5 inside 0.95 to 1.05). The
+   unmatched difference between the samples at 2 to 6 kAU is +0.094 [+0.053, +0.137], and matching
+   each bin's close pairs in mass and distance changes it by S = -0.006 [-0.014, +0.004]. Reading
+   2': that matching does not account for the gap.
+
+3. Where the gap sits (description; M3 and its variants carry no reading). At 2 to 6 kAU the angles
+   of the paper's pairs ask for an eccentricity index of 2.1 and those of the WB5 pairs for 1.5.
+   With the two indices exchanged the unmatched difference is +0.003 [-0.038, +0.046]; with one
+   index per bin fitted on both samples together (1.6, 1.6, 1.3, 0.8) it is +0.049 [+0.008,
+   +0.092]; at a common composition and that common index (M3) it is +0.001 [-0.093, +0.053]. So
+   about half of the gap is the difference between the two fitted indices: it sits in the
+   reference, not in the velocities. The other half, 0.05, is 1.4 times the scatter of that
+   difference on Newtonian skies (0.034, ninth addition); its own interval excludes 0. One line
+   points elsewhere and is too wide to weigh: with both samples' wide pairs brought to one
+   composition and each sample keeping its own index (M3), the difference is +0.046 [-0.049,
+   +0.098]. Why the paper's pairs ask for 2.1 in this bin is not known. At 20 to 50 kAU the
+   unmatched difference is +0.118 [+0.001, +0.214], +0.111 [-0.006, +0.208] after matching, and no
+   variant of the index removes it; there the paper's sample has 153 pairs.
+
+4. Both samples as one: 21,709 clean pairs, matched, one index per bin.
+
+    2-6 kAU     0.988 [0.972, 1.011]     (6,576 wide pairs)
+    6-20 kAU    0.989 [0.961, 1.012]     (3,163)
+    20-50 kAU   0.934 [0.897, 0.996]     (679)
+
+   With each sample's own index: 0.993, 0.991, 0.938. The law's values of step L (1.05, 1.10, 1.08)
+   belong to the unmatched statistic on the WB5 pairs and are an orientation here, not a
+   comparison; gate (d) showed that matching keeps a factor that depends on acceleration.
+
+5. The control where no law acts, outer against inner half of the close bin: 1.000 [0.971, 1.029]
+   on the WB5 pairs and 1.012 [0.978, 1.072] on the paper's.
+
+6. The offset of the close pairs, percentile by percentile (M5; description, its reading was
+   withdrawn). WB5 close pairs lie above the reference by 0.065 [0.039, 0.085], 0.081, 0.080 and
+   0.092 at the 25th, 50th, 75th and 90th percentile: on these pairs the whole distribution is
+   shifted, not its upper part alone. Lighter minus heavier pairs: 0.03 and 0.04 at the 25th
+   percentile, with intervals that hold 0, and 0.08 and 0.05 at the median (nearer and farther
+   half). The paper's close pairs: 0.011 [-0.014, +0.042], 0.032, 0.028, 0.040, so their 25th
+   percentile is not shown to be shifted; its cleanest quality quartile shows no offset (-0.032
+   [-0.065, +0.011], -0.002, 0.005, 0.012), its second quartile 0.059, 0.061, 0.058, 0.062. On the
+   WB5 pairs the two quartiles give 0.047, 0.078, 0.076, 0.081 and 0.075, 0.083, 0.085, 0.098: a
+   growth with the quality statistic is clear on the paper's pairs only. Two candidates fit what is
+   seen and nothing here tells them apart: unseen extra mass in one of the stars (a closer
+   companion adds mass and raises the statistic), and a mass scale that is low for light stars.
+
+7. What stands.
+   (a) Matching each bin's close pairs in mass and distance does not bring the two samples
+       together, and it moves the read of the third addition by 0.007 at most.
+   (b) The caution E3 of the sixth addition is narrowed. Half of the disagreement at 2 to 6 kAU
+       belongs to the two fitted eccentricity indices; what remains is 0.05, 1.4 times the scatter
+       on Newtonian skies. The intervals of step R do not hold the uncertainty of the fitted
+       index: refitting it widens them by a factor of 1.30 at 2 to 6 kAU on the WB5 pairs (third
+       addition); on the paper's pairs that factor was not measured.
+   (c) Both samples together read 0.99, 0.99 and 0.93 of the close pairs' scale. At 2 to 20 kAU the
+       wide pairs move as the close ones do to within about 1 per cent, with ranges of 0.02 to 0.03
+       on either side.
+   (d) Not explained: the index of 2.1 at 2 to 6 kAU on the paper's pairs; the widest bin, low in
+       the pooled sample (0.93) and different between the samples; the origin of the close pairs'
+       offset.
+
+None of this is a test; no probability moves.

@@ -1,0 +1,188 @@
+dr4_wx_match.py mode sky; started 2026-12-22T17:31:34Z (UTC, from the clock)
+program calcs/dr4_wx_match.py SHA-256 951dd7e20fc1953cce10552752e00b2c3d23148779b151112a0dace29eb5536c
+imported calcs/dr4_wx_read.py SHA-256 aa5a2525c6da6aa8ee4e44074e2e53edc169c2a0d65d8e7e73b69ede2380ace2 (asserted)
+imported calcs/dr4_wx_common.py SHA-256 9d2aae6c52f46f9a0823794efbfcd80cfcf01730c7e354f708412fa0b75d758a (asserted)
+imported calcs/dr4_wx_p1pairs.py SHA-256 1fc72798883325c6d9c749300804e5aafa9834f63d01e999712e79c376f551d9
+imported calcs/dr4_wx_e3.py SHA-256 c053408a8f365602465915e6852b7c0d4cb83442d69d2b6cdb8a9591912b1a54
+factor file data/dr4_wx_factors_kke.txt sha256 1a082660e2242b6ef033c0e8308a4d21ba3bccfde0a8778ef678eeb127a2f87f: k [1.054, 1.208, 1.112, 1.078, 1.062], kE [1.499, 1.449, 1.416, 1.449, 1.424] (by angular slice)
+sample wb5: calcs/dr4_wx_common.load_pairs(); main sample 15555 pairs; bins 7741/4904/2384/526; pairs without a surviving reference draw 0
+sample p1: calcs/dr4_wx_p1pairs.load_pairs_p1(); main sample 6154 pairs; bins 3550/1672/779/153; pairs without a surviving reference draw 0
+pairs in both samples: 0
+REAL SKY: 2000 resamples (index per bin held; an index refitted in every resample widened the 16-84 interval of the unmatched wb5 numbers by 1.2 to 1.3, data/dr4_wx_sky.txt); every [ , ] is [5th, 95th]
+  index per bin fitted on the angles, wb5: 1.6, 1.5, 1.3, 0.9; with companions 1.6, 1.5, 1.3, 0.8; Q1 1.7, 1.6, 1.3, 0.5; Q2 1.5, 1.4, 1.3, 1.4
+  index per bin fitted on the angles, p1: 1.5, 2.1, 1.3, 0.6; with companions 1.5, 2.2, 1.3, 0.6; Q1 1.7, 1.9, 0.9, 0.6; Q2 1.3, 2.3, 1.8, 0.5
+
+(i) IDENTITY [REAL SKY]: the unmatched number of step R (dr4_wx_read.estimate) against the recorded one, 4 decimals
+  wb5: 0.9658, 0.9907, 0.9042; recorded 0.9658, 0.9907, 0.9042  PASS
+   p1: 1.0607, 0.9841, 1.0178; recorded 1.0607, 0.9841, 1.0178  PASS
+  wb5 without companions: M1 uniform 0.9657717908, 0.9906665484, 0.9042386074; step R 0.9657717908, 0.9906665484, 0.9042386074; equal
+  wb5 matched companions: M1 uniform 0.9551881047, 0.9733306735, 0.8868193838; step R 0.9551881047, 0.9733306735, 0.8868193838; equal (information)
+  p1 without companions: M1 uniform 1.0607370202, 0.9841496917, 1.0178377980; step R 1.0607370202, 0.9841496917, 1.0178377980; equal
+  p1 matched companions: M1 uniform 1.0371319313, 0.9645544993, 1.0199471274; step R 1.0371319313, 0.9645544993, 1.0199471274; equal (information)
+  M1 with uniform weights == step R, bit for bit: PASS
+
+(ii) SUPPORT
+  edges wb5: mass [0.853 1.199] Msun, distance [136.2 187. ] pc (terciles of the close pairs)
+  edges p1: mass [1.109 1.563] Msun, distance [ 85.9 127.5] pc (terciles of the close pairs)
+  sample bin | cells (usable) | share dropped wide, close | n close, effective n after weighting, largest weight over mean | mean ln mass: bin, anchor weighted, anchor unweighted | mean ln distance: the same
+  wb5   2-6 kAU | 9 (9) | 0.0000, 0.0000 | 7741, 6708, 1.65 | +0.1424, +0.1288, -0.0051 | +5.1448, +5.1334, +5.0328
+  wb5  6-20 kAU | 9 (9) | 0.0000, 0.0000 | 7741, 6473, 1.68 | +0.1561, +0.1463, -0.0051 | +5.1626, +5.1475, +5.0328
+  wb5 20-50 kAU | 9 (9) | 0.0000, 0.0000 | 7741, 5778, 1.95 | +0.2048, +0.1824, -0.0051 | +5.2011, +5.1864, +5.0328
+   p1   2-6 kAU | 9 (9) | 0.0000, 0.0000 | 3550, 3244, 1.40 | +0.3111, +0.3015, +0.2258 | +4.7446, +4.7181, +4.5997
+   p1  6-20 kAU | 9 (9) | 0.0000, 0.0000 | 3550, 2997, 1.57 | +0.3368, +0.3357, +0.2258 | +4.7795, +4.7587, +4.5997
+   p1 20-50 kAU | 9 (9) | 0.0000, 0.0000 | 3550, 2587, 1.81 | +0.3749, +0.3631, +0.2258 | +4.8559, +4.8288, +4.5997
+  M3, common cells (edges: terciles of the pooled close pairs; mass [0.91  1.315], distance [117.7 169.3] pc; usable: >= 30 close and >= 5 wide pairs in BOTH samples):
+        2-6 kAU: usable 8 of 9; share kept p1 wide 1.0000 close 1.0000, wb5 wide 0.9486 close 0.9487; effective n p1 476/1672, 735/3550; wb5 3601/4904, 5332/7741
+       6-20 kAU: usable 8 of 9; share kept p1 wide 1.0000 close 1.0000, wb5 wide 0.9497 close 0.9487; effective n p1 230/779, 697/3550; wb5 1671/2384, 5246/7741
+      20-50 kAU: usable 5 of 9; share kept p1 wide 0.7843 close 0.7575, wb5 wide 0.6103 close 0.5616; effective n p1 75/153, 952/3550; wb5 279/526, 3161/7741
+
+(iii) THE CORRECTION ln(unmatched/matched) = offset of the reweighted close pairs minus offset of all close pairs; close pairs and the wide pairs' covariates only; where wide pairs are dropped (share in brackets) their removal is not in it. A positive value means that matching lowers the number
+  wb5: columns 2-6 kAU | 6-20 kAU | 20-50 kAU
+               M1, mass x distance (primary): -0.0063 [-0.0112, +0.0002] (0.000) | -0.0071 [-0.0131, -0.0002] (0.000) | -0.0070 [-0.0150, +0.0017] (0.000)
+                                  mass alone: -0.0076 [-0.0125, -0.0022] (0.000) | -0.0092 [-0.0146, -0.0029] (0.000) | -0.0101 [-0.0173, -0.0028] (0.000)
+                              distance alone: -0.0016 [-0.0062, +0.0029] (0.000) | -0.0027 [-0.0071, +0.0030] (0.000) | -0.0026 [-0.0094, +0.0046] (0.000)
+        abs. mag. of fainter star x distance: -0.0039 [-0.0078, +0.0019] (0.001) | -0.0046 [-0.0089, +0.0018] (0.002) | -0.0060 [-0.0129, +0.0028] (0.004)
+            mass x distance x velocity error: -0.0063 [-0.0114, +0.0003] (0.000) | -0.0077 [-0.0146, -0.0008] (0.000) | -0.0064 [-0.0142, +0.0027] (0.000)
+           close pairs above 1e-8 m/s^2 only: -0.0058 [-0.0568, +0.0233] (0.139) | -0.0075 [-0.0621, +0.0217] (0.144) | -0.0074 [-0.0699, +0.0235] (0.160)
+                    quality quartile 1 alone: -0.0105 [-0.0188, -0.0004] (0.000) | -0.0158 [-0.0234, -0.0026] (0.000) | -0.0164 [-0.0266, -0.0020] (0.000)
+                    quality quartile 2 alone: +0.0001 [-0.0076, +0.0084] (0.000) | -0.0008 [-0.0101, +0.0083] (0.000) | +0.0010 [-0.0125, +0.0141] (0.000)
+           reference with matched companions: -0.0059 [-0.0105, +0.0013] (0.000) | -0.0066 [-0.0119, +0.0011] (0.000) | -0.0064 [-0.0136, +0.0037] (0.000)
+  p1: columns 2-6 kAU | 6-20 kAU | 20-50 kAU
+               M1, mass x distance (primary): -0.0003 [-0.0079, +0.0066] (0.000) | -0.0008 [-0.0117, +0.0071] (0.000) | +0.0003 [-0.0133, +0.0145] (0.000)
+                                  mass alone: -0.0014 [-0.0086, +0.0002] (0.000) | -0.0026 [-0.0129, +0.0002] (0.000) | -0.0030 [-0.0164, +0.0004] (0.000)
+                              distance alone: +0.0026 [-0.0044, +0.0087] (0.000) | +0.0040 [-0.0054, +0.0114] (0.000) | +0.0043 [-0.0082, +0.0152] (0.000)
+        abs. mag. of fainter star x distance: -0.0002 [-0.0064, +0.0084] (0.012) | +0.0021 [-0.0079, +0.0106] (0.021) | -0.0005 [-0.0133, +0.0136] (0.013)
+            mass x distance x velocity error: -0.0005 [-0.0085, +0.0080] (0.004) | -0.0012 [-0.0126, +0.0077] (0.001) | -0.0006 [-0.0157, +0.0150] (0.000)
+           close pairs above 1e-8 m/s^2 only: -0.0017 [-0.0368, +0.0180] (0.000) | -0.0007 [-0.0400, +0.0194] (0.000) | +0.0073 [-0.0347, +0.0379] (0.000)
+                    quality quartile 1 alone: +0.0097 [-0.0043, +0.0187] (0.000) | +0.0123 [-0.0048, +0.0281] (0.000) | +0.0180 [-0.0129, +0.0401] (0.000)
+                    quality quartile 2 alone: -0.0057 [-0.0172, +0.0040] (0.000) | -0.0052 [-0.0197, +0.0076] (0.000) | -0.0038 [-0.0217, +0.0169] (0.000)
+           reference with matched companions: -0.0002 [-0.0077, +0.0072] (0.000) | +0.0013 [-0.0112, +0.0085] (0.000) | +0.0023 [-0.0122, +0.0162] (0.000)
+
+(iv) M1, THE MATCHED NUMBER (1 = Newtonian reference relative to the close pairs)
+  wb5: columns 2-6 kAU | 6-20 kAU | 20-50 kAU
+                          unmatched (step R): 0.9658 [0.9473, 0.9910] | 0.9907 [0.9560, 1.0153] | 0.9042 [0.8788, 0.9754]
+               M1, mass x distance (primary): 0.9719 [0.9517, 0.9965] | 0.9977 [0.9619, 1.0231] | 0.9106 [0.8838, 0.9810]
+                                  mass alone: 0.9731 [0.9536, 0.9992] | 0.9999 [0.9642, 1.0246] | 0.9135 [0.8869, 0.9835]
+                              distance alone: 0.9673 [0.9481, 0.9924] | 0.9933 [0.9577, 1.0178] | 0.9066 [0.8801, 0.9765]
+        abs. mag. of fainter star x distance: 0.9696 [0.9491, 0.9940] | 0.9952 [0.9587, 1.0195] | 0.9099 [0.8820, 0.9794]
+            mass x distance x velocity error: 0.9719 [0.9517, 0.9968] | 0.9983 [0.9626, 1.0240] | 0.9101 [0.8829, 0.9800]
+           close pairs above 1e-8 m/s^2 only: 0.9716 [0.9395, 1.0310] | 0.9976 [0.9516, 1.0578] | 0.9120 [0.8691, 1.0120]
+      quality quartile 1 alone (no matching): 0.9521 [0.9241, 0.9817] | 0.9781 [0.9421, 1.0147] | 0.8686 [0.8176, 0.9649]
+                    quality quartile 1 alone: 0.9622 [0.9322, 0.9910] | 0.9936 [0.9527, 1.0277] | 0.8830 [0.8293, 0.9779]
+      quality quartile 2 alone (no matching): 0.9896 [0.9572, 1.0289] | 1.0057 [0.9542, 1.0485] | 0.9439 [0.8971, 1.0516]
+                    quality quartile 2 alone: 0.9895 [0.9565, 1.0293] | 1.0065 [0.9550, 1.0498] | 0.9429 [0.8935, 1.0507]
+    reference with matched companions (no matching): 0.9552 [0.9368, 0.9811] | 0.9733 [0.9398, 0.9982] | 0.8868 [0.8587, 0.9587]
+           reference with matched companions: 0.9608 [0.9402, 0.9858] | 0.9798 [0.9447, 1.0046] | 0.8925 [0.8617, 0.9636]
+  p1: columns 2-6 kAU | 6-20 kAU | 20-50 kAU
+                          unmatched (step R): 1.0607 [1.0261, 1.1010] | 0.9841 [0.9284, 1.0240] | 1.0178 [0.9315, 1.1220]
+               M1, mass x distance (primary): 1.0610 [1.0271, 1.1008] | 0.9849 [0.9303, 1.0266] | 1.0176 [0.9315, 1.1235]
+                                  mass alone: 1.0622 [1.0297, 1.1057] | 0.9867 [0.9334, 1.0300] | 1.0209 [0.9373, 1.1290]
+                              distance alone: 1.0580 [1.0251, 1.0977] | 0.9803 [0.9269, 1.0212] | 1.0135 [0.9303, 1.1200]
+        abs. mag. of fainter star x distance: 1.0641 [1.0263, 1.1005] | 0.9825 [0.9284, 1.0236] | 1.0184 [0.9327, 1.1274]
+            mass x distance x velocity error: 1.0608 [1.0265, 1.1007] | 0.9854 [0.9322, 1.0263] | 1.0184 [0.9326, 1.1258]
+           close pairs above 1e-8 m/s^2 only: 1.0625 [1.0279, 1.1233] | 0.9848 [0.9301, 1.0387] | 1.0105 [0.9212, 1.1241]
+      quality quartile 1 alone (no matching): 1.0546 [1.0007, 1.1049] | 0.9721 [0.8918, 1.0194] | 1.1537 [1.0086, 1.2653]
+                    quality quartile 1 alone: 1.0444 [0.9927, 1.0997] | 0.9602 [0.8833, 1.0115] | 1.1332 [0.9922, 1.2563]
+      quality quartile 2 alone (no matching): 1.0878 [1.0326, 1.1375] | 1.0020 [0.9218, 1.0811] | 0.9187 [0.7983, 1.0122]
+                    quality quartile 2 alone: 1.0940 [1.0367, 1.1430] | 1.0072 [0.9240, 1.0864] | 0.9222 [0.7977, 1.0144]
+    reference with matched companions (no matching): 1.0371 [1.0013, 1.0818] | 0.9646 [0.9112, 1.0064] | 1.0199 [0.9328, 1.1245]
+           reference with matched companions: 1.0374 [1.0017, 1.0816] | 0.9633 [0.9116, 1.0080] | 1.0176 [0.9324, 1.1244]
+
+(v) M2: median over the pairs of ln v~ minus the median of the pair's own reference draws
+  wb5: columns 2-6 kAU | 6-20 kAU | 20-50 kAU
+        minus the close pairs median, no fit: 0.9633 [0.9464, 0.9900] | 0.9889 [0.9655, 1.0177] | 0.9158 [0.8770, 0.9592]
+       minus the fit on the close pairs (M2): 0.9713 [0.9495, 0.9982] | 0.9990 [0.9709, 1.0264] | 0.9298 [0.8761, 0.9758]
+    raw median residual (ln): close +0.0798; wide +0.0425, +0.0687, -0.0081
+    coefficients (covariates centred on the close pairs): constant +0.0728 [+0.0572, +0.0882]; ln mass -0.0622 [-0.1042, -0.0194]; ln distance +0.0236 [-0.0257, +0.0775]; product +0.0797 [-0.0242, +0.1733]
+  p1: columns 2-6 kAU | 6-20 kAU | 20-50 kAU
+        minus the close pairs median, no fit: 1.0679 [1.0322, 1.1085] | 0.9918 [0.9532, 1.0336] | 1.0124 [0.9290, 1.0849]
+       minus the fit on the close pairs (M2): 1.0756 [1.0332, 1.1111] | 1.0009 [0.9504, 1.0371] | 1.0124 [0.9201, 1.0922]
+    raw median residual (ln): close +0.0324; wide +0.0981, +0.0242, +0.0447
+    coefficients (covariates centred on the close pairs): constant +0.0210 [-0.0002, +0.0457]; ln mass -0.0450 [-0.1091, +0.0030]; ln distance +0.0179 [-0.0242, +0.0769]; product +0.1020 [-0.0252, +0.2099]
+
+(vi) M3: both samples at the common composition; d = ln(p1) - ln(wb5), joint resamples. DESCRIPTION ONLY: readings 1 to 3 on d were withdrawn before the look (gate (e) FAILED)
+  common index per bin (pooled fit): 1.6, 1.6, 1.3, 0.8
+  2-6 kAU: unmatched p1 1.0607 [1.0261, 1.1010], wb5 0.9658 [0.9473, 0.9910], d +0.0938 [+0.0528, +0.1371]
+       own index (primary): p1 1.0210 [0.9349, 1.0707], wb5 0.9750 [0.9537, 1.0034], d +0.0460 [-0.0487, +0.0983]
+           index exchanged: p1 0.9759 [0.8941, 1.0235], wb5 1.0203 [0.9980, 1.0500], d -0.0444 [-0.1385, +0.0073]
+          one common index: p1 0.9829 [0.9007, 1.0306], wb5 0.9819 [0.9604, 1.0105], d +0.0010 [-0.0933, +0.0530]
+      unmatched d with the index exchanged: +0.0033 [-0.0377, +0.0461]
+      unmatched d with the index common: +0.0487 [+0.0076, +0.0916]
+  6-20 kAU: unmatched p1 0.9841 [0.9284, 1.0240], wb5 0.9907 [0.9560, 1.0153], d -0.0066 [-0.0684, +0.0446]
+       own index (primary): p1 1.0101 [0.9108, 1.1415], wb5 1.0101 [0.9736, 1.0427], d +0.0000 [-0.1107, +0.1259]
+           index exchanged: p1 1.0031 [0.9046, 1.1335], wb5 1.0171 [0.9802, 1.0499], d -0.0138 [-0.1245, +0.1126]
+          one common index: p1 1.0031 [0.9046, 1.1335], wb5 1.0101 [0.9736, 1.0427], d -0.0069 [-0.1176, +0.1193]
+      unmatched d with the index exchanged: -0.0204 [-0.0821, +0.0308]
+      unmatched d with the index common: -0.0135 [-0.0751, +0.0378]
+  20-50 kAU: unmatched p1 1.0178 [0.9315, 1.1220], wb5 0.9042 [0.8788, 0.9754], d +0.1183 [+0.0006, +0.2142]
+       own index (primary): p1 0.9851 [0.8342, 1.1354], wb5 0.9184 [0.8304, 0.9682], d +0.0701 [-0.0997, +0.2455]
+           index exchanged: p1 1.0019 [0.8478, 1.1542], wb5 0.9038 [0.8172, 0.9535], d +0.1030 [-0.0662, +0.2787]
+          one common index: p1 0.9945 [0.8420, 1.1452], wb5 0.9117 [0.8245, 0.9614], d +0.0869 [-0.0830, +0.2628]
+      unmatched d with the index exchanged: +0.1495 [+0.0310, +0.2456]
+      unmatched d with the index common: +0.1327 [+0.0148, +0.2286]
+
+(vi, continued) THE SHIFT S = d_M1 - d_un that matching produces in the difference ln(p1) - ln(wb5); M1 cells of each sample
+  S depends on the close pairs' velocities and the wide pairs' masses and distances only
+    2-6 kAU: d_un +0.0938 [+0.0528, +0.1371], d_M1 +0.0878 [+0.0478, +0.1313], S -0.0060 [-0.0138, +0.0038], S/d_un -0.064; S from the close pairs alone -0.0060
+   6-20 kAU: d_un -0.0066 [-0.0684, +0.0446], d_M1 -0.0128 [-0.0716, +0.0408], S -0.0062 [-0.0160, +0.0068], S/d_un +0.946; S from the close pairs alone -0.0062  (no reading)
+  20-50 kAU: d_un +0.1183 [+0.0006, +0.2142], d_M1 +0.1111 [-0.0062, +0.2078], S -0.0072 [-0.0227, +0.0091], S/d_un -0.061; S from the close pairs alone -0.0072  (no reading)
+
+(vii) M4: outer against inner half of the close bin in separation, the inner half matched in mass and distance
+  wb5: 0.9999 [0.9713, 1.0293]; split at 1.119 kAU; usable cells 9 of 9, dropped 0.0000 outer, 0.0000 inner
+  p1: 1.0124 [0.9779, 1.0718]; split at 0.909 kAU; usable cells 9 of 9, dropped 0.0000 outer, 0.0000 inner
+
+(viii) M5, close pairs alone: percentile of ln v~ minus the same percentile of the reference; halves at the close pairs' medians. DESCRIPTION ONLY: reading 5 was withdrawn before the look
+  wb5: columns 25th | 50th | 75th | 90th
+                     all close pairs n  7741: +0.0654 [+0.0394, +0.0848] | +0.0808 [+0.0657, +0.0930] | +0.0801 [+0.0709, +0.0916] | +0.0919 [+0.0790, +0.1005]
+                  quality quartile 1 n  3909: +0.0467 [+0.0219, +0.0816] | +0.0779 [+0.0552, +0.0938] | +0.0763 [+0.0585, +0.0923] | +0.0814 [+0.0648, +0.0980]
+                  quality quartile 2 n  3832: +0.0746 [+0.0416, +0.1090] | +0.0826 [+0.0649, +0.1016] | +0.0853 [+0.0711, +0.0979] | +0.0979 [+0.0831, +0.1123]
+                     lighter, nearer n  2855: +0.0712 [+0.0336, +0.1023] | +0.1028 [+0.0835, +0.1208] | +0.0965 [+0.0805, +0.1163] | +0.0984 [+0.0765, +0.1153]
+                     heavier, nearer n  1016: +0.0411 [-0.0047, +0.0969] | +0.0249 [-0.0067, +0.0576] | +0.0278 [-0.0106, +0.0556] | +0.0562 [+0.0134, +0.0813]
+                    lighter, farther n  1016: +0.0843 [+0.0330, +0.1450] | +0.1126 [+0.0762, +0.1555] | +0.1115 [+0.0822, +0.1384] | +0.1352 [+0.1046, +0.1510]
+                    heavier, farther n  2854: +0.0463 [+0.0076, +0.0896] | +0.0667 [+0.0415, +0.0856] | +0.0708 [+0.0560, +0.0902] | +0.0779 [+0.0622, +0.0956]
+         lighter, nearer, quartile 1 n  1395: +0.0626 [+0.0151, +0.1034] | +0.1018 [+0.0758, +0.1304] | +0.1104 [+0.0828, +0.1346] | +0.0958 [+0.0663, +0.1170]
+         heavier, nearer, quartile 1 n   430: +0.0290 [-0.0331, +0.1161] | +0.0348 [-0.0350, +0.0920] | +0.0161 [-0.0470, +0.0606] | +0.0760 [+0.0270, +0.1269]
+        lighter, farther, quartile 1 n   584: +0.0839 [+0.0284, +0.1541] | +0.1062 [+0.0543, +0.1535] | +0.0737 [+0.0384, +0.1113] | +0.1220 [+0.0683, +0.1516]
+        heavier, farther, quartile 1 n  1500: +0.0255 [-0.0238, +0.0839] | +0.0520 [+0.0216, +0.0821] | +0.0587 [+0.0369, +0.0832] | +0.0562 [+0.0264, +0.0780]
+         lighter, nearer, quartile 2 n  1460: +0.0837 [+0.0284, +0.1275] | +0.1040 [+0.0723, +0.1316] | +0.0821 [+0.0679, +0.1124] | +0.0997 [+0.0647, +0.1254]
+         heavier, nearer, quartile 2 n   586: +0.0501 [-0.0411, +0.1237] | +0.0195 [-0.0189, +0.0568] | +0.0321 [-0.0169, +0.0719] | +0.0174 [-0.0198, +0.0770]
+        lighter, farther, quartile 2 n   432: +0.0845 [-0.0340, +0.1597] | +0.1387 [+0.0689, +0.1888] | +0.1665 [+0.1138, +0.2118] | +0.1373 [+0.1016, +0.1983]
+        heavier, farther, quartile 2 n  1354: +0.0799 [+0.0135, +0.1338] | +0.0776 [+0.0446, +0.1074] | +0.0888 [+0.0615, +0.1152] | +0.1009 [+0.0757, +0.1215]
+    lighter minus heavier, nearer: +0.0301 [-0.0389, +0.0871] | +0.0779 [+0.0381, +0.1108] | +0.0687 [+0.0358, +0.1142] | +0.0422 [+0.0094, +0.0909]; median minus 25th +0.0478 [-0.0026, +0.1024]
+    lighter minus heavier, farther: +0.0380 [-0.0235, +0.1068] | +0.0459 [+0.0050, +0.0979] | +0.0408 [+0.0035, +0.0720] | +0.0573 [+0.0231, +0.0806]; median minus 25th +0.0079 [-0.0468, +0.0666]
+  p1: columns 25th | 50th | 75th | 90th
+                     all close pairs n  3550: +0.0112 [-0.0139, +0.0416] | +0.0322 [+0.0101, +0.0528] | +0.0276 [+0.0096, +0.0470] | +0.0395 [+0.0237, +0.0513]
+                  quality quartile 1 n  1732: -0.0320 [-0.0653, +0.0105] | -0.0020 [-0.0300, +0.0330] | +0.0050 [-0.0175, +0.0235] | +0.0117 [-0.0124, +0.0270]
+                  quality quartile 2 n  1818: +0.0585 [+0.0229, +0.0921] | +0.0607 [+0.0345, +0.0894] | +0.0575 [+0.0293, +0.0832] | +0.0624 [+0.0449, +0.0825]
+                     lighter, nearer n  1175: +0.0546 [+0.0032, +0.0922] | +0.0437 [-0.0010, +0.0782] | +0.0446 [+0.0103, +0.0720] | +0.0465 [+0.0206, +0.0648]
+                     heavier, nearer n   600: +0.0131 [-0.0479, +0.0763] | -0.0186 [-0.0606, +0.0292] | -0.0156 [-0.0538, +0.0260] | +0.0104 [-0.0223, +0.0461]
+                    lighter, farther n   600: +0.0330 [-0.0826, +0.1111] | +0.0682 [+0.0321, +0.1204] | +0.0597 [+0.0150, +0.1067] | +0.0498 [+0.0307, +0.0872]
+                    heavier, farther n  1175: -0.0343 [-0.0750, +0.0219] | +0.0293 [-0.0055, +0.0656] | +0.0192 [-0.0015, +0.0528] | +0.0321 [-0.0001, +0.0586]
+         lighter, nearer, quartile 1 n   418: +0.0184 [-0.0452, +0.0846] | +0.0091 [-0.0431, +0.0699] | +0.0139 [-0.0294, +0.0560] | +0.0135 [-0.0405, +0.0537]
+         heavier, nearer, quartile 1 n   345: -0.0600 [-0.1335, +0.0166] | -0.0587 [-0.1068, -0.0148] | -0.0340 [-0.0839, +0.0091] | -0.0527 [-0.1190, +0.0079]
+        lighter, farther, quartile 1 n   286: -0.0753 [-0.1899, +0.0881] | +0.0290 [-0.0675, +0.0913] | +0.0104 [-0.0502, +0.0592] | +0.0240 [-0.0489, +0.0455]
+        heavier, farther, quartile 1 n   683: -0.0393 [-0.0839, +0.0315] | +0.0295 [-0.0145, +0.0741] | +0.0119 [-0.0190, +0.0554] | +0.0264 [-0.0234, +0.0564]
+         lighter, nearer, quartile 2 n   757: +0.0726 [+0.0096, +0.1352] | +0.0579 [+0.0048, +0.0996] | +0.0599 [+0.0159, +0.0934] | +0.0561 [+0.0349, +0.0860]
+         heavier, nearer, quartile 2 n   255: +0.1178 [+0.0408, +0.1903] | +0.0507 [-0.0137, +0.1112] | +0.0250 [-0.0281, +0.1231] | +0.0610 [+0.0109, +0.0961]
+        lighter, farther, quartile 2 n   314: +0.0986 [-0.0099, +0.1921] | +0.1138 [+0.0549, +0.1964] | +0.1162 [+0.0516, +0.1722] | +0.1015 [+0.0490, +0.1224]
+        heavier, farther, quartile 2 n   492: -0.0185 [-0.1050, +0.0603] | +0.0298 [-0.0370, +0.0942] | +0.0257 [-0.0032, +0.0802] | +0.0424 [-0.0023, +0.0839]
+    lighter minus heavier, nearer: +0.0415 [-0.0385, +0.1100] | +0.0623 [-0.0019, +0.1170] | +0.0601 [+0.0071, +0.1021] | +0.0362 [-0.0049, +0.0732]; median minus 25th +0.0208 [-0.0444, +0.0836]
+    lighter minus heavier, farther: +0.0673 [-0.0685, +0.1509] | +0.0389 [-0.0173, +0.0993] | +0.0405 [-0.0175, +0.0919] | +0.0176 [-0.0180, +0.0628]; median minus 25th -0.0284 [-0.0937, +0.0906]
+
+(ix) BOTH SAMPLES AS ONE, matched in the common cells, one common index per bin; beside 1
+    2-6 kAU: 0.9881 [0.9717, 1.0113]  (1); with each sample's own index 0.9926 [0.9762, 1.0160]; n wide 6576, close 11291, usable cells 9, wide dropped 0.0000
+   6-20 kAU: 0.9892 [0.9608, 1.0121]  (1); with each sample's own index 0.9910 [0.9625, 1.0140]; n wide 3163, close 11291, usable cells 9, wide dropped 0.0000
+  20-50 kAU: 0.9340 [0.8968, 0.9963]  (1); with each sample's own index 0.9377 [0.9006, 1.0004]; n wide 679, close 11291, usable cells 9, wide dropped 0.0000
+  Orientation only, not a comparison: the law's values of step L, 1.05, 1.10, 1.08, belong to the unmatched statistic on wb5
+
+(x) THE READINGS [REAL SKY]
+  Reading 4 (conditions), first:
+  gates record data/dr4_wx_match_gates.txt: GATES SUMMARY: a PASS; b PASS; c PASS; d PASS; e FAILED; e' PASS; f PASS; made by this version of the program
+    gates a, b, c, d, e', f passed: yes
+    share of the pairs at 2-6 kAU in usable cells >= 0.90 (M1 cells, M3 cells): wb5 1.0000, 0.9486; p1 1.0000, 1.0000: yes
+    M4 inside 0.95 to 1.05: wb5 0.9999; p1 1.0124: yes
+    => the readings below are interpreted
+  Readings 1' to 3' at 2-6 kAU: d_un +0.0938, S -0.0060 [-0.0138, +0.0038] (1': d_un > 0 and S <= -0.0469; 2': interval inside -0.03 to +0.03) => reading 2', "composition does not account for it"
+  Readings 1 to 3 on d of M3 and reading 5: withdrawn before the look
+REAL SKY: done in 78 s
+finished 2026-12-22T17:32:53Z; total run time 78.1 s

@@ -124,14 +124,15 @@ differences are the point:
 - **The error model is a result, not an input.** The joint fits demand pair-level
   velocity errors two to three times the formal Gaia values. We calibrated that demand,
   withdrew our strongest calibration when it failed a null test (correction #21),
-  and kept the weaker, null-controlled version; the origin of the extra width is
-  left open for Gaia DR4.
+  and kept the weaker, null-controlled version; the origin of the extra width was
+  left open for Gaia DR4 (what DR4 has shown since is in the status paragraph below).
 
-Within that accounting, the published Newtonian preference, the published
-detections, and our upper limit are arithmetically compatible: much of the
-disagreement traces to sample construction and the shared error model. Whether a
-small real boost remains below the limit is what Gaia DR4's companion census and
-pair-level error model will decide.
+Within that accounting, the published Newtonian preference and the published
+detections are arithmetically compatible: much of the disagreement traces to
+sample construction and the shared error model. Our own upper limit on the
+cleanest pairs was withdrawn on 2026-12-16 (the notice of that date in Paper 1):
+under the present model those fits neither exclude half the galactic strength
+nor show a boost.
 
 **The DR4 outcome table was fixed in advance and amended before the wide pairs
 were read; one registered DR4 test is complete.** On 2026-12-02, less than two
@@ -166,14 +167,20 @@ A descriptive analysis of the same pairs, not a test
 ([DR4-OPEN-READ.md](DR4-OPEN-READ.md)), finds DR4 parallax errors within about
 10% of the formal ones for clean pairs, EDR3 relative proper-motion errors too
 small by a factor of about 1.4 for clean pairs beyond 2 kAU, and a star with an
-acceleration or orbit solution in 14.1% of all pairs. Relative to the close
+acceleration or orbit solution in 14.1% of all pairs. If the proper-motion errors
+behave like the parallax errors, measurement noise does not explain the extra
+width that the fits ask for. Relative to the close
 pairs and to a Newtonian reference simulated pair by pair, the median velocities
 of the clean wide pairs are 0.97, 0.99 and 0.90 at 2 to 6, 6 to 20 and 20 to 50
 kAU, where the test's tables give 1.05, 1.10 and 1.08 for the law; the reference
 underpredicts absolute velocities by 4 to 12%, depending on mass and distance.
-Paper 1's own clean pairs give 1.06, 0.98 and 1.02, and the law's values do not
-exceed the upper ends of their intervals at 2 to 6 or 20 to 50 kAU; the
-difference between the two samples is only partly understood. For Paper 1's
+Paper 1's own clean pairs give 1.06, 0.98 and 1.02, so the law's values do not
+exceed the upper ends of their intervals at 2 to 6 or 20 to 50 kAU. About half
+of the difference between the two samples at 2 to 6 kAU lies in the
+eccentricities fitted to each sample and the rest is not understood; comparing
+each bin only with close pairs of the same mass and distance changes neither
+result by more than 0.01. Both samples together give 0.99, 0.99 and 0.93. For
+Paper 1's
 pairs the Newtonian value of the ratio of median velocities that the paper
 reports as a residual (1.060 against 1.010 to 1.020 modelled) is 1.02 to 1.09,
 depending on the eccentricity law and the hidden companions assumed, so the
@@ -192,7 +199,8 @@ identifiers and creation times.
 - **Galaxy clusters are not addressed.**
 - **Dark matter is not "disproven."** On galaxies alone, dark-matter-plus-feedback
   can mimic a lot. The binaries probe a regime where dark matter cannot act, but
-  their result is an upper limit that allows zero, so the cross-system case rests for
+  they establish no boost so far (our EDR3 limit is withdrawn, and a registered Gaia DR4
+  test prefers Newton to the law at full strength), so the cross-system case rests for
   now on the galaxy side alone: the acceleration scale matching cH₀/2π and the
   coefficient tests. We say this and no more.
 - Nothing here has passed peer review yet. Credences are stated with numbers
@@ -239,7 +247,8 @@ This program's identity is its discipline:
   no longer receives a classification); the upper limit on the cleanest strata stands
   (12–31 units where it was 13–34). The stratified fits behind that limit were refitted
   in the same correction: they had been made a day before the noise term of the model's
-  selection window took its present value and had not been run again.
+  selection window took its present value and had not been run again. That limit was
+  withdrawn on 2026-12-16 (the notice of that date in Paper 1).
   Wrong things die fast and publicly here.
 - **Signed falsifiers.** [PREDICTIONS.md](PREDICTIONS.md) lists the predictions with
   numeric kill conditions, including the parameter-free ones (example: the tail
