@@ -249,7 +249,8 @@ def _vel_block(d, pm, ok):
     cosg = np.abs(sx_*vx_+sy_*vy_)/np.maximum(np.hypot(sx_, sy_)*np.hypot(vx_, vy_), 1e-12)
     gam_d = np.degrees(np.arccos(np.clip(cosg, 0, 1)))[ok]
     return dict(vt=vt_d, gam=gam_d, vx=vx_, vy=vy_, sux=sux_, suy=suy_,
-                has_rv=(h1_ | h2_), Mtot=Mtot_d, s_d=s_d, plx=plx)
+                has_rv=(h1_ | h2_), Mtot=Mtot_d, s_d=s_d, plx=plx,
+                spx=spx, spy=spy, pmcor=pmcor_)
 
 
 def pos_angle(ra1, dec1, ra2, dec2):
@@ -439,6 +440,8 @@ def load_pairs(verbose=False, checks=None):
         flag_comp=comp['1'] | comp['2'], flag_env=env['1'] | env['2'],
         rchance=L['R_chance_align'][p], has_rv=V['has_rv'],
         sigv_kms=sigv, sig_scaled=sigv/vc, pa_deg=pa,
+        turn_ra=np.asarray(V['spx'], dtype=np.float64), turn_dec=np.asarray(V['spy'], dtype=np.float64),
+        pmcor=np.asarray(V['pmcor'], dtype=np.float64),
         vtan_ra=K474/plx*0.5*(pm['pmra1']+pm['pmra2']),
         vtan_dec=K474/plx*0.5*(pm['pmdec1']+pm['pmdec2']),
         u_par=u_par, u_perp=u_perp,
