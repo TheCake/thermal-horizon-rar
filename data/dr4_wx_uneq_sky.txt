@@ -1,0 +1,125 @@
+dr4_wx_uneq.py mode sky; started 2026-12-22T23:01:10Z (UTC, from the clock)
+program calcs/dr4_wx_uneq.py SHA-256 3999b6b119758422a197ef03a00853e6197a517a6bed0840e977f5ee7dd33b39
+imported calcs/dr4_wx_rad.py SHA-256 7e5fed1ed96a7f953f797200a8d1045eb33abeb6111eaffa7f34a2cd7341b9e2
+imported calcs/dr4_wx_idx.py SHA-256 0daf60dac902300c4fdeb67ac69daeb3cf32c93f737baf0eed24258c65f31b2c
+imported calcs/dr4_wx_read.py SHA-256 aa5a2525c6da6aa8ee4e44074e2e53edc169c2a0d65d8e7e73b69ede2380ace2 (asserted)
+imported calcs/dr4_wx_common.py SHA-256 9d2aae6c52f46f9a0823794efbfcd80cfcf01730c7e354f708412fa0b75d758a (asserted)
+imported calcs/dr4_wx_e3.py SHA-256 c053408a8f365602465915e6852b7c0d4cb83442d69d2b6cdb8a9591912b1a54
+imported calcs/dr4_wx_match.py SHA-256 951dd7e20fc1953cce10552752e00b2c3d23148779b151112a0dace29eb5536c
+imported calcs/dr4_wx_p1pairs.py SHA-256 1fc72798883325c6d9c749300804e5aafa9834f63d01e999712e79c376f551d9
+imported calcs/dr4_wx_noise.py SHA-256 8ac6112d5c7352875097142050ab2a19447ca695861e97c085b6f7a392acb83a
+gates record data/dr4_wx_uneq_gates.txt (this version of the program): GATES SUMMARY: unequal a PASS; unequal b FAILED; equal a FAILED; equal b FAILED (they count bin by bin, lines K GATE)
+factor file data/dr4_wx_factors_kke.txt sha256 1a082660e2242b6ef033c0e8308a4d21ba3bccfde0a8778ef678eeb127a2f87f: k [1.054, 1.208, 1.112, 1.078, 1.062], kE [1.499, 1.449, 1.416, 1.449, 1.424] (by angular slice)
+sample wb5: calcs/dr4_wx_common.load_pairs(); main sample 15555 pairs; bins 7741/4904/2384/526; pairs without a surviving reference draw 0
+sample p1: calcs/dr4_wx_p1pairs.load_pairs_p1(); main sample 6154 pairs; bins 3550/1672/779/153; pairs without a surviving reference draw 0
+pairs in both samples: 0
+paper's pairs: 14070; without a radial velocity: catalogue 3780, DR4 rule 89; with one in the catalogue but not under the DR4 rule 0; samples main 6154 (without: 1388, 41)
+
+IDENTITY [REAL SKY], all pairs kept, through the code of the parts; numbers to 4 decimals, index to 1; the run stops here if a line fails
+   wb5, catalogue's radial velocities, number: 0.9658, 0.9907, 0.9042; recorded 0.9658, 0.9907, 0.9042 (data/dr4_wx_match_sky.txt (i))  PASS
+   wb5, index: 1.6, 1.5, 1.3, 0.9; recorded 1.6, 1.5, 1.3, 0.9 (data/dr4_wx_match_sky.txt (i))  PASS
+    p1, catalogue's radial velocities, number: 1.0607, 0.9841, 1.0178; recorded 1.0607, 0.9841, 1.0178 (data/dr4_wx_match_sky.txt (i))  PASS
+    p1, index: 1.5, 2.1, 1.3, 0.6; recorded 1.5, 2.1, 1.3, 0.6 (data/dr4_wx_match_sky.txt (i))  PASS
+  both, catalogue's radial velocities, number: 0.9881, 0.9892, 0.9340; recorded 0.9881, 0.9892, 0.9340 (data/dr4_wx_match_sky.txt (vi), (ix))  PASS
+  both, index: 1.6, 1.6, 1.3, 0.8; recorded 1.6, 1.6, 1.3, 0.8 (data/dr4_wx_match_sky.txt (vi), (ix))  PASS
+  both as one, DR4 radial velocities, J1 (start 1.6) at 2-6 and 6-20 kAU: 0.9589, 0.9698; recorded 0.9589, 0.9698 (data/dr4_wx_rad_sky.txt)  PASS
+  both together, slope of the tilt, four bins: +0.1380, +0.1969, +0.1275, +0.1192; recorded +0.1380, +0.1969, +0.1275, +0.1192 (data/dr4_wx_rad_sky.txt)  PASS
+
+K1 [REAL SKY]: THE NUMBER (all angles, the part's own fitted index) AND J1 (folded angle below 30 degrees, reference at 1.6); 2000 resamples, [5th, 95th], index held; mock = mean and scatter per sky on the Newtonian skies of (a); columns 2-6 kAU | 6-20 kAU | 20-50 kAU
+  UNEQUAL MASSES (ratio below 0.9)
+    WB5 clean pairs; fitted index 1.4, 1.3, 1.2, 1.0; pairs 4237 wide, 6580 close | 2101 wide, 6580 close | 455 wide, 6580 close
+      number: 0.9627 [0.9412, 0.9847] | 0.9916 [0.9565, 1.0205] | 0.9228 [0.8912, 0.9994]; mock 1.0023 (0.0183) | 0.9935 (0.0217) | 0.9993 (0.0378)
+      J1    : 0.9310 [0.8964, 0.9674] (1495 wide, 2360 close in range) | 0.9794 [0.9152, 1.0222] (694 wide, 2360 close in range) | not read: gate failed; mock 1.0005 (0.0263) | 0.9951 (0.0306) | 1.0075 (0.0584)
+    the paper's clean pairs (DR4 radial velocities); fitted index 1.2, 1.8, 1.3, 0.6; pairs 1363 wide, 2702 close | 654 wide, 2702 close | 133 wide, 2702 close
+      number: 1.0606 [1.0183, 1.0972] | 0.9614 [0.8952, 1.0012] | 1.0284 [0.9634, 1.1438]; mock 1.0024 (0.0312) | 0.9965 (0.0364) | 0.9906 (0.0605)
+      J1    : 0.9802 [0.9241, 1.0492] (539 wide, 912 close in range) | 0.8368 [0.7576, 0.9454] (227 wide, 912 close in range) | not read: gate failed; mock 1.0020 (0.0355) | 0.9976 (0.0507) | 0.9924 (0.1069)
+    both as one, matched in mass and distance; fitted index 1.4, 1.4, 1.3, 0.9; pairs 5600 wide, 9282 close | 2755 wide, 9282 close | 588 wide, 9282 close
+      number: 0.9837 [0.9647, 1.0058] | 0.9831 [0.9594, 1.0138] | 0.9767 [0.9135, 1.0217]; mock 1.0022 (0.0165) | 0.9940 (0.0201) | 0.9965 (0.0328)
+      J1    : 0.9477 [0.9173, 0.9784] (2034 wide, 3272 close in range; 9 of 9 cells, wide pairs dropped 0.000) | 0.9418 [0.9022, 0.9934] (921 wide, 3272 close in range; 9 of 9 cells, wide pairs dropped 0.000) | not read: gate failed; mock 1.0016 (0.0216) | 0.9965 (0.0268) | 1.0036 (0.0524)
+      cells of the number: 9 of 9 usable, wide pairs dropped 0.000 | 9 of 9 usable, wide pairs dropped 0.000 | 9 of 9 usable, wide pairs dropped 0.000
+  NEARLY EQUAL MASSES (ratio 0.9 or more; a description)
+    WB5 clean pairs; fitted index 3.0, 2.5, 1.9, 0.2; pairs 667 wide, 1161 close | 283 wide, 1161 close | 71 wide, 1161 close
+      number: 0.9655 [0.9016, 1.0382] | 0.9842 [0.9148, 1.0562] | 0.8170 [0.7631, 0.9633]; mock 0.9990 (0.0473) | 1.0000 (0.0546) | 0.9851 (0.0880)
+      J1    : 1.0625 [0.9702, 1.1399] (268 wide, 509 close in range) GATE FAILED, DESCRIPTION ONLY | 1.0816 [0.9511, 1.1868] (110 wide, 509 close in range) GATE FAILED, DESCRIPTION ONLY | 0.9881 [0.8367, 1.6263] (22 wide, 509 close in range) GATE FAILED, DESCRIPTION ONLY; mock 1.0152 (0.0503) | 1.0051 (0.0828) | 0.9663 (0.1396)
+    the paper's clean pairs (DR4 radial velocities); fitted index 2.7, 3.0, 1.2, 0.3; pairs 309 wide, 848 close | 125 wide, 848 close | 20 wide, 848 close
+      number: 1.0794 [0.9761, 1.1745] | 1.0826 [1.0038, 1.2887] | 0.9168 [0.8013, 1.1502]; mock 0.9986 (0.0650) | 0.9963 (0.0755) | 1.0541 (0.1713)
+      J1    : 0.9796 [0.8761, 1.1379] (137 wide, 353 close in range) GATE FAILED, DESCRIPTION ONLY | 1.1593 [0.9744, 1.4224] (44 wide, 353 close in range) GATE FAILED, DESCRIPTION ONLY | 0.9125 [0.4166, 1.0917] (7 wide, 353 close in range) GATE FAILED, DESCRIPTION ONLY; mock 0.9980 (0.0786) | 1.0158 (0.1116) | 1.1032 (0.2901)
+    both as one, matched in mass and distance; fitted index 2.8, 2.9, 1.6, 0.2; pairs 976 wide, 2009 close | 408 wide, 2009 close | 91 wide, 2009 close
+      number: 1.0092 [0.9580, 1.0676] | 1.0146 [0.9612, 1.0709] | 0.8293 [0.7876, 0.8980]; mock 0.9978 (0.0371) | 0.9964 (0.0448) | 0.9947 (0.0847)
+      J1    : 1.0208 [0.9645, 1.1142] (405 wide, 862 close in range; 9 of 9 cells, wide pairs dropped 0.000) GATE FAILED, DESCRIPTION ONLY | 1.0933 [1.0017, 1.1924] (154 wide, 862 close in range; 9 of 9 cells, wide pairs dropped 0.000) GATE FAILED, DESCRIPTION ONLY | 0.9626 [0.8375, 1.1636] (29 wide, 862 close in range; 9 of 9 cells, wide pairs dropped 0.000) GATE FAILED, DESCRIPTION ONLY; mock 1.0062 (0.0444) | 1.0026 (0.0662) | 0.9803 (0.1289)
+      cells of the number: 9 of 9 usable, wide pairs dropped 0.000 | 9 of 9 usable, wide pairs dropped 0.000 | 9 of 9 usable, wide pairs dropped 0.000
+  (K1 done at 60 s)
+
+K2 [REAL SKY]: THE TILT, ln of the median v~, sky minus reference at the part's own fitted index, by folded angle; 2000 resamples, [5th, 95th]; slope per 90 degrees; mock = mean and scatter of the slope with a right index (fitted)
+  UNEQUAL MASSES (ratio below 0.9)
+    WB5 clean pairs: 0-15 | 15-30 | 30-45 | 45-60 | 60-75 | 75-90 degrees
+      0.2-2 kAU (index 1.4; pairs 1174/1186/1101/1023/1076/1020): +0.0940 [+0.0483, +0.1199] | +0.0487 [+0.0119, +0.0844] | +0.0255 [-0.0189, +0.0519] | +0.0229 [-0.0172, +0.0550] | +0.1298 [+0.1017, +0.1729] | +0.1335 [+0.0983, +0.1585]
+                slope +0.0751 [+0.0308, +0.1293]; mock +0.0196 (0.0406)
+        2-6 kAU (index 1.3; pairs 767/728/672/714/698/658): +0.0015 [-0.0298, +0.0403] | -0.0165 [-0.0691, +0.0310] | +0.0161 [-0.0244, +0.0665] | +0.0452 [-0.0018, +0.1037] | +0.0658 [+0.0234, +0.1210] | +0.1151 [+0.0566, +0.1585]
+                slope +0.1447 [+0.0804, +0.2077]; mock +0.0162 (0.0500)
+       6-20 kAU (index 1.2; pairs 343/351/375/364/350/318): +0.0361 [-0.0368, +0.0895] | +0.0535 [-0.0264, +0.0980] | +0.0548 [-0.0131, +0.1195] | +0.0321 [-0.0204, +0.1200] | +0.1013 [+0.0290, +0.1797] | +0.1111 [+0.0446, +0.1816]
+                slope +0.0850 [+0.0058, +0.1982]; mock +0.0079 (0.0639)
+      20-50 kAU (index 1.0; pairs 62/84/72/88/67/82): +0.0129 [-0.1326, +0.2278] | -0.0574 [-0.2403, +0.0086] | -0.1205 [-0.2519, +0.0814] | +0.1083 [-0.0314, +0.1660] | +0.1183 [-0.0376, +0.2176] | +0.0166 [-0.1228, +0.1884]
+                slope +0.1327 [-0.1319, +0.3360]; mock +0.0038 (0.1364)
+    the paper's clean pairs (DR4 radial velocities): 0-15 | 15-30 | 30-45 | 45-60 | 60-75 | 75-90 degrees
+      0.2-2 kAU (index 1.2; pairs 458/454/493/444/383/470): +0.0585 [+0.0175, +0.1094] | +0.0161 [-0.0478, +0.0754] | -0.0008 [-0.0499, +0.0612] | +0.0398 [+0.0026, +0.0847] | -0.0280 [-0.0942, +0.0386] | +0.0823 [+0.0383, +0.1377]
+                slope +0.0047 [-0.0682, +0.0836]; mock +0.0256 (0.0633)
+        2-6 kAU (index 1.8; pairs 260/279/202/211/181/230): +0.0464 [-0.0154, +0.1191] | +0.0024 [-0.0948, +0.0854] | -0.0373 [-0.0871, +0.0799] | +0.1221 [+0.0626, +0.1704] | +0.1960 [+0.0699, +0.2505] | +0.2114 [+0.1547, +0.2772]
+                slope +0.2683 [+0.1571, +0.3623]; mock +0.0068 (0.0909)
+       6-20 kAU (index 1.3; pairs 127/100/120/93/107/107): -0.1360 [-0.2300, +0.0003] | -0.1169 [-0.3614, +0.0070] | +0.0601 [-0.0879, +0.1524] | +0.0383 [-0.1623, +0.1153] | +0.0435 [-0.0997, +0.1523] | +0.0088 [-0.0699, +0.1941]
+                slope +0.2029 [+0.0241, +0.4162]; mock +0.0238 (0.1219)
+      20-50 kAU (index 0.6; pairs 20/21/20/23/21/28): -0.0519 [-0.3739, +0.3901] | +0.1754 [-0.0199, +0.3521] | +0.2322 [-0.0330, +0.3583] | -0.0171 [-0.1795, +0.1128] | -0.0885 [-0.2934, +0.2174] | +0.1010 [-0.0139, +0.2179]
+                slope -0.0474 [-0.4967, +0.2854]; mock +0.0255 (0.2331)
+    both samples together, not matched: 0-15 | 15-30 | 30-45 | 45-60 | 60-75 | 75-90 degrees
+      0.2-2 kAU (index 1.4; pairs 1632/1640/1594/1467/1459/1490): +0.0785 [+0.0460, +0.1101] | +0.0390 [+0.0095, +0.0664] | +0.0215 [-0.0149, +0.0458] | +0.0387 [+0.0074, +0.0634] | +0.1028 [+0.0721, +0.1293] | +0.1327 [+0.1037, +0.1568]
+                slope +0.0822 [+0.0384, +0.1239]; mock +0.0221 (0.0351)
+        2-6 kAU (index 1.4; pairs 1027/1007/874/925/879/888): +0.0114 [-0.0133, +0.0458] | -0.0117 [-0.0589, +0.0297] | +0.0090 [-0.0314, +0.0523] | +0.0670 [+0.0265, +0.1079] | +0.0858 [+0.0509, +0.1413] | +0.1320 [+0.1007, +0.1736]
+                slope +0.1635 [+0.1148, +0.2238]; mock +0.0144 (0.0438)
+       6-20 kAU (index 1.3; pairs 470/451/495/457/457/425): -0.0089 [-0.0713, +0.0528] | +0.0036 [-0.0521, +0.0705] | +0.0587 [-0.0066, +0.1149] | +0.0416 [-0.0099, +0.1044] | +0.0964 [+0.0381, +0.1495] | +0.1078 [+0.0439, +0.1742]
+                slope +0.1449 [+0.0520, +0.2325]; mock +0.0110 (0.0584)
+      20-50 kAU (index 0.9; pairs 82/105/92/111/88/110): +0.0075 [-0.1348, +0.2141] | -0.0442 [-0.1674, +0.1048] | -0.0183 [-0.1680, +0.0922] | +0.0412 [-0.0397, +0.1305] | +0.0606 [-0.0606, +0.1721] | +0.0861 [-0.0630, +0.1779]
+                slope +0.1315 [-0.1232, +0.2916]; mock +0.0112 (0.1147)
+  NEARLY EQUAL MASSES (ratio 0.9 or more; a description)
+    WB5 clean pairs: 0-15 | 15-30 | 30-45 | 45-60 | 60-75 | 75-90 degrees
+      0.2-2 kAU (index 3.0; pairs 273/236/190/139/152/171): +0.0179 [-0.0718, +0.0852] | -0.0432 [-0.0929, +0.0019] | +0.1141 [-0.0027, +0.1764] | +0.1194 [+0.0087, +0.2225] | +0.0872 [-0.0368, +0.2893] | +0.3492 [+0.2967, +0.4273]
+                slope +0.3519 [+0.2553, +0.5081]; mock +0.0340 (0.0951)
+        2-6 kAU (index 2.5; pairs 150/118/122/98/84/95): +0.0596 [-0.0587, +0.1276] | -0.0081 [-0.1086, +0.0822] | +0.0600 [-0.0403, +0.1630] | -0.0684 [-0.1643, +0.1027] | +0.0625 [-0.0670, +0.4169] | +0.1119 [-0.0466, +0.3609]
+                slope +0.0591 [-0.1199, +0.3508]; mock -0.0121 (0.1289)
+       6-20 kAU (index 1.9; pairs 59/51/44/47/42/40): +0.0280 [-0.2400, +0.1707] | +0.0690 [-0.1186, +0.1708] | +0.1580 [-0.1552, +0.3133] | -0.0375 [-0.1754, +0.1336] | +0.0734 [-0.0270, +0.1675] | +0.2759 [+0.1422, +0.4534]
+                slope +0.1812 [+0.0161, +0.4451]; mock +0.0185 (0.1831)
+      20-50 kAU (index 0.2; pairs 8/14/10/9/15/15): -0.1998 [-0.8137, +0.3842] | +0.3062 [-0.0987, +0.6380] | -0.1040 [-0.4417, +0.0872] | -0.1087 [-0.5252, +0.2980] | -0.1294 [-1.0708, +0.2943] | -0.1783 [-0.3999, +0.1725]
+                slope -0.2064 [-0.8055, +0.5997]; mock +0.0676 (0.3154); 1 resamples with an empty cell left out
+    the paper's clean pairs (DR4 radial velocities): 0-15 | 15-30 | 30-45 | 45-60 | 60-75 | 75-90 degrees
+      0.2-2 kAU (index 2.7; pairs 174/179/146/111/124/114): +0.0550 [-0.0817, +0.1775] | -0.0758 [-0.1580, +0.0472] | -0.1697 [-0.2239, -0.0362] | -0.0656 [-0.1426, +0.1271] | +0.0612 [-0.0149, +0.1764] | +0.2098 [+0.0832, +0.3323]
+                slope +0.2210 [+0.0447, +0.4130]; mock +0.0132 (0.1100)
+        2-6 kAU (index 3.0; pairs 79/58/56/49/28/39): -0.0764 [-0.2404, +0.0583] | +0.0810 [-0.0611, +0.1722] | +0.0455 [-0.1373, +0.2555] | +0.1649 [-0.0835, +0.3138] | +0.2665 [+0.0223, +0.4581] | +0.1407 [-0.0097, +0.3930]
+                slope +0.3019 [+0.0973, +0.6525]; mock +0.0122 (0.1805)
+       6-20 kAU (index 1.2; pairs 26/18/22/17/21/21): +0.0675 [-0.0628, +0.2685] | +0.3201 [-0.2978, +0.4345] | +0.0450 [-0.2553, +0.3203] | +0.3351 [-0.1345, +0.4007] | +0.0420 [-0.3222, +0.2548] | +0.0946 [-0.1434, +0.4916]
+                slope -0.0701 [-0.4274, +0.3567]; mock -0.0205 (0.2711)
+      20-50 kAU (index 0.3; pairs 2/5/2/4/3/4): +0.0126 [-0.0898, +0.0736] | -0.1944 [-1.2591, +0.0163] | -0.4597 [-1.2374, +0.3280] | +0.0474 [-0.1251, +0.3806] | +0.0711 [-0.4869, +0.4618] | -0.0342 [-0.3669, +0.2145]
+                slope +0.1833 [-0.2170, +0.8255]; mock -0.0072 (0.5594); 663 resamples with an empty cell left out
+    both samples together, not matched: 0-15 | 15-30 | 30-45 | 45-60 | 60-75 | 75-90 degrees
+      0.2-2 kAU (index 2.8; pairs 447/415/336/250/276/285): +0.0278 [-0.0394, +0.0888] | -0.0447 [-0.0967, +0.0027] | -0.0129 [-0.0869, +0.0465] | +0.0671 [-0.0609, +0.1382] | +0.0671 [+0.0009, +0.1697] | +0.3004 [+0.2323, +0.3564]
+                slope +0.3049 [+0.2142, +0.4041]; mock +0.0261 (0.0742)
+        2-6 kAU (index 2.9; pairs 229/176/178/147/112/134): -0.0165 [-0.0810, +0.0784] | +0.0273 [-0.0563, +0.0983] | +0.0698 [-0.0294, +0.1663] | +0.0176 [-0.0924, +0.1674] | +0.1593 [+0.0130, +0.4039] | +0.1217 [+0.0431, +0.3069]
+                slope +0.1775 [+0.0485, +0.4079]; mock -0.0071 (0.1047)
+       6-20 kAU (index 1.6; pairs 85/69/66/64/63/61): +0.0272 [-0.0460, +0.1580] | +0.1030 [-0.0238, +0.2264] | +0.1116 [-0.0854, +0.2772] | -0.0009 [-0.1283, +0.1530] | +0.0453 [-0.0553, +0.1237] | +0.2012 [+0.1049, +0.3903]
+                slope +0.1001 [-0.0660, +0.2799]; mock +0.0063 (0.1462)
+      20-50 kAU (index 0.2; pairs 10/19/12/13/18/19): -0.1057 [-0.7686, +0.0364] | -0.0284 [-0.2014, +0.5198] | -0.0787 [-0.4345, +0.1236] | -0.1036 [-0.3067, +0.2641] | -0.0511 [-0.8389, +0.2830] | -0.1743 [-0.3266, +0.1479]
+                slope -0.0747 [-0.5026, +0.5475]; mock +0.0382 (0.2861)
+  (K2 done at 63 s)
+
+READINGS OF K [REAL SKY], both samples
+  (1) tilt of the pairs of unequal masses, both together: 0.2-2 kAU +0.0822, mock +0.0221 scatter 0.0351, +1.71 scatters: within twice; 2-6 kAU +0.1635, mock +0.0144 scatter 0.0438, +3.40 scatters: beyond twice; 6-20 kAU +0.1449, mock +0.0110 scatter 0.0584, +2.29 scatters: beyond twice
+      => mixed: within in 0.2-2 kAU; beyond in 2-6 kAU, 6-20 kAU; nothing is concluded
+  (2) J1 of the pairs of unequal masses, both as one, against its mean on Newtonian skies
+        2-6 kAU: 0.9477 [0.9173, 0.9784]; mock mean 1.0016, scatter 0.0216; -2.50 scatters => it differs from 1, below
+       6-20 kAU: 0.9418 [0.9022, 0.9934]; mock mean 0.9965, scatter 0.0268; -2.04 scatters => it differs from 1, below
+  (3) K3, simulated skies (gates record): slope of all pairs, both together, with companions at 1, 2, 4 times the matched share, against 0.07, 0.10, 0.06 in the three closer bins
+      x1: +0.0233 (not reached), +0.0125 (not reached), +0.0139 (not reached)
+      x2: +0.0243 (not reached), +0.0165 (not reached), +0.0164 (not reached)
+      x4: +0.0268 (not reached), +0.0244 (not reached), +0.0174 (not reached)
+      smallest share that reaches it, bin by bin: 0.2-2 kAU none, 2-6 kAU none, 6-20 kAU none
+      => "companions at up to four times the matched share do not" (all three bins are asked)
+REAL SKY: done in 63 s
+finished 2026-12-22T23:02:13Z; total run time 63.3 s

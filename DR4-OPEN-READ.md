@@ -1635,3 +1635,102 @@ own close pairs. The simulated skies are drawn for all pairs of a sample and the
 identity lines inside the run also cover the four slopes of step J. The run is made once:
 py -X utf8 calcs/dr4_wx_uneq.py sky; about one and a half minutes; its record is
 data/dr4_wx_uneq_sky.txt; a marker file blocks a second run.
+
+## Dated addition, 2026-12-22, 23:07 UTC: outcome of step K (without pairs of nearly equal masses)
+
+One run, 23:01:10 to 23:02:13 UTC, record data/dr4_wx_uneq_sky.txt (program of the nineteenth
+addition, unchanged). The identity lines passed before any new number, those of step J's J1
+and slopes included. Ranges are 5th to 95th over 2,000 resamples with the index held. The
+paper's pairs are read with DR4 radial velocities. Descriptive; no test; no probability moves.
+Columns: 2 to 6, 6 to 20, 20 to 50 kAU unless said. Pairs of unequal masses (mass ratio below
+0.9) are 18,225 of the 21,709 clean pairs of the two samples.
+
+1. K1, the number of step R on the pairs of unequal masses (all angles, the part's own index):
+       both as one   0.984 [0.965, 1.006]   0.983 [0.959, 1.014]   0.977 [0.914, 1.022]
+       WB5           0.963 [0.941, 0.985]   0.992 [0.957, 1.021]   0.923 [0.891, 0.999]
+       the paper's   1.061 [1.018, 1.097]   0.961 [0.895, 1.001]   1.028 [0.963, 1.144]
+   Fitted indices: 1.4, 1.4, 1.3, 0.9 (both; close bin first), 1.4, 1.3, 1.2, 1.0 (WB5), 1.2,
+   1.8, 1.3, 0.6 (the paper's). On Newtonian skies the pooled number of this part averages
+   1.002, 0.994, 0.997 with a scatter of 0.017, 0.020, 0.033; the sky lies 1.1, 0.5 and 0.6
+   times the scatter below.
+   Against all pairs (0.988, 0.989, 0.936, sixteenth addition): the two closer bins move by
+   -0.004 and -0.006; the widest rises to 0.977 and its range holds 1. The pairs of nearly
+   equal masses read 1.009 [0.958, 1.068], 1.015 [0.961, 1.071] and 0.829 [0.788, 0.898] (976,
+   408 and 91 wide pairs; a description). Without those 91 pairs the widest bin rises by
+   0.04, which is 1.3 times the scatter; by the tables of step I about half of that rise comes
+   from the refitted indices (close bin 1.6 to 1.4, widest bin 0.8 to 0.9), not from the
+   speeds. The widest bin of the WB5 pairs alone stays low (0.923 [0.891, 0.999]).
+
+2. K1, J1 (folded angle below 30 degrees, reference at 1.6) on the pairs of unequal masses,
+   at 2 to 6 and 6 to 20 kAU:
+       both as one   0.948 [0.917, 0.978]   0.942 [0.902, 0.993]
+       WB5           0.931 [0.896, 0.967]   0.979 [0.915, 1.022]
+       the paper's   0.980 [0.924, 1.049]   0.837 [0.758, 0.945]
+   On Newtonian skies the pooled J1 of this part averages 1.002 and 0.997 with a scatter of
+   0.022 and 0.027. Reading, by the line fixed beforehand: it differs from 1, below, in both
+   bins (2.5 and 2.0 times the scatter; the second is on the edge of the line). It was not
+   read at 20 to 50 kAU (gate). For all pairs J1 was 0.959 and 0.970: its low value is not
+   carried by the pairs of nearly equal masses; without them it is lower. For the pairs of
+   nearly equal masses J1 is 1.02 and 1.09, a description only, since its gates failed there.
+   The samples apart: at 2 to 6 kAU the WB5 pairs lie 2.6 times their scatter below and the
+   paper's 0.6; at 6 to 20 kAU the paper's 3.2 and the WB5 pairs 0.5. Both bins share one set
+   of close pairs, so they are not independent. As said beforehand, this reading can barely
+   tell the part from the whole: the changes from all pairs (-0.011, -0.028) are 0.5 and 1.0
+   times the scatter.
+
+3. K2, the tilt (slope per 90 degrees of sky minus reference in the logarithm of the median
+   speed; in brackets the range; then its distance from the slope of a correct, fitted index
+   on simulated skies, in units of the scatter), both samples together, close bin first:
+       unequal masses        +0.082 [+0.038, +0.124], 1.7    +0.164 [+0.115, +0.224], 3.4
+                             +0.145 [+0.052, +0.233], 2.3    +0.132 [-0.123, +0.292], 1.0
+       nearly equal masses   +0.305 [+0.214, +0.404], 3.8    +0.178 [+0.049, +0.408], 1.8
+                             +0.100 [-0.066, +0.280], 0.6    -0.075 [-0.503, +0.548], -0.4
+   Reading as restated in the nineteenth addition (the two closer bins): within twice the
+   scatter in the close bin, beyond it at 2 to 6 kAU; the bins are listed and nothing is
+   concluded about where the tilt sits. The bin at 6 to 20 kAU (2.3) carries no reading. What
+   the numbers show: in the close bin, each part against its own fitted index (1.4 and 2.8;
+   all pairs 1.6), the slope is +0.082 for the pairs of unequal masses and +0.305 for those of
+   nearly equal masses (all pairs +0.138); part of the change comes from the change of index.
+   At 2 to 6 kAU the pairs of unequal masses keep it (+0.164 against +0.197 for all). The
+   samples apart, unequal masses, three closer bins: WB5 +0.075, +0.145, +0.085; the paper's
+   +0.005, +0.268, +0.203.
+   The cell that stood apart in step J, close pairs below 15 degrees, is +0.079 [+0.046,
+   +0.110] for the pairs of unequal masses and +0.028 [-0.039, +0.089] for those of nearly
+   equal masses: it is not a matter of the nearly equal pairs.
+
+4. K3 (complete before the run, nineteenth addition): unseen companions at up to four times
+   the matched share, as the reference draws them, do not make the tilt.
+
+5. A note of arithmetic, made after the look and approximate (the reference of both samples
+   together was not printed cell by cell). For the WB5 pairs at 2 to 6 kAU a reference of
+   index 1.6 has median speeds of 0.534, 0.529, 0.520, 0.502, 0.482, 0.464 in the six cells of
+   the angle (record of step J's gates). With the differences of step J for both samples
+   (+0.010, -0.009, +0.016, +0.066, +0.114, +0.156) the sky's medians come out near 0.54, 0.52,
+   0.53, 0.54, 0.54, 0.54: the same at every angle, which is what an index of 1.0 gives (0.531
+   to 0.527). The count of angles is not that of an index of 1.0: the six cells hold 0.19,
+   0.18, 0.16, 0.16, 0.15, 0.16 of the pairs (1,256, 1,183, 1,052, 1,072, 991, 1,022), where an
+   index of 1.0 gives 0.160 to 0.170 in each (record of step I's gates, WB5 pairs at 2 to 6
+   kAU). Speeds as for an index near 1, counts as for a higher one.
+   The second form of the third addition is a candidate of that kind: a power law of index
+   1.05 with a share of orbits at eccentricity 0.95 to 0.995. Its fit to the angles (step I)
+   gave shares of 0.08, 0.10, 0.04, 0.00 for both samples with chi-square 20, 22, 12, 10 in
+   twelve cells, against 36, 41, 10.5, 7.6 for the power law: still a poor fit in the two
+   closer bins and no better in the wider. Its speeds by angle were never printed, and
+   whether a reference of that form removes the tilt has not been tested.
+
+6. What stands.
+   (a) Without the pairs of nearly equal masses both samples as one read 0.98 [0.96, 1.01],
+       0.98 [0.96, 1.01] and 0.98 [0.91, 1.02] (indices held). The widest pooled bin is no
+       longer low beyond its range; that of the WB5 pairs still is.
+   (b) Unseen companions at up to four times the matched share, as the reference draws them,
+       do not make the tilt. At 2 to 6 kAU the pairs of unequal masses show it (3.4 times the
+       scatter); in the close bin not beyond twice (1.7).
+   (c) J1 of the pairs of unequal masses is 0.95 [0.92, 0.98] and 0.94 [0.90, 0.99], below its
+       Newtonian value. The reference fails in the cells that J1 uses (close pairs below 15
+       degrees, +0.08), so this says something about the reference before it says anything
+       about the pairs.
+   (d) Not done: a reference of the second form, fitted to the counts and to the speeds by
+       angle together, and the number read against it (step R used that form with a share of
+       0.20 as a variant, not fitted this way); whether the errors of the proper
+       motions of two close stars have a preferred direction along the line joining them,
+       which would raise the cell below 15 degrees in the close bin.
