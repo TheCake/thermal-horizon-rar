@@ -1288,3 +1288,141 @@ pairs are redrawn and the reference follows them; the index is held. A marker fi
 second run on the sky.
 The run is made once: py -X utf8 calcs/dr4_wx_rad.py sky; about one minute; its record is
 data/dr4_wx_rad_sky.txt.
+
+## Dated addition, 2026-12-22, 22:51 UTC: outcome of step I (the eccentricity index)
+
+One run, 22:40:28 to 22:42:49 UTC, record data/dr4_wx_idx_sky.txt (program of the fourteenth
+addition, unchanged). The identity lines passed before any new number: with the catalogue's
+radial velocities the program returned the numbers of the sixth and tenth additions for the WB5
+pairs, the paper's clean pairs, its quartiles 1 to 3, all its pairs, and both samples as one.
+Ranges are 5th to 95th over 2,000 resamples. Descriptive; no test; no probability moves.
+
+1. I1, the paper's pairs with DR4 radial velocities. Of 14,070 pairs 3,780 lack a radial
+   velocity in the catalogue and 89 under the DR4 rule (clean sample: 1,388 and 41 of 6,154).
+   Clean sample, index per bin: 1.5, 2.1, 1.3, 0.5 (catalogue: 1.5, 2.1, 1.3, 0.6). Numbers:
+   1.0606, 0.9798, 1.0179 (catalogue: 1.0607, 0.9841, 1.0178); changes -0.0001 [-0.003, +0.004],
+   -0.004 [-0.008, +0.008], +0.0001 [-0.022, +0.024]. The expectation of item 0 of the
+   eleventh addition held: at 2 to 6 kAU nothing moves. On the larger selections the two wider
+   bins rise: quartiles 1 to 3 by +0.009 [+0.004, +0.016] and +0.035 [-0.003, +0.049] (to 0.994
+   and 1.064), all pairs by +0.008 [+0.003, +0.014] and +0.031 [-0.002, +0.047] (to 0.993 and
+   1.026). At 6 to 20 kAU the rise comes through an index refitted from 1.2 to 1.3 (with the
+   catalogue's index kept: +0.002 and +0.001); at 20 to 50 kAU it does not (+0.028, +0.024),
+   and its ranges hold zero. Both samples as one:
+   0.9881, 0.9886, 0.9356 (tenth addition: 0.9881, 0.9892, 0.9340). The radial velocities are
+   not what makes the paper's bin at 2 to 6 kAU ask for 2.1, and they do not move the pooled
+   read.
+
+2. I2, the two samples' indices against chance. Paper's index minus WB5 index in the wide
+   bins: +0.6, 0.0, -0.4, which is +2.6, 0.0 and -0.8 times the scatter of that difference on
+   400 simulated skies drawn with one index (0.23, 0.31, 0.51). Share of those skies with a
+   difference as large at 2 to 6 kAU, either sign: 0.0225 (9 of 400). Share in which the
+   largest of the three wide bins is as far out as the sky's: 0.030 (12 of 400, standard error
+   0.009); with unseen companions in the simulated skies 0.020 and 0.0325. Reading, by the
+   line fixed beforehand (share below 0.05): the two samples' angles differ beyond chance at
+   that level. The level is one in 33: it is not strong, and it concerns one bin of three.
+   The count rests on the power law, which fits the paper's bin poorly (chi-square 23.7 in
+   six cells).
+
+3. I3, how far the read leans on the index.
+   (a) Moving all four bins' indices together changes the pooled numbers by 0.003 at most:
+       with a common shift of +0.6 they go from 0.9881, 0.9886, 0.9356 to 0.9884, 0.9913,
+       0.9374. The read
+       depends on the index of a wide bin RELATIVE to that of the close bin, at 0.07 per unit
+       of index, with opposite signs for the two (table 1 and table 2 of the record).
+   (b) The range of the pooled index over resamples with refit is 1.4 to 1.7 (close), 1.4 to
+       1.8, 1.1 to 1.5 and 0.4 to 1.2. The fits with the matched companion share and with the
+       noise factor times 1.25 and times 0.8 all return 1.6, 1.6, 1.3, 0.8. The admitted
+       ranges are those of the resamples, with the upper end raised by the pull of companions
+       (0.014 at most).
+   (c) The pooled numbers, to be quoted with these ranges from now on:
+         2 to 6 kAU    0.988 [0.972, 1.012] with the indices held; 0.974 to 1.002 over the
+                       range of its own index; 1.002 to 0.981 over that of the close bin;
+                       [0.970, 1.020] with both refitted in every resample
+         6 to 20 kAU   0.989 [0.960, 1.012]; 0.974 to 1.003; 1.003 to 0.982; [0.959, 1.021]
+         20 to 50 kAU  0.936 [0.899, 0.997]; 0.905 to 0.961; 0.949 to 0.929; [0.890, 1.003]
+       The plan said the pooled numbers would be quoted with the values at the two ends of
+       the index range; they are the second and third entries of each line. The last bracket,
+       with both indices refitted in every resample, was added by the program; it holds both
+       sources of uncertainty at once (0.02 to 0.03 on either side at 2 to 20 kAU), and quoting
+       it is a choice made after the look. At 20 to 50 kAU it holds 1; the bracket with the
+       indices held did not.
+   (d) For orientation only, and with no verdict on a law. The values computed for the law in
+       the third addition, for another statistic and for the WB5 pairs alone, are 1.05 and
+       1.10 in the two closer wide bins. From table 1, with the close bin at 1.6, the pooled
+       number at 2 to 6 kAU is 1.020 at an index of 2.1 (the paper's pairs' value) and
+       reaches 1.05 between 2.6 and 2.7; at 6 to 20 kAU it is 1.083 at the end of the grid
+       (3.0). The pooled angles ask for 1.4 to 1.8 and 1.1 to 1.5.
+   (e) The power law is a poor form for the pooled angles in the two closer bins (chi-square
+       36 and 41 in twelve cells, six per sample, with one common index; 10.5 and 7.6 in the
+       two wider bins). The second form of the third addition (the form of WB5's tables with
+       a share of orbits at eccentricity 0.95 to 0.995) fits better there but not well (20
+       and 22; 11.7 and 9.6 in the wider bins); its share at 2 to 6 kAU is 0.16 on the paper's
+       pairs and 0.08 on the WB5 pairs.
+
+4. I4, what goes with the index. Index of each part, with the scatter of the same part on the
+   simulated skies; then the difference in units of its scatter.
+   (a) Pairs of nearly equal masses (mass ratio 0.9 or more) against the rest:
+         WB5,  0.2 to 2 kAU   3.0 +- 0.23 (1,161 pairs) | 1.4 +- 0.10 (6,580)   +1.6, 6.2 times
+         WB5,  2 to 6 kAU     2.5 +- 0.31 (667)         | 1.3 +- 0.13 (4,237)   +1.2, 3.6 times
+         WB5,  6 to 20 kAU    1.9 +- 0.44 (283)         | 1.2 +- 0.15 (2,101)   +0.7, 1.5 times
+         WB5,  20 to 50 kAU   0.2 +- 0.76 (71)          | 1.0 +- 0.28 (455)     -0.8, 1.0 times
+         paper, 0.2 to 2 kAU  2.7 +- 0.27 (848)         | 1.2 +- 0.15 (2,702)   +1.5, 4.9 times
+         paper, 2 to 6 kAU    3.0 +- 0.45 (309)         | 1.8 +- 0.21 (1,363)   +1.2, 2.4 times
+         paper, 6 to 20 kAU   1.2 +- 0.67 (125)         | 1.3 +- 0.29 (654)     -0.1, 0.1 times
+         paper, 20 to 50 kAU  0.3 +- 1.03 (20)          | 0.6 +- 0.47 (133)     -0.3, 0.3 times
+       By the rule fixed beforehand (more than twice the scatter at 2 to 6 kAU in both samples,
+       same sign) this split is a lead: a thing to check, not a result. An index of 3.0 is
+       the end of the grid, so it is a lower limit, and so are the differences that rest on
+       it. The second form gives the same picture: share of orbits at
+       eccentricity 0.95 to 0.995 of 0.22 and 0.20 (WB5, the two closer bins) and 0.20 and 0.28
+       (paper) for the pairs of nearly equal masses, against 0.06, 0.06 and 0.02, 0.12 for the
+       rest.
+       This is not new. This program's own descriptive read of 2026-12-11 (LOG.md, entry of
+       that date; data/dr4_t3_clean_twins.txt) was already on DR4 motions and on these same
+       pairs of the paper, split by the difference of magnitude of the two stars. It noted
+       that alike pairs below 6 kAU "are slow and move along the line joining them", and that
+       at 6 to 30 kAU they were 12 to 17 per cent fast, which it left unexplained. A published
+       study of EDR3 pairs reports such a population (Hwang, El-Badry, Rix et al. 2022, ApJL
+       933, L32, arXiv:2205.05690: among wide pairs of equal masses at 400 to 1,000 AU, an
+       excess of orbits with eccentricity 0.95 to 1). New here: the WB5 pairs, which share no
+       pair with the paper's; a split by mass ratio; a scatter measured on simulated skies.
+       It is seen out to 6 kAU.
+       It does not bring the two samples together. Among the pairs of unequal masses the
+       paper's bin at 2 to 6 kAU still asks for 1.8 where the WB5 pairs ask for 1.3 (a
+       difference of 0.5; the two parts' scatters, added in quadrature, give 0.25). The
+       paper's sample holds more pairs of nearly equal masses (24 against 15 per cent in the
+       close bin, 18 against 14 at 2 to 6 kAU); that works toward the difference between the
+       samples but accounts for about 0.06 of the 0.6 (five points of share times 1.2).
+   (b) Nearer against farther half, at 2 to 6 kAU: WB5 1.5 and 1.5; paper 1.8 and 2.4 (1.5
+       times the scatter). Not a lead.
+   (c) Brighter against fainter half: WB5 1.4 and 1.6; paper 2.0 and 2.2. Not a lead.
+   (d) Pairs whose motion changed between the releases (chi-square of step N-a divided by
+       the square of the EDR3 error factor: 526 of 15,553 WB5 pairs, 479 of 6,153 of the
+       paper's) against the rest, at 2 to 6 kAU: WB5 1.4 and 1.5; paper 2.2 and 2.1. Not a
+       lead. At 6 to 20 kAU the paper's changed pairs give 3.0 against 1.2 (2.2 times the
+       scatter; with formal errors 2.6 against 1.0, 2.7 times) and the WB5 ones 0.1 against
+       1.4 (1.7 times, the other way; with formal errors 1.0 against 1.3): opposite signs, so
+       nothing is made of it.
+
+5. I5, the read weighted by angle of the twelfth addition, was not read: its gates had failed
+   (fourteenth addition).
+
+6. What stands.
+   (a) The missing radial velocities are not the reason for the index of 2.1; the candidate
+       that the eleventh addition set out to check is closed.
+   (b) The two samples' angles differ at 2 to 6 kAU beyond chance at the level of 0.03. The
+       difference does not follow the noise factor or companions at the matched share, and,
+       within the little power of I4, neither distance, brightness nor a change of motion
+       between the releases. It remains unexplained.
+   (c) Pairs of nearly equal masses ask for an index higher by 1.2 to 1.6 than other pairs,
+       out to 6 kAU, in both samples. The reference gives every pair of a bin one index; for
+       a mixed population that is the wrong form. Whether this explains the poor chi-square
+       of the power law is not shown: in the paper's bin at 2 to 6 kAU the pairs of unequal
+       masses alone still give 21 in six cells, and in the WB5 close bin those of nearly
+       equal masses give 24.
+   (d) The pooled read depends on the difference between a wide bin's index and the close
+       bin's. With both refitted (a bracket chosen after the look, see 3(c)) it is 0.99 [0.97,
+       1.02], 0.99 [0.96, 1.02], 0.94 [0.89, 1.00].
+   (e) Not done: a reference that gives pairs of nearly equal masses their own index; the
+       read on unequal pairs alone. Step J (thirteenth addition), which is built to avoid
+       the index, comes next.
