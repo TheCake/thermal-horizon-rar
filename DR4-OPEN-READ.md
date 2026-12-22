@@ -1734,3 +1734,57 @@ Columns: 2 to 6, 6 to 20, 20 to 50 kAU unless said. Pairs of unequal masses (mas
        0.20 as a variant, not fitted this way); whether the errors of the proper
        motions of two close stars have a preferred direction along the line joining them,
        which would raise the cell below 15 degrees in the close bin.
+
+## Dated addition, 2026-12-22, 23:09 UTC: step F, a two-part reference fitted on counts and speeds; plan
+
+Written and published before the look it describes. Descriptive; no archive query; no test.
+
+Why. Steps J and K: in every bin out to 20 kAU the sky's median speed is nearly the same at
+every angle between relative velocity and separation, as orbits of index near 1 give, while
+the count of angles asks for more motion along the line (index 1.6, 1.6, 1.3 for both samples
+together). A single power law cannot do both; unseen companions do not make the difference; it
+does not sit in the pairs of nearly equal masses alone. The second form of the third addition
+(a power law with a share of orbits at eccentricity 0.95 to 0.995) is a candidate.
+
+F1. The form: f(e) = (1 - w) x (power law of index a) + w x (uniform between 0.95 and 0.995),
+    per separation bin; a on a grid from 0.0 to 3.0 in steps of 0.1, w from 0.00 to 0.40 in
+    steps of 0.02. With w = 0 it is the power law used so far; with a = 1.05 it is the second
+    form. It is fitted, per bin, for each sample and for both together, on two things that a
+    factor on the speeds leaves unchanged: the counts of pairs in the six cells of the folded
+    angle, and the logarithm of the median speed in each cell minus its mean over the six
+    cells. Chi-square: the term of the counts as in the fits so far, plus the term of the six
+    centred medians with their covariance from resampling the pairs. Printed: a, w and their
+    half-unit likelihood ranges; the two terms of the chi-square; the same with w = 0 and with
+    a = 1.05.
+F2. The number of step R (all angles) against the reference of the fitted form in every bin,
+    for each sample and both as one (anchor matched), with 5th to 95th ranges over resamples
+    in which the form is refitted. Beside it J1 and the slope of the tilt that is left.
+F3. The same for the pairs of unequal masses (the part of step K), as a description.
+
+Gates on simulated skies, before the sky.
+(a) Skies drawn with the two-part form (a = 1.0; w = 0.10, 0.10, 0.04, 0.00 from the close
+    bin outward): the fit returns a within 0.1 and w within 0.03 in the mean in the three
+    closer bins; the number lies within 0.01 of 1 in each wide bin; with the wide pairs' speeds
+    times 1.05 it lies within 0.01 of 1.05. Where this fails for a bin the number is not read
+    in that bin.
+(b) Skies drawn with the power law (1.6, 1.6, 1.3, 0.8): the number from the two-part fit lies
+    within 0.01 of 1.
+Printed without a pass mark: (c) the skies of (a) read as the record has read the sky so far
+(one power law fitted on the counts): the mean number, which is the error of the numbers
+quoted so far if the two-part form were the truth, and the slope of the tilt, to be set beside
+the sky's (+0.14, +0.20, +0.13); (d) the scatter per sky of the number; (e) the distribution
+over the skies of (a) of the second term of the chi-square.
+
+Readings fixed now, for both samples together.
+- The form, in each of the three closer bins: if the second term of the chi-square at the
+  best fit lies below the 95th percentile of its values on the skies of (a), "the two-part form
+  describes the counts and the speeds by angle in this bin"; otherwise "it does not", and the
+  number of that bin is said to rest on a form that is not validated.
+- The number: quoted with its range and with its distance from its mean on the Newtonian
+  skies of (a) in units of the scatter; within twice the scatter it is said not to differ
+  from 1.
+- No verdict on a law of gravity is drawn.
+
+Weakness, stated now. The window of the share (0.95 to 0.995) is taken from WB5's tables and
+is not fitted. Errors of the proper motions that point along the line joining two stars would
+pass for a share. Two more parameters per bin widen every range.
