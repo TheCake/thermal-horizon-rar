@@ -1,0 +1,48 @@
+dr4_wx_uneq.py mode selftest; started 2026-12-22T22:54:07Z (UTC, from the clock)
+program calcs/dr4_wx_uneq.py SHA-256 3999b6b119758422a197ef03a00853e6197a517a6bed0840e977f5ee7dd33b39
+imported calcs/dr4_wx_rad.py SHA-256 7e5fed1ed96a7f953f797200a8d1045eb33abeb6111eaffa7f34a2cd7341b9e2
+imported calcs/dr4_wx_idx.py SHA-256 0daf60dac902300c4fdeb67ac69daeb3cf32c93f737baf0eed24258c65f31b2c
+imported calcs/dr4_wx_read.py SHA-256 aa5a2525c6da6aa8ee4e44074e2e53edc169c2a0d65d8e7e73b69ede2380ace2 (asserted)
+imported calcs/dr4_wx_common.py SHA-256 9d2aae6c52f46f9a0823794efbfcd80cfcf01730c7e354f708412fa0b75d758a (asserted)
+imported calcs/dr4_wx_e3.py SHA-256 c053408a8f365602465915e6852b7c0d4cb83442d69d2b6cdb8a9591912b1a54
+imported calcs/dr4_wx_match.py SHA-256 951dd7e20fc1953cce10552752e00b2c3d23148779b151112a0dace29eb5536c
+imported calcs/dr4_wx_p1pairs.py SHA-256 1fc72798883325c6d9c749300804e5aafa9834f63d01e999712e79c376f551d9
+imported calcs/dr4_wx_noise.py SHA-256 8ac6112d5c7352875097142050ab2a19447ca695861e97c085b6f7a392acb83a
+factor file data/dr4_wx_factors_kke.txt sha256 1a082660e2242b6ef033c0e8308a4d21ba3bccfde0a8778ef678eeb127a2f87f: k [1.054, 1.208, 1.112, 1.078, 1.062], kE [1.499, 1.449, 1.416, 1.449, 1.424] (by angular slice)
+sample wb5: calcs/dr4_wx_common.load_pairs() (properties only; measured velocities removed); main sample 15555 pairs; bins 7741/4904/2384/526; pairs without a surviving reference draw 0
+sample p1: calcs/dr4_wx_p1pairs.load_pairs_p1() (properties only; measured velocities removed); main sample 6154 pairs; bins 3550/1672/779/153; pairs without a surviving reference draw 0
+pairs in both samples: 0
+(i) the split
+  [PASS] wb5: the two parts partition the sample (13373 unequal, 2182 equal)
+  [PASS] wb5: mass ratio below 0.9 in one, 0.9 or more in the other
+  [PASS] wb5: covariates of the parts are those of their pairs
+  [PASS] p1: the two parts partition the sample (4852 unequal, 1302 equal)
+  [PASS] p1: mass ratio below 0.9 in one, 0.9 or more in the other
+  [PASS] p1: covariates of the parts are those of their pairs
+(ii) mask "all pairs" against dr4_wx_rad on the full samples, bit for bit
+  [PASS] fitted indices
+  [PASS] wb5: numbers
+  [PASS] wb5: J1
+  [PASS] wb5: tilt
+  [PASS] wb5: resamples of J1 and of the tilt at 2-6 kAU
+  [PASS] p1: numbers
+  [PASS] p1: J1
+  [PASS] p1: tilt
+  [PASS] p1: resamples of J1 and of the tilt at 2-6 kAU
+  [PASS] both: numbers
+  [PASS] both: J1
+  [PASS] both: tilt
+  [PASS] both: resamples of J1 and of the tilt at 2-6 kAU
+(iii) a part against a direct computation
+  [PASS] unequal, wb5: index == fit_alpha on tables of the part's rows
+  [PASS] unequal, wb5: J1 at 2-6 kAU -0.01750, direct count of draws -0.01737 (within 0.004)
+  [PASS] unequal, p1: index == fit_alpha on tables of the part's rows
+  [PASS] unequal, p1: J1 at 2-6 kAU -0.03555, direct count of draws -0.03543 (within 0.004)
+  [PASS] equal, wb5: index == fit_alpha on tables of the part's rows
+  [PASS] equal, wb5: J1 at 2-6 kAU -0.03170, direct count of draws -0.03124 (within 0.004)
+  [PASS] equal, p1: index == fit_alpha on tables of the part's rows
+  [PASS] equal, p1: J1 at 2-6 kAU -0.01181, direct count of draws -0.01189 (within 0.004)
+(iv) guard
+  [PASS] marker and stopped record block, --after-stop frees, a finished record blocks always
+SELFTEST: 28 of 28 PASS
+finished 2026-12-22T22:54:59Z; total run time 52.2 s

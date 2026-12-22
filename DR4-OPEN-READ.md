@@ -1579,3 +1579,59 @@ asks for (step R).
        line, is one in which the reference fails by 0.07.
    (e) Not done here: the same reads without the pairs of nearly equal masses, and the slope
        that unseen companions give on simulated skies. Both are step K (seventeenth addition).
+
+## Dated addition, 2026-12-22, 23:01 UTC: step K, the program and its gates; one reading changed
+
+The program is calcs/dr4_wx_uneq.py (SHA-256 3999b6b119758422a197ef03a00853e6197a517a6bed0840e977
+f5ee7dd33b39, one string); it imports the earlier programs unchanged. Records on simulated skies:
+data/dr4_wx_uneq_selftest.txt (28 of 28 pass), data/dr4_wx_uneq_gates.txt,
+data/dr4_wx_uneq_skytest.txt. Nothing of step K has been run on the sky. The parts: pairs of
+unequal masses, WB5 6,580, 4,237, 2,101, 455 in the four bins and the paper's 2,702, 1,363, 654,
+133; pairs of nearly equal masses 1,161, 667, 283, 71 and 848, 309, 125, 20.
+
+Gates for the pairs of unequal masses (200 skies; columns 2 to 6, 6 to 20, 20 to 50 kAU).
+(a) PASS in every bin: both as one 1.002, 0.997, 1.004 (WB5 1.0005, 0.995, 1.008; the paper's
+    1.002, 0.998, 0.992).
+(b) PASS at 2 to 6 and 6 to 20 kAU (both as one 1.052, 1.045); FAILED at 20 to 50 kAU for the
+    paper's pairs (1.036; pass mark 1.04 to 1.06). J1 of this part is not read at 20 to 50 kAU.
+For the pairs of nearly equal masses the same gates fail in all three bins (too few pairs);
+their J1 is printed as a description and carries that label.
+Scatter per sky, pairs of unequal masses, both as one: the number 0.017, 0.020, 0.033; J1
+0.022, 0.027, 0.052; the slope with a right, fitted index 0.035, 0.044, 0.058, 0.115 about a mean
+of +0.02, +0.01, +0.01, +0.01 (close bin first). For the pairs of nearly equal masses the
+scatter of the slope is 0.07, 0.11, 0.15 in the three closer bins.
+
+K3 is complete, since it needs no sky. Slope of the tilt on simulated skies of all pairs, both
+samples together, close bin, 2 to 6 and 6 to 20 kAU:
+    no companions                  +0.023, +0.011, +0.010
+    the matched share              +0.023, +0.013, +0.014
+    twice the matched share        +0.024, +0.017, +0.016
+    four times the matched share   +0.027, +0.024, +0.017
+The sky gave +0.138, +0.197, +0.128 (eighteenth addition). Reading, by the line fixed in the
+plan (half the sky's slope): companions at up to four times the matched share do not make
+the tilt. The second candidate of the eighteenth addition is set aside to that extent: it
+holds for companions as the reference draws them (an added velocity of 0.05 to 2 km/s per
+axis, a share that does not depend on the orbit). Such companions raise J1 (by +0.010, +0.022
+and +0.049 at 2 to 6 kAU for one, two and four times the share), and the sky's J1 lies below 1.
+
+One reading changed before the look. The plan's first reading would say "the tilt belongs to
+the pairs of nearly equal masses" whenever the pairs of unequal masses show none; a simulated
+sky without any tilt printed that sentence. An absent tilt in one part does not show where
+it sits. And at 6 to 20 kAU the reading cannot decide: pairs of unequal masses with exactly
+the slope of all pairs would lie 1.99 times the scatter from a right index. The reading is
+therefore restated for the two closer bins only (0.2 to 2 and 2 to 6 kAU): if the slope of the
+pairs of unequal masses lies within twice its scatter of the right-index value in both, "the
+pairs of unequal masses show no tilt beyond chance in the two closer bins"; if beyond in
+both, "the tilt is in the pairs of unequal masses too"; otherwise the bins are listed. The
+slope at 6 to 20 kAU is printed without a reading. The record of the run prints the plan's
+older sentence; where the two differ, this one holds.
+The second reading (J1 of the pairs of unequal masses against its Newtonian mean) stays as
+written, with this said beforehand: a value equal to that of all pairs (0.959 at 2 to 6 kAU)
+would lie 1.98 times the scatter below the mean, on the edge of the line, so that reading can
+barely tell the part from the whole. The number is quoted with its distance in scatters.
+
+Choices made in the program. Each part's cells of mass and distance are the terciles of its
+own close pairs. The simulated skies are drawn for all pairs of a sample and then split. The
+identity lines inside the run also cover the four slopes of step J. The run is made once:
+py -X utf8 calcs/dr4_wx_uneq.py sky; about one and a half minutes; its record is
+data/dr4_wx_uneq_sky.txt; a marker file blocks a second run.
