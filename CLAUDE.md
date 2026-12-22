@@ -9,7 +9,7 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-22 17:40 UTC = 18:40 CET; state: private/t3_prep/STATE.md)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-22 23:08 UTC = 00:08 CET; state: private/t3_prep/STATE.md)
 
 - Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8),
   §9B (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions (a3d2a43, 1a235e7).
@@ -19,21 +19,22 @@ are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
   24d6ba7, 12-21 22:57 UTC): LIMIT, CELL -3 (a cell of the 12-02 table, carried over by §9C),
   ANOMALY-REAL 35 -> 32, mechanism 8. The wide pairs are READ. FROZEN: every calcs/dr4_wb1_* to
   dr4_wb5_* file, their records and hash-listed files; nothing of them is rerun.**
-- **OPEN READ (DR4-OPEN-READ.md, ten dated additions; DESCRIPTIVE, no letter, no cell, 32 and 8
-  unchanged). Clean wide pairs against a pair-by-pair Newtonian reference, relative to the close
-  pairs: WB5 0.97, 0.99, 0.90 (0c1d2a8); Paper 1's own 1.06, 0.98, 1.02 (29e843f); BOTH AS ONE,
-  anchor matched in mass and distance (step M: plan 1c15eb6, program 0285dc7, outcome df61e10):
-  0.99 [0.97, 1.01], 0.99 [0.96, 1.01], 0.93 [0.90, 1.00]. Matching changes < 0.01; half of the
-  samples' gap at 2-6 kAU is the eccentricity index fitted per sample (2.1 vs 1.5). Paper 1's ratio
-  1.060 is the same in EDR3 and DR4; its Newtonian value runs 1.02-1.09 by assumptions: THE RESIDUAL
-  DOES NOT ESTABLISH AN EXCESS. Close pairs lie 3-8 per cent above the reference (whole
-  distribution, more for light pairs). Never run `sky` of calcs/dr4_wx_read.py, dr4_wx_e3.py or
-  dr4_wx_match.py again. NEXT (proposed, not run): Paper 1's pairs with DR4 radial velocities (keys
-  *_rv4 of calcs/dr4_wx_p1pairs.py): is the index 2.1 and the 1.06 at 2-6 kAU the missing-RV term?**
-- **PAPERS: notices of 2026-12-22 in Papers 1 (shortened to 904 words, df61e10), 2, 3, F and the
-  README; 15 ledger rows; all eleven suites pass since 239b1ab (0818 span fixed; tex regenerated
-  from draft 0.22, it carries no notice). Paper 1 stays 0.22, count 27, limit withdrawn; revised
-  draft the author's.**
+- **OPEN READ (DR4-OPEN-READ.md, twenty dated additions; DESCRIPTIVE, no letter, no cell, 32 and 8
+  unchanged). Clean wide pairs of two disjoint samples as one against a pair-by-pair Newtonian
+  reference, relative to close pairs (step M df61e10): 0.99 [0.97, 1.02], 0.99 [0.96, 1.02], 0.94
+  [0.89, 1.00] with indices refitted (step I b421056); on pairs moving within 30 deg of the joining
+  line, index-free on mocks (step J 3191cd7): 0.96, 0.97; without pairs of mass ratio >= 0.9 (step
+  K e766593): 0.98, 0.98, 0.98 (half of the widest bin's rise is refitted indices). DR4 RVs: no change.
+  THE REFERENCE'S FORM IS WRONG: speeds by v-r angle are flat (as index 1.0) while angle counts ask
+  1.6; slope +0.14, +0.20, +0.13 per 90 deg; not companions (to 4x matched share), not only the
+  equal-mass pairs. The read leans on a wide bin's index RELATIVE to the close bin's (0.07/unit).
+  Never run `sky` of calcs/dr4_wx_read.py, _e3, _match, _idx, _rad or _uneq again. NEXT (proposed,
+  not run): a reference of the second form (index 1.05 + a share at e 0.95-0.995) fitted on counts
+  AND speeds by angle, the read against it; and whether close pairs' errors point along the line.**
+- **PAPERS: notices of 2026-12-22 in Papers 1 (904 words, df61e10), 2, 3, F and the README, NOT
+  updated for steps I to K (the author's call); 18 ledger rows of the DR4 reads; all eleven suites
+  passed at 239b1ab (0818 span fixed; tex regenerated from draft 0.22, it carries no notice). Paper
+  1 stays 0.22, count 27, limit withdrawn; revised draft the author's.**
 - **IDEA-INDEX.md**: grep before any new test; one row per verdict (calcs/index_add.py). **OBJECT
   TABLE: 2 of 6 locked tests spent; never rerun object_locked.py except with `check`.**
 

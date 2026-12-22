@@ -1,5 +1,54 @@
 # Claude's diary
 
+## 2026-12-22, night -- the eccentricity index, the joining line, the equal pairs (steps I, J, K)
+
+The author's word at about 22:10 UTC: "Go for it" (the check on Paper 1's pairs with DR4 radial
+velocities, proposed in the evening report).
+
+Before writing the plan I did the arithmetic I should have done before proposing: the term of a missing
+radial velocity is 1 per cent of circular speed at 2 to 6 kAU, for a fifth of the pairs, and it enters at
+second order. The check could only say "no change". I said so in the plan (eleventh addition), kept the
+check because it costs minutes, and added parts that address the open item itself. Three steps followed,
+each with plan, program, gates on simulated skies, one code read, one run, one claims read:
+
+- Step I (outcome b421056). DR4 radial velocities change nothing (index 2.1 stays, number 1.0607 to
+  1.0606, pooled read unchanged). On 400 one-index skies two samples differ as the sky's do in 0.030 of
+  cases: beyond chance at that level, one bin of three, unexplained. The read depends on a wide bin's
+  index RELATIVE to the close bin's (0.07 per unit; a common shift cancels). Pooled with indices refitted:
+  0.99 [0.97, 1.02], 0.99 [0.96, 1.02], 0.94 [0.89, 1.00]. Pairs of mass ratio >= 0.9 ask for an index
+  higher by 1.2 to 1.6 out to 6 kAU in both samples (our own read of 12-11 had it on Paper 1's pairs;
+  Hwang et al. 2022, arXiv:2205.05690). Weighting the reference by angle FAILED its gates.
+- Step J (outcome 3191cd7). From the failed gate's table: the index acts on pairs moving ACROSS the
+  joining line, hardly on those moving along it. The read on pairs within 30 degrees of the line is
+  index-free on simulated skies: 0.96 [0.94, 0.99], 0.97 [0.93, 1.01]. Speeds by angle do not agree with
+  the power law the counts ask for: slope +0.14, +0.20, +0.13 per 90 degrees (4.0, 4.8, 2.2 scatters).
+- Step K (outcome in the twentieth addition). Without the equal-mass pairs: 0.98, 0.98, 0.98 (half of
+  the widest bin's rise is refitted indices; I first wrote it sat in the 91 equal pairs); the tilt stays in the unequal pairs at 2 to 6 kAU (3.4
+  scatters); unseen companions to four times the matched share do not make it (0.02 to 0.03 against 0.13
+  to 0.20). The sky's median speed is flat with angle, as for index 1.0, while the counts ask for 1.6:
+  the second form (index 1.05 plus a share at e 0.95 to 0.995) is a candidate of that kind. Not tested.
+
+Do not redo: DR4 radial velocities on Paper 1's pairs; the reference weighted by angle; unseen companions
+as the origin of the tilt; the mass-ratio split as the reason for the samples' gap (it gives 0.06 of 0.6).
+
+Traps met:
+- #89 I proposed a check before doing its arithmetic on the pairs' properties. Ten lines of arithmetic
+  before any recommendation that names a mechanism.
+- #90 A reading with a fixed line (0.02) has to be compared with the scatter of its statistic on
+  simulated skies BEFORE the plan is published. Twice tonight the builder's gates showed a line of mine
+  would fire by chance (a quarter to a third of skies) or would name where an effect sits from its
+  absence elsewhere; both were restated before the look. Write lines as "twice the scatter measured in
+  the gates" from the start.
+- #91 A ledger row naming two scripts in one field fails the ledger's check G2, and my publish script
+  committed anyway because it printed the check instead of testing it. The script now tests for six
+  passes. One row per program.
+- #92 Ordinals of the additions: count the headings by script; a commit message of mine says
+  "sixteenth" for the fifteenth.
+- #93 The claims reader found me wrong about our own record again (the 12-11 read was already on DR4
+  motions). Grep LOG.md by the property before writing "new here".
+- #94 Outside tools: the Codex app changes its path with every Store update (ask Windows for the
+  package location); Gemini's command line refused to open its files twice, alone.
+
 ## 2026-12-22, evening -- the matched read, the notice shortened, three repairs
 
 The author's word at about 16:50 UTC: "Okay do the recommended next step. Short is always good, but ask
