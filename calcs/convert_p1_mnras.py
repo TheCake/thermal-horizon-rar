@@ -72,7 +72,8 @@ CHMAP = {'α': r'\alpha', 'σ': r'\sigma', 'γ': r'\gamma',
          'η': r'\eta', 'μ': r'\mu', '×': r'\times',
          '≈': r'\approx', '≥': r'\ge', '≤': r'\le',
          '−': '-', '±': r'\pm', '∈': r'\in', 'ℓ': r'\ell',
-         '°': r'^\circ', 'π': r'\pi'}
+         '°': r'^\circ', 'π': r'\pi',
+         'δ': r'\delta', 'ζ': r'\zeta', 'κ': r'\kappa'}
 
 def mathtok(s):
     return M0 + s + M1

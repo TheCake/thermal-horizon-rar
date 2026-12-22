@@ -68,6 +68,13 @@ gate("G1a 2608.03576 in paper2", "2608.03576" in p2)
 gate("G1b 2608.03576 in paper3", "2608.03576" in p3)
 ann_start = pred.find("[2026-08-18 annotation")
 ann_end = pred.find("### P4", ann_start) if ann_start >= 0 else -1
+# 2026-12-22: dated annotations of 2026-12-11 and 2026-12-12 were appended between this
+# annotation and "### P4" and fell inside the span (one of their sentences has 70 words,
+# which failed G6). The scope of the gates is the 2026-08-18 annotation and is unchanged:
+# the span now ends at the next dated annotation if one comes before "### P4".
+ann_next = pred.find("\n*Annotation ", ann_start) if ann_start >= 0 else -1
+if 0 <= ann_next < ann_end:
+    ann_end = ann_next
 ann = pred[ann_start:ann_end] if ann_start >= 0 else ""
 gate("G1c 2608.03576 in the PREDICTIONS 2026-08-18 annotation",
      "2608.03576" in ann, "annotation length %d chars" % len(ann))
