@@ -37,6 +37,8 @@ count, re-measured 2026-09-23). NO REMAINING ASSEMBLY BLOCKERS.
 Guardrails from the stage verdict files are restated in Appendix A
 and are binding on every future edit.**
 
+*Status, 2026-12-22. The probability of about 53 percent quoted under "Conditionality and credence" that the low-acceleration anomaly is real physics is superseded: the program lowered it to 35 percent on 2026-12-02 and to 32 percent on 2026-12-21, after a registered test on Gaia DR4 wide binaries. No result of this paper changes.*
+
 Author: Filip Hájek (independent researcher).
 
 ---

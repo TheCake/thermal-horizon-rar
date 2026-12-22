@@ -4,7 +4,7 @@
 of the universe's own horizon? A research program that tests that idea hard, run as
 an open human + AI collaboration.**
 
-*(Updated 2026-12-16. The citable versions of the results are the three papers:
+*(Updated 2026-12-22. The citable versions of the results are the three papers:
 [papers/paper1_wide_binaries.md](papers/paper1_wide_binaries.md) and
 [papers/paper2_rar_coefficients.md](papers/paper2_rar_coefficients.md), archived
 at DOI [10.5281/zenodo.22050990](https://doi.org/10.5281/zenodo.22050990), and
@@ -133,17 +133,53 @@ disagreement traces to sample construction and the shared error model. Whether a
 small real boost remains below the limit is what Gaia DR4's companion census and
 pair-level error model will decide.
 
-**The DR4 table of outcomes was fixed in advance.** On 2026-12-02, less than two
+**The DR4 outcome table was fixed in advance and amended before the wide pairs
+were read; one registered DR4 test is complete.** On 2026-12-02, less than two
 hours before the announced public release of Gaia DR4 and before reading any DR4
 data, we committed a table that says how far each named outcome of the DR4 tests
-will move our stated probability that the wide-binary anomaly is real, starting
-from 35% (lowered that morning from 53%): [DR4.md](DR4.md), Section 9A, archived
-at DOI [10.5281/zenodo.24745744](https://doi.org/10.5281/zenodo.24745744). The
+moves our stated probability that the wide-binary anomaly is real, starting from
+35% (lowered that morning from 53%): [DR4.md](DR4.md), Section 9A, archived at
+DOI [10.5281/zenodo.24745744](https://doi.org/10.5281/zenodo.24745744). The
 registration is late and partial, and Section 9A says so (the file's header,
-written in August, predates it). The rule for counting companions in the first
-test will be registered before any DR4 table is queried. The sample definitions
-of the later tests will be registered after that first result is known and
-before any DR4 kinematics are read. No DR4 result is reported here yet.
+written in August, predates it).
+
+Status on 2026-12-22. A test registered before the DR4 motions of its wide pairs
+were requested ([PREREG-DR4-WB5.md](PREREG-DR4-WB5.md)) compared Newtonian
+gravity with the law ν(y) = 1/(1 − e^(−√y)), a₀ = cH₀/2π, at its full predicted
+strength. Its 38,727 pairs are not in Paper 1 (11,348 of them at 2 to 50 kAU):
+they meet the precision cut with forecast DR4 errors where Paper 1 asks it of
+EDR3 errors, or lie at 200 to 250 pc. All four comparisons fixed in advance
+favour Newton, by 81 to 100 log-evidence units against a threshold of 10. This
+holds with a component of very eccentric orbits held at a weight of 0.20 and
+with close pairs that the model fits only with formal velocity errors enlarged 4
+to 12 times, and it says nothing about weaker strengths. The probability moves
+from 35% to 32%; the mechanism figure of 8% does not move. The step of three
+points is the one that the table of 2026-12-02 assigns to an outcome of this
+kind, carried over to the tests on these pairs by an amendment of 2026-12-19
+([DR4.md](DR4.md), Section 9C), before any DR4 motion of these pairs was read.
+An amendment of 2026-12-21 (Section 9G), made after four earlier tests on these
+pairs had stopped at their own checks and before the wide pairs' motions were
+requested, relaxed the conditions for an outcome and removed the larger upward
+step.
+
+A descriptive analysis of the same pairs, not a test
+([DR4-OPEN-READ.md](DR4-OPEN-READ.md)), finds DR4 parallax errors within about
+10% of the formal ones for clean pairs, EDR3 relative proper-motion errors too
+small by a factor of about 1.4 for clean pairs beyond 2 kAU, and a star with an
+acceleration or orbit solution in 14.1% of all pairs. Relative to the close
+pairs and to a Newtonian reference simulated pair by pair, the median velocities
+of the clean wide pairs are 0.97, 0.99 and 0.90 at 2 to 6, 6 to 20 and 20 to 50
+kAU, where the test's tables give 1.05, 1.10 and 1.08 for the law; the reference
+underpredicts absolute velocities by 4 to 12%, depending on mass and distance.
+Paper 1's own clean pairs give 1.06, 0.98 and 1.02, and the law's values do not
+exceed the upper ends of their intervals at 2 to 6 or 20 to 50 kAU; the
+difference between the two samples is only partly understood. For Paper 1's
+pairs the Newtonian value of the ratio of median velocities that the paper
+reports as a residual (1.060 against 1.010 to 1.020 modelled) is 1.02 to 1.09,
+depending on the eccentricity law and the hidden companions assumed, so the
+residual does not establish an excess; the paper's notice of 2026-12-22 gives
+the numbers and the cautions. The records name the files with the archive job
+identifiers and creation times.
 
 ## What we do NOT claim
 

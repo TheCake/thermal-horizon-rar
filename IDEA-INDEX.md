@@ -22,7 +22,7 @@ Verdict words. HOLDS, FAILS, UNDECIDED, POWER-LIMITED (the data could not decide
 power check said so), RETRACTED, CORRECTED, OPEN, NOT RUN, STOPPED, MEASURED (a number
 with no pass mark), DO NOT REDO (with the reason).
 
-Rows: 744 in 23 groups. Sources: LOG.md lines 1 to 295, the do-not-redo lists of
+Rows: 745 in 23 groups. Sources: LOG.md lines 1 to 295, the do-not-redo lists of
 DIARY.md, PREDICTIONS.md, PAPER4-SEED.md Part B, TODO.md items 27 to 32.
 
 How far to trust it. On the day it was built, 36 rows drawn at random (6 from each of
@@ -569,7 +569,7 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | Does the wide-pair excess differ between the component of the relative velocity along the systemic motion (which carries the depth term) and the component perpendicular to it? | geometry, depth term, systemic motion, projection | EDR3, the 14,071 pairs of Paper 1, axis turn removed; paired bootstrap | POWER-LIMITED: the depth term predicts a difference of 0.026 in the ratio of medians and the sample resolves 0.048; read: 1.070 along, 1.071 perpendicular, difference -0.001 (95% -0.088 to +0.090); undecided; the perpendicular component remains a candidate velocity definition for later work | 2026-12-15 | calcs/stage4qf_spec.md part B and its outcome; calcs/stage4qf_depthfree.py -> data/stage4qf_depthfree.txt |
 | Does the depth term, put into the stratified forward model without a free parameter, remove the small amplitude or the demand for noise? | geometry, depth term, forward model, noise | EDR3, realization 31 of both families, joint noise grid, the term from each simulated orbit and the matched real pair | FAILS: it removes neither; with the term the simple family has 0.21 of its amplitude posterior on 0.2 (from 0.01) and asks for more noise, the occupation family stays on zero and asks for less in one quartile; the exclusion of 0.5 rises by 1 to 2 units; by the plan line PARTLY; the size check of the term failed against a mark that was centred on a misread number (on record as failed), the other four checks are exact | 2026-12-16 | calcs/stage4qg_spec.md, additions; calcs/stage4qg_depth.py; data/stage4qg_gates.txt; data/stage4qg_read_all.txt |
 
-## BINARY-ORBITS (73)
+## BINARY-ORBITS (74)
 
 | idea | property | data | verdict | date | where |
 |---|---|---|---|---|---|
@@ -646,6 +646,7 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | Is the median-ratio residual of the EDR3 paper (1.060 against 1.010-1.020 modelled, 6-30 over 0.2-2 kAU) EDR3 noise, the sky, or the Newtonian expectation? | separation, eccentricity, noise | EDR3 + DR4 pairs 14,070 | MEASURED: same ratio in both releases (1.060 DR4, 1.064 EDR3, quartiles 1-3; 1.047, 1.060 all); a pair-by-pair Newtonian reference gives 1.061 and 1.047 (sky over reference 1.00 [0.97, 1.04]); 0.025 geometric terms, 0.02-0.04 eccentricity index falling with separation; conditional on the index from the same pairs' angles (thermal everywhere leaves 0.03) | 2026-12-22 | DR4-OPEN-READ.md sixth addition, D; calcs/dr4_wx_e3.py; data/dr4_wx_e3_sky_p1.txt |
 | Does reading EDR3 motions with their formal errors create a low-acceleration excess that DR4 does not show? | noise, a0, data quality | DR4 + EDR3 pairs, 15,555 clean | MEASURED: below 1e-10 m/s2 EDR3 with formal errors 1.04 [0.99, 1.09], with the measured factor 1.00, DR4 0.98 (1.01 with matched companions); ratio 6-30 over 0.2-2 kAU 1.097 in EDR3 against 1.019 in DR4; paired shift of ln v fits the factor 1.4 in the wide bins, the formal errors in the close bin | 2026-12-22 | DR4-OPEN-READ.md sixth addition, A-C; calcs/dr4_wx_e3.py; data/dr4_wx_e3_sky.txt |
 | Do two disjoint samples of the same catalogue give the same velocity scale per separation bin against the pair-by-pair Newtonian reference? | separation, selection, data quality | DR4 pairs 14,070 and 15,555 clean | MEASURED: agree at 6-20 kAU (0.98, 0.99; upper ends 1.02); differ at 2-6 kAU (1.06 [1.03, 1.10] against 0.97 [0.95, 0.99]) and at 20-50 kAU (1.02 against 0.90, overlapping); unexplained; resampling intervals do not hold sample differences; next: anchor matched in mass and distance | 2026-12-22 | DR4-OPEN-READ.md sixth addition, D4 and E; data/dr4_wx_e3_sky_p1.txt |
+| How much do the depth term and the missing-radial-velocity term add to a Newtonian sky's ratio of medians (6-30 over 0.2-2 kAU) in the pair-by-pair reference? | separation, radial velocity, distance | simulated pairs on the properties of 14,070 and 15,555 real pairs | MEASURED: 0.023-0.025 on the EDR3 paper's pairs (0.019-0.021 clean sample), 0.011-0.013 on the WB5 main sample; with both off a thermal, noise-free sky gives 1.000-1.004; the paper's own injection gave 0.014 (4QC), not reconciled | 2026-12-22 | DR4-OPEN-READ.md seventh addition; calcs/dr4_wx_e3_geom.py; data/dr4_wx_e3_geom.txt |
 
 ## CLUSTERS (12)
 

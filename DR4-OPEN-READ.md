@@ -730,3 +730,41 @@ E. What stands, and what this changes in the third addition.
    sample, all in the EDR3 read).
 
 None of this is a test; no probability moves.
+
+## Dated addition, 2026-12-22, 16:18 UTC: a check on simulated pairs; the sixth addition corrected
+
+1. The geometric terms, switched off. The sixth addition (D3) gave "about 0.025" to the two geometric
+   terms without a run in which they are absent. That run is now made, on simulated pairs only
+   (calcs/dr4_wx_e3_geom.py, data/dr4_wx_e3_geom.txt): the ladder of X3 once as before and once with
+   the depth term and the radial-velocity term removed. With both removed, thermal eccentricities,
+   no noise and no cut, the ratio of medians is 1.001 to 1.004 on the paper's pairs and 1.000 on the
+   WB5 main sample (the pass mark fixed in the script was 1 within 0.005: PASS). Across the steps
+   of the ladder the two terms add 0.023 to 0.025 for quartiles 1 to 3 of the paper's pairs, 0.025
+   for all its pairs, 0.019 to 0.021 for its clean sample and 0.011 to 0.013 on the WB5 main
+   sample. So "about 0.025" stands as a property of this reference; the paper's own injection gave
+   0.014, still not reconciled.
+
+2. Corrections and sharper wordings of the sixth addition.
+   - A and E2 say that EDR3 noise is "about 0.01 at most" of the paper's ratio. The paired changes
+     from EDR3 to DR4 are 0.004 (quartiles 1 to 3), 0.013 (all pairs) and 0.016 (clean sample).
+   - D3 and E2 call the paper's residual "a matter of the reference", the name of the reading fixed
+     beforehand. What the numbers support is narrower: the Newtonian value of this ratio is itself
+     uncertain at the size of the residual. For the paper's pairs with DR4 motions it is 1.02 to
+     1.03 with thermal eccentricities in every bin (1.025 and 1.026 at the noise-free step; DR4
+     noise and the cut move the ratio by less than 0.001), 1.05 to 1.06 with the index fitted on
+     the angles, and 1.06 to 1.09 with a companion share matched to the fast tail; the paper's
+     model gave 1.010 to 1.020 and the sky gives 1.047 and 1.060. A residual of 0.04 is therefore
+     not evidence of an excess; it is not shown to be absent either.
+   - The fitted index falls with separation beyond 6 kAU. The paper's own eccentricity sector is
+     validated against a published law that is superthermal (its Section 3.3), and no check was made
+     here of whether an index that falls with separation is real or absorbs a defect of the
+     reference (the size of its geometric terms is one candidate). This is the weakest element of D.
+   - The comparison of D concerns the total projected speed. The paper's second ratio, built on the
+     velocity component perpendicular to the separation (1.130), was not read against the reference.
+   - The "apparent excess of about 4 per cent" of C has the interval [0.99, 1.09], which holds 1.
+
+3. Notices of these results were placed today in the program's papers and in the README (commit of
+   this addition). They state the outcome of WB5, the probability of 32, the descriptive results
+   with their conditions, and item 2 above in the papers' own terms.
+
+Nothing here is a test; no probability moves.
