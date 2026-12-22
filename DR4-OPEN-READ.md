@@ -424,3 +424,72 @@ What the steps say together.
    and distance, and the widest bin reads 10 per cent low.
 
 None of this is a test: the pairs were read before. The record of WB5 is unchanged.
+
+## Dated addition, 2026-12-22, 14:40 UTC: step X, the two releases side by side, defined before its look
+
+Why. The program's paper on EDR3 wide binaries (papers/paper1_wide_binaries.md, Section 6.4) carries a
+residual: the median scaled velocity of its pairs at 6 to 30 kAU is 1.060 times that of its pairs at
+0.2 to 2 kAU (68 per cent interval 1.038 to 1.082), where its forward model gives 1.010 to 1.020. Two
+things are already on record. On 2026-12-10 the same statistic was formed on the same pairs with DR4
+motions (data/dr4_t3_rot_ratio.txt): 1.047 for all 14,070 pairs and 1.060 for quality quartiles 1 to
+3. So the ratio does not fall when the errors shrink, and the noise of EDR3 is not its plain
+explanation. And the read of this morning (third addition) put the clean wide pairs of WB5 at 0.97,
+0.99 and 0.90 of the close pairs' scale against a reference built pair by pair, although their raw
+medians (0.548, 0.533, 0.563, 0.562 in the four separation bins) give a raw ratio of 1.03 at 6 to 20
+kAU: that reference itself expects 1.04 there. The question of step X is therefore what the two
+releases say on the same pairs, and how much of the paper's gap of 0.04 to 0.05 belongs to the
+Newtonian expectation and not to the sky.
+
+Nothing here is blind. The EDR3 motions of all these pairs were used before (the catalogue's cut,
+step N-a, the preparation of WB1 to WB5), the paper's pairs are read in both releases, and the DR4
+velocities of the WB5 pairs were read last night. Step X is descriptive; it moves no probability.
+
+X1, without a model. For the main sample of step R (clean strata, more than 4 arcsec apart, no DR4
+companion flag), for Q1 and Q2 alone and for all strata: per separation bin the median scaled
+velocity with DR4 motions and with EDR3 motions of the same pairs, each as a ratio to the close bin;
+the median over pairs of ln(v~ EDR3 / v~ DR4) with its 5th and 95th percentile over 2,000 resamples;
+and the paper's statistic (6 to 30 kAU over 0.2 to 2 kAU) for both releases. The EDR3 velocity is
+formed exactly as the DR4 one (same parallaxes, masses, separations, axis-turn and radial-velocity
+terms); only the proper motions change.
+
+X2, the read on EDR3 motions. The number of step R per bin with the EDR3 velocity as the observed
+one. The reference is the same orbit bank and geometry; the noise added is the EDR3 covariance times
+the square of the factor measured in step N-a (1.50, 1.45, 1.42, 1.45, 1.42 by angular separation),
+and the catalogue's cut acts on the raw EDR3 vector as before. Three versions: the measured factor
+with the eccentricity index refitted from the EDR3 angles (main); the formal EDR3 errors (factor 1);
+the measured factor with the index held at the DR4 values 1.6, 1.5, 1.3, 0.9. The DR4 numbers set
+beside them are those of the third addition, not recomputed.
+
+X3, on simulated pairs only. What ratio of medians a Newtonian sky gives for these pairs, one
+ingredient at a time: thermal eccentricities in every bin, no noise, no cut; then the index per bin
+from the angles; then the noise (DR4, EDR3 measured, EDR3 formal); then the catalogue's cut.
+
+XP, the paper's own pairs. X1, X2 and X3 on the 14,070 pairs of the paper, in both releases, for all
+pairs and for quality quartiles 1 to 3, with the noise factors of step N carried over by angular
+separation (an assumption: they were measured on the WB5 pairs). Only if a loader for these pairs,
+built from files already on disk, reproduces the two recorded ratios above to four decimals. No DR4
+companion flag is on disk for these pairs unless the loader finds one; the sample is then not
+cleaned of flagged pairs, and this is stated with the result.
+
+Program: calcs/dr4_wx_e3.py, which imports calcs/dr4_wx_read.py and calcs/dr4_wx_common.py unchanged
+and is committed with its gates on simulated skies before its run on the sky. Gates, pass marks fixed
+here: with the EDR3 covariance set equal to the DR4 one the new mode reproduces the old reference
+array by array; the velocity builder applied to DR4 motions reproduces the stored DR4 velocities
+exactly; Newtonian simulated skies with EDR3 noise read 1 within 0.02 in each wide bin; injected
+factors of 1.05 and 1.10 are recovered within 0.02. Measured on simulated skies and reported without
+a pass mark: the error made by reading EDR3 skies with formal errors, and the reach per bin.
+
+Readings fixed now.
+1. "The errors of EDR3 made an excess": at 6 to 20 kAU the number with formal errors exceeds the
+   number with the measured factor by 0.03 or more, and the latter lies inside the DR4 interval
+   [0.956, 1.015].
+2. "The releases agree": the EDR3 number with the measured factor lies inside the DR4 5-to-95
+   interval in each wide bin ([0.947, 0.991], [0.956, 1.015], [0.879, 0.975]).
+3. "EDR3 reads faster than its measured noise allows": that number lies above the DR4 upper end in
+   a bin. Stated if it occurs, not interpreted.
+4. The paper's gap: "a matter of the reference" if the Newtonian ratio of X3 with all ingredients is
+   1.04 or more for 6 to 30 kAU over 0.2 to 2 kAU on the paper's pairs (on the WB5 main sample if XP
+   is not run); "not closed by the reference" if it is below 1.03; undecided between.
+
+Not done by step X: no new archive query; no fit of the law; no change to the paper (a notice in the
+paper follows separately, by the author's decision of today).
