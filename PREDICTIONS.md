@@ -140,6 +140,23 @@ Full record: NOTES, entry of 2026-12-14 (stages 4QB to 4QE); Paper 1 draft 0.22,
 Appendix A (correction 27); ledger rows bin-c27-raw / bin-c27-anchor / bin-c27-census /
 bin-c27-frame.
 
+**WB5 annotation (2026-12-22; rows above not edited, per Rule 2):** the registered DR4 test of
+the wide pairs (PREREG-DR4-WB5.md, registration e46d11e; DR4.md section 9G) was read on
+2026-12-21 at 22:57 UTC on 38,727 pairs, of which the 11,348 at 2 to 50 kAU were fetched for
+it (16 archive jobs, no pair lost). Letter LIMIT, cell -3. In all four readings the evidence
+favours Newton over the law at its full predicted strength (T = -81.1, -85.6, -91.9, -100.4;
+the line is -10); the wide pairs' own part and the form with the wide pairs' noise set free
+agree; Newton's fit of the wide pairs is ordinary (67 to 194 of 500 reference skies fit worse)
+and the law's is worse than all 500. By the signed cell the credence that the anomaly is real
+goes from 35 to 32; the mechanism credence stays 8. Two limits on the reading, both in the
+public record (data/dr4_wb5_beside.txt, DR4-WB5-LOOK.md): the size of T lies beyond nearly
+all Newtonian reference skies (1 to 5 of 2,000 as extreme), because under either hypothesis
+the wide pairs ask for less scatter than the close pairs gave the model; and the letter speaks
+against full strength only, with the share of very eccentric orbits fixed at 0.20. The row
+"Wide-binary velocity boost" is not edited: it is a measurement on EDR3 velocities, WB5 is a
+test of the law's predicted histogram on DR4 velocities, and how the two fit together is
+open. Full record: PREREG-DR4-WB5.md, data/dr4_wb5_read.txt (commit 24d6ba7), LOG.md.
+
 ---
 
 ## B. Live — in-sample, executable now
