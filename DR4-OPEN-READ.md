@@ -1093,3 +1093,31 @@ catalogue's, which 27 per cent of its pairs lack (3,780 of 14,070; 89 lack one i
    published ones. The sentence of the tenth addition that half of the samples' difference
    "belongs to" the fitted indices states how the reference responds to the index; it does not
    say what causes the indices to differ.
+
+## Dated addition, 2026-12-22, 22:24 UTC: step I, two parts added to the plan before any look
+
+Nothing of step I has been run on the sky. Two parts are added to the plan of the eleventh
+addition.
+
+I5, a read that does not use a fitted index. In each separation bin the draws of the reference
+are weighted so that the reference's histogram of the folded angle equals the sky's, cell by
+cell (the six cells of the index fit; eighteen cells as a variant); the weights are recomputed
+in every resample. The number of step R is then formed with the weighted medians of the
+reference. A factor on the speeds leaves the angles alone, so it still moves this number.
+Gates on simulated skies, before the sky. (e) Newtonian skies drawn with an index of 2.1 at 2
+to 6 kAU and the pooled fit elsewhere, read from a reference whose index is 1.0, 1.6 and 2.4
+in every bin: the mean number lies within 0.01 of 1 in each wide bin, for each start and each
+sample. (f) Skies with the wide pairs' speeds multiplied by 1.05: the mean number lies within
+0.01 of 1.05. (g) Its scatter is printed beside that of the read with a fitted index. Where
+(e) or (f) fails for a bin, I5 is not read in that bin. On the sky: I5 for each sample and for
+both as one, from the three starts, with 5th to 95th ranges. From then on I5 is quoted beside
+the numbers with a fitted index; where the two differ by more than 0.02 for the pooled sample,
+the bin is said to depend on the form assumed for the eccentricities.
+Weakness, stated now: the geometric terms move angle and speed together while the weights
+follow the angle alone; and the speeds at a given angle still depend on the form of f(e), which
+is what gate (e) measures.
+
+I4, a fifth line. The second form of the third addition (the form of WB5's tables, with a
+share of orbits at eccentricity 0.95 to 0.995) is fitted to the paper's pairs, to both samples
+as one and to each half of I4, as it was to the WB5 pairs: share and chi-square per bin beside
+those of the power law. A description; no reading rests on it.
