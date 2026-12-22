@@ -1,5 +1,52 @@
 # Claude's diary
 
+## 2026-12-22, morning -- after WB5: the noise found, the pairs read against Newton, no boost
+
+The author's word after WB5's LIMIT: "find the noise and move towards trying to read what is actually
+there and maybe see if there IS an actual law there somewhere". Done in one morning as descriptive work
+on the read pairs (DR4-OPEN-READ.md; plan public before every look; no letter, no cell).
+
+The plot in four lines. (1) The noise was never the unknown: parallax differences within pairs say the
+DR4 errors of clean pairs are the formal ones to about 10 per cent (1.05 to 1.21), and the formal
+velocity error is 1 to 6 per cent of the orbital speed. The factor of 3 to 12 that WB1 to WB5 fitted was
+an absorber. (2) What it absorbed follows disturbed stars: DR4's companion flag (pairs 1.2 times
+faster), the ruwe stratum (fast tail 0.4, 0.5, 1.5, 4.4 per cent), the change of the relative motion
+between EDR3 and DR4 (half of the least clean pairs beyond 3). Companions. (3) Read against a Newtonian
+reference simulated pair by pair, with that measured noise and with eccentricities from the sky's own
+angles, the clean wide pairs are not faster than the close ones: 0.97, 0.99, 0.90 at 2-6, 6-20, 20-50
+kAU; 0.98 [0.94, 1.03] below 1e-10. The law predicts 1.05, 1.10, 1.08 and is outside in every bin; the
+6-20 kAU bin allows about a fifth of its strength (six tenths at the most generous variant). (4) The
+angles ask for a share of very eccentric orbits of 0.00 to 0.10, not WB5's 0.20; forcing 0.20 moves
+the scale by +0.01 to +0.04 only.
+
+What stays open, stated in the record: the reference is 4 to 11 per cent slow in absolute terms,
+differently for near and far, light and heavy pairs (masses, or companions too close to see); the
+widest bin reads 10 per cent low; the matched number fails its gate at an injected 1.20.
+
+Traps met today.
+- #72 A fitted noise factor where the noise is negligible measures something else. Compare the formal
+  error with the signal BEFORE giving noise an axis: 0.013 km/s against orbital speeds of 0.2 to 2 km/s
+  would have said on day one that a factor of 6 cannot be noise.
+- #73 Testing a scale by moving the data between cells compares multinomial likelihoods of different
+  partitions. Invalid; caught by an outside read before any run. A scale is read from quantiles against
+  a simulation, with fixed cells or none.
+- #74 "Companions only add velocity, so the reference without them is a ceiling" is wrong at the
+  anchor: the catalogue's cut removes fast wide pairs but keeps fast close ones, so companions raise
+  the anchor and LOWER every ratio. Print the anchor's own offset beside every ratio.
+- #75 The difference of two nested releases is blind to the newer release's errors (variance ratio
+  0.12): it measures the old release. The newer one needs its own check (parallax differences).
+- #76 The catalogue cut acted on raw motions; the reference first applied it to corrected ones (the
+  axis-turn term). Found by a code read placed BEFORE the one sky run, where it still could be fixed.
+- #77 A pass mark I wrote that could not be met (a robust width within 0.05 under 10 per cent of
+  5-sigma outliers: analytically 1.10). Compute the expected value of a self-test before fixing its mark.
+
+What worked: three builders in parallel on new files with one loader contract; the plan's cold read
+(twelve points, the companion logic among them); Codex twice (design attack, code read) in minutes;
+the law's prediction computed from the tables BEFORE the sky's number was known.
+
+Do not redo: the sky run of calcs/dr4_wx_read.py (one run, record data/dr4_wx_sky.txt); the archive
+query (data/dr4_wx_pull_jobs.txt). Grok's paid balance is exhausted (402): tell the author.
+
 ## 2026-12-21, late night -- WB5, the plain test: registered, the wide pairs fetched and read: LIMIT
 
 - The author's word after WB4's stop and the three outside reads: yes to a one-page plain test, with speed, the other
