@@ -1,0 +1,116 @@
+dr4_wx_rad.py mode sky; started 2026-12-22T22:47:47Z (UTC, from the clock)
+program calcs/dr4_wx_rad.py SHA-256 7e5fed1ed96a7f953f797200a8d1045eb33abeb6111eaffa7f34a2cd7341b9e2
+imported calcs/dr4_wx_idx.py SHA-256 0daf60dac902300c4fdeb67ac69daeb3cf32c93f737baf0eed24258c65f31b2c
+imported calcs/dr4_wx_read.py SHA-256 aa5a2525c6da6aa8ee4e44074e2e53edc169c2a0d65d8e7e73b69ede2380ace2 (asserted)
+imported calcs/dr4_wx_common.py SHA-256 9d2aae6c52f46f9a0823794efbfcd80cfcf01730c7e354f708412fa0b75d758a (asserted)
+imported calcs/dr4_wx_e3.py SHA-256 c053408a8f365602465915e6852b7c0d4cb83442d69d2b6cdb8a9591912b1a54
+imported calcs/dr4_wx_match.py SHA-256 951dd7e20fc1953cce10552752e00b2c3d23148779b151112a0dace29eb5536c
+imported calcs/dr4_wx_p1pairs.py SHA-256 1fc72798883325c6d9c749300804e5aafa9834f63d01e999712e79c376f551d9
+imported calcs/dr4_wx_noise.py SHA-256 8ac6112d5c7352875097142050ab2a19447ca695861e97c085b6f7a392acb83a
+gates record data/dr4_wx_rad_gates.txt (this version of the program): GATES SUMMARY: a PASS; b FAILED (they count bin by bin, lines J1 GATE)
+factor file data/dr4_wx_factors_kke.txt sha256 1a082660e2242b6ef033c0e8308a4d21ba3bccfde0a8778ef678eeb127a2f87f: k [1.054, 1.208, 1.112, 1.078, 1.062], kE [1.499, 1.449, 1.416, 1.449, 1.424] (by angular slice)
+sample wb5: calcs/dr4_wx_common.load_pairs(); main sample 15555 pairs; bins 7741/4904/2384/526; pairs without a surviving reference draw 0
+sample p1: calcs/dr4_wx_p1pairs.load_pairs_p1(); main sample 6154 pairs; bins 3550/1672/779/153; pairs without a surviving reference draw 0
+pairs in both samples: 0
+paper's pairs: 14070; without a radial velocity: catalogue 3780, DR4 rule 89; with one in the catalogue but not under the DR4 rule 0; samples main 6154 (without: 1388, 41)
+
+IDENTITY [REAL SKY], the paper's pairs with the catalogue's radial velocities; numbers to 4 decimals, index to 1; the run stops here if a line fails
+   wb5: 0.9658, 0.9907, 0.9042; index 1.6, 1.5, 1.3, 0.9; recorded 0.9658, 0.9907, 0.9042; 1.6, 1.5, 1.3, 0.9 (data/dr4_wx_match_sky.txt (i))  PASS
+    p1: 1.0607, 0.9841, 1.0178; index 1.5, 2.1, 1.3, 0.6; recorded 1.0607, 0.9841, 1.0178; 1.5, 2.1, 1.3, 0.6 (data/dr4_wx_match_sky.txt (i))  PASS
+  both: 0.9881, 0.9892, 0.9340; index 1.6, 1.6, 1.3, 0.8; recorded 0.9881, 0.9892, 0.9340; 1.6, 1.6, 1.3, 0.8 (data/dr4_wx_match_sky.txt (vi), (ix))  PASS
+
+J1 [REAL SKY]: THE NUMBER BY RANGE OF THE FOLDED ANGLE; 2000 resamples, [5th, 95th], index held; columns 2-6 kAU | 6-20 kAU | 20-50 kAU
+  WB5 clean pairs; fitted index 1.6, 1.5, 1.3, 0.9
+                  all angles, fitted index: 0.9658 [0.9473, 0.9910] | 0.9907 [0.9560, 1.0153] | 0.9042 [0.8788, 0.9754]
+    below 30 degrees: pairs 1763 wide, 2869 close | 804 wide, 2869 close | 168 wide, 2869 close
+                    index 1.0 in every bin: 0.9502 [0.9213, 0.9881] | 0.9963 [0.9414, 1.0348] | not read: gate failed
+                    index 1.6 in every bin: 0.9503 [0.9212, 0.9883] | 0.9961 [0.9411, 1.0346] | not read: gate failed
+                    index 2.4 in every bin: 0.9504 [0.9214, 0.9885] | 0.9960 [0.9409, 1.0347] | not read: gate failed
+                              fitted index: 0.9504 [0.9213, 0.9884] | 0.9966 [0.9416, 1.0353] | not read: gate failed
+    30 to 60 degrees (description): pairs 1606 wide, 2453 close | 830 wide, 2453 close | 179 wide, 2453 close
+                    index 1.0 in every bin: 1.0024 [0.9651, 1.0463] | 1.0223 [0.9771, 1.0887] | 0.9828 [0.9174, 1.1001]
+                    index 1.6 in every bin: 1.0031 [0.9657, 1.0476] | 1.0212 [0.9757, 1.0873] | 0.9739 [0.9094, 1.0895]
+                    index 2.4 in every bin: 1.0036 [0.9662, 1.0480] | 1.0200 [0.9740, 1.0864] | 0.9627 [0.8989, 1.0768]
+                              fitted index: 0.9969 [0.9599, 1.0411] | 1.0026 [0.9579, 1.0676] | 0.9426 [0.8798, 1.0543]
+    60 to 90 degrees (description): pairs 1535 wide, 2419 close | 750 wide, 2419 close | 179 wide, 2419 close
+                    index 1.0 in every bin: 0.9734 [0.9398, 1.0229] | 1.0188 [0.9721, 1.0650] | 1.0068 [0.9109, 1.1190]
+                    index 1.6 in every bin: 0.9724 [0.9394, 1.0215] | 1.0142 [0.9669, 1.0610] | 0.9835 [0.8899, 1.0943]
+                    index 2.4 in every bin: 0.9710 [0.9378, 1.0196] | 1.0084 [0.9620, 1.0560] | 0.9547 [0.8638, 1.0610]
+                              fitted index: 0.9559 [0.9233, 1.0042] | 0.9629 [0.9181, 1.0072] | 0.8864 [0.8015, 0.9858]
+  the paper's clean pairs (DR4 radial velocities); fitted index 1.5, 2.1, 1.3, 0.5
+                  all angles, fitted index: 1.0606 [1.0274, 1.1011] | 0.9798 [0.9295, 1.0239] | 1.0179 [0.9249, 1.1156]
+    below 30 degrees: pairs 676 wide, 1265 close | 271 wide, 1265 close | 48 wide, 1265 close
+                    index 1.0 in every bin: 0.9754 [0.9300, 1.0442] | 0.9136 [0.8151, 0.9913] | not read: gate failed
+                    index 1.6 in every bin: 0.9761 [0.9305, 1.0454] | 0.9137 [0.8153, 0.9922] | not read: gate failed
+                    index 2.4 in every bin: 0.9768 [0.9305, 1.0464] | 0.9140 [0.8153, 0.9916] | not read: gate failed
+                              fitted index: 0.9763 [0.9304, 1.0458] | 0.9139 [0.8156, 0.9923] | not read: gate failed
+    30 to 60 degrees (description): pairs 518 wide, 1194 close | 252 wide, 1194 close | 49 wide, 1194 close
+                    index 1.0 in every bin: 1.0315 [0.9679, 1.0910] | 1.0668 [0.9793, 1.1445] | 1.1141 [0.9991, 1.2790]
+                    index 1.6 in every bin: 1.0317 [0.9676, 1.0910] | 1.0641 [0.9764, 1.1429] | 1.1006 [0.9869, 1.2650]
+                    index 2.4 in every bin: 1.0324 [0.9685, 1.0913] | 1.0622 [0.9745, 1.1393] | 1.0867 [0.9762, 1.2479]
+                              fitted index: 1.0702 [1.0042, 1.1320] | 1.0518 [0.9658, 1.1293] | 1.0602 [0.9505, 1.2165]
+    60 to 90 degrees (description): pairs 478 wide, 1091 close | 256 wide, 1091 close | 56 wide, 1091 close
+                    index 1.0 in every bin: 1.0608 [0.9901, 1.1394] | 1.0196 [0.9232, 1.0936] | 1.1520 [1.0048, 1.3339]
+                    index 1.6 in every bin: 1.0614 [0.9901, 1.1408] | 1.0117 [0.9169, 1.0847] | 1.1283 [0.9819, 1.3053]
+                    index 2.4 in every bin: 1.0620 [0.9907, 1.1419] | 1.0058 [0.9110, 1.0797] | 1.0939 [0.9542, 1.2675]
+                              fitted index: 1.1709 [1.0927, 1.2589] | 0.9789 [0.8865, 1.0503] | 0.9571 [0.8377, 1.1097]
+  both as one, matched in mass and distance; fitted index 1.6, 1.6, 1.3, 0.8
+                  all angles, fitted index: 0.9881 [0.9723, 1.0115] | 0.9886 [0.9602, 1.0121] | 0.9356 [0.8988, 0.9973]
+    below 30 degrees: pairs 2439 wide, 4134 close | 1075 wide, 4134 close | 216 wide, 4134 close; usable cells 9 of 9 | 9 of 9 | 9 of 9
+                    index 1.0 in every bin: 0.9587 [0.9359, 0.9932] | 0.9700 [0.9332, 1.0147] | not read: gate failed
+                    index 1.6 in every bin: 0.9589 [0.9359, 0.9935] | 0.9698 [0.9329, 1.0143] | not read: gate failed
+                    index 2.4 in every bin: 0.9591 [0.9360, 0.9941] | 0.9698 [0.9326, 1.0141] | not read: gate failed
+                              fitted index: 0.9589 [0.9359, 0.9935] | 0.9702 [0.9334, 1.0148] | not read: gate failed
+    30 to 60 degrees (description): pairs 2124 wide, 3647 close | 1082 wide, 3647 close | 228 wide, 3647 close; usable cells 9 of 9 | 9 of 9 | 9 of 9
+                    index 1.0 in every bin: 1.0173 [0.9835, 1.0522] | 1.0415 [0.9997, 1.0945] | 1.0494 [0.9666, 1.1205]
+                    index 1.6 in every bin: 1.0174 [0.9835, 1.0519] | 1.0396 [0.9973, 1.0927] | 1.0396 [0.9583, 1.1105]
+                    index 2.4 in every bin: 1.0180 [0.9841, 1.0525] | 1.0383 [0.9964, 1.0916] | 1.0256 [0.9455, 1.0958]
+                              fitted index: 1.0174 [0.9835, 1.0519] | 1.0210 [0.9797, 1.0732] | 1.0015 [0.9225, 1.0693]
+    60 to 90 degrees (description): pairs 2013 wide, 3510 close | 1006 wide, 3510 close | 235 wide, 3510 close; usable cells 9 of 9 | 9 of 9 | 9 of 9
+                    index 1.0 in every bin: 0.9980 [0.9646, 1.0418] | 1.0194 [0.9761, 1.0624] | 1.0616 [0.9542, 1.1371]
+                    index 1.6 in every bin: 0.9977 [0.9646, 1.0413] | 1.0140 [0.9710, 1.0572] | 1.0380 [0.9332, 1.1114]
+                    index 2.4 in every bin: 0.9968 [0.9642, 1.0404] | 1.0082 [0.9643, 1.0517] | 1.0075 [0.9058, 1.0789]
+                              fitted index: 0.9977 [0.9646, 1.0413] | 0.9632 [0.9219, 1.0043] | 0.9181 [0.8257, 0.9841]
+  (J1 done at 46 s)
+
+J2 [REAL SKY]: THE TILT; ln of the median v~, sky minus reference at the fitted index, by folded angle; 2000 resamples, [5th, 95th]; no matching; a description
+  slope per 90 degrees; beside it the mean slope on simulated skies whose true index is 0.5 above / 0.5 below the reference's, and the scatter per sky when it is right and fitted (gates record)
+  WB5 clean pairs: 0-15 | 15-30 | 30-45 | 45-60 | 60-75 | 75-90 degrees
+    0.2-2 kAU (index 1.6; pairs 1447/1422/1291/1162/1228/1191): +0.0782 [+0.0393, +0.1074] | +0.0242 [-0.0047, +0.0579] | +0.0387 [-0.0047, +0.0613] | +0.0311 [-0.0055, +0.0668] | +0.1494 [+0.1141, +0.1760] | +0.1724 [+0.1297, +0.1930]
+              slope +0.1439 [+0.0937, +0.1870]; simulated: -0.1121 / +0.1466; right index, fitted: +0.0161, scatter 0.0371
+      2-6 kAU (index 1.5; pairs 917/846/794/812/782/753): +0.0088 [-0.0197, +0.0447] | -0.0166 [-0.0654, +0.0330] | +0.0226 [-0.0177, +0.0656] | +0.0403 [-0.0025, +0.0887] | +0.0952 [+0.0522, +0.1474] | +0.1329 [+0.0857, +0.1885]
+              slope +0.1669 [+0.1041, +0.2384]; simulated: -0.1148 / +0.1396; right index, fitted: +0.0156, scatter 0.0433
+     6-20 kAU (index 1.3; pairs 402/402/419/411/392/358): +0.0367 [-0.0309, +0.0837] | +0.0558 [-0.0160, +0.0937] | +0.0596 [-0.0085, +0.1266] | +0.0351 [-0.0206, +0.1007] | +0.0983 [+0.0361, +0.1531] | +0.1463 [+0.0827, +0.2032]
+              slope +0.1116 [+0.0343, +0.2022]; simulated: -0.1131 / +0.1455; right index, fitted: +0.0076, scatter 0.0631
+    20-50 kAU (index 0.9; pairs 70/98/82/97/82/97): -0.0076 [-0.1393, +0.2076] | -0.0560 [-0.1895, +0.0383] | -0.1046 [-0.2481, +0.0375] | +0.0892 [-0.0483, +0.1547] | +0.0868 [-0.0633, +0.1706] | -0.0100 [-0.1262, +0.1710]
+              slope +0.1046 [-0.1281, +0.2853]; simulated: -0.1180 / +0.1501; right index, fitted: -0.0013, scatter 0.1123
+  the paper's clean pairs (DR4 radial velocities): 0-15 | 15-30 | 30-45 | 45-60 | 60-75 | 75-90 degrees
+    0.2-2 kAU (index 1.5; pairs 632/633/639/555/507/584): +0.0554 [+0.0156, +0.1035] | -0.0073 [-0.0622, +0.0441] | -0.0291 [-0.0672, +0.0061] | +0.0474 [-0.0025, +0.0839] | -0.0080 [-0.0687, +0.0569] | +0.1300 [+0.0875, +0.1771]
+              slope +0.0766 [+0.0071, +0.1437]; simulated: -0.1088 / +0.1531; right index, fitted: +0.0243, scatter 0.0553
+      2-6 kAU (index 2.1; pairs 339/337/258/260/209/269): +0.0098 [-0.0558, +0.0893] | +0.0133 [-0.0498, +0.0968] | -0.0212 [-0.0764, +0.0837] | +0.1323 [+0.0775, +0.1735] | +0.2371 [+0.1114, +0.2864] | +0.2552 [+0.1672, +0.2977]
+              slope +0.3518 [+0.2112, +0.4236]; simulated: -0.1081 / +0.1618; right index, fitted: +0.0282, scatter 0.0751
+     6-20 kAU (index 1.3; pairs 153/118/142/110/128/128): -0.0618 [-0.1926, +0.0402] | -0.0717 [-0.3249, +0.0423] | +0.0609 [-0.0465, +0.1492] | +0.0531 [-0.1163, +0.1711] | +0.0461 [-0.0884, +0.1304] | +0.0522 [-0.0432, +0.1480]
+              slope +0.1570 [-0.0094, +0.3318]; simulated: -0.1091 / +0.1539; right index, fitted: +0.0190, scatter 0.1115
+    20-50 kAU (index 0.5; pairs 22/26/22/27/24/32): -0.0963 [-0.2725, +0.3768] | +0.1048 [-0.1596, +0.3216] | +0.2361 [-0.0112, +0.3424] | -0.0130 [-0.1332, +0.1196] | -0.0596 [-0.2717, +0.1940] | +0.0884 [-0.0416, +0.1847]
+              slope +0.0310 [-0.3800, +0.2946]; simulated: -0.0910 / +0.1523; right index, fitted: +0.0307, scatter 0.2387
+  both samples together, not matched: 0-15 | 15-30 | 30-45 | 45-60 | 60-75 | 75-90 degrees
+    0.2-2 kAU (index 1.6; pairs 2079/2055/1930/1717/1735/1775): +0.0686 [+0.0420, +0.0993] | +0.0160 [-0.0087, +0.0419] | +0.0082 [-0.0179, +0.0415] | +0.0415 [+0.0101, +0.0673] | +0.1127 [+0.0857, +0.1405] | +0.1648 [+0.1323, +0.1863]
+              slope +0.1380 [+0.0937, +0.1746]; simulated: -0.1116 / +0.1487; right index, fitted: +0.0202, scatter 0.0295
+      2-6 kAU (index 1.6; pairs 1256/1183/1052/1072/991/1022): +0.0096 [-0.0148, +0.0417] | -0.0088 [-0.0481, +0.0319] | +0.0164 [-0.0206, +0.0507] | +0.0656 [+0.0256, +0.0971] | +0.1139 [+0.0762, +0.1670] | +0.1559 [+0.1130, +0.1937]
+              slope +0.1969 [+0.1442, +0.2544]; simulated: -0.1133 / +0.1450; right index, fitted: +0.0184, scatter 0.0369
+     6-20 kAU (index 1.3; pairs 555/520/561/521/520/486): +0.0028 [-0.0447, +0.0519] | +0.0158 [-0.0304, +0.0768] | +0.0592 [+0.0001, +0.1198] | +0.0363 [-0.0151, +0.0961] | +0.0837 [+0.0344, +0.1284] | +0.1155 [+0.0606, +0.1685]
+              slope +0.1275 [+0.0449, +0.1965]; simulated: -0.1119 / +0.1475; right index, fitted: +0.0092, scatter 0.0532
+    20-50 kAU (index 0.8; pairs 92/124/104/124/106/129): -0.0185 [-0.1210, +0.1910] | -0.0407 [-0.1507, +0.0946] | -0.0264 [-0.1668, +0.0856] | +0.0291 [-0.0527, +0.1250] | +0.0423 [-0.0766, +0.1381] | +0.0598 [-0.0527, +0.1570]
+              slope +0.1192 [-0.0918, +0.2597]; simulated: -0.1104 / +0.1542; right index, fitted: -0.0000, scatter 0.1001
+  (J2 done at 49 s)
+
+READING OF J [REAL SKY], both samples as one; N10 = the fitted-index number of the tenth addition
+    2-6 kAU: J1 start 1.0 0.9587 [0.9359, 0.9932]; start 1.6 0.9589 [0.9359, 0.9935]; start 2.4 0.9591 [0.9360, 0.9941]
+             the three starts span 0.0004: within 0.01: J1 is the read that does not depend on the index, quoted beside the fitted-index number from now on
+             J1 (start 1.6) minus N10 (0.9881): -0.0292; range of J1 minus the fitted-index number with DR4 radial velocities (0.9881) over the resamples [-0.0510, -0.0050]: more than 0.02: the bin depends on the form assumed for the eccentricities; J2 is the place to look for why
+   6-20 kAU: J1 start 1.0 0.9700 [0.9332, 1.0147]; start 1.6 0.9698 [0.9329, 1.0143]; start 2.4 0.9698 [0.9326, 1.0141]
+             the three starts span 0.0003: within 0.01: J1 is the read that does not depend on the index, quoted beside the fitted-index number from now on
+             J1 (start 1.6) minus N10 (0.9892): -0.0194; range of J1 minus the fitted-index number with DR4 radial velocities (0.9886) over the resamples [-0.0497, +0.0216]: not more than 0.02
+  20-50 kAU: J1 not read: gate failed
+REAL SKY: done in 49 s
+finished 2026-12-22T22:48:36Z; total run time 48.9 s

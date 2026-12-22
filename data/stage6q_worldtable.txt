@@ -1,7 +1,7 @@
-STAGE 6Q: ledger audit + world table  (299 ledger rows)
+STAGE 6Q: ledger audit + world table  (300 ledger rows)
 ==============================================================================
 G1 (ids/status/fields): PASS
-G2 (script/output on disk): PASS
+G2 (script/output on disk): FAIL bin-dr4-wx-index -> calcs/dr4_wx_idx.py;calcs/dr4_wx_rad.py; bin-dr4-wx-index -> data/dr4_wx_idx_sky.txt;data/dr4_wx_rad_sky.txt
 G3 (supersession resolves): PASS
 G4 (current-quantity collisions): PASS
 G5 (value spot-checks, 302 tokens): PASS

@@ -1477,3 +1477,105 @@ Readings fixed now, for both samples together.
 No verdict on a law of gravity is drawn. Weakness, stated now: the masses come from the G
 magnitudes, so "nearly equal masses" means nearly equal brightness; a pair of unequal masses
 with an unseen companion in the fainter star can pass for an equal one and the reverse.
+
+## Dated addition, 2026-12-22, 22:53 UTC: outcome of step J (pairs moving along the joining line)
+
+One run, 22:47:47 to 22:48:36 UTC, record data/dr4_wx_rad_sky.txt (program of the fifteenth
+addition, unchanged). The identity lines passed before any new number. Ranges are 5th to 95th
+over 2,000 resamples with the index held. The paper's pairs are read with DR4 radial
+velocities. Descriptive; no test; no probability moves. Columns: 2 to 6 kAU, then 6 to 20 kAU.
+"Matched share" is the share of pairs with an unseen companion that the fast tail of each bin
+asks for (step R).
+
+1. J1, the pairs with folded angle below 30 degrees (WB5: 1,763 and 804 wide pairs against
+   2,869 close; the paper's: 676 and 271 against 1,265; both as one: 2,439 and 1,075 against
+   4,134). Reference at an index of 1.6 in every bin:
+       both samples as one    0.959 [0.936, 0.993]    0.970 [0.933, 1.014]
+       WB5 clean pairs        0.950 [0.921, 0.988]    0.996 [0.941, 1.035]
+       the paper's            0.976 [0.930, 1.045]    0.914 [0.815, 0.992]
+   From references at 1.0 and 2.4 the pooled numbers are the same to 0.0004 (a check of the
+   code, as the fifteenth addition said). At 20 to 50 kAU J1 was not read: gate (b) had failed
+   there for the paper's pairs.
+   Beside the number with all angles and a fitted index (0.99 [0.97, 1.02] and 0.99 [0.96,
+   1.02] with the indices refitted, sixteenth addition): J1 is lower by 0.029 and 0.019, which
+   is 1.7 and 0.9 times the scatter of that difference on Newtonian skies (0.0175, 0.0206). By
+   the reading as changed in the fifteenth addition (beyond twice the scatter) neither bin is
+   said to depend on the form assumed for the eccentricities. Over the resamples the
+   difference is [-0.051, -0.005] and [-0.050, +0.022]: the first range excludes zero, though
+   the rule fixed beforehand is not met. The record of the run still prints, for 2 to 6 kAU,
+   the sentence of the line of 0.02 that was withdrawn before the run; that sentence is void.
+   Against its own value on Newtonian skies (1.0005 and 0.994, scatter 0.018 and 0.023) the
+   pooled J1 lies 2.3 and 1.1 times the scatter below. At the matched share unseen companions
+   do not explain that: they raise J1 by 0.01. A larger share among the close pairs was not
+   tested.
+
+2. The other ranges of angle (description). Both samples as one, reference at 1.6 in every
+   bin: 30 to 60 degrees 1.017 [0.984, 1.052] and 1.040 [0.997, 1.093]; 60 to 90 degrees 0.998
+   [0.965, 1.041] and 1.014 [0.971, 1.057]. With the fitted indices (1.6, 1.6, 1.3): 1.017 and
+   1.021; 0.998 and 0.963 [0.922, 1.004]. Over the three ranges of angle and the indices 1.0,
+   1.6 and 2.4 the pooled number runs from 0.959 to 1.042 at 2 to 20 kAU; the largest is 1.042
+   [1.000, 1.095], at 30 to 60 degrees and 6 to 20 kAU with an index of 1.0, where the angles
+   ask for 1.3.
+   The samples apart, at 2 to 6 kAU, by range of angle: WB5 pairs 0.950, 1.003, 0.972 (index
+   1.6 in every bin); the paper's 0.976, 1.032, 1.061 (within 0.001 of that from 1.0 and 2.4)
+   and 0.976, 1.070, 1.171 with its fitted indices. The paper's high number in that bin (1.061
+   with all angles) sits in the pairs that move across the line, and it grows when the index
+   at 2 to 6 kAU is raised above the close bin's (2.1 against 1.5).
+
+3. J2, the tilt: sky minus reference in the logarithm of the median speed, by angle, with the
+   reference at the fitted index. Slope per 90 degrees, close bin first:
+       WB5      +0.144 [+0.094, +0.187]  +0.167 [+0.104, +0.238]  +0.112 [+0.034, +0.202]
+                +0.105 [-0.128, +0.285]
+       paper's  +0.077 [+0.007, +0.144]  +0.352 [+0.211, +0.424]  +0.157 [-0.009, +0.332]
+                +0.031 [-0.380, +0.295]
+       both     +0.138 [+0.094, +0.175]  +0.197 [+0.144, +0.254]  +0.128 [+0.045, +0.197]
+                +0.119 [-0.092, +0.260]   (pooled without the matching)
+   On simulated skies a reference with the right index, fitted, gives +0.02, +0.02, +0.01,
+   0.00 with a scatter of 0.030, 0.037, 0.053, 0.100; a reference whose index is 0.5 above the
+   truth gives +0.15. The pooled slopes are 4.0, 4.8 and 2.2 times the scatter above the first
+   in the three closer bins and have the size of the second.
+   Cell by cell, both samples together (0 to 15, ..., 75 to 90 degrees):
+       0.2 to 2 kAU   +0.069, +0.016, +0.008, +0.042, +0.113, +0.165
+       2 to 6 kAU     +0.010, -0.009, +0.016, +0.066, +0.114, +0.156
+       6 to 20 kAU    +0.003, +0.016, +0.059, +0.036, +0.084, +0.116
+   The speeds, taken by angle, do not agree with the reference that the count of angles asks
+   for. Pairs moving across the line (above 60 degrees) are faster than that reference by 9 to
+   18 per cent in every bin out to 20 kAU; pairs moving along it (below 30 degrees) by -1 to 7
+   per cent. The counts ask for an index of 1.6, 1.6, 1.3; the speeds for one 0.4 to 0.6
+   lower. Without unseen companions a single power law does not give both in the two closer
+   bins; at 6 to 20 kAU the evidence is weaker (2.2). Because the tilt is nearly the same in
+   the close bin and in the wide bins, most of it cancels in the number of step R (table 3 of
+   step I: a common change of the index of up to 0.5 moves that number by less than 0.003 at
+   2 to 20 kAU).
+   Two candidates, not separated here. (i) A mixed population: a minority of very eccentric
+   orbits, which fill the cells of small angle, over a majority with less eccentric orbits
+   than an index of 1.6 gives; the minority raises the count of small angles while the speeds
+   across the line are the majority's. The pairs of nearly equal masses of step I may be part
+   of such a minority; without them the index of the WB5 pairs falls only by 0.1 to 0.2. (ii)
+   Unseen companions, which add a velocity in a random direction and matter most for the slow
+   pairs that move across the line; the slope they produce was not put through the simulated
+   skies.
+   One cell stands apart: the close pairs below 15 degrees, +0.069 [+0.042, +0.099] where the
+   next cell has +0.016 (WB5 +0.078, the paper's +0.055). J1 is a ratio of wide to close pairs
+   in the cells below 30 degrees. By the cells' values this one accounts for more than half
+   of J1's deficit: with +0.016 there J1 would be about 0.985 and 0.996 (an estimate without
+   the matching, made after the look).
+
+4. What stands.
+   (a) The read built not to depend on the index of a power law gives 0.96 [0.94, 0.99] and
+       0.97 [0.93, 1.01] for both samples as one, against 0.99 [0.97, 1.02] and 0.99 [0.96,
+       1.02] with all angles and a fitted index; the two differ by 1.7 and 0.9 times the
+       scatter of their difference. Neither shows the wide pairs faster than the close ones.
+   (b) For each range of angle, with one index from 1.0 to 2.4 common to all bins, the pooled
+       number at 2 to 20 kAU lies between 0.96 and 1.04 (ranges 0.93 to 1.10); the samples
+       apart spread more.
+   (c) The reference (a power law, no unseen companions) does not describe the speeds by
+       angle: slopes 4.0, 4.8 and 2.2 times the scatter above those of a right, fitted
+       reference. Whether the form or companions is at fault is open. A common error of the
+       index mostly cancels between the bins; the excess of the close pairs below 15 degrees
+       does not.
+   (d) J1 does not depend on the index of a power law (gate (a)); it is not free of a wrong
+       form or of companions. The cell that lowers it, close pairs moving straight along the
+       line, is one in which the reference fails by 0.07.
+   (e) Not done here: the same reads without the pairs of nearly equal masses, and the slope
+       that unseen companions give on simulated skies. Both are step K (seventeenth addition).
