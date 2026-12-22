@@ -9,7 +9,7 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-22 16:19 UTC = 17:19 CET; state: private/t3_prep/STATE.md)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-22 17:40 UTC = 18:40 CET; state: private/t3_prep/STATE.md)
 
 - Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8),
   §9B (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions (a3d2a43, 1a235e7).
@@ -19,21 +19,21 @@ are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
   24d6ba7, 12-21 22:57 UTC): LIMIT, CELL -3 (a cell of the 12-02 table, carried over by §9C),
   ANOMALY-REAL 35 -> 32, mechanism 8. The wide pairs are READ. FROZEN: every calcs/dr4_wb1_* to
   dr4_wb5_* file, their records and hash-listed files; nothing of them is rerun.**
-- **OPEN READ (DR4-OPEN-READ.md, seven dated additions; DESCRIPTIVE, no letter, no cell, 32 and 8
-  unchanged). Morning (0c1d2a8): DR4 errors formal to 10 per cent; clean wide pairs 0.97, 0.99, 0.90
-  of the close pairs' scale against a pair-by-pair Newtonian reference; law 1.05, 1.10, 1.08.
-  Afternoon, STEP X (plan a205181, program 4f71c72, outcome 29e843f, corrections f9db6a0): Paper 1's
-  ratio 1.060 is the same in EDR3 and DR4 on its own 14,070 pairs; its Newtonian value is 1.02-1.03
-  (thermal), 1.05-1.06 (index fitted on the angles), 1.06-1.09 (matched companions): THE RESIDUAL
-  DOES NOT ESTABLISH AN EXCESS; weakest element: an eccentricity index that falls with separation.
-  On the WB5 pairs EDR3 read with formal errors shows a false 4 per cent excess below 1e-10.
-  CAUTION: Paper 1's clean pairs read 1.06 [1.03, 1.10] at 2-6 kAU where WB5's read 0.97 [0.95,
-  0.99]; at 6-20 kAU both 0.98-0.99. Never run `sky` of calcs/dr4_wx_read.py or calcs/dr4_wx_e3.py
-  again. NEXT (proposed, not run): the same read with the close-pair anchor matched in mass and
-  distance, on both samples together.**
-- **PAPERS: notices of 2026-12-22 in Papers 1, 2, 3, F and the README (f9db6a0); 14 ledger rows;
-  Paper 1 stays 0.22, count 27, limit withdrawn, revised draft the author's. Predating the edit: suite
-  0818 fails on a 70-word sentence; convert_p1_mnras.py lacks 3 Greek letters; README L130 "our upper limit".**
+- **OPEN READ (DR4-OPEN-READ.md, ten dated additions; DESCRIPTIVE, no letter, no cell, 32 and 8
+  unchanged). Clean wide pairs against a pair-by-pair Newtonian reference, relative to the close
+  pairs: WB5 0.97, 0.99, 0.90 (0c1d2a8); Paper 1's own 1.06, 0.98, 1.02 (29e843f); BOTH AS ONE,
+  anchor matched in mass and distance (step M: plan 1c15eb6, program 0285dc7, outcome df61e10):
+  0.99 [0.97, 1.01], 0.99 [0.96, 1.01], 0.93 [0.90, 1.00]. Matching changes < 0.01; half of the
+  samples' gap at 2-6 kAU is the eccentricity index fitted per sample (2.1 vs 1.5). Paper 1's ratio
+  1.060 is the same in EDR3 and DR4; its Newtonian value runs 1.02-1.09 by assumptions: THE RESIDUAL
+  DOES NOT ESTABLISH AN EXCESS. Close pairs lie 3-8 per cent above the reference (whole
+  distribution, more for light pairs). Never run `sky` of calcs/dr4_wx_read.py, dr4_wx_e3.py or
+  dr4_wx_match.py again. NEXT (proposed, not run): Paper 1's pairs with DR4 radial velocities (keys
+  *_rv4 of calcs/dr4_wx_p1pairs.py): is the index 2.1 and the 1.06 at 2-6 kAU the missing-RV term?**
+- **PAPERS: notices of 2026-12-22 in Papers 1 (shortened to 904 words, df61e10), 2, 3, F and the
+  README; 15 ledger rows; all eleven suites pass since 239b1ab (0818 span fixed; tex regenerated
+  from draft 0.22, it carries no notice). Paper 1 stays 0.22, count 27, limit withdrawn; revised
+  draft the author's.**
 - **IDEA-INDEX.md**: grep before any new test; one row per verdict (calcs/index_add.py). **OBJECT
   TABLE: 2 of 6 locked tests spent; never rerun object_locked.py except with `check`.**
 

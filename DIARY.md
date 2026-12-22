@@ -1,5 +1,49 @@
 # Claude's diary
 
+## 2026-12-22, evening -- the matched read, the notice shortened, three repairs
+
+The author's word at about 16:50 UTC: "Okay do the recommended next step. Short is always good, but ask
+other models. Of course, fix whatever necessary".
+
+The matched read (step M; tenth addition df61e10). Before building I sent the design out: one model to
+attack it, one to design blind. Both moved it: keep step R's statistic and only reweight the close pairs
+(my regression of per-pair residuals fails the identity check, medians do not commute); add a control
+inside the close bin; compare the two samples like for like; inject a factor of acceleration to see that
+matching does not eat a law. One of them also saw what I had not: in the ratio of the two samples' numbers
+at 2-6 kAU over 6-20 kAU both anchors cancel (1.106), so no change of an anchor as a whole could close it.
+
+Found: matching in mass and distance moves the read by 0.007 at most. The gap between the samples at 2-6
+kAU (0.094) is half the eccentricity index each sample's angles ask for (2.1 against 1.5): with one index
+0.049, with the indices exchanged 0.003. Both samples as one: 0.99, 0.99, 0.93. Control inside the close
+bin 1.00 and 1.01. The close pairs sit 3 to 8 per cent above the reference across the whole distribution,
+more for light pairs, and not at all in Paper 1's cleanest quartile.
+
+Paper 1's notice: 1,353 -> 904 words. Two outside models each wrote a 500-word version; the checker then
+asked seven clauses back. Their lists of "a reader may miss" agreed with each other, which is how I chose.
+
+Repairs: the 0818 suite's span (December annotations had fallen inside it), the tex converter's three
+Greek letters with a regenerated tex (239b1ab), four README sentences on the withdrawn limit.
+
+Traps met (continuing the count):
+- #85 The reading I fixed for the two-sample comparison failed its own count on simulated skies (wanted
+  outcome in 54 and 63 per cent). The gate did its job; the fault was fixing marks (0.04, 0.07) without
+  knowing the scatter (0.05). Second time today. Ask the builder for the scatter BEFORE writing the marks.
+- #86 A heading over the line limit stopped the append script, and a newline after a heredoc turned the
+  rest of an && chain into a fresh command: `git commit` ran anyway (it found nothing to commit). Every
+  publish-then-run sequence goes into a script file with `set -e`.
+- #87 An outside model can end a headless run after its preamble (183 bytes) or be refused file access
+  when two instances start together. Run them one at a time and check the byte count before relying on one.
+- #88 "No pair lost" was true of one cell scheme and not of the other; "the larger part of the error" was
+  a guess. Both caught by the checker. A comparative ("larger", "most") needs its two numbers beside it.
+
+Do not redo: `sky` of calcs/dr4_wx_match.py; gates of step M (data/dr4_wx_match_gates.txt).
+
+The fork, in plain terms: the read now stands on two samples and says no boost at 2 to 20 kAU to about
+two per cent. What is left is not gravity but bookkeeping of the reference: why Paper 1's pairs look more
+eccentric at 2-6 kAU, why the widest bin is low, why close pairs run a few per cent fast. First candidate
+for the first: the missing-radial-velocity term (Paper 1's pairs are nearer, so the term is larger); its
+loader already carries DR4 radial velocities for nearly all stars (keys *_rv4), so the check is cheap.
+
 ## 2026-12-22, afternoon -- the two releases side by side; Paper 1's residual; the notices
 
 The author's word at 14:30 UTC: "Yeah go for all that. And papers likely should carry the notice". "All
