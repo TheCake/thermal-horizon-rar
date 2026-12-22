@@ -1,0 +1,194 @@
+dr4_wx_form.py mode gates; started 2026-12-22T23:18:25Z (UTC, from the clock)
+program calcs/dr4_wx_form.py SHA-256 efb529fe38a527d81733b3c7016fd1fb12797dde0a66b8ba921ec9c9151b07fa
+imported calcs/dr4_wx_uneq.py SHA-256 3999b6b119758422a197ef03a00853e6197a517a6bed0840e977f5ee7dd33b39
+imported calcs/dr4_wx_rad.py SHA-256 7e5fed1ed96a7f953f797200a8d1045eb33abeb6111eaffa7f34a2cd7341b9e2
+imported calcs/dr4_wx_idx.py SHA-256 0daf60dac902300c4fdeb67ac69daeb3cf32c93f737baf0eed24258c65f31b2c
+imported calcs/dr4_wx_read.py SHA-256 aa5a2525c6da6aa8ee4e44074e2e53edc169c2a0d65d8e7e73b69ede2380ace2 (asserted)
+imported calcs/dr4_wx_common.py SHA-256 9d2aae6c52f46f9a0823794efbfcd80cfcf01730c7e354f708412fa0b75d758a (asserted)
+imported calcs/dr4_wx_e3.py SHA-256 c053408a8f365602465915e6852b7c0d4cb83442d69d2b6cdb8a9591912b1a54
+imported calcs/dr4_wx_match.py SHA-256 951dd7e20fc1953cce10552752e00b2c3d23148779b151112a0dace29eb5536c
+imported calcs/dr4_wx_p1pairs.py SHA-256 1fc72798883325c6d9c749300804e5aafa9834f63d01e999712e79c376f551d9
+imported calcs/dr4_wx_noise.py SHA-256 8ac6112d5c7352875097142050ab2a19447ca695861e97c085b6f7a392acb83a
+factor file data/dr4_wx_factors_kke.txt sha256 1a082660e2242b6ef033c0e8308a4d21ba3bccfde0a8778ef678eeb127a2f87f: k [1.054, 1.208, 1.112, 1.078, 1.062], kE [1.499, 1.449, 1.416, 1.449, 1.424] (by angular slice)
+sample wb5: calcs/dr4_wx_common.load_pairs() (properties only; measured velocities removed); main sample 15555 pairs; bins 7741/4904/2384/526; pairs without a surviving reference draw 0
+sample p1: calcs/dr4_wx_p1pairs.load_pairs_p1() (properties only; measured velocities removed); main sample 6154 pairs; bins 3550/1672/779/153; pairs without a surviving reference draw 0
+pairs in both samples: 0
+paper's pairs: 14070; without a radial velocity: catalogue 3780, DR4 rule 89; with one in the catalogue but not under the DR4 rule 0; samples main 6154 (without: 1388, 41)
+setup 42.4 s; 200 skies per truth in every gate; covariance of the cells from 2000 resamples of every sky (the same multiplicities); the paper's pairs with DR4 radial velocities; bins 0.2-2 kAU | 2-6 kAU | 6-20 kAU | 20-50 kAU
+  (skies "a": 21 s)
+  (skies "a x1.05": 16 s)
+  (skies "a2": 20 s)
+  (skies "b": 16 s)
+
+THE FITS, 200 skies per truth: mean a (s.e.; scatter), mean w (s.e.; scatter), correlation of a and w, share of fits at an edge of the grid (a = 0.0 or 3.0, w = 0.00 or 0.40; of these at w = 0.00). GATE (a): both together, three closer bins: mean a within 0.1, mean w within 0.03 of the truth
+  skies "a", truth a, w = 1.00, 0.10 | 1.00, 0.10 | 1.00, 0.04 | 1.00, 0.00
+     wb5 0.2-2 kAU: a 0.997 (0.006; 0.081), w 0.1068 (0.0010; 0.0141), correlation -0.54, at an edge 0.000 (w = 0: 0.000)
+     wb5   2-6 kAU: a 1.008 (0.006; 0.090), w 0.1078 (0.0013; 0.0189), correlation -0.57, at an edge 0.000 (w = 0: 0.000)
+     wb5  6-20 kAU: a 0.989 (0.009; 0.133), w 0.0454 (0.0018; 0.0253), correlation -0.46, at an edge 0.085 (w = 0: 0.085)
+     wb5 20-50 kAU: a 0.880 (0.020; 0.281), w 0.0331 (0.0032; 0.0453), correlation -0.51, at an edge 0.495 (w = 0: 0.495)
+      p1 0.2-2 kAU: a 1.005 (0.008; 0.110), w 0.1049 (0.0013; 0.0191), correlation -0.52, at an edge 0.000 (w = 0: 0.000)
+      p1   2-6 kAU: a 1.012 (0.012; 0.169), w 0.1047 (0.0020; 0.0280), correlation -0.58, at an edge 0.000 (w = 0: 0.000)
+      p1  6-20 kAU: a 0.994 (0.015; 0.215), w 0.0406 (0.0027; 0.0388), correlation -0.57, at an edge 0.280 (w = 0: 0.280)
+      p1 20-50 kAU: a 0.908 (0.031; 0.441), w 0.0406 (0.0044; 0.0620), correlation -0.33, at an edge 0.580 (w = 0: 0.570)
+    both 0.2-2 kAU: a 1.001 (0.005; 0.069), w 0.1061 (0.0008; 0.0117), correlation -0.45, at an edge 0.000 (w = 0: 0.000)  PASS
+    both   2-6 kAU: a 1.005 (0.006; 0.084), w 0.1068 (0.0011; 0.0158), correlation -0.53, at an edge 0.000 (w = 0: 0.000)  PASS
+    both  6-20 kAU: a 0.987 (0.008; 0.115), w 0.0440 (0.0016; 0.0232), correlation -0.53, at an edge 0.090 (w = 0: 0.090)  PASS
+    both 20-50 kAU: a 0.901 (0.017; 0.235), w 0.0268 (0.0025; 0.0357), correlation -0.48, at an edge 0.525 (w = 0: 0.525)
+  skies "a x1.05", truth a, w = 1.00, 0.10 | 1.00, 0.10 | 1.00, 0.04 | 1.00, 0.00
+     wb5 0.2-2 kAU: a 0.997 (0.006; 0.081), w 0.1068 (0.0010; 0.0141), correlation -0.54, at an edge 0.000 (w = 0: 0.000)
+     wb5   2-6 kAU: a 1.009 (0.006; 0.089), w 0.1077 (0.0014; 0.0193), correlation -0.56, at an edge 0.000 (w = 0: 0.000)
+     wb5  6-20 kAU: a 0.988 (0.009; 0.131), w 0.0457 (0.0017; 0.0242), correlation -0.46, at an edge 0.060 (w = 0: 0.060)
+     wb5 20-50 kAU: a 0.879 (0.019; 0.275), w 0.0333 (0.0033; 0.0465), correlation -0.52, at an edge 0.500 (w = 0: 0.500)
+      p1 0.2-2 kAU: a 1.005 (0.008; 0.110), w 0.1049 (0.0013; 0.0191), correlation -0.52, at an edge 0.000 (w = 0: 0.000)
+      p1   2-6 kAU: a 1.014 (0.012; 0.169), w 0.1047 (0.0020; 0.0287), correlation -0.56, at an edge 0.000 (w = 0: 0.000)
+      p1  6-20 kAU: a 0.989 (0.015; 0.214), w 0.0408 (0.0027; 0.0385), correlation -0.58, at an edge 0.275 (w = 0: 0.275)
+      p1 20-50 kAU: a 0.913 (0.031; 0.445), w 0.0411 (0.0045; 0.0636), correlation -0.35, at an edge 0.570 (w = 0: 0.565)
+    both 0.2-2 kAU: a 1.001 (0.005; 0.069), w 0.1061 (0.0008; 0.0117), correlation -0.45, at an edge 0.000 (w = 0: 0.000)
+    both   2-6 kAU: a 1.004 (0.006; 0.084), w 0.1070 (0.0011; 0.0160), correlation -0.53, at an edge 0.000 (w = 0: 0.000)
+    both  6-20 kAU: a 0.985 (0.008; 0.115), w 0.0440 (0.0016; 0.0227), correlation -0.51, at an edge 0.080 (w = 0: 0.080)
+    both 20-50 kAU: a 0.901 (0.016; 0.232), w 0.0266 (0.0025; 0.0357), correlation -0.48, at an edge 0.515 (w = 0: 0.515)
+  skies "a2", truth a, w = 1.25, 0.13 | 0.85, 0.05 | 1.15, 0.09 | 0.95, 0.03
+     wb5 0.2-2 kAU: a 1.250 (0.007; 0.094), w 0.1363 (0.0012; 0.0170), correlation -0.64, at an edge 0.000 (w = 0: 0.000)
+     wb5   2-6 kAU: a 0.858 (0.006; 0.083), w 0.0564 (0.0011; 0.0159), correlation -0.47, at an edge 0.000 (w = 0: 0.000)
+     wb5  6-20 kAU: a 1.139 (0.010; 0.144), w 0.0952 (0.0019; 0.0271), correlation -0.55, at an edge 0.000 (w = 0: 0.000)
+     wb5 20-50 kAU: a 0.956 (0.020; 0.290), w 0.0411 (0.0031; 0.0443), correlation -0.41, at an edge 0.400 (w = 0: 0.400)
+      p1 0.2-2 kAU: a 1.247 (0.009; 0.130), w 0.1363 (0.0017; 0.0235), correlation -0.66, at an edge 0.000 (w = 0: 0.000)
+      p1   2-6 kAU: a 0.844 (0.009; 0.131), w 0.0549 (0.0020; 0.0285), correlation -0.50, at an edge 0.070 (w = 0: 0.070)
+      p1  6-20 kAU: a 1.149 (0.018; 0.252), w 0.0880 (0.0032; 0.0450), correlation -0.51, at an edge 0.025 (w = 0: 0.025)
+      p1 20-50 kAU: a 0.897 (0.033; 0.461), w 0.0536 (0.0048; 0.0673), correlation -0.37, at an edge 0.475 (w = 0: 0.445)
+    both 0.2-2 kAU: a 1.249 (0.006; 0.081), w 0.1356 (0.0010; 0.0142), correlation -0.60, at an edge 0.000 (w = 0: 0.000)
+    both   2-6 kAU: a 0.852 (0.005; 0.075), w 0.0564 (0.0010; 0.0147), correlation -0.50, at an edge 0.000 (w = 0: 0.000)
+    both  6-20 kAU: a 1.138 (0.009; 0.123), w 0.0937 (0.0017; 0.0242), correlation -0.55, at an edge 0.000 (w = 0: 0.000)
+    both 20-50 kAU: a 0.946 (0.018; 0.259), w 0.0377 (0.0029; 0.0410), correlation -0.40, at an edge 0.370 (w = 0: 0.370)
+  skies "b", truth a, w = 1.60, 0.00 | 1.60, 0.00 | 1.30, 0.00 | 0.80, 0.00
+     wb5 0.2-2 kAU: a 1.584 (0.006; 0.086), w 0.0064 (0.0007; 0.0106), correlation -0.50, at an edge 0.710 (w = 0: 0.710)
+     wb5   2-6 kAU: a 1.589 (0.008; 0.110), w 0.0092 (0.0009; 0.0131), correlation -0.43, at an edge 0.620 (w = 0: 0.620)
+     wb5  6-20 kAU: a 1.267 (0.009; 0.132), w 0.0104 (0.0011; 0.0153), correlation -0.38, at an edge 0.610 (w = 0: 0.610)
+     wb5 20-50 kAU: a 0.743 (0.018; 0.255), w 0.0257 (0.0028; 0.0392), correlation -0.35, at an edge 0.565 (w = 0: 0.565)
+      p1 0.2-2 kAU: a 1.575 (0.008; 0.115), w 0.0098 (0.0010; 0.0146), correlation -0.42, at an edge 0.640 (w = 0: 0.640)
+      p1   2-6 kAU: a 1.539 (0.013; 0.179), w 0.0134 (0.0013; 0.0182), correlation -0.46, at an edge 0.575 (w = 0: 0.575)
+      p1  6-20 kAU: a 1.255 (0.015; 0.214), w 0.0174 (0.0017; 0.0246), correlation -0.40, at an edge 0.575 (w = 0: 0.575)
+      p1 20-50 kAU: a 0.730 (0.028; 0.395), w 0.0452 (0.0046; 0.0646), correlation -0.38, at an edge 0.550 (w = 0: 0.530)
+    both 0.2-2 kAU: a 1.583 (0.005; 0.071), w 0.0061 (0.0007; 0.0097), correlation -0.35, at an edge 0.705 (w = 0: 0.705)
+    both   2-6 kAU: a 1.582 (0.007; 0.097), w 0.0081 (0.0008; 0.0115), correlation -0.47, at an edge 0.635 (w = 0: 0.635)
+    both  6-20 kAU: a 1.274 (0.008; 0.113), w 0.0087 (0.0010; 0.0145), correlation -0.41, at an edge 0.685 (w = 0: 0.685)
+    both 20-50 kAU: a 0.749 (0.015; 0.211), w 0.0226 (0.0025; 0.0347), correlation -0.38, at an edge 0.575 (w = 0: 0.575)
+
+GATES ON THE NUMBER with the fitted form, 200 skies each, mean (s.e.); (a) and (a2) two-part skies, (b) power-law skies (1.6, 1.6, 1.3, 0.8): within 0.01 of 1; (a x1.05) orbital speeds of the wide pairs x 1.05 before noise, geometry and cut: within 0.01 of 1.05; columns 2-6 kAU | 6-20 kAU | 20-50 kAU
+  (a)  wb5: 1.0013 (0.0011) PASS | 0.9968 (0.0013) PASS | 0.9945 (0.0025) PASS
+  (a)   p1: 1.0027 (0.0019) PASS | 0.9951 (0.0023) PASS | 0.9913 (0.0044) PASS
+  (a) both: 1.0010 (0.0010) PASS | 0.9960 (0.0012) PASS | 0.9932 (0.0023) PASS
+  (a x1.05)  wb5: 1.0512 (0.0012) PASS | 1.0456 (0.0014) PASS | 1.0395 (0.0025) FAILED
+  (a x1.05)   p1: 1.0529 (0.0020) PASS | 1.0436 (0.0024) PASS | 1.0360 (0.0046) FAILED
+  (a x1.05) both: 1.0508 (0.0011) PASS | 1.0444 (0.0012) PASS | 1.0385 (0.0023) FAILED
+  (a2)  wb5: 1.0024 (0.0012) PASS | 0.9997 (0.0014) PASS | 1.0019 (0.0027) PASS
+  (a2)   p1: 1.0014 (0.0018) PASS | 0.9934 (0.0022) PASS | 0.9944 (0.0042) PASS
+  (a2) both: 1.0020 (0.0011) PASS | 0.9978 (0.0012) PASS | 1.0003 (0.0023) PASS
+  (b)  wb5: 1.0008 (0.0011) PASS | 0.9966 (0.0013) PASS | 0.9981 (0.0024) PASS
+  (b)   p1: 0.9982 (0.0018) PASS | 0.9989 (0.0022) PASS | 1.0027 (0.0039) PASS
+  (b) both: 1.0004 (0.0010) PASS | 0.9977 (0.0011) PASS | 0.9989 (0.0020) PASS
+
+(c) TWO-PART SKIES READ THE OLD WAY, one power law fitted on the counts; mean (scatter per sky); no pass mark
+  (c) skies "a",  wb5: fitted index 1.653 (0.1027) | 1.652 (0.1264) | 1.223 (0.1539) | 1.008 (0.2899)
+        number 0.9992 (0.0173) | 0.9822 (0.0204) | 0.9749 (0.0355); minus the number with the two-part form -0.0022 (0.0082) | -0.0146 (0.0086) | -0.0196 (0.0117)
+        slope of the tilt (0.2-2 kAU | 2-6 kAU | 6-20 kAU | 20-50 kAU) +0.1898 (0.0382) | +0.1819 (0.0470) | +0.0624 (0.0623) | +0.0085 (0.1210)
+  (c) skies "a",   p1: fitted index 1.646 (0.1459) | 1.653 (0.2157) | 1.212 (0.2244) | 1.013 (0.5230)
+        number 1.0013 (0.0295) | 0.9817 (0.0343) | 0.9688 (0.0609); minus the number with the two-part form -0.0014 (0.0114) | -0.0134 (0.0126) | -0.0225 (0.0232)
+        slope of the tilt (0.2-2 kAU | 2-6 kAU | 6-20 kAU | 20-50 kAU) +0.1865 (0.0495) | +0.1863 (0.0802) | +0.0585 (0.0969) | -0.0148 (0.2265)
+  (c) skies "a", both: fitted index 1.650 (0.0814) | 1.650 (0.1112) | 1.213 (0.1306) | 0.992 (0.2496)
+        number 0.9995 (0.0157) | 0.9817 (0.0174) | 0.9730 (0.0325); minus the number with the two-part form -0.0015 (0.0070) | -0.0143 (0.0078) | -0.0202 (0.0108)
+        slope of the tilt (0.2-2 kAU | 2-6 kAU | 6-20 kAU | 20-50 kAU) +0.1893 (0.0288) | +0.1837 (0.0407) | +0.0607 (0.0557) | +0.0004 (0.1069)
+  (c) skies "a2",  wb5: fitted index 2.189 (0.1124) | 1.158 (0.1009) | 1.694 (0.1834) | 1.140 (0.3253)
+        number 0.9869 (0.0183) | 0.9872 (0.0213) | 0.9788 (0.0381); minus the number with the two-part form -0.0155 (0.0076) | -0.0125 (0.0091) | -0.0231 (0.0109)
+        slope of the tilt (0.2-2 kAU | 2-6 kAU | 6-20 kAU | 20-50 kAU) +0.2381 (0.0382) | +0.0964 (0.0463) | +0.1380 (0.0696) | +0.0321 (0.1195)
+  (c) skies "a2",   p1: fitted index 2.190 (0.1735) | 1.152 (0.1610) | 1.690 (0.3285) | 1.121 (0.5333)
+        number 0.9868 (0.0273) | 0.9824 (0.0356) | 0.9715 (0.0613); minus the number with the two-part form -0.0146 (0.0110) | -0.0110 (0.0143) | -0.0229 (0.0207)
+        slope of the tilt (0.2-2 kAU | 2-6 kAU | 6-20 kAU | 20-50 kAU) +0.2391 (0.0598) | +0.1101 (0.0754) | +0.1397 (0.1169) | +0.0409 (0.2318)
+  (c) skies "a2", both: fitted index 2.188 (0.1051) | 1.153 (0.0873) | 1.683 (0.1585) | 1.120 (0.3008)
+        number 0.9866 (0.0162) | 0.9853 (0.0181) | 0.9775 (0.0337); minus the number with the two-part form -0.0154 (0.0073) | -0.0125 (0.0075) | -0.0228 (0.0107)
+        slope of the tilt (0.2-2 kAU | 2-6 kAU | 6-20 kAU | 20-50 kAU) +0.2386 (0.0331) | +0.0987 (0.0394) | +0.1377 (0.0586) | +0.0372 (0.1068)
+  (c) skies "b",  wb5: fitted index 1.639 (0.0955) | 1.653 (0.1252) | 1.311 (0.1458) | 0.826 (0.2808)
+        number 1.0007 (0.0171) | 0.9950 (0.0204) | 0.9957 (0.0355); minus the number with the two-part form -0.0001 (0.0071) | -0.0016 (0.0083) | -0.0024 (0.0122)
+        slope of the tilt (0.2-2 kAU | 2-6 kAU | 6-20 kAU | 20-50 kAU) +0.0211 (0.0369) | +0.0204 (0.0446) | +0.0074 (0.0575) | +0.0081 (0.1132)
+  (c) skies "b",   p1: fitted index 1.656 (0.1380) | 1.631 (0.1893) | 1.346 (0.2468) | 0.853 (0.4639)
+        number 0.9979 (0.0284) | 0.9979 (0.0323) | 0.9973 (0.0578); minus the number with the two-part form -0.0003 (0.0098) | -0.0010 (0.0130) | -0.0053 (0.0229)
+        slope of the tilt (0.2-2 kAU | 2-6 kAU | 6-20 kAU | 20-50 kAU) +0.0285 (0.0542) | +0.0294 (0.0710) | +0.0267 (0.1069) | +0.0078 (0.2446)
+  (c) skies "b", both: fitted index 1.642 (0.0870) | 1.643 (0.0980) | 1.320 (0.1251) | 0.818 (0.2323)
+        number 1.0001 (0.0149) | 0.9964 (0.0172) | 0.9961 (0.0312); minus the number with the two-part form -0.0004 (0.0061) | -0.0014 (0.0080) | -0.0029 (0.0113)
+        slope of the tilt (0.2-2 kAU | 2-6 kAU | 6-20 kAU | 20-50 kAU) +0.0235 (0.0315) | +0.0218 (0.0349) | +0.0131 (0.0523) | +0.0050 (0.1014)
+
+(d) THE NUMBER WITH THE FITTED FORM, mean (scatter per sky), and the slope of the tilt left
+  (d) skies "a",  wb5: 1.0013 (0.0156) | 0.9968 (0.0189) | 0.9945 (0.0348); slope left +0.0133 (0.0220) | +0.0122 (0.0242) | +0.0005 (0.0364) | -0.0177 (0.0849)
+  (d) skies "a",   p1: 1.0027 (0.0267) | 0.9951 (0.0331) | 0.9913 (0.0621); slope left +0.0128 (0.0281) | +0.0100 (0.0371) | -0.0005 (0.0526) | -0.0312 (0.1503)
+  (d) skies "a", both: 1.0010 (0.0146) | 0.9960 (0.0164) | 0.9932 (0.0318); slope left +0.0139 (0.0177) | +0.0111 (0.0226) | +0.0006 (0.0325) | -0.0177 (0.0728)
+  (d) skies "a x1.05",  wb5: 1.0512 (0.0165) | 1.0456 (0.0198) | 1.0395 (0.0354); slope left +0.0133 (0.0220) | +0.0123 (0.0243) | +0.0008 (0.0358) | -0.0163 (0.0870)
+  (d) skies "a x1.05",   p1: 1.0529 (0.0279) | 1.0436 (0.0341) | 1.0360 (0.0654); slope left +0.0128 (0.0281) | +0.0105 (0.0372) | -0.0007 (0.0528) | -0.0370 (0.1534)
+  (d) skies "a x1.05", both: 1.0508 (0.0152) | 1.0444 (0.0173) | 1.0385 (0.0332); slope left +0.0139 (0.0177) | +0.0102 (0.0233) | +0.0007 (0.0316) | -0.0174 (0.0729)
+  (d) skies "a2",  wb5: 1.0024 (0.0167) | 0.9997 (0.0204) | 1.0019 (0.0381); slope left +0.0161 (0.0219) | +0.0093 (0.0258) | +0.0042 (0.0360) | -0.0044 (0.0802)
+  (d) skies "a2",   p1: 1.0014 (0.0256) | 0.9934 (0.0314) | 0.9944 (0.0596); slope left +0.0165 (0.0293) | +0.0160 (0.0418) | +0.0065 (0.0638) | -0.0040 (0.1605)
+  (d) skies "a2", both: 1.0020 (0.0150) | 0.9978 (0.0172) | 1.0003 (0.0332); slope left +0.0166 (0.0179) | +0.0101 (0.0227) | +0.0043 (0.0318) | +0.0018 (0.0699)
+  (d) skies "b",  wb5: 1.0008 (0.0161) | 0.9966 (0.0188) | 0.9981 (0.0339); slope left +0.0076 (0.0209) | +0.0052 (0.0249) | -0.0032 (0.0328) | -0.0093 (0.0799)
+  (d) skies "b",   p1: 0.9982 (0.0258) | 0.9989 (0.0314) | 1.0027 (0.0556); slope left +0.0086 (0.0318) | +0.0064 (0.0410) | +0.0036 (0.0641) | -0.0147 (0.1700)
+  (d) skies "b", both: 1.0004 (0.0137) | 0.9977 (0.0155) | 0.9989 (0.0287); slope left +0.0090 (0.0178) | +0.0071 (0.0211) | +0.0016 (0.0313) | -0.0095 (0.0714)
+
+(e) THE LEAST CHI-SQUARE AND ITS TWO TERMS, skies of (a): median, 95th percentile of the total, of the counts' term G, of the medians' term Q
+  (e)  wb5, two-part: 8.1, 16.5, 4.0, 10.0, 3.7, 9.9 | 7.8, 14.6, 3.4, 8.5, 3.8, 9.7 | 7.3, 15.3, 3.6, 8.9, 3.5, 9.3 | 8.5, 17.6, 3.6, 10.5, 4.4, 9.8
+  (e)  wb5,    w = 0: 71.1, 98.5, 40.8, 61.6, 29.7, 47.7 | 46.5, 71.2, 26.5, 44.8, 19.0, 36.1 | 10.8, 23.6, 5.9, 14.5, 4.7, 11.3 | 9.4, 18.2, 4.2, 11.4, 4.5, 10.5
+       share of these skies with all three below their 95th percentile: 0.895, 0.885, 0.895, 0.900; of the skies of (b): 0.865, 0.820, 0.870, 0.910; of the skies of (a), fitted with w = 0: 0.000, 0.000, 0.660, 0.845
+  (e)   p1, two-part: 7.7, 17.3, 3.3, 9.0, 3.6, 11.0 | 7.7, 16.6, 3.6, 9.4, 3.5, 10.9 | 7.2, 17.9, 3.1, 8.5, 3.4, 12.0 | 7.7, 16.3, 3.6, 9.1, 3.3, 9.6
+  (e)   p1,    w = 0: 34.2, 57.4, 19.1, 35.0, 14.7, 25.2 | 21.6, 40.1, 12.3, 23.6, 9.1, 20.5 | 9.1, 20.7, 4.1, 10.3, 4.2, 12.9 | 7.9, 17.0, 3.7, 9.0, 3.4, 10.8
+       share of these skies with all three below their 95th percentile: 0.900, 0.905, 0.890, 0.900; of the skies of (b): 0.825, 0.905, 0.920, 0.895; of the skies of (a), fitted with w = 0: 0.015, 0.195, 0.815, 0.885
+  (e) both, two-part: 18.7, 31.0, 9.4, 18.5, 8.6, 20.1 | 18.2, 29.7, 8.7, 16.7, 9.4, 17.5 | 17.1, 30.2, 8.1, 16.4, 8.2, 16.8 | 17.8, 31.5, 9.0, 16.5, 8.8, 18.9
+  (e) both,    w = 0: 108.5, 137.0, 61.6, 85.5, 45.0, 68.2 | 71.3, 98.6, 41.1, 61.6, 30.0, 47.3 | 21.6, 39.3, 11.1, 22.6, 10.3, 20.7 | 19.0, 31.5, 9.4, 17.3, 9.0, 18.7
+       share of these skies with all three below their 95th percentile: 0.895, 0.885, 0.900, 0.895; of the skies of (b): 0.925, 0.860, 0.890, 0.910; of the skies of (a), fitted with w = 0: 0.000, 0.000, 0.720, 0.890
+
+GATE F4: 200 simulated pairs of releases; ratio of the robust widths of D along and across the line joining the stars, in formal errors; mean (s.e.; scatter); pass, all pairs: mean within 0.02 of 1; the clean samples are information
+   wb5,   all pairs,  below 2 arcsec: n  3842 (114 without a positive variance left out); widths along 1.558, across 1.551; ratio 1.0044 (0.0015; 0.0218)  PASS
+   wb5,   all pairs,   2 to 4 arcsec: n  9501 (239 without a positive variance left out); widths along 1.484, across 1.481; ratio 1.0018 (0.0011; 0.0153)  PASS
+   wb5,   all pairs,  4 to 10 arcsec: n 11391 (196 without a positive variance left out); widths along 1.458, across 1.459; ratio 0.9997 (0.0009; 0.0129)  PASS
+   wb5,   all pairs, 10 to 30 arcsec: n  8372 (65 without a positive variance left out); widths along 1.494, across 1.493; ratio 1.0006 (0.0010; 0.0141)  PASS
+   wb5,   all pairs, above 30 arcsec: n  4997 (10 without a positive variance left out); widths along 1.463, across 1.463; ratio 1.0001 (0.0014; 0.0201)  PASS
+   wb5, clean pairs,  4 to 10 arcsec: n  6636 (2 without a positive variance left out); widths along 1.446, across 1.446; ratio 1.0002 (0.0012; 0.0167)
+   wb5, clean pairs, 10 to 30 arcsec: n  5408 (0 without a positive variance left out); widths along 1.486, across 1.485; ratio 1.0011 (0.0012; 0.0164)
+   wb5, clean pairs, above 30 arcsec: n  3509 (0 without a positive variance left out); widths along 1.457, across 1.460; ratio 0.9985 (0.0016; 0.0229)
+    p1,   all pairs,  below 2 arcsec: n   265 (3 without a positive variance left out); widths along 1.535, across 1.525; ratio 1.0093 (0.0059; 0.0828)  PASS
+    p1,   all pairs,   2 to 4 arcsec: n  2348 (31 without a positive variance left out); widths along 1.472, across 1.473; ratio 0.9997 (0.0019; 0.0263)  PASS
+    p1,   all pairs,  4 to 10 arcsec: n  4495 (68 without a positive variance left out); widths along 1.445, across 1.445; ratio 1.0002 (0.0013; 0.0185)  PASS
+    p1,   all pairs, 10 to 30 arcsec: n  3884 (38 without a positive variance left out); widths along 1.485, across 1.488; ratio 0.9984 (0.0016; 0.0223)  PASS
+    p1,   all pairs, above 30 arcsec: n  2922 (16 without a positive variance left out); widths along 1.455, across 1.454; ratio 1.0007 (0.0017; 0.0240)  PASS
+    p1, clean pairs,  4 to 10 arcsec: n  2260 (0 without a positive variance left out); widths along 1.437, across 1.441; ratio 0.9978 (0.0019; 0.0268)
+    p1, clean pairs, 10 to 30 arcsec: n  2189 (0 without a positive variance left out); widths along 1.478, across 1.479; ratio 0.9996 (0.0020; 0.0280)
+    p1, clean pairs, above 30 arcsec: n  1704 (1 without a positive variance left out); widths along 1.451, across 1.453; ratio 0.9992 (0.0025; 0.0351)
+  (22 s)
+
+REC ["wb5", "num", [1.001339, 0.996788, 0.994483], [0.015644, 0.018915, 0.034812]]
+REC ["wb5", "slope", [0.013322, 0.012231, 0.000505, -0.017746], [0.02202, 0.024219, 0.036377, 0.084872]]
+REC ["wb5", "old", [0.999166, 0.982212, 0.974852], [0.017325, 0.020365, 0.035481]]
+REC ["wb5", "oldslope", [0.189832, 0.181901, 0.062357, 0.008517], [0.038202, 0.046967, 0.06228, 0.121005]]
+REC ["wb5", "p95", [[16.526183, 9.983156, 9.87922], [14.610084, 8.459481, 9.666882], [15.295252, 8.949924, 9.340029], [17.627404, 10.501566, 9.767486]], []]
+REC ["p1", "num", [1.002733, 0.995091, 0.991273], [0.026658, 0.033072, 0.062138]]
+REC ["p1", "slope", [0.012818, 0.010044, -0.000467, -0.031249], [0.028062, 0.037141, 0.052588, 0.150279]]
+REC ["p1", "old", [1.001288, 0.981712, 0.968791], [0.029519, 0.034303, 0.060917]]
+REC ["p1", "oldslope", [0.186543, 0.186292, 0.058543, -0.014771], [0.049498, 0.080152, 0.096854, 0.226549]]
+REC ["p1", "p95", [[17.310778, 8.975134, 10.979384], [16.557355, 9.38423, 10.897892], [17.906659, 8.486944, 12.020859], [16.332423, 9.053978, 9.621356]], []]
+REC ["both", "num", [1.000992, 0.996019, 0.993191], [0.014572, 0.016449, 0.031838]]
+REC ["both", "slope", [0.013929, 0.011117, 0.000595, -0.01773], [0.017671, 0.022566, 0.032511, 0.072804]]
+REC ["both", "old", [0.999489, 0.981739, 0.97304], [0.015654, 0.017359, 0.032514]]
+REC ["both", "oldslope", [0.189334, 0.183723, 0.060653, 0.00043], [0.028839, 0.040727, 0.055668, 0.106852]]
+REC ["both", "p95", [[31.025902, 18.473489, 20.108104], [29.730121, 16.6935, 17.518298], [30.214593, 16.429506, 16.82166], [31.498964, 16.4904, 18.912427]], []]
+F4 GATE wb5 0: PASS
+F4 GATE wb5 1: PASS
+F4 GATE wb5 2: PASS
+F4 GATE wb5 3: PASS
+F4 GATE wb5 4: PASS
+F4 GATE p1 0: PASS
+F4 GATE p1 1: PASS
+F4 GATE p1 2: PASS
+F4 GATE p1 3: PASS
+F4 GATE p1 4: PASS
+F GATE 0.2-2 kAU: PASS (fit PASS, numbers none)
+F GATE 2-6 kAU: PASS (fit PASS, numbers PASS)
+F GATE 6-20 kAU: PASS (fit PASS, numbers PASS)
+F GATE 20-50 kAU: FAILED (fit no mark, numbers FAILED)
+GATES SUMMARY: 0.2-2 kAU PASS; 2-6 kAU PASS; 6-20 kAU PASS; 20-50 kAU FAILED; F4 PASS
+finished 2026-12-22T23:20:42Z; total run time 137.0 s

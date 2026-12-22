@@ -1,0 +1,50 @@
+dr4_wx_form.py mode selftest; started 2026-12-22T23:17:06Z (UTC, from the clock)
+program calcs/dr4_wx_form.py SHA-256 efb529fe38a527d81733b3c7016fd1fb12797dde0a66b8ba921ec9c9151b07fa
+imported calcs/dr4_wx_uneq.py SHA-256 3999b6b119758422a197ef03a00853e6197a517a6bed0840e977f5ee7dd33b39
+imported calcs/dr4_wx_rad.py SHA-256 7e5fed1ed96a7f953f797200a8d1045eb33abeb6111eaffa7f34a2cd7341b9e2
+imported calcs/dr4_wx_idx.py SHA-256 0daf60dac902300c4fdeb67ac69daeb3cf32c93f737baf0eed24258c65f31b2c
+imported calcs/dr4_wx_read.py SHA-256 aa5a2525c6da6aa8ee4e44074e2e53edc169c2a0d65d8e7e73b69ede2380ace2 (asserted)
+imported calcs/dr4_wx_common.py SHA-256 9d2aae6c52f46f9a0823794efbfcd80cfcf01730c7e354f708412fa0b75d758a (asserted)
+imported calcs/dr4_wx_e3.py SHA-256 c053408a8f365602465915e6852b7c0d4cb83442d69d2b6cdb8a9591912b1a54
+imported calcs/dr4_wx_match.py SHA-256 951dd7e20fc1953cce10552752e00b2c3d23148779b151112a0dace29eb5536c
+imported calcs/dr4_wx_p1pairs.py SHA-256 1fc72798883325c6d9c749300804e5aafa9834f63d01e999712e79c376f551d9
+imported calcs/dr4_wx_noise.py SHA-256 8ac6112d5c7352875097142050ab2a19447ca695861e97c085b6f7a392acb83a
+(i) the form against dr4_wx_read.ecc_weight
+  [PASS] w = 0 is the spec (a) at a = 0.0, 0.7, 1.6, 3.0
+  [PASS] a = 1.05 is the spec (t) at w = 0.0, 0.1, 0.4
+  [PASS] the coded spec carries a = 0.85, w = 0.05
+factor file data/dr4_wx_factors_kke.txt sha256 1a082660e2242b6ef033c0e8308a4d21ba3bccfde0a8778ef678eeb127a2f87f: k [1.054, 1.208, 1.112, 1.078, 1.062], kE [1.499, 1.449, 1.416, 1.449, 1.424] (by angular slice)
+sample wb5: calcs/dr4_wx_common.load_pairs() (properties only; measured velocities removed); main sample 15555 pairs; bins 7741/4904/2384/526; pairs without a surviving reference draw 0
+sample p1: calcs/dr4_wx_p1pairs.load_pairs_p1() (properties only; measured velocities removed); main sample 6154 pairs; bins 3550/1672/779/153; pairs without a surviving reference draw 0
+pairs in both samples: 0
+  (tables of the grid: 19.4 s)
+(ii) GPU tables against the CPU functions of steps M and J
+  [PASS] wb5, a, w = 1.6, 0.00 | 1.6, 0.00 | 1.6, 0.00 | 1.6, 0.00: number and tilt, largest difference 0.0e+00, 1.8e-15
+  [PASS] p1, a, w = 1.6, 0.00 | 1.6, 0.00 | 1.6, 0.00 | 1.6, 0.00: number and tilt, largest difference 2.0e-15, 1.8e-15
+  [PASS] both, a, w = 1.6, 0.00 | 1.6, 0.00 | 1.6, 0.00 | 1.6, 0.00: number and tilt, largest difference 0.0e+00, 1.8e-15
+  [PASS] wb5, a, w = 1.0, 0.10 | 1.2, 0.06 | 0.8, 0.22 | 0.0, 0.40: number and tilt, largest difference 0.0e+00, 1.8e-15
+  [PASS] p1, a, w = 1.0, 0.10 | 1.2, 0.06 | 0.8, 0.22 | 0.0, 0.40: number and tilt, largest difference 1.8e-15, 1.8e-15
+  [PASS] both, a, w = 1.0, 0.10 | 1.2, 0.06 | 0.8, 0.22 | 0.0, 0.40: number and tilt, largest difference 2.0e-15, 1.8e-15
+  [PASS] wb5, a, w = 1.05, 0.08 | 1.05, 0.08 | 1.05, 0.08 | 1.05, 0.08: number and tilt, largest difference 1.7e-15, 1.8e-15
+  [PASS] p1, a, w = 1.05, 0.08 | 1.05, 0.08 | 1.05, 0.08 | 1.05, 0.08: number and tilt, largest difference 1.8e-15, 1.8e-15
+  [PASS] both, a, w = 1.05, 0.08 | 1.05, 0.08 | 1.05, 0.08 | 1.05, 0.08: number and tilt, largest difference 1.8e-15, 1.8e-15
+  [PASS] shares of the cells at w = 0 == dr4_wx_read.Tables
+(iii) the fit
+  [PASS] the free fit is the least total of the grid and the sum of its two terms
+  [PASS] G == -2 ln likelihood of the counts up to a constant
+  [PASS] Q with the sixth cell dropped == Q with the pseudo-inverse of all six (15.326310)
+  [PASS] medians of the resampled cells: GPU == CPU
+(iv) resamples
+  (reference of 200 resamples at every form: 10.6 s)
+  [PASS] wb5: resamples with the form held == Contrast.lnb and dr4_wx_rad.Tilt.db (7.9e-08, 1.4e-07)
+  [PASS] p1: resamples with the form held == Contrast.lnb and dr4_wx_rad.Tilt.db (1.4e-07, 8.0e-08)
+  [PASS] both: resamples with the form held == Contrast.lnb and dr4_wx_rad.Tilt.db (1.1e-07, 1.1e-07)
+  [PASS] shares of the cells in resample 0 at its fitted form == direct count
+  [PASS] medians of the cells in resample 0 at its fitted form: direct count within 0.004 (0.0003)
+(v) the drawing of a two-part sky
+  [PASS] share of orbits drawn at e >= 0.95 (separation law included): 0.195 at w = 0.10, 0.098 at 0
+(vi) F4
+  [PASS] measured() on proper motions made from a simulated D returns that D (rotation, sign EDR3 minus DR4, star 2 minus star 1)
+  [PASS] widths 1.3 and 1.0: ratio range [1.2571, 1.3457]
+SELFTEST: 25 of 25 PASS
+finished 2026-12-22T23:18:17Z; total run time 71.2 s

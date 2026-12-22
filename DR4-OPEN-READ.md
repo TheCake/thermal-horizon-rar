@@ -1828,3 +1828,52 @@ within 0.02 in the mean in every slice; a slice that fails is not read. Reading 
 ratio whose range lies wholly above 1.05 in a slice: "the errors point along the line in this
 slice"; wholly below 0.95: "across it"; otherwise "no preferred direction is seen". Errors
 common to both releases do not show in D; this check cannot exclude them.
+
+## Dated addition, 2026-12-22, 23:24 UTC: step F, the program and its gates, before its sky run
+
+The program is calcs/dr4_wx_form.py (SHA-256 efb529fe38a527d81733b3c7016fd1fb12797dde0a66b8ba921e
+c9c9151b07fa, one string); it imports the earlier programs unchanged. Records on simulated skies:
+data/dr4_wx_form_selftest.txt (25 of 25 pass), data/dr4_wx_form_gates.txt,
+data/dr4_wx_form_skytest.txt. Nothing of step F has been run on the sky.
+
+Gates (200 skies; both samples; columns 2 to 6, 6 to 20, 20 to 50 kAU unless said).
+- The fit, gate (a): a = 1.00, 1.01, 0.99 and w = 0.106, 0.107, 0.044 in the three closer bins
+  (truth 1.0 and 0.10, 0.10, 0.04): PASS. Fits ending at an edge of the grid: none, none, 0.09
+  (all at w = 0). Correlation of the fitted a and w: -0.45, -0.53, -0.53.
+- The number: (a) 1.001, 0.996, 0.993; with the speeds times 1.05: 1.051, 1.044, 1.0385; (a2)
+  1.002, 0.998, 1.000; (b) 1.000, 0.998, 0.999. PASS at 2 to 6 and 6 to 20 kAU. FAILED at 20
+  to 50 kAU (the factor returns 1.0385 for both as one, 1.0395 and 1.036 for the samples; pass
+  mark 1.04 to 1.06). The number is not read at 20 to 50 kAU.
+- F4: PASS in all ten slices (ratio 0.998 to 1.009 on simulated releases).
+
+What the numbers quoted so far would be worth if the two-part form were the truth (gate (c),
+no pass mark). The skies of (a), read as this record has read the sky (one power law fitted
+on the counts): fitted index 1.65, 1.65, 1.21, 0.99 from the close bin outward; number 0.9995,
+0.982, 0.973 (scatter 0.016, 0.017, 0.033); slope of the tilt +0.19, +0.18, +0.06, 0.00 from
+the close bin outward (scatter 0.03, 0.04, 0.06, 0.11), where the sky has +0.14, +0.20, +0.13,
++0.12. The skies of (a2): 0.987, 0.985, 0.978 and +0.24, +0.10, +0.14, +0.04. Stated before the
+run: a population of that kind does give a tilt of the sign and size the sky shows in the two
+closer bins; and where the share differs between the close bin and a wide bin the number with
+one power law errs, low by up to 0.03 in these examples, while it does not err where the
+shares are equal.
+
+The reading on the form, measured on simulated skies. Skies drawn with the form itself meet
+its three conditions in 0.885 to 0.900 of cases, so a true form is refused in about one bin of
+nine. At 6 to 20 kAU the skies of (a) fitted without any share still pass in 0.72 of cases: in
+that bin the reading cannot tell the two-part form from a power law. In the two closer bins
+they never pass.
+
+Choices made in the program. The term of the counts is the likelihood-ratio statistic on six
+cells (Pearson's is printed beside it; the fits of the earlier steps used eighteen cells). The
+term of the speeds drops the sixth cell. Both samples together: the two samples' terms summed
+at one form. In the resamples counts, medians and reference are redrawn and the covariance is
+held; the range of J1 holds the form. The scatter of the number with the fitted form is 0.015
+at 2 to 6 kAU, against 0.016 with one power law. F4: a pair is left out if either diagonal
+element of the difference of the covariances is not positive; the widths are expected near
+1.5, not 1, since the formal errors are too small (step N-a); the clean samples hold no pair
+below 4 arcseconds, and the paper's sample has 265 pairs below 2 (its ratio scatters by 0.08).
+At 20 to 50 kAU the fit, the medians and the slope are still printed; only the number is
+withheld. The part of the pairs of unequal masses (F3) has no gates of its own and is a
+description.
+The run is made once: py -X utf8 calcs/dr4_wx_form.py sky; about two minutes; its record is
+data/dr4_wx_form_sky.txt; a marker file blocks a second run.
