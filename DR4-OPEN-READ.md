@@ -2819,3 +2819,162 @@ moves.
    (g) Not explained: why the two statistics differ; what the pairs between 1.5 and 2 circular
        speeds and above are; the level of C; why the two samples differ in the close bin (1.1893
        against 1.0652), and with it in Gamma at 2 to 6 kAU (0.9918 against 1.0551).
+
+## Dated addition, 2026-12-23, 15:04 UTC: step P, the mass level and the fastest pairs; plan
+
+Written and published before the look it describes. Descriptive; no archive query; no test; no
+probability moves. Pairs, samples, bins, the reference and the statistic C are those of step Q.
+
+Why. Step Q left three things open. C of the sky alone, which under Newton is the mean ratio of
+dynamical to photometric mass, is 1.15, 1.17 and 1.22 in the three closer bins, where the
+medians of the scaled speed ask for 8 to 11 per cent more mass. The excess of Gamma at 6 to 20
+kAU is gone when pairs above 1.5 circular speeds are left out. And the paper's pairs read 1.07
+in the close bin where the other sample reads 1.19. One cause could give all three: stars with
+an unresolved companion. Its mass is missing from a photometric mass, which raises C at every
+separation; a star that hides an equal companion has about 1.7 times its photometric mass, so
+a bound pair of two such stars can reach 1.414 x sqrt(1.7) = 1.84 circular speeds as we
+compute them; a companion on a long inner orbit adds motion as well, which a second moment
+heeds more than a median; and how many such stars a sample keeps depends on how it was chosen.
+This program's earlier work on the EDR3 pairs of the paper found 12.3 per cent of the stars
+more than 0.4 mag above the main sequence at their colour (calcs/stage3j_massbudget.py) and
+fitted a companion blended into the star's light in 0.12 to 0.20 of the stars, depending on
+the law of mass ratios assumed, the better fits leaning to equal masses
+(data/stage7jz2c_cert.txt). The look asks the sky with a
+property of the stars that is not derived from the velocities: the height of a star above the
+main sequence at its colour. It has been used once here as a cut, on the paper's pairs with
+EDR3 motions, where leaving out pairs with a star above 0.4 mag raised the ratio of medians
+of wide to close pairs (calcs/stage7i_ablations.py); the level of C was not known then.
+
+Definitions.
+- Height. delta = M_G - R(BP-RP) for each star, with M_G from the EDR3 G magnitude and the
+  star's own parallax, as in its photometric mass, EDR3 colours, no correction for
+  extinction. R is the ridge as in the earlier work: the running median of M_G in 40 equal
+  bins of colour between the 0.5th and 99.5th percentiles of colour, bins with more than 30
+  stars, interpolated linearly, drawn once from all stars of the clean pairs of both samples.
+  Negative delta is brighter than the ridge.
+- Stars: "high", -1.2 <= delta < -0.4; "on the ridge", |delta| <= 0.4; "low", 0.4 < delta <=
+  1.2; "outside" otherwise (beyond 1.2 mag either way, which includes white dwarfs; no
+  colour; colour outside the range of the ridge).
+- Pairs: class A, both stars on the ridge; class B, at least one star high and the other on
+  the ridge or high; class L, at least one star low and the other on the ridge or low. The
+  rest is counted and left out. Class L is a comparison class, not a control: a companion
+  does not move a star from the ridge to there, but the stars there are another population
+  (metal-poor, or with a parallax in error), and a companion can sit on a low star.
+- Redder pairs: both stars with BP-RP at or above 0.80. Bluer stars leave the main sequence
+  with age and a height there need not be a companion. Every number is printed for all pairs
+  and for the redder pairs; readings are made on all pairs and the redder pairs are quoted
+  beside them.
+- Masses are the photometric masses of the earlier steps, unchanged, in every part.
+- The reference of each pair is the one of step Q. Cells of mass and distance, for the
+  matched anchor and for the dealings, have the edges of the full samples in every class.
+- The level of a class in a bin is the ratio of C of the sky to C of the reference over the
+  pairs of that class. A dealing gives the pairs' classes at random among the pairs of the
+  same sample, the same bin and the same cell of mass and distance.
+
+P1. The classes, from photometry alone. Shares of stars and of pairs in each class, by bin and
+    sample; the width of delta by colour and the correlation of the two stars' delta; the
+    share of high stars against distance, angular separation and the larger ruwe; the count
+    of stars "outside" and why.
+P2. The level by class, and the level of the median (the sky's median of ln u minus the
+    reference's), for classes A, B and L, by bin, for each sample and for both as one, with
+    5th to 95th ranges over 2,000 resamples. Beside them the differences of level B minus A
+    and L minus A with their place among 2,000 dealings.
+P3. Wide over close on class A alone: Gamma of step Q and the median number of step S (the
+    form of the full samples held), anchor matched among the class A pairs, with ranges; the
+    level of the wide bin and of its matched anchor apart, for class A and for all pairs; the
+    share of pairs kept in each cell and the occupancy of the anchor's cells; the same for
+    class B, printed without a reading.
+P4. The fastest pairs. Counts of pairs with u in (1.414, 1.5], (1.5, 2] and above 2, by bin
+    and sample, beside the counts the reference gives; the part of C minus 1 carried by the
+    pairs with u up to 1, in (1, 1.414] and in (1.414, 2]; the share of class B in each of
+    the three slices against its share among the other pairs of the same bin, with its place
+    among 2,000 dealings; medians of the larger ruwe, G of the fainter star, distance, angular
+    separation, mass ratio, colour, galactic latitude, the difference of the two parallaxes
+    over its error, the difference between the two releases and (where both stars have one)
+    the radial-velocity difference, in the two groups; the two terms of C in each slice (a
+    pair that is bound and heavier than its photometric mass keeps the reference's ratio of
+    the two, added motion and chance pairs need not).
+P5. Descriptions, no reading: the level by band of the higher star's delta (seven bands from
+    -1.2 to above 0.4); by third of |delta_1 - delta_2|, in which a shift common to the two
+    stars cancels as far as it is the same at both colours, and a lift of one star does not;
+    by third of the difference between the two releases, within class A and within class B,
+    and the median of that difference by class; by third of distance, by ruwe quartile inside
+    the clean cut and by G of the fainter star; the ratio of the two terms of C (along and
+    across the line) beside the reference's, by class; the paper's close bin against the other
+    sample's, class by class; the slope of the counts in projected separation inside each
+    bin, by sample and class.
+
+Simulated skies, before the sky. They use the sky's photometry and no velocity of the sky.
+(a) Newtonian skies of step Q's kind, every pair in its true class of the sky. Over skies
+    the mean of the differences of level B minus A and L minus A lies within 0.02 of 0 in
+    each bin; Gamma on class A lies within 0.01 of 1, and within 0.01 of 1.05 when the wide
+    pairs' orbital speeds are multiplied by 1.05. A bin that fails is not read in P3; if the
+    close bin fails the first mark, L1 is not read.
+(b) Skies with companions that carry mass and light. Each star keeps its photometric mass. A
+    share f of stars hides a companion of mass ratio q; the star's true mass is what gives
+    its observed light together with the companion under the table of the photometric masses;
+    the pair's orbital speed is multiplied by the square root of true over photometric mass;
+    the heights are simulated: a shift common to the pair and one of each star, Gaussian, with
+    the width of the low side of the sky's delta and the sky's correlation between the two
+    stars, plus the lift of the combined light at the combined colour; the classes are those
+    of the simulated heights. Cases: f = 0.124 with a density of mass ratios six times higher
+    above 0.9 than below, and f = 0.159 with mass ratios uniform from 0.1 to 1 (the two fits
+    of the earlier work); f = 0.30 uniform; f = 0.159 in the close bin and 0.212 in the wide
+    bins. No added motion in these cases; one more adds to the second the motion of step K's
+    skies at the matched share, dealt without regard to which stars hide a companion.
+(c) Skies without companions in which the masses err with the height: true mass = photometric
+    mass x exp(k delta), with k = -0.15 and +0.15 per mag (a star 0.4 mag above the ridge
+    heavier, or lighter, by 6 per cent than the table gives), classes of the sky.
+(d) For every case of (a), (b) and (c): the levels of all pairs, of A, B and L, the share of
+    B, the counts of P4 and their share of B, Gamma of all pairs and of class A, and the
+    share of skies in which each sentence of L1, L3 and L4 below is made. On the skies of (a)
+    each must be made in at most about 0.05 of skies; a sentence that is made more often
+    there is not read on the sky.
+(e) Identity. On the sky the numbers of the thirtieth addition are reproduced to the last
+    printed digit before any new number is printed.
+
+Readings fixed now, for both samples as one.
+L1. In the close bin, the difference of level B minus A among its dealings: above the 97.5th
+    percentile, "the level is higher in pairs with a star above the main sequence"; below the
+    2.5th, "the level is lower in pairs with a star above the main sequence"; otherwise "no
+    difference between the classes is resolved", with the share of (d) for the first two
+    cases of (b) beside it. The same three sentences for L minus A ("below the main
+    sequence"). The wide bins are printed with the same percentiles and carry no reading.
+L2. The levels of A and of B in the close bin are quoted beside the means and scatters of
+    every case of (b) and (c), naming the cases within twice whose scatter both lie. If the
+    level of A lies above the mean plus twice the scatter of every case of (b): "blended
+    companions of the cases simulated do not account for the level of the pairs on the
+    ridge". No sentence on the mass table is made.
+L3. Gamma on class A, in each wide bin that passes (a), by the rule of the twenty-ninth
+    addition with the mean and scatter of class A on the skies of (a): within twice the
+    scatter "it does not differ from the Newtonian value without unseen companions", above
+    "an excess", below "a deficit". It is quoted beside Gamma of all pairs; their difference,
+    less its mean on the skies of (a), is read against its scatter there: within twice, "no
+    change by the cut is resolved"; otherwise "the cut changes it", with the direction.
+L4. The pairs with u in (1.414, 2], the three closer bins together: if the share of class B
+    among them lies above the 97.5th percentile of the dealings, "pairs with a star above the
+    main sequence are over-represented above the Newtonian bound"; otherwise "no
+    over-representation is resolved". The three slices are printed apart.
+- A reading is not a cause. A height can be youth, metallicity, extinction or a wrong
+  parallax as well as a companion. A metal-rich star sits above the ridge, and at its
+  magnitude it may be heavier than the table gives; how much is not measured here, and (c)
+  shows what such a link alone would give in classes B and L.
+- No verdict on a law of gravity is drawn.
+
+Weakness, stated now. The height catches companions of comparable mass only: one of 0.6 of
+the star's mass brightens it by about 0.1 mag and adds over half its mass, so class A is cleaner,
+not clean, and (b) prints by how much. Companions resolved from the star but outside the
+pair's two sources add mass and no light, and no class removes them. The width of delta at a
+fixed colour is about 0.3 mag, so single stars cross the line at 0.4 in both directions. A
+cut on height is a cut on metallicity, age and distance error; what is common to the bins
+cancels in Gamma, what differs does not: the share of close companions may grow or fall with
+the separation of the wide pair, "unresolved" is an angle and the bins differ in distance,
+and young stars sit above the ridge. Class A drops pairs from the fast tail, so it is in
+part a second trim on speed. The dealings take the pairs of a cell as alike; they may differ
+in mass ratio, colour, angular separation and noise within it. The ridge is drawn from the
+stars it classifies and is a median that holds the blended stars. The classes are smaller
+than the samples, classes B and L much smaller: ranges are wider, and a level over fewer
+than 100 pairs is printed as a count only. The skies of (b) deal companions without regard
+to ruwe, which the clean cut has already used against them, and give their motion, in the
+one case that has it, without regard to their mass or light; the photocentre of an equal
+pair does not move. The cases of (b) and (c) are cases, not measurements.
