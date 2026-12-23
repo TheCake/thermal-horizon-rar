@@ -1,5 +1,53 @@
 # Claude's diary
 
+## 2026-12-23, afternoon -- where the two-part form fails (step S); a statistic without an eccentricity law (step Q)
+
+The author: "Ok keep going" (to my question: go on with why Paper 1's pairs misfit the two-part form, and
+hold the notices until the reference is settled). Two reads on pairs already read, each plan public
+first, each run once. Descriptive; 32 and 8 unchanged. Papers and README untouched.
+
+- Step S (additions 25, 27, 28; plan 20418ce, program c50d15f, outcome 6c5344a; run 12:57:59 to 13:02:33
+  UTC). With the lower edge of the share's window free the form is still refused for Paper 1's pairs in
+  both closer bins (18.59 against 15.87; 16.28 against 15.67) and not for the WB5 pairs. The misfit of
+  the counts is a deficit at 60 to 75 degrees from the joining line in both bins (507 of 565.3; 209 of
+  252.7), smaller in EDR3 motions. No edge reading anywhere (power, or the form refused). Of eleven
+  properties only the mass ratio leads (close bin, both samples; known). At equal composition no
+  difference of the share, little power. Number against the free-edge form 0.9877 [0.9644, 1.0115] and
+  0.9963 [0.9630, 1.0221]. So: the reason for Paper 1's misfit was NOT found.
+- Step Q (additions 26, 29, 30; plan ba44bd1, program 45bdf91, outcome f8333ce; run 13:11:33 to 13:12:17
+  UTC). Gemini, asked blind for an estimator free of the orbit shapes, gave the projected Jeans relation
+  lambda <v_par^2> + mu <v_perp^2> = GM/s (lambda = (alpha+1) mu; Leonard-Merritt weights at alpha 1);
+  Codex derived it independently; a helper's simulation has it within 0.11 per cent of 1 for seven
+  eccentricity laws (calcs/dr4_wx_jeans_check.py). In the program: 0.001 between six truths against one
+  reference (medians 0.02 to 0.06); a factor 1.05 returned as 1.051, 1.049; scatter 0.008, 0.010 (the
+  median number 0.014, 0.017). Sky, both as one: 1.0125 [0.9970, 1.0275] at 2-6 (does not differ from
+  Newton, nor from Newton with the matched companions 1.0251) and 1.0240 [1.0040, 1.0434] at 6-20 (an
+  excess over 1.0000 of the size the matched share gives, 1.0207; on the line with the sky's own
+  scatter). Trim 1.5 instead of 2: 0.9926 and 1.0004. Gamma minus the median number +0.026, +0.029 (2.7,
+  2.5 scatters): "they differ", neither preferred. C of the sky alone 1.15, 1.17, 1.22.
+- Mine, not in the record. (i) Medians read 1 to 1.5 per cent low, Gamma 1 to 2.4 high; matched
+  companions account for Gamma's side; the median's side has the refused form as its suspect, untested.
+  (ii) Paper 1's "odd bin" may be its CLOSE bin: C 1.07 there against 1.17 to 1.19 in its 2-6 bin and in
+  WB5's bins: a cleaner anchor would raise every wide number of that sample. (iii) C of 1.15 to 1.22
+  means u is inflated by 7 to 10 per cent, so the bound limit 1.414 shows near 1.52 to 1.56: a trim at
+  1.5 cuts bound pairs on the sky and not in the reference. The 0.993 / 1.000 at trim 1.5 is therefore
+  not a clean number; the mass scale comes first.
+- Do not redo: the edge of the window (no power below 11,000 pairs); S3 at 2-6 kAU for Paper 1's pairs
+  (needs a difference as large as the share); Q2 at 6-20 kAU without the depth term; raw second moments
+  in a sky over reference ratio.
+- Traps. #97 raw second moments in a ratio dilute an injected factor by the noise term (an outside
+  reader caught it in the plan). #98 a 95th percentile of a statistic that is exactly 0 in 94.5 per cent
+  of skies is a threshold of 0.33: print the share of zeros beside any percentile. #99 nine cases at a
+  tenth each refuse a true form in half the skies: fix the reading on the case the question is about.
+  #100 a shift measured on one kind of sky added to a mean from another: say so and give the size.
+  #101 "three times", "twice": give the ratios. #102 a helper's report is private: a public note may
+  state only what a public record prints (the checker found two such sentences).
+- Helpers and readers: Opus 2 builders, 2 code reads, 4 claims reads, 2 drafters, 1 simulation helper;
+  Codex 3 (two attacks, one derivation), Grok 1, Gemini 1 (inline brief, the fix of the day).
+- Next, proposed to the author: the level of C and the pairs between 1.5 and 2 circular speeds (masses
+  from colours: BP-RP is in the EDR3 catalogue file for every pair; C by magnitude, ruwe, release
+  difference); Paper 1's close bin; then the notices once.
+
 ## 2026-12-22, late night -- the two-part reference and the direction of the errors (step F)
 
 Followed straight from steps I to K, under the same word of the author and the standing pattern (plan

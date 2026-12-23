@@ -9,33 +9,33 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-22 23:31 UTC = 00:31 CET; state: private/t3_prep/STATE.md)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-23 13:18 UTC = 14:18 CET; state: private/t3_prep/STATE.md)
 
 - Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8),
   §9B (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions (a3d2a43, 1a235e7).
 - **Test 3 STOPPED: contributes 0, never restarted, Test 4 not run; DESCRIPTIVE READ (14,070
   pairs): no letter.** 8 moves only by Test 5 or P10.
 - **DR4 tests WB1 to WB4 (§9C to §9F) each STOPPED; 0. WB5 (§9G 445c47d; registration e46d11e; read
-  24d6ba7, 12-21 22:57 UTC): LIMIT, CELL -3 (a cell of the 12-02 table, carried over by §9C),
-  ANOMALY-REAL 35 -> 32, mechanism 8. The wide pairs are READ. FROZEN: every calcs/dr4_wb1_* to
-  dr4_wb5_* file, their records and hash-listed files; nothing of them is rerun.**
-- **OPEN READ (DR4-OPEN-READ.md, twenty-four dated additions; DESCRIPTIVE, no letter, no cell, 32
-  and 8 unchanged). Clean wide pairs of two disjoint samples as one against a pair-by-pair Newtonian
-  reference, relative to close pairs, at 2-6 / 6-20 kAU: 0.99 [0.97, 1.02] / 0.99 [0.96, 1.02] (one
-  power law, indices refitted; step I b421056); 0.98 / 0.98 without mass ratio >= 0.9 (step K
-  e766593); 0.9865 [0.966, 1.014] / 0.9947 [0.964, 1.023] against a TWO-PART reference (index 1.0-1.1
-  + a share 0.08-0.10 of orbits at e 0.95-0.995 inside 6 kAU; step F f1489b7): the best reference
-  so far; speeds by angle fit, angle counts do NOT in the two closer bins (WB5 alone passes, Paper
-  1's pairs fail). 20-50 kAU: 0.94 [0.89, 1.00], not read against the two-part form (gate). Paper
-  1's 2-6 kAU bin asks twice the share (0.16 vs 0.08): 1.061 -> 1.036. Not companions, not DR4 RVs,
-  not errors along the joining line. Never run `sky` of calcs/dr4_wx_read.py, _e3, _match, _idx,
-  _rad, _uneq or _form again. NEXT (proposed): why Paper 1's angle counts misfit (the share's
-  window; equal pairs apart); the close pairs' excess; the author's call on the notices.**
-- **PAPERS: notices of 2026-12-22 in Papers 1 (904 words, df61e10), 2, 3, F and the README quote
-  step M's numbers and are NOT updated for steps I to F (the author's call); 19 ledger rows of the
-  DR4 reads; eleven suites passed at 239b1ab. Paper 1 stays 0.22, count 27, limit withdrawn.**
-- **IDEA-INDEX.md**: grep before any new test; one row per verdict (calcs/index_add.py). **OBJECT
-  TABLE: 2 of 6 locked tests spent; never rerun object_locked.py except with `check`.**
+  24d6ba7, 12-21 22:57 UTC): LIMIT, CELL -3, ANOMALY-REAL 35 -> 32, mechanism 8. The wide pairs are
+  READ. FROZEN: every calcs/dr4_wb1_* to dr4_wb5_* file, their records; nothing of them is rerun.**
+- **OPEN READ (DR4-OPEN-READ.md, thirty dated additions; DESCRIPTIVE, no letter, no cell, 32 and 8
+  unchanged). Clean wide pairs of two disjoint samples as one, wide over close, 2-6 / 6-20 kAU.
+  (1) MEDIAN against a pair-by-pair Newtonian reference: 0.99 / 0.99 (one power law); 0.9865 / 0.9947
+  (two-part: index 1.0-1.1 + share 0.08-0.10 at e 0.95-0.995 inside 6 kAU; step F f1489b7); 0.9877
+  [0.964, 1.012] / 0.9963 [0.963, 1.022] with the share's lower edge free (step S 6c5344a). The form
+  is REFUSED for Paper 1's pairs in both closer bins (a deficit of pairs at 60-75 deg from the joining
+  line; none of eleven properties explains it; WB5 alone passes). (2) A STATISTIC THAT NEEDS NO
+  ECCENTRICITY LAW (projected Jeans, Leonard-Merritt weights; step Q f8333ce): 1.0125 [0.997, 1.028]
+  / 1.0240 [1.004, 1.043]; Newton without unseen companions 1.001 / 1.000 (scatter 0.008 / 0.010),
+  with the matched share 1.025 / 1.021; speeds x 1.05 would read 1.05. With pairs above 1.5 circular
+  speeds left out: 0.993 / 1.000. The two statistics differ by +0.026 / +0.029 (2.7 / 2.5 scatters),
+  neither preferred. C of the sky alone 1.15-1.22 (dynamical over photometric mass; Paper 1's close
+  bin 1.07). 20-50 kAU not read. Never run `sky` of any calcs/dr4_wx_*.py again. NEXT (proposed):
+  the level of C and the pairs at 1.5-2 circular speeds (masses or companions); the notices.**
+- **PAPERS: notices of 2026-12-22 in Papers 1, 2, 3, F and the README quote step M's numbers, NOT
+  updated since (the author's call); 21 ledger rows of the DR4 reads. Paper 1 stays 0.22.**
+- **IDEA-INDEX.md**: grep before any new test, a row per verdict (calcs/index_add.py). **OBJECT TABLE:
+  2 of 6 locked tests spent; never rerun object_locked.py except with `check`.**
 
 ## What binds (quote DR4.md, never paraphrase it from memory)
 
