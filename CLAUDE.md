@@ -9,7 +9,7 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-23 16:09 UTC = 17:09 CET; state: private/t3_prep/STATE.md)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-23 17:23 UTC = 18:23 CET; state: private/t3_prep/STATE.md)
 
 - Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8),
   §9B (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions (a3d2a43, 1a235e7).
@@ -18,22 +18,22 @@ are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 - **DR4 tests WB1 to WB4 (§9C to §9F) each STOPPED; 0. WB5 (§9G 445c47d; registration e46d11e; read
   24d6ba7, 12-21 22:57 UTC): LIMIT, CELL -3, ANOMALY-REAL 35 -> 32, mechanism 8. The wide pairs are
   READ. FROZEN: every calcs/dr4_wb1_* to dr4_wb5_* file, their records; nothing of them is rerun.**
-- **OPEN READ (DR4-OPEN-READ.md, thirty-three dated additions; DESCRIPTIVE, no letter, no cell, 32
-  and 8 unchanged). Clean wide pairs of two disjoint samples as one, wide over close, 2-6 / 6-20 kAU.
-  (1) MEDIAN against a two-part Newtonian reference 0.9865 / 0.9947 (step F); the form is refused
-  below 6 kAU for Paper 1's pairs and for both as one. (2) PROJECTED JEANS, no eccentricity law (step
-  Q f8333ce): 1.0125 [0.997, 1.028] / 1.0240 [1.004, 1.043]; Newton 1.001 / 1.000, with matched
-  companions 1.025 / 1.021; speeds x 1.05 read 1.05; the two differ by 2.7 / 2.5 scatters. (3) BY
-  HEIGHT ABOVE THE MAIN SEQUENCE (step P 8c52dd6, calcs/dr4_wx_height.py): dynamical over photometric
-  mass, close bin: all 1.149, both stars on the ridge 1.110, a star above 1.286, below 1.039 (masses
-  err with height; blended companions leave 1.02-1.08). On the ridge, wide over close 1.016 [0.997,
-  1.036] / 1.006 [0.982, 1.031]: no difference from Newton. 192 pairs at 1.414-2 circular speeds
-  (reference: 1) carry the whole rise with separation; what they are is OPEN. PAPER 1'S PAIRS AT 2-6
-  kAU stand apart: 1.062 [1.030, 1.095] on the ridge, 3.4 scatters (other sample 0.995; both 1.00 at
-  6-20): NOT EXPLAINED. 20-50 kAU not read. Never run `sky` of any calcs/dr4_wx_*.py again. NEXT
-  (proposed): Paper 1's 2-6 kAU bin; the fast pairs; masses from colour and magnitude together.**
-- **PAPERS: Paper 1's notice and the README updated 2026-12-23 (28181b2) to the record as it stands;
-  Papers 2, 3, F unchanged (no number of the read in them); 23 ledger rows of the DR4 reads. 0.22.**
+- **OPEN READ (DR4-OPEN-READ.md, thirty-seven dated additions; DESCRIPTIVE, no letter, no cell, 32
+  and 8 unchanged). Clean wide pairs of two disjoint samples, wide over close, 2-6 / 6-20 kAU. Both
+  as one: MEDIAN 0.9865 / 0.9947 (two-part reference, step F); PROJECTED JEANS (no eccentricity law,
+  step Q) 1.0125 / 1.0240, Newton with matched companions 1.025 / 1.021, x 1.05 reads 1.05; both
+  stars ON THE MAIN SEQUENCE (step P 8c52dd6) 1.016 [0.997, 1.036] / 1.006 [0.982, 1.031]. Dynamical
+  over photometric mass 1.15-1.22 (1.11 on the ridge; errs with height). STEP W (527dafe;
+  calcs/dr4_wx_weigh.py): CAN THE MASSES DO IT? NO: Paper 1's bins hold the same kinds of stars
+  (largest factor 1.0053 from photometry); with each sample's close pairs weighted to the kinds of
+  stars of its wide bin PAPER 1'S PAIRS AT 2-6 kAU STILL READ 1.0628 [1.030, 1.096] (3.45 scatters;
+  1.00 at 6-20), the other sample 0.998; both 1.016 / 1.007. Matched companions give 1.046 (fitted
+  to the same bin's fast pairs: no explanation; one share at every separation FAILS). With pairs
+  above 1.414 set aside: Paper 1 1.037, the other 0.979 (all its pairs 0.972, -3.2 scatters): the
+  samples straddle 1 and differ in their CLOSE bins (1.047 vs 1.147). NOT EXPLAINED. 20-50 kAU not
+  read. Never run `sky` of any calcs/dr4_wx_*.py again. NEXT (proposed): the close bins.**
+- **PAPERS: Paper 1's notice and the README updated 2026-12-23 (28181b2); step W not in them (the
+  author's call); Papers 2, 3, F unchanged; 24 ledger rows of the DR4 reads. Paper 1 stays 0.22.**
 - **IDEA-INDEX.md**: grep before any new test, a row per verdict (calcs/index_add.py). **OBJECT TABLE:
   2 of 6 locked tests spent; never rerun object_locked.py except with `check`.**
 

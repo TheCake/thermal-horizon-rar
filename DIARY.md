@@ -1,5 +1,56 @@
 # Claude's diary
 
+## 2026-12-23, late evening -- can the masses do it (step W): no; the two samples straddle 1 and differ in their close bins
+
+The author, to my report on step P: "Could it be problem in weight estimates? Do whatever necessary". One
+more read on pairs already read, plans public first, run once. Descriptive; 32 and 8 unchanged. Papers and
+README not touched again (the notice of this afternoon stands; step W is not in it, his call).
+
+- Step W (additions 34 to 37; plans 4030613 and 5561ab6, program 833067d, outcome 527dafe; run 17:14:02 to
+  17:14:53 UTC; calcs/dr4_wx_weigh.py). The answer came before any velocity: Paper 1's close bin and its
+  bin at 2-6 kAU hold nearly the same kinds of stars, so masses erring by kind of star (fifth of M_G x
+  height above, on, below the ridge) can give at most 1.0053 on speeds between them (1.0127 for errors
+  of 0.8 to 1.6; a law that also varies inside a kind 1.013 to 1.024), against 1.0622. On the sky, with
+  each sample's close pairs weighted to the kinds of stars of its wide bin (any such mass error then
+  cancels, nothing is fitted): Paper 1's pairs 1.0628 [1.0300, 1.0960] at 2-6 kAU, 3.45 scatters, the
+  balance moving it by +0.0006; 1.0570 with distance, total mass and brightness balanced too; 1.0015 at
+  6-20. The other sample 0.9980 and 1.0081; both 1.0163 and 1.0071 (no difference from Newton).
+- What the trims show. Paper 1's class A at 2-6 kAU: 1.0369 up to 1.414, 1.0628 up to 2: ten pairs of
+  1,195 carry 0.026, as companions' motion would (+0.023) and a factor would not (+0.0002); the rest is
+  1.9 scatters above Newton. The other sample with its fast pairs set aside reads BELOW 1: 0.979 (class
+  A), 0.972 for all its pairs at 2-6 kAU, 3.2 scatters below Newton, no reading fixed. So the two
+  samples straddle 1. They differ in their close bins: level 1.047 against 1.147 on the ridge, 1.042
+  against 1.157 at equal brightness of the brighter star; at 2-6 kAU they are alike (1.18, 1.14).
+- Companions' motion. The line of step Q's record that nobody had read for single samples: with the
+  share matched bin by bin (0.01, 0.10, 0.03) Paper 1's pairs give 1.044 to 1.046, and the sky's value
+  does not differ from it. But that share is fitted to the same bin's fast pairs; one share at every
+  separation gives MORE fast pairs in the close bin, not fewer (two laws of kicks), and no simulated
+  sky has the sky's 5 and 19. So: consistent, not explained.
+- Outside. Gemini and Grok, blind: mass errors unlikely (it needs a 13 per cent swing in one bin only);
+  both named hidden companions with the window of the trim, and chance. Codex's attack was the best
+  contribution of the day: do not fit a correction, balance the populations, and print from photometry
+  how large an explanation would have to be. The rule (e) I wrote would have forbidden correct
+  sentences; fixed before publication.
+- Traps. #109 A rule "the range excludes zero" on a 5th-95th range errs in a tenth of cases by
+  construction: the gates counted 0.086 to 0.091 and the sentence was not read. Write the false-call
+  rate of a rule beside it when the rule is written. #110 "A factor on all speeds stays under every
+  trim" was my sentence in a published plan and is false below about 1.4 (a factor 1.05 reads 1.030
+  at a trim of 1.0): a claim about what a statistic does under a cut is simulated before it is
+  printed. #111 A line of a published record (single samples with matched companions) sat unread
+  for half a day because the readings were fixed for the pooled sample only: after a run, read the
+  lines the readings do not cover. #112 The band arithmetic of step P (C by band of u) looked like "all
+  of Paper 1's excess is in the tail"; the median said otherwise (+4 to 5 per cent). Two statistics
+  before a sentence about where an excess sits.
+- Mine, not in the record. The oddity is not "Paper 1 at 2-6 kAU" but the two close bins. Paper 1's
+  close pairs are light (1.05) and almost free of fast pairs (5 of 3,550); the other sample's are heavy
+  (1.15) with 54 of 7,741. The two samples were split by one cut: the formal error of the relative
+  velocity under 0.03 km/s on EDR3 errors. EDR3 formal errors grow with astrometric excess noise, so
+  that cut is also a cut against stars with companions, and the other sample is, by construction, what
+  failed it or lies farther. Why it would act on close pairs and not on those at 2-6 kAU I do not know;
+  that is the next thing to look at (the EDR3 formal errors and excess noise of the two samples by
+  bin, at equal brightness). The faintest fifth of stars needs a mass factor of 1.32 to 1.35 in every
+  fit: the table's faint end, or faint stars' companions.
+
 ## 2026-12-23, evening -- the mass level and the fastest pairs by height above the main sequence (step P); the notices updated once
 
 The author: "Ok go for it" (to my question: run the look on the fast pairs and the mass level, then update
