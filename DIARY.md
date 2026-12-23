@@ -1,5 +1,62 @@
 # Claude's diary
 
+## 2026-12-23, evening -- the mass level and the fastest pairs by height above the main sequence (step P); the notices updated once
+
+The author: "Ok go for it" (to my question: run the look on the fast pairs and the mass level, then update
+the notices in the papers and the README once). One read on pairs already read, plan public first, run
+once. Descriptive; 32 and 8 unchanged.
+
+- Step P (additions 31, 32, 33; plan d5c6649, program 007afd2, outcome 8c52dd6; run 15:43:39 to 15:44:31
+  UTC; calcs/dr4_wx_height.py). Every star gets delta = M_G minus the ridge at its EDR3 colour; pairs: A
+  both within 0.4 mag, B a star above, L a star below. Level = C sky / C reference (dynamical over
+  photometric mass). Both as one, close bin: all 1.1491, A 1.1095, B 1.2864, L 1.0390. Fixed readings:
+  B higher (+0.1768, dealings -0.044 to +0.090), L lower (-0.0706, dealings -0.026 to +0.095): together
+  they speak for masses that err with the height (the level falls steadily with height inside the ridge
+  too: 1.195, 1.140, 1.042). Blended companions of the simulated cases leave 1.02 to 1.08 on the ridge:
+  they do not account for 1.1095, against the case f = 0.30 by 0.0003 only (marginal). Gamma on class A
+  1.0163 [0.9974, 1.0361] and 1.0063 [0.9819, 1.0306]: does not differ from Newton in either bin; the cut
+  lowers the 6-20 value by 0.0178 (-2.2 scatters). A factor 1.05 would read 1.051, 1.048.
+- The fast pairs: 192 between 1.414 and 2 circular speeds at 0.2-20 kAU (reference about 1; simulated
+  companions of mass alone 17 to 35, with step K's motion 110). C sky minus C reference: pairs up to
+  1.414 carry +0.112, +0.078, +0.081, pairs above +0.037, +0.094, +0.120: for both samples as one the
+  whole rise with separation sits above the bound. 39 of 192 are of class B (0.203 against 0.154): not
+  resolved (resolved in the redder pairs alone, outside the reading). They have a fainter second star,
+  slightly larger ruwe and release difference, lower distance; parallax differences alike.
+- The two samples. Class A levels: WB5 1.147, 1.136, 1.155; Paper 1's 1.047, 1.182, 1.046. Paper 1's
+  close bin has 5 fast pairs of 3,550 (WB5 54 of 7,741). Gamma of class A at 2-6 kAU: WB5 0.9951, Paper
+  1's 1.0622 [1.0296, 1.0954], 3.4 scatters above its skies, no reading fixed for single samples. So my
+  hunch of the afternoon was half right: the samples differ mainly in the close bin, but Paper 1's 6-20
+  bin is as low as its close bin, so its 2-6 bin stands above both neighbours. NOT explained.
+- The notices (28181b2): Paper 1's notice and the README updated once with both statistics, Paper 1's own
+  values by both, the small excess at 6-20 kAU and what matched companions give, the main-sequence
+  pairs, the unexplained absolute level, 20-50 kAU no longer quoted. Papers 2, 3, F unchanged (they quote
+  no number of the read). Eleven suites and the ledger check pass; the MNRAS tex unchanged.
+- Traps. #103 My own note on the gates had four wrong or overstated statements (a level called a share
+  of a share; "Gamma does not move" although the case with motion moves it by 0.02; "lower bounds"
+  without a run; the case with motion left out of what L3 can tell): read every row of a table of
+  cases before writing what the cases show. #104 A caveat that removes a number removes every number
+  it applies to: I dropped Paper 1's medians "because the form is refused" while keeping the pooled
+  ones, which fail the same form; the cold reader caught it. #105 Two decimals hid a recorded excess
+  (1.0240 [1.0040, 1.0434] printed as 1.02 [1.00, 1.04]) and doubled a gap (1.0251 against 1.0125):
+  print the digits that keep a fixed reading visible. #106 A percentile rule on a mixed population: the
+  plan's ridge began in the white dwarfs; the builder caught it and the deviation was declared before
+  the look. Print the end bins of any running statistic at the plan stage. #107 A threshold of mean plus
+  two scatters of a simulated case needs the simulation's own error beside it: L2 was called by 0.0003
+  where the line is known to 0.0005. #108 The sentence about Section 6.4 named the wrong bin (the ratio
+  is 6-30 over 0.2-2 kAU); a sentence about an old result is checked against that result's definition.
+- Outside: Gemini and Grok blind on the causes (both: companions' mass first, then their motion; ridge
+  pairs expected at 1.06 to 1.12; cut by height biased by distance and by the fast tail); Codex attacked
+  the plan (ten points, eight adopted: a sky with masses that err and no companion; class L is a
+  comparison class, not a control; dealings within sample; every sentence counted on the skies).
+- Mine, not in the record. The picture now: (i) nothing rises with separation in the body of the
+  distribution; (ii) the absolute level is partly a mass table that errs with height (a mass from colour
+  and magnitude together would test it), partly something on the ridge too (non-blended companions, the
+  table's zero point, the slope of the semi-major axes: 1.05 to 1.12 at a^-1.0); (iii) the rise with
+  separation is 192 pairs no bound orbit gives; (iv) Paper 1's 2-6 kAU bin is the one place where a
+  factor like the law's shows, in one sample, in one bin, absent in the bin beyond it and in the sample
+  three times larger. Next: that bin (what its 1,672 pairs are: angles, the deficit at 60-75 degrees,
+  the 19 fast pairs), the fast pairs, masses from colour.
+
 ## 2026-12-23, afternoon -- where the two-part form fails (step S); a statistic without an eccentricity law (step Q)
 
 The author: "Ok keep going" (to my question: go on with why Paper 1's pairs misfit the two-part form, and
