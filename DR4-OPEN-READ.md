@@ -3431,3 +3431,51 @@ least squares on squared speeds is. Step P found the two terms of C departing fr
 reference in opposite directions in classes A and B, which one factor on the mass cannot
 mend. If the excess of the paper's pairs is chance in one bin of one sample (3.4 scatters,
 seen with no reading fixed for it), no balance will remove it and none should; (d) shows it.
+
+## Dated addition, 2026-12-23, 16:36 UTC: step W, three parts added before the look
+
+Written and published before the look of step W and before its program exists; nothing of the
+thirty-fourth addition is changed.
+
+A line of the record that the outcome of step Q did not quote. The readings of step Q were
+fixed for both samples as one. Its record of simulated skies (data/dr4_wx_jeans_gates.txt)
+also holds each sample apart: for the paper's pairs, Newtonian skies give Gamma 1.0028 and
+0.9995 at 2 to 6 and 6 to 20 kAU, and the motion of unseen companions at the share matched bin
+by bin to that sample (0.01, 0.10, 0.03 from the close bin outward, matched on its EDR3
+motions; kicks of step K) adds
++0.0415 and +0.0099, so 1.0443 and 1.0094. The sky gave 1.0551 [1.0275, 1.0846] and 1.0103 for
+those pairs, with a scatter per sky of 0.0142 and 0.0192 without companions. The share is
+matched in each bin to the sky's own count of pairs above 1.7 circular speeds, so this is not
+an explanation: it says that the fast pairs of that bin and the excess of its bulk are of one
+piece if both are companions' motion, and it leaves open why the share would be ten times
+larger at 2 to 6 kAU than in the close bin. A kick of a given size in km/s is a larger part of
+the circular speed in a wider pair, and beyond some separation it puts the pair over the
+catalogue's cut and out of the sample, so one share of such stars at every separation could
+give few fast pairs in the close bin, many at 2 to 6 kAU and fewer again beyond. Whether it
+does is a matter of the sizes of the kicks, which the parts added here look at.
+
+W6. By trim, a description: Gamma and Gamma_bal with the pairs up to u = 1.0, 1.2, 1.414 and 2
+    (sky and reference trimmed alike), for the paper's pairs, the test's sample and both, class
+    A and all pairs, with ranges. A factor on all speeds, as a mass error or a law of gravity
+    would give, stays under every trim; fast pairs added to a Newtonian bulk do not. On the
+    Newtonian skies of (a) the mean of each must lie within 0.01 of 1, and within 0.01 of 1.05
+    with the speeds times 1.05, or that trim is printed without its number.
+W7. Counts of pairs with u in (2, 4], by bin and sample, beside the counts between 1.414 and 2.
+
+Simulated skies added.
+(g) The motion of unseen companions at the matched shares of step K (the skies of step Q's
+    gates), read with the balance: the mean and scatter of Gamma_bal for each sample and for
+    both, class A and all pairs, and under each trim of W6.
+(h) One share at every separation: skies in which the same share of pairs (0.03, 0.05 and
+    0.10) has a moving companion in every bin, with the kicks of step K (a dispersion drawn
+    between 0.05 and 2 km/s) and with kicks drawn around 0.5 km/s (the log-normal law that
+    the earlier program holds). Printed for each sample: the share of pairs above 1.414 by bin, Gamma and
+    Gamma_bal. No mark: the question is whether one share gives few fast pairs in the paper's
+    close bin and many at 2 to 6 kAU, as the sky has (5 of 3,550 and 19 of 1,672).
+
+Reading added.
+R1b. The paper's pairs at 2 to 6 kAU, class A: beside R1, Gamma_bal against the mean of the
+     skies of (g), in units of the scatter of the skies of (a). Within twice: "nor does it
+     differ from what the motion of unseen companions at that sample's matched share gives";
+     above: "it lies above what that share gives"; below: "below". The sentence says what a
+     matched share gives and names no cause, for the reason given above.
