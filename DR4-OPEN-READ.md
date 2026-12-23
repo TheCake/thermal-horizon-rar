@@ -3629,3 +3629,204 @@ between the samples; W7 prints counts at 20 to 50 kAU as well, which are not a r
 levels of W4 for both samples are not matched in mass and distance. Not exercised before the
 run: the reading of the measured velocities, the marker file of a real run, and the lines that
 print a balance without weights.
+
+## Dated addition, 2026-12-23, 17:23 UTC: outcome of step W (can the masses do it)
+
+One run, 2026-12-23 17:14:02 to 17:14:53 UTC, record data/dr4_wx_weigh_sky.txt, program as
+committed (calcs/dr4_wx_weigh.py, SHA-256
+c0e6f33400601d76a80411383c39e8abdac958af561df0d88f455f0aaf6d7e9c). The thirty identity lines,
+levels and Gamma of step P for each sample and for both as one, pass before any new number.
+Descriptive; no test; no probability moves.
+
+Gamma is the wide-over-close ratio of the statistic C as a factor on speeds, 1 under Newton.
+Gamma_bal is the same ratio with the close pairs of the same sample weighted to hold the same
+kinds of stars as the wide bin, the kinds being the fifth of absolute magnitude and the height
+above the main sequence; a mass error that follows these two, in the form of the plan, cancels in
+it. u is the projected relative speed over the circular speed of the photometric masses; pairs
+with u up to 2 are used unless a trim is named. Class A holds the pairs with both stars on the
+main sequence. "The paper's" are the pairs of this program's paper on EDR3 wide binaries; the
+test's sample is the one the record calls WB5. The close pairs, or close bin, are those at 0.2
+to 2 kAU; the ridge is the running median of the main sequence. Ranges are 5th to 95th over
+2,000 resamples. "Skies" are the simulated ones, mean (scatter per sky); a distance is the sky's
+value minus that mean, in scatters. (a) is Newton with true masses; (g) adds the motion of unseen
+companions at the share matched to each sample's own fast pairs, bin by bin. Definitions and
+readings are those of the thirty-fourth and thirty-fifth additions; the thirty-sixth says what
+they can tell. A correction of the thirty-sixth: it glossed delta as the height above the ridge;
+delta is M_G minus the ridge, so a star above the ridge has a negative delta.
+
+1. R0, from photometry alone, as in the thirty-sixth addition: "masses that err by the kind of
+   star cannot give the paper's excess at 2 to 6 kAU, whatever their errors within that range".
+   The range is 1.0 to 1.3 times the photometric masses; the largest factor on speeds is 1.0053
+   (all pairs 1.0080), against a value of 1.0622. For 0.8 to 1.6 it is 1.0127 (1.0211).
+
+2. W1, the balanced numbers. "Close pairs" is the effective number after weighting, of the number
+   there.
+                    Gamma    Gamma_bal                 change                      close pairs
+     class A, 2 to 6 kAU
+       the paper's  1.0622   1.0628 [1.0300, 1.0960]   +0.0006 [-0.0037, +0.0048]  2458 of 2569
+       the test's   0.9951   0.9980 [0.9761, 1.0211]   +0.0030 [-0.0016, +0.0077]  3818 of 4272
+       both         1.0163   1.0163 [0.9973, 1.0362]   -0.0000 [-0.0034, +0.0030]  6100 of 6841
+     class A, 6 to 20 kAU
+       the paper's  0.9995   1.0015 [0.9601, 1.0444]   +0.0020 [-0.0030, +0.0071]  2397 of 2569
+       the test's   1.0034   1.0081 [0.9790, 1.0378]   +0.0047 [-0.0003, +0.0098]  3770 of 4272
+       both         1.0063   1.0071 [0.9831, 1.0315]   +0.0009 [-0.0026, +0.0042]  6044 of 6841
+     all pairs, 2 to 6 kAU
+       the paper's  1.0551   1.0575 [1.0290, 1.0871]   +0.0024 [-0.0015, +0.0063]  3382 of 3550
+       the test's   0.9918   0.9932 [0.9756, 1.0106]   +0.0015 [-0.0024, +0.0055]  6760 of 7741
+       both         1.0125   1.0086 [0.9934, 1.0235]   -0.0039 [-0.0065, -0.0013]  9948 of 11291
+     all pairs, 6 to 20 kAU
+       the paper's  1.0103   1.0163 [0.9807, 1.0534]   +0.0059 [+0.0009, +0.0108]  3305 of 3550
+       the test's   1.0194   1.0222 [0.9996, 1.0447]   +0.0028 [-0.0015, +0.0072]  6765 of 7741
+       both         1.0240   1.0211 [1.0017, 1.0403]   -0.0030 [-0.0059, +0.0002]  9886 of 11291
+   In no single sample does the balance lower the number. For both samples as one the change also
+   holds a change of anchor (thirty-sixth addition).
+
+3. The readings, on class A.
+   R1, the paper's pairs at 2 to 6 kAU. Skies of (a) 1.0038 (0.0171), distance +3.45: "an excess
+     remains with the kinds of stars balanced". The whole range of the change lies within 0.01 of
+     zero: "the balance does not move it". All pairs: distance +3.86.
+   R1b. Skies of (g) 1.0463 (0.0198); distance from that mean +0.97, in scatters of (a): "nor does
+     it differ from what the motion of unseen companions at that sample's matched share gives".
+     A factor of 1.05 on the wide pairs' speeds gives 1.0540 in the mean, and the reading does not
+     tell the two apart.
+   R2, the paper's minus the test's at 2 to 6 kAU: +0.0647 [+0.0259, +0.1041]. By the gates the
+     sentence "the two samples differ" is not read: it is made in 0.086 to 0.091 of Newtonian skies.
+     Beside it, without a sentence: 2.5th to 97.5th percentile [+0.0176, +0.1127]; skies +0.0040
+     (0.0204), distance +2.99; all pairs +0.0643 [+0.0306, +0.0972].
+   R3, both samples as one. At 2 to 6 kAU skies 1.0009 (0.0103), distance +1.49; at 6 to 20 kAU
+     0.9984 (0.0122), distance +0.71. In both bins: "with the kinds of stars balanced, the value
+     does not differ from the Newtonian value". All pairs: distances +0.92 and +2.15, the second
+     beyond the two scatters of the rule, which is read on class A only; there (g) gives 1.0201,
+     the sky 1.0211. The first value of class A joins two samples that lie 0.0647 apart.
+
+4. W2, with distance, total mass and the G magnitude of the brighter star balanced as well; no
+   reading. Class A, at 2 to 6 and 6 to 20 kAU:
+       the paper's  1.0570 [1.0236, 1.0902]   0.9964 [0.9524, 1.0396]
+       the test's   0.9944 [0.9723, 1.0180]   1.0033 [0.9744, 1.0325]
+       both         1.0116 [0.9922, 1.0316]   1.0016 [0.9776, 1.0259]
+   Every number, those of all pairs included, is lower than Gamma_bal, by 0.0007 to 0.0058. The
+   largest step is that of the paper's class A at 2 to 6 kAU, which stays 3.02 scatters above its
+   skies, 1.0042 (0.0175).
+
+5. W6, by trim, sky and reference trimmed alike; a description, no reading was fixed. Gamma_bal;
+   "x 1.05" is a factor of 1.05 on the wide pairs' speeds, on skies. Distances here are computed
+   from the printed digits (+1.50 where the record prints +1.49). The trim at 1.0 failed its gate
+   everywhere, that at 1.2 in most cases at 6 to 20 kAU.
+                            sky                       (a), distance            x 1.05   (g)
+     class A, 2 to 6 kAU
+       the paper's, 1.2     1.0373 [1.0094, 1.0672]   1.0039 (0.0172)  +1.94   1.0443   1.0145
+                    1.414   1.0369 [1.0073, 1.0671]   1.0038 (0.0171)  +1.94   1.0538   1.0236
+                    2       1.0628 [1.0300, 1.0960]   1.0038 (0.0171)  +3.45   1.0540   1.0463
+       the test's,  1.2     0.9751 [0.9559, 0.9945]   1.0002 (0.0121)  -2.07   1.0404   1.0039
+                    1.414   0.9790 [0.9597, 0.9994]   0.9999 (0.0123)  -1.70   1.0496   1.0072
+                    2       0.9980 [0.9761, 1.0211]   0.9999 (0.0123)  -0.15   1.0498   1.0182
+       both,        1.2     0.9936 [0.9777, 1.0104]   1.0012 (0.0101)  -0.75   1.0414   1.0068
+                    1.414   0.9958 [0.9788, 1.0137]   1.0009 (0.0103)  -0.50   1.0507   1.0117
+                    2       1.0163 [0.9973, 1.0362]   1.0009 (0.0103)  +1.50   1.0509   1.0259
+     class A, 6 to 20 kAU
+       the paper's, 1.2     0.9621 [0.9265, 0.9986]   1.0004 (0.0226)  -1.69   1.0405   1.0030
+                    1.414   0.9763 [0.9373, 1.0162]   1.0001 (0.0227)  -1.05   1.0492   1.0053
+                    2       1.0015 [0.9601, 1.0444]   1.0002 (0.0228)  +0.06   1.0495   1.0117
+       the test's,  1.414   0.9697 [0.9441, 0.9951]   0.9974 (0.0146)  -1.90   1.0463   1.0056
+                    2       1.0081 [0.9790, 1.0378]   0.9978 (0.0146)  +0.71   1.0471   1.0212
+       both,        1.414   0.9725 [0.9506, 0.9938]   0.9981 (0.0122)  -2.10   1.0471   1.0054
+                    2       1.0071 [0.9831, 1.0315]   0.9984 (0.0122)  +0.71   1.0477   1.0184
+     all pairs, up to 1.414
+       the paper's, 2-6     1.0263 [1.0009, 1.0520]   1.0024 (0.0143)  +1.67   1.0523   1.0222
+       the test's,  2-6     0.9721 [0.9571, 0.9878]   1.0009 (0.0091)  -3.16   1.0506   1.0084
+       both,        2-6     0.9854 [0.9720, 0.9988]   1.0013 (0.0079)  -2.01   1.0510   1.0119
+       the paper's, 6-20    0.9965 [0.9625, 1.0293]   0.9993 (0.0190)  -0.15   1.0480   1.0034
+       the test's,  6-20    0.9874 [0.9683, 1.0066]   0.9998 (0.0110)  -1.13   1.0486   1.0083
+       both,        6-20    0.9897 [0.9726, 1.0066]   0.9997 (0.0097)  -1.03   1.0485   1.0071
+   All pairs up to 1.2 at 2 to 6 kAU read 1.0231, 0.9753 and 0.9873 in the same order.
+   The paper's class A at 2 to 6 kAU. From the trim at 1.414 to that at 2 the sky rises by 0.0259,
+   the skies of (g) by 0.0227 and a factor by 0.0002: the rise is nearer to that of the companions.
+   The level up to 1.414, 1.0369, lies between the companions (1.0236) and the factor (1.0538),
+   and up to 2 the sky lies above both. The rise comes with 10 pairs of 1,195 in the wide bin and
+   one of 2,569 in the close bin. No scatter was printed for a rise, so its weight is not known.
+   The other samples. In class A at 2 to 6 kAU the test's sample rises by 0.0190 and both by 0.0205
+   (companions 0.0110 and 0.0142, a factor 0.0002 each). At 6 to 20 kAU the rises are 0.0252 for
+   the paper's, 0.0384 for the test's and 0.0346 for both, two to four times those of (g).
+   With the pairs above 1.414 set aside, the test's sample and both as one read below 1 in both
+   bins, and at 2 to 6 kAU the two samples stand on opposite sides of 1 (1.0369 and 0.9790 in
+   class A, 1.0263 and 0.9721 for all pairs). At 6 to 20 kAU the paper's read below 1 too. The
+   lowest is the test's sample, all pairs, 2 to 6 kAU: 3.16 scatters of (a) below Newton, 3.99 below
+   the companions of (g), and further below a factor of 1.05 (1.0506). Both samples as one lie 2.01
+   below Newton for all pairs at 2 to 6 kAU and 2.10 for class A at 6 to 20 kAU. These are several
+   looks at the same pairs, this one picked out after the look, and how often Newtonian skies give one
+   as far was not counted. The trims were tried only on skies whose photometric masses are true; on
+   the sky the levels lie above 1.
+
+6. W3, a correction fitted on the close pairs; no reading. The factor g on the masses for a star on
+   the ridge, by fifth of absolute magnitude, bright to faint (ranges in the record):
+       the paper's  0.9923   1.0422   1.1153   1.0356   1.3240
+       the test's   1.1098   1.0805   1.1732   1.1860   1.3517
+       both         1.0527   1.0624   1.1568   1.1626   1.3496
+   The faintest fifth needs the largest factor in each; without the pairs above 1.414 it falls to
+   1.2810, 1.2437 and 1.2555 (same order). It is an effective factor: it holds
+   companions and whatever else follows the kind of star. The number it gives, Gamma_cal, agrees
+   with Gamma_bal within 0.0040 in every case; for the paper's class A at 2 to 6 kAU it is 1.0652
+   [1.0326, 1.0981], and 1.0647 with the fit made without the pairs above 1.414.
+
+7. W5 and W7, counts of all pairs with u between 1.414 and 2, then above 2: with the photometric
+   masses, with the correction of item 6, and the number the reference gives:
+                                  photometric   corrected   reference
+       the paper's, 0.2 to 2 kAU    5,  0         2,  0      0.00, 0.00
+                    2 to 6         19,  1        16,  1      0.02, 0.00
+                    6 to 20         7,  1         6,  0      0.46, 0.18
+       the test's,  0.2 to 2 kAU   54,  8        41,  5      0.00, 0.00
+                    2 to 6         62,  7        46,  3      0.05, 0.00
+                    6 to 20        45,  8        37,  1      0.49, 0.12
+   With the correction the pairs between 1.414 and 2 go from 192 to 148 in all, in the paper's close
+   bin from 5 to 2. The counts above 2 are in part set by the catalogue's cut and are not to be
+   compared between the samples (thirty-sixth addition).
+   Between 2 and 4 the counts are those above 2, except 7 for the test's at 6 to 20 kAU. In class A
+   the paper's three bins hold 1, 10 and 5 pairs between 1.414 and 2, and 0, 1 and 1 from 2 to 4.
+   At 20 to 50 kAU, a bin not read, all pairs between 1.414 and 2 are 5 in the paper's and 10 in
+   the test's, against 1.17 and 3.78.
+
+8. W4, the level (in squares of the speed) in the close bin and at 2 to 6 kAU, by parts of twelve
+   properties; a description. For the paper's pairs the level at 2 to 6 kAU is the higher in all 34
+   parts where both are printed (two parts have too few pairs), and in 11 its range lies wholly
+   above that of the close bin. The largest differences, the paper's first, then the same part of
+   the test's:
+     radial velocity not for both    1.160 [1.068, 1.252], 1.427 [1.183, 1.690]   1.229, 1.187
+     M_G of the heavier, 5.49-7.89   1.064 [1.016, 1.112], 1.294 [1.181, 1.412]   1.138, 1.151
+     larger ruwe, third quarter      1.082 [1.025, 1.140], 1.306 [1.182, 1.444]   1.188, 1.203
+     distance above 182 pc           1.059 [0.940, 1.180], 1.273 [1.118, 1.443]   1.163, 1.147
+     release difference above 2.3    1.070 [1.024, 1.116], 1.250 [1.158, 1.349]   1.202, 1.195
+   The first and the fourth rest on 155 pairs each at 2 to 6 kAU. The test's sample does not show
+   the same: of its 36 parts 12 are higher at 2 to 6 kAU, 23 lower and one equal. In the close bin
+   the test's sample has the higher level in all 36 parts, by 0.055 to 0.176. With the brighter star
+   up to G = 13 in both (not matched inside that cut) it reads 1.157 [1.122, 1.193] in the test's and
+   1.042 [1.009, 1.077] in the paper's; at 2 to 6 kAU it is 1.142 [1.100, 1.185] and 1.183
+   [1.124, 1.244], ranges that overlap. The parts are many, and those of different properties hold
+   the same pairs, so they are not separate pieces of evidence.
+
+9. What this comes to.
+   (a) Can the masses do it: not masses that err by the kind of star, as defined here. The paper's
+       two bins hold nearly the same kinds of stars (thirty-sixth addition), so such errors,
+       within the ranges of item 1, give at most its factors, and with the kinds balanced its value
+       at 2 to 6 kAU stays at 1.0628 (items 2 and 3). A mass error that depends on something else,
+       or on separation, is not tested by this.
+   (b) An excess remains there, 3.45 scatters above its Newtonian skies. It is not read as stronger
+       gravity. It does not differ from what companions' motion at the matched share gives, but
+       that share was matched to the fast pairs of the same bin, so this is not an explanation.
+   (c) Of the 0.059 above its skies, 0.026 comes with the few pairs from 1.414 to 2 (item 5). Without
+       them it is 1.0369, 1.94 scatters above its skies.
+   (d) Both samples as one do not differ from the Newtonian value on class A. Their values at 2 to
+       6 kAU join two that lie 0.0647 apart, and the balance does not bring them together.
+   (e) With the pairs above 1.414 set aside, the two samples stand on opposite sides of 1 at 2 to 6
+       kAU, and the test's sample reads below its Newtonian skies, by 1.70 scatters on class A and
+       3.16 for all pairs. No reading was fixed for this, its chance among the several looks was not
+       counted, and the trims were not tried on skies with masses that err.
+   (f) The paper's close bin stands lower than the test's, and its bin at 2 to 6 kAU higher than its
+       own close bin, in every part that can be compared (item 8).
+   (g) No cause is concluded, and no verdict on a law of gravity is drawn.
+
+10. Open: why the paper's level rises from its close bin to 2 to 6 kAU in every part, and on class A
+    is back at 6 to 20 kAU; why the matched share of companions would be 0.10 at 2 to 6 kAU and 0.01
+    in its close bin; why the two samples differ in the close bin, bright pairs too; why the test's
+    sample reads below 1 with the fast pairs set aside, and what the trims give on skies with masses
+    that err, which were not simulated; what the pairs above 1.414 are; whether the paper's value at
+    2 to 6 kAU is chance in one bin of one sample; 20 to 50 kAU, not read.
