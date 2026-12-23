@@ -3993,3 +3993,27 @@ the astrometry raises the level with no dose in e, and cancels in a ratio of bin
 share of the mass is the same in both. The DR4 excess noise of the two samples comes from
 different archive tables and is not used. The readings are four and the rest is description.
 If the paper's excess is chance in one bin of one sample, nothing here will remove it.
+
+## Dated addition, 2026-12-23, 20:50 UTC: step C, one quantity added before the look
+
+Written and published before the look of step C and before its program is finished; nothing of
+the thirty-eighth addition is changed.
+
+The excess of error e carries the scanning with the excess noise, as that addition says. The
+two stars of a pair lie within arcminutes of each other and were scanned alike, so what the
+scanning and the sky do to the errors is common to both. The asymmetry of a pair, a, is
+therefore added: each star's excess is the root of the sum of its two EDR3 proper-motion
+errors squared over the same with the list's medians at its G, and a is the larger of the two
+excesses over the smaller. An unseen companion inflates the errors of one star of a pair;
+scanning, crowding common to both and extinction do not change a.
+
+Printed with C0: the medians of a by sample, class and bin, and on the two sides of the cut.
+Printed with C3, beside the thirds of e and by the same procedure: the level in thirds of a,
+each third weighted to the composition of the sample's whole bin, the contrast of the upper
+against the lower third with its range, and the share of pairs with u in (1.414, 2] in each
+third; in the close bin and at 2 to 6 kAU, for each sample. On the skies of (a) the mean of
+that contrast must lie within 0.01 of 0, as for the others.
+
+No reading is fixed on a: R3 stays on e. If the level of the close pairs follows e and not a,
+the scanning or the sky is the likelier carrier; if it follows a as well, something that
+belongs to one star of the pair is.
