@@ -9,15 +9,15 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-23 21:51 UTC = 22:51 CET; state: private/t3_prep/STATE.md)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-23 22:10 UTC = 23:10 CET; state: private/t3_prep/STATE.md)
 
 - Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8),
   §9B (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions (a3d2a43, 1a235e7).
 - **Test 3 STOPPED: contributes 0, never restarted, Test 4 not run; DESCRIPTIVE READ (14,070
   pairs): no letter.** 8 moves only by Test 5 or P10.
 - **DR4 tests WB1 to WB4 (§9C to §9F) each STOPPED; 0. WB5 (§9G 445c47d; registration e46d11e; read
-  24d6ba7, 12-21 22:57 UTC): LIMIT, CELL -3, ANOMALY-REAL 35 -> 32, mechanism 8. The wide pairs are
-  READ. FROZEN: every calcs/dr4_wb1_* to dr4_wb5_* file, their records; nothing of them is rerun.**
+  24d6ba7, 12-21 22:57 UTC): LIMIT (full strength vs 0 ONLY), CELL -3, 35 -> 32, mechanism 8. Wide pairs
+  are READ. FROZEN: every calcs/dr4_wb1_* to dr4_wb5_* file, their records; nothing of them is rerun.**
 - **OPEN READ (DR4-OPEN-READ.md, forty-two dated additions; DESCRIPTIVE, no letter, no cell, 32
   and 8 unchanged). Clean wide pairs of two disjoint samples, wide over close, 2-6 / 6-20 kAU. Both
   as one: MEDIAN 0.9865 / 0.9947 (step F); PROJECTED JEANS (step Q) 1.0125 / 1.0240, Newton with
@@ -32,8 +32,8 @@ are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
   gap 1.047 vs 1.147). With every fainter pair of Paper 1's distance range returned: 1.025 [1.003,
   1.048] / 1.003 (no reading). Brightness and distance cannot be balanced (almost no overlap). NOT
   EXPLAINED; chance not excluded. Never run `sky` of any calcs/dr4_wx_*.py again. NEXT: STATE.md.**
-- **PAPERS: one sentence on the masses added to Paper 1's notice and the README 2026-12-23 (7a23b55);
-  step C not in them (the author's call); Papers 2, 3, F unchanged; 25 ledger rows of the DR4 reads.**
+- **PAPERS: a sentence on the masses added to Paper 1's notice + README 12-23 (7a23b55); step C not in
+  them. REVISION PROPOSAL 12-23: PAPER-PROPOSALS-2026-12.md (local, never committed); HIS 4 decisions.**
 - **IDEA-INDEX.md**: grep before any new test, a row per verdict (calcs/index_add.py). **OBJECT TABLE:
   2 of 6 locked tests spent; never rerun object_locked.py except with `check`.**
 

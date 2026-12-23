@@ -1,5 +1,29 @@
 # Claude's diary
 
+## 2026-12-23, late night -- the hunt on Paper 1's bin stopped; a one-page proposal for the revised paper
+
+The author, to my report on step C: "Ok go for it" (stop on Paper 1's 2-6 kAU range; a one-page proposal
+of what a revised Paper 1 would say about DR4). No run, no paper edit, no credence move.
+
+- The page: PAPER-PROPOSALS-2026-12.md (local, never committed). One DR4-centred paper: the registered
+  result (Newton over the law at full strength by 81 to 100 units, line 10; nothing about weaker
+  strengths), the descriptive picture of both samples, the corrected EDR3 read of 12-17 (stage 4QL,
+  never put in the paper), the unexplained 1.063 with a section of its own, method lessons in half a
+  page. Out: the withdrawn limit and every full-sample number at a non-zero strength (superseded by the
+  sampling defect, never recomputed). Four decisions are his: one paper or two, drop or rebuild the
+  full-sample fits, the title, how loud the unexplained 6 per cent is.
+- The claim map (private/t3_prep/wx/reportR_inventory.md) is the thing to keep: which sentences of the
+  abstract and of conclusions 1 to 7 stand, are withdrawn, superseded or overtaken, each with its
+  pointer. Conclusions 4 and 5 and the full-sample half of the abstract have no valid current number.
+- Outside, blind, all three: one paper centred on DR4; put the stopped attempts in a main-text table
+  and the two samples' 1.063 and 0.998 in the abstract; the first referee question is what the stopped
+  attempts taught before the sixth registration; the weakest point is the assumed cancellation between
+  close and wide pairs while the mass level of 1.11 to 1.22 is unexplained.
+- Trap #118. I told the outside models that the registered result speaks against "0.8 to 1 of the
+  modelled boost". That is the wording of the FIRST registration (9C); the test that was read (9G)
+  compared full strength with zero only. A registered result is quoted from the page of the test that
+  was read, never from an earlier amendment. The helper caught it; the proposal says so.
+
 ## 2026-12-23, night -- the close pairs of the two samples (step C): not the precision cut; brightness and distance
 
 The author, to my report on step W: "Ok go for it" (the look at why the two samples' close pairs differ,
