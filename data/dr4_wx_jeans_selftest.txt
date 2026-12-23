@@ -1,0 +1,69 @@
+dr4_wx_jeans.py mode selftest; started 2026-12-23T12:54:26Z (UTC, from the clock)
+program calcs/dr4_wx_jeans.py SHA-256 11884e00f32fe9df4b2e832d1d4ee3a7723a595912792c18f02238a5d3b751e0
+imported calcs/dr4_wx_form.py SHA-256 efb529fe38a527d81733b3c7016fd1fb12797dde0a66b8ba921ec9c9151b07fa
+imported calcs/dr4_wx_uneq.py SHA-256 3999b6b119758422a197ef03a00853e6197a517a6bed0840e977f5ee7dd33b39
+imported calcs/dr4_wx_rad.py SHA-256 7e5fed1ed96a7f953f797200a8d1045eb33abeb6111eaffa7f34a2cd7341b9e2
+imported calcs/dr4_wx_idx.py SHA-256 0daf60dac902300c4fdeb67ac69daeb3cf32c93f737baf0eed24258c65f31b2c
+imported calcs/dr4_wx_read.py SHA-256 aa5a2525c6da6aa8ee4e44074e2e53edc169c2a0d65d8e7e73b69ede2380ace2 (asserted)
+imported calcs/dr4_wx_common.py SHA-256 9d2aae6c52f46f9a0823794efbfcd80cfcf01730c7e354f708412fa0b75d758a (asserted)
+imported calcs/dr4_wx_e3.py SHA-256 c053408a8f365602465915e6852b7c0d4cb83442d69d2b6cdb8a9591912b1a54
+imported calcs/dr4_wx_match.py SHA-256 951dd7e20fc1953cce10552752e00b2c3d23148779b151112a0dace29eb5536c
+imported calcs/dr4_wx_p1pairs.py SHA-256 1fc72798883325c6d9c749300804e5aafa9834f63d01e999712e79c376f551d9
+imported calcs/dr4_wx_noise.py SHA-256 8ac6112d5c7352875097142050ab2a19447ca695861e97c085b6f7a392acb83a
+(o) coefficients: alpha 1.6: lambda 4.010100, mu 1.542346; alpha 1.0: 3.395305, 1.697653
+  [PASS] the values of data/dr4_wx_jeans_check.txt at alpha = 1.6 (4.0101, 1.54235)
+  [PASS] alpha = 1: 32/(3 pi) and 16/(3 pi)
+(i) the identity on the orbit banks, no noise, no geometric term, no cut
+  [PASS] largest speed in the bank 1.4091, not above 1.4142
+  [PASS] bank of the reference, a = 0.0, w = 0.00: C 0.9999 (s.e. 0.0008), -0.1 s.e.; the same weights on a^-1.0 and a^-2.0: 1.0591, 0.9580
+  [PASS] bank of the reference, a = 0.5, w = 0.00: C 0.9998 (s.e. 0.0010), -0.2 s.e.; the same weights on a^-1.0 and a^-2.0: 1.0761, 0.9491
+  [PASS] bank of the reference, a = 1.0, w = 0.00: C 0.9997 (s.e. 0.0011), -0.2 s.e.; the same weights on a^-1.0 and a^-2.0: 1.0888, 0.9430
+  [PASS] bank of the reference, a = 1.6, w = 0.00: C 0.9996 (s.e. 0.0013), -0.3 s.e.; the same weights on a^-1.0 and a^-2.0: 1.1004, 0.9376
+  [PASS] bank of the reference, a = 2.5, w = 0.00: C 0.9995 (s.e. 0.0015), -0.3 s.e.; the same weights on a^-1.0 and a^-2.0: 1.1130, 0.9321
+  [PASS] bank of the reference, a = 1.0, w = 0.10: C 0.9994 (s.e. 0.0014), -0.4 s.e.; the same weights on a^-1.0 and a^-2.0: 1.0965, 0.9390
+  [PASS] bank of the reference, a = 0.9, w = 0.16: C 0.9993 (s.e. 0.0016), -0.5 s.e.; the same weights on a^-1.0 and a^-2.0: 1.0992, 0.9376
+factor file data/dr4_wx_factors_kke.txt sha256 1a082660e2242b6ef033c0e8308a4d21ba3bccfde0a8778ef678eeb127a2f87f: k [1.054, 1.208, 1.112, 1.078, 1.062], kE [1.499, 1.449, 1.416, 1.449, 1.424] (by angular slice)
+sample wb5: calcs/dr4_wx_common.load_pairs() (properties only; measured velocities removed); main sample 15555 pairs; bins 7741/4904/2384/526; pairs without a surviving reference draw 0
+sample p1: calcs/dr4_wx_p1pairs.load_pairs_p1() (properties only; measured velocities removed); main sample 6154 pairs; bins 3550/1672/779/153; pairs without a surviving reference draw 0
+pairs in both samples: 0
+    the same on pairs drawn as the simulated skies are, 60 draws per pair, no noise; then noise of the pair added and subtracted (iv)
+  [PASS] wb5, a = 0.5, w = 0.00: C 1.0032 (s.e. 0.0009, of the bank itself about 0.0015); change by noise -0.00009 (s.e. 0.00012)
+  [PASS] p1, a = 0.5, w = 0.00: C 0.9989 (s.e. 0.0015, of the bank itself about 0.0015); change by noise +0.00001 (s.e. 0.00005)
+  [PASS] wb5, a = 1.0, w = 0.00: C 1.0011 (s.e. 0.0010, of the bank itself about 0.0015); change by noise -0.00008 (s.e. 0.00012)
+  [PASS] p1, a = 1.0, w = 0.00: C 0.9997 (s.e. 0.0016, of the bank itself about 0.0015); change by noise -0.00003 (s.e. 0.00006)
+  [PASS] wb5, a = 2.5, w = 0.00: C 1.0038 (s.e. 0.0011, of the bank itself about 0.0015); change by noise +0.00015 (s.e. 0.00012)
+  [PASS] p1, a = 2.5, w = 0.00: C 1.0006 (s.e. 0.0017, of the bank itself about 0.0015); change by noise +0.00005 (s.e. 0.00006)
+  [PASS] wb5, a = 1.0, w = 0.10: C 1.0001 (s.e. 0.0010, of the bank itself about 0.0015); change by noise +0.00032 (s.e. 0.00012)
+  [PASS] p1, a = 1.0, w = 0.10: C 1.0002 (s.e. 0.0016, of the bank itself about 0.0015); change by noise -0.00003 (s.e. 0.00006)
+(ii) components
+  [PASS] wb5: u_par^2 + u_perp^2 == u^2 bit for bit, 15555 pairs
+  [PASS] wb5: the folded angle comes back within 5.0e-11 degrees
+  [PASS] p1: u_par^2 + u_perp^2 == u^2 bit for bit, 6154 pairs
+  [PASS] p1: the folded angle comes back within 1.6e-11 degrees
+  [PASS] the draws of both references made again: ln v~ and the flag of the cut equal bit for bit
+(iii) noise variances
+  [PASS] wb5: n_par + n_perp == trace of the pair's covariance in scaled units, largest relative difference 1.6e-15
+  [PASS] wb5: sums of the reference == weights of dr4_wx_read.Ref
+  [PASS] p1: n_par + n_perp == trace of the pair's covariance in scaled units, largest relative difference 1.6e-15
+  [PASS] p1: sums of the reference == weights of dr4_wx_read.Ref
+(v) the numbers of steps R and F
+  [PASS] the simulated sky == dr4_wx_form.mock bit for bit
+  [PASS] fits and numbers of the three objects on that sky == dr4_wx_form through its own path, bit for bit
+  [PASS] a sky with companions and the wider radial velocities == dr4_wx_rad.mock bit for bit
+(vi) Gamma
+  [PASS] wb5, 2-6 kAU: 0.996880 against a direct sum over pairs and draws, difference -2.9e-15
+  [PASS] wb5, 20-50 kAU: 1.018958 against a direct sum over pairs and draws, difference -1.1e-15
+  [PASS] p1, 2-6 kAU: 1.002579 against a direct sum over pairs and draws, difference -8.9e-16
+  [PASS] p1, 20-50 kAU: 0.973651 against a direct sum over pairs and draws, difference -1.4e-15
+  [PASS] both, 2-6 kAU: 0.996467 against a direct sum over pairs and draws, difference -1.7e-15
+  [PASS] both, 20-50 kAU: 1.005747 against a direct sum over pairs and draws, difference -1.1e-15
+  [PASS] the resampling code at unit multiplicities returns the point values, largest difference 1.6e-10
+  [PASS] p1, 2-6 kAU, resample 7: 1.011613 against a direct sum
+  [PASS] speeds of the wide pairs times 1.05, no noise subtracted, no trim: the root of the ratio rises by 1.05
+(vii) readings and guard
+  [PASS] reading of Gamma
+  [PASS] reading of the difference
+  [PASS] multiple of the matched share
+  [PASS] marker and stopped record block, --after-stop frees, a finished record blocks always
+SELFTEST: 43 of 43 PASS
+finished 2026-12-23T12:55:20Z; total run time 54.2 s

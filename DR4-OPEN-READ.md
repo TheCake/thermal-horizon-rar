@@ -2532,3 +2532,107 @@ twenty-seventh. Descriptive; no test; no probability moves.
        more finely; the speeds' term of the paper's close bin once the edge is free (12.46
        against 10.36); its larger share at 2 to 6 kAU; the excess of the speeds over the
        reference; the WB5 pairs' number at 2 to 6 kAU, 2.01 scatters below its Newtonian mean.
+
+## Dated addition, 2026-12-23, 13:11 UTC: step Q, the program and its gates; one reading restated
+
+Before the sky run. Program calcs/dr4_wx_jeans.py, SHA-256
+11884e00f32fe9df4b2e832d1d4ee3a7723a595912792c18f02238a5d3b751e0; records
+data/dr4_wx_jeans_selftest.txt (43 of 43 lines pass), data/dr4_wx_jeans_gates.txt (800 simulated
+skies per truth) and data/dr4_wx_jeans_skytest.txt (the whole run rehearsed on a simulated
+sky). Nothing of step Q has been run on the sky.
+
+1. The identity inside the program. On the reference's own orbits, without noise, C with the
+   weights of the plan is 0.9993 to 0.9999 for seven eccentricity laws (standard errors
+   0.0008 to 0.0016). The reference follows a^-1.6 exactly and has no inner or outer end near
+   any bin; with the same weights on orbits of a^-1 and a^-2, C is 1.06 to 1.11 and 0.93 to
+   0.96.
+
+2. Gates, mean over 800 skies, both samples as one, at 2 to 6, 6 to 20 and 20 to 50 kAU. A bin
+   is read only if the WB5 pairs, the paper's pairs and both as one all pass, as in step F;
+   the plan did not say this. It was decided while the program was built, after a trial of
+   20 skies had shown failures and before the run of 800 (a disclosure of this note; the
+   trial left no record).
+   (a) The form does not matter. Over the six truths, read against one reference of index
+       1.0, the largest minus the smallest mean of Gamma is 0.0010, 0.0010, 0.0021, and
+       every mean lies within 0.01 of 1 (0.9935 to 1.0021 over samples and bins). For the
+       number of step R on the same skies against the same reference the spread is 0.058,
+       0.023, 0.066. PASS in every bin.
+   (b) Wide pairs' speeds times 1.05: 1.0513, 1.0491, 1.0411. Times 0.95: 0.9512, 0.9508,
+       0.9562. PASS at 2 to 6 and 6 to 20 kAU. At 20 to 50 kAU the paper's pairs FAIL (1.0363
+       for 1.05). The depth term, which does not scale with the speeds, makes 12 per cent of
+       C there for the WB5 pairs and 17 for the paper's; against the same skies without the
+       factor the paper's pairs return 1.0413, and the rest is their mean without it, 0.9952.
+       That bin is not read.
+   (c) Shift of Gamma (in brackets that of the median number), without a pass mark, at 2 to
+       6 and 6 to 20 kAU:
+           unseen companions, matched share    +0.0239 (+0.0119)    +0.0207 (+0.0093)
+           twice the matched share             +0.0475 (+0.0251)    +0.0420 (+0.0203)
+           four times                          +0.0927 (+0.0558)    +0.0855 (+0.0465)
+           true noise 1.25 times the assumed   +0.0006 (+0.0005)    +0.0026 (+0.0020)
+           true noise 0.8 times                -0.0004 (-0.0004)    -0.0017 (-0.0014)
+           radial velocities at 70 km/s        +0.0001 (+0.0000)    +0.0010 (+0.0004)
+           separations a^-1                    -0.0008 (-0.0008)    +0.0022 (+0.0044)
+           separations a^-2                    -0.0008 (-0.0011)    -0.0009 (-0.0030)
+       These rows use the skies and indices of step K (one power law per bin), not the
+       two-part form. Unseen companions move this statistic 1.7 to 2.2 times as much as the
+       median; at the matched share the trim halves what they do at 6 to 20 kAU (+0.0207
+       with it, +0.0424 without).
+   (d) Scatter of Gamma per sky 0.0080 and 0.0099 at 2 to 6 and 6 to 20 kAU, where the number
+       of step F has 0.0141 and 0.0168; the range of the resamples holds 1 in 0.88 and 0.90
+       of 100 skies. Gamma minus the number of step F: mean -0.0006 and +0.0015, scatter
+       0.0099 and 0.0113.
+   (e) Q2, which uses no simulated orbit, on the two-part skies: 1.0002, 1.0090, 1.0782 for
+       both as one. PASS at 2 to 6 kAU. FAILED at 6 to 20 kAU for the paper's pairs (1.0129)
+       and at 20 to 50 kAU for all: Q2 does not remove the depth term, which is 0.024 of C
+       for the paper's pairs at 6 to 20 kAU. There Q2 is printed without a reading.
+   Counted on the Newtonian two-part skies: "an excess" is read in 0.029 and 0.030 of skies,
+   "a deficit" in 0.026 and 0.020, "the two statistics differ" in 0.045. With the speeds
+   times 1.05 or 0.95 the excess or the deficit is read in every sky at 2 to 6 and 6 to 20
+   kAU.
+
+3. One reading restated before the look. With unseen companions at the matched share and
+   nothing else, "an excess" is read in 0.825 of skies at 2 to 6 kAU and in 0.524 at 6 to 20
+   kAU (on the skies of step K, against their own mean and scatter). An excess is thus what
+   most Newtonian skies with that share give at 2 to 6 kAU and half of them at 6 to 20 kAU,
+   and the plan had no sentence for its absence. Restated, for both samples as one in each
+   wide bin that is read, with m0 the mean of Gamma on Newtonian skies without unseen
+   companions (1.0012, 1.0000), m1 = m0 plus the shift of the matched share (1.0251, 1.0207)
+   and s the scatter of (d) (0.0080, 0.0099):
+   - Gamma within 2 s of m0: "it does not differ from the Newtonian value without unseen
+     companions". If it is also within 2 s of m1: "nor from what the matched share of
+     companions gives"; if it lies more than 2 s below m1: "it lies below what the matched
+     share of companions would give".
+   - Gamma more than 2 s above m0: "an excess over the Newtonian value without companions",
+     with the multiple of the matched share that would produce it (linear interpolation of
+     Gamma minus m0 in the rows of (c); beyond the last row, "more than 4"); within 2 s of
+     m1 it is "of the size the matched share gives"; more than 2 s above m1 it is "beyond
+     what the matched share gives". In no case is it read as stronger gravity.
+   - Gamma more than 2 s below m0: "a deficit", which companions at the matched shares do
+     not produce in these bins (in none of the simulated skies).
+   The sentences the program prints follow the plan's wording and are replaced by these.
+   The shifts were measured on skies of step K's indices, whose mean without companions is
+   1.0017 and 0.9998; with those the sums would be 1.0256 and 1.0205, a difference far below
+   s. The scatter is that of skies without companions; on the rehearsal sky, a tenth of
+   whose pairs have a companion and which also carries offsets of mass and distance, the
+   ranges are wider (0.0090 against 0.0080; 0.0115 against 0.0099), so a distance in units
+   of s may be a little too large. "The two statistics differ" has little power against
+   companions: it fires in 0.315 and 0.191 of skies at the matched share.
+
+4. Choices and departures. The plan reads the sky against the fitted two-part form and takes
+   the mean of Gamma from skies read against index 1.0; the program reads the simulated skies
+   as it reads the sky, with the form fitted on each, and uses that mean (1.0012, 1.0000
+   against 1.0006, 0.9996). The ranges hold the form fixed in the resamples. In a bin that is
+   not read, Q2 and Q3 are not printed. The identity lines on the sky compare the numbers and
+   fitted forms of the twenty-fourth addition, not its ranges. The multiple of the matched
+   share rests on one law for the companions' added velocity (step K) and on matched shares
+   that differ between the samples (0.04, 0.07, 0.08, 0.06 for the WB5 pairs and 0.01, 0.10,
+   0.03, 0.00 for the paper's, from the close bin outward; the paper's are those of step X's
+   record, formed on EDR3 motions). An error of the photometric
+   masses that differs between the bins is in no gate. Noise along the line, median, in
+   circular speeds: 0.015, 0.023, 0.040, 0.062 (WB5) and 0.004, 0.007, 0.012, 0.021 (the
+   paper's), across the line the same within 0.001; the noise term in C is at most 0.034.
+   For both samples as one, the values of C per bin that the program prints count every pair
+   once, while Gamma and the root of Q2 use the close pairs matched in mass and distance to
+   each wide bin (step M); the printed columns therefore do not reproduce them.
+
+The sky run is made once, with the identity lines first.
