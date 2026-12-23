@@ -2636,3 +2636,186 @@ sky). Nothing of step Q has been run on the sky.
    each wide bin (step M); the printed columns therefore do not reproduce them.
 
 The sky run is made once, with the identity lines first.
+
+## Dated addition, 2026-12-23, 13:17 UTC: outcome of step Q (a statistic that needs no eccentricity law)
+
+One run, 2026-12-23 13:11:33 to 13:12:17 UTC, record data/dr4_wx_jeans_sky.txt (program of the
+twenty-ninth addition, unchanged). The six identity lines passed before any new number: for the
+WB5 pairs, the paper's pairs and both samples as one, the number of step F at 2 to 6 and 6 to 20
+kAU and the fitted form in the four bins equal those of its record (twenty-fourth addition) to
+the last printed digit. Ranges are 5th to 95th over 2,000 resamples with the form held. The bin
+at 20 to 50 kAU failed its gate and is not read. The readings are those of the twenty-sixth
+addition, that of Gamma as restated in the twenty-ninth. Descriptive; no test; no probability
+moves.
+
+1. Q1, Gamma, the scale of the speeds of a wide bin relative to the close bin (trim at u = 2),
+   beside its mean (scatter) on Newtonian two-part skies without unseen companions and the
+   number of step F:
+                               Gamma                       Newtonian skies    step F
+     2 to 6 kAU
+       both samples as one     1.0125 [0.9970, 1.0275]     1.0012 (0.0080)    0.9865
+       WB5 pairs               0.9918 [0.9744, 1.0089]     1.0010 (0.0089)    0.9677
+       the paper's pairs       1.0551 [1.0275, 1.0846]     1.0023 (0.0142)    1.0355
+     6 to 20 kAU
+       both samples as one     1.0240 [1.0040, 1.0434]     1.0000 (0.0099)    0.9947
+       WB5 pairs               1.0194 [0.9969, 1.0418]     1.0002 (0.0110)    0.9994
+       the paper's pairs       1.0103 [0.9747, 1.0470]     0.9995 (0.0192)    0.9869
+   Readings, fixed for both samples as one only, with m0 = 1.0012, 1.0000, m1 = 1.0251, 1.0207
+   and s = 0.0080, 0.0099:
+     2 to 6 kAU    (1.0125 - 1.0012) / 0.0080 = +1.41;  (1.0125 - 1.0251) / 0.0080 = -1.58
+                   "it does not differ from the Newtonian value without unseen companions",
+                   "nor from what the matched share of companions gives".
+     6 to 20 kAU   (1.0240 - 1.0000) / 0.0099 = +2.42;  (1.0240 - 1.0207) / 0.0099 = +0.33
+                   "an excess over the Newtonian value without companions", "of the size the
+                   matched share gives"; 1.2 times the matched share would produce it. It is not
+                   read as stronger gravity.
+   The program prints the plan's sentences ("it does not differ from 1"; "an excess"); those
+   above replace them. An excess is read at 6 to 20 kAU in 0.030 of Newtonian skies without
+   companions and in 0.524 of those with the matched share (the skies of step K, against their
+   own mean and scatter; twenty-ninth addition). That addition warned that a distance in units
+   of s may be a little too large. The sky's own ranges, divided by 3.29 (the width of a 5th
+   to 95th range of a normal distribution in standard deviations), give (1.0275 - 0.9970) /
+   3.29 = 0.0093 and (1.0434 - 1.0040) / 3.29 = 0.0120 in place of 0.0080 and 0.0099; with
+   the second the excess at 6 to 20 kAU stands at 0.0240 / 0.0120 = 2.00, on the line.
+   The numbers of step F in the table rest on a form that is not validated in the close bin
+   nor, for the first, at 2 to 6 kAU (twenty-fourth addition).
+   The single samples, without a reading: at 2 to 6 kAU they lie on either side of the pooled
+   value and their ranges do not overlap; at 6 to 20 kAU the paper's range contains that of the
+   WB5 pairs. At 2 to 6 kAU the two samples have nearly the same C (1.1676 and 1.1811); in the close
+   bin, on which every Gamma rests, they do not (1.1893 [1.1661, 1.2132] for the WB5 pairs,
+   1.0652 [1.0363, 1.0948] for the paper's).
+
+2. The two statistics, Gamma minus the number of step F, both samples as one:
+                    sky                            skies, mean (scatter)     distance
+     2 to 6 kAU     1.0125 - 0.9865 = +0.0260      -0.0006 (0.0099)          +2.70 scatters
+     6 to 20 kAU    1.0240 - 0.9947 = +0.0293      +0.0015 (0.0113)          +2.47 scatters
+   Reading in both bins: "they differ", and neither is preferred. On Newtonian skies this is read
+   in 0.045 of cases per bin; the two bins share the close bin and are not independent.
+   What can make them differ, with the sizes of the gates record:
+   - Unseen companions raise Gamma 1.7 to 2.2 times as much as the median number: at the matched
+     share +0.0239 against +0.0119 and +0.0207 against +0.0093, a difference of +0.0120 and
+     +0.0114. The sky's differences less the skies' means are +0.0266 and +0.0278. Twice the share
+     gives +0.0224 and +0.0217, four times +0.0369 and +0.0390, so that about 2.6 and 2.7 times
+     the share would be needed (linear interpolation). By the same rows such shares would raise
+     Gamma itself by about +0.061 and +0.057, where the sky has +0.0113 and +0.0240 over m0.
+     That is for the central values. With the matched share alone the remainder is (0.0266 -
+     0.0120) / 0.0099 = 1.5 and (0.0278 - 0.0114) / 0.0113 = 1.5 scatters, inside the line of
+     two, and on skies with the matched share "they differ" is read in 0.315 and 0.191 of
+     cases: companions at the matched share are not excluded as the reason.
+   - A true noise 1.25 times the assumed gives +0.0001 and +0.0006, radial velocities at 70 km/s
+     +0.0001 and +0.0006, separations a^-2 +0.0003 and +0.0021, a^-1 +0.0000 and -0.0022: each far
+     below what is seen.
+   - A wrong eccentricity law moves the median number and not Gamma (gate (a)). What would be
+     needed is a median number about 0.027 too low. On simulated skies read as the sky is
+     read, with the form fitted on each, the number of step F averages 1.0019 and 0.9985 (the
+     two-part truth) and 1.0026 and 0.9989 (the truth that differs from bin to bin); read
+     against one fixed reference of index 1.0 the six truths give 1.0000 to 1.0580 and 0.9964
+     to 1.0192. None of the simulated cases gives a median number low by that amount. No
+     simulated sky has a form that the two-part law does not describe, as it does not describe
+     the paper's pairs (twenty-eighth addition), so this is not tested.
+   No cause is concluded.
+
+3. The trim. Gamma of both samples as one, with the mean (scatter) on the Newtonian skies:
+                  2 to 6 kAU                                  6 to 20 kAU
+     trim 1.5     0.9926 [0.9787, 1.0065]  1.0012 (0.0080)    1.0004 [0.9826, 1.0180]  0.9998 (0.0098)
+     trim 2.0     1.0125 [0.9970, 1.0275]  1.0012 (0.0080)    1.0240 [1.0040, 1.0434]  1.0000 (0.0099)
+     trim 2.5     1.0139 [0.9981, 1.0297]  1.0012 (0.0080)    1.0316 [1.0107, 1.0527]  1.0002 (0.0100)
+     no trim      1.0139 [0.9982, 1.0299]  1.0012 (0.0080)    1.0512 [1.0177, 1.0914]  1.0010 (0.0110)
+   Pairs above u = 2: 8 of 11,291 in the close bin, 8 of 6,576 at 2 to 6 kAU, 9 of 3,163 at 6 to
+   20 kAU. The number between 1.5 and 2 is not printed.
+   At 6 to 20 kAU the excess depends on the trim. With pairs up to u = 1.5 only, Gamma is 1.0004,
+   its value on the Newtonian skies within 0.001. Pairs at u between 1.5 and 2, there and in the
+   close bin, change it by +0.0236, which is nearly all of the +0.0240 read in item 1; those above
+   2 add +0.0272 more. At 2 to 6 kAU the step from 1.5 to 2 is +0.0199, and what lies above 2 adds
+   +0.0014. At 6 to 20 kAU the excess thus depends on the pairs between 1.5 and 2 circular
+   speeds, there and in the close bin. Without noise a bound
+   pair cannot exceed 1.414, and at 6 to 20 kAU the reference, which has the noise and the
+   geometric terms, holds 0.018 per cent (WB5) and 0.069 per cent (the paper's) of its orbits
+   above 1.5.
+   No reading was fixed for the variants. The gates record gives for them, without a pass mark:
+   the means and scatters above; for a factor of 1.05 or 0.95 on the speeds, over the same skies
+   without it, 1.0499 and 1.0492 or 0.9500 and 0.9508 at a trim of 1.5, and the same within 0.0003
+   at 2.5 and without trim. It gives no test of the independence of the form (gate (a)) for any
+   trim but 2.0. For companions it gives the shift without trim (+0.0338 and +0.0424 at the
+   matched share), not at 1.5 or 2.5: how much of their effect a trim at 1.5 leaves is not known.
+   The plan's check found that a trim at 1.5 changes C by several per cent at a noise of 0.25
+   circular speeds per component (up to 6.5 for one law); the median noise in the bins read is
+   0.004 to 0.040.
+
+4. Q2, the sky alone, no simulated orbit; C with alpha = 1.6 in the weights. Under Newton it is
+   the mean ratio of dynamical to photometric mass, plus what companions and geometry add:
+                             0.2 to 2 kAU             2 to 6 kAU               6 to 20 kAU
+     both samples as one     1.1503 [1.1328, 1.1696]  1.1710 [1.1431, 1.1999]  1.2209 [1.1797, 1.2610]
+     WB5 pairs               1.1893 [1.1661, 1.2132]  1.1676 [1.1348, 1.2007]  1.2549 [1.2062, 1.3036]
+     the paper's pairs       1.0652 [1.0363, 1.0948]  1.1811 [1.1288, 1.2354]  1.1172 [1.0445, 1.1891]
+     Newtonian skies, both   1.0007 (0.0094)          1.0010 (0.0123)          1.0188 (0.0176)
+   Root of the ratio, wide over close (for both samples as one the close pairs are matched as
+   for Gamma, so that the pooled values cannot be rebuilt from the C above):
+     both samples as one     1.0114 [0.9960, 1.0267] at 2 to 6, 1.0334 [1.0134, 1.0530] at 6 to 20 kAU
+     WB5 pairs               0.9908 [0.9735, 1.0078]            1.0272 [1.0049, 1.0496]
+     the paper's pairs       1.0530 [1.0252, 1.0822]            1.0241 [0.9889, 1.0608]
+     Newtonian skies, both   1.0002 (0.0080)                    1.0090 (0.0100)
+   Gate (e) failed at 6 to 20 kAU (the paper's pairs), so the values there have no reading; the
+   plan fixed no sentence for those at 2 to 6 kAU.
+   The slope alpha in the weights, both samples as one:
+                        C, the three bins             root of the ratio
+     alpha 1.0          1.0479, 1.0681, 1.1184        1.0119, 1.0362
+     alpha 1.6          1.1503, 1.1710, 1.2209        1.0114, 1.0334
+     alpha 2.0          1.2244, 1.2459, 1.2961        1.0112, 1.0321
+   From alpha 1.0 to 2.0 C rises by 16 to 17 per cent, and the root of the ratio falls by 0.0007
+   and 0.0041 (alpha 1.3 is in the record).
+   The level, without a reading: the sky's C is 1.15 to 1.22 where simulated Newtonian skies
+   without companions give 1.00 to 1.02. Part of the distance from 1 hangs on alpha (1.05 to 1.12
+   at alpha 1.0). Photometric masses with a scatter of a tenth raise C by about 1 per cent
+   (twenty-sixth addition). The companions of the simulated skies carry no mass, so what their
+   mass would add is not known from this record. It does not say whether the level comes from
+   masses, companions, the slope or something else.
+
+5. Q3, the two terms apart, a description: mean of the squared component less its noise, sky minus
+   reference, every pair once, trim 2; and what each adds to C:
+                          along the line              across the line             in C
+     0.2 to 2 kAU
+       both               +0.0276 [+0.0232, +0.0321]  +0.0251 [+0.0207, +0.0296]  +0.1105, +0.0387
+       WB5                +0.0349 [+0.0294, +0.0408]  +0.0306 [+0.0250, +0.0364]  +0.1400, +0.0472
+       the paper's        +0.0136 [+0.0069, +0.0207]  +0.0076 [+0.0008, +0.0146]  +0.0547, +0.0118
+     2 to 6 kAU
+       both               +0.0312 [+0.0248, +0.0380]  +0.0304 [+0.0242, +0.0371]  +0.1251, +0.0470
+       WB5                +0.0301 [+0.0226, +0.0379]  +0.0303 [+0.0230, +0.0378]  +0.1207, +0.0467
+       the paper's        +0.0361 [+0.0240, +0.0490]  +0.0269 [+0.0154, +0.0386]  +0.1448, +0.0415
+     6 to 20 kAU
+       both               +0.0350 [+0.0254, +0.0447]  +0.0396 [+0.0302, +0.0495]  +0.1403, +0.0611
+       WB5                +0.0419 [+0.0306, +0.0529]  +0.0451 [+0.0342, +0.0562]  +0.1680, +0.0695
+       the paper's        +0.0130 [-0.0033, +0.0301]  +0.0252 [+0.0073, +0.0433]  +0.0522, +0.0389
+   For both samples as one the excess over the reference is in both components alike in each bin:
+   slightly more along the line in the close bin, equal within 0.001 at 2 to 6 kAU, slightly more
+   across it at 6 to 20 kAU, the ranges overlapping each time. All eighteen central values are
+   positive; one range, the paper's along the line at 6 to 20 kAU, holds zero. The part along the
+   line adds more to C because its weight is 2.6 times that of the other.
+
+6. What stands.
+   (a) For both samples as one Gamma is 1.0125 [0.9970, 1.0275] at 2 to 6 kAU and 1.0240 [1.0040,
+       1.0434] at 6 to 20 kAU. The first does not differ from the Newtonian value without unseen
+       companions, nor from what the matched share gives; the second is an excess over the value
+       without companions, of the size the matched share gives (1.2 times that share); with
+       the scatter of the sky's own range it stands at 2.00, on the line.
+       Orientation, not a reading: in gate (b) a factor of 1.05 on the speeds returns 1.0513 and
+       1.0491, a factor of 0.95 returns 0.9512 and 0.9508.
+   (b) Over six eccentricity truths, at a trim of 2, the mean of Gamma moves by at most 0.0010
+       in each of these bins (gate (a)); the identity still supposes eccentricities distributed
+       alike at every semi-major axis. On the same pairs the median number of step F, which
+       needs a fitted law, is 0.9865 and 0.9947.
+   (c) The two statistics differ, by 2.70 and 2.47 scatters, and neither is preferred.
+   (d) The excess at 6 to 20 kAU depends on the trim: 1.0004, 1.0240, 1.0316 and 1.0512 with trims
+       at 1.5, 2.0, 2.5 and without. It depends on the pairs faster than 1.5 circular speeds,
+       in that bin and in the close bin.
+   (e) C of the sky alone is 1.15 to 1.22 for both samples as one, above the 1.00 to 1.02 of
+       Newtonian skies without companions; it depends on the slope assumed and has no reading.
+   (f) Not excluded, and in no gate: an error of the photometric masses that differs between the
+       bins; pairs that are not bound or not in a steady state; a bend of the separation law.
+       The multiple of the matched share rests on one law for the companions' added velocity,
+       and the paper's matched shares come from EDR3 motions; no other was tried. The
+       independence of the form was gated at a trim of 2 only. Errors common to both releases
+       are not tested. Nothing is read at 20 to 50 kAU.
+   (g) Not explained: why the two statistics differ; what the pairs between 1.5 and 2 circular
+       speeds and above are; the level of C; why the two samples differ in the close bin (1.1893
+       against 1.0652), and with it in Gamma at 2 to 6 kAU (0.9918 against 1.0551).

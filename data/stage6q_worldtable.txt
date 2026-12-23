@@ -1,4 +1,4 @@
-STAGE 6Q: ledger audit + world table  (304 ledger rows)
+STAGE 6Q: ledger audit + world table  (305 ledger rows)
 ==============================================================================
 G1 (ids/status/fields): PASS
 G2 (script/output on disk): PASS

@@ -1,0 +1,106 @@
+dr4_wx_jeans.py mode sky; started 2026-12-23T13:11:33Z (UTC, from the clock)
+program calcs/dr4_wx_jeans.py SHA-256 11884e00f32fe9df4b2e832d1d4ee3a7723a595912792c18f02238a5d3b751e0
+imported calcs/dr4_wx_form.py SHA-256 efb529fe38a527d81733b3c7016fd1fb12797dde0a66b8ba921ec9c9151b07fa
+imported calcs/dr4_wx_uneq.py SHA-256 3999b6b119758422a197ef03a00853e6197a517a6bed0840e977f5ee7dd33b39
+imported calcs/dr4_wx_rad.py SHA-256 7e5fed1ed96a7f953f797200a8d1045eb33abeb6111eaffa7f34a2cd7341b9e2
+imported calcs/dr4_wx_idx.py SHA-256 0daf60dac902300c4fdeb67ac69daeb3cf32c93f737baf0eed24258c65f31b2c
+imported calcs/dr4_wx_read.py SHA-256 aa5a2525c6da6aa8ee4e44074e2e53edc169c2a0d65d8e7e73b69ede2380ace2 (asserted)
+imported calcs/dr4_wx_common.py SHA-256 9d2aae6c52f46f9a0823794efbfcd80cfcf01730c7e354f708412fa0b75d758a (asserted)
+imported calcs/dr4_wx_e3.py SHA-256 c053408a8f365602465915e6852b7c0d4cb83442d69d2b6cdb8a9591912b1a54
+imported calcs/dr4_wx_match.py SHA-256 951dd7e20fc1953cce10552752e00b2c3d23148779b151112a0dace29eb5536c
+imported calcs/dr4_wx_p1pairs.py SHA-256 1fc72798883325c6d9c749300804e5aafa9834f63d01e999712e79c376f551d9
+imported calcs/dr4_wx_noise.py SHA-256 8ac6112d5c7352875097142050ab2a19447ca695861e97c085b6f7a392acb83a
+gates record data/dr4_wx_jeans_gates.txt (this version of the program): GATES SUMMARY: 2-6 kAU PASS (a PASS, b PASS; Q2: e PASS); 6-20 kAU PASS (a PASS, b PASS; Q2: e FAILED); 20-50 kAU FAILED (a PASS, b FAILED; Q2: e FAILED); a gate of a bin asks for both samples and the two as one
+factor file data/dr4_wx_factors_kke.txt sha256 1a082660e2242b6ef033c0e8308a4d21ba3bccfde0a8778ef678eeb127a2f87f: k [1.054, 1.208, 1.112, 1.078, 1.062], kE [1.499, 1.449, 1.416, 1.449, 1.424] (by angular slice)
+sample wb5: calcs/dr4_wx_common.load_pairs(); main sample 15555 pairs; bins 7741/4904/2384/526; pairs without a surviving reference draw 0
+sample p1: calcs/dr4_wx_p1pairs.load_pairs_p1(); main sample 6154 pairs; bins 3550/1672/779/153; pairs without a surviving reference draw 0
+pairs in both samples: 0
+paper's pairs: 14070; without a radial velocity: catalogue 3780, DR4 rule 89; with one in the catalogue but not under the DR4 rule 0; samples main 6154 (without: 1388, 41)
+
+IDENTITY [REAL SKY], gate (f): step F through its own functions, 2,000 resamples for the covariance; the run stops here if a line fails
+   wb5, number at 2-6 and 6-20 kAU: 0.9677, 0.9994; recorded 0.9677, 0.9994 (data/dr4_wx_form_sky.txt)  PASS
+   wb5, fitted form, a and w of the four bins: 1.0, 0.10, 1.0, 0.08, 1.1, 0.02, 0.7, 0.00; recorded 1.0, 0.10, 1.0, 0.08, 1.1, 0.02, 0.7, 0.00 (data/dr4_wx_form_sky.txt)  PASS
+    p1, number at 2-6 and 6-20 kAU: 1.0355, 0.9869; recorded 1.0355, 0.9869 (data/dr4_wx_form_sky.txt)  PASS
+    p1, fitted form, a and w of the four bins: 1.1, 0.06, 0.9, 0.16, 1.0, 0.06, 0.5, 0.00; recorded 1.1, 0.06, 0.9, 0.16, 1.0, 0.06, 0.5, 0.00 (data/dr4_wx_form_sky.txt)  PASS
+  both, number at 2-6 and 6-20 kAU: 0.9865, 0.9947; recorded 0.9865, 0.9947 (data/dr4_wx_form_sky.txt)  PASS
+  both, fitted form, a and w of the four bins: 1.1, 0.08, 1.0, 0.10, 1.1, 0.02, 0.6, 0.00; recorded 1.1, 0.08, 1.0, 0.10, 1.1, 0.02, 0.6, 0.00 (data/dr4_wx_form_sky.txt)  PASS
+
+Q1 [REAL SKY]: C = lambda mean(u_par^2 - n_par) + mu mean(u_perp^2 - n_perp), pairs with u <= 2, lambda 4.0101, mu 1.5423; reference of the form fitted in step F; 2000 resamples, sky and reference together, form held, [5th, 95th]
+  WB5 clean pairs; form 1.0, 0.10 | 1.0, 0.08 | 1.1, 0.02 | 0.7, 0.00
+    0.2-2 kAU: 7741 pairs, 8 above the trim; C sky 1.1893 [1.1661, 1.2132], reference 1.0021, ratio 1.1868 [1.1636, 1.2109]
+      2-6 kAU: 4904 pairs, 7 above the trim; C sky 1.1676 [1.1348, 1.2007], reference 1.0002, ratio 1.1673 [1.1346, 1.2007]
+     6-20 kAU: 2384 pairs, 8 above the trim; C sky 1.2549 [1.2062, 1.3036], reference 1.0174, ratio 1.2334 [1.1858, 1.2816]
+    20-50 kAU: not read: gate failed
+  the paper's clean pairs (DR4 radial velocities); form 1.1, 0.06 | 0.9, 0.16 | 1.0, 0.06 | 0.5, 0.00
+    0.2-2 kAU: 3550 pairs, 0 above the trim; C sky 1.0652 [1.0363, 1.0948], reference 0.9987, ratio 1.0666 [1.0371, 1.0963]
+      2-6 kAU: 1672 pairs, 1 above the trim; C sky 1.1811 [1.1288, 1.2354], reference 0.9947, ratio 1.1873 [1.1346, 1.2434]
+     6-20 kAU: 779 pairs, 1 above the trim; C sky 1.1172 [1.0445, 1.1891], reference 1.0261, ratio 1.0888 [1.0201, 1.1596]
+    20-50 kAU: not read: gate failed
+  both samples together; form 1.1, 0.08 | 1.0, 0.10 | 1.1, 0.02 | 0.6, 0.00
+    0.2-2 kAU: 11291 pairs, 8 above the trim; C sky 1.1503 [1.1328, 1.1696], reference 1.0010, ratio 1.1491 [1.1317, 1.1681]
+      2-6 kAU: 6576 pairs, 8 above the trim; C sky 1.1710 [1.1431, 1.1999], reference 0.9990, ratio 1.1722 [1.1444, 1.2013]
+     6-20 kAU: 3163 pairs, 9 above the trim; C sky 1.2209 [1.1797, 1.2610], reference 1.0195, ratio 1.1975 [1.1571, 1.2374]
+    20-50 kAU: not read: gate failed
+  GAMMA, the scale of the speeds of a wide bin relative to the close bin; columns 2-6 kAU | 6-20 kAU | 20-50 kAU
+    WB5 clean pairs, trim 2.0: 0.9918 [0.9744, 1.0089] | 1.0194 [0.9969, 1.0418] | not read: gate failed; Newtonian skies (scatter) 1.0010 (0.0089) | 1.0002 (0.0110) | 0.9993 (0.0237)
+      no trim: 0.9908 [0.9736, 1.0087] | 1.0508 [1.0078, 1.1002] | not read: gate failed; Newtonian skies (scatter) 1.0010 (0.0089) | 1.0015 (0.0124) | 0.9978 (0.0299)
+      trim 1.5: 0.9755 [0.9604, 0.9908] | 0.9950 [0.9741, 1.0142] | not read: gate failed; Newtonian skies (scatter) 1.0010 (0.0089) | 1.0000 (0.0110) | 0.9993 (0.0225)
+      trim 2.5: 0.9920 [0.9747, 1.0101] | 1.0268 [1.0025, 1.0514] | not read: gate failed; Newtonian skies (scatter) 1.0010 (0.0089) | 1.0004 (0.0111) | 0.9998 (0.0249)
+      number of step F: 0.9677 | 0.9994 | not read there
+    the paper's clean pairs (DR4 radial velocities), trim 2.0: 1.0551 [1.0275, 1.0846] | 1.0103 [0.9747, 1.0470] | not read: gate failed; Newtonian skies (scatter) 1.0023 (0.0142) | 0.9995 (0.0192) | 0.9952 (0.0406)
+      no trim: 1.0589 [1.0307, 1.0895] | 1.0147 [0.9775, 1.0528] | not read: gate failed; Newtonian skies (scatter) 1.0023 (0.0142) | 0.9996 (0.0195) | 0.9948 (0.0433)
+      trim 1.5: 1.0304 [1.0045, 1.0571] | 0.9986 [0.9650, 1.0332] | not read: gate failed; Newtonian skies (scatter) 1.0023 (0.0142) | 0.9994 (0.0189) | 0.9936 (0.0383)
+      trim 2.5: 1.0589 [1.0307, 1.0895] | 1.0158 [0.9787, 1.0537] | not read: gate failed; Newtonian skies (scatter) 1.0023 (0.0142) | 0.9998 (0.0191) | 0.9940 (0.0417)
+      number of step F: 1.0355 | 0.9869 | not read there
+    both as one, matched in mass and distance, trim 2.0: 1.0125 [0.9970, 1.0275] | 1.0240 [1.0040, 1.0434] | not read: gate failed; Newtonian skies (scatter) 1.0012 (0.0080) | 1.0000 (0.0099) | 0.9985 (0.0206)
+      no trim: 1.0139 [0.9982, 1.0299] | 1.0512 [1.0177, 1.0914] | not read: gate failed; Newtonian skies (scatter) 1.0012 (0.0080) | 1.0010 (0.0110) | 0.9973 (0.0258)
+      trim 1.5: 0.9926 [0.9787, 1.0065] | 1.0004 [0.9826, 1.0180] | not read: gate failed; Newtonian skies (scatter) 1.0012 (0.0080) | 0.9998 (0.0098) | 0.9980 (0.0195)
+      trim 2.5: 1.0139 [0.9981, 1.0297] | 1.0316 [1.0107, 1.0527] | not read: gate failed; Newtonian skies (scatter) 1.0012 (0.0080) | 1.0002 (0.0100) | 0.9986 (0.0218)
+      number of step F: 0.9865 | 0.9947 | not read there
+
+Q2 [REAL SKY]: C OF THE SKY ALONE (Newton: the mean ratio of dynamical to photometric mass, near 1) and the root of its ratio, wide over close; no simulated orbit
+  alpha 1.0 in the weights (lambda 3.3953, mu 1.6977)
+     wb5: C 1.0836 [1.0631, 1.1045] | 1.0665 [1.0377, 1.0960] | 1.1492 [1.1063, 1.1930] | not read: gate failed; root of the ratio 0.9921 [0.9754, 1.0087] | 1.0298 [1.0081, 1.0517] (gate (e) failed: no reading) | not read: gate failed
+      p1: C 0.9703 [0.9451, 0.9965] | 1.0725 [1.0265, 1.1197] | 1.0243 [0.9599, 1.0874] | not read: gate failed; root of the ratio 1.0514 [1.0238, 1.0798] | 1.0275 [0.9928, 1.0629] (gate (e) failed: no reading) | not read: gate failed
+    both: C 1.0479 [1.0323, 1.0649] | 1.0681 [1.0441, 1.0937] | 1.1184 [1.0817, 1.1536] | not read: gate failed; root of the ratio 1.0119 [0.9970, 1.0265] | 1.0362 [1.0166, 1.0550] (gate (e) failed: no reading) | not read: gate failed
+  alpha 1.3 in the weights (lambda 3.7033, mu 1.6101)
+     wb5: C 1.1346 [1.1129, 1.1573] | 1.1152 [1.0845, 1.1464] | 1.2000 [1.1543, 1.2462] | not read: gate failed; root of the ratio 0.9914 [0.9745, 1.0081] | 1.0284 [1.0064, 1.0505] (gate (e) failed: no reading) | not read: gate failed
+      p1: C 1.0161 [0.9891, 1.0441] | 1.1251 [1.0761, 1.1753] | 1.0689 [1.0007, 1.1352] | not read: gate failed; root of the ratio 1.0522 [1.0248, 1.0813] | 1.0256 [0.9909, 1.0614] (gate (e) failed: no reading) | not read: gate failed
+    both: C 1.0974 [1.0809, 1.1152] | 1.1177 [1.0920, 1.1450] | 1.1677 [1.1288, 1.2053] | not read: gate failed; root of the ratio 1.0116 [0.9965, 1.0266] | 1.0347 [1.0147, 1.0539] (gate (e) failed: no reading) | not read: gate failed
+  alpha 1.6 in the weights (lambda 4.0101, mu 1.5423)
+     wb5: C 1.1893 [1.1661, 1.2132] | 1.1676 [1.1348, 1.2007] | 1.2549 [1.2062, 1.3036] | not read: gate failed; root of the ratio 0.9908 [0.9735, 1.0078] | 1.0272 [1.0049, 1.0496] (gate (e) failed: no reading) | not read: gate failed
+      p1: C 1.0652 [1.0363, 1.0948] | 1.1811 [1.1288, 1.2354] | 1.1172 [1.0445, 1.1891] | not read: gate failed; root of the ratio 1.0530 [1.0252, 1.0822] | 1.0241 [0.9889, 1.0608] (gate (e) failed: no reading) | not read: gate failed
+    both: C 1.1503 [1.1328, 1.1696] | 1.1710 [1.1431, 1.1999] | 1.2209 [1.1797, 1.2610] | not read: gate failed; root of the ratio 1.0114 [0.9960, 1.0267] | 1.0334 [1.0134, 1.0530] (gate (e) failed: no reading) | not read: gate failed
+  alpha 2.0 in the weights (lambda 4.4179, mu 1.4726)
+     wb5: C 1.2660 [1.2405, 1.2922] | 1.2413 [1.2057, 1.2771] | 1.3324 [1.2802, 1.3845] | not read: gate failed; root of the ratio 0.9902 [0.9725, 1.0076] | 1.0259 [1.0030, 1.0487] (gate (e) failed: no reading) | not read: gate failed
+      p1: C 1.1340 [1.1022, 1.1663] | 1.2592 [1.2025, 1.3187] | 1.1854 [1.1072, 1.2635] | not read: gate failed; root of the ratio 1.0538 [1.0255, 1.0835] | 1.0224 [0.9860, 1.0598] (gate (e) failed: no reading) | not read: gate failed
+    both: C 1.2244 [1.2054, 1.2454] | 1.2459 [1.2161, 1.2767] | 1.2961 [1.2515, 1.3401] | not read: gate failed; root of the ratio 1.0112 [0.9955, 1.0266] | 1.0321 [1.0118, 1.0519] (gate (e) failed: no reading) | not read: gate failed
+  Newtonian two-part skies, alpha 1.6,  wb5: C 1.0007 (0.0110) | 1.0008 (0.0137) | 1.0162 (0.0200) | 1.1566 (0.0534); root of the ratio 1.0001 (0.0089) | 1.0077 (0.0111) | 1.0749 (0.0255)
+  Newtonian two-part skies, alpha 1.6,   p1: C 1.0008 (0.0162) | 1.0017 (0.0234) | 1.0269 (0.0364) | 1.1878 (0.0963); root of the ratio 1.0005 (0.0142) | 1.0129 (0.0195) | 1.0887 (0.0449)
+  Newtonian two-part skies, alpha 1.6, both: C 1.0007 (0.0094) | 1.0010 (0.0123) | 1.0188 (0.0176) | 1.1637 (0.0461); root of the ratio 1.0002 (0.0080) | 1.0090 (0.0100) | 1.0782 (0.0223)
+  size of the two geometric terms in C: data/dr4_wx_jeans_gates.txt, "the reference and the pairs"
+
+Q3 [REAL SKY], A DESCRIPTION: the two terms apart, every pair once, trim 2: sky, reference, sky minus reference
+   wb5 0.2-2 kAU: along 0.2214 [0.2159, 0.2272], 0.1865, +0.0349 [+0.0294, +0.0408]; across 0.1955 [0.1899, 0.2013], 0.1649, +0.0306 [+0.0250, +0.0364]; in C +0.1400 and +0.0472
+   wb5   2-6 kAU: along 0.2147 [0.2074, 0.2224], 0.1846, +0.0301 [+0.0226, +0.0379]; across 0.1989 [0.1916, 0.2064], 0.1686, +0.0303 [+0.0230, +0.0378]; in C +0.1207 and +0.0467
+   wb5  6-20 kAU: along 0.2278 [0.2168, 0.2387], 0.1860, +0.0419 [+0.0306, +0.0529]; across 0.2213 [0.2103, 0.2324], 0.1762, +0.0451 [+0.0342, +0.0562]; in C +0.1680 and +0.0695
+   wb5 20-50 kAU: not read: gate failed
+    p1 0.2-2 kAU: along 0.1985 [0.1918, 0.2056], 0.1848, +0.0136 [+0.0069, +0.0207]; across 0.1746 [0.1678, 0.1815], 0.1670, +0.0076 [+0.0008, +0.0146]; in C +0.0547 and +0.0118
+    p1   2-6 kAU: along 0.2233 [0.2112, 0.2361], 0.1872, +0.0361 [+0.0240, +0.0490]; across 0.1852 [0.1736, 0.1968], 0.1583, +0.0269 [+0.0154, +0.0386]; in C +0.1448 and +0.0415
+    p1  6-20 kAU: along 0.2016 [0.1854, 0.2189], 0.1886, +0.0130 [-0.0033, +0.0301]; across 0.2002 [0.1823, 0.2186], 0.1750, +0.0252 [+0.0073, +0.0433]; in C +0.0522 and +0.0389
+    p1 20-50 kAU: not read: gate failed
+  both 0.2-2 kAU: along 0.2142 [0.2098, 0.2187], 0.1866, +0.0276 [+0.0232, +0.0321]; across 0.1889 [0.1845, 0.1934], 0.1638, +0.0251 [+0.0207, +0.0296]; in C +0.1105 and +0.0387
+  both   2-6 kAU: along 0.2169 [0.2106, 0.2236], 0.1857, +0.0312 [+0.0248, +0.0380]; across 0.1954 [0.1892, 0.2019], 0.1649, +0.0304 [+0.0242, +0.0371]; in C +0.1251 and +0.0470
+  both  6-20 kAU: along 0.2214 [0.2118, 0.2309], 0.1864, +0.0350 [+0.0254, +0.0447]; across 0.2161 [0.2067, 0.2259], 0.1765, +0.0396 [+0.0302, +0.0495]; in C +0.1403 and +0.0611
+  both 20-50 kAU: not read: gate failed
+
+READINGS OF Q [REAL SKY], both samples as one; mean and scatter of the Newtonian two-part skies of gate (a), read as the sky is read
+    2-6 kAU: Gamma 1.0125 [0.9970, 1.0275]; skies: mean 1.0012, scatter 0.0080; distance +1.41 scatters => "it does not differ from 1"
+             minus the number of step F (0.9865): +0.0260; skies: mean -0.0006, scatter 0.0099; distance +2.70 scatters => "they differ", and neither is preferred
+   6-20 kAU: Gamma 1.0240 [1.0040, 1.0434]; skies: mean 1.0000, scatter 0.0099; distance +2.42 scatters => "an excess"
+             1.2 times the matched share of unseen companions would produce it (shifts at 1, 2, 4 times: +0.0207, +0.0420, +0.0855); it is not read as stronger gravity
+             minus the number of step F (0.9947): +0.0293; skies: mean +0.0015, scatter 0.0113; distance +2.47 scatters => "they differ", and neither is preferred
+  20-50 kAU: not read: gate failed
+  no verdict on a law of gravity is drawn
+REAL SKY: done in 44 s
+finished 2026-12-23T13:12:17Z; total run time 43.7 s
