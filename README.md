@@ -4,7 +4,7 @@
 of the universe's own horizon? A research program that tests that idea hard, run as
 an open human + AI collaboration.**
 
-*(Updated 2026-12-22. The citable versions of the results are the three papers:
+*(Updated 2026-12-23. The citable versions of the results are the three papers:
 [papers/paper1_wide_binaries.md](papers/paper1_wide_binaries.md) and
 [papers/paper2_rar_coefficients.md](papers/paper2_rar_coefficients.md), archived
 at DOI [10.5281/zenodo.22050990](https://doi.org/10.5281/zenodo.22050990), and
@@ -144,7 +144,7 @@ DOI [10.5281/zenodo.24745744](https://doi.org/10.5281/zenodo.24745744). The
 registration is late and partial, and Section 9A says so (the file's header,
 written in August, predates it).
 
-Status on 2026-12-22. A test registered before the DR4 motions of its wide pairs
+Status on 2026-12-23. A test registered before the DR4 motions of its wide pairs
 were requested ([PREREG-DR4-WB5.md](PREREG-DR4-WB5.md)) compared Newtonian
 gravity with the law ν(y) = 1/(1 − e^(−√y)), a₀ = cH₀/2π, at its full predicted
 strength. Its 38,727 pairs are not in Paper 1 (11,348 of them at 2 to 50 kAU):
@@ -163,30 +163,45 @@ pairs had stopped at their own checks and before the wide pairs' motions were
 requested, relaxed the conditions for an outcome and removed the larger upward
 step.
 
-A descriptive analysis of the same pairs, not a test
+A descriptive analysis of the same pairs and of Paper 1's, not a test
 ([DR4-OPEN-READ.md](DR4-OPEN-READ.md)), finds DR4 parallax errors within about
 10% of the formal ones for clean pairs, EDR3 relative proper-motion errors too
 small by a factor of about 1.4 for clean pairs beyond 2 kAU, and a star with an
-acceleration or orbit solution in 14.1% of all pairs. If the proper-motion errors
-behave like the parallax errors, measurement noise does not explain the extra
-width that the fits ask for. Relative to the close
-pairs and to a Newtonian reference simulated pair by pair, the median velocities
-of the clean wide pairs are 0.97, 0.99 and 0.90 at 2 to 6, 6 to 20 and 20 to 50
-kAU, where the test's tables give 1.05, 1.10 and 1.08 for the law; the reference
-underpredicts absolute velocities by 4 to 12%, depending on mass and distance.
-Paper 1's own clean pairs give 1.06, 0.98 and 1.02, so the law's values do not
-exceed the upper ends of their intervals at 2 to 6 or 20 to 50 kAU. About half
-of the difference between the two samples at 2 to 6 kAU lies in the
-eccentricities fitted to each sample and the rest is not understood; comparing
-each bin only with close pairs of the same mass and distance changes neither
-result by more than 0.01. Both samples together give 0.99, 0.99 and 0.93. For
-Paper 1's
-pairs the Newtonian value of the ratio of median velocities that the paper
-reports as a residual (1.060 against 1.010 to 1.020 modelled) is 1.02 to 1.09,
-depending on the eccentricity law and the hidden companions assumed, so the
-residual does not establish an excess; the paper's notice of 2026-12-22 gives
-the numbers and the cautions. The records name the files with the archive job
-identifiers and creation times.
+acceleration or orbit solution in 14.1% of all pairs. If the proper-motion
+errors behave like the parallax errors, measurement noise does not explain the
+extra width that the fits ask for. Clean wide pairs at 2 to 6 and 6 to 20 kAU
+are compared with the close pairs, relative to a Newtonian reference simulated
+pair by pair, on both samples together (those of the test and Paper 1's own;
+ranges are 5th to 95th percentiles over resamples). The median velocities give
+0.987 [0.966, 1.014] and 0.995 [0.964, 1.023], with eccentricities fitted in
+each bin in a form that does not fully describe the pairs below 6 kAU; Paper 1's
+pairs alone give 1.04 [1.00, 1.09] and 0.99 [0.92, 1.03]. A second statistic,
+which needs no fitted eccentricities if their distribution is the same at all
+semi-major axes, gives 1.013 [0.997, 1.028] and 1.024 [1.004, 1.043]. Newton
+gives 1.00 for it without hidden companions and 1.025 and 1.021 with a share of
+them matched to the fastest pairs, so the small excess at 6 to 20 kAU is of the
+size such companions give; pairs whose two stars both lie within 0.4 mag of the
+main sequence give 1.006 [0.982, 1.031] there. The test's tables give 1.048 and
+1.105 for the law's median velocities; the two samples together show no change
+of that size in either statistic. Taken apart, with no reading fixed beforehand,
+Paper 1's pairs give 1.055 [1.028, 1.085] and 1.010 [0.975, 1.047] by the second
+statistic and the test's pairs 0.992 [0.974, 1.009] and 1.019 [0.997, 1.042].
+With both stars on the main sequence Paper 1's pairs give 1.062 [1.030, 1.095]
+at 2 to 6 kAU, 3.4 times the scatter of their Newtonian simulations above the
+mean, against 0.995 [0.974, 1.018] for the test's pairs, and both samples give
+1.00 at 6 to 20 kAU, where the law's factor is larger. The samples differ at 2
+to 6 kAU mainly through the close pairs used for comparison; the difference is
+not understood. The second statistic exceeds the median one by 2.7 and 2.5 times
+the scatter of their difference in Newtonian simulations, which is unexplained,
+and it puts the pairs' dynamical masses at 1.15 to 1.22 times their photometric
+ones for the assumed distribution of semi-major axes, which is not explained
+either. At 20 to 50 kAU no value is quoted, because the checks on simulated data
+fail there. For Paper 1's pairs the Newtonian value of the ratio of median
+velocities that the paper reports as a residual (1.060 against 1.010 to 1.020
+modelled) is 1.02 to 1.09, depending on the eccentricity law and the hidden
+companions assumed, so the residual does not establish an excess; the paper's
+notice of 2026-12-22, updated on 2026-12-23, gives the numbers and the cautions.
+The records name the files with the archive job identifiers and creation times.
 
 ## What we do NOT claim
 
