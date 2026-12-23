@@ -3092,3 +3092,206 @@ distance, as in step Q. The identity lines hold C and Gamma of step Q; the media
 step F is printed again in P3 for all pairs and is to be compared with 0.9865 and 0.9947.
 Not exercised before the run: the reading of the measured velocities and the marker file
 of a real run (its guard is tested).
+
+## Dated addition, 2026-12-23, 15:54 UTC: outcome of step P (the mass level and the fastest pairs)
+
+One run, 2026-12-23 15:43:39 to 15:44:31 UTC, record data/dr4_wx_height_sky.txt, program as
+committed (calcs/dr4_wx_height.py, SHA-256
+ad209dbdeff42967d471a2232f9306e3bd3ffd22e3bb996866287231ff9c420d). The twelve identity lines, C and
+Gamma of step Q for each sample and for both as one, pass before any new number. The median number
+of step F, printed again for all pairs, is 0.9865 at 2 to 6 kAU and 0.9947 at 6 to 20 kAU, as
+recorded. Ranges are 5th to 95th over 2,000 resamples. The bin at 20 to 50 kAU failed its gate and
+is not read (its counts are in the record). u is the projected relative speed over the circular
+speed of the photometric masses at the projected separation; Gamma is the wide-over-close ratio of
+the statistic C as a factor on speeds, 1 under Newton. The definitions and readings are those of
+the thirty-first addition, with what they can tell as restated in the thirty-second. Descriptive;
+no test; no probability moves.
+
+1. The classes. Both stars on the ridge (A), a star more than 0.4 mag above it (B), a star more
+   than 0.4 mag below it (L); pairs, both samples as one, with the share of the bin:
+                     A                B                L                left out
+     0.2 to 2 kAU    6,841 (60.6%)    1,521 (13.5%)    1,860 (16.5%)    1,069 (9.5%)
+     2 to 6 kAU      4,175 (63.5%)    1,193 (18.1%)      696 (10.6%)      512 (7.8%)
+     6 to 20 kAU     2,045 (64.7%)      544 (17.2%)      336 (10.6%)      238 (7.5%)
+
+2. P2, the level by class: C of the sky over C of the reference, pairs with u up to 2, both samples
+   as one. "Median" is the sky's median of ln u minus the reference's. The level is in squares of
+   the speed: one factor on all speeds would give a level of exp(2 x median), about 1 + 2 x median
+   for small shifts (for class B in the close bin 1.307, against 1.268 to first order).
+              0.2 to 2 kAU                2 to 6 kAU                  6 to 20 kAU
+     level
+       all    1.1491 [1.1317, 1.1681]     1.1722 [1.1444, 1.2013]     1.1975 [1.1571, 1.2374]
+       A      1.1095 [1.0869, 1.1343]     1.1483 [1.1156, 1.1845]     1.1238 [1.0757, 1.1725]
+       B      1.2864 [1.2319, 1.3432]     1.2979 [1.2265, 1.3695]     1.4092 [1.3072, 1.5158]
+       L      1.0390 [0.9973, 1.0809]     1.0818 [1.0028, 1.1616]     1.1796 [1.0614, 1.3129]
+     median
+       all    +0.0512 [+0.0393, +0.0612]  +0.0369 [+0.0243, +0.0559]  +0.0436 [+0.0170, +0.0633]
+       A      +0.0315 [+0.0170, +0.0450]  +0.0280 [+0.0072, +0.0459]  +0.0086 [-0.0175, +0.0342]
+       B      +0.1340 [+0.1026, +0.1648]  +0.0920 [+0.0456, +0.1249]  +0.1358 [+0.0950, +0.1847]
+       L      +0.0071 [-0.0225, +0.0394]  +0.0211 [-0.0332, +0.0704]  +0.0344 [-0.0391, +0.1023]
+   L1, close bin. The dealings are given from their 2.5th to their 97.5th percentile.
+     B minus A  +0.1768, dealings -0.0436 to +0.0901, share below 1.0000 (redder pairs +0.2130,
+                -0.0431 to +0.1047): "the level is higher in pairs with a star above the main sequence"
+     L minus A  -0.0706, dealings -0.0261 to +0.0948, share below 0.0000 (redder pairs -0.0901,
+                -0.0476 to +0.0813): "the level is lower in pairs with a star below the main sequence"
+   The first sentence alone does not tell a companion from masses that err with the height. The
+   second, by the restated reading, speaks for masses that err with the height, as far as the low
+   stars of the sky are like the simulated ones ("lower" is made in 0.541 of skies with k = -0.15
+   and in 0.018 to 0.024 of those with companions). Neither case of (c) gives the level of A.
+   The wide bins, without a reading: B minus A +0.1496 (dealings -0.0866 to +0.0853) and +0.2854
+   (-0.1089 to +0.1568); L minus A -0.0665 (-0.1065 to +0.1049) and +0.0558 (-0.1511 to +0.1497).
+   L2, close bin. The level is 1.1095 for A and 1.2864 for B (redder pairs 1.1140 and 1.3270).
+   Distances of the sky from each simulated case, in scatters of the case:
+     case                      A, mean (scatter)  distance    B, mean (scatter)  distance
+     (b) f 0.124, twins        1.0233 (0.0137)    +6.28       1.1698 (0.0230)    +5.08
+     (b) f 0.159, uniform      1.0395 (0.0135)    +5.18       1.1614 (0.0227)    +5.50
+     (b) f 0.30, uniform       1.0804 (0.0144)    +2.02       1.2453 (0.0215)    +1.91
+     (b) f 0.159 + motion      1.0658 (0.0145)    +3.01       1.1904 (0.0242)    +3.96
+     (c) k = -0.15             1.0003 (0.0123)    +8.87       1.0669 (0.0273)    +8.03
+     (c) k = +0.15             1.0020 (0.0123)    +8.71       0.9343 (0.0239)    +14.70
+   (The case f 0.159 / 0.212 is the second one in this bin.) No case has both levels within twice
+   its scatter. The level of A lies above the mean plus twice the scatter of every case of (b):
+   "blended companions of the cases simulated do not account for the level of the pairs on the
+   ridge". For f = 0.30 this holds by 0.0003 only: the line is at 1.0804 + 2 x 0.0144 = 1.1092, and
+   its mean over 800 skies is itself known to 0.0005 only (0.0144 / sqrt(800)), so against that case
+   the sentence is marginal (redder pairs: 1.1140 against a line at 1.0797 + 2 x 0.0159 = 1.1115).
+   As restated, a level of B above a case does not exclude its rate.
+
+3. The two samples apart: the test's sample (the WB5 pairs) and the paper's. Levels in the close
+   bin with the first minus the second, then class A in the two wider bins:
+                     the test's                 the paper's                difference
+       all           1.1868 [1.1636, 1.2109]    1.0666 [1.0371, 1.0963]    +0.1202 [+0.0832, +0.1577]
+       A             1.1469 [1.1179, 1.1777]    1.0473 [1.0140, 1.0814]    +0.0996 [+0.0555, +0.1455]
+       B             1.3026 [1.2396, 1.3667]    1.2291 [1.1209, 1.3395]    +0.0735 [-0.0507, +0.1983]
+       L             1.0629 [1.0135, 1.1125]    0.9591 [0.8853, 1.0368]    +0.1039 [+0.0102, +0.1925]
+       A, 2 to 6     1.1356 [1.0962, 1.1796]    1.1816 [1.1209, 1.2429]
+       A, 6 to 20    1.1546 [1.0976, 1.2136]    1.0462 [0.9653, 1.1293]
+   In the close bin the difference has the same sign in every class; for B its range holds zero (in
+   the redder pairs for L as well). It is there with both stars on the ridge, so the different
+   shares of the classes do not account for all of it. On class A the three levels of the test's
+   sample are alike; in the paper's the middle bin stands above the other two, which are equal
+   within 0.0011 (its range lies above that of the close bin and overlaps that of the widest). No
+   reading was fixed for one sample.
+
+4. P3, wide over close, class A, both samples as one. L3:
+                                        2 to 6 kAU                  6 to 20 kAU
+     Gamma of class A                   1.0163 [0.9974, 1.0361]     1.0063 [0.9819, 1.0306]
+       Newtonian skies, distance        1.0010 (0.0103), +1.49      0.9986 (0.0123), +0.62
+     Gamma of all pairs                 1.0125 [0.9970, 1.0275]     1.0240 [1.0040, 1.0434]
+     A minus all                        +0.0039                     -0.0178
+       its mean on the skies, distance  -0.0003 (0.0058), +0.71     -0.0013 (0.0074), -2.23
+     redder pairs: class A              1.0188 [0.9988, 1.0404]     1.0083 [0.9803, 1.0367]
+       all; A minus all, distance       1.0130; +0.0058, +0.96      1.0270; -0.0187, -2.17
+   Redder pairs, class A: distances +1.56 and +0.67. For class A in both bins: "it does not differ
+   from the Newtonian value without unseen companions". For the cut: "no change by the cut is
+   resolved" at 2 to 6 kAU; "the cut changes it", downward, at 6 to 20 kAU.
+   Fixed before the look: a factor of 1.05 on the wide pairs' speeds is called an excess on class A
+   in 0.996 and 0.973 of skies, so "it does not differ" speaks against a factor of that size, unless
+   something offsets it; it says little about companions. The change by the cut, downward, is also
+   read in 0.110 of skies with a rate of companions a third higher in the wide bins, and the cut
+   takes pairs from the fast tail, so it is in part a second trim on speed.
+   The median number on class A is 0.9964 [0.9714, 1.0208] and 0.9795 [0.9511, 1.0095], against
+   0.9865 and 0.9947 for all pairs; the ranges of both changes hold zero. Class B, without a
+   reading: Gamma 1.0117 [0.9752, 1.0490] and 1.0538 [1.0094, 1.1001].
+   The single samples, without a reading: at 2 to 6 kAU Gamma of class A is 0.9951 [0.9735, 1.0175]
+   in the test's sample (skies 1.0000 (0.0120), distance -0.4) and 1.0622 [1.0296, 1.0954] in the
+   paper's (skies 1.0036 (0.0170), distance +3.4); at 6 to 20 kAU 1.0034 and 0.9995. At 2 to 6 kAU
+   the pooled value joins two samples that do not agree, as it does for all pairs (0.9918 and
+   1.0551). The paper's value is not read as stronger gravity, nor is its cause known.
+
+5. P4, the fastest pairs. Pairs of the sky, with the number the reference gives in brackets; both
+   samples as one:
+                     u 1.414 to 1.5    1.5 to 2     above 2
+     0.2 to 2 kAU    18 (0.00)         41 (0.00)    8 (0.00)
+     2 to 6 kAU      20 (0.04)         61 (0.02)    8 (0.00)
+     6 to 20 kAU     14 (0.30)         38 (0.65)    9 (0.31)
+   Between 1.414 and 2 the close bin holds 54 pairs of 7,741 in the test's sample and only 5 of 3,550
+   in the paper's; at 2 to 6 kAU it is 62 of 4,904 and 19 of 1,672, at 6 to 20 kAU 45 of 2,384 and 7
+   of 779. In all they are 192. The simulated skies hold there, per sky, 1.2 without companions, 17
+   to 18 with companions of mass alone at the two fitted rates, 35 at f = 0.30, and 110 with the
+   motion of step K added.
+   C of the sky minus C of the reference (which stands for 1), by band of u:
+                     u to 1     1 to 1.414    1.414 to 2    sum
+     0.2 to 2 kAU    +0.0108    +0.1013       +0.0372       +0.1493
+     2 to 6 kAU      -0.0164    +0.0941       +0.0944       +0.1720
+     6 to 20 kAU     -0.0208    +0.1018       +0.1204       +0.2014
+   The pairs up to 1.414 carry +0.1121, +0.0777 and +0.0810, those above it +0.0372, +0.0944 and
+   +0.1204. From the close bin to 6 to 20 kAU the sum rises by 0.0521: the band above 1.414 rises
+   by 0.0832 and the rest falls by 0.0311. For both samples as one the rise of C above the
+   reference with separation is thus carried by pairs above the Newtonian bound; most of the excess
+   in the close bin is not. In the paper's alone C does not rise steadily (sums +0.0665, +0.1863,
+   +0.0911). This is arithmetic on bands, not a division by cause: a mass that is too low moves
+   pairs in every band.
+   L4, the three bins together: 39 of the 192 pairs are of class B (0.203, the others 0.154);
+   dealings 0.120 to 0.219, share below 0.8845: "no over-representation is resolved". The opposite
+   sentence is made in 0.925 and 0.801 of skies with companions of mass alone at the two fitted
+   rates and in 0.301 with motion, so this does not speak against companions that move the star. In
+   the redder pairs, 34 of 140 (0.243, the others 0.150; dealings 0.107 to 0.236, share below
+   0.9825), the share lies above the 97.5th percentile; the reading was fixed on all pairs.
+   Medians, each as three numbers: pairs above 1.414 (those above 2 included); the other pairs; the
+   other pairs weighted to the bins of the fast ones. The record gives no ranges for them.
+                                          the test's (184 fast)     the paper's (33 fast)
+     larger ruwe                          1.0299 / 1.0204 / 1.0194  1.0246 / 1.0216 / 1.0198
+     G of the fainter star                16.251 / 16.010 / 15.969  14.681 / 13.944 / 13.938
+     difference between the releases      1.860 / 1.667 / 1.681     3.614 / 1.981 / 2.058
+     radial-velocity difference, km/s     2.436 / 1.984 / 1.954     0.963 / 0.806 / 0.742
+   In both samples the fast pairs have a larger ruwe, a fainter second star, a larger difference
+   between the releases (in formal errors) and a larger radial-velocity difference (76 and 23 fast
+   pairs with one); the third differs most in the paper's, on 33 pairs. In the redder pairs the
+   first and the third keep this sense in both samples; the magnitude (not in the paper's) and the
+   radial-velocity difference (not in the test's; 59 and 20 fast pairs) do not. Distance, mass ratio
+   and colour (BP-RP) are lower for the fast pairs in both samples. Most of the difference in
+   separation goes with the bins; the latitudes differ in opposite directions, and the parallax
+   difference is not alike in the two. These are in the record.
+   The two terms of C, along over across the line, sky against reference: 1.13 and 1.11 up to 1; 1.08
+   and 1.16 from 1 to 1.414; 1.20 and 1.38 from 1.414 to 1.5; 0.94 and 1.16 from 1.5 to 2; 1.48 and
+   2.21 above 2. No ranges are printed. Above 1.414 the reference holds almost no orbit in the two
+   closer bins, so its last three ratios come almost wholly from 6 to 20 kAU, the sky's from all three.
+
+6. P5, descriptions without a reading; both samples as one, the three bins in order.
+   - Delta of the higher star. In the close bin the level falls from 1.4303 [1.3144, 1.5617] in the
+     highest band (-1.2 to -0.8) through every band to 0.9472 [0.8770, 1.0193] in the lowest (0.4 to
+     1.2), within the ridge too (1.1954, 1.1399, 1.0422 from -0.4 to 0.4). In the wider bins the fall
+     is not steady.
+   - Lowest and highest part of the pairs by a property, in the three bins (ranges, many of which
+     overlap, are in the record):
+       |delta_1 - delta_2|, thirds      1.0694, 1.1669     1.1132, 1.2618     1.1770, 1.2848
+       release difference, A, thirds    1.1075, 1.1273     1.1382, 1.1816     1.1567, 1.1012
+       release difference, B, thirds    1.3293, 1.2387     1.2273, 1.3865     1.2469, 1.5571
+       distance, thirds                 1.1428, 1.1570     1.1690, 1.1538     1.0963, 1.2447
+       larger ruwe, quarters            1.1345, 1.1823     1.0788, 1.2811     1.1408, 1.2960
+       G of the fainter star, thirds    1.0660, 1.2283     1.1713, 1.2006     1.1148, 1.2671
+   - The two terms of C, along over across, close bin: class A 1.201 [1.154, 1.253], class B 0.993
+     [0.917, 1.077], reference 1.139 for both. The classes depart from it in opposite directions.
+   - Slope p of the counts, dN/ds ~ s^-p, all pairs: -0.18 (0.02), 1.58 (0.04), 1.91 (0.05); in the
+     close bin -0.41 (0.02) in the test's sample and 0.24 (0.03) in the paper's.
+   - The ridge as worded in the plan, with the white dwarfs at its blue end, close bin: A is 1.1198,
+     B minus A +0.1716 (dealings -0.0432 to +0.0891), L minus A -0.0716 (-0.0268 to +0.0919). Both
+     sentences of L1 would be the same, and A would lie further above the line of L2, which was
+     drawn for the ridge as used. L3 and L4 were not printed for it.
+
+7. What this comes to.
+   (a) In the close bin the level of C differs between the classes of height. The two sentences of L1
+       together speak for masses that err with the height, under the condition in item 2.
+   (b) The pairs on the ridge still read above 1 (1.1095, 1.1483, 1.1238). The companions of the
+       cases simulated do not account for the first; against f = 0.30 that rests on 0.0003 and is
+       marginal.
+   (c) On class A, both samples as one, Gamma is 1.0163 and 1.0063 and does not differ from the
+       Newtonian value. A factor of 1.05 on the wide pairs' speeds would have read 1.0510 and 1.0479
+       in the mean, above the sky's ranges, unless something offsets it. The first value joins two
+       samples that do not agree, 0.9951 and 1.0622, the second 3.4 scatters above its skies.
+   (d) The excess of all pairs at 6 to 20 kAU, 1.0240, is not resolved on class A, and the cut lowers
+       Gamma by 0.0178. The excess is not read as stronger gravity, and its loss under the cut does
+       not show that companions made it.
+   (e) For both samples as one, the rise of C with separation is carried by the pairs between 1.414
+       and 2 circular speeds, 192 where the reference gives about one. No over-representation of
+       class B among them is resolved; the redder pairs alone lie just beyond the line.
+   (f) The two samples differ in the close bin on class A too, and in Gamma of class A at 2 to 6 kAU.
+   (g) No cause is concluded, and no verdict on a law of gravity is drawn.
+
+8. Open: what the pairs above the bound are, and why the paper's close bin holds only 5; why the
+   pairs on the ridge read above 1, and the level rises with height within the ridge; why the two
+   samples differ; why the level goes with ruwe at 2 to 6 kAU and with the magnitude of the fainter
+   star in the close bin; why the two terms of C depart in opposite directions in classes A and B
+   in the close bin; companions together with masses that err, simulated in no case; 20 to 50 kAU,
+   not read.
