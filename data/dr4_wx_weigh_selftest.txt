@@ -1,0 +1,85 @@
+dr4_wx_weigh.py mode selftest; started 2026-12-23T16:45:33Z (UTC, from the clock)
+program calcs/dr4_wx_weigh.py SHA-256 c0e6f33400601d76a80411383c39e8abdac958af561df0d88f455f0aaf6d7e9c
+imported calcs/dr4_wx_height.py SHA-256 ad209dbdeff42967d471a2232f9306e3bd3ffd22e3bb996866287231ff9c420d
+imported calcs/dr4_wx_jeans.py SHA-256 11884e00f32fe9df4b2e832d1d4ee3a7723a595912792c18f02238a5d3b751e0
+imported calcs/dr4_wx_form.py SHA-256 efb529fe38a527d81733b3c7016fd1fb12797dde0a66b8ba921ec9c9151b07fa
+imported calcs/dr4_wx_uneq.py SHA-256 3999b6b119758422a197ef03a00853e6197a517a6bed0840e977f5ee7dd33b39
+imported calcs/dr4_wx_rad.py SHA-256 7e5fed1ed96a7f953f797200a8d1045eb33abeb6111eaffa7f34a2cd7341b9e2
+imported calcs/dr4_wx_idx.py SHA-256 0daf60dac902300c4fdeb67ac69daeb3cf32c93f737baf0eed24258c65f31b2c
+imported calcs/dr4_wx_read.py SHA-256 aa5a2525c6da6aa8ee4e44074e2e53edc169c2a0d65d8e7e73b69ede2380ace2 (asserted)
+imported calcs/dr4_wx_common.py SHA-256 9d2aae6c52f46f9a0823794efbfcd80cfcf01730c7e354f708412fa0b75d758a (asserted)
+imported calcs/dr4_wx_e3.py SHA-256 c053408a8f365602465915e6852b7c0d4cb83442d69d2b6cdb8a9591912b1a54
+imported calcs/dr4_wx_match.py SHA-256 951dd7e20fc1953cce10552752e00b2c3d23148779b151112a0dace29eb5536c
+imported calcs/dr4_wx_p1pairs.py SHA-256 1fc72798883325c6d9c749300804e5aafa9834f63d01e999712e79c376f551d9
+imported calcs/dr4_wx_noise.py SHA-256 8ac6112d5c7352875097142050ab2a19447ca695861e97c085b6f7a392acb83a
+(i) the largest ratio of W0 against brute force
+  [PASS] six kinds, 200 random compositions: == the best of all 64 corners, largest difference 0e+00
+  [PASS] 200,000 values inside the box do not exceed it (1.1390, 1.1474)
+  [PASS] equal compositions give 1; a kind absent from the close bin is handled
+(ii) the balance on made-up numbers
+  [PASS] the weights reach the target and are those of a general minimiser
+  [PASS] the balanced mean of any linear factor is that of the target
+  [PASS] a target outside what the pairs span: no weights
+  [PASS] resamples: == the balance of the list of the drawn pairs; the one impossible target is found out
+factor file data/dr4_wx_factors_kke.txt sha256 1a082660e2242b6ef033c0e8308a4d21ba3bccfde0a8778ef678eeb127a2f87f: k [1.054, 1.208, 1.112, 1.078, 1.062], kE [1.499, 1.449, 1.416, 1.449, 1.424] (by
+      angular slice)
+sample wb5: calcs/dr4_wx_common.load_pairs() (properties only; measured velocities removed); main sample 15555 pairs; bins 7741/4904/2384/526; pairs without a surviving reference draw 0
+sample p1: calcs/dr4_wx_p1pairs.load_pairs_p1() (properties only; measured velocities removed); main sample 6154 pairs; bins 3550/1672/779/153; pairs without a surviving reference draw 0
+pairs in both samples: 0
+paper's pairs: 14070; without a radial velocity: catalogue 3780, DR4 rule 89; with one in the catalogue but not under the DR4 rule 0; samples main 6154 (without: 1388, 41)
+BP-RP: EDR3, data/edr3_binaries.fits.gz through data/dr4_wx_height_cols.npz; source ids and G of 21709 clean pairs equal those of the loaders
+(iii) the photometric numbers
+  [PASS] height held within 1.2; 0 without a colour or beyond the ridge
+  [PASS] the shares of the fifths add up to 1 in every pair; the fifteen kinds add up to the fifths
+  [PASS] class A holds stars on the ridge only
+  [PASS] G of one pair by hand == numbers times coefficients
+  [PASS] c is positive for every close pair (least 0.658), so the balance is a convex problem; least of the three closer bins 0.642
+(iv) every mass error of the stated form cancels: q made up as c times G, no noise, on the real numbers of the pairs
+  [PASS] Gamma_bal of the two balances is 1 within 2e-11; without weights: WB5 2-6 kAU class A 0.9844 (effective number 3818, wider 3605, of 4272); WB5 2-6 kAU all pairs 0.9894 (effective number
+        6759, wider 6365, of 7741); WB5 6-20 kAU class A 0.9824 (effective number 3770, wider 3444, of 4272); WB5 6-20 kAU all pairs 0.9880 (effective number 6766, wider 6125, of 7741); paper 2-6
+        kAU class A 0.9943 (effective number 2458, wider 2122, of 2569); paper 2-6 kAU all pairs 0.9940 (effective number 3383, wider 2996, of 3550); paper 6-20 kAU class A 0.9921 (effective number
+        2396, wider 1990, of 2569); paper 6-20 kAU all pairs 0.9905 (effective number 3305, wider 2853, of 3550); both 2-6 kAU class A 0.9901 (effective number 6100, wider 5618, of 6841); both 2-6
+        kAU all pairs 0.9924 (effective number 9948, wider 9264, of 11291); both 6-20 kAU class A 0.9880 (effective number 6044, wider 5382, of 6841); both 6-20 kAU all pairs 0.9907 (effective
+        number 9887, wider 8920, of 11291)
+(v) level, Gamma, resamples
+  [PASS] levels, all pairs and class A, point and resamples == step P, largest difference 4e-15
+  [PASS] Gamma, matched anchor included == step P, largest difference 9e-16
+  [PASS] Gamma_bal in a resample == the balance of the list of the drawn pairs, largest difference 2e-15
+  [PASS] the fit of W3 in a resample == least squares on the list of the drawn pairs, largest difference 7e-15
+  [PASS] Gamma_cal == Gamma x sqrt(predicted level of the close bin / of the wide bin)
+(vi) the fit of W3
+  [PASS] WB5: made-up q: without noise the coefficients come back within 9e-15; with a scatter as large as the mean, 400 draws: bias -0.0002 +0.0002 -0.0015 -0.0017 -0.0006 -0.0002 +0.0023; spread
+        of one 0.0311 0.0331 0.0345 0.0395 0.0504 0.0417 0.0606
+  [PASS] WB5: condition number of the normal system 5.8, with unit diagonal 4.8; stars per fifth of M_G 2412 2691 3171 3644 3564; stars held at 1.2 mag 567, without a height 320
+  [PASS] paper: made-up q: without noise the coefficients come back within 3e-15; with a scatter as large as the mean, 400 draws: bias +0.0037 -0.0001 +0.0023 -0.0075 -0.0008 +0.0050 +0.0075; spread
+        of one 0.0352 0.0406 0.0581 0.0842 0.0875 0.0720 0.1041
+  [PASS] paper: condition number of the normal system 10.7, with unit diagonal 4.3; stars per fifth of M_G 2105 1825 1345 872 953; stars held at 1.2 mag 137, without a height 99
+  [PASS] both: made-up q: without noise the coefficients come back within 1e-14; with a scatter as large as the mean, 400 draws: bias +0.0006 +0.0001 +0.0000 -0.0010 +0.0016 +0.0018 +0.0002; spread
+        of one 0.0220 0.0260 0.0317 0.0347 0.0401 0.0332 0.0479
+  [PASS] both: condition number of the normal system 6.4, with unit diagonal 4.6; stars per fifth of M_G 4517 4516 4516 4516 4517; stars held at 1.2 mag 704, without a height 419
+  [PASS] factors required positive: a solution that breaks this is replaced by that of a general constrained minimiser (difference 3e-08, least factor 0.050)
+(vii) factors on the speeds of the simulated skies
+  [PASS] mass laws of (b): every star has a positive factor (least 0.268); factor on the speed == root of the mass-weighted mean
+  [PASS] wb5: without noise C of every pair is multiplied by its factor (0.711 to 1.957)
+  [PASS] p1: without noise C of every pair is multiplied by its factor (0.702 to 1.828)
+  [PASS] speeds of the wide pairs x 1.05: the sky == dr4_wx_jeans.put_sky bit for bit
+  [PASS] the paper's pairs at 2-6 kAU alone x 1.05: no other pair changes
+  [PASS] wb5: hosts with their masses star by star == dr4_wx_height.Hidden.draw
+  [PASS] p1: hosts with their masses star by star == dr4_wx_height.Hidden.draw
+  companion share wb5: [0.04, 0.07, 0.08, 0.06] (data/dr4_wx_sky.txt L66-69; step R, separation bins)
+  companion share p1: [0.01, 0.1, 0.03, 0.0] (data/dr4_wx_e3_sky_p1.txt L55-58; EDR3 mode, kE measured; the DR4-mode share is not in that record)
+  [PASS] skies of (g) == dr4_wx_jeans.put_sky with the matched shares bit for bit; the log-normal law differs; without kicks == dr4_wx_height.put
+(viii) trims
+  [PASS] sums of sky and reference at trims 1.5 and 2.0 == dr4_wx_jeans, largest difference 0e+00
+  [PASS] the balance does not depend on its starting point
+(ix) readings, recorded numbers, guard
+  [PASS] R1b: against the skies of (g)
+  [PASS] R0: the three sentences at their thresholds
+  [PASS] R1 and R3: Gamma_bal against mean and scatter
+  [PASS] R1: the change by the balance
+  [PASS] R2: differ, agree, not resolved
+  [PASS] the numbers of step P are found in a record of it (its simulated sky)
+  [PASS] marker and stopped record block, --after-stop frees, a finished record blocks always
+
+SELFTEST: 42 of 42 PASS
+finished 2026-12-23T16:46:18Z; total run time 45.5 s

@@ -1,0 +1,353 @@
+dr4_wx_weigh.py mode skytest; started 2026-12-23T17:06:18Z (UTC, from the clock)
+program calcs/dr4_wx_weigh.py SHA-256 c0e6f33400601d76a80411383c39e8abdac958af561df0d88f455f0aaf6d7e9c
+imported calcs/dr4_wx_height.py SHA-256 ad209dbdeff42967d471a2232f9306e3bd3ffd22e3bb996866287231ff9c420d
+imported calcs/dr4_wx_jeans.py SHA-256 11884e00f32fe9df4b2e832d1d4ee3a7723a595912792c18f02238a5d3b751e0
+imported calcs/dr4_wx_form.py SHA-256 efb529fe38a527d81733b3c7016fd1fb12797dde0a66b8ba921ec9c9151b07fa
+imported calcs/dr4_wx_uneq.py SHA-256 3999b6b119758422a197ef03a00853e6197a517a6bed0840e977f5ee7dd33b39
+imported calcs/dr4_wx_rad.py SHA-256 7e5fed1ed96a7f953f797200a8d1045eb33abeb6111eaffa7f34a2cd7341b9e2
+imported calcs/dr4_wx_idx.py SHA-256 0daf60dac902300c4fdeb67ac69daeb3cf32c93f737baf0eed24258c65f31b2c
+imported calcs/dr4_wx_read.py SHA-256 aa5a2525c6da6aa8ee4e44074e2e53edc169c2a0d65d8e7e73b69ede2380ace2 (asserted)
+imported calcs/dr4_wx_common.py SHA-256 9d2aae6c52f46f9a0823794efbfcd80cfcf01730c7e354f708412fa0b75d758a (asserted)
+imported calcs/dr4_wx_e3.py SHA-256 c053408a8f365602465915e6852b7c0d4cb83442d69d2b6cdb8a9591912b1a54
+imported calcs/dr4_wx_match.py SHA-256 951dd7e20fc1953cce10552752e00b2c3d23148779b151112a0dace29eb5536c
+imported calcs/dr4_wx_p1pairs.py SHA-256 1fc72798883325c6d9c749300804e5aafa9834f63d01e999712e79c376f551d9
+imported calcs/dr4_wx_noise.py SHA-256 8ac6112d5c7352875097142050ab2a19447ca695861e97c085b6f7a392acb83a
+gates record data/dr4_wx_weigh_gates.txt, made by this version of the program: WB5 2-6 kAU read (a PASS, b PASS); WB5 6-20 kAU read (a PASS, b PASS); paper 2-6 kAU read (a PASS, b PASS); paper 6-20
+      kAU read (a PASS, b PASS); both 2-6 kAU read (a PASS, b PASS); both 6-20 kAU read (a PASS, b PASS); sentences not read: R2 differ
+factor file data/dr4_wx_factors_kke.txt sha256 1a082660e2242b6ef033c0e8308a4d21ba3bccfde0a8778ef678eeb127a2f87f: k [1.054, 1.208, 1.112, 1.078, 1.062], kE [1.499, 1.449, 1.416, 1.449, 1.424] (by
+      angular slice)
+sample wb5: calcs/dr4_wx_common.load_pairs() (properties only; measured velocities removed); main sample 15555 pairs; bins 7741/4904/2384/526; pairs without a surviving reference draw 0
+sample p1: calcs/dr4_wx_p1pairs.load_pairs_p1() (properties only; measured velocities removed); main sample 6154 pairs; bins 3550/1672/779/153; pairs without a surviving reference draw 0
+pairs in both samples: 0
+paper's pairs: 14070; without a radial velocity: catalogue 3780, DR4 rule 89; with one in the catalogue but not under the DR4 rule 0; samples main 6154 (without: 1388, 41)
+SIMULATED: the sky of data/dr4_wx_height_skytest.txt (seed 4242); real photometry; differences of the releases are random numbers
+BP-RP: EDR3, data/edr3_binaries.fits.gz through data/dr4_wx_height_cols.npz; source ids and G of 21709 clean pairs equal those of the loaders
+
+IDENTITY [SIMULATED SKY, NOT DATA], (f): levels and Gamma of step P through its own functions, 2,000 resamples, against data/dr4_wx_height_skytest.txt; the run stops here if a line fails
+    WB5, all, level 0.2-2 kAU: 1.2446 [1.2189, 1.2700]; recorded 1.2446 [1.2189, 1.2700]  PASS
+    WB5, all, level 2-6 kAU: 1.1965 [1.1643, 1.2292]; recorded 1.1965 [1.1643, 1.2292]  PASS
+    WB5, all, level 6-20 kAU: 1.2523 [1.2069, 1.3001]; recorded 1.2523 [1.2069, 1.3001]  PASS
+    WB5, all, Gamma 2-6 kAU: 0.9805 [0.9643, 0.9978]; recorded 0.9805 [0.9643, 0.9978]  PASS
+    WB5, all, Gamma 6-20 kAU: 1.0031 [0.9818, 1.0241]; recorded 1.0031 [0.9818, 1.0241]  PASS
+    WB5,   A, level 0.2-2 kAU: 1.2417 [1.2073, 1.2753]; recorded 1.2417 [1.2073, 1.2753]  PASS
+    WB5,   A, level 2-6 kAU: 1.1919 [1.1512, 1.2360]; recorded 1.1919 [1.1512, 1.2360]  PASS
+    WB5,   A, level 6-20 kAU: 1.2154 [1.1572, 1.2763]; recorded 1.2154 [1.1572, 1.2763]  PASS
+    WB5,   A, Gamma 2-6 kAU: 0.9797 [0.9584, 1.0023]; recorded 0.9797 [0.9584, 1.0023]  PASS
+    WB5,   A, Gamma 6-20 kAU: 0.9893 [0.9631, 1.0165]; recorded 0.9893 [0.9631, 1.0165]  PASS
+  paper, all, level 0.2-2 kAU: 1.2835 [1.2453, 1.3195]; recorded 1.2835 [1.2453, 1.3195]  PASS
+  paper, all, level 2-6 kAU: 1.2815 [1.2243, 1.3397]; recorded 1.2815 [1.2243, 1.3397]  PASS
+  paper, all, level 6-20 kAU: 1.2461 [1.1631, 1.3363]; recorded 1.2461 [1.1631, 1.3363]  PASS
+  paper, all, Gamma 2-6 kAU: 0.9992 [0.9727, 1.0272]; recorded 0.9992 [0.9727, 1.0272]  PASS
+  paper, all, Gamma 6-20 kAU: 0.9853 [0.9486, 1.0239]; recorded 0.9853 [0.9486, 1.0239]  PASS
+  paper,   A, level 0.2-2 kAU: 1.2813 [1.2360, 1.3241]; recorded 1.2813 [1.2360, 1.3241]  PASS
+  paper,   A, level 2-6 kAU: 1.2869 [1.2200, 1.3592]; recorded 1.2869 [1.2200, 1.3592]  PASS
+  paper,   A, level 6-20 kAU: 1.2845 [1.1920, 1.3829]; recorded 1.2845 [1.1920, 1.3829]  PASS
+  paper,   A, Gamma 2-6 kAU: 1.0022 [0.9708, 1.0344]; recorded 1.0022 [0.9708, 1.0344]  PASS
+  paper,   A, Gamma 6-20 kAU: 1.0013 [0.9612, 1.0441]; recorded 1.0013 [0.9612, 1.0441]  PASS
+   both, all, level 0.2-2 kAU: 1.2569 [1.2363, 1.2768]; recorded 1.2569 [1.2363, 1.2768]  PASS
+   both, all, level 2-6 kAU: 1.2179 [1.1895, 1.2464]; recorded 1.2179 [1.1895, 1.2464]  PASS
+   both, all, level 6-20 kAU: 1.2508 [1.2117, 1.2941]; recorded 1.2508 [1.2117, 1.2941]  PASS
+   both, all, Gamma 2-6 kAU: 1.0000 [0.9856, 1.0151]; recorded 1.0000 [0.9856, 1.0151]  PASS
+   both, all, Gamma 6-20 kAU: 1.0155 [0.9967, 1.0346]; recorded 1.0155 [0.9967, 1.0346]  PASS
+   both,   A, level 0.2-2 kAU: 1.2566 [1.2293, 1.2828]; recorded 1.2566 [1.2293, 1.2828]  PASS
+   both,   A, level 2-6 kAU: 1.2187 [1.1834, 1.2561]; recorded 1.2187 [1.1834, 1.2561]  PASS
+   both,   A, level 6-20 kAU: 1.2351 [1.1865, 1.2861]; recorded 1.2351 [1.1865, 1.2861]  PASS
+   both,   A, Gamma 2-6 kAU: 0.9992 [0.9803, 1.0185]; recorded 0.9992 [0.9803, 1.0185]  PASS
+   both,   A, Gamma 6-20 kAU: 1.0079 [0.9861, 1.0310]; recorded 1.0079 [0.9861, 1.0310]  PASS
+the sums of this program against step P: largest difference 1e-15
+
+W0. THE KINDS OF STARS IN THE BINS, from photometry and the reference orbits alone (no velocity); eccentricities of the reference: the form fitted on this sky (the reading is that of the gates
+      record)
+  fifths of M_G: edges 5.804, 7.776, 9.278, 10.503 (all stars of the close pairs of both samples; 0 stars exactly at an edge)
+  composition (c-weighted): share of the photometric mass in the fifths of M_G, bright to faint, per cent; mean delta; mean delta^2
+    WB5, class A, 0.2-2 kAU (4272 pairs): 17.9 24.7 24.5 20.7 12.3; -0.0104; 0.0318; median G of the fainter star 15.85
+    WB5, class A, 2-6 kAU (2979 pairs): 27.5 26.1 22.6 16.0 7.8; -0.0142; 0.0315; median G of the fainter star 15.73
+    WB5, class A, 6-20 kAU (1462 pairs): 27.9 26.5 21.9 16.5 7.1; -0.0016; 0.0306; median G of the fainter star 15.70
+    WB5, class A, 20-50 kAU (337 pairs): 29.3 24.0 26.7 14.2 5.9; +0.0142; 0.0325; median G of the fainter star 15.55
+    WB5, all pairs, 0.2-2 kAU (7741 pairs): 20.5 20.7 21.2 21.2 16.4; -0.0238; 0.1623; median G of the fainter star 16.11; above / on / below the ridge 13.0 76.7 10.4; pairs of class A/B/L/rest 55.2
+          15.4 18.5 11.0
+    WB5, all pairs, 2-6 kAU (4904 pairs): 29.3 22.7 21.0 17.3 9.7; -0.0934; 0.1583; median G of the fainter star 15.91; above / on / below the ridge 16.1 77.9 6.0; pairs of class A/B/L/rest 60.7
+          19.9 10.8 8.6
+    WB5, all pairs, 6-20 kAU (2384 pairs): 30.1 22.3 20.6 17.7 9.3; -0.0847; 0.1659; median G of the fainter star 15.87; above / on / below the ridge 16.4 77.1 6.5; pairs of class A/B/L/rest 61.3
+          19.3 11.2 8.2
+    WB5, all pairs, 20-50 kAU (526 pairs): 31.3 20.0 22.7 17.2 8.9; -0.0497; 0.1614; median G of the fainter star 15.70; above / on / below the ridge 14.0 78.4 7.6; pairs of class A/B/L/rest 64.1
+          19.0 10.1 6.8
+    paper, class A, 0.2-2 kAU (2569 pairs): 34.7 30.5 18.9 9.2 6.8; +0.0315; 0.0274; median G of the fainter star 13.54
+    paper, class A, 2-6 kAU (1196 pairs): 38.0 31.0 19.5 7.4 4.1; +0.0182; 0.0292; median G of the fainter star 13.77
+    paper, class A, 6-20 kAU (583 pairs): 37.2 33.4 18.6 7.9 3.0; +0.0296; 0.0309; median G of the fainter star 13.81
+    paper, class A, 20-50 kAU (108 pairs): 37.3 30.9 22.5 7.9 1.3; +0.0428; 0.0320; median G of the fainter star 13.80
+    paper, all pairs, 0.2-2 kAU (3550 pairs): 34.5 27.0 18.2 10.7 9.7; +0.0159; 0.1101; median G of the fainter star 13.96; above / on / below the ridge 7.8 85.1 7.1; pairs of class A/B/L/rest 72.4
+          9.4 12.1 6.1
+    paper, all pairs, 2-6 kAU (1672 pairs): 39.9 27.8 17.7 8.5 6.1; -0.0265; 0.1167; median G of the fainter star 13.96; above / on / below the ridge 10.1 84.0 5.9; pairs of class A/B/L/rest 71.5
+          13.0 10.0 5.4
+    paper, all pairs, 6-20 kAU (779 pairs): 40.0 29.8 17.1 8.2 4.9; -0.0116; 0.1280; median G of the fainter star 13.91; above / on / below the ridge 9.4 84.9 5.8; pairs of class A/B/L/rest 74.8
+          10.8 8.9 5.5
+    paper, all pairs, 20-50 kAU (153 pairs): 39.9 29.2 20.7 7.8 2.3; +0.0068; 0.1348; median G of the fainter star 13.85; above / on / below the ridge 10.4 82.2 7.4; pairs of class A/B/L/rest 70.6
+          15.7 8.5 5.2
+    both, class A, 0.2-2 kAU (6841 pairs): 24.2 26.9 22.4 16.3 10.2; +0.0053; 0.0302; median G of the fainter star 15.21
+    both, class A, 2-6 kAU (4175 pairs): 30.5 27.5 21.7 13.6 6.7; -0.0050; 0.0308; median G of the fainter star 15.28
+    both, class A, 6-20 kAU (2045 pairs): 30.5 28.5 21.0 14.1 5.9; +0.0073; 0.0307; median G of the fainter star 15.27
+    both, class A, 20-50 kAU (445 pairs): 31.3 25.7 25.7 12.6 4.7; +0.0213; 0.0324; median G of the fainter star 15.10
+    both, all pairs, 0.2-2 kAU (11291 pairs): 24.9 22.7 20.3 17.9 14.3; -0.0114; 0.1459; median G of the fainter star 15.64; above / on / below the ridge 11.3 79.3 9.3; pairs of class A/B/L/rest
+          60.6 13.5 16.5 9.5
+    both, all pairs, 2-6 kAU (6576 pairs): 32.0 24.0 20.2 15.1 8.8; -0.0764; 0.1478; median G of the fainter star 15.53; above / on / below the ridge 14.6 79.5 5.9; pairs of class A/B/L/rest 63.5
+          18.1 10.6 7.8
+    both, all pairs, 6-20 kAU (3163 pairs): 32.6 24.2 19.7 15.3 8.2; -0.0665; 0.1565; median G of the fainter star 15.52; above / on / below the ridge 14.7 79.0 6.3; pairs of class A/B/L/rest 64.7
+          17.2 10.6 7.5
+    both, all pairs, 20-50 kAU (679 pairs): 33.3 22.1 22.3 15.0 7.3; -0.0367; 0.1555; median G of the fainter star 15.40; above / on / below the ridge 13.2 79.2 7.6; pairs of class A/B/L/rest 65.5
+          18.3 9.7 6.5
+  what the mass laws of (b) would do to a level: root of the mean factor of a wide bin over that of the close bin (photometry only)
+    b+, at 2-6 kAU, 6-20 kAU, 20-50 kAU: WB5, class A 0.9785 0.9756 0.9699; WB5, all pairs 0.9848 0.9825 0.9764; paper, class A 0.9916 0.9887 0.9853; paper, all pairs 0.9902 0.9852 0.9796; both,
+          class A 0.9861 0.9832 0.9791; both, all pairs 0.9887 0.9860 0.9806
+    b-, at 2-6 kAU, 6-20 kAU, 20-50 kAU: WB5, class A 1.0281 1.0274 1.0291; WB5, all pairs 1.0421 1.0424 1.0381; paper, class A 1.0132 1.0128 1.0123; paper, all pairs 1.0240 1.0252 1.0257; both,
+          class A 1.0198 1.0192 1.0194; both, all pairs 1.0349 1.0353 1.0319
+  the largest and the smallest factor on speeds, wide bin over close bin of the same sample, that any factor on the masses by kind of star (fifth of M_G x above, on, below the ridge) can give
+    masses between 1.0 and 1.3, WB5, class A: 2-6 kAU 1.0146, 0.9858 | 6-20 kAU 1.0156, 0.9848 | 20-50 kAU 1.0179, 0.9823
+    masses between 1.0 and 1.3, WB5, all pairs: 2-6 kAU 1.0149, 0.9853 | 6-20 kAU 1.0153, 0.9850 | 20-50 kAU 1.0178, 0.9830
+    masses between 1.0 and 1.3, paper, class A: 2-6 kAU 1.0053, 0.9937 | 6-20 kAU 1.0066, 0.9928 | 20-50 kAU 1.0080, 0.9904
+    masses between 1.0 and 1.3, paper, all pairs: 2-6 kAU 1.0079, 0.9914 | 6-20 kAU 1.0112, 0.9880 | 20-50 kAU 1.0142, 0.9854
+    masses between 1.0 and 1.3, both, class A: 2-6 kAU 1.0090, 0.9909 | 6-20 kAU 1.0102, 0.9896 | 20-50 kAU 1.0135, 0.9865
+    masses between 1.0 and 1.3, both, all pairs: 2-6 kAU 1.0116, 0.9882 | 6-20 kAU 1.0126, 0.9873 | 20-50 kAU 1.0150, 0.9853
+    masses between 0.8 and 1.6, WB5, class A: 2-6 kAU 1.0399, 0.9643 | 6-20 kAU 1.0413, 0.9618 | 20-50 kAU 1.0469, 0.9504
+    masses between 0.8 and 1.6, WB5, all pairs: 2-6 kAU 1.0388, 0.9602 | 6-20 kAU 1.0405, 0.9594 | 20-50 kAU 1.0471, 0.9550
+    masses between 0.8 and 1.6, paper, class A: 2-6 kAU 1.0127, 0.9808 | 6-20 kAU 1.0159, 0.9783 | 20-50 kAU 1.0201, 0.9709
+    masses between 0.8 and 1.6, paper, all pairs: 2-6 kAU 1.0209, 0.9748 | 6-20 kAU 1.0271, 0.9673 | 20-50 kAU 1.0354, 0.9565
+    masses between 0.8 and 1.6, both, class A: 2-6 kAU 1.0250, 0.9750 | 6-20 kAU 1.0258, 0.9731 | 20-50 kAU 1.0347, 0.9630
+    masses between 0.8 and 1.6, both, all pairs: 2-6 kAU 1.0304, 0.9673 | 6-20 kAU 1.0323, 0.9655 | 20-50 kAU 1.0389, 0.9619
+  READING R0, class A, masses between 1.0 and 1.3 by kind of star, the paper's pairs at 2-6 kAU over its close bin: largest factor on speeds 1.0053 (thresholds 1.02 and 1.0622) => "masses that err
+        by the kind of star cannot give the paper's excess at 2 to 6 kAU, whatever their errors within that range"
+      all pairs beside it: 1.0079; masses between 0.8 and 1.6: class A 1.0127, all pairs 1.0209
+
+W1, W2 [SIMULATED SKY, NOT DATA]. WIDE OVER CLOSE WITH THE KINDS OF STARS BALANCED; [5th, 95th] of 2,000 resamples, weights solved again in each; Newtonian skies of (a): mean (scatter)
+  WB5, 2-6 kAU, class A: Gamma_bal 0.9924 [0.9701, 1.0160] (skies 0.9999 (0.0123)), Gamma 0.9797 [0.9584, 1.0023] (skies 1.0000 (0.0120)), change +0.0127 [+0.0078, +0.0177]; effective number 3820 of
+        4272 close pairs; level of the wide bin 1.1919, of the balanced close pairs 1.2101, unweighted 1.2417; resamples without weights 0
+      W2, balanced in distance, total mass and G of the brighter star too (no reading): 0.9939 [0.9717, 1.0169] (skies 0.9999 (0.0123)), effective number 3608; resamples without weights 0
+  WB5, 2-6 kAU, all pairs: Gamma_bal 0.9935 [0.9771, 1.0107] (skies 1.0009 (0.0091)), Gamma 0.9805 [0.9643, 0.9978] (skies 1.0010 (0.0089)), change +0.0130 [+0.0090, +0.0170]; effective number 6759
+        of 7741 close pairs; level of the wide bin 1.1965, of the balanced close pairs 1.2123, unweighted 1.2446; resamples without weights 0
+      W2, balanced in distance, total mass and G of the brighter star too (no reading): 0.9968 [0.9803, 1.0143] (skies 1.0009 (0.0091)), effective number 6364; resamples without weights 0
+  WB5, 6-20 kAU, class A: Gamma_bal 1.0045 [0.9774, 1.0326] (skies 0.9978 (0.0146)), Gamma 0.9893 [0.9631, 1.0165] (skies 0.9980 (0.0144)), change +0.0151 [+0.0096, +0.0210]; effective number 3770
+        of 4272 close pairs; level of the wide bin 1.2154, of the balanced close pairs 1.2046, unweighted 1.2417; resamples without weights 0
+      W2, balanced in distance, total mass and G of the brighter star too (no reading): 1.0064 [0.9792, 1.0344] (skies 0.9979 (0.0148)), effective number 3444; resamples without weights 0
+  WB5, 6-20 kAU, all pairs: Gamma_bal 1.0168 [0.9953, 1.0383] (skies 1.0000 (0.0111)), Gamma 1.0031 [0.9818, 1.0241] (skies 1.0002 (0.0111)), change +0.0138 [+0.0097, +0.0179]; effective number 6764
+        of 7741 close pairs; level of the wide bin 1.2523, of the balanced close pairs 1.2111, unweighted 1.2446; resamples without weights 0
+      W2, balanced in distance, total mass and G of the brighter star too (no reading): 1.0213 [0.9997, 1.0432] (skies 1.0001 (0.0112)), effective number 6122; resamples without weights 0
+  paper, 2-6 kAU, class A: Gamma_bal 1.0074 [0.9755, 1.0397] (skies 1.0038 (0.0171)), Gamma 1.0022 [0.9708, 1.0344] (skies 1.0036 (0.0170)), change +0.0052 [+0.0005, +0.0101]; effective number 2458
+        of 2569 close pairs; level of the wide bin 1.2869, of the balanced close pairs 1.2681, unweighted 1.2813; resamples without weights 0
+      W2, balanced in distance, total mass and G of the brighter star too (no reading): 1.0139 [0.9806, 1.0474] (skies 1.0042 (0.0175)), effective number 2123; resamples without weights 0
+  paper, 2-6 kAU, all pairs: Gamma_bal 1.0064 [0.9794, 1.0337] (skies 1.0024 (0.0143)), Gamma 0.9992 [0.9727, 1.0272] (skies 1.0023 (0.0142)), change +0.0071 [+0.0034, +0.0110]; effective number
+        3383 of 3550 close pairs; level of the wide bin 1.2815, of the balanced close pairs 1.2654, unweighted 1.2835; resamples without weights 0
+      W2, balanced in distance, total mass and G of the brighter star too (no reading): 1.0096 [0.9816, 1.0374] (skies 1.0026 (0.0145)), effective number 2998; resamples without weights 0
+  paper, 6-20 kAU, class A: Gamma_bal 1.0048 [0.9641, 1.0476] (skies 1.0002 (0.0228)), Gamma 1.0013 [0.9612, 1.0441] (skies 1.0002 (0.0227)), change +0.0035 [-0.0028, +0.0099]; effective number 2397
+        of 2569 close pairs; level of the wide bin 1.2845, of the balanced close pairs 1.2724, unweighted 1.2813; resamples without weights 0
+      W2, balanced in distance, total mass and G of the brighter star too (no reading): 1.0130 [0.9722, 1.0577] (skies 1.0007 (0.0232)), effective number 1990; resamples without weights 0
+  paper, 6-20 kAU, all pairs: Gamma_bal 0.9938 [0.9570, 1.0325] (skies 0.9994 (0.0192)), Gamma 0.9853 [0.9486, 1.0239] (skies 0.9994 (0.0192)), change +0.0085 [+0.0037, +0.0133]; effective number
+        3304 of 3550 close pairs; level of the wide bin 1.2461, of the balanced close pairs 1.2616, unweighted 1.2835; resamples without weights 0
+      W2, balanced in distance, total mass and G of the brighter star too (no reading): 0.9973 [0.9599, 1.0360] (skies 0.9996 (0.0196)), effective number 2852; resamples without weights 0
+  both, 2-6 kAU, class A: Gamma_bal 0.9968 [0.9780, 1.0164] (skies 1.0009 (0.0103)), Gamma 0.9992 [0.9803, 1.0185] (skies 1.0010 (0.0103)), change -0.0024 [-0.0058, +0.0007]; effective number 6104
+        of 6841 close pairs; level of the wide bin 1.2187, of the balanced close pairs 1.2265, unweighted 1.2566; resamples without weights 0
+      W2, balanced in distance, total mass and G of the brighter star too (no reading): 0.9993 [0.9800, 1.0190] (skies 1.0011 (0.0103)), effective number 5621; resamples without weights 0
+  both, 2-6 kAU, all pairs: Gamma_bal 0.9966 [0.9825, 1.0114] (skies 1.0012 (0.0079)), Gamma 1.0000 [0.9856, 1.0151] (skies 1.0012 (0.0080)), change -0.0034 [-0.0060, -0.0008]; effective number 9950
+        of 11291 close pairs; level of the wide bin 1.2179, of the balanced close pairs 1.2262, unweighted 1.2569; resamples without weights 0
+      W2, balanced in distance, total mass and G of the brighter star too (no reading): 0.9997 [0.9852, 1.0149] (skies 1.0013 (0.0080)), effective number 9265; resamples without weights 0
+  both, 6-20 kAU, class A: Gamma_bal 1.0050 [0.9830, 1.0275] (skies 0.9984 (0.0122)), Gamma 1.0079 [0.9861, 1.0310] (skies 0.9986 (0.0123)), change -0.0029 [-0.0063, +0.0007]; effective number 6044
+        of 6841 close pairs; level of the wide bin 1.2351, of the balanced close pairs 1.2228, unweighted 1.2566; resamples without weights 0
+      W2, balanced in distance, total mass and G of the brighter star too (no reading): 1.0080 [0.9858, 1.0312] (skies 0.9987 (0.0125)), effective number 5382; resamples without weights 0
+  both, 6-20 kAU, all pairs: Gamma_bal 1.0109 [0.9924, 1.0303] (skies 0.9999 (0.0098)), Gamma 1.0155 [0.9967, 1.0346] (skies 1.0000 (0.0099)), change -0.0046 [-0.0076, -0.0017]; effective number
+        9885 of 11291 close pairs; level of the wide bin 1.2508, of the balanced close pairs 1.2240, unweighted 1.2569; resamples without weights 0
+      W2, balanced in distance, total mass and G of the brighter star too (no reading): 1.0149 [0.9964, 1.0341] (skies 1.0001 (0.0099)), effective number 8917; resamples without weights 0
+  the paper's pairs minus the test's sample
+  2-6 kAU, class A: Gamma_bal +0.0149 [-0.0233, +0.0535]; Gamma +0.0225 [-0.0152, +0.0605]
+  2-6 kAU, all pairs: Gamma_bal +0.0129 [-0.0189, +0.0451]; Gamma +0.0187 [-0.0118, +0.0514]
+  6-20 kAU, class A: Gamma_bal +0.0003 [-0.0483, +0.0524]; Gamma +0.0119 [-0.0361, +0.0633]
+  6-20 kAU, all pairs: Gamma_bal -0.0230 [-0.0658, +0.0206]; Gamma -0.0177 [-0.0605, +0.0249]
+
+W3 [SIMULATED SKY, NOT DATA]. AN EFFECTIVE CORRECTION FITTED ON THE PAIRS AT 0.2 to 2 kAU, no reading: g = a (by fifth of M_G) + b delta + e delta^2; [5th, 95th]
+  WB5, all close pairs (7691 of 7741): a 1st 1.0755 [1.0107, 1.1395], a 2nd 1.1520 [1.0878, 1.2232], a 3rd 1.2722 [1.2027, 1.3463], a 4th 1.3086 [1.2283, 1.3880], a 5th 1.4102 [1.3204, 1.5029], b
+        -0.0404 [-0.1142, +0.0406], e -0.0255 [-0.1321, +0.0830]; condition of positive factors needed: no, in 0 resamples
+  WB5, without the pairs above 1.414 (7626 of 7741): a 1st 1.0439 [0.9875, 1.0981], a 2nd 1.1057 [1.0475, 1.1701], a 3rd 1.2124 [1.1466, 1.2773], a 4th 1.2364 [1.1664, 1.3042], a 5th 1.3683 [1.2850,
+        1.4512], b -0.0335 [-0.1004, +0.0378], e -0.0414 [-0.1385, +0.0551]; condition of positive factors needed: no, in 0 resamples
+  paper, all close pairs (3541 of 3550): a 1st 1.1817 [1.1160, 1.2486], a 2nd 1.2503 [1.1675, 1.3337], a 3rd 1.3728 [1.2533, 1.4943], a 4th 1.3498 [1.1916, 1.5010], a 5th 1.5012 [1.3153, 1.6913], b
+        +0.0130 [-0.1290, +0.1599], e -0.1143 [-0.2960, +0.0907]; condition of positive factors needed: no, in 0 resamples
+  paper, without the pairs above 1.414 (3518 of 3550): a 1st 1.1627 [1.0972, 1.2268], a 2nd 1.2054 [1.1276, 1.2821], a 3rd 1.3362 [1.2241, 1.4526], a 4th 1.3122 [1.1647, 1.4564], a 5th 1.4175
+        [1.2454, 1.5950], b +0.0548 [-0.0803, +0.1984], e -0.1025 [-0.2705, +0.0801]; condition of positive factors needed: no, in 0 resamples
+  both, all close pairs (11232 of 11291): a 1st 1.1267 [1.0804, 1.1739], a 2nd 1.1933 [1.1417, 1.2475], a 3rd 1.3040 [1.2437, 1.3673], a 4th 1.3148 [1.2381, 1.3859], a 5th 1.4296 [1.3450, 1.5136], b
+        -0.0208 [-0.0880, +0.0497], e -0.0597 [-0.1523, +0.0329]; condition of positive factors needed: no, in 0 resamples
+  both, without the pairs above 1.414 (11144 of 11291): a 1st 1.1017 [1.0600, 1.1443], a 2nd 1.1484 [1.1019, 1.1969], a 3rd 1.2518 [1.1938, 1.3074], a 4th 1.2495 [1.1861, 1.3106], a 5th 1.3767
+        [1.3000, 1.4528], b -0.0034 [-0.0630, +0.0581], e -0.0701 [-0.1541, +0.0148]; condition of positive factors needed: no, in 0 resamples
+  the factor g by fifth of M_G, bright to faint, at three heights
+    WB5, delta +0.0: 1.0755 [1.0107, 1.1395] | 1.1520 [1.0878, 1.2232] | 1.2722 [1.2027, 1.3463] | 1.3086 [1.2283, 1.3880] | 1.4102 [1.3204, 1.5029]
+    WB5, delta -0.6: 1.0906 [1.0200, 1.1595] | 1.1671 [1.0813, 1.2540] | 1.2872 [1.2085, 1.3700] | 1.3236 [1.2410, 1.4068] | 1.4253 [1.3196, 1.5341]
+    WB5, delta +0.6: 1.0421 [0.9555, 1.1277] | 1.1186 [1.0261, 1.2143] | 1.2387 [1.1416, 1.3386] | 1.2751 [1.1799, 1.3706] | 1.3768 [1.2870, 1.4679]
+    paper, delta +0.0: 1.1817 [1.1160, 1.2486] | 1.2503 [1.1675, 1.3337] | 1.3728 [1.2533, 1.4943] | 1.3498 [1.1916, 1.5010] | 1.5012 [1.3153, 1.6913]
+    paper, delta -0.6: 1.1327 [1.0394, 1.2337] | 1.2013 [1.0924, 1.3199] | 1.3238 [1.1826, 1.4695] | 1.3008 [1.1272, 1.4675] | 1.4523 [1.2442, 1.6716]
+    paper, delta +0.6: 1.1483 [1.0231, 1.2881] | 1.2170 [1.0631, 1.3642] | 1.3394 [1.1688, 1.5109] | 1.3164 [1.1325, 1.5042] | 1.4679 [1.2909, 1.6502]
+    both, delta +0.0: 1.1267 [1.0804, 1.1739] | 1.1933 [1.1417, 1.2475] | 1.3040 [1.2437, 1.3673] | 1.3148 [1.2381, 1.3859] | 1.4296 [1.3450, 1.5136]
+    both, delta -0.6: 1.1177 [1.0642, 1.1744] | 1.1843 [1.1156, 1.2541] | 1.2950 [1.2264, 1.3663] | 1.3058 [1.2293, 1.3826] | 1.4206 [1.3272, 1.5193]
+    both, delta +0.6: 1.0927 [1.0243, 1.1643] | 1.1593 [1.0811, 1.2366] | 1.2700 [1.1848, 1.3539] | 1.2808 [1.1950, 1.3650] | 1.3956 [1.3128, 1.4771]
+  WB5, 2-6 kAU, class A: level observed 1.1919 [1.1512, 1.2360]; all close pairs: level predicted 1.2030 [1.1734, 1.2324], close bin 1.2313 [1.2027, 1.2597], Gamma_cal 0.9912 [0.9695, 1.0145] (skies
+        0.9999 (0.0121)); without the pairs above 1.414: level predicted 1.1532 [1.1269, 1.1794], close bin 1.1789 [1.1527, 1.2047], Gamma_cal 0.9906 [0.9688, 1.0140]
+  WB5, 2-6 kAU, all pairs: level observed 1.1965 [1.1643, 1.2292]; all close pairs: level predicted 1.2067 [1.1810, 1.2341], close bin 1.2342 [1.2088, 1.2596], Gamma_cal 0.9916 [0.9750, 1.0091]
+        (skies 1.0008 (0.0090)); without the pairs above 1.414: level predicted 1.1546 [1.1316, 1.1784], close bin 1.1805 [1.1586, 1.2030], Gamma_cal 0.9915 [0.9749, 1.0090]
+  WB5, 6-20 kAU, class A: level observed 1.2154 [1.1572, 1.2763]; all close pairs: level predicted 1.2006 [1.1712, 1.2304], close bin 1.2313 [1.2027, 1.2597], Gamma_cal 1.0019 [0.9755, 1.0301]
+        (skies 0.9979 (0.0145)); without the pairs above 1.414: level predicted 1.1509 [1.1242, 1.1781], close bin 1.1789 [1.1527, 1.2047], Gamma_cal 1.0013 [0.9749, 1.0295]
+  WB5, 6-20 kAU, all pairs: level observed 1.2523 [1.2069, 1.3001]; all close pairs: level predicted 1.2045 [1.1789, 1.2316], close bin 1.2342 [1.2088, 1.2596], Gamma_cal 1.0153 [0.9940, 1.0367]
+        (skies 1.0000 (0.0111)); without the pairs above 1.414: level predicted 1.1525 [1.1292, 1.1767], close bin 1.1805 [1.1586, 1.2030], Gamma_cal 1.0152 [0.9942, 1.0365]
+  paper, 2-6 kAU, class A: level observed 1.2869 [1.2200, 1.3592]; all close pairs: level predicted 1.2627 [1.2226, 1.3013], close bin 1.2729 [1.2327, 1.3100], Gamma_cal 1.0062 [0.9743, 1.0388]
+        (skies 1.0037 (0.0171)); without the pairs above 1.414: level predicted 1.2293 [1.1924, 1.2654], close bin 1.2383 [1.2010, 1.2738], Gamma_cal 1.0058 [0.9740, 1.0383]
+  paper, 2-6 kAU, all pairs: level observed 1.2815 [1.2243, 1.3397]; all close pairs: level predicted 1.2546 [1.2170, 1.2910], close bin 1.2715 [1.2341, 1.3074], Gamma_cal 1.0059 [0.9789, 1.0333]
+        (skies 1.0024 (0.0143)); without the pairs above 1.414: level predicted 1.2200 [1.1858, 1.2534], close bin 1.2360 [1.2016, 1.2701], Gamma_cal 1.0057 [0.9788, 1.0330]
+  paper, 6-20 kAU, class A: level observed 1.2845 [1.1920, 1.3829]; all close pairs: level predicted 1.2598 [1.2194, 1.2989], close bin 1.2729 [1.2327, 1.3100], Gamma_cal 1.0065 [0.9663, 1.0488]
+        (skies 1.0001 (0.0228)); without the pairs above 1.414: level predicted 1.2271 [1.1893, 1.2629], close bin 1.2383 [1.2010, 1.2738], Gamma_cal 1.0058 [0.9661, 1.0484]
+  paper, 6-20 kAU, all pairs: level observed 1.2461 [1.1631, 1.3363]; all close pairs: level predicted 1.2495 [1.2129, 1.2864], close bin 1.2715 [1.2341, 1.3074], Gamma_cal 0.9940 [0.9571, 1.0327]
+        (skies 0.9994 (0.0193)); without the pairs above 1.414: level predicted 1.2161 [1.1806, 1.2495], close bin 1.2360 [1.2016, 1.2701], Gamma_cal 0.9934 [0.9564, 1.0319]
+  both, 2-6 kAU, class A: level observed 1.2187 [1.1834, 1.2561]; all close pairs: level predicted 1.2276 [1.2043, 1.2507], close bin 1.2293 [1.2059, 1.2523], Gamma_cal 0.9999 [0.9814, 1.0192]
+        (skies 1.0010 (0.0102)); without the pairs above 1.414: level predicted 1.1835 [1.1624, 1.2039], close bin 1.1848 [1.1634, 1.2054], Gamma_cal 0.9997 [0.9812, 1.0190]
+  both, 2-6 kAU, all pairs: level observed 1.2179 [1.1895, 1.2464]; all close pairs: level predicted 1.2261 [1.2042, 1.2477], close bin 1.2268 [1.2059, 1.2476], Gamma_cal 1.0003 [0.9857, 1.0156]
+        (skies 1.0013 (0.0080)); without the pairs above 1.414: level predicted 1.1795 [1.1598, 1.1989], close bin 1.1807 [1.1613, 1.1999], Gamma_cal 1.0005 [0.9860, 1.0158]
+  both, 6-20 kAU, class A: level observed 1.2351 [1.1865, 1.2861]; all close pairs: level predicted 1.2254 [1.2023, 1.2481], close bin 1.2266 [1.2035, 1.2499], Gamma_cal 1.0084 [0.9864, 1.0317]
+        (skies 0.9987 (0.0123)); without the pairs above 1.414: level predicted 1.1815 [1.1608, 1.2018], close bin 1.1823 [1.1613, 1.2029], Gamma_cal 1.0082 [0.9864, 1.0316]
+  both, 6-20 kAU, all pairs: level observed 1.2508 [1.2117, 1.2941]; all close pairs: level predicted 1.2235 [1.2019, 1.2447], close bin 1.2238 [1.2026, 1.2449], Gamma_cal 1.0156 [0.9968, 1.0349]
+        (skies 1.0000 (0.0099)); without the pairs above 1.414: level predicted 1.1771 [1.1574, 1.1960], close bin 1.1778 [1.1586, 1.1970], Gamma_cal 1.0158 [0.9969, 1.0351]
+
+W4 [SIMULATED SKY, NOT DATA]. DESCRIPTIONS, no sentence: level in the close bin | at 2-6 kAU, [5th, 95th] (pairs), by parts; edges of thirds from the three closer bins of both samples
+  DR4 radial velocity for both stars, WB5: 7818 of 15555 pairs
+  DR4 radial velocity for both stars, paper: 5507 of 6154 pairs
+  G of the brighter star, WB5: to 13: 1.155 [1.118, 1.191] (3205) | 1.152 [1.112, 1.195] (2600); above 13: 1.308 [1.274, 1.344] (4536) | 1.247 [1.197, 1.298] (2304)
+  G of the brighter star, paper: to 13: 1.246 [1.206, 1.286] (2614) | 1.261 [1.196, 1.327] (1325); above 13: 1.387 [1.305, 1.466] (936) | 1.359 [1.235, 1.493] (347)
+  G of the brighter star, both: to 13: 1.196 [1.168, 1.223] (5819) | 1.188 [1.154, 1.225] (3925); above 13: 1.322 [1.290, 1.353] (5472) | 1.262 [1.215, 1.309] (2651)
+  G of the fainter star, WB5: to 14.8: 1.069 [1.016, 1.123] (1248) | 1.113 [1.053, 1.179] (1078); 14.8 to 16.1: 1.263 [1.221, 1.308] (2753) | 1.195 [1.140, 1.250] (1812); above 16.1: 1.290 [1.253,
+        1.328] (3740) | 1.242 [1.195, 1.295] (2014)
+  G of the fainter star, paper: to 14.8: 1.261 [1.215, 1.305] (2432) | 1.257 [1.191, 1.327] (1169); 14.8 to 16.1: 1.319 [1.246, 1.394] (914) | 1.319 [1.213, 1.441] (436); above 16.1: 1.396 [1.229,
+        1.564] (204) | (67)
+  G of the fainter star, both: to 14.8: 1.196 [1.160, 1.230] (3680) | 1.188 [1.142, 1.234] (2247); 14.8 to 16.1: 1.277 [1.241, 1.315] (3667) | 1.219 [1.171, 1.268] (2248); above 16.1: 1.296 [1.260,
+        1.332] (3944) | 1.249 [1.203, 1.301] (2081)
+  M_G of the heavier star, WB5: to 5.49: 1.144 [1.095, 1.195] (1827) | 1.105 [1.060, 1.152] (1725); 5.49 to 7.89: 1.198 [1.155, 1.245] (2474) | 1.196 [1.140, 1.253] (1641); above 7.89: 1.333 [1.293,
+        1.372] (3440) | 1.301 [1.237, 1.366] (1538)
+  M_G of the heavier star, paper: to 5.49: 1.208 [1.154, 1.264] (1395) | 1.244 [1.165, 1.327] (812); 5.49 to 7.89: 1.252 [1.192, 1.309] (1243) | 1.244 [1.148, 1.349] (563); above 7.89: 1.442 [1.358,
+        1.524] (912) | 1.453 [1.312, 1.601] (297)
+  M_G of the heavier star, both: to 5.49: 1.171 [1.135, 1.208] (3222) | 1.149 [1.108, 1.190] (2537); 5.49 to 7.89: 1.216 [1.181, 1.253] (3717) | 1.208 [1.159, 1.259] (2204); above 7.89: 1.356
+        [1.319, 1.390] (4352) | 1.326 [1.269, 1.386] (1835)
+  mass ratio, WB5: to 0.507: 1.237 [1.196, 1.280] (2787) | 1.183 [1.135, 1.233] (1849); 0.507 to 0.76: 1.248 [1.202, 1.294] (2517) | 1.212 [1.156, 1.269] (1616); above 0.76: 1.250 [1.204, 1.295]
+        (2437) | 1.196 [1.134, 1.262] (1439)
+  mass ratio, paper: to 0.507: 1.255 [1.184, 1.328] (819) | 1.264 [1.167, 1.371] (457); 0.507 to 0.76: 1.289 [1.225, 1.353] (1179) | 1.313 [1.211, 1.417] (581); above 0.76: 1.294 [1.240, 1.350]
+        (1552) | 1.265 [1.177, 1.358] (634)
+  mass ratio, both: to 0.507: 1.241 [1.206, 1.278] (3606) | 1.199 [1.156, 1.246] (2306); 0.507 to 0.76: 1.261 [1.223, 1.298] (3696) | 1.239 [1.188, 1.291] (2197); above 0.76: 1.267 [1.231, 1.302]
+        (3989) | 1.217 [1.166, 1.267] (2073)
+  total mass, WB5: to 0.976: 1.330 [1.291, 1.368] (3548) | 1.309 [1.243, 1.374] (1513); 0.976 to 1.39: 1.215 [1.171, 1.260] (2553) | 1.206 [1.152, 1.261] (1761); above 1.39: 1.108 [1.058, 1.156]
+        (1640) | 1.083 [1.038, 1.131] (1630)
+  total mass, paper: to 0.976: 1.408 [1.327, 1.485] (891) | 1.434 [1.289, 1.595] (281); 0.976 to 1.39: 1.272 [1.200, 1.341] (1048) | 1.269 [1.166, 1.377] (510); above 1.39: 1.223 [1.172, 1.275]
+        (1611) | 1.240 [1.162, 1.318] (881)
+  total mass, both: to 0.976: 1.346 [1.310, 1.379] (4439) | 1.328 [1.268, 1.390] (1794); 0.976 to 1.39: 1.232 [1.195, 1.268] (3601) | 1.220 [1.171, 1.269] (2271); above 1.39: 1.165 [1.130, 1.199]
+        (3251) | 1.138 [1.096, 1.179] (2511)
+  distance, pc, WB5: to 128: 1.357 [1.305, 1.410] (2167) | 1.347 [1.261, 1.435] (818); 128 to 182: 1.258 [1.216, 1.298] (2775) | 1.251 [1.192, 1.313] (1553); above 182: 1.146 [1.109, 1.186] (2799) |
+        1.116 [1.076, 1.158] (2533)
+  distance, pc, paper: to 128: 1.323 [1.274, 1.368] (2382) | 1.307 [1.231, 1.387] (928); 128 to 182: 1.227 [1.158, 1.299] (981) | 1.291 [1.200, 1.387] (589); above 182: 1.081 [0.955, 1.207] (187) |
+        1.093 [0.911, 1.278] (155)
+  distance, pc, both: to 128: 1.339 [1.304, 1.372] (4549) | 1.325 [1.267, 1.386] (1746); 128 to 182: 1.250 [1.213, 1.287] (3756) | 1.262 [1.210, 1.314] (2142); above 182: 1.142 [1.105, 1.180] (2986)
+        | 1.114 [1.076, 1.155] (2688)
+  galactic latitude, |b|, WB5: to 17.2: 1.257 [1.210, 1.302] (2453) | 1.189 [1.135, 1.246] (1629); 17.2 to 38.1: 1.196 [1.152, 1.239] (2594) | 1.182 [1.128, 1.237] (1650); above 38.1: 1.281 [1.238,
+        1.324] (2694) | 1.219 [1.162, 1.277] (1625)
+  galactic latitude, |b|, paper: to 17.2: 1.301 [1.238, 1.362] (1261) | 1.222 [1.127, 1.324] (574); 17.2 to 38.1: 1.259 [1.199, 1.322] (1110) | 1.295 [1.198, 1.399] (576); above 38.1: 1.288 [1.221,
+        1.357] (1179) | 1.332 [1.233, 1.438] (522)
+  galactic latitude, |b|, both: to 17.2: 1.272 [1.233, 1.309] (3714) | 1.198 [1.151, 1.247] (2203); 17.2 to 38.1: 1.215 [1.178, 1.249] (3704) | 1.211 [1.164, 1.257] (2226); above 38.1: 1.283 [1.247,
+        1.319] (3873) | 1.246 [1.196, 1.297] (2147)
+  mean BP-RP of the two stars, WB5: to 1.57: 1.135 [1.085, 1.185] (1785) | 1.093 [1.041, 1.148] (1456); 1.57 to 2.1: 1.214 [1.169, 1.259] (2465) | 1.189 [1.138, 1.243] (1893); above 2.1: 1.324
+        [1.284, 1.364] (3488) | 1.304 [1.240, 1.365] (1555)
+  mean BP-RP of the two stars, paper: to 1.57: 1.241 [1.191, 1.290] (1740) | 1.240 [1.162, 1.318] (903); 1.57 to 2.1: 1.252 [1.177, 1.321] (959) | 1.283 [1.180, 1.392] (488); above 2.1: 1.408
+        [1.326, 1.486] (851) | 1.412 [1.259, 1.580] (281)
+  mean BP-RP of the two stars, both: to 1.57: 1.187 [1.153, 1.222] (3525) | 1.149 [1.106, 1.192] (2359); 1.57 to 2.1: 1.224 [1.186, 1.263] (3424) | 1.208 [1.162, 1.256] (2381); above 2.1: 1.340
+        [1.305, 1.376] (4339) | 1.320 [1.261, 1.378] (1836)
+  class of height, WB5: A: 1.242 [1.207, 1.275] (4272) | 1.192 [1.151, 1.236] (2979); B: 1.201 [1.139, 1.264] (1189) | 1.225 [1.147, 1.298] (975); L: 1.268 [1.208, 1.328] (1429) | 1.161 [1.078,
+        1.250] (529); rest: 1.280 [1.200, 1.368] (851) | 1.209 [1.106, 1.320] (421)
+  class of height, paper: A: 1.281 [1.236, 1.324] (2569) | 1.287 [1.220, 1.359] (1196); B: 1.276 [1.149, 1.410] (332) | 1.261 [1.111, 1.423] (218); L: 1.361 [1.261, 1.463] (431) | 1.364 [1.191,
+        1.541] (167); rest: 1.168 [1.033, 1.300] (218) | (91)
+  class of height, both: A: 1.257 [1.229, 1.283] (6841) | 1.219 [1.183, 1.256] (4175); B: 1.218 [1.163, 1.274] (1521) | 1.231 [1.162, 1.297] (1193); L: 1.290 [1.239, 1.340] (1860) | 1.210 [1.134,
+        1.291] (696); rest: 1.258 [1.186, 1.327] (1069) | 1.192 [1.101, 1.287] (512)
+  larger ruwe, WB5: quarter 1: 1.241 [1.185, 1.296] (1780) | 1.120 [1.065, 1.177] (1305); quarter 2: 1.291 [1.235, 1.347] (1856) | 1.206 [1.142, 1.273] (1255); quarter 3: 1.256 [1.206, 1.306] (1981)
+        | 1.205 [1.144, 1.273] (1196); quarter 4: 1.197 [1.154, 1.242] (2124) | 1.264 [1.196, 1.335] (1148)
+  larger ruwe, paper: quarter 1: 1.268 [1.195, 1.337] (827) | 1.255 [1.144, 1.370] (447); quarter 2: 1.298 [1.219, 1.380] (848) | 1.251 [1.142, 1.369] (456); quarter 3: 1.232 [1.162, 1.309] (904) |
+        1.301 [1.180, 1.427] (410); quarter 4: 1.332 [1.259, 1.405] (971) | 1.333 [1.220, 1.452] (359)
+  larger ruwe, both: quarter 1: 1.250 [1.205, 1.293] (2607) | 1.155 [1.103, 1.206] (1752); quarter 2: 1.293 [1.245, 1.338] (2704) | 1.218 [1.164, 1.276] (1711); quarter 3: 1.249 [1.208, 1.290]
+        (2885) | 1.229 [1.173, 1.286] (1606); quarter 4: 1.240 [1.203, 1.276] (3095) | 1.280 [1.222, 1.339] (1507)
+  difference between the releases, formal errors, WB5: to 0.9: 1.261 [1.217, 1.304] (2597) | 1.168 [1.117, 1.222] (1639); 0.9 to 1.48: 1.235 [1.192, 1.281] (2618) | 1.225 [1.167, 1.285] (1609);
+        above 1.48: 1.238 [1.193, 1.283] (2524) | 1.197 [1.142, 1.253] (1656)
+  difference between the releases, formal errors, paper: to 0.9: 1.316 [1.255, 1.378] (1172) | 1.277 [1.177, 1.384] (543); 0.9 to 1.48: 1.304 [1.237, 1.367] (1195) | 1.270 [1.179, 1.367] (570);
+        above 1.48: 1.231 [1.169, 1.291] (1183) | 1.299 [1.202, 1.398] (558)
+  difference between the releases, formal errors, both: to 0.9: 1.278 [1.242, 1.314] (3769) | 1.195 [1.149, 1.246] (2182); 0.9 to 1.48: 1.257 [1.220, 1.294] (3813) | 1.236 [1.187, 1.286] (2179);
+        above 1.48: 1.236 [1.198, 1.272] (3707) | 1.222 [1.174, 1.271] (2214)
+  radial velocity of both stars, WB5: no: 1.293 [1.257, 1.328] (4405) | 1.264 [1.214, 1.317] (2163); yes: 1.181 [1.145, 1.219] (3336) | 1.143 [1.100, 1.187] (2741)
+  radial velocity of both stars, paper: no: 1.375 [1.264, 1.484] (443) | 1.402 [1.204, 1.610] (155); yes: 1.270 [1.230, 1.308] (3107) | 1.269 [1.210, 1.329] (1517)
+  radial velocity of both stars, both: no: 1.301 [1.267, 1.333] (4848) | 1.273 [1.225, 1.324] (2318); yes: 1.224 [1.196, 1.251] (6443) | 1.188 [1.153, 1.222] (4258)
+
+W5 [SIMULATED SKY, NOT DATA]. PAIRS ABOVE THE BOUND: counts with speeds in units of the photometric masses (step P) and with the effective correction, u / sqrt(G)
+  WB5, 0.2-2 kAU, 7741 pairs: photometric 1.414-2: 65, above 2: 50; corrected 1.414-2: 47, above 2: 35; reference 0.00, 0.00; G of the pairs 1.042 to 1.426
+  WB5, 2-6 kAU, 4904 pairs: photometric 1.414-2: 45, above 2: 19; corrected 1.414-2: 36, above 2: 12; reference 0.05, 0.00; G of the pairs 1.054 to 1.426
+  WB5, 6-20 kAU, 2384 pairs: photometric 1.414-2: 35, above 2: 16; corrected 1.414-2: 22, above 2: 13; reference 0.50, 0.12; G of the pairs 1.024 to 1.426
+  paper, 0.2-2 kAU, 3550 pairs: photometric 1.414-2: 23, above 2: 9; corrected 1.414-2: 18, above 2: 3; reference 0.00, 0.00; G of the pairs 1.001 to 1.502
+  paper, 2-6 kAU, 1672 pairs: photometric 1.414-2: 21, above 2: 2; corrected 1.414-2: 11, above 2: 2; reference 0.02, 0.00; G of the pairs 1.001 to 1.501
+  paper, 6-20 kAU, 779 pairs: photometric 1.414-2: 10, above 2: 1; corrected 1.414-2: 5, above 2: 1; reference 0.46, 0.19; G of the pairs 1.013 to 1.501
+  both, 0.2-2 kAU, 11291 pairs: photometric 1.414-2: 88, above 2: 59; corrected 1.414-2: 67, above 2: 38; reference 0.00, 0.00; G of the pairs 1.066 to 1.431
+  both, 2-6 kAU, 6576 pairs: photometric 1.414-2: 66, above 2: 21; corrected 1.414-2: 44, above 2: 14; reference 0.07, 0.00; G of the pairs 1.066 to 1.431
+  both, 6-20 kAU, 3163 pairs: photometric 1.414-2: 45, above 2: 17; corrected 1.414-2: 25, above 2: 14; reference 0.96, 0.31; G of the pairs 1.066 to 1.431
+
+W6 [SIMULATED SKY, NOT DATA]. BY TRIM, a description: Gamma and Gamma_bal with the pairs up to u, sky and reference trimmed alike; [5th, 95th]; skies: mean of Gamma_bal on (a) (scatter) and on (g)
+  WB5, 2-6 kAU, class A: u up to 1: not read: gate; u up to 1.2 (2879, 4108 pairs): Gamma 0.9780 [0.9593, 0.9978], Gamma_bal 0.9861 [0.9666, 1.0067] (skies 1.0002 (0.0121), 1.0039); u up to 1.414
+        (2937, 4220 pairs): Gamma 0.9678 [0.9488, 0.9884], Gamma_bal 0.9789 [0.9589, 1.0002] (skies 0.9999 (0.0123), 1.0072); u up to 2 (2967, 4247 pairs): Gamma 0.9797 [0.9584, 1.0023], Gamma_bal
+        0.9924 [0.9701, 1.0160] (skies 0.9999 (0.0123), 1.0182)
+  WB5, 2-6 kAU, all pairs: u up to 1: not read: gate; u up to 1.2 (4748, 7439 pairs): Gamma 0.9844 [0.9697, 0.9991], Gamma_bal 0.9945 [0.9797, 1.0096] (skies 1.0011 (0.0090), 1.0051); u up to 1.414
+        (4840, 7626 pairs): Gamma 0.9767 [0.9615, 0.9925], Gamma_bal 0.9893 [0.9734, 1.0051] (skies 1.0009 (0.0091), 1.0084); u up to 2 (4885, 7691 pairs): Gamma 0.9805 [0.9643, 0.9978], Gamma_bal
+        0.9935 [0.9771, 1.0107] (skies 1.0009 (0.0091), 1.0191)
+  WB5, 6-20 kAU, class A: u up to 1: not read: gate; u up to 1.2: not read: gate; u up to 1.414 (1433, 4220 pairs): Gamma 0.9698 [0.9462, 0.9944], Gamma_bal 0.9834 [0.9592, 1.0082] (skies 0.9974
+        (0.0146), 1.0056); u up to 2 (1455, 4247 pairs): Gamma 0.9893 [0.9631, 1.0165], Gamma_bal 1.0045 [0.9774, 1.0326] (skies 0.9978 (0.0146), 1.0212)
+  WB5, 6-20 kAU, all pairs: u up to 1: not read: gate; u up to 1.2: not read: gate; u up to 1.414 (2333, 7626 pairs): Gamma 0.9915 [0.9719, 1.0105], Gamma_bal 1.0049 [0.9853, 1.0247] (skies 0.9998
+        (0.0110), 1.0083); u up to 2 (2368, 7691 pairs): Gamma 1.0031 [0.9818, 1.0241], Gamma_bal 1.0168 [0.9953, 1.0383] (skies 1.0000 (0.0111), 1.0236)
+  paper, 2-6 kAU, class A: u up to 1: not read: gate; u up to 1.2 (1157, 2470 pairs): Gamma 0.9992 [0.9720, 1.0274], Gamma_bal 0.9999 [0.9724, 1.0284] (skies 1.0039 (0.0172), 1.0145); u up to 1.414
+        (1177, 2544 pairs): Gamma 0.9815 [0.9543, 1.0102], Gamma_bal 0.9849 [0.9565, 1.0143] (skies 1.0038 (0.0171), 1.0236); u up to 2 (1195, 2562 pairs): Gamma 1.0022 [0.9708, 1.0344], Gamma_bal
+        1.0074 [0.9755, 1.0397] (skies 1.0038 (0.0171), 1.0463)
+  paper, 2-6 kAU, all pairs: u up to 1: not read: gate; u up to 1.2 (1616, 3420 pairs): Gamma 0.9962 [0.9728, 1.0200], Gamma_bal 0.9993 [0.9756, 1.0235] (skies 1.0023 (0.0143), 1.0131); u up to
+        1.414 (1649, 3518 pairs): Gamma 0.9836 [0.9595, 1.0083], Gamma_bal 0.9904 [0.9658, 1.0156] (skies 1.0024 (0.0143), 1.0222); u up to 2 (1670, 3541 pairs): Gamma 0.9992 [0.9727, 1.0272],
+        Gamma_bal 1.0064 [0.9794, 1.0337] (skies 1.0024 (0.0143), 1.0445)
+  paper, 6-20 kAU, class A: u up to 1: not read: gate; u up to 1.2 (561, 2470 pairs): Gamma 0.9922 [0.9580, 1.0286], Gamma_bal 0.9916 [0.9565, 1.0274] (skies 1.0004 (0.0226), 1.0030); u up to 1.414
+        (574, 2544 pairs): Gamma 0.9797 [0.9441, 1.0174], Gamma_bal 0.9815 [0.9453, 1.0196] (skies 1.0001 (0.0227), 1.0053); u up to 2 (582, 2562 pairs): Gamma 1.0013 [0.9612, 1.0441], Gamma_bal
+        1.0048 [0.9641, 1.0476] (skies 1.0002 (0.0228), 1.0117)
+  paper, 6-20 kAU, all pairs: u up to 1: not read: gate; u up to 1.2: not read: gate; u up to 1.414 (768, 3518 pairs): Gamma 0.9636 [0.9306, 0.9973], Gamma_bal 0.9715 [0.9383, 1.0050] (skies 0.9993
+        (0.0190), 1.0034); u up to 2 (778, 3541 pairs): Gamma 0.9853 [0.9486, 1.0239], Gamma_bal 0.9938 [0.9570, 1.0325] (skies 0.9994 (0.0192), 1.0093)
+  both, 2-6 kAU, class A: u up to 1: not read: gate; u up to 1.2 (4036, 6578 pairs): Gamma 0.9917 [0.9757, 1.0088], Gamma_bal 0.9899 [0.9739, 1.0065] (skies 1.0012 (0.0101), 1.0068); u up to 1.414
+        (4114, 6764 pairs): Gamma 0.9832 [0.9666, 1.0003], Gamma_bal 0.9807 [0.9640, 0.9978] (skies 1.0009 (0.0103), 1.0117); u up to 2 (4162, 6809 pairs): Gamma 0.9992 [0.9803, 1.0185], Gamma_bal
+        0.9968 [0.9780, 1.0164] (skies 1.0009 (0.0103), 1.0259)
+  both, 2-6 kAU, all pairs: u up to 1: not read: gate; u up to 1.2 (6364, 10859 pairs): Gamma 0.9970 [0.9839, 1.0103], Gamma_bal 0.9955 [0.9826, 1.0085] (skies 1.0014 (0.0078), 1.0071); u up to
+        1.414 (6489, 11144 pairs): Gamma 0.9919 [0.9787, 1.0055], Gamma_bal 0.9893 [0.9760, 1.0030] (skies 1.0013 (0.0079), 1.0119); u up to 2 (6555, 11232 pairs): Gamma 1.0000 [0.9856, 1.0151],
+        Gamma_bal 0.9966 [0.9825, 1.0114] (skies 1.0012 (0.0079), 1.0254)
+  both, 6-20 kAU, class A: u up to 1: not read: gate; u up to 1.2: not read: gate; u up to 1.414 (2007, 6764 pairs): Gamma 0.9862 [0.9657, 1.0061], Gamma_bal 0.9835 [0.9630, 1.0035] (skies 0.9981
+        (0.0122), 1.0054); u up to 2 (2037, 6809 pairs): Gamma 1.0079 [0.9861, 1.0310], Gamma_bal 1.0050 [0.9830, 1.0275] (skies 0.9984 (0.0122), 1.0184)
+  both, 6-20 kAU, all pairs: u up to 1: not read: gate; u up to 1.2: not read: gate; u up to 1.414 (3101, 11144 pairs): Gamma 1.0000 [0.9829, 1.0165], Gamma_bal 0.9963 [0.9792, 1.0126] (skies 0.9997
+        (0.0097), 1.0071); u up to 2 (3146, 11232 pairs): Gamma 1.0155 [0.9967, 1.0346], Gamma_bal 1.0109 [0.9924, 1.0303] (skies 0.9999 (0.0098), 1.0201)
+
+W7 [SIMULATED SKY, NOT DATA]. COUNTS of pairs by u: in (1.414, 2] and in (2, 4], all pairs (class A); in brackets the reference for all pairs
+  WB5: 0.2-2 kAU 65 and 50 of 7741 (27 and 25 of 4272) [0.00, 0.00] | 2-6 kAU 45 and 19 of 4904 (30 and 12 of 2979) [0.05, 0.00] | 6-20 kAU 35 and 16 of 2384 (22 and 7 of 1462) [0.50, 0.12] | 20-50
+        kAU 7 and 6 of 526 (6 and 3 of 337) [3.71, 1.55]
+  paper: 0.2-2 kAU 23 and 9 of 3550 (18 and 7 of 2569) [0.00, 0.00] | 2-6 kAU 21 and 2 of 1672 (18 and 1 of 1196) [0.02, 0.00] | 6-20 kAU 10 and 1 of 779 (8 and 1 of 583) [0.46, 0.19] | 20-50 kAU 2
+        and 1 of 153 (1 and 1 of 108) [1.15, 0.14]
+  both: 0.2-2 kAU 88 and 59 of 11291 (45 and 32 of 6841) [0.00, 0.00] | 2-6 kAU 66 and 21 of 6576 (48 and 13 of 4175) [0.07, 0.00] | 6-20 kAU 45 and 17 of 3163 (30 and 8 of 2045) [0.96, 0.31] |
+        20-50 kAU 9 and 7 of 679 (7 and 4 of 445) [4.86, 1.69]
+
+READINGS OF W [SIMULATED SKY, NOT DATA], class A; all pairs beside
+  R0, from the gates record: largest factor on speeds 1.0053 (all pairs 1.0080) => "masses that err by the kind of star cannot give the paper's excess at 2 to 6 kAU, whatever their errors within
+        that range"
+  R1, the paper's pairs, 2-6 kAU: Gamma_bal 1.0074 [0.9755, 1.0397]; skies 1.0038, scatter 0.0171; distance +0.21 => "with the kinds of stars balanced, the paper's value at 2 to 6 kAU does not
+        differ from the Newtonian value"
+      R1b, the skies of (g), companions' motion at the matched share: mean 1.0463, their scatter 0.0198; distance in scatters of (a) -2.27 => "below"
+      Gamma 1.0022 [0.9708, 1.0344]; change +0.0052 [+0.0005, +0.0101], tolerance 0.01 => "the change is not resolved"
+      all pairs: Gamma_bal 1.0064 [0.9794, 1.0337], distance +0.28; Gamma 0.9992; change +0.0071 [+0.0034, +0.0110]
+  R2, paper minus the test's sample, 2-6 kAU: +0.0149 [-0.0233, +0.0535] => "not resolved"
+      beside it, no reading: 2.5th to 97.5th [-0.0306, +0.0609]; skies of (a) +0.0040, scatter 0.0204, distance +0.54; all pairs +0.0129 [-0.0189, +0.0451]
+  R3, both samples as one, 2-6 kAU: Gamma_bal 0.9968 [0.9780, 1.0164]; skies 1.0009, scatter 0.0103; distance -0.40 => "with the kinds of stars balanced, the value does not differ from the Newtonian
+        value"; Gamma 0.9992 [0.9803, 1.0185]
+      all pairs: Gamma_bal 0.9966 [0.9825, 1.0114], distance -0.58; Gamma 1.0000; change -0.0034 [-0.0060, -0.0008]
+  R3, both samples as one, 6-20 kAU: Gamma_bal 1.0050 [0.9830, 1.0275]; skies 0.9984, scatter 0.0122; distance +0.54 => "with the kinds of stars balanced, the value does not differ from the
+        Newtonian value"; Gamma 1.0079 [0.9861, 1.0310]
+      all pairs: Gamma_bal 1.0109 [0.9924, 1.0303], distance +1.12; Gamma 1.0155; change -0.0046 [-0.0076, -0.0017]
+  an excess that remains is not read as stronger gravity; a value that does not differ does not show that the masses were the cause unless the balance lowered it; no verdict on a law of gravity is
+        drawn
+SIMULATED SKY, NOT DATA: done in 51 s
+finished 2026-12-23T17:07:10Z; total run time 51.1 s

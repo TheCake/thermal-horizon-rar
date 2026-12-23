@@ -1,0 +1,652 @@
+dr4_wx_weigh.py mode gates; started 2026-12-23T16:46:19Z (UTC, from the clock)
+program calcs/dr4_wx_weigh.py SHA-256 c0e6f33400601d76a80411383c39e8abdac958af561df0d88f455f0aaf6d7e9c
+imported calcs/dr4_wx_height.py SHA-256 ad209dbdeff42967d471a2232f9306e3bd3ffd22e3bb996866287231ff9c420d
+imported calcs/dr4_wx_jeans.py SHA-256 11884e00f32fe9df4b2e832d1d4ee3a7723a595912792c18f02238a5d3b751e0
+imported calcs/dr4_wx_form.py SHA-256 efb529fe38a527d81733b3c7016fd1fb12797dde0a66b8ba921ec9c9151b07fa
+imported calcs/dr4_wx_uneq.py SHA-256 3999b6b119758422a197ef03a00853e6197a517a6bed0840e977f5ee7dd33b39
+imported calcs/dr4_wx_rad.py SHA-256 7e5fed1ed96a7f953f797200a8d1045eb33abeb6111eaffa7f34a2cd7341b9e2
+imported calcs/dr4_wx_idx.py SHA-256 0daf60dac902300c4fdeb67ac69daeb3cf32c93f737baf0eed24258c65f31b2c
+imported calcs/dr4_wx_read.py SHA-256 aa5a2525c6da6aa8ee4e44074e2e53edc169c2a0d65d8e7e73b69ede2380ace2 (asserted)
+imported calcs/dr4_wx_common.py SHA-256 9d2aae6c52f46f9a0823794efbfcd80cfcf01730c7e354f708412fa0b75d758a (asserted)
+imported calcs/dr4_wx_e3.py SHA-256 c053408a8f365602465915e6852b7c0d4cb83442d69d2b6cdb8a9591912b1a54
+imported calcs/dr4_wx_match.py SHA-256 951dd7e20fc1953cce10552752e00b2c3d23148779b151112a0dace29eb5536c
+imported calcs/dr4_wx_p1pairs.py SHA-256 1fc72798883325c6d9c749300804e5aafa9834f63d01e999712e79c376f551d9
+imported calcs/dr4_wx_noise.py SHA-256 8ac6112d5c7352875097142050ab2a19447ca695861e97c085b6f7a392acb83a
+factor file data/dr4_wx_factors_kke.txt sha256 1a082660e2242b6ef033c0e8308a4d21ba3bccfde0a8778ef678eeb127a2f87f: k [1.054, 1.208, 1.112, 1.078, 1.062], kE [1.499, 1.449, 1.416, 1.449, 1.424] (by
+      angular slice)
+sample wb5: calcs/dr4_wx_common.load_pairs() (properties only; measured velocities removed); main sample 15555 pairs; bins 7741/4904/2384/526; pairs without a surviving reference draw 0
+sample p1: calcs/dr4_wx_p1pairs.load_pairs_p1() (properties only; measured velocities removed); main sample 6154 pairs; bins 3550/1672/779/153; pairs without a surviving reference draw 0
+pairs in both samples: 0
+paper's pairs: 14070; without a radial velocity: catalogue 3780, DR4 rule 89; with one in the catalogue but not under the DR4 rule 0; samples main 6154 (without: 1388, 41)
+BP-RP: EDR3, data/edr3_binaries.fits.gz through data/dr4_wx_height_cols.npz; source ids and G of 21709 clean pairs equal those of the loaders
+setup 42.4 s; 800 skies per case, the same random numbers in every case; 2000 resamples per sky (class A, 2-6 kAU, the two samples), weights solved again in each; form of the reference fitted on
+      every sky
+
+W0. THE KINDS OF STARS IN THE BINS, from photometry and the reference orbits alone (no velocity); eccentricities of the reference: two-part form of step Q
+  fifths of M_G: edges 5.804, 7.776, 9.278, 10.503 (all stars of the close pairs of both samples; 0 stars exactly at an edge)
+  composition (c-weighted): share of the photometric mass in the fifths of M_G, bright to faint, per cent; mean delta; mean delta^2
+    WB5, class A, 0.2-2 kAU (4272 pairs): 17.9 24.7 24.5 20.7 12.3; -0.0105; 0.0318; median G of the fainter star 15.85
+    WB5, class A, 2-6 kAU (2979 pairs): 27.6 26.1 22.6 16.0 7.7; -0.0143; 0.0314; median G of the fainter star 15.73
+    WB5, class A, 6-20 kAU (1462 pairs): 27.9 26.5 22.0 16.5 7.1; -0.0015; 0.0306; median G of the fainter star 15.70
+    WB5, class A, 20-50 kAU (337 pairs): 29.2 23.9 26.8 14.2 5.8; +0.0143; 0.0324; median G of the fainter star 15.55
+    WB5, all pairs, 0.2-2 kAU (7741 pairs): 20.5 20.7 21.2 21.2 16.4; -0.0238; 0.1623; median G of the fainter star 16.11; above / on / below the ridge 13.0 76.7 10.4; pairs of class A/B/L/rest 55.2
+          15.4 18.5 11.0
+    WB5, all pairs, 2-6 kAU (4904 pairs): 29.3 22.7 21.0 17.3 9.7; -0.0932; 0.1582; median G of the fainter star 15.91; above / on / below the ridge 16.1 78.0 6.0; pairs of class A/B/L/rest 60.7
+          19.9 10.8 8.6
+    WB5, all pairs, 6-20 kAU (2384 pairs): 30.1 22.3 20.6 17.7 9.3; -0.0846; 0.1659; median G of the fainter star 15.87; above / on / below the ridge 16.4 77.1 6.5; pairs of class A/B/L/rest 61.3
+          19.3 11.2 8.2
+    WB5, all pairs, 20-50 kAU (526 pairs): 31.3 19.9 22.8 17.2 8.9; -0.0498; 0.1621; median G of the fainter star 15.70; above / on / below the ridge 14.1 78.3 7.6; pairs of class A/B/L/rest 64.1
+          19.0 10.1 6.8
+    paper, class A, 0.2-2 kAU (2569 pairs): 34.7 30.5 18.9 9.2 6.8; +0.0314; 0.0274; median G of the fainter star 13.54
+    paper, class A, 2-6 kAU (1196 pairs): 38.0 31.0 19.5 7.4 4.1; +0.0183; 0.0292; median G of the fainter star 13.77
+    paper, class A, 6-20 kAU (583 pairs): 37.2 33.3 18.6 7.9 3.0; +0.0296; 0.0309; median G of the fainter star 13.81
+    paper, class A, 20-50 kAU (108 pairs): 37.3 30.9 22.5 7.9 1.3; +0.0426; 0.0320; median G of the fainter star 13.80
+    paper, all pairs, 0.2-2 kAU (3550 pairs): 34.5 27.0 18.2 10.7 9.7; +0.0156; 0.1103; median G of the fainter star 13.96; above / on / below the ridge 7.8 85.1 7.1; pairs of class A/B/L/rest 72.4
+          9.4 12.1 6.1
+    paper, all pairs, 2-6 kAU (1672 pairs): 40.0 27.8 17.7 8.5 6.1; -0.0265; 0.1168; median G of the fainter star 13.96; above / on / below the ridge 10.1 84.0 5.9; pairs of class A/B/L/rest 71.5
+          13.0 10.0 5.4
+    paper, all pairs, 6-20 kAU (779 pairs): 40.0 29.8 17.1 8.2 4.9; -0.0116; 0.1280; median G of the fainter star 13.91; above / on / below the ridge 9.4 84.9 5.8; pairs of class A/B/L/rest 74.8
+          10.8 8.9 5.5
+    paper, all pairs, 20-50 kAU (153 pairs): 39.9 29.3 20.7 7.8 2.3; +0.0070; 0.1353; median G of the fainter star 13.85; above / on / below the ridge 10.4 82.1 7.5; pairs of class A/B/L/rest 70.6
+          15.7 8.5 5.2
+    both, class A, 0.2-2 kAU (6841 pairs): 24.2 26.8 22.4 16.3 10.2; +0.0052; 0.0302; median G of the fainter star 15.21
+    both, class A, 2-6 kAU (4175 pairs): 30.5 27.5 21.7 13.5 6.7; -0.0050; 0.0308; median G of the fainter star 15.28
+    both, class A, 6-20 kAU (2045 pairs): 30.5 28.5 21.0 14.1 5.9; +0.0073; 0.0307; median G of the fainter star 15.27
+    both, class A, 20-50 kAU (445 pairs): 31.2 25.6 25.8 12.7 4.7; +0.0214; 0.0323; median G of the fainter star 15.10
+    both, all pairs, 0.2-2 kAU (11291 pairs): 24.9 22.7 20.3 17.9 14.3; -0.0115; 0.1460; median G of the fainter star 15.64; above / on / below the ridge 11.3 79.3 9.3; pairs of class A/B/L/rest
+          60.6 13.5 16.5 9.5
+    both, all pairs, 2-6 kAU (6576 pairs): 32.0 24.0 20.2 15.1 8.7; -0.0763; 0.1477; median G of the fainter star 15.53; above / on / below the ridge 14.6 79.5 5.9; pairs of class A/B/L/rest 63.5
+          18.1 10.6 7.8
+    both, all pairs, 6-20 kAU (3163 pairs): 32.6 24.2 19.8 15.3 8.2; -0.0665; 0.1565; median G of the fainter star 15.52; above / on / below the ridge 14.7 79.0 6.3; pairs of class A/B/L/rest 64.7
+          17.2 10.6 7.5
+    both, all pairs, 20-50 kAU (679 pairs): 33.3 22.1 22.3 15.0 7.3; -0.0367; 0.1559; median G of the fainter star 15.40; above / on / below the ridge 13.2 79.2 7.6; pairs of class A/B/L/rest 65.5
+          18.3 9.7 6.5
+  what the mass laws of (b) would do to a level: root of the mean factor of a wide bin over that of the close bin (photometry only)
+    b+, at 2-6 kAU, 6-20 kAU, 20-50 kAU: WB5, class A 0.9784 0.9756 0.9699; WB5, all pairs 0.9847 0.9825 0.9764; paper, class A 0.9914 0.9886 0.9852; paper, all pairs 0.9900 0.9852 0.9795; both,
+          class A 0.9860 0.9831 0.9791; both, all pairs 0.9886 0.9860 0.9807
+    b-, at 2-6 kAU, 6-20 kAU, 20-50 kAU: WB5, class A 1.0282 1.0274 1.0291; WB5, all pairs 1.0421 1.0423 1.0381; paper, class A 1.0133 1.0128 1.0123; paper, all pairs 1.0241 1.0251 1.0257; both,
+          class A 1.0199 1.0192 1.0194; both, all pairs 1.0349 1.0352 1.0318
+  the largest and the smallest factor on speeds, wide bin over close bin of the same sample, that any factor on the masses by kind of star (fifth of M_G x above, on, below the ridge) can give
+    masses between 1.0 and 1.3, WB5, class A: 2-6 kAU 1.0146, 0.9857 | 6-20 kAU 1.0156, 0.9848 | 20-50 kAU 1.0180, 0.9823
+    masses between 1.0 and 1.3, WB5, all pairs: 2-6 kAU 1.0149, 0.9853 | 6-20 kAU 1.0153, 0.9850 | 20-50 kAU 1.0178, 0.9829
+    masses between 1.0 and 1.3, paper, class A: 2-6 kAU 1.0053, 0.9936 | 6-20 kAU 1.0066, 0.9928 | 20-50 kAU 1.0080, 0.9904
+    masses between 1.0 and 1.3, paper, all pairs: 2-6 kAU 1.0080, 0.9914 | 6-20 kAU 1.0112, 0.9880 | 20-50 kAU 1.0142, 0.9853
+    masses between 1.0 and 1.3, both, class A: 2-6 kAU 1.0090, 0.9908 | 6-20 kAU 1.0102, 0.9896 | 20-50 kAU 1.0136, 0.9865
+    masses between 1.0 and 1.3, both, all pairs: 2-6 kAU 1.0116, 0.9882 | 6-20 kAU 1.0126, 0.9873 | 20-50 kAU 1.0150, 0.9852
+    masses between 0.8 and 1.6, WB5, class A: 2-6 kAU 1.0400, 0.9642 | 6-20 kAU 1.0413, 0.9617 | 20-50 kAU 1.0468, 0.9504
+    masses between 0.8 and 1.6, WB5, all pairs: 2-6 kAU 1.0388, 0.9600 | 6-20 kAU 1.0404, 0.9594 | 20-50 kAU 1.0472, 0.9550
+    masses between 0.8 and 1.6, paper, class A: 2-6 kAU 1.0127, 0.9807 | 6-20 kAU 1.0159, 0.9782 | 20-50 kAU 1.0201, 0.9708
+    masses between 0.8 and 1.6, paper, all pairs: 2-6 kAU 1.0210, 0.9747 | 6-20 kAU 1.0271, 0.9673 | 20-50 kAU 1.0354, 0.9564
+    masses between 0.8 and 1.6, both, class A: 2-6 kAU 1.0251, 0.9748 | 6-20 kAU 1.0259, 0.9731 | 20-50 kAU 1.0348, 0.9630
+    masses between 0.8 and 1.6, both, all pairs: 2-6 kAU 1.0305, 0.9672 | 6-20 kAU 1.0322, 0.9654 | 20-50 kAU 1.0389, 0.9619
+  READING R0, class A, masses between 1.0 and 1.3 by kind of star, the paper's pairs at 2-6 kAU over its close bin: largest factor on speeds 1.0053 (thresholds 1.02 and 1.0622) => "masses that err
+        by the kind of star cannot give the paper's excess at 2 to 6 kAU, whatever their errors within that range"
+      all pairs beside it: 1.0080; masses between 0.8 and 1.6: class A 1.0127, all pairs 1.0210
+  companion share wb5: [0.04, 0.07, 0.08, 0.06] (data/dr4_wx_sky.txt L66-69; step R, separation bins)
+  companion share p1: [0.01, 0.1, 0.03, 0.0] (data/dr4_wx_e3_sky_p1.txt L55-58; EDR3 mode, kE measured; the DR4-mode share is not in that record)
+
+  (skies "a": 800, 124 s)
+  (skies "a x1.05": 800, 106 s)
+  (skies "b+": 800, 93 s)
+  (skies "b+ x1.05": 800, 76 s)
+  (skies "b-": 800, 93 s)
+  (skies "b- x1.05": 800, 77 s)
+  (skies "c+": 800, 154 s)
+  (skies "c-": 800, 155 s)
+  (skies "paper x1.05": 800, 77 s)
+  (skies "g": 800, 110 s)
+  (skies "h step K 0.03": 200, 15 s)
+  (skies "h step K 0.05": 200, 15 s)
+  (skies "h step K 0.10": 200, 15 s)
+  (skies "h log-normal 0.03": 200, 15 s)
+  (skies "h log-normal 0.05": 200, 15 s)
+  (skies "h log-normal 0.10": 200, 15 s)
+
+(a), (b) NEWTONIAN SKIES: mean (scatter per sky) of Gamma_bal and Gamma; 800 skies; marks: the mean of Gamma_bal within 0.01 of 1, and of 1.05 with the speeds of the wide pairs x 1.05
+  (a) masses true, WB5, 2-6 kAU, class A: Gamma_bal 0.9998 (0.0123) PASS, Gamma 1.0000 (0.0120); speeds x 1.05: Gamma_bal 1.0498 (0.0129) PASS, Gamma 1.0500 (0.0126); change -0.0002 (0.0026);
+        effective number 3818 of 4272 close pairs; wider balance 0.9999 (0.0123), effective number 3605; Gamma_cal (W3) 0.9999 (0.0121)
+  (a) masses true, WB5, 2-6 kAU, all pairs: Gamma_bal 1.0008 (0.0091) PASS, Gamma 1.0010 (0.0089); speeds x 1.05: Gamma_bal 1.0509 (0.0095) PASS, Gamma 1.0510 (0.0093); change -0.0002 (0.0023);
+        effective number 6759 of 7741 close pairs; wider balance 1.0009 (0.0091), effective number 6365; Gamma_cal (W3) 1.0008 (0.0090)
+  (a) masses true, WB5, 6-20 kAU, class A: Gamma_bal 0.9978 (0.0146) PASS, Gamma 0.9980 (0.0144); speeds x 1.05: Gamma_bal 1.0471 (0.0153) PASS, Gamma 1.0473 (0.0151); change -0.0002 (0.0028);
+        effective number 3770 of 4272 close pairs; wider balance 0.9979 (0.0148), effective number 3444; Gamma_cal (W3) 0.9979 (0.0145)
+  (a) masses true, WB5, 6-20 kAU, all pairs: Gamma_bal 1.0000 (0.0111) PASS, Gamma 1.0002 (0.0110); speeds x 1.05: Gamma_bal 1.0493 (0.0116) PASS, Gamma 1.0495 (0.0116); change -0.0001 (0.0022);
+        effective number 6766 of 7741 close pairs; wider balance 1.0001 (0.0112), effective number 6126; Gamma_cal (W3) 1.0000 (0.0111)
+  (a) masses true, WB5, 20-50 kAU, class A: Gamma_bal 0.9968 (0.0282) PASS, Gamma 0.9971 (0.0278); speeds x 1.05: Gamma_bal 1.0413 (0.0291) PASS, Gamma 1.0416 (0.0286); change -0.0003 (0.0035);
+        effective number 3474 of 4272 close pairs; wider balance 0.9970 (0.0283), effective number 3248; Gamma_cal (W3) 0.9970 (0.0279)
+  (a) masses true, WB5, 20-50 kAU, all pairs: Gamma_bal 0.9992 (0.0239) PASS, Gamma 0.9993 (0.0237); speeds x 1.05: Gamma_bal 1.0422 (0.0245) PASS, Gamma 1.0423 (0.0242); change -0.0001 (0.0022);
+        effective number 6713 of 7741 close pairs; wider balance 0.9993 (0.0239), effective number 6132; Gamma_cal (W3) 0.9992 (0.0239)
+  (a) masses true, paper, 2-6 kAU, class A: Gamma_bal 1.0038 (0.0171) PASS, Gamma 1.0036 (0.0170); speeds x 1.05: Gamma_bal 1.0540 (0.0180) PASS, Gamma 1.0538 (0.0178); change +0.0002 (0.0020);
+        effective number 2458 of 2569 close pairs; wider balance 1.0042 (0.0175), effective number 2122; Gamma_cal (W3) 1.0037 (0.0171)
+  (a) masses true, paper, 2-6 kAU, all pairs: Gamma_bal 1.0024 (0.0143) PASS, Gamma 1.0023 (0.0142); speeds x 1.05: Gamma_bal 1.0524 (0.0150) PASS, Gamma 1.0523 (0.0149); change +0.0001 (0.0019);
+        effective number 3383 of 3550 close pairs; wider balance 1.0026 (0.0145), effective number 2996; Gamma_cal (W3) 1.0024 (0.0143)
+  (a) masses true, paper, 6-20 kAU, class A: Gamma_bal 1.0002 (0.0228) PASS, Gamma 1.0002 (0.0227); speeds x 1.05: Gamma_bal 1.0495 (0.0239) PASS, Gamma 1.0495 (0.0238); change +0.0000 (0.0025);
+        effective number 2396 of 2569 close pairs; wider balance 1.0007 (0.0232), effective number 1990; Gamma_cal (W3) 1.0001 (0.0228)
+  (a) masses true, paper, 6-20 kAU, all pairs: Gamma_bal 0.9994 (0.0192) PASS, Gamma 0.9995 (0.0192); speeds x 1.05: Gamma_bal 1.0482 (0.0201) PASS, Gamma 1.0482 (0.0200); change -0.0001 (0.0023);
+        effective number 3305 of 3550 close pairs; wider balance 0.9996 (0.0196), effective number 2853; Gamma_cal (W3) 0.9994 (0.0193)
+  (a) masses true, paper, 20-50 kAU, class A: Gamma_bal 0.9945 (0.0474) PASS, Gamma 0.9944 (0.0473); speeds x 1.05: Gamma_bal 1.0368 (0.0489) FAILED, Gamma 1.0368 (0.0488); change +0.0001 (0.0038);
+        effective number 2234 of 2569 close pairs; wider balance 0.9952 (0.0475), effective number 1730; Gamma_cal (W3) 0.9944 (0.0473)
+  (a) masses true, paper, 20-50 kAU, all pairs: Gamma_bal 0.9951 (0.0407) PASS, Gamma 0.9952 (0.0406); speeds x 1.05: Gamma_bal 1.0362 (0.0420) FAILED, Gamma 1.0363 (0.0420); change -0.0001
+        (0.0036); effective number 2996 of 3550 close pairs; wider balance 0.9956 (0.0407), effective number 2257; Gamma_cal (W3) 0.9952 (0.0407)
+  (a) masses true, both, 2-6 kAU, class A: Gamma_bal 1.0009 (0.0103) PASS, Gamma 1.0010 (0.0103); speeds x 1.05: Gamma_bal 1.0509 (0.0108) PASS, Gamma 1.0510 (0.0108); change -0.0000 (0.0017);
+        effective number 6100 of 6841 close pairs; wider balance 1.0011 (0.0103), effective number 5618; Gamma_cal (W3) 1.0010 (0.0102)
+  (a) masses true, both, 2-6 kAU, all pairs: Gamma_bal 1.0013 (0.0079) PASS, Gamma 1.0012 (0.0080); speeds x 1.05: Gamma_bal 1.0513 (0.0083) PASS, Gamma 1.0513 (0.0084); change +0.0000 (0.0013);
+        effective number 9948 of 11291 close pairs; wider balance 1.0013 (0.0080), effective number 9264; Gamma_cal (W3) 1.0013 (0.0080)
+  (a) masses true, both, 6-20 kAU, class A: Gamma_bal 0.9984 (0.0122) PASS, Gamma 0.9986 (0.0124); speeds x 1.05: Gamma_bal 1.0477 (0.0128) PASS, Gamma 1.0479 (0.0130); change -0.0002 (0.0017);
+        effective number 6044 of 6841 close pairs; wider balance 0.9987 (0.0125), effective number 5382; Gamma_cal (W3) 0.9986 (0.0123)
+  (a) masses true, both, 6-20 kAU, all pairs: Gamma_bal 0.9999 (0.0098) PASS, Gamma 1.0000 (0.0099); speeds x 1.05: Gamma_bal 1.0491 (0.0103) PASS, Gamma 1.0491 (0.0104); change -0.0000 (0.0014);
+        effective number 9888 of 11291 close pairs; wider balance 1.0001 (0.0099), effective number 8920; Gamma_cal (W3) 1.0000 (0.0099)
+  (a) masses true, both, 20-50 kAU, class A: Gamma_bal 0.9964 (0.0243) PASS, Gamma 0.9966 (0.0243); speeds x 1.05: Gamma_bal 1.0404 (0.0250) PASS, Gamma 1.0406 (0.0250); change -0.0002 (0.0028);
+        effective number 5423 of 6841 close pairs; wider balance 0.9967 (0.0244), effective number 4879; Gamma_cal (W3) 0.9967 (0.0243)
+  (a) masses true, both, 20-50 kAU, all pairs: Gamma_bal 0.9985 (0.0204) PASS, Gamma 0.9985 (0.0206); speeds x 1.05: Gamma_bal 1.0411 (0.0210) PASS, Gamma 1.0411 (0.0212); change +0.0000 (0.0020);
+        effective number 9592 of 11291 close pairs; wider balance 0.9986 (0.0205), effective number 8486; Gamma_cal (W3) 0.9986 (0.0206)
+  (b) masses err, second factor as given, WB5, 2-6 kAU, class A: Gamma_bal 0.9993 (0.0122) PASS, Gamma 0.9787 (0.0118); speeds x 1.05: Gamma_bal 1.0492 (0.0128) PASS, Gamma 1.0276 (0.0124); change
+        +0.0206 (0.0026); effective number 3818 of 4272 close pairs; wider balance 0.9998 (0.0122), effective number 3605; Gamma_cal (W3) 1.0007 (0.0121)
+  (b) masses err, second factor as given, WB5, 2-6 kAU, all pairs: Gamma_bal 0.9991 (0.0090) PASS, Gamma 0.9859 (0.0088); speeds x 1.05: Gamma_bal 1.0491 (0.0095) PASS, Gamma 1.0351 (0.0093); change
+        +0.0133 (0.0022); effective number 6759 of 7741 close pairs; wider balance 1.0006 (0.0091), effective number 6365; Gamma_cal (W3) 0.9987 (0.0090)
+  (b) masses err, second factor as given, WB5, 6-20 kAU, class A: Gamma_bal 0.9957 (0.0145) PASS, Gamma 0.9723 (0.0142); speeds x 1.05: Gamma_bal 1.0449 (0.0153) PASS, Gamma 1.0204 (0.0149); change
+        +0.0233 (0.0027); effective number 3770 of 4272 close pairs; wider balance 0.9966 (0.0148), effective number 3444; Gamma_cal (W3) 0.9974 (0.0146)
+  (b) masses err, second factor as given, WB5, 6-20 kAU, all pairs: Gamma_bal 0.9972 (0.0111) PASS, Gamma 0.9815 (0.0110); speeds x 1.05: Gamma_bal 1.0464 (0.0116) PASS, Gamma 1.0299 (0.0115);
+        change +0.0157 (0.0022); effective number 6766 of 7741 close pairs; wider balance 0.9988 (0.0113), effective number 6126; Gamma_cal (W3) 0.9967 (0.0111)
+  (b) masses err, second factor as given, WB5, 20-50 kAU, class A: Gamma_bal 0.9874 (0.0278) FAILED, Gamma 0.9596 (0.0267); speeds x 1.05: Gamma_bal 1.0316 (0.0287) FAILED, Gamma 1.0026 (0.0276);
+        change +0.0278 (0.0035); effective number 3474 of 4272 close pairs; wider balance 0.9893 (0.0279), effective number 3248; Gamma_cal (W3) 0.9897 (0.0277)
+  (b) masses err, second factor as given, WB5, 20-50 kAU, all pairs: Gamma_bal 0.9867 (0.0233) FAILED, Gamma 0.9655 (0.0227); speeds x 1.05: Gamma_bal 1.0296 (0.0239) FAILED, Gamma 1.0074 (0.0233);
+        change +0.0213 (0.0023); effective number 6713 of 7741 close pairs; wider balance 0.9888 (0.0234), effective number 6132; Gamma_cal (W3) 0.9867 (0.0233)
+  (b) masses err, second factor as given, paper, 2-6 kAU, class A: Gamma_bal 1.0028 (0.0172) PASS, Gamma 0.9952 (0.0170); speeds x 1.05: Gamma_bal 1.0529 (0.0180) PASS, Gamma 1.0449 (0.0179); change
+        +0.0076 (0.0023); effective number 2458 of 2569 close pairs; wider balance 1.0046 (0.0176), effective number 2122; Gamma_cal (W3) 1.0029 (0.0172)
+  (b) masses err, second factor as given, paper, 2-6 kAU, all pairs: Gamma_bal 1.0008 (0.0144) PASS, Gamma 0.9922 (0.0143); speeds x 1.05: Gamma_bal 1.0507 (0.0151) PASS, Gamma 1.0417 (0.0150);
+        change +0.0086 (0.0021); effective number 3383 of 3550 close pairs; wider balance 1.0027 (0.0145), effective number 2996; Gamma_cal (W3) 1.0006 (0.0144)
+  (b) masses err, second factor as given, paper, 6-20 kAU, class A: Gamma_bal 0.9989 (0.0230) PASS, Gamma 0.9887 (0.0226); speeds x 1.05: Gamma_bal 1.0481 (0.0241) PASS, Gamma 1.0374 (0.0237);
+        change +0.0102 (0.0029); effective number 2396 of 2569 close pairs; wider balance 1.0008 (0.0233), effective number 1990; Gamma_cal (W3) 0.9990 (0.0229)
+  (b) masses err, second factor as given, paper, 6-20 kAU, all pairs: Gamma_bal 0.9981 (0.0193) PASS, Gamma 0.9847 (0.0190); speeds x 1.05: Gamma_bal 1.0469 (0.0202) PASS, Gamma 1.0328 (0.0199);
+        change +0.0135 (0.0027); effective number 3305 of 3550 close pairs; wider balance 1.0006 (0.0196), effective number 2853; Gamma_cal (W3) 0.9980 (0.0193)
+  (b) masses err, second factor as given, paper, 20-50 kAU, class A: Gamma_bal 0.9900 (0.0475) PASS, Gamma 0.9776 (0.0469); speeds x 1.05: Gamma_bal 1.0321 (0.0489) FAILED, Gamma 1.0191 (0.0483);
+        change +0.0125 (0.0043); effective number 2234 of 2569 close pairs; wider balance 0.9925 (0.0477), effective number 1730; Gamma_cal (W3) 0.9902 (0.0474)
+  (b) masses err, second factor as given, paper, 20-50 kAU, all pairs: Gamma_bal 0.9926 (0.0409) PASS, Gamma 0.9742 (0.0401); speeds x 1.05: Gamma_bal 1.0337 (0.0419) FAILED, Gamma 1.0145 (0.0412);
+        change +0.0184 (0.0041); effective number 2996 of 3550 close pairs; wider balance 0.9963 (0.0411), effective number 2257; Gamma_cal (W3) 0.9928 (0.0409)
+  (b) masses err, second factor as given, both, 2-6 kAU, class A: Gamma_bal 1.0001 (0.0103) PASS, Gamma 0.9997 (0.0103); speeds x 1.05: Gamma_bal 1.0500 (0.0108) PASS, Gamma 1.0496 (0.0108); change
+        +0.0004 (0.0017); effective number 6100 of 6841 close pairs; wider balance 1.0011 (0.0103), effective number 5618; Gamma_cal (W3) 1.0008 (0.0102)
+  (b) masses err, second factor as given, both, 2-6 kAU, all pairs: Gamma_bal 0.9995 (0.0079) PASS, Gamma 1.0043 (0.0080); speeds x 1.05: Gamma_bal 1.0494 (0.0083) PASS, Gamma 1.0545 (0.0084);
+        change -0.0048 (0.0013); effective number 9948 of 11291 close pairs; wider balance 1.0012 (0.0080), effective number 9264; Gamma_cal (W3) 0.9998 (0.0080)
+  (b) masses err, second factor as given, both, 6-20 kAU, class A: Gamma_bal 0.9964 (0.0123) PASS, Gamma 0.9957 (0.0124); speeds x 1.05: Gamma_bal 1.0456 (0.0129) PASS, Gamma 1.0449 (0.0130); change
+        +0.0007 (0.0017); effective number 6044 of 6841 close pairs; wider balance 0.9977 (0.0126), effective number 5382; Gamma_cal (W3) 0.9974 (0.0124)
+  (b) masses err, second factor as given, both, 6-20 kAU, all pairs: Gamma_bal 0.9974 (0.0098) PASS, Gamma 1.0016 (0.0100); speeds x 1.05: Gamma_bal 1.0465 (0.0103) PASS, Gamma 1.0509 (0.0104);
+        change -0.0042 (0.0014); effective number 9888 of 11291 close pairs; wider balance 0.9994 (0.0100), effective number 8920; Gamma_cal (W3) 0.9980 (0.0099)
+  (b) masses err, second factor as given, both, 20-50 kAU, class A: Gamma_bal 0.9881 (0.0241) FAILED, Gamma 0.9888 (0.0241); speeds x 1.05: Gamma_bal 1.0318 (0.0249) FAILED, Gamma 1.0325 (0.0249);
+        change -0.0007 (0.0027); effective number 5423 of 6841 close pairs; wider balance 0.9902 (0.0242), effective number 4879; Gamma_cal (W3) 0.9895 (0.0241)
+  (b) masses err, second factor as given, both, 20-50 kAU, all pairs: Gamma_bal 0.9882 (0.0202) FAILED, Gamma 0.9921 (0.0204); speeds x 1.05: Gamma_bal 1.0307 (0.0207) FAILED, Gamma 1.0348 (0.0209);
+        change -0.0040 (0.0020); effective number 9592 of 11291 close pairs; wider balance 0.9907 (0.0203), effective number 8486; Gamma_cal (W3) 0.9893 (0.0203)
+  (b) masses err, second factor reversed, WB5, 2-6 kAU, class A: Gamma_bal 1.0007 (0.0127) PASS, Gamma 1.0280 (0.0125); speeds x 1.05: Gamma_bal 1.0506 (0.0133) PASS, Gamma 1.0793 (0.0131); change
+        -0.0273 (0.0027); effective number 3818 of 4272 close pairs; wider balance 1.0002 (0.0127), effective number 3605; Gamma_cal (W3) 0.9991 (0.0123)
+  (b) masses err, second factor reversed, WB5, 2-6 kAU, all pairs: Gamma_bal 1.0035 (0.0095) PASS, Gamma 1.0432 (0.0094); speeds x 1.05: Gamma_bal 1.0533 (0.0099) PASS, Gamma 1.0950 (0.0099); change
+        -0.0397 (0.0022); effective number 6759 of 7741 close pairs; wider balance 1.0018 (0.0095), effective number 6365; Gamma_cal (W3) 1.0039 (0.0094)
+  (b) masses err, second factor reversed, WB5, 6-20 kAU, class A: Gamma_bal 1.0007 (0.0150) PASS, Gamma 1.0273 (0.0150); speeds x 1.05: Gamma_bal 1.0501 (0.0157) PASS, Gamma 1.0779 (0.0157); change
+        -0.0265 (0.0028); effective number 3770 of 4272 close pairs; wider balance 0.9999 (0.0152), effective number 3444; Gamma_cal (W3) 0.9989 (0.0146)
+  (b) masses err, second factor reversed, WB5, 6-20 kAU, all pairs: Gamma_bal 1.0041 (0.0114) PASS, Gamma 1.0443 (0.0116); speeds x 1.05: Gamma_bal 1.0533 (0.0119) PASS, Gamma 1.0955 (0.0121);
+        change -0.0403 (0.0022); effective number 6766 of 7741 close pairs; wider balance 1.0022 (0.0115), effective number 6126; Gamma_cal (W3) 1.0045 (0.0114)
+  (b) masses err, second factor reversed, WB5, 20-50 kAU, class A: Gamma_bal 1.0091 (0.0290) PASS, Gamma 1.0365 (0.0294); speeds x 1.05: Gamma_bal 1.0539 (0.0299) PASS, Gamma 1.0826 (0.0302); change
+        -0.0275 (0.0035); effective number 3474 of 4272 close pairs; wider balance 1.0073 (0.0291), effective number 3248; Gamma_cal (W3) 1.0068 (0.0287)
+  (b) masses err, second factor reversed, WB5, 20-50 kAU, all pairs: Gamma_bal 1.0152 (0.0248) FAILED, Gamma 1.0513 (0.0254); speeds x 1.05: Gamma_bal 1.0586 (0.0254) PASS, Gamma 1.0961 (0.0260);
+        change -0.0360 (0.0023); effective number 6713 of 7741 close pairs; wider balance 1.0129 (0.0248), effective number 6132; Gamma_cal (W3) 1.0153 (0.0248)
+  (b) masses err, second factor reversed, paper, 2-6 kAU, class A: Gamma_bal 1.0049 (0.0174) PASS, Gamma 1.0168 (0.0175); speeds x 1.05: Gamma_bal 1.0549 (0.0183) PASS, Gamma 1.0674 (0.0183); change
+        -0.0119 (0.0019); effective number 2458 of 2569 close pairs; wider balance 1.0037 (0.0179), effective number 2122; Gamma_cal (W3) 1.0045 (0.0173)
+  (b) masses err, second factor reversed, paper, 2-6 kAU, all pairs: Gamma_bal 1.0040 (0.0147) PASS, Gamma 1.0262 (0.0148); speeds x 1.05: Gamma_bal 1.0535 (0.0154) PASS, Gamma 1.0768 (0.0155);
+        change -0.0222 (0.0017); effective number 3383 of 3550 close pairs; wider balance 1.0022 (0.0150), effective number 2996; Gamma_cal (W3) 1.0042 (0.0147)
+  (b) masses err, second factor reversed, paper, 6-20 kAU, class A: Gamma_bal 1.0023 (0.0231) PASS, Gamma 1.0138 (0.0232); speeds x 1.05: Gamma_bal 1.0515 (0.0242) PASS, Gamma 1.0636 (0.0243);
+        change -0.0115 (0.0023); effective number 2396 of 2569 close pairs; wider balance 1.0011 (0.0234), effective number 1990; Gamma_cal (W3) 1.0020 (0.0230)
+  (b) masses err, second factor reversed, paper, 6-20 kAU, all pairs: Gamma_bal 1.0027 (0.0196) PASS, Gamma 1.0263 (0.0199); speeds x 1.05: Gamma_bal 1.0512 (0.0205) PASS, Gamma 1.0760 (0.0208);
+        change -0.0236 (0.0021); effective number 3305 of 3550 close pairs; wider balance 1.0005 (0.0199), effective number 2853; Gamma_cal (W3) 1.0028 (0.0196)
+  (b) masses err, second factor reversed, paper, 20-50 kAU, class A: Gamma_bal 0.9997 (0.0478) PASS, Gamma 1.0096 (0.0482); speeds x 1.05: Gamma_bal 1.0422 (0.0494) PASS, Gamma 1.0525 (0.0498);
+        change -0.0099 (0.0032); effective number 2234 of 2569 close pairs; wider balance 0.9986 (0.0478), effective number 1730; Gamma_cal (W3) 0.9994 (0.0477)
+  (b) masses err, second factor reversed, paper, 20-50 kAU, all pairs: Gamma_bal 1.0012 (0.0408) PASS, Gamma 1.0248 (0.0416); speeds x 1.05: Gamma_bal 1.0423 (0.0421) PASS, Gamma 1.0669 (0.0430);
+        change -0.0236 (0.0031); effective number 2996 of 3550 close pairs; wider balance 0.9982 (0.0407), effective number 2257; Gamma_cal (W3) 1.0010 (0.0407)
+  (b) masses err, second factor reversed, both, 2-6 kAU, class A: Gamma_bal 1.0020 (0.0105) PASS, Gamma 1.0052 (0.0105); speeds x 1.05: Gamma_bal 1.0520 (0.0111) PASS, Gamma 1.0553 (0.0110); change
+        -0.0032 (0.0018); effective number 6100 of 6841 close pairs; wider balance 1.0012 (0.0106), effective number 5618; Gamma_cal (W3) 1.0013 (0.0104)
+  (b) masses err, second factor reversed, both, 2-6 kAU, all pairs: Gamma_bal 1.0037 (0.0082) PASS, Gamma 1.0109 (0.0083); speeds x 1.05: Gamma_bal 1.0534 (0.0086) PASS, Gamma 1.0610 (0.0087);
+        change -0.0072 (0.0014); effective number 9948 of 11291 close pairs; wider balance 1.0019 (0.0083), effective number 9264; Gamma_cal (W3) 1.0033 (0.0083)
+  (b) masses err, second factor reversed, both, 6-20 kAU, class A: Gamma_bal 1.0013 (0.0125) PASS, Gamma 1.0012 (0.0126); speeds x 1.05: Gamma_bal 1.0506 (0.0131) PASS, Gamma 1.0505 (0.0132); change
+        +0.0001 (0.0018); effective number 6044 of 6841 close pairs; wider balance 1.0003 (0.0128), effective number 5382; Gamma_cal (W3) 1.0005 (0.0126)
+  (b) masses err, second factor reversed, both, 6-20 kAU, all pairs: Gamma_bal 1.0038 (0.0100) PASS, Gamma 1.0077 (0.0102); speeds x 1.05: Gamma_bal 1.0529 (0.0105) PASS, Gamma 1.0569 (0.0107);
+        change -0.0039 (0.0015); effective number 9888 of 11291 close pairs; wider balance 1.0017 (0.0102), effective number 8920; Gamma_cal (W3) 1.0033 (0.0101)
+  (b) masses err, second factor reversed, both, 20-50 kAU, class A: Gamma_bal 1.0070 (0.0248) PASS, Gamma 1.0005 (0.0247); speeds x 1.05: Gamma_bal 1.0512 (0.0255) PASS, Gamma 1.0445 (0.0254);
+        change +0.0065 (0.0028); effective number 5423 of 6841 close pairs; wider balance 1.0052 (0.0249), effective number 4879; Gamma_cal (W3) 1.0061 (0.0249)
+  (b) masses err, second factor reversed, both, 20-50 kAU, all pairs: Gamma_bal 1.0122 (0.0212) FAILED, Gamma 1.0036 (0.0212); speeds x 1.05: Gamma_bal 1.0550 (0.0216) PASS, Gamma 1.0460 (0.0217);
+        change +0.0086 (0.0021); effective number 9592 of 11291 close pairs; wider balance 1.0094 (0.0212), effective number 8486; Gamma_cal (W3) 1.0111 (0.0213)
+
+(c) printed, no mark: companions with mass and light (step P, f 0.159, uniform mass ratio) and the mass laws of (b) at the simulated heights; and the skies with the paper's pairs at 2-6 kAU alone x
+      1.05
+  c+, WB5, 2-6 kAU, class A: Gamma_bal 0.9987 (0.0127), Gamma 0.9787 (0.0126); effective number 3542; wider balance 0.9998 (0.0129); Gamma_cal 0.9978 (0.0128)
+  c+, WB5, 2-6 kAU, all pairs: Gamma_bal 0.9986 (0.0092), Gamma 0.9762 (0.0092); effective number 6942; wider balance 1.0003 (0.0093); Gamma_cal 0.9986 (0.0092)
+  c+, WB5, 6-20 kAU, class A: Gamma_bal 0.9976 (0.0162), Gamma 0.9769 (0.0161); effective number 3517; wider balance 0.9986 (0.0164); Gamma_cal 0.9968 (0.0163)
+  c+, WB5, 6-20 kAU, all pairs: Gamma_bal 0.9961 (0.0115), Gamma 0.9726 (0.0115); effective number 6861; wider balance 0.9979 (0.0117); Gamma_cal 0.9961 (0.0115)
+  c+, WB5, 20-50 kAU, class A: Gamma_bal 0.9876 (0.0301), Gamma 0.9636 (0.0294); effective number 3303; wider balance 0.9899 (0.0304); Gamma_cal 0.9867 (0.0301)
+  c+, WB5, 20-50 kAU, all pairs: Gamma_bal 0.9785 (0.0230), Gamma 0.9543 (0.0225); effective number 6686; wider balance 0.9803 (0.0231); Gamma_cal 0.9784 (0.0230)
+  c+, paper, 2-6 kAU, class A: Gamma_bal 1.0015 (0.0179), Gamma 0.9923 (0.0178); effective number 2162; wider balance 1.0037 (0.0184); Gamma_cal 1.0010 (0.0179)
+  c+, paper, 2-6 kAU, all pairs: Gamma_bal 0.9999 (0.0149), Gamma 0.9860 (0.0148); effective number 3415; wider balance 1.0022 (0.0151); Gamma_cal 0.9999 (0.0149)
+  c+, paper, 6-20 kAU, class A: Gamma_bal 0.9973 (0.0243), Gamma 0.9868 (0.0242); effective number 2127; wider balance 0.9994 (0.0249); Gamma_cal 0.9964 (0.0244)
+  c+, paper, 6-20 kAU, all pairs: Gamma_bal 0.9949 (0.0196), Gamma 0.9784 (0.0195); effective number 3339; wider balance 0.9976 (0.0200); Gamma_cal 0.9948 (0.0196)
+  c+, paper, 20-50 kAU, class A: Gamma_bal 0.9854 (0.0486), Gamma 0.9737 (0.0478); effective number 1990; wider balance 0.9881 (0.0492); Gamma_cal 0.9841 (0.0483)
+  c+, paper, 20-50 kAU, all pairs: Gamma_bal 0.9806 (0.0405), Gamma 0.9613 (0.0402); effective number 3101; wider balance 0.9842 (0.0407); Gamma_cal 0.9804 (0.0404)
+  c+, both, 2-6 kAU, class A: Gamma_bal 0.9995 (0.0107), Gamma 0.9985 (0.0108); effective number 5542; wider balance 1.0009 (0.0108); Gamma_cal 1.0002 (0.0107)
+  c+, both, 2-6 kAU, all pairs: Gamma_bal 0.9990 (0.0082), Gamma 0.9982 (0.0083); effective number 10161; wider balance 1.0008 (0.0082); Gamma_cal 0.9996 (0.0082)
+  c+, both, 6-20 kAU, class A: Gamma_bal 0.9975 (0.0138), Gamma 0.9976 (0.0140); effective number 5478; wider balance 0.9990 (0.0141); Gamma_cal 0.9985 (0.0139)
+  c+, both, 6-20 kAU, all pairs: Gamma_bal 0.9958 (0.0101), Gamma 0.9967 (0.0104); effective number 9987; wider balance 0.9979 (0.0102); Gamma_cal 0.9967 (0.0102)
+  c+, both, 20-50 kAU, class A: Gamma_bal 0.9873 (0.0254), Gamma 0.9910 (0.0257); effective number 5113; wider balance 0.9898 (0.0255); Gamma_cal 0.9888 (0.0255)
+  c+, both, 20-50 kAU, all pairs: Gamma_bal 0.9791 (0.0197), Gamma 0.9850 (0.0203); effective number 9578; wider balance 0.9813 (0.0198); Gamma_cal 0.9802 (0.0199)
+  c-, WB5, 2-6 kAU, class A: Gamma_bal 1.0020 (0.0133), Gamma 1.0264 (0.0134); effective number 3542; wider balance 1.0008 (0.0134); Gamma_cal 0.9984 (0.0130)
+  c-, WB5, 2-6 kAU, all pairs: Gamma_bal 1.0033 (0.0096), Gamma 1.0326 (0.0097); effective number 6942; wider balance 1.0014 (0.0097); Gamma_cal 1.0034 (0.0096)
+  c-, WB5, 6-20 kAU, class A: Gamma_bal 1.0024 (0.0167), Gamma 1.0277 (0.0169); effective number 3517; wider balance 1.0012 (0.0168); Gamma_cal 0.9988 (0.0165)
+  c-, WB5, 6-20 kAU, all pairs: Gamma_bal 1.0035 (0.0118), Gamma 1.0343 (0.0122); effective number 6861; wider balance 1.0014 (0.0120); Gamma_cal 1.0035 (0.0118)
+  c-, WB5, 20-50 kAU, class A: Gamma_bal 1.0063 (0.0315), Gamma 1.0360 (0.0323); effective number 3303; wider balance 1.0038 (0.0317); Gamma_cal 1.0023 (0.0312)
+  c-, WB5, 20-50 kAU, all pairs: Gamma_bal 1.0083 (0.0243), Gamma 1.0400 (0.0250); effective number 6686; wider balance 1.0062 (0.0244); Gamma_cal 1.0083 (0.0243)
+  c-, paper, 2-6 kAU, class A: Gamma_bal 1.0056 (0.0184), Gamma 1.0149 (0.0184); effective number 2162; wider balance 1.0038 (0.0189); Gamma_cal 1.0042 (0.0182)
+  c-, paper, 2-6 kAU, all pairs: Gamma_bal 1.0045 (0.0151), Gamma 1.0201 (0.0153); effective number 3415; wider balance 1.0026 (0.0154); Gamma_cal 1.0046 (0.0151)
+  c-, paper, 6-20 kAU, class A: Gamma_bal 1.0024 (0.0244), Gamma 1.0133 (0.0246); effective number 2127; wider balance 1.0007 (0.0249); Gamma_cal 1.0006 (0.0243)
+  c-, paper, 6-20 kAU, all pairs: Gamma_bal 1.0016 (0.0197), Gamma 1.0203 (0.0202); effective number 3339; wider balance 0.9994 (0.0201); Gamma_cal 1.0016 (0.0198)
+  c-, paper, 20-50 kAU, class A: Gamma_bal 0.9937 (0.0490), Gamma 1.0053 (0.0498); effective number 1990; wider balance 0.9918 (0.0493); Gamma_cal 0.9914 (0.0487)
+  c-, paper, 20-50 kAU, all pairs: Gamma_bal 0.9925 (0.0406), Gamma 1.0136 (0.0419); effective number 3101; wider balance 0.9898 (0.0405); Gamma_cal 0.9924 (0.0405)
+  c-, both, 2-6 kAU, class A: Gamma_bal 1.0031 (0.0111), Gamma 1.0041 (0.0111); effective number 5542; wider balance 1.0016 (0.0111); Gamma_cal 1.0025 (0.0110)
+  c-, both, 2-6 kAU, all pairs: Gamma_bal 1.0037 (0.0084), Gamma 1.0047 (0.0086); effective number 10161; wider balance 1.0017 (0.0085); Gamma_cal 1.0029 (0.0085)
+  c-, both, 6-20 kAU, class A: Gamma_bal 1.0025 (0.0140), Gamma 1.0024 (0.0142); effective number 5478; wider balance 1.0011 (0.0143); Gamma_cal 1.0021 (0.0141)
+  c-, both, 6-20 kAU, all pairs: Gamma_bal 1.0030 (0.0103), Gamma 1.0025 (0.0105); effective number 9987; wider balance 1.0008 (0.0104); Gamma_cal 1.0022 (0.0104)
+  c-, both, 20-50 kAU, class A: Gamma_bal 1.0033 (0.0263), Gamma 0.9993 (0.0263); effective number 5113; wider balance 1.0008 (0.0263); Gamma_cal 1.0032 (0.0264)
+  c-, both, 20-50 kAU, all pairs: Gamma_bal 1.0047 (0.0207), Gamma 0.9977 (0.0210); effective number 9578; wider balance 1.0023 (0.0207); Gamma_cal 1.0036 (0.0208)
+  paper x1.05, WB5, 2-6 kAU, class A: Gamma_bal 0.9998 (0.0123), Gamma 1.0000 (0.0120); effective number 3818; Gamma_cal 0.9999 (0.0121)
+  paper x1.05, WB5, 2-6 kAU, all pairs: Gamma_bal 1.0008 (0.0091), Gamma 1.0010 (0.0089); effective number 6759; Gamma_cal 1.0008 (0.0090)
+  paper x1.05, WB5, 6-20 kAU, class A: Gamma_bal 0.9978 (0.0146), Gamma 0.9980 (0.0144); effective number 3770; Gamma_cal 0.9979 (0.0145)
+  paper x1.05, WB5, 6-20 kAU, all pairs: Gamma_bal 1.0000 (0.0111), Gamma 1.0002 (0.0110); effective number 6766; Gamma_cal 1.0000 (0.0111)
+  paper x1.05, WB5, 20-50 kAU, class A: Gamma_bal 0.9968 (0.0282), Gamma 0.9971 (0.0278); effective number 3474; Gamma_cal 0.9970 (0.0279)
+  paper x1.05, WB5, 20-50 kAU, all pairs: Gamma_bal 0.9992 (0.0239), Gamma 0.9993 (0.0237); effective number 6713; Gamma_cal 0.9992 (0.0239)
+  paper x1.05, paper, 2-6 kAU, class A: Gamma_bal 1.0540 (0.0180), Gamma 1.0538 (0.0178); effective number 2458; Gamma_cal 1.0538 (0.0179)
+  paper x1.05, paper, 2-6 kAU, all pairs: Gamma_bal 1.0524 (0.0150), Gamma 1.0523 (0.0149); effective number 3383; Gamma_cal 1.0524 (0.0150)
+  paper x1.05, paper, 6-20 kAU, class A: Gamma_bal 1.0002 (0.0228), Gamma 1.0002 (0.0227); effective number 2396; Gamma_cal 1.0001 (0.0228)
+  paper x1.05, paper, 6-20 kAU, all pairs: Gamma_bal 0.9994 (0.0192), Gamma 0.9995 (0.0192); effective number 3305; Gamma_cal 0.9994 (0.0193)
+  paper x1.05, paper, 20-50 kAU, class A: Gamma_bal 0.9945 (0.0474), Gamma 0.9944 (0.0473); effective number 2234; Gamma_cal 0.9944 (0.0473)
+  paper x1.05, paper, 20-50 kAU, all pairs: Gamma_bal 0.9951 (0.0407), Gamma 0.9952 (0.0406); effective number 2996; Gamma_cal 0.9952 (0.0407)
+  paper x1.05, both, 2-6 kAU, class A: Gamma_bal 1.0155 (0.0105), Gamma 1.0156 (0.0104); effective number 6100; Gamma_cal 1.0156 (0.0104)
+  paper x1.05, both, 2-6 kAU, all pairs: Gamma_bal 1.0142 (0.0080), Gamma 1.0142 (0.0081); effective number 9948; Gamma_cal 1.0142 (0.0081)
+  paper x1.05, both, 6-20 kAU, class A: Gamma_bal 0.9984 (0.0122), Gamma 0.9986 (0.0124); effective number 6044; Gamma_cal 0.9986 (0.0123)
+  paper x1.05, both, 6-20 kAU, all pairs: Gamma_bal 0.9999 (0.0098), Gamma 1.0000 (0.0099); effective number 9888; Gamma_cal 1.0000 (0.0099)
+  paper x1.05, both, 20-50 kAU, class A: Gamma_bal 0.9964 (0.0243), Gamma 0.9966 (0.0243); effective number 5423; Gamma_cal 0.9967 (0.0243)
+  paper x1.05, both, 20-50 kAU, all pairs: Gamma_bal 0.9985 (0.0204), Gamma 0.9985 (0.0206); effective number 9592; Gamma_cal 0.9986 (0.0206)
+
+LEVELS on every case, unweighted bins: mean (scatter)
+  a, WB5: class A 1.0000 (0.0154) | 1.0000 (0.0183) | 0.9961 (0.0253) | 0.9947 (0.0532); all pairs 0.9986 (0.0110) | 1.0006 (0.0137) | 0.9990 (0.0197) | 0.9977 (0.0460)
+  a, paper: class A 1.0021 (0.0192) | 1.0094 (0.0284) | 1.0027 (0.0417) | 0.9928 (0.0926); all pairs 1.0018 (0.0162) | 1.0063 (0.0236) | 1.0008 (0.0354) | 0.9937 (0.0798)
+  a, both: class A 1.0008 (0.0123) | 1.0027 (0.0158) | 0.9980 (0.0214) | 0.9942 (0.0465); all pairs 0.9996 (0.0094) | 1.0020 (0.0123) | 0.9994 (0.0173) | 0.9968 (0.0394)
+  a x1.05, WB5: class A 1.0000 (0.0154) | 1.1024 (0.0202) | 1.0969 (0.0278) | 1.0856 (0.0570); all pairs 0.9986 (0.0110) | 1.1030 (0.0151) | 1.0999 (0.0216) | 1.0854 (0.0490)
+  a x1.05, paper: class A 1.0021 (0.0192) | 1.1127 (0.0313) | 1.1039 (0.0459) | 1.0791 (0.0997); all pairs 1.0018 (0.0162) | 1.1093 (0.0260) | 1.1009 (0.0388) | 1.0774 (0.0857)
+  a x1.05, both: class A 1.0008 (0.0123) | 1.1054 (0.0174) | 1.0989 (0.0235) | 1.0840 (0.0499); all pairs 0.9996 (0.0094) | 1.1046 (0.0135) | 1.1002 (0.0189) | 1.0836 (0.0422)
+  b+, WB5: class A 1.1270 (0.0175) | 1.0793 (0.0200) | 1.0655 (0.0273) | 1.0383 (0.0555); all pairs 1.1391 (0.0127) | 1.1070 (0.0154) | 1.0972 (0.0217) | 1.0622 (0.0486)
+  b+, paper: class A 1.0286 (0.0198) | 1.0186 (0.0291) | 1.0055 (0.0422) | 0.9848 (0.0926); all pairs 1.0444 (0.0171) | 1.0281 (0.0244) | 1.0127 (0.0361) | 0.9925 (0.0804)
+  b+, both: class A 1.0901 (0.0136) | 1.0621 (0.0170) | 1.0485 (0.0228) | 1.0249 (0.0480); all pairs 1.1093 (0.0105) | 1.0870 (0.0134) | 1.0763 (0.0187) | 1.0462 (0.0413)
+  b+ x1.05, WB5: class A 1.1270 (0.0175) | 1.1899 (0.0221) | 1.1734 (0.0300) | 1.1334 (0.0599); all pairs 1.1391 (0.0127) | 1.2204 (0.0170) | 1.2082 (0.0239) | 1.1565 (0.0520)
+  b+ x1.05, paper: class A 1.0286 (0.0198) | 1.1230 (0.0321) | 1.1071 (0.0465) | 1.0702 (0.0992); all pairs 1.0444 (0.0171) | 1.1333 (0.0269) | 1.1141 (0.0396) | 1.0764 (0.0857)
+  b+ x1.05, both: class A 1.0901 (0.0136) | 1.1709 (0.0187) | 1.1546 (0.0251) | 1.1176 (0.0518); all pairs 1.1093 (0.0105) | 1.1984 (0.0148) | 1.1849 (0.0205) | 1.1381 (0.0441)
+  b-, WB5: class A 0.8821 (0.0138) | 0.9320 (0.0173) | 0.9308 (0.0240) | 0.9482 (0.0513); all pairs 0.8868 (0.0099) | 0.9650 (0.0136) | 0.9672 (0.0193) | 0.9805 (0.0458)
+  b-, paper: class A 0.9588 (0.0186) | 0.9911 (0.0280) | 0.9856 (0.0413) | 0.9791 (0.0916); all pairs 0.9587 (0.0157) | 1.0096 (0.0239) | 1.0100 (0.0361) | 1.0081 (0.0804)
+  b-, both: class A 0.9108 (0.0113) | 0.9488 (0.0151) | 0.9464 (0.0206) | 0.9559 (0.0452); all pairs 0.9093 (0.0086) | 0.9763 (0.0122) | 0.9778 (0.0171) | 0.9869 (0.0396)
+  b- x1.05, WB5: class A 0.8821 (0.0138) | 1.0273 (0.0191) | 1.0249 (0.0263) | 1.0343 (0.0550); all pairs 0.8868 (0.0099) | 1.0632 (0.0149) | 1.0643 (0.0212) | 1.0659 (0.0489)
+  b- x1.05, paper: class A 0.9588 (0.0186) | 1.0923 (0.0308) | 1.0849 (0.0454) | 1.0641 (0.0987); all pairs 0.9587 (0.0157) | 1.1116 (0.0263) | 1.1100 (0.0396) | 1.0927 (0.0865)
+  b- x1.05, both: class A 0.9108 (0.0113) | 1.0458 (0.0166) | 1.0420 (0.0226) | 1.0418 (0.0484); all pairs 0.9093 (0.0086) | 1.0755 (0.0134) | 1.0757 (0.0188) | 1.0722 (0.0422)
+  c+, WB5: class A 1.1481 (0.0192) | 1.0997 (0.0218) | 1.0957 (0.0312) | 1.0667 (0.0625); all pairs 1.2497 (0.0147) | 1.1908 (0.0171) | 1.1822 (0.0244) | 1.1386 (0.0521)
+  c+, paper: class A 1.0657 (0.0218) | 1.0493 (0.0313) | 1.0379 (0.0468) | 1.0124 (0.0981); all pairs 1.1626 (0.0200) | 1.1303 (0.0280) | 1.1130 (0.0408) | 1.0759 (0.0879)
+  c+, both: class A 1.1183 (0.0149) | 1.0854 (0.0184) | 1.0795 (0.0264) | 1.0527 (0.0528); all pairs 1.2224 (0.0123) | 1.1755 (0.0152) | 1.1650 (0.0209) | 1.1242 (0.0444)
+  c-, WB5: class A 0.9399 (0.0156) | 0.9900 (0.0197) | 0.9927 (0.0285) | 1.0095 (0.0604); all pairs 0.9619 (0.0112) | 1.0257 (0.0149) | 1.0291 (0.0213) | 1.0409 (0.0483)
+  c-, paper: class A 1.0269 (0.0216) | 1.0576 (0.0318) | 1.0546 (0.0471) | 1.0400 (0.1011); all pairs 1.0549 (0.0179) | 1.0976 (0.0269) | 1.0984 (0.0400) | 1.0853 (0.0873)
+  c-, both: class A 0.9715 (0.0129) | 1.0093 (0.0170) | 1.0100 (0.0250) | 1.0177 (0.0516); all pairs 0.9911 (0.0099) | 1.0439 (0.0135) | 1.0463 (0.0187) | 1.0512 (0.0420)
+  paper x1.05, WB5: class A 1.0000 (0.0154) | 1.0000 (0.0183) | 0.9961 (0.0253) | 0.9947 (0.0532); all pairs 0.9986 (0.0110) | 1.0006 (0.0137) | 0.9990 (0.0197) | 0.9977 (0.0460)
+  paper x1.05, paper: class A 1.0021 (0.0192) | 1.1127 (0.0313) | 1.0027 (0.0417) | 0.9928 (0.0926); all pairs 1.0018 (0.0162) | 1.1093 (0.0260) | 1.0008 (0.0354) | 0.9937 (0.0798)
+  paper x1.05, both: class A 1.0008 (0.0123) | 1.0321 (0.0163) | 0.9980 (0.0214) | 0.9942 (0.0465); all pairs 0.9996 (0.0094) | 1.0281 (0.0126) | 0.9994 (0.0173) | 0.9968 (0.0394)
+  skies in which the fit of W3 needed the condition of positive factors: a 0 0 0; a x1.05 0 0 0; b+ 0 6 0; b+ x1.05 0 6 0; b- 0 1 0; b- x1.05 0 1 0; c+ 0 0 0; c- 0 1 0; paper x1.05 0 0 0
+  resamples without weights (class A, 2-6 kAU), mean share: a 0.00000 paper, 0.00000 WB5; a x1.05 0.00000 paper, 0.00000 WB5; b+ 0.00000 paper, 0.00000 WB5; b+ x1.05 0.00000 paper, 0.00000 WB5; b-
+        0.00000 paper, 0.00000 WB5; b- x1.05 0.00000 paper, 0.00000 WB5; c+ 0.00000 paper, 0.00000 WB5; c- 0.00000 paper, 0.00000 WB5; paper x1.05 0.00000 paper, 0.00000 WB5
+
+(d) EXCESSES BY CHANCE: skies of (a) in which the paper's Gamma of class A at 2-6 kAU lies more than twice its scatter above its mean
+  21 skies of 800: mean Gamma 1.0416, mean Gamma_bal 1.0419 (scatter 0.0034); correlation of Gamma and Gamma_bal over all skies 0.9929
+
+W6 ON THE SKIES, by trim (sky and reference alike): mean (scatter) of Gamma and Gamma_bal on (a), on (a) with the speeds of the wide pairs x 1.05, and on (g); a trim is read if both means keep
+      within 0.01 of 1 and of 1.05
+  WB5, 2-6 kAU, class A, u up to 1: (a) Gamma 1.0012 (0.0118), Gamma_bal 1.0009 (0.0119); x 1.05 Gamma 1.0262 (0.0121), Gamma_bal 1.0259 (0.0122); (g) Gamma 1.0028 (0.0117), Gamma_bal 1.0025
+        (0.0118) => FAILED, not read on the sky
+  WB5, 2-6 kAU, class A, u up to 1.2: (a) Gamma 1.0004 (0.0118), Gamma_bal 1.0002 (0.0121); x 1.05 Gamma 1.0406 (0.0122), Gamma_bal 1.0404 (0.0125); (g) Gamma 1.0040 (0.0116), Gamma_bal 1.0039
+        (0.0119) => PASS
+  WB5, 2-6 kAU, class A, u up to 1.414: (a) Gamma 1.0000 (0.0120), Gamma_bal 0.9999 (0.0123); x 1.05 Gamma 1.0498 (0.0126), Gamma_bal 1.0496 (0.0129); (g) Gamma 1.0071 (0.0119), Gamma_bal 1.0072
+        (0.0122) => PASS
+  WB5, 2-6 kAU, class A, u up to 2: (a) Gamma 1.0000 (0.0120), Gamma_bal 0.9998 (0.0123); x 1.05 Gamma 1.0500 (0.0126), Gamma_bal 1.0498 (0.0129); (g) Gamma 1.0174 (0.0130), Gamma_bal 1.0182
+        (0.0133) => PASS
+  WB5, 6-20 kAU, class A, u up to 1: (a) Gamma 0.9990 (0.0141), Gamma_bal 0.9985 (0.0143); x 1.05 Gamma 1.0236 (0.0146), Gamma_bal 1.0232 (0.0148); (g) Gamma 1.0003 (0.0147), Gamma_bal 1.0000
+        (0.0148) => FAILED, not read on the sky
+  WB5, 6-20 kAU, class A, u up to 1.2: (a) Gamma 0.9988 (0.0141), Gamma_bal 0.9986 (0.0143); x 1.05 Gamma 1.0384 (0.0144), Gamma_bal 1.0382 (0.0146); (g) Gamma 1.0022 (0.0151), Gamma_bal 1.0021
+        (0.0150) => FAILED, not read on the sky
+  WB5, 6-20 kAU, class A, u up to 1.414: (a) Gamma 0.9976 (0.0144), Gamma_bal 0.9974 (0.0146); x 1.05 Gamma 1.0465 (0.0150), Gamma_bal 1.0463 (0.0153); (g) Gamma 1.0057 (0.0156), Gamma_bal 1.0056
+        (0.0156) => PASS
+  WB5, 6-20 kAU, class A, u up to 2: (a) Gamma 0.9980 (0.0144), Gamma_bal 0.9978 (0.0146); x 1.05 Gamma 1.0473 (0.0151), Gamma_bal 1.0471 (0.0153); (g) Gamma 1.0204 (0.0168), Gamma_bal 1.0212
+        (0.0168) => PASS
+  WB5, 2-6 kAU, all pairs, u up to 1: (a) Gamma 1.0020 (0.0092), Gamma_bal 1.0018 (0.0093); x 1.05 Gamma 1.0269 (0.0093), Gamma_bal 1.0267 (0.0095); (g) Gamma 1.0040 (0.0090), Gamma_bal 1.0038
+        (0.0091) => FAILED, not read on the sky
+  WB5, 2-6 kAU, all pairs, u up to 1.2: (a) Gamma 1.0014 (0.0089), Gamma_bal 1.0011 (0.0090); x 1.05 Gamma 1.0417 (0.0091), Gamma_bal 1.0414 (0.0093); (g) Gamma 1.0052 (0.0087), Gamma_bal 1.0051
+        (0.0089) => PASS
+  WB5, 2-6 kAU, all pairs, u up to 1.414: (a) Gamma 1.0010 (0.0089), Gamma_bal 1.0008 (0.0091); x 1.05 Gamma 1.0508 (0.0093), Gamma_bal 1.0506 (0.0095); (g) Gamma 1.0084 (0.0089), Gamma_bal 1.0084
+        (0.0091) => PASS
+  WB5, 2-6 kAU, all pairs, u up to 2: (a) Gamma 1.0010 (0.0089), Gamma_bal 1.0008 (0.0091); x 1.05 Gamma 1.0510 (0.0093), Gamma_bal 1.0509 (0.0095); (g) Gamma 1.0183 (0.0096), Gamma_bal 1.0191
+        (0.0099) => PASS
+  WB5, 6-20 kAU, all pairs, u up to 1: (a) Gamma 1.0005 (0.0110), Gamma_bal 1.0004 (0.0111); x 1.05 Gamma 1.0252 (0.0111), Gamma_bal 1.0250 (0.0113); (g) Gamma 1.0024 (0.0121), Gamma_bal 1.0023
+        (0.0122) => FAILED, not read on the sky
+  WB5, 6-20 kAU, all pairs, u up to 1.2: (a) Gamma 1.0006 (0.0111), Gamma_bal 1.0004 (0.0111); x 1.05 Gamma 1.0401 (0.0112), Gamma_bal 1.0399 (0.0113); (g) Gamma 1.0045 (0.0119), Gamma_bal 1.0043
+        (0.0120) => FAILED, not read on the sky
+  WB5, 6-20 kAU, all pairs, u up to 1.414: (a) Gamma 0.9999 (0.0110), Gamma_bal 0.9998 (0.0110); x 1.05 Gamma 1.0488 (0.0115), Gamma_bal 1.0486 (0.0116); (g) Gamma 1.0083 (0.0124), Gamma_bal 1.0083
+        (0.0125) => PASS
+  WB5, 6-20 kAU, all pairs, u up to 2: (a) Gamma 1.0002 (0.0110), Gamma_bal 1.0000 (0.0111); x 1.05 Gamma 1.0495 (0.0116), Gamma_bal 1.0493 (0.0116); (g) Gamma 1.0228 (0.0135), Gamma_bal 1.0236
+        (0.0136) => PASS
+  paper, 2-6 kAU, class A, u up to 1: (a) Gamma 1.0039 (0.0171), Gamma_bal 1.0042 (0.0172); x 1.05 Gamma 1.0294 (0.0175), Gamma_bal 1.0297 (0.0176); (g) Gamma 1.0089 (0.0177), Gamma_bal 1.0092
+        (0.0178) => FAILED, not read on the sky
+  paper, 2-6 kAU, class A, u up to 1.2: (a) Gamma 1.0037 (0.0171), Gamma_bal 1.0039 (0.0172); x 1.05 Gamma 1.0441 (0.0175), Gamma_bal 1.0443 (0.0176); (g) Gamma 1.0143 (0.0178), Gamma_bal 1.0145
+        (0.0179) => PASS
+  paper, 2-6 kAU, class A, u up to 1.414: (a) Gamma 1.0036 (0.0170), Gamma_bal 1.0038 (0.0171); x 1.05 Gamma 1.0536 (0.0179), Gamma_bal 1.0538 (0.0180); (g) Gamma 1.0234 (0.0181), Gamma_bal 1.0236
+        (0.0182) => PASS
+  paper, 2-6 kAU, class A, u up to 2: (a) Gamma 1.0036 (0.0170), Gamma_bal 1.0038 (0.0171); x 1.05 Gamma 1.0538 (0.0178), Gamma_bal 1.0540 (0.0180); (g) Gamma 1.0461 (0.0197), Gamma_bal 1.0463
+        (0.0198) => PASS
+  paper, 6-20 kAU, class A, u up to 1: (a) Gamma 0.9991 (0.0215), Gamma_bal 0.9991 (0.0216); x 1.05 Gamma 1.0237 (0.0222), Gamma_bal 1.0238 (0.0222); (g) Gamma 0.9994 (0.0214), Gamma_bal 0.9996
+        (0.0217) => FAILED, not read on the sky
+  paper, 6-20 kAU, class A, u up to 1.2: (a) Gamma 1.0003 (0.0225), Gamma_bal 1.0004 (0.0226); x 1.05 Gamma 1.0404 (0.0228), Gamma_bal 1.0405 (0.0230); (g) Gamma 1.0028 (0.0221), Gamma_bal 1.0030
+        (0.0221) => PASS
+  paper, 6-20 kAU, class A, u up to 1.414: (a) Gamma 1.0000 (0.0225), Gamma_bal 1.0001 (0.0227); x 1.05 Gamma 1.0492 (0.0237), Gamma_bal 1.0492 (0.0238); (g) Gamma 1.0051 (0.0228), Gamma_bal 1.0053
+        (0.0229) => PASS
+  paper, 6-20 kAU, class A, u up to 2: (a) Gamma 1.0002 (0.0227), Gamma_bal 1.0002 (0.0228); x 1.05 Gamma 1.0495 (0.0238), Gamma_bal 1.0495 (0.0239); (g) Gamma 1.0114 (0.0238), Gamma_bal 1.0117
+        (0.0239) => PASS
+  paper, 2-6 kAU, all pairs, u up to 1: (a) Gamma 1.0023 (0.0147), Gamma_bal 1.0024 (0.0148); x 1.05 Gamma 1.0276 (0.0152), Gamma_bal 1.0277 (0.0153); (g) Gamma 1.0076 (0.0151), Gamma_bal 1.0076
+        (0.0153) => FAILED, not read on the sky
+  paper, 2-6 kAU, all pairs, u up to 1.2: (a) Gamma 1.0022 (0.0143), Gamma_bal 1.0023 (0.0143); x 1.05 Gamma 1.0426 (0.0147), Gamma_bal 1.0427 (0.0148); (g) Gamma 1.0133 (0.0151), Gamma_bal 1.0132
+        (0.0153) => PASS
+  paper, 2-6 kAU, all pairs, u up to 1.414: (a) Gamma 1.0023 (0.0142), Gamma_bal 1.0024 (0.0143); x 1.05 Gamma 1.0522 (0.0149), Gamma_bal 1.0523 (0.0150); (g) Gamma 1.0223 (0.0153), Gamma_bal 1.0222
+        (0.0155) => PASS
+  paper, 2-6 kAU, all pairs, u up to 2: (a) Gamma 1.0023 (0.0142), Gamma_bal 1.0024 (0.0143); x 1.05 Gamma 1.0523 (0.0149), Gamma_bal 1.0524 (0.0150); (g) Gamma 1.0445 (0.0166), Gamma_bal 1.0445
+        (0.0167) => PASS
+  paper, 6-20 kAU, all pairs, u up to 1: (a) Gamma 0.9994 (0.0185), Gamma_bal 0.9994 (0.0186); x 1.05 Gamma 1.0239 (0.0192), Gamma_bal 1.0239 (0.0193); (g) Gamma 0.9999 (0.0184), Gamma_bal 0.9998
+        (0.0186) => FAILED, not read on the sky
+  paper, 6-20 kAU, all pairs, u up to 1.2: (a) Gamma 1.0000 (0.0186), Gamma_bal 1.0000 (0.0187); x 1.05 Gamma 1.0398 (0.0192), Gamma_bal 1.0398 (0.0193); (g) Gamma 1.0021 (0.0191), Gamma_bal 1.0019
+        (0.0192) => FAILED, not read on the sky
+  paper, 6-20 kAU, all pairs, u up to 1.414: (a) Gamma 0.9993 (0.0189), Gamma_bal 0.9993 (0.0190); x 1.05 Gamma 1.0481 (0.0198), Gamma_bal 1.0480 (0.0199); (g) Gamma 1.0036 (0.0195), Gamma_bal
+        1.0034 (0.0195) => PASS
+  paper, 6-20 kAU, all pairs, u up to 2: (a) Gamma 0.9995 (0.0192), Gamma_bal 0.9994 (0.0192); x 1.05 Gamma 1.0482 (0.0200), Gamma_bal 1.0482 (0.0201); (g) Gamma 1.0094 (0.0200), Gamma_bal 1.0093
+        (0.0201) => PASS
+  both, 2-6 kAU, class A, u up to 1: (a) Gamma 1.0018 (0.0099), Gamma_bal 1.0018 (0.0099); x 1.05 Gamma 1.0270 (0.0102), Gamma_bal 1.0269 (0.0102); (g) Gamma 1.0045 (0.0102), Gamma_bal 1.0044
+        (0.0102) => FAILED, not read on the sky
+  both, 2-6 kAU, class A, u up to 1.2: (a) Gamma 1.0013 (0.0101), Gamma_bal 1.0012 (0.0101); x 1.05 Gamma 1.0415 (0.0103), Gamma_bal 1.0414 (0.0104); (g) Gamma 1.0070 (0.0101), Gamma_bal 1.0068
+        (0.0101) => PASS
+  both, 2-6 kAU, class A, u up to 1.414: (a) Gamma 1.0010 (0.0103), Gamma_bal 1.0009 (0.0103); x 1.05 Gamma 1.0508 (0.0108), Gamma_bal 1.0507 (0.0108); (g) Gamma 1.0120 (0.0104), Gamma_bal 1.0117
+        (0.0103) => PASS
+  both, 2-6 kAU, class A, u up to 2: (a) Gamma 1.0010 (0.0103), Gamma_bal 1.0009 (0.0103); x 1.05 Gamma 1.0510 (0.0108), Gamma_bal 1.0509 (0.0108); (g) Gamma 1.0265 (0.0112), Gamma_bal 1.0259
+        (0.0111) => PASS
+  both, 6-20 kAU, class A, u up to 1: (a) Gamma 0.9989 (0.0120), Gamma_bal 0.9987 (0.0119); x 1.05 Gamma 1.0236 (0.0125), Gamma_bal 1.0234 (0.0124); (g) Gamma 1.0001 (0.0122), Gamma_bal 0.9998
+        (0.0121) => FAILED, not read on the sky
+  both, 6-20 kAU, class A, u up to 1.2: (a) Gamma 0.9992 (0.0122), Gamma_bal 0.9990 (0.0121); x 1.05 Gamma 1.0390 (0.0124), Gamma_bal 1.0388 (0.0123); (g) Gamma 1.0025 (0.0122), Gamma_bal 1.0022
+        (0.0122) => FAILED, not read on the sky
+  both, 6-20 kAU, class A, u up to 1.414: (a) Gamma 0.9983 (0.0123), Gamma_bal 0.9981 (0.0122); x 1.05 Gamma 1.0473 (0.0129), Gamma_bal 1.0471 (0.0128); (g) Gamma 1.0058 (0.0127), Gamma_bal 1.0054
+        (0.0126) => PASS
+  both, 6-20 kAU, class A, u up to 2: (a) Gamma 0.9986 (0.0124), Gamma_bal 0.9984 (0.0122); x 1.05 Gamma 1.0479 (0.0130), Gamma_bal 1.0477 (0.0128); (g) Gamma 1.0190 (0.0136), Gamma_bal 1.0184
+        (0.0135) => PASS
+  both, 2-6 kAU, all pairs, u up to 1: (a) Gamma 1.0020 (0.0081), Gamma_bal 1.0020 (0.0080); x 1.05 Gamma 1.0270 (0.0082), Gamma_bal 1.0270 (0.0081); (g) Gamma 1.0049 (0.0080), Gamma_bal 1.0048
+        (0.0080) => FAILED, not read on the sky
+  both, 2-6 kAU, all pairs, u up to 1.2: (a) Gamma 1.0015 (0.0078), Gamma_bal 1.0014 (0.0078); x 1.05 Gamma 1.0418 (0.0080), Gamma_bal 1.0418 (0.0080); (g) Gamma 1.0073 (0.0079), Gamma_bal 1.0071
+        (0.0079) => PASS
+  both, 2-6 kAU, all pairs, u up to 1.414: (a) Gamma 1.0012 (0.0080), Gamma_bal 1.0013 (0.0079); x 1.05 Gamma 1.0510 (0.0084), Gamma_bal 1.0510 (0.0083); (g) Gamma 1.0121 (0.0080), Gamma_bal 1.0119
+        (0.0079) => PASS
+  both, 2-6 kAU, all pairs, u up to 2: (a) Gamma 1.0012 (0.0080), Gamma_bal 1.0013 (0.0079); x 1.05 Gamma 1.0513 (0.0084), Gamma_bal 1.0513 (0.0083); (g) Gamma 1.0257 (0.0084), Gamma_bal 1.0254
+        (0.0084) => PASS
+  both, 6-20 kAU, all pairs, u up to 1: (a) Gamma 1.0002 (0.0098), Gamma_bal 1.0002 (0.0097); x 1.05 Gamma 1.0248 (0.0101), Gamma_bal 1.0248 (0.0100); (g) Gamma 1.0018 (0.0104), Gamma_bal 1.0017
+        (0.0103) => FAILED, not read on the sky
+  both, 6-20 kAU, all pairs, u up to 1.2: (a) Gamma 1.0004 (0.0099), Gamma_bal 1.0003 (0.0098); x 1.05 Gamma 1.0400 (0.0101), Gamma_bal 1.0399 (0.0100); (g) Gamma 1.0039 (0.0102), Gamma_bal 1.0037
+        (0.0101) => FAILED, not read on the sky
+  both, 6-20 kAU, all pairs, u up to 1.414: (a) Gamma 0.9997 (0.0098), Gamma_bal 0.9997 (0.0097); x 1.05 Gamma 1.0485 (0.0103), Gamma_bal 1.0485 (0.0102); (g) Gamma 1.0073 (0.0105), Gamma_bal 1.0071
+        (0.0104) => PASS
+  both, 6-20 kAU, all pairs, u up to 2: (a) Gamma 1.0000 (0.0099), Gamma_bal 0.9999 (0.0098); x 1.05 Gamma 1.0491 (0.0104), Gamma_bal 1.0491 (0.0103); (g) Gamma 1.0205 (0.0113), Gamma_bal 1.0201
+        (0.0112) => PASS
+
+(g) THE MOTION OF UNSEEN COMPANIONS at the shares matched to each sample bin by bin (step K): WB5 [0.04, 0.07, 0.08, 0.06], paper [0.01, 0.1, 0.03, 0.0]; 800 skies; no mark; (h) ONE SHARE AT EVERY
+      SEPARATION, 200 skies
+  share of pairs above 1.414, per cent, and mean counts per sky in (1.414, 2] + above 2, by bin; Gamma and Gamma_bal at 2-6 | 6-20 kAU
+  a, WB5, class A: 0.2-2 kAU 0.00 (0.0 + 0.0 of 4272) | 2-6 kAU 0.00 (0.0 + 0.0 of 2979) | 6-20 kAU 0.04 (0.4 + 0.2 of 1462) | 20-50 kAU 0.51 (1.4 + 0.3 of 337); Gamma 1.0000 (0.0120) | 0.9980
+        (0.0144); Gamma_bal 0.9998 (0.0123) | 0.9978 (0.0146)
+  a, WB5, all pairs: 0.2-2 kAU 0.00 (0.0 + 0.0 of 7741) | 2-6 kAU 0.00 (0.0 + 0.0 of 4904) | 6-20 kAU 0.04 (0.7 + 0.3 of 2384) | 20-50 kAU 1.02 (3.7 + 1.6 of 526); Gamma 1.0010 (0.0089) | 1.0002
+        (0.0110); Gamma_bal 1.0008 (0.0091) | 1.0000 (0.0111)
+  a, paper, class A: 0.2-2 kAU 0.00 (0.0 + 0.0 of 2569) | 2-6 kAU 0.00 (0.0 + 0.0 of 1196) | 6-20 kAU 0.02 (0.1 + 0.0 of 583) | 20-50 kAU 0.63 (0.6 + 0.1 of 108); Gamma 1.0036 (0.0170) | 1.0002
+        (0.0227); Gamma_bal 1.0038 (0.0171) | 1.0002 (0.0228)
+  a, paper, all pairs: 0.2-2 kAU 0.00 (0.0 + 0.0 of 3550) | 2-6 kAU 0.00 (0.0 + 0.0 of 1672) | 6-20 kAU 0.09 (0.5 + 0.2 of 779) | 20-50 kAU 0.85 (1.2 + 0.1 of 153); Gamma 1.0023 (0.0142) | 0.9995
+        (0.0192); Gamma_bal 1.0024 (0.0143) | 0.9994 (0.0192)
+  a, both, class A: 0.2-2 kAU 0.00 (0.0 + 0.0 of 6841) | 2-6 kAU 0.00 (0.0 + 0.0 of 4175) | 6-20 kAU 0.03 (0.5 + 0.2 of 2045) | 20-50 kAU 0.54 (2.0 + 0.4 of 445); Gamma 1.0010 (0.0103) | 0.9986
+        (0.0124); Gamma_bal 1.0009 (0.0103) | 0.9984 (0.0122)
+  a, both, all pairs: 0.2-2 kAU 0.00 (0.0 + 0.0 of 11291) | 2-6 kAU 0.00 (0.1 + 0.0 of 6576) | 6-20 kAU 0.05 (1.1 + 0.5 of 3163) | 20-50 kAU 0.98 (4.9 + 1.8 of 679); Gamma 1.0012 (0.0080) | 1.0000
+        (0.0099); Gamma_bal 1.0013 (0.0079) | 0.9999 (0.0098)
+  g, WB5, class A: 0.2-2 kAU 0.43 (13.7 + 4.8 of 4272) | 2-6 kAU 0.86 (19.2 + 6.5 of 2979) | 6-20 kAU 1.18 (11.9 + 5.3 of 1462) | 20-50 kAU 1.39 (3.4 + 1.3 of 337); Gamma 1.0174 (0.0130) | 1.0204
+        (0.0168); Gamma_bal 1.0182 (0.0133) | 1.0212 (0.0168)
+  g, WB5, all pairs: 0.2-2 kAU 0.45 (24.9 + 10.2 of 7741) | 2-6 kAU 0.87 (31.1 + 11.8 of 4904) | 6-20 kAU 1.19 (19.4 + 9.1 of 2384) | 20-50 kAU 1.92 (6.8 + 3.3 of 526); Gamma 1.0183 (0.0096) |
+        1.0228 (0.0135); Gamma_bal 1.0191 (0.0099) | 1.0236 (0.0136)
+  g, paper, class A: 0.2-2 kAU 0.07 (1.5 + 0.3 of 2569) | 2-6 kAU 0.91 (9.3 + 1.5 of 1196) | 6-20 kAU 0.32 (1.6 + 0.3 of 583) | 20-50 kAU 0.55 (0.5 + 0.1 of 108); Gamma 1.0461 (0.0197) | 1.0114
+        (0.0238); Gamma_bal 1.0463 (0.0198) | 1.0117 (0.0239)
+  g, paper, all pairs: 0.2-2 kAU 0.07 (2.1 + 0.5 of 3550) | 2-6 kAU 0.93 (12.8 + 2.7 of 1672) | 6-20 kAU 0.39 (2.4 + 0.6 of 779) | 20-50 kAU 0.79 (1.1 + 0.1 of 153); Gamma 1.0445 (0.0166) | 1.0094
+        (0.0200); Gamma_bal 1.0445 (0.0167) | 1.0093 (0.0201)
+  g, both, class A: 0.2-2 kAU 0.30 (15.2 + 5.1 of 6841) | 2-6 kAU 0.88 (28.5 + 8.1 of 4175) | 6-20 kAU 0.93 (13.5 + 5.6 of 2045) | 20-50 kAU 1.19 (4.0 + 1.3 of 445); Gamma 1.0265 (0.0112) | 1.0190
+        (0.0136); Gamma_bal 1.0259 (0.0111) | 1.0184 (0.0135)
+  g, both, all pairs: 0.2-2 kAU 0.33 (27.0 + 10.7 of 11291) | 2-6 kAU 0.89 (43.9 + 14.4 of 6576) | 6-20 kAU 1.00 (21.8 + 9.7 of 3163) | 20-50 kAU 1.67 (7.9 + 3.4 of 679); Gamma 1.0257 (0.0084) |
+        1.0205 (0.0113); Gamma_bal 1.0254 (0.0084) | 1.0201 (0.0112)
+  h step K 0.03, WB5, class A: 0.2-2 kAU 0.33 (10.6 + 3.7 of 4272) | 2-6 kAU 0.35 (7.9 + 2.6 of 2979) | 6-20 kAU 0.47 (4.8 + 2.1 of 1462) | 20-50 kAU 0.94 (2.3 + 0.9 of 337); Gamma 1.0003 (0.0129) |
+        0.9994 (0.0159); Gamma_bal 1.0008 (0.0132) | 0.9999 (0.0161)
+  h step K 0.03, WB5, all pairs: 0.2-2 kAU 0.34 (18.6 + 7.6 of 7741) | 2-6 kAU 0.37 (13.2 + 5.0 of 4904) | 6-20 kAU 0.47 (7.7 + 3.6 of 2384) | 20-50 kAU 1.46 (5.1 + 2.5 of 526); Gamma 1.0017
+        (0.0096) | 1.0015 (0.0115); Gamma_bal 1.0020 (0.0097) | 1.0019 (0.0115)
+  h step K 0.03, paper, class A: 0.2-2 kAU 0.21 (4.7 + 0.8 of 2569) | 2-6 kAU 0.27 (2.8 + 0.5 of 1196) | 6-20 kAU 0.29 (1.5 + 0.2 of 583) | 20-50 kAU 0.88 (0.9 + 0.1 of 108); Gamma 1.0067 (0.0197) |
+        1.0018 (0.0249); Gamma_bal 1.0072 (0.0199) | 1.0021 (0.0250)
+  h step K 0.03, paper, all pairs: 0.2-2 kAU 0.22 (6.5 + 1.5 of 3550) | 2-6 kAU 0.26 (3.7 + 0.7 of 1672) | 6-20 kAU 0.36 (2.2 + 0.6 of 779) | 20-50 kAU 1.14 (1.5 + 0.2 of 153); Gamma 1.0046 (0.0166)
+        | 0.9999 (0.0206); Gamma_bal 1.0051 (0.0168) | 1.0003 (0.0207)
+  h step K 0.03, both, class A: 0.2-2 kAU 0.29 (15.2 + 4.5 of 6841) | 2-6 kAU 0.33 (10.7 + 3.1 of 4175) | 6-20 kAU 0.42 (6.2 + 2.3 of 2045) | 20-50 kAU 0.92 (3.1 + 1.0 of 445); Gamma 1.0026 (0.0118)
+        | 1.0007 (0.0129); Gamma_bal 1.0026 (0.0119) | 1.0005 (0.0130)
+  h step K 0.03, both, all pairs: 0.2-2 kAU 0.30 (25.2 + 9.1 of 11291) | 2-6 kAU 0.34 (16.9 + 5.7 of 6576) | 6-20 kAU 0.44 (9.9 + 4.2 of 3163) | 20-50 kAU 1.39 (6.7 + 2.7 of 679); Gamma 1.0029
+        (0.0090) | 1.0017 (0.0102); Gamma_bal 1.0028 (0.0089) | 1.0016 (0.0102)
+  h step K 0.05, WB5, class A: 0.2-2 kAU 0.55 (17.3 + 6.2 of 4272) | 2-6 kAU 0.59 (13.3 + 4.4 of 2979) | 6-20 kAU 0.77 (7.8 + 3.5 of 1462) | 20-50 kAU 1.24 (3.0 + 1.2 of 337); Gamma 1.0012 (0.0138)
+        | 1.0009 (0.0163); Gamma_bal 1.0021 (0.0140) | 1.0017 (0.0163)
+  h step K 0.05, WB5, all pairs: 0.2-2 kAU 0.56 (31.0 + 12.7 of 7741) | 2-6 kAU 0.61 (21.8 + 8.3 of 4904) | 6-20 kAU 0.78 (12.6 + 5.9 of 2384) | 20-50 kAU 1.76 (6.1 + 3.1 of 526); Gamma 1.0026
+        (0.0103) | 1.0031 (0.0116); Gamma_bal 1.0033 (0.0103) | 1.0039 (0.0117)
+  h step K 0.05, paper, class A: 0.2-2 kAU 0.36 (7.8 + 1.3 of 2569) | 2-6 kAU 0.44 (4.6 + 0.7 of 1196) | 6-20 kAU 0.50 (2.5 + 0.4 of 583) | 20-50 kAU 1.05 (1.0 + 0.1 of 108); Gamma 1.0078 (0.0199) |
+        1.0043 (0.0250); Gamma_bal 1.0086 (0.0200) | 1.0049 (0.0252)
+  h step K 0.05, paper, all pairs: 0.2-2 kAU 0.37 (10.9 + 2.4 of 3550) | 2-6 kAU 0.44 (6.2 + 1.1 of 1672) | 6-20 kAU 0.56 (3.5 + 0.8 of 779) | 20-50 kAU 1.32 (1.8 + 0.2 of 153); Gamma 1.0058
+        (0.0170) | 1.0019 (0.0202); Gamma_bal 1.0068 (0.0171) | 1.0028 (0.0201)
+  h step K 0.05, both, class A: 0.2-2 kAU 0.48 (25.2 + 7.5 of 6841) | 2-6 kAU 0.55 (17.8 + 5.1 of 4175) | 6-20 kAU 0.70 (10.4 + 3.9 of 2045) | 20-50 kAU 1.19 (4.0 + 1.3 of 445); Gamma 1.0039
+        (0.0121) | 1.0029 (0.0131); Gamma_bal 1.0039 (0.0121) | 1.0026 (0.0133)
+  h step K 0.05, both, all pairs: 0.2-2 kAU 0.50 (41.9 + 15.1 of 11291) | 2-6 kAU 0.57 (28.1 + 9.4 of 6576) | 6-20 kAU 0.72 (16.2 + 6.7 of 3163) | 20-50 kAU 1.66 (7.9 + 3.4 of 679); Gamma 1.0043
+        (0.0092) | 1.0039 (0.0103); Gamma_bal 1.0042 (0.0091) | 1.0037 (0.0103)
+  h step K 0.10, WB5, class A: 0.2-2 kAU 1.10 (34.5 + 12.5 of 4272) | 2-6 kAU 1.21 (26.9 + 9.1 of 2979) | 6-20 kAU 1.53 (15.6 + 6.8 of 1462) | 20-50 kAU 2.01 (4.8 + 2.0 of 337); Gamma 1.0038
+        (0.0142) | 1.0051 (0.0172); Gamma_bal 1.0056 (0.0145) | 1.0069 (0.0174)
+  h step K 0.10, WB5, all pairs: 0.2-2 kAU 1.14 (62.3 + 25.8 of 7741) | 2-6 kAU 1.24 (44.1 + 16.9 of 4904) | 6-20 kAU 1.53 (25.0 + 11.5 of 2384) | 20-50 kAU 2.57 (9.0 + 4.5 of 526); Gamma 1.0049
+        (0.0106) | 1.0070 (0.0124); Gamma_bal 1.0065 (0.0106) | 1.0087 (0.0125)
+  h step K 0.10, paper, class A: 0.2-2 kAU 0.72 (15.8 + 2.7 of 2569) | 2-6 kAU 0.90 (9.3 + 1.5 of 1196) | 6-20 kAU 1.01 (5.0 + 0.9 of 583) | 20-50 kAU 1.60 (1.5 + 0.2 of 108); Gamma 1.0111 (0.0202)
+        | 1.0092 (0.0258); Gamma_bal 1.0122 (0.0201) | 1.0102 (0.0259)
+  h step K 0.10, paper, all pairs: 0.2-2 kAU 0.76 (21.9 + 5.0 of 3550) | 2-6 kAU 0.91 (12.8 + 2.4 of 1672) | 6-20 kAU 1.07 (6.8 + 1.5 of 779) | 20-50 kAU 1.85 (2.5 + 0.4 of 153); Gamma 1.0095
+        (0.0173) | 1.0063 (0.0214); Gamma_bal 1.0111 (0.0173) | 1.0079 (0.0215)
+  h step K 0.10, both, class A: 0.2-2 kAU 0.96 (50.3 + 15.2 of 6841) | 2-6 kAU 1.12 (36.2 + 10.6 of 4175) | 6-20 kAU 1.38 (20.6 + 7.6 of 2045) | 20-50 kAU 1.91 (6.3 + 2.2 of 445); Gamma 1.0074
+        (0.0127) | 1.0080 (0.0135); Gamma_bal 1.0075 (0.0127) | 1.0079 (0.0137)
+  h step K 0.10, both, all pairs: 0.2-2 kAU 1.02 (84.2 + 30.8 of 11291) | 2-6 kAU 1.16 (56.9 + 19.3 of 6576) | 6-20 kAU 1.42 (31.9 + 13.0 of 3163) | 20-50 kAU 2.41 (11.4 + 4.9 of 679); Gamma 1.0077
+        (0.0095) | 1.0088 (0.0109); Gamma_bal 1.0077 (0.0094) | 1.0086 (0.0109)
+  h log-normal 0.03, WB5, class A: 0.2-2 kAU 0.37 (11.6 + 4.1 of 4272) | 2-6 kAU 0.45 (10.2 + 3.3 of 2979) | 6-20 kAU 0.58 (5.8 + 2.6 of 1462) | 20-50 kAU 1.04 (2.5 + 1.0 of 337); Gamma 1.0021
+        (0.0127) | 1.0001 (0.0151); Gamma_bal 1.0027 (0.0130) | 1.0007 (0.0152)
+  h log-normal 0.03, WB5, all pairs: 0.2-2 kAU 0.38 (21.0 + 8.3 of 7741) | 2-6 kAU 0.47 (16.7 + 6.2 of 4904) | 6-20 kAU 0.58 (9.4 + 4.5 of 2384) | 20-50 kAU 1.56 (5.4 + 2.7 of 526); Gamma 1.0031
+        (0.0095) | 1.0018 (0.0115); Gamma_bal 1.0037 (0.0097) | 1.0025 (0.0116)
+  h log-normal 0.03, paper, class A: 0.2-2 kAU 0.24 (5.3 + 0.9 of 2569) | 2-6 kAU 0.33 (3.4 + 0.6 of 1196) | 6-20 kAU 0.41 (2.0 + 0.3 of 583) | 20-50 kAU 1.00 (1.0 + 0.1 of 108); Gamma 1.0069
+        (0.0189) | 1.0034 (0.0246); Gamma_bal 1.0076 (0.0189) | 1.0039 (0.0246)
+  h log-normal 0.03, paper, all pairs: 0.2-2 kAU 0.26 (7.6 + 1.8 of 3550) | 2-6 kAU 0.34 (4.8 + 0.9 of 1672) | 6-20 kAU 0.46 (2.9 + 0.7 of 779) | 20-50 kAU 1.21 (1.6 + 0.2 of 153); Gamma 1.0050
+        (0.0152) | 1.0014 (0.0212); Gamma_bal 1.0057 (0.0153) | 1.0020 (0.0212)
+  h log-normal 0.03, both, class A: 0.2-2 kAU 0.32 (16.9 + 4.9 of 6841) | 2-6 kAU 0.42 (13.6 + 3.9 of 4175) | 6-20 kAU 0.53 (7.9 + 3.0 of 2045) | 20-50 kAU 1.03 (3.4 + 1.2 of 445); Gamma 1.0040
+        (0.0118) | 1.0018 (0.0124); Gamma_bal 1.0041 (0.0118) | 1.0016 (0.0124)
+  h log-normal 0.03, both, all pairs: 0.2-2 kAU 0.34 (28.6 + 10.0 of 11291) | 2-6 kAU 0.43 (21.5 + 7.1 of 6576) | 6-20 kAU 0.55 (12.3 + 5.2 of 3163) | 20-50 kAU 1.48 (7.1 + 3.0 of 679); Gamma 1.0042
+        (0.0088) | 1.0025 (0.0102); Gamma_bal 1.0042 (0.0087) | 1.0024 (0.0101)
+  h log-normal 0.05, WB5, class A: 0.2-2 kAU 0.61 (19.5 + 6.7 of 4272) | 2-6 kAU 0.76 (17.0 + 5.5 of 2979) | 6-20 kAU 0.93 (9.4 + 4.2 of 1462) | 20-50 kAU 1.42 (3.3 + 1.5 of 337); Gamma 1.0042
+        (0.0130) | 1.0016 (0.0157); Gamma_bal 1.0053 (0.0133) | 1.0028 (0.0158)
+  h log-normal 0.05, WB5, all pairs: 0.2-2 kAU 0.63 (35.1 + 13.6 of 7741) | 2-6 kAU 0.77 (27.9 + 9.9 of 4904) | 6-20 kAU 0.93 (14.9 + 7.2 of 2384) | 20-50 kAU 1.92 (6.6 + 3.4 of 526); Gamma 1.0051
+        (0.0098) | 1.0032 (0.0118); Gamma_bal 1.0062 (0.0100) | 1.0044 (0.0118)
+  h log-normal 0.05, paper, class A: 0.2-2 kAU 0.40 (8.7 + 1.5 of 2569) | 2-6 kAU 0.55 (5.6 + 1.0 of 1196) | 6-20 kAU 0.66 (3.3 + 0.6 of 583) | 20-50 kAU 1.26 (1.2 + 0.2 of 108); Gamma 1.0094
+        (0.0186) | 1.0059 (0.0252); Gamma_bal 1.0102 (0.0187) | 1.0067 (0.0252)
+  h log-normal 0.05, paper, all pairs: 0.2-2 kAU 0.43 (12.4 + 2.9 of 3550) | 2-6 kAU 0.56 (7.8 + 1.6 of 1672) | 6-20 kAU 0.71 (4.5 + 1.1 of 779) | 20-50 kAU 1.47 (2.0 + 0.3 of 153); Gamma 1.0072
+        (0.0155) | 1.0036 (0.0215); Gamma_bal 1.0082 (0.0157) | 1.0045 (0.0214)
+  h log-normal 0.05, both, class A: 0.2-2 kAU 0.53 (28.2 + 8.2 of 6841) | 2-6 kAU 0.70 (22.6 + 6.5 of 4175) | 6-20 kAU 0.85 (12.6 + 4.8 of 2045) | 20-50 kAU 1.38 (4.5 + 1.7 of 445); Gamma 1.0067
+        (0.0120) | 1.0041 (0.0131); Gamma_bal 1.0067 (0.0120) | 1.0039 (0.0131)
+  h log-normal 0.05, both, all pairs: 0.2-2 kAU 0.57 (47.6 + 16.5 of 11291) | 2-6 kAU 0.72 (35.7 + 11.5 of 6576) | 6-20 kAU 0.88 (19.4 + 8.3 of 3163) | 20-50 kAU 1.82 (8.6 + 3.7 of 679); Gamma
+        1.0067 (0.0090) | 1.0046 (0.0103); Gamma_bal 1.0067 (0.0090) | 1.0045 (0.0102)
+  h log-normal 0.10, WB5, class A: 0.2-2 kAU 1.24 (39.7 + 13.2 of 4272) | 2-6 kAU 1.55 (34.7 + 11.3 of 2979) | 6-20 kAU 1.82 (18.3 + 8.2 of 1462) | 20-50 kAU 2.31 (5.2 + 2.6 of 337); Gamma 1.0082
+        (0.0142) | 1.0052 (0.0169); Gamma_bal 1.0105 (0.0146) | 1.0075 (0.0171)
+  h log-normal 0.10, WB5, all pairs: 0.2-2 kAU 1.28 (71.6 + 27.3 of 7741) | 2-6 kAU 1.58 (57.2 + 20.4 of 4904) | 6-20 kAU 1.85 (29.6 + 14.5 of 2384) | 20-50 kAU 2.80 (9.5 + 5.2 of 526); Gamma 1.0095
+        (0.0107) | 1.0067 (0.0132); Gamma_bal 1.0118 (0.0109) | 1.0091 (0.0131)
+  h log-normal 0.10, paper, class A: 0.2-2 kAU 0.80 (17.5 + 3.1 of 2569) | 2-6 kAU 1.11 (11.2 + 2.0 of 1196) | 6-20 kAU 1.33 (6.6 + 1.2 of 583) | 20-50 kAU 1.82 (1.7 + 0.3 of 108); Gamma 1.0144
+        (0.0194) | 1.0133 (0.0249); Gamma_bal 1.0158 (0.0195) | 1.0146 (0.0252)
+  h log-normal 0.10, paper, all pairs: 0.2-2 kAU 0.86 (24.8 + 5.8 of 3550) | 2-6 kAU 1.13 (15.7 + 3.2 of 1672) | 6-20 kAU 1.38 (8.8 + 2.0 of 779) | 20-50 kAU 2.02 (2.6 + 0.5 of 153); Gamma 1.0121
+        (0.0172) | 1.0098 (0.0227); Gamma_bal 1.0139 (0.0174) | 1.0118 (0.0228)
+  h log-normal 0.10, both, class A: 0.2-2 kAU 1.07 (57.1 + 16.3 of 6841) | 2-6 kAU 1.42 (46.0 + 13.4 of 4175) | 6-20 kAU 1.68 (24.9 + 9.4 of 2045) | 20-50 kAU 2.19 (6.8 + 2.9 of 445); Gamma 1.0118
+        (0.0129) | 1.0096 (0.0138); Gamma_bal 1.0121 (0.0129) | 1.0096 (0.0137)
+  h log-normal 0.10, both, all pairs: 0.2-2 kAU 1.15 (96.4 + 33.1 of 11291) | 2-6 kAU 1.47 (73.0 + 23.6 of 6576) | 6-20 kAU 1.73 (38.4 + 16.4 of 3163) | 20-50 kAU 2.63 (12.1 + 5.7 of 679); Gamma
+        1.0123 (0.0099) | 1.0099 (0.0113); Gamma_bal 1.0124 (0.0098) | 1.0099 (0.0112)
+  share of skies in which the paper's pairs, all, have at most 5 in (1.414, 2] at 0.2-2 kAU (the sky, step P: 5 of 3,550), at least 19 at 2-6 kAU (19 of 1,672), and both
+    a: 1.000, 0.000, 0.000
+    g: 0.975, 0.075, 0.074
+    h step K 0.03: 0.370, 0.000, 0.000
+    h step K 0.05: 0.035, 0.000, 0.000
+    h step K 0.10: 0.000, 0.060, 0.000
+    h log-normal 0.03: 0.215, 0.000, 0.000
+    h log-normal 0.05: 0.015, 0.000, 0.000
+    h log-normal 0.10: 0.000, 0.240, 0.000
+
+(e) HOW OFTEN EACH SENTENCE IS MADE, class A; share of skies; columns: a | a x1.05 | b+ | b+ x1.05 | b- | b- x1.05 | c+ | c- | paper x1.05 | g
+  R1 excess: 0.022 | 0.802 | 0.020 | 0.790 | 0.028 | 0.807 | 0.016 | 0.040 | 0.802 | 0.657
+  R1 deficit: 0.020 | 0.000 | 0.025 | 0.000 | 0.016 | 0.000 | 0.043 | 0.031 | 0.000 | 0.000
+  R1 lowers: 0.000 | 0.000 | 0.000 | 0.000 | 0.016 | 0.035 | 0.000 | 0.005 | 0.000 | 0.000
+  R1 raises: 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.004 | 0.000 | 0.000 | 0.000
+  R2 differ: 0.086 | 0.086 | 0.086 | 0.085 | 0.091 | 0.091 | 0.080 | 0.089 | 0.796 | 0.305
+  R1b above: 0.000 | 0.066 | 0.000 | 0.064 | 0.000 | 0.084 | 0.000 | 0.000 | 0.066 | 0.039
+  R3 excess 2-6 kAU: 0.020 | 0.995 | 0.014 | 0.994 | 0.028 | 0.995 | 0.018 | 0.037 | 0.289 | 0.644
+  R3 deficit 2-6 kAU: 0.026 | 0.000 | 0.029 | 0.000 | 0.020 | 0.000 | 0.043 | 0.022 | 0.000 | 0.000
+  R3 excess 6-20 kAU: 0.028 | 0.969 | 0.020 | 0.956 | 0.043 | 0.985 | 0.043 | 0.080 | 0.028 | 0.371
+  R3 deficit 6-20 kAU: 0.024 | 0.000 | 0.036 | 0.000 | 0.009 | 0.000 | 0.041 | 0.018 | 0.024 | 0.001
+  not gated, or printed for comparison:
+  R1b below: 0.681 | 0.011 | 0.694 | 0.014 | 0.664 | 0.010 | 0.729 | 0.637 | 0.011 | 0.045
+  does not move it: 0.993 | 0.993 | 0.077 | 0.055 | 0.000 | 0.000 | 0.036 | 0.028 | 0.993 | 0.981
+  the change is not resolved: 0.007 | 0.007 | 0.922 | 0.945 | 0.984 | 0.965 | 0.960 | 0.968 | 0.007 | 0.019
+  the two samples agree: 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000
+  R2 not resolved: 0.914 | 0.914 | 0.914 | 0.915 | 0.909 | 0.909 | 0.920 | 0.911 | 0.204 | 0.695
+  R2, 2.5th to 97.5th range leaves out 0 (no reading): 0.030 | 0.030 | 0.029 | 0.029 | 0.034 | 0.034 | 0.028 | 0.037 | 0.705 | 0.201
+  R2, difference beyond twice its scatter on (a) (no reading): 0.037 | 0.049 | 0.033 | 0.044 | 0.043 | 0.058 | 0.051 | 0.066 | 0.660 | 0.250
+  difference of Gamma_bal, paper minus WB5, class A, 2-6 kAU, mean (scatter): a +0.0040 (0.0204); a x1.05 +0.0042 (0.0214); b+ +0.0036 (0.0203); b+ x1.05 +0.0037 (0.0214); b- +0.0042 (0.0210); b-
+        x1.05 +0.0043 (0.0220); c+ +0.0028 (0.0212); c- +0.0036 (0.0220); paper x1.05 +0.0541 (0.0210); g +0.0280 (0.0236); mean half width of its 5th to 95th range on (a) 0.0349
+  the 5th to 95th range of Gamma_bal holds 1 on (a): paper 0.905, WB5 0.900; mean half width of the range of the change on (a) 0.0039
+
+REC ["Gamma","wb5","A",[1.00002,0.99801,0.99707],[0.01199,0.01441,0.02777]]
+REC ["bal","wb5","A",[0.99985,0.99779,0.99679],[0.01227,0.01461,0.02817]]
+REC ["wider","wb5","A",[0.99994,0.99794,0.99702],[0.01228,0.01484,0.02828]]
+REC ["cal","wb5","A",[0.99988,0.99789,0.99698],[0.01208,0.01447,0.02794]]
+REC ["Gamma","wb5","all",[1.00101,1.00019,0.99935],[0.00889,0.01105,0.02368]]
+REC ["bal","wb5","all",[1.00085,1.00004,0.99923],[0.00905,0.01109,0.02389]]
+REC ["wider","wb5","all",[1.00091,1.00013,0.99926],[0.00914,0.01124,0.02394]]
+REC ["cal","wb5","all",[1.00079,1.00001,0.99922],[0.00904,0.0111,0.02389]]
+REC ["Gamma","p1","A",[1.00364,1.00021,0.9944],[0.017,0.02267,0.04726]]
+REC ["bal","p1","A",[1.00383,1.00023,0.99447],[0.0171,0.02284,0.04737]]
+REC ["wider","p1","A",[1.00419,1.0007,0.9952],[0.01754,0.02319,0.04748]]
+REC ["cal","p1","A",[1.00368,1.00009,0.99438],[0.01707,0.02276,0.04728]]
+REC ["Gamma","p1","all",[1.00229,0.99945,0.99523],[0.01422,0.01916,0.04063]]
+REC ["bal","p1","all",[1.00238,0.99939,0.99514],[0.0143,0.01925,0.04067]]
+REC ["wider","p1","all",[1.00256,0.99961,0.99563],[0.01447,0.01958,0.0407]]
+REC ["cal","p1","all",[1.00236,0.99938,0.99517],[0.0143,0.01926,0.04068]]
+REC ["Gamma","both","A",[1.00097,0.99863,0.99658],[0.01028,0.01235,0.02431]]
+REC ["bal","both","A",[1.00093,0.99845,0.99641],[0.01031,0.01224,0.02427]]
+REC ["wider","both","A",[1.00112,0.99871,0.99674],[0.01034,0.01251,0.02438]]
+REC ["cal","both","A",[1.001,0.99865,0.99672],[0.01024,0.01232,0.02431]]
+REC ["Gamma","both","all",[1.00124,0.99995,0.9985],[0.00798,0.00994,0.02058]]
+REC ["bal","both","all",[1.00125,0.99994,0.99853],[0.00794,0.00981,0.02044]]
+REC ["wider","both","all",[1.00135,1.00006,0.99863],[0.00799,0.00994,0.02049]]
+REC ["cal","both","all",[1.00127,1.00001,0.99864],[0.00798,0.00991,0.02056]]
+REC ["call","R1 excess","",[0.0275],[0.0225,0.8025,0.02,0.79,0.0275,0.8075,0.01625,0.04,0.8025,0.6575]]
+REC ["call","R1 deficit","",[0.025],[0.02,0.0,0.025,0.0,0.01625,0.0,0.0425,0.03125,0.0,0.0]]
+REC ["call","R1 lowers","",[0.01625],[0.0,0.0,0.0,0.0,0.01625,0.035,0.0,0.005,0.0,0.0]]
+REC ["call","R1 raises","",[0.0],[0.0,0.0,0.0,0.0,0.0,0.0,0.00375,0.0,0.0,0.0]]
+REC ["call","R2 differ","",[0.09125],[0.08625,0.08625,0.08625,0.085,0.09125,0.09125,0.08,0.08875,0.79625,0.305]]
+REC ["call","R1b above","",[0.0],[0.0,0.06625,0.0,0.06375,0.0,0.08375,0.0,0.0,0.06625,0.03875]]
+REC ["call","R3 excess 2-6 kAU","",[0.0275],[0.02,0.995,0.01375,0.99375,0.0275,0.995,0.0175,0.0375,0.28875,0.64375]]
+REC ["call","R3 deficit 2-6 kAU","",[0.02875],[0.02625,0.0,0.02875,0.0,0.02,0.0,0.0425,0.0225,0.0,0.0]]
+REC ["call","R3 excess 6-20 kAU","",[0.0425],[0.0275,0.96875,0.02,0.95625,0.0425,0.985,0.0425,0.08,0.0275,0.37125]]
+REC ["call","R3 deficit 6-20 kAU","",[0.03625],[0.02375,0.0,0.03625,0.0,0.00875,0.0,0.04125,0.0175,0.02375,0.00125]]
+REC ["g","wb5","A",[1.01822,1.02124,1.00726],[0.01332,0.01681,0.02951]]
+REC ["g Gamma","wb5","A",[1.01738,1.02043,1.00639],[0.01302,0.01676,0.0294]]
+REC ["trim 1","wb5","A",[0,0],[[1.00086,0.99854],[0.01194,0.01425],[1.00253,1.00004]]]
+REC ["trim 1.2","wb5","A",[1,0],[[1.0002,0.99855],[0.01209,0.01432],[1.00392,1.00211]]]
+REC ["trim 1.414","wb5","A",[1,1],[[0.99986,0.99741],[0.01227,0.01455],[1.00717,1.00564]]]
+REC ["trim 2","wb5","A",[1,1],[[0.99985,0.99779],[0.01227,0.01461],[1.01822,1.02124]]]
+REC ["g","wb5","all",[1.01909,1.02362,1.00901],[0.00987,0.01359,0.02448]]
+REC ["g Gamma","wb5","all",[1.01833,1.02281,1.00821],[0.00963,0.01346,0.02434]]
+REC ["trim 1","wb5","all",[0,0],[[1.00181,1.00038],[0.00932,0.01115],[1.00384,1.00231]]]
+REC ["trim 1.2","wb5","all",[1,0],[[1.00112,1.00039],[0.00902,0.0111],[1.00509,1.00433]]]
+REC ["trim 1.414","wb5","all",[1,1],[[1.00085,0.99977],[0.00905,0.01103],[1.00842,1.00829]]]
+REC ["trim 2","wb5","all",[1,1],[[1.00085,1.00004],[0.00905,0.01109],[1.01909,1.02362]]]
+REC ["g","p1","A",[1.04626,1.01168,0.99029],[0.01983,0.02387,0.04588]]
+REC ["g Gamma","p1","A",[1.04607,1.0114,0.98979],[0.01966,0.02379,0.0457]]
+REC ["trim 1","p1","A",[0,0],[[1.00423,0.99915],[0.01715,0.02155],[1.00919,0.99961]]]
+REC ["trim 1.2","p1","A",[1,1],[[1.00394,1.00044],[0.01721,0.02265],[1.0145,1.00304]]]
+REC ["trim 1.414","p1","A",[1,1],[[1.00381,1.00005],[0.01712,0.02271],[1.02356,1.00532]]]
+REC ["trim 2","p1","A",[1,1],[[1.00383,1.00023],[0.0171,0.02284],[1.04626,1.01168]]]
+REC ["g","p1","all",[1.04448,1.00935,0.99087],[0.01674,0.0201,0.03925]]
+REC ["g Gamma","p1","all",[1.04447,1.00939,0.99085],[0.01661,0.02002,0.039]]
+REC ["trim 1","p1","all",[0,0],[[1.00242,0.99936],[0.0148,0.01863],[1.0076,0.99981]]]
+REC ["trim 1.2","p1","all",[1,0],[[1.00234,0.99996],[0.01434,0.01867],[1.01315,1.0019]]]
+REC ["trim 1.414","p1","all",[1,1],[[1.0024,0.99926],[0.01431,0.01898],[1.02222,1.00338]]]
+REC ["trim 2","p1","all",[1,1],[[1.00238,0.99939],[0.0143,0.01925],[1.04448,1.00935]]]
+REC ["g","both","A",[1.02593,1.01836,1.00311],[0.01115,0.01352,0.02443]]
+REC ["g Gamma","both","A",[1.02647,1.01903,1.00385],[0.01116,0.01358,0.0245]]
+REC ["trim 1","both","A",[0,0],[[1.00178,0.99871],[0.00989,0.01195],[1.00437,0.99985]]]
+REC ["trim 1.2","both","A",[1,0],[[1.00119,0.99903],[0.01011,0.01212],[1.00679,1.0022]]]
+REC ["trim 1.414","both","A",[1,1],[[1.00093,0.99812],[0.01031,0.0122],[1.01171,1.00541]]]
+REC ["trim 2","both","A",[1,1],[[1.00093,0.99845],[0.01031,0.01224],[1.02593,1.01836]]]
+REC ["g","both","all",[1.02539,1.02011,1.00507],[0.00844,0.01122,0.02056]]
+REC ["g Gamma","both","all",[1.02573,1.02051,1.00559],[0.00845,0.01132,0.02065]]
+REC ["trim 1","both","all",[0,0],[[1.00198,1.00016],[0.008,0.00973],[1.00478,1.00168]]]
+REC ["trim 1.2","both","all",[1,0],[[1.00144,1.00033],[0.00778,0.00978],[1.0071,1.0037]]]
+REC ["trim 1.414","both","all",[1,1],[[1.00126,0.99969],[0.00794,0.0097],[1.01188,1.00707]]]
+REC ["trim 2","both","all",[1,1],[[1.00125,0.99994],[0.00794,0.00981],[1.02539,1.02011]]]
+REC ["diff","","",[0.00398],[0.02035]]
+REC ["R0","","",[1.0053],[1.00799]]
+
+W GATE wb5 1: a PASS, b PASS
+GATES SUMMARY WB5 2-6 kAU: PASS ((a) PASS, (b)+ PASS, (b)- PASS)
+W GATE wb5 2: a PASS, b PASS
+GATES SUMMARY WB5 6-20 kAU: PASS ((a) PASS, (b)+ PASS, (b)- PASS)
+W GATE wb5 3: a PASS, b FAILED
+GATES SUMMARY WB5 20-50 kAU: FAILED ((a) PASS, (b)+ FAILED, (b)- FAILED); fails: (b)+ 1 class A, (b)+ 1.05 class A, (b)+ 1 all pairs, (b)+ 1.05 all pairs, (b)- 1 all pairs, NOT READ (the bin failed
+      the gates of steps Q or P)
+W GATE p1 1: a PASS, b PASS
+GATES SUMMARY paper 2-6 kAU: PASS ((a) PASS, (b)+ PASS, (b)- PASS)
+W GATE p1 2: a PASS, b PASS
+GATES SUMMARY paper 6-20 kAU: PASS ((a) PASS, (b)+ PASS, (b)- PASS)
+W GATE p1 3: a FAILED, b FAILED
+GATES SUMMARY paper 20-50 kAU: FAILED ((a) FAILED, (b)+ FAILED, (b)- PASS); fails: (a) 1.05 class A, (a) 1.05 all pairs, (b)+ 1.05 class A, (b)+ 1.05 all pairs, NOT READ (mark (a)) (the bin failed
+      the gates of steps Q or P)
+W GATE both 1: a PASS, b PASS
+GATES SUMMARY both 2-6 kAU: PASS ((a) PASS, (b)+ PASS, (b)- PASS)
+W GATE both 2: a PASS, b PASS
+GATES SUMMARY both 6-20 kAU: PASS ((a) PASS, (b)+ PASS, (b)- PASS)
+W GATE both 3: a PASS, b FAILED
+GATES SUMMARY both 20-50 kAU: FAILED ((a) PASS, (b)+ FAILED, (b)- FAILED); fails: (b)+ 1 class A, (b)+ 1.05 class A, (b)+ 1 all pairs, (b)+ 1.05 all pairs, (b)- 1 all pairs, NOT READ (the bin failed
+      the gates of steps Q or P)
+GATES SUMMARY W6 trim 1: WB5 2-6 kAU class A FAILED, WB5 2-6 kAU all pairs FAILED, WB5 6-20 kAU class A FAILED, WB5 6-20 kAU all pairs FAILED, paper 2-6 kAU class A FAILED, paper 2-6 kAU all pairs
+      FAILED, paper 6-20 kAU class A FAILED, paper 6-20 kAU all pairs FAILED, both 2-6 kAU class A FAILED, both 2-6 kAU all pairs FAILED, both 6-20 kAU class A FAILED, both 6-20 kAU all pairs FAILED
+GATES SUMMARY W6 trim 1.2: WB5 2-6 kAU class A PASS, WB5 2-6 kAU all pairs PASS, WB5 6-20 kAU class A FAILED, WB5 6-20 kAU all pairs FAILED, paper 2-6 kAU class A PASS, paper 2-6 kAU all pairs PASS,
+      paper 6-20 kAU class A PASS, paper 6-20 kAU all pairs FAILED, both 2-6 kAU class A PASS, both 2-6 kAU all pairs PASS, both 6-20 kAU class A FAILED, both 6-20 kAU all pairs FAILED
+GATES SUMMARY W6 trim 1.414: WB5 2-6 kAU class A PASS, WB5 2-6 kAU all pairs PASS, WB5 6-20 kAU class A PASS, WB5 6-20 kAU all pairs PASS, paper 2-6 kAU class A PASS, paper 2-6 kAU all pairs PASS,
+      paper 6-20 kAU class A PASS, paper 6-20 kAU all pairs PASS, both 2-6 kAU class A PASS, both 2-6 kAU all pairs PASS, both 6-20 kAU class A PASS, both 6-20 kAU all pairs PASS
+GATES SUMMARY W6 trim 2: WB5 2-6 kAU class A PASS, WB5 2-6 kAU all pairs PASS, WB5 6-20 kAU class A PASS, WB5 6-20 kAU all pairs PASS, paper 2-6 kAU class A PASS, paper 2-6 kAU all pairs PASS, paper
+      6-20 kAU class A PASS, paper 6-20 kAU all pairs PASS, both 2-6 kAU class A PASS, both 2-6 kAU all pairs PASS, both 6-20 kAU class A PASS, both 6-20 kAU all pairs PASS
+GATES SUMMARY sentence "R1 excess": made on 0.022 of (a), 0.020 of (b)+, 0.028 of (b)-; 0.802 of (a) x 1.05, 0.802 with the paper's 2-6 kAU alone x 1.05 => READ ON THE SKY
+GATES SUMMARY sentence "R1 deficit": made on 0.020 of (a), 0.025 of (b)+, 0.016 of (b)-; 0.000 of (a) x 1.05, 0.000 with the paper's 2-6 kAU alone x 1.05 => READ ON THE SKY
+GATES SUMMARY sentence "R1 lowers": made on 0.000 of (a), 0.000 of (b)+, 0.016 of (b)-; 0.000 of (a) x 1.05, 0.000 with the paper's 2-6 kAU alone x 1.05 => READ ON THE SKY
+GATES SUMMARY sentence "R1 raises": made on 0.000 of (a), 0.000 of (b)+, 0.000 of (b)-; 0.000 of (a) x 1.05, 0.000 with the paper's 2-6 kAU alone x 1.05 => READ ON THE SKY
+GATES SUMMARY sentence "R2 differ": made on 0.086 of (a), 0.086 of (b)+, 0.091 of (b)-; 0.086 of (a) x 1.05, 0.796 with the paper's 2-6 kAU alone x 1.05 => NOT READ ON THE SKY
+GATES SUMMARY sentence "R1b above": made on 0.000 of (a), 0.000 of (b)+, 0.000 of (b)-; 0.066 of (a) x 1.05, 0.066 with the paper's 2-6 kAU alone x 1.05 => READ ON THE SKY
+GATES SUMMARY sentence "R3 excess 2-6 kAU": made on 0.020 of (a), 0.014 of (b)+, 0.028 of (b)-; 0.995 of (a) x 1.05, 0.289 with the paper's 2-6 kAU alone x 1.05 => READ ON THE SKY
+GATES SUMMARY sentence "R3 deficit 2-6 kAU": made on 0.026 of (a), 0.029 of (b)+, 0.020 of (b)-; 0.000 of (a) x 1.05, 0.000 with the paper's 2-6 kAU alone x 1.05 => READ ON THE SKY
+GATES SUMMARY sentence "R3 excess 6-20 kAU": made on 0.028 of (a), 0.020 of (b)+, 0.043 of (b)-; 0.969 of (a) x 1.05, 0.028 with the paper's 2-6 kAU alone x 1.05 => READ ON THE SKY
+GATES SUMMARY sentence "R3 deficit 6-20 kAU": made on 0.024 of (a), 0.036 of (b)+, 0.009 of (b)-; 0.000 of (a) x 1.05, 0.024 with the paper's 2-6 kAU alone x 1.05 => READ ON THE SKY
+GATES SUMMARY R0: largest factor on speeds 1.0053 => "masses that err by the kind of star cannot give the paper's excess at 2 to 6 kAU, whatever their errors within that range"
+gates done in 1199 s
+finished 2026-12-23T17:06:18Z; total run time 1198.6 s
