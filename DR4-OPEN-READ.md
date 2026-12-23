@@ -4071,3 +4071,124 @@ A floor changed, for descriptions only: rho of a class is formed with an effecti
 at least 150 (the plan said 200) if no pair holds more than 0.05 of the weight, so that the
 class with a baseline below the cut (198 of 211 in the close bin) is printed. The floor of
 kappa stays at 300.
+
+## Dated addition, 2026-12-23, 21:42 UTC: step C, the program and its gates; what the selection shows
+
+Before the sky run. Program calcs/dr4_wx_close.py, SHA-256
+803705abe9b2fe9a7359ec5c2fc319a4ecf51b0411b9bde48c4beffbb562f3e6; records
+data/dr4_wx_close_selftest.txt (25 of 25 lines pass), data/dr4_wx_close_gates.txt (400
+simulated skies per case, 200 per setting of the purge and 100 for its second set) and
+data/dr4_wx_close_skytest.txt (the
+whole run rehearsed on a simulated sky, the 12 identity lines of step W reproduced). Nothing
+of step C has been run on the sky. The EDR3 columns were read from the catalogue file on disk.
+
+1. The selection, from photometry and errors alone (C0). The recomputed sigma_E reproduces
+   both lists: all 14,071 listed pairs of the paper lie below 0.03 km/s and all 27,007 pairs
+   of the test's list with both stars above 5 mas lie at or above it. Clean pairs on the
+   ridge under the common clean cut, at 0.2 to 2, 2 to 6 and 6 to 20 kAU:
+       the paper's pairs            2,569   1,196   583
+       the test's, far              1,263   1,203   640
+       the test's, baseline above   2,346   1,407   648
+       the test's, baseline below     211     111    62
+   Medians in the close bin, in that order: sigma_B 0.0205, 0.0513, 0.0510 and 0.0272 km/s; G
+   of the fainter star 13.5, 15.1, 16.2 and 14.4; distance 111, 221, 151 and 141 pc. The two
+   samples are separated by brightness and distance. The class with a baseline below the cut,
+   the only one that is in the test's sample for an excess of error, has a median e of 1.29
+   against 0.89 for the paper's pairs, an EDR3 ruwe of 1.107 against 1.070, and 15 visibility
+   periods against 21: much of its excess is scanning. With the median error taken by G and
+   by number of visibility periods the class shrinks from 370, 167 and 94 clean pairs (all
+   heights) to 213, 74 and 38; with 20 or 80 parts of G instead of 40 it changes by at most 4
+   pairs in a bin. The asymmetry a has medians 1.072, 1.058, 1.089 and 1.117 in the four
+   sets. The excess-noise significance follows brightness (median 8.7 for the paper's close
+   pairs, 1.3 for the test's) and cannot be put in thirds for the test's sample. Of the far
+   pairs 1,100 of 11,765 listed have sigma_E below 0.03 km/s (259, 251 and 118 clean ones of
+   all heights by bin): pairs as precise as the paper's and farther.
+
+2. What cannot be formed. Across the cut the overlap of sigma_B is 0.0282 to 0.0342 km/s; in
+   the close bin it keeps 0.10 of the high side and 0.12 of the low side (0.10 and 0.17 at 2
+   to 6 kAU). Kappa is below its floor in every bin on the ridge, as
+   the fortieth addition said, so R1 and R2 are not read. On the skies kappa of the close bin
+   would have a scatter of 0.097 and D of 0.152, and a level 10 per cent higher on the high
+   side would be named in 0.20 and 0.09 of skies: the comparison has no power at these
+   counts, floor or no floor. With all pairs the close bin passes the floor and then fails
+   the mark of (a), 1.0105 for a scatter of 0.075 (a first run of the gates, since replaced,
+   had it inside the mark): no kappa is printed on the sky. The wider rho is formed nowhere.
+
+3. Marks. On Newtonian skies rho of the test's whole sample is 0.9993, 0.9906 and 0.9974 in
+   the three bins (scatter 0.026, 0.034, 0.052) and passes; with masses that err by the kind
+   of star it stays within 0.01 of 1 in the close bin and at 6 to 20 kAU, and at 2 to 6 kAU
+   it is 0.9935 in one case and 0.9878 in the other, which fails. So R4 at 2 to 6 kAU sits at
+   its marks: inside the tolerance of (a) by 0.0006 and outside that of (b) by 0.0022. The
+   plan writes "what fails a mark is not read" under (a); the rule is applied here to the
+   mark of (b) as well, and R4 at 2 to 6 kAU is not read as a sentence. This addition
+   overrules the records on that point: the gates record says "READ ON THE SKY" for it and
+   the program will print the sentence its rule chooses with the flag of the failed mark
+   beside it; that sentence is not a reading, and the number is a description with its
+   distance from the mean of the skies. (The program puts the marks on rho, as the plan does;
+   on 1 / rho, the number R4 is read on, the mean of (a) is 1.0107 and would fail as well.)
+   Rho of the class with a baseline above the cut passes (a) in the close bin and fails one
+   case of (b) at 1.0109; it is a description and carries that flag. Also failing a mark and
+   not read: rho of the far class at 2 to
+   6 kAU, rho of the class with a baseline above the cut at 6 to 20 kAU, and the contrast in
+   e for the paper's close pairs (-0.0134). Rho of the classes in the close bin passes (a)
+   (baseline above 1.0053, scatter 0.041; baseline below 1.0027, scatter 0.073). Every
+   contrast in e, in a and in the EDR3 ruwe of the test's sample passes, and every change of
+   C4 (with the pairs removed for an excess of error returned, Gamma_bal at 2 to 6 kAU 1.0034
+   with a scatter of 0.0177, change -0.0006 with a scatter of 0.0050).
+
+4. The sentences. Share of Newtonian skies in which each is made, largest of (a) and the two
+   cases of (b): R3 "rises" 0.033, "falls" 0.022; R4 in the close bin "above" 0.048, "below"
+   0.025; R5 "lowers" and "raises" 0, "an excess remains" 0.030, "a deficit" 0.025. Any one
+   of the sentences of R3 and R4, that of R4 at 2 to 6 kAU included, is made in 0.138 of the
+   skies of (a) (0.113 and 0.165 in
+   (b)), each alone in at most 0.048. Power: with the level of the upper third of e 10 per
+   cent higher, R3 says "rises" in 0.68 of skies; with the returned close pairs at 1.5 times
+   their level, R5 says "lowers" in 0.46. On Newtonian skies R5 says "the change is not
+   resolved" in 0.71 and "does not move it" in 0.29: the half-width of its range is 0.008
+   against a line of 0.01.
+
+5. The purge of (p). As the plan words it, the draws refused by the low side are spread over
+   the whole high side, and the class that C4 returns then holds few of them; a second set,
+   beside the plan, deals every refused draw into that class (0.26, 0.21 and 0.14 of its
+   pairs by bin for f = 0.05, x = 0.3 mas/yr and probability 1). In neither does a purge of
+   this kind give the paper's pattern: over the eight settings Gamma_bal of the paper's pairs
+   on the ridge is at most 1.018 at 2 to 6 kAU, with 1.030 at 6 to 20 kAU in the same setting
+   (f = 0.10, x = 1.0, probability 1), where the sky gave 1.063 and 1.00. The reason is in
+   the losses: a moved pair leaves the wide bins through the catalogue's cut more often than
+   the close bin (0.08, 0.20 and 0.32 of the moved draws of the low side by bin; 0.08, 0.18
+   and 0.31 on the high side), and the purge takes moved
+   pairs out of the paper's wide bins too. Returning the class changes Gamma_bal of the
+   paper's pairs at 2 to 6 kAU by -0.0025 to +0.0059 in the mean of the eight settings of the
+   second set, so "does not move it" or "not resolved" in R5 does not exclude a purge. What
+   would show one is the level of the returned pairs themselves: 1.17 to 1.65 in the close
+   bin in the mean of those settings, with a scatter of about 0.1 from sky to sky, where the
+   paper's pairs stand at 1.00 to 1.05; the weakest settings would not show. The thought of the
+   plan, in the form sketched, does not make the paper's excess even where its link between
+   error and motion is granted.
+
+6. Read on the sky, then: R3 (the contrast in e in the close bin of the test's sample), R4 in
+   the close bin, R5. Described without a sentence: rho by class where it is formed and
+   within the mark of (a), the levels and
+   the shares of fast pairs on the two sides of the cut and in the classes, the thirds of e,
+   of a and of the EDR3 ruwe, the returned pairs apart, and everything with all pairs.
+
+7. From the reading of the code, before the run. No error of arithmetic and no use of a
+   measured velocity outside the sky run were found. To be known with the numbers: the shares
+   of pairs with u in (1.414, 2] are plain counts over all pairs of a set, those above u = 2
+   in the denominator, without weights. In the pooled set of C4 each pair keeps the reference
+   of its own sample, so the change holds whatever differs between the two fitted forms (on
+   Newtonian skies -0.0006). In (p) the kicks are dealt in km/s, so some of the draws given to
+   the high side lie below x mas/yr there, and the losses printed for the high side leave out
+   the pairs given refused draws. Skies with the motion of unseen companions at the shares
+   matched to each sample give 1 / rho of 1.033 at 2 to 6 kAU and 0.976 in the close bin: the
+   matched shares make the samples differ in that direction by construction, since they are
+   fitted to each sample's own fast pairs.
+
+Weakness, added. The class that C4 returns is selected by scanning as much as by excess
+noise. R5 has little power and its silence excludes nothing. The Newtonian skies hold no link
+between a star's errors and its motion, so their marks say nothing about one. The ranges in
+the gates come from 400 resamples (the skies of the purge have none), and the share of skies
+in which a range holds the skies'
+mean was counted on 100 skies for the numbers outside the readings (0.82 to 0.97, expected
+0.90). The first version of this record had 500 skies per case; the present one has 400, with
+the part added by the fortieth addition.

@@ -1,0 +1,237 @@
+dr4_wx_close.py mode selftest; started 2026-12-23T21:20:07Z (UTC, from the clock)
+program calcs/dr4_wx_close.py SHA-256 803705abe9b2fe9a7359ec5c2fc319a4ecf51b0411b9bde48c4beffbb562f3e6
+imported calcs/dr4_wx_weigh.py SHA-256 c0e6f33400601d76a80411383c39e8abdac958af561df0d88f455f0aaf6d7e9c
+imported calcs/dr4_wx_height.py SHA-256 ad209dbdeff42967d471a2232f9306e3bd3ffd22e3bb996866287231ff9c420d
+imported calcs/dr4_wx_jeans.py SHA-256 11884e00f32fe9df4b2e832d1d4ee3a7723a595912792c18f02238a5d3b751e0
+imported calcs/dr4_wx_form.py SHA-256 efb529fe38a527d81733b3c7016fd1fb12797dde0a66b8ba921ec9c9151b07fa
+imported calcs/dr4_wx_uneq.py SHA-256 3999b6b119758422a197ef03a00853e6197a517a6bed0840e977f5ee7dd33b39
+imported calcs/dr4_wx_rad.py SHA-256 7e5fed1ed96a7f953f797200a8d1045eb33abeb6111eaffa7f34a2cd7341b9e2
+imported calcs/dr4_wx_idx.py SHA-256 0daf60dac902300c4fdeb67ac69daeb3cf32c93f737baf0eed24258c65f31b2c
+imported calcs/dr4_wx_read.py SHA-256 aa5a2525c6da6aa8ee4e44074e2e53edc169c2a0d65d8e7e73b69ede2380ace2 (asserted)
+imported calcs/dr4_wx_common.py SHA-256 9d2aae6c52f46f9a0823794efbfcd80cfcf01730c7e354f708412fa0b75d758a (asserted)
+imported calcs/dr4_wx_e3.py SHA-256 c053408a8f365602465915e6852b7c0d4cb83442d69d2b6cdb8a9591912b1a54
+imported calcs/dr4_wx_match.py SHA-256 951dd7e20fc1953cce10552752e00b2c3d23148779b151112a0dace29eb5536c
+imported calcs/dr4_wx_p1pairs.py SHA-256 1fc72798883325c6d9c749300804e5aafa9834f63d01e999712e79c376f551d9
+imported calcs/dr4_wx_noise.py SHA-256 8ac6112d5c7352875097142050ab2a19447ca695861e97c085b6f7a392acb83a
+factor file data/dr4_wx_factors_kke.txt sha256 1a082660e2242b6ef033c0e8308a4d21ba3bccfde0a8778ef678eeb127a2f87f: k [1.054, 1.208, 1.112, 1.078, 1.062], kE [1.499, 1.449, 1.416, 1.449, 1.424] (by
+      angular slice)
+sample wb5: calcs/dr4_wx_common.load_pairs() (properties only; measured velocities removed); main sample 15555 pairs; bins 7741/4904/2384/526; pairs without a surviving reference draw 0
+sample p1: calcs/dr4_wx_p1pairs.load_pairs_p1() (properties only; measured velocities removed); main sample 6154 pairs; bins 3550/1672/779/153; pairs without a surviving reference draw 0
+pairs in both samples: 0
+paper's pairs: 14070; without a radial velocity: catalogue 3780, DR4 rule 89; with one in the catalogue but not under the DR4 rule 0; samples main 6154 (without: 1388, 41)
+BP-RP: EDR3, data/edr3_binaries.fits.gz through data/dr4_wx_height_cols.npz; source ids and G of 21709 clean pairs equal those of the loaders
+EDR3 columns: data/edr3_binaries.fits.gz through data/dr4_wx_close_cols.npz; source ids, proper-motion errors, G and ruwe of 52843 listed pairs equal those of data/dr4_wx_edr3_cols.npz and
+      data/dr4_wx_p1_cols.npz exactly
+the cache against the loaders: source ids, EDR3 proper-motion errors, parallaxes and G of 21709 clean pairs are equal exactly
+(i) the cut statistic and the lists
+  [PASS] the paper's list: 14071 of 14071 pairs have both parallaxes above 5 mas and sigma_E < 0.03 (largest 0.029997); exceptions 0
+  [PASS] the test's list: 27007 pairs with both parallaxes above 5 mas, all with sigma_E >= 0.03 (least 0.030000), exceptions 0; 11765 with a star at 4 to 5 mas
+  [PASS] sigma_E == column sigv_edr3_kms of the list, largest difference 5.1e-07 km/s
+  [PASS] one function of G and parallax gives the photometric masses of both samples, largest difference 0e+00
+  [PASS] the common clean cut 1.053954 keeps every clean pair of the paper
+(ii) the running median, the asymmetry
+  [PASS] made-up errors that grow with G: found again within 0.012 in ln, ends included; 40 equal parts
+  [PASS] with a second dependence on the visibility periods: scatter left 0.088 against 0.316
+  [PASS] a of one pair by hand == the program (1.7996); never below 1
+(iii) weights
+  [PASS] made-up pairs with a mass error by kind of star: all 121 weighted sets have the level of their target within 7e-11; unweighted: rho 0.2-2 kAU, class A, test, all 1.0711
+  [PASS] a factor 1.13 on one side comes back in every kappa and rho within 8e-11
+  [PASS] the weighted high side has the low side's distribution over the eight bands (c-weighted), largest difference 2e-10
+  [PASS] the numbers of R3 and R4 can be formed on the real photometry; formed kappa 3 of 18, rho 16 of 48, third 102 of 108
+      R1 by the rule of the plan: NOT FORMED, no sentence on the sky (kappa 0.2-2 kAU, class A, common clean cut: effective number 191 below 300)
+      R2 by the rule of the plan: NOT FORMED, no sentence on the sky (kappa 0.2-2 kAU, class A, common clean cut: effective number 191 below 300; kappa 2-6 kAU, class A, common clean cut: effective
+            number 91 below 300)
+      kappa 0.2-2 kAU, class A, common clean cut: effective number 191 of 248, largest share 0.0109, target 295 => NOT FORMED (effective number 191 below 300)
+      kappa 0.2-2 kAU, class A, own clean cuts: effective number 231 of 306, largest share 0.0093, target 295 => NOT FORMED (effective number 231 below 300)
+      kappa 0.2-2 kAU, class A, u up to 1.414: effective number 191 of 248, largest share 0.0109, target 295 => NOT FORMED (effective number 191 below 300)
+      rho 0.2-2 kAU, class A, test, all: effective number 2465 of 3820, largest share 0.0010, target 2569
+      wider rho 0.2-2 kAU, class A, test, all: effective number 12 of 3820, largest share 0.2783, target 2569 => NOT FORMED (effective number 12 below 150)
+      rho 0.2-2 kAU, class A, test, far: effective number 69 of 1263, largest share 0.0797, target 2569 => NOT FORMED (effective number 69 below 150)
+      wider rho 0.2-2 kAU, class A, test, far: effective number nan of 1263, largest share nan, target 2569 => NOT FORMED (no weights exist)
+      rho 0.2-2 kAU, class A, test, baseline above the cut: effective number 761 of 2346, largest share 0.0055, target 2569
+      wider rho 0.2-2 kAU, class A, test, baseline above the cut: effective number nan of 2346, largest share nan, target 2569 => NOT FORMED (no weights exist)
+      rho 0.2-2 kAU, class A, test, baseline below the cut: effective number 198 of 211, largest share 0.0079, target 2569
+      wider rho 0.2-2 kAU, class A, test, baseline below the cut: effective number 21 of 211, largest share 0.1971, target 2569 => NOT FORMED (effective number 21 below 150)
+      kappa 2-6 kAU, class A, common clean cut: effective number 91 of 146, largest share 0.0261, target 198 => NOT FORMED (effective number 91 below 300)
+      kappa 2-6 kAU, class A, own clean cuts: effective number 109 of 170, largest share 0.0194, target 198 => NOT FORMED (effective number 109 below 300)
+      kappa 2-6 kAU, class A, u up to 1.414: effective number 91 of 146, largest share 0.0261, target 198 => NOT FORMED (effective number 91 below 300)
+      rho 2-6 kAU, class A, test, all: effective number 2144 of 2721, largest share 0.0009, target 1196
+      wider rho 2-6 kAU, class A, test, all: effective number nan of 2721, largest share nan, target 1196 => NOT FORMED (no weights exist)
+      rho 2-6 kAU, class A, test, far: effective number 207 of 1203, largest share 0.0400, target 1196
+      wider rho 2-6 kAU, class A, test, far: effective number nan of 1203, largest share nan, target 1196 => NOT FORMED (no weights exist)
+      rho 2-6 kAU, class A, test, baseline above the cut: effective number 452 of 1407, largest share 0.0089, target 1196
+      wider rho 2-6 kAU, class A, test, baseline above the cut: effective number nan of 1407, largest share nan, target 1196 => NOT FORMED (no weights exist)
+      rho 2-6 kAU, class A, test, baseline below the cut: effective number 91 of 111, largest share 0.0330, target 1196 => NOT FORMED (effective number 91 below 150)
+      wider rho 2-6 kAU, class A, test, baseline below the cut: effective number nan of 111, largest share nan, target 1196 => NOT FORMED (no weights exist)
+      kappa 6-20 kAU, class A, common clean cut: effective number 34 of 57, largest share 0.0729, target 99 => NOT FORMED (effective number 34 below 300)
+      kappa 6-20 kAU, class A, own clean cuts: effective number 40 of 69, largest share 0.0665, target 99 => NOT FORMED (effective number 40 below 300)
+      kappa 6-20 kAU, class A, u up to 1.414: effective number 34 of 57, largest share 0.0724, target 99 => NOT FORMED (effective number 34 below 300)
+      rho 6-20 kAU, class A, test, all: effective number 1044 of 1350, largest share 0.0019, target 583
+      wider rho 6-20 kAU, class A, test, all: effective number 10 of 1350, largest share 0.2757, target 583 => NOT FORMED (effective number 10 below 150)
+      rho 6-20 kAU, class A, test, far: effective number 148 of 640, largest share 0.0598, target 583 => NOT FORMED (effective number 148 below 150)
+      wider rho 6-20 kAU, class A, test, far: effective number nan of 640, largest share nan, target 583 => NOT FORMED (no weights exist)
+      rho 6-20 kAU, class A, test, baseline above the cut: effective number 172 of 648, largest share 0.0251, target 583
+      wider rho 6-20 kAU, class A, test, baseline above the cut: effective number nan of 648, largest share nan, target 583 => NOT FORMED (no weights exist)
+      rho 6-20 kAU, class A, test, baseline below the cut: effective number 56 of 62, largest share 0.0360, target 583 => NOT FORMED (effective number 56 below 150)
+      wider rho 6-20 kAU, class A, test, baseline below the cut: effective number 10 of 62, largest share 0.2377, target 583 => NOT FORMED (effective number 10 below 150)
+      third 1 of e, WB5, 0.2-2 kAU, class A: effective number 1352 of 1374, largest share 0.0012, target 3820
+      third 2 of e, WB5, 0.2-2 kAU, class A: effective number 1263 of 1271, largest share 0.0011, target 3820
+      third 3 of e, WB5, 0.2-2 kAU, class A: effective number 1152 of 1175, largest share 0.0011, target 3820
+      third 1 of asymmetry a, WB5, 0.2-2 kAU, class A: effective number 1366 of 1463, largest share 0.0012, target 3820
+      third 2 of asymmetry a, WB5, 0.2-2 kAU, class A: effective number 1228 of 1252, largest share 0.0011, target 3820
+      third 3 of asymmetry a, WB5, 0.2-2 kAU, class A: effective number 911 of 1105, largest share 0.0023, target 3820
+      third 1 of larger EDR3 ruwe, WB5, 0.2-2 kAU, class A: effective number 1263 of 1269, largest share 0.0009, target 3820
+      third 2 of larger EDR3 ruwe, WB5, 0.2-2 kAU, class A: effective number 1201 of 1281, largest share 0.0015, target 3820
+      third 3 of larger EDR3 ruwe, WB5, 0.2-2 kAU, class A: effective number 1213 of 1270, largest share 0.0012, target 3820
+      third 1 of larger EDR3 excess-noise significance, WB5, 0.2-2 kAU, class A: effective number 58 of 1406, largest share 0.1022, target 3820 => NOT FORMED (effective number 58 below 200)
+      third 2 of larger EDR3 excess-noise significance, WB5, 0.2-2 kAU, class A: effective number 934 of 1249, largest share 0.0036, target 3820
+      third 3 of larger EDR3 excess-noise significance, WB5, 0.2-2 kAU, class A: effective number 315 of 1165, largest share 0.0093, target 3820
+      third 1 of e, own clean cut, WB5, 0.2-2 kAU, class A: effective number 1528 of 1549, largest share 0.0010, target 4272
+      third 2 of e, own clean cut, WB5, 0.2-2 kAU, class A: effective number 1414 of 1422, largest share 0.0009, target 4272
+      third 3 of e, own clean cut, WB5, 0.2-2 kAU, class A: effective number 1273 of 1301, largest share 0.0010, target 4272
+      third 1 of e, WB5, 2-6 kAU, class A: effective number 1021 of 1041, largest share 0.0017, target 2721
+      third 2 of e, WB5, 2-6 kAU, class A: effective number 910 of 919, largest share 0.0013, target 2721
+      third 3 of e, WB5, 2-6 kAU, class A: effective number 730 of 761, largest share 0.0022, target 2721
+      third 1 of asymmetry a, WB5, 2-6 kAU, class A: effective number 958 of 1028, largest share 0.0016, target 2721
+      third 2 of asymmetry a, WB5, 2-6 kAU, class A: effective number 889 of 901, largest share 0.0013, target 2721
+      third 3 of asymmetry a, WB5, 2-6 kAU, class A: effective number 673 of 792, largest share 0.0033, target 2721
+      third 1 of larger EDR3 ruwe, WB5, 2-6 kAU, class A: effective number 1056 of 1090, largest share 0.0015, target 2721
+      third 2 of larger EDR3 ruwe, WB5, 2-6 kAU, class A: effective number 725 of 816, largest share 0.0026, target 2721
+      third 3 of larger EDR3 ruwe, WB5, 2-6 kAU, class A: effective number 794 of 815, largest share 0.0020, target 2721
+      third 1 of larger EDR3 excess-noise significance, WB5, 2-6 kAU, class A: effective number 27 of 863, largest share 0.1712, target 2721 => NOT FORMED (effective number 27 below 200)
+      third 2 of larger EDR3 excess-noise significance, WB5, 2-6 kAU, class A: effective number 540 of 722, largest share 0.0052, target 2721
+      third 3 of larger EDR3 excess-noise significance, WB5, 2-6 kAU, class A: effective number 280 of 1136, largest share 0.0183, target 2721
+      third 1 of e, own clean cut, WB5, 2-6 kAU, class A: effective number 1155 of 1174, largest share 0.0014, target 2979
+      third 2 of e, own clean cut, WB5, 2-6 kAU, class A: effective number 991 of 998, largest share 0.0012, target 2979
+      third 3 of e, own clean cut, WB5, 2-6 kAU, class A: effective number 773 of 807, largest share 0.0020, target 2979
+      third 1 of e, paper, 0.2-2 kAU, class A: effective number 882 of 902, largest share 0.0020, target 2569
+      third 2 of e, paper, 0.2-2 kAU, class A: effective number 849 of 853, largest share 0.0013, target 2569
+      third 3 of e, paper, 0.2-2 kAU, class A: effective number 806 of 814, largest share 0.0016, target 2569
+      third 1 of asymmetry a, paper, 0.2-2 kAU, class A: effective number 792 of 874, largest share 0.0018, target 2569
+      third 2 of asymmetry a, paper, 0.2-2 kAU, class A: effective number 866 of 875, largest share 0.0016, target 2569
+      third 3 of asymmetry a, paper, 0.2-2 kAU, class A: effective number 655 of 820, largest share 0.0065, target 2569
+      third 1 of larger EDR3 ruwe, paper, 0.2-2 kAU, class A: effective number 717 of 891, largest share 0.0037, target 2569
+      third 2 of larger EDR3 ruwe, paper, 0.2-2 kAU, class A: effective number 785 of 841, largest share 0.0017, target 2569
+      third 3 of larger EDR3 ruwe, paper, 0.2-2 kAU, class A: effective number 803 of 837, largest share 0.0020, target 2569
+      third 1 of larger EDR3 excess-noise significance, paper, 0.2-2 kAU, class A: effective number 202 of 817, largest share 0.0232, target 2569
+      third 2 of larger EDR3 excess-noise significance, paper, 0.2-2 kAU, class A: effective number 609 of 872, largest share 0.0090, target 2569
+      third 3 of larger EDR3 excess-noise significance, paper, 0.2-2 kAU, class A: effective number 424 of 880, largest share 0.0189, target 2569
+      third 1 of e, paper, 2-6 kAU, class A: effective number 429 of 433, largest share 0.0036, target 1196
+      third 2 of e, paper, 2-6 kAU, class A: effective number 395 of 398, largest share 0.0033, target 1196
+      third 3 of e, paper, 2-6 kAU, class A: effective number 356 of 365, largest share 0.0042, target 1196
+      third 1 of asymmetry a, paper, 2-6 kAU, class A: effective number 393 of 420, largest share 0.0036, target 1196
+      third 2 of asymmetry a, paper, 2-6 kAU, class A: effective number 402 of 406, largest share 0.0033, target 1196
+      third 3 of asymmetry a, paper, 2-6 kAU, class A: effective number 332 of 370, largest share 0.0075, target 1196
+      third 1 of larger EDR3 ruwe, paper, 2-6 kAU, class A: effective number 373 of 450, largest share 0.0077, target 1196
+      third 2 of larger EDR3 ruwe, paper, 2-6 kAU, class A: effective number 388 of 408, largest share 0.0033, target 1196
+      third 3 of larger EDR3 ruwe, paper, 2-6 kAU, class A: effective number 323 of 338, largest share 0.0046, target 1196
+      third 1 of larger EDR3 excess-noise significance, paper, 2-6 kAU, class A: effective number 122 of 381, largest share 0.0336, target 1196 => NOT FORMED (effective number 122 below 200)
+      third 2 of larger EDR3 excess-noise significance, paper, 2-6 kAU, class A: effective number 325 of 404, largest share 0.0089, target 1196
+      third 3 of larger EDR3 excess-noise significance, paper, 2-6 kAU, class A: effective number 240 of 411, largest share 0.0245, target 1196
+      kappa 0.2-2 kAU, all pairs, common clean cut: effective number 345 of 442, largest share 0.0066, target 426
+      kappa 0.2-2 kAU, all pairs, own clean cuts: effective number 422 of 552, largest share 0.0053, target 426
+      kappa 0.2-2 kAU, all pairs, u up to 1.414: effective number 345 of 442, largest share 0.0066, target 426
+      rho 0.2-2 kAU, all pairs, test, all: effective number 4851 of 6810, largest share 0.0004, target 3550
+      wider rho 0.2-2 kAU, all pairs, test, all: effective number 19 of 6810, largest share 0.2139, target 3550 => NOT FORMED (effective number 19 below 150)
+      rho 0.2-2 kAU, all pairs, test, far: effective number 78 of 1830, largest share 0.0577, target 3550 => NOT FORMED (effective number 78 below 150)
+      wider rho 0.2-2 kAU, all pairs, test, far: effective number nan of 1830, largest share nan, target 3550 => NOT FORMED (no weights exist)
+      rho 0.2-2 kAU, all pairs, test, baseline above the cut: effective number 2147 of 4610, largest share 0.0015, target 3550
+      wider rho 0.2-2 kAU, all pairs, test, baseline above the cut: effective number nan of 4610, largest share nan, target 3550 => NOT FORMED (no weights exist)
+      rho 0.2-2 kAU, all pairs, test, baseline below the cut: effective number 338 of 370, largest share 0.0046, target 3550
+      wider rho 0.2-2 kAU, all pairs, test, baseline below the cut: effective number 44 of 370, largest share 0.1288, target 3550 => NOT FORMED (effective number 44 below 150)
+      kappa 2-6 kAU, all pairs, common clean cut: effective number 174 of 238, largest share 0.0149, target 280 => NOT FORMED (effective number 174 below 300)
+      kappa 2-6 kAU, all pairs, own clean cuts: effective number 206 of 280, largest share 0.0114, target 280 => NOT FORMED (effective number 206 below 300)
+      kappa 2-6 kAU, all pairs, u up to 1.414: effective number 174 of 238, largest share 0.0149, target 280 => NOT FORMED (effective number 174 below 300)
+      rho 2-6 kAU, all pairs, test, all: effective number 3442 of 4448, largest share 0.0008, target 1672
+      wider rho 2-6 kAU, all pairs, test, all: effective number 34 of 4448, largest share 0.0820, target 1672 => NOT FORMED (effective number 34 below 150)
+      rho 2-6 kAU, all pairs, test, far: effective number 211 of 1811, largest share 0.0470, target 1672
+      wider rho 2-6 kAU, all pairs, test, far: effective number nan of 1811, largest share nan, target 1672 => NOT FORMED (no weights exist)
+      rho 2-6 kAU, all pairs, test, baseline above the cut: effective number 1067 of 2470, largest share 0.0034, target 1672
+      wider rho 2-6 kAU, all pairs, test, baseline above the cut: effective number nan of 2470, largest share nan, target 1672 => NOT FORMED (no weights exist)
+      rho 2-6 kAU, all pairs, test, baseline below the cut: effective number 145 of 167, largest share 0.0155, target 1672 => NOT FORMED (effective number 145 below 150)
+      wider rho 2-6 kAU, all pairs, test, baseline below the cut: effective number 27 of 167, largest share 0.0997, target 1672 => NOT FORMED (effective number 27 below 150)
+      kappa 6-20 kAU, all pairs, common clean cut: effective number 60 of 107, largest share 0.0455, target 126 => NOT FORMED (effective number 60 below 300)
+      kappa 6-20 kAU, all pairs, own clean cuts: effective number 70 of 123, largest share 0.0353, target 126 => NOT FORMED (effective number 70 below 300)
+      kappa 6-20 kAU, all pairs, u up to 1.414: effective number 60 of 107, largest share 0.0451, target 126 => NOT FORMED (effective number 60 below 300)
+      rho 6-20 kAU, all pairs, test, all: effective number 1572 of 2176, largest share 0.0021, target 779
+      wider rho 6-20 kAU, all pairs, test, all: effective number 12 of 2176, largest share 0.2826, target 779 => NOT FORMED (effective number 12 below 150)
+      rho 6-20 kAU, all pairs, test, far: effective number 97 of 907, largest share 0.0745, target 779 => NOT FORMED (effective number 97 below 150)
+      wider rho 6-20 kAU, all pairs, test, far: effective number nan of 907, largest share nan, target 779 => NOT FORMED (no weights exist)
+      rho 6-20 kAU, all pairs, test, baseline above the cut: effective number 383 of 1175, largest share 0.0132, target 779
+      wider rho 6-20 kAU, all pairs, test, baseline above the cut: effective number nan of 1175, largest share nan, target 779 => NOT FORMED (no weights exist)
+      rho 6-20 kAU, all pairs, test, baseline below the cut: effective number 83 of 94, largest share 0.0210, target 779 => NOT FORMED (effective number 83 below 150)
+      wider rho 6-20 kAU, all pairs, test, baseline below the cut: effective number 30 of 94, largest share 0.1417, target 779 => NOT FORMED (effective number 30 below 150)
+      third 1 of e, WB5, 0.2-2 kAU, all pairs: effective number 2194 of 2270, largest share 0.0009, target 6810
+      third 2 of e, WB5, 0.2-2 kAU, all pairs: effective number 2262 of 2270, largest share 0.0005, target 6810
+      third 3 of e, WB5, 0.2-2 kAU, all pairs: effective number 2182 of 2270, largest share 0.0006, target 6810
+      third 1 of asymmetry a, WB5, 0.2-2 kAU, all pairs: effective number 2106 of 2270, largest share 0.0009, target 6810
+      third 2 of asymmetry a, WB5, 0.2-2 kAU, all pairs: effective number 2227 of 2270, largest share 0.0006, target 6810
+      third 3 of asymmetry a, WB5, 0.2-2 kAU, all pairs: effective number 1913 of 2270, largest share 0.0012, target 6810
+      third 1 of larger EDR3 ruwe, WB5, 0.2-2 kAU, all pairs: effective number 2242 of 2270, largest share 0.0006, target 6810
+      third 2 of larger EDR3 ruwe, WB5, 0.2-2 kAU, all pairs: effective number 2154 of 2270, largest share 0.0008, target 6810
+      third 3 of larger EDR3 ruwe, WB5, 0.2-2 kAU, all pairs: effective number 2183 of 2270, largest share 0.0007, target 6810
+      third 1 of larger EDR3 excess-noise significance, WB5, 0.2-2 kAU, all pairs: effective number 85 of 2270, largest share 0.0721, target 6810 => NOT FORMED (effective number 85 below 200)
+      third 2 of larger EDR3 excess-noise significance, WB5, 0.2-2 kAU, all pairs: effective number 1649 of 2270, largest share 0.0021, target 6810
+      third 3 of larger EDR3 excess-noise significance, WB5, 0.2-2 kAU, all pairs: effective number 627 of 2270, largest share 0.0053, target 6810
+      third 1 of e, own clean cut, WB5, 0.2-2 kAU, all pairs: effective number 2491 of 2581, largest share 0.0008, target 7741
+      third 2 of e, own clean cut, WB5, 0.2-2 kAU, all pairs: effective number 2570 of 2580, largest share 0.0005, target 7741
+      third 3 of e, own clean cut, WB5, 0.2-2 kAU, all pairs: effective number 2478 of 2580, largest share 0.0005, target 7741
+      third 1 of e, WB5, 2-6 kAU, all pairs: effective number 1635 of 1668, largest share 0.0010, target 4448
+      third 2 of e, WB5, 2-6 kAU, all pairs: effective number 1491 of 1500, largest share 0.0008, target 4448
+      third 3 of e, WB5, 2-6 kAU, all pairs: effective number 1221 of 1280, largest share 0.0016, target 4448
+      third 1 of asymmetry a, WB5, 2-6 kAU, all pairs: effective number 1483 of 1558, largest share 0.0009, target 4448
+      third 2 of asymmetry a, WB5, 2-6 kAU, all pairs: effective number 1509 of 1525, largest share 0.0008, target 4448
+      third 3 of asymmetry a, WB5, 2-6 kAU, all pairs: effective number 1217 of 1365, largest share 0.0017, target 4448
+      third 1 of larger EDR3 ruwe, WB5, 2-6 kAU, all pairs: effective number 1689 of 1747, largest share 0.0010, target 4448
+      third 2 of larger EDR3 ruwe, WB5, 2-6 kAU, all pairs: effective number 1214 of 1326, largest share 0.0014, target 4448
+      third 3 of larger EDR3 ruwe, WB5, 2-6 kAU, all pairs: effective number 1351 of 1375, largest share 0.0013, target 4448
+      third 1 of larger EDR3 excess-noise significance, WB5, 2-6 kAU, all pairs: effective number 34 of 1298, largest share 0.1528, target 4448 => NOT FORMED (effective number 34 below 200)
+      third 2 of larger EDR3 excess-noise significance, WB5, 2-6 kAU, all pairs: effective number 906 of 1216, largest share 0.0030, target 4448
+      third 3 of larger EDR3 excess-noise significance, WB5, 2-6 kAU, all pairs: effective number 550 of 1934, largest share 0.0093, target 4448
+      third 1 of e, own clean cut, WB5, 2-6 kAU, all pairs: effective number 1839 of 1872, largest share 0.0009, target 4904
+      third 2 of e, own clean cut, WB5, 2-6 kAU, all pairs: effective number 1646 of 1654, largest share 0.0007, target 4904
+      third 3 of e, own clean cut, WB5, 2-6 kAU, all pairs: effective number 1316 of 1378, largest share 0.0014, target 4904
+      third 1 of e, paper, 0.2-2 kAU, all pairs: effective number 1159 of 1184, largest share 0.0014, target 3550
+      third 2 of e, paper, 0.2-2 kAU, all pairs: effective number 1178 of 1183, largest share 0.0010, target 3550
+      third 3 of e, paper, 0.2-2 kAU, all pairs: effective number 1173 of 1183, largest share 0.0011, target 3550
+      third 1 of asymmetry a, paper, 0.2-2 kAU, all pairs: effective number 1070 of 1184, largest share 0.0014, target 3550
+      third 2 of asymmetry a, paper, 0.2-2 kAU, all pairs: effective number 1176 of 1183, largest share 0.0011, target 3550
+      third 3 of asymmetry a, paper, 0.2-2 kAU, all pairs: effective number 963 of 1183, largest share 0.0039, target 3550
+      third 1 of larger EDR3 ruwe, paper, 0.2-2 kAU, all pairs: effective number 969 of 1184, largest share 0.0023, target 3550
+      third 2 of larger EDR3 ruwe, paper, 0.2-2 kAU, all pairs: effective number 1111 of 1183, largest share 0.0012, target 3550
+      third 3 of larger EDR3 ruwe, paper, 0.2-2 kAU, all pairs: effective number 1138 of 1183, largest share 0.0014, target 3550
+      third 1 of larger EDR3 excess-noise significance, paper, 0.2-2 kAU, all pairs: effective number 323 of 1184, largest share 0.0120, target 3550
+      third 2 of larger EDR3 excess-noise significance, paper, 0.2-2 kAU, all pairs: effective number 790 of 1183, largest share 0.0081, target 3550
+      third 3 of larger EDR3 excess-noise significance, paper, 0.2-2 kAU, all pairs: effective number 626 of 1183, largest share 0.0079, target 3550
+      third 1 of e, paper, 2-6 kAU, all pairs: effective number 588 of 591, largest share 0.0023, target 1672
+      third 2 of e, paper, 2-6 kAU, all pairs: effective number 566 of 567, largest share 0.0020, target 1672
+      third 3 of e, paper, 2-6 kAU, all pairs: effective number 510 of 514, largest share 0.0024, target 1672
+      third 1 of asymmetry a, paper, 2-6 kAU, all pairs: effective number 532 of 560, largest share 0.0025, target 1672
+      third 2 of asymmetry a, paper, 2-6 kAU, all pairs: effective number 582 of 587, largest share 0.0021, target 1672
+      third 3 of asymmetry a, paper, 2-6 kAU, all pairs: effective number 486 of 525, largest share 0.0046, target 1672
+      third 1 of larger EDR3 ruwe, paper, 2-6 kAU, all pairs: effective number 534 of 628, largest share 0.0047, target 1672
+      third 2 of larger EDR3 ruwe, paper, 2-6 kAU, all pairs: effective number 549 of 572, largest share 0.0023, target 1672
+      third 3 of larger EDR3 ruwe, paper, 2-6 kAU, all pairs: effective number 449 of 472, largest share 0.0032, target 1672
+      third 1 of larger EDR3 excess-noise significance, paper, 2-6 kAU, all pairs: effective number 184 of 516, largest share 0.0214, target 1672 => NOT FORMED (effective number 184 below 200)
+      third 2 of larger EDR3 excess-noise significance, paper, 2-6 kAU, all pairs: effective number 458 of 580, largest share 0.0094, target 1672
+      third 3 of larger EDR3 excess-noise significance, paper, 2-6 kAU, all pairs: effective number 331 of 576, largest share 0.0207, target 1672
+(iv) resamples
+  [PASS] a resample == the balance of the list of the drawn pairs, largest difference 4e-12
+  [PASS] sums of a pair == step W; the two terms add up to q, largest difference 2e-15
+(iv b) C4
+  [PASS] the paper's pairs alone: Gamma_bal, point and resamples == step W, largest difference 9e-16
+  [PASS] with the pairs returned: a resample == the list of the drawn pairs of both samples, largest difference 1e-12
+  [PASS] a mass error by kind of star cancels in Gamma_bal of every set, largest difference 1e-11
+  [PASS] pairs returned, class A: 211, 111, 62
+  [PASS] R5: the sentences at their thresholds
+(v) skies of (p)
+  [PASS] no moved share: nothing lost, nothing added, a value for every pair
+  [PASS] share 0.10, above 0.3 mas/yr: share of high-side pairs with a refused kick by bin, probability 1: 0.0451 0.0289 0.0225 0.0144; 0.5: 0.0216 0.0132 0.0102 0.0047
+(vi) readings, records, guard
+  [PASS] a sentence needs both: beyond twice the scatter and a range that leaves the mean out
+  [PASS] D below zero is "more"; every sentence belongs to a reading
+  [PASS] the twelve lines of step W are found in a record of it (its simulated sky)
+  [PASS] marker and stopped record block, --after-stop frees, a finished record blocks always
+
+SELFTEST: 25 of 25 PASS
+finished 2026-12-23T21:20:48Z; total run time 41.6 s

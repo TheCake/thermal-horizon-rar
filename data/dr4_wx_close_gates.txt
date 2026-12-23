@@ -1,0 +1,952 @@
+dr4_wx_close.py mode gates; started 2026-12-23T21:20:49Z (UTC, from the clock)
+program calcs/dr4_wx_close.py SHA-256 803705abe9b2fe9a7359ec5c2fc319a4ecf51b0411b9bde48c4beffbb562f3e6
+imported calcs/dr4_wx_weigh.py SHA-256 c0e6f33400601d76a80411383c39e8abdac958af561df0d88f455f0aaf6d7e9c
+imported calcs/dr4_wx_height.py SHA-256 ad209dbdeff42967d471a2232f9306e3bd3ffd22e3bb996866287231ff9c420d
+imported calcs/dr4_wx_jeans.py SHA-256 11884e00f32fe9df4b2e832d1d4ee3a7723a595912792c18f02238a5d3b751e0
+imported calcs/dr4_wx_form.py SHA-256 efb529fe38a527d81733b3c7016fd1fb12797dde0a66b8ba921ec9c9151b07fa
+imported calcs/dr4_wx_uneq.py SHA-256 3999b6b119758422a197ef03a00853e6197a517a6bed0840e977f5ee7dd33b39
+imported calcs/dr4_wx_rad.py SHA-256 7e5fed1ed96a7f953f797200a8d1045eb33abeb6111eaffa7f34a2cd7341b9e2
+imported calcs/dr4_wx_idx.py SHA-256 0daf60dac902300c4fdeb67ac69daeb3cf32c93f737baf0eed24258c65f31b2c
+imported calcs/dr4_wx_read.py SHA-256 aa5a2525c6da6aa8ee4e44074e2e53edc169c2a0d65d8e7e73b69ede2380ace2 (asserted)
+imported calcs/dr4_wx_common.py SHA-256 9d2aae6c52f46f9a0823794efbfcd80cfcf01730c7e354f708412fa0b75d758a (asserted)
+imported calcs/dr4_wx_e3.py SHA-256 c053408a8f365602465915e6852b7c0d4cb83442d69d2b6cdb8a9591912b1a54
+imported calcs/dr4_wx_match.py SHA-256 951dd7e20fc1953cce10552752e00b2c3d23148779b151112a0dace29eb5536c
+imported calcs/dr4_wx_p1pairs.py SHA-256 1fc72798883325c6d9c749300804e5aafa9834f63d01e999712e79c376f551d9
+imported calcs/dr4_wx_noise.py SHA-256 8ac6112d5c7352875097142050ab2a19447ca695861e97c085b6f7a392acb83a
+factor file data/dr4_wx_factors_kke.txt sha256 1a082660e2242b6ef033c0e8308a4d21ba3bccfde0a8778ef678eeb127a2f87f: k [1.054, 1.208, 1.112, 1.078, 1.062], kE [1.499, 1.449, 1.416, 1.449, 1.424] (by
+      angular slice)
+sample wb5: calcs/dr4_wx_common.load_pairs() (properties only; measured velocities removed); main sample 15555 pairs; bins 7741/4904/2384/526; pairs without a surviving reference draw 0
+sample p1: calcs/dr4_wx_p1pairs.load_pairs_p1() (properties only; measured velocities removed); main sample 6154 pairs; bins 3550/1672/779/153; pairs without a surviving reference draw 0
+pairs in both samples: 0
+paper's pairs: 14070; without a radial velocity: catalogue 3780, DR4 rule 89; with one in the catalogue but not under the DR4 rule 0; samples main 6154 (without: 1388, 41)
+BP-RP: EDR3, data/edr3_binaries.fits.gz through data/dr4_wx_height_cols.npz; source ids and G of 21709 clean pairs equal those of the loaders
+EDR3 columns: data/edr3_binaries.fits.gz through data/dr4_wx_close_cols.npz; source ids, proper-motion errors, G and ruwe of 52843 listed pairs equal those of data/dr4_wx_edr3_cols.npz and
+      data/dr4_wx_p1_cols.npz exactly
+the cache against the loaders: source ids, EDR3 proper-motion errors, parallaxes and G of 21709 clean pairs are equal exactly
+setup 41.1 s; 400 skies per case, the same random numbers in (a) to (c); 200 per setting of (p), without resamples; 400 resamples per sky, weights solved again in each; the form of the reference
+      fitted on every sky
+
+C0. THE PAIRS AND THEIR EDR3 ERRORS, before any velocity
+  running median: 105686 stars of all listed pairs, 40 parts of 2642 to 2643; median G of the first and last part 8.30, 17.41; median pmra error 0.0213, 0.0837, least 0.0145 mas/yr; slope of ln
+        error per mag beyond the ends -0.278, +0.603
+  star error over baseline, median: before the first median G, rest of the first part, last part up to its median G, beyond it: 0.926 (1321), 0.989 (1322), 0.977 (1322), 0.910 (1321); G 3.48 to
+        18.75
+  common clean cut: larger DR4 ruwe up to 1.053954; clean pairs of the test's sample inside it 13909 of 15555, of the paper's 6154 of 6154
+  medians, common clean cut: count (count with own clean cut); sigma_E, sigma_B, e, asymmetry a, ruwe EDR3, excess-noise sig., multi-peak, visibility periods, ruwe DR4, G fainter, distance pc
+    class A, paper (low side), 0.2-2 kAU: 2569 (2569); 0.0188, 0.0205, 0.894, 1.072, 1.070, 8.66, 0, 21, 1.022, 13.54, 111
+    class A, paper (low side), 2-6 kAU: 1196 (1196); 0.0208, 0.0230, 0.884, 1.068, 1.063, 8.86, 0, 21, 1.019, 13.77, 126
+    class A, paper (low side), 6-20 kAU: 583 (583); 0.0210, 0.0234, 0.868, 1.079, 1.061, 9.37, 0, 21, 1.018, 13.81, 130
+    class A, paper (low side), 20-50 kAU: 108 (108); 0.0208, 0.0232, 0.876, 1.077, 1.057, 8.78, 0, 20, 1.021, 13.80, 137
+    class A, test, all, 0.2-2 kAU: 3820 (4272); 0.0487, 0.0495, 0.968, 1.081, 1.053, 1.26, 0, 19, 1.018, 15.87, 174
+    class A, test, all, 2-6 kAU: 2721 (2979); 0.0491, 0.0502, 0.957, 1.079, 1.044, 2.93, 0, 19, 1.015, 15.73, 192
+    class A, test, all, 6-20 kAU: 1350 (1462); 0.0492, 0.0507, 0.953, 1.088, 1.044, 2.96, 0, 20, 1.014, 15.70, 195
+    class A, test, all, 20-50 kAU: 306 (337); 0.0472, 0.0508, 0.938, 1.084, 1.041, 4.41, 0, 20, 1.011, 15.57, 201
+    class A, test, far, 0.2-2 kAU: 1263 (1383); 0.0480, 0.0513, 0.898, 1.058, 1.045, 1.55, 0, 21, 1.016, 15.06, 221
+    class A, test, far, 2-6 kAU: 1203 (1288); 0.0473, 0.0506, 0.897, 1.063, 1.036, 3.92, 0, 21, 1.013, 15.03, 224
+    class A, test, far, 6-20 kAU: 640 (676); 0.0489, 0.0521, 0.886, 1.078, 1.040, 4.02, 0, 21, 1.014, 15.23, 223
+    class A, test, far, 20-50 kAU: 155 (171); 0.0458, 0.0487, 0.893, 1.082, 1.040, 5.52, 0, 20, 1.009, 14.95, 222
+    class A, test, baseline above the cut, 0.2-2 kAU: 2346 (2636); 0.0516, 0.0510, 0.984, 1.089, 1.053, 1.03, 0, 19, 1.019, 16.21, 151
+    class A, test, baseline above the cut, 2-6 kAU: 1407 (1561); 0.0516, 0.0517, 0.986, 1.093, 1.049, 1.76, 0, 19, 1.016, 16.21, 160
+    class A, test, baseline above the cut, 6-20 kAU: 648 (715); 0.0510, 0.0514, 0.983, 1.097, 1.049, 1.93, 0, 19, 1.014, 16.18, 158
+    class A, test, baseline above the cut, 20-50 kAU: 141 (155); 0.0497, 0.0534, 0.965, 1.086, 1.042, 2.33, 0, 20, 1.013, 16.06, 170
+    class A, test, baseline below the cut, 0.2-2 kAU: 211 (253); 0.0333, 0.0272, 1.287, 1.117, 1.107, 12.20, 0, 15, 1.023, 14.37, 141
+    class A, test, baseline below the cut, 2-6 kAU: 111 (130); 0.0327, 0.0277, 1.225, 1.110, 1.107, 10.26, 0, 15, 1.023, 13.89, 151
+    class A, test, baseline below the cut, 6-20 kAU: 62 (71); 0.0335, 0.0272, 1.264, 1.125, 1.063, 11.22, 0, 14, 1.020, 13.94, 153
+    class A, test, baseline below the cut, 20-50 kAU: 10 (11); 0.0325, 0.0269, 1.236, 1.081, 1.062, 8.34, 0, 14, 1.016, 14.47, 134
+    class A, test, high side, 0.2-2 kAU: 2557 (2889); 0.0492, 0.0490, 1.005, 1.091, 1.056, 1.16, 0, 19, 1.019, 16.14, 150
+    class A, test, high side, 2-6 kAU: 1518 (1691); 0.0501, 0.0501, 1.005, 1.094, 1.051, 2.16, 0, 19, 1.017, 16.13, 159
+    class A, test, high side, 6-20 kAU: 710 (786); 0.0493, 0.0493, 1.006, 1.098, 1.050, 2.43, 0, 18, 1.014, 16.08, 158
+    class A, test, high side, 20-50 kAU: 151 (166); 0.0476, 0.0517, 0.991, 1.086, 1.042, 2.51, 0, 19, 1.013, 16.03, 167
+    all pairs, paper (low side), 0.2-2 kAU: 3550 (3550); 0.0195, 0.0208, 0.900, 1.076, 1.072, 8.47, 0, 21, 1.023, 13.96, 106
+    all pairs, paper (low side), 2-6 kAU: 1672 (1672); 0.0210, 0.0230, 0.889, 1.073, 1.063, 9.04, 0, 21, 1.019, 13.96, 121
+    all pairs, paper (low side), 6-20 kAU: 779 (779); 0.0212, 0.0235, 0.884, 1.079, 1.062, 9.26, 0, 21, 1.019, 13.91, 128
+    all pairs, paper (low side), 20-50 kAU: 153 (153); 0.0216, 0.0233, 0.883, 1.082, 1.058, 8.50, 0, 20, 1.021, 13.85, 139
+    all pairs, test, all, 0.2-2 kAU: 6810 (7741); 0.0515, 0.0509, 0.983, 1.092, 1.053, 1.61, 0, 19, 1.018, 16.12, 161
+    all pairs, test, all, 2-6 kAU: 4448 (4904); 0.0507, 0.0518, 0.960, 1.087, 1.046, 3.50, 0, 20, 1.016, 15.92, 186
+    all pairs, test, all, 6-20 kAU: 2176 (2384); 0.0508, 0.0520, 0.960, 1.093, 1.045, 3.62, 0, 19, 1.014, 15.85, 187
+    all pairs, test, all, 20-50 kAU: 475 (526); 0.0481, 0.0525, 0.935, 1.095, 1.042, 5.22, 0, 20, 1.012, 15.71, 196
+    all pairs, test, far, 0.2-2 kAU: 1830 (2022); 0.0502, 0.0534, 0.906, 1.069, 1.045, 2.26, 0, 21, 1.016, 15.17, 222
+    all pairs, test, far, 2-6 kAU: 1811 (1939); 0.0488, 0.0525, 0.902, 1.071, 1.038, 4.93, 0, 21, 1.015, 15.13, 223
+    all pairs, test, far, 6-20 kAU: 907 (969); 0.0509, 0.0539, 0.895, 1.081, 1.041, 4.82, 0, 21, 1.013, 15.32, 223
+    all pairs, test, far, 20-50 kAU: 224 (246); 0.0470, 0.0515, 0.890, 1.086, 1.040, 6.68, 0, 22, 1.010, 15.10, 221
+    all pairs, test, baseline above the cut, 0.2-2 kAU: 4610 (5263); 0.0537, 0.0520, 0.993, 1.100, 1.053, 1.28, 0, 20, 1.019, 16.41, 143
+    all pairs, test, baseline above the cut, 2-6 kAU: 2470 (2761); 0.0530, 0.0528, 0.985, 1.098, 1.049, 1.99, 0, 19, 1.016, 16.34, 155
+    all pairs, test, baseline above the cut, 6-20 kAU: 1175 (1310); 0.0526, 0.0530, 0.979, 1.101, 1.046, 2.22, 0, 19, 1.014, 16.30, 156
+    all pairs, test, baseline above the cut, 20-50 kAU: 234 (261); 0.0523, 0.0545, 0.979, 1.099, 1.045, 3.03, 0, 19, 1.014, 16.22, 167
+    all pairs, test, baseline below the cut, 0.2-2 kAU: 370 (456); 0.0334, 0.0269, 1.287, 1.128, 1.100, 10.49, 0, 15, 1.024, 14.81, 122
+    all pairs, test, baseline below the cut, 2-6 kAU: 167 (204); 0.0332, 0.0276, 1.240, 1.097, 1.113, 9.77, 0, 15, 1.022, 14.33, 146
+    all pairs, test, baseline below the cut, 6-20 kAU: 94 (105); 0.0335, 0.0273, 1.252, 1.118, 1.070, 11.22, 0, 15, 1.022, 14.10, 151
+    all pairs, test, baseline below the cut, 20-50 kAU: 17 (19); 0.0343, 0.0270, 1.291, 1.091, 1.070, 5.91, 0, 14, 1.019, 14.36, 138
+    all pairs, test, high side, 0.2-2 kAU: 4980 (5719); 0.0519, 0.0502, 1.016, 1.101, 1.055, 1.50, 0, 19, 1.019, 16.34, 142
+    all pairs, test, high side, 2-6 kAU: 2637 (2965); 0.0515, 0.0513, 1.001, 1.098, 1.051, 2.32, 0, 19, 1.017, 16.28, 155
+    all pairs, test, high side, 6-20 kAU: 1269 (1415); 0.0507, 0.0512, 0.993, 1.102, 1.048, 2.66, 0, 19, 1.014, 16.23, 156
+    all pairs, test, high side, 20-50 kAU: 251 (280); 0.0501, 0.0531, 0.997, 1.099, 1.046, 3.48, 0, 19, 1.014, 16.15, 164
+  far pairs with sigma_E below 0.03 km/s: 1100 of 11765 listed; clean by bin, own cut (common cut): 286 (259) | 259 (251) | 120 (118) | 42 (38)
+  counts of the shared-range classes, baseline above | below the cut, by the way the running median is formed: all listed; clean, common cut, by bin; share of the clean pairs whose class is that of
+        40 parts
+    40 parts: 21260 | 5747; 0.2-2 kAU 4610 | 370, 2-6 kAU 2470 | 167, 6-20 kAU 1175 | 94, 20-50 kAU 234 | 17; 1.0000; the paper's listed pairs with sigma_B of 0.03 or more 1373
+    20 parts: 21251 | 5756; 0.2-2 kAU 4611 | 369, 2-6 kAU 2472 | 165, 6-20 kAU 1176 | 93, 20-50 kAU 234 | 17; 0.9956; the paper's listed pairs with sigma_B of 0.03 or more 1388
+    80 parts: 21265 | 5742; 0.2-2 kAU 4614 | 366, 2-6 kAU 2472 | 165, 6-20 kAU 1175 | 94, 20-50 kAU 235 | 16; 0.9981; the paper's listed pairs with sigma_B of 0.03 or more 1369
+    40 parts by quarters of visibility periods: 22131 | 4876; 0.2-2 kAU 4767 | 213, 2-6 kAU 2563 | 74, 6-20 kAU 1231 | 38, 20-50 kAU 245 | 6; 0.9456; the paper's listed pairs with sigma_B of 0.03 or
+          more 1011
+  bands of sigma_B: overlap interval 0.02815 to 0.03418 km/s; inner edges 0.02871, 0.02938, 0.03011, 0.03105, 0.03184, 0.03259, 0.03341
+    class A, common clean cut, 0.2-2 kAU: high 22 30 22 25 34 35 42 38 (248 of 2557, 0.097); low 51 49 39 44 32 28 26 26 (295 of 2569, 0.115)
+    class A, common clean cut, 2-6 kAU: high 14 13 24 18 12 25 17 23 (146 of 1518, 0.096); low 24 28 28 44 24 25 17 8 (198 of 1196, 0.166)
+    class A, common clean cut, 6-20 kAU: high 6 9 5 10 7 7 3 10 (57 of 710, 0.080); low 20 19 16 5 8 9 13 9 (99 of 583, 0.170)
+    class A, own clean cuts, 0.2-2 kAU: high 27 33 26 34 52 39 49 46 (306 of 2889, 0.106); low 51 49 39 44 32 28 26 26 (295 of 2569, 0.115)
+    class A, own clean cuts, 2-6 kAU: high 15 13 28 21 16 30 19 28 (170 of 1691, 0.101); low 24 28 28 44 24 25 17 8 (198 of 1196, 0.166)
+    class A, own clean cuts, 6-20 kAU: high 6 10 8 13 11 8 3 10 (69 of 786, 0.088); low 20 19 16 5 8 9 13 9 (99 of 583, 0.170)
+    all pairs, common clean cut, 0.2-2 kAU: high 39 40 50 47 64 61 67 74 (442 of 4980, 0.089); low 70 68 59 61 44 48 41 35 (426 of 3550, 0.120)
+    all pairs, common clean cut, 2-6 kAU: high 20 23 31 29 27 37 33 38 (238 of 2637, 0.090); low 36 37 43 65 28 35 24 12 (280 of 1672, 0.167)
+    all pairs, common clean cut, 6-20 kAU: high 10 16 10 15 8 15 13 20 (107 of 1269, 0.084); low 25 26 21 8 10 11 14 11 (126 of 779, 0.162)
+    all pairs, own clean cuts, 0.2-2 kAU: high 47 48 59 59 94 76 80 89 (552 of 5719, 0.097); low 70 68 59 61 44 48 41 35 (426 of 3550, 0.120)
+    all pairs, own clean cuts, 2-6 kAU: high 21 23 36 38 33 45 39 45 (280 of 2965, 0.094); low 36 37 43 65 28 35 24 12 (280 of 1672, 0.167)
+    all pairs, own clean cuts, 6-20 kAU: high 10 17 13 18 13 19 13 20 (123 of 1415, 0.087); low 25 26 21 8 10 11 14 11 (126 of 779, 0.162)
+  edges of the thirds, WB5: e 0.8971, 1.0846, medians of the thirds 0.810, 0.983, 1.217; asymmetry a 1.0550, 1.1404, medians of the thirds 1.025, 1.092, 1.220; larger EDR3 ruwe 1.0324, 1.0760,
+        medians of the thirds 1.009, 1.053, 1.116; larger EDR3 excess-noise significance 0.5475, 5.3782, medians of the thirds 0.000, 1.614, 12.111; e, own clean cut 0.9043, 1.0958, medians of the
+        thirds 0.815, 0.992, 1.232
+  edges of the thirds, paper: e 0.8265, 0.9915, medians of the thirds 0.755, 0.900, 1.113; asymmetry a 1.0434, 1.1216, medians of the thirds 1.019, 1.076, 1.202; larger EDR3 ruwe 1.0420, 1.1068,
+        medians of the thirds 1.001, 1.072, 1.163; larger EDR3 excess-noise significance 4.6717, 12.0976, medians of the thirds 0.956, 8.475, 17.577
+  every weighted number (two-part form of the reference): pairs weighted -> target; effective number; largest share of one pair; weighted mean minus the target's in units of the target's spread:
+        distance, G brighter, G fainter, angular separation, DR4 ruwe
+    kappa 0.2-2 kAU, class A, common clean cut: 248 -> 295; 191; 0.0109; -0.15, -0.07, +0.11, +0.04, +0.02 => NOT FORMED (effective number 191 below 300)
+    kappa 0.2-2 kAU, class A, own clean cuts: 306 -> 295; 231; 0.0093; -0.18, -0.09, +0.16, +0.08, +0.42 => NOT FORMED (effective number 231 below 300)
+    kappa 0.2-2 kAU, class A, u up to 1.414: 248 -> 295; 191; 0.0109; -0.15, -0.07, +0.11, +0.04, +0.02 => NOT FORMED (effective number 191 below 300)
+    rho 0.2-2 kAU, class A, test, all: 3820 -> 2569; 2465; 0.0010; +1.74, +0.54, +0.86, -0.36, -0.18
+    wider rho 0.2-2 kAU, class A, test, all: 3820 -> 2569; 12; 0.2783; -0.03, -0.04, +0.00, -0.08, -0.00 => NOT FORMED (effective number 12 below 150)
+    rho 0.2-2 kAU, class A, test, far: 1263 -> 2569; 69; 0.0797; +2.53, +0.76, +1.00, -0.52, -0.27 => NOT FORMED (effective number 69 below 150)
+    wider rho 0.2-2 kAU, class A, test, far: 1263 -> 2569 => NOT FORMED (no weights exist)
+    rho 0.2-2 kAU, class A, test, baseline above the cut: 2346 -> 2569; 761; 0.0055; +1.13, +0.29, +1.24, -0.21, -0.03
+    wider rho 0.2-2 kAU, class A, test, baseline above the cut: 2346 -> 2569 => NOT FORMED (no weights exist)
+    rho 0.2-2 kAU, class A, test, baseline below the cut: 211 -> 2569; 198; 0.0079; +0.62, +0.22, +0.40, -0.22, +0.05
+    wider rho 0.2-2 kAU, class A, test, baseline below the cut: 211 -> 2569; 21; 0.1971; -0.08, -0.04, +0.00, -0.07, -0.00 => NOT FORMED (effective number 21 below 150)
+    kappa 2-6 kAU, class A, common clean cut: 146 -> 198; 91; 0.0261; +0.02, +0.08, +0.01, -0.01, +0.11 => NOT FORMED (effective number 91 below 300)
+    kappa 2-6 kAU, class A, own clean cuts: 170 -> 198; 109; 0.0194; -0.00, +0.06, +0.03, -0.04, +0.44 => NOT FORMED (effective number 109 below 300)
+    kappa 2-6 kAU, class A, u up to 1.414: 146 -> 198; 91; 0.0261; +0.02, +0.08, +0.01, -0.01, +0.11 => NOT FORMED (effective number 91 below 300)
+    rho 2-6 kAU, class A, test, all: 2721 -> 1196; 2144; 0.0009; +1.72, +0.53, +0.86, -0.63, -0.16
+    wider rho 2-6 kAU, class A, test, all: 2721 -> 1196 => NOT FORMED (no weights exist)
+    rho 2-6 kAU, class A, test, far: 1203 -> 1196; 207; 0.0400; +2.38, +0.69, +0.84, -0.80, -0.30
+    wider rho 2-6 kAU, class A, test, far: 1203 -> 1196 => NOT FORMED (no weights exist)
+    rho 2-6 kAU, class A, test, baseline above the cut: 1407 -> 1196; 452; 0.0089; +1.04, +0.27, +1.16, -0.51, -0.08
+    wider rho 2-6 kAU, class A, test, baseline above the cut: 1407 -> 1196 => NOT FORMED (no weights exist)
+    rho 2-6 kAU, class A, test, baseline below the cut: 111 -> 1196; 91; 0.0330; +0.50, +0.28, +0.29, -0.23, +0.18 => NOT FORMED (effective number 91 below 150)
+    wider rho 2-6 kAU, class A, test, baseline below the cut: 111 -> 1196 => NOT FORMED (no weights exist)
+    kappa 6-20 kAU, class A, common clean cut: 57 -> 99; 34; 0.0729; +0.10, -0.00, +0.12, -0.19, +0.36 => NOT FORMED (effective number 34 below 300)
+    kappa 6-20 kAU, class A, own clean cuts: 69 -> 99; 40; 0.0665; -0.00, -0.08, +0.18, -0.02, +0.65 => NOT FORMED (effective number 40 below 300)
+    kappa 6-20 kAU, class A, u up to 1.414: 57 -> 99; 34; 0.0724; +0.10, -0.00, +0.12, -0.19, +0.36 => NOT FORMED (effective number 34 below 300)
+    rho 6-20 kAU, class A, test, all: 1350 -> 583; 1044; 0.0019; +1.76, +0.52, +0.90, -0.66, -0.12
+    wider rho 6-20 kAU, class A, test, all: 1350 -> 583; 10; 0.2757; -0.05, +0.04, +0.00, -0.06, -0.00 => NOT FORMED (effective number 10 below 150)
+    rho 6-20 kAU, class A, test, far: 640 -> 583; 148; 0.0598; +2.40, +0.68, +0.89, -0.83, -0.09 => NOT FORMED (effective number 148 below 150)
+    wider rho 6-20 kAU, class A, test, far: 640 -> 583 => NOT FORMED (no weights exist)
+    rho 6-20 kAU, class A, test, baseline above the cut: 648 -> 583; 172; 0.0251; +1.11, +0.28, +1.16, -0.55, -0.06
+    wider rho 6-20 kAU, class A, test, baseline above the cut: 648 -> 583 => NOT FORMED (no weights exist)
+    rho 6-20 kAU, class A, test, baseline below the cut: 62 -> 583; 56; 0.0360; +0.45, +0.22, +0.32, -0.23, +0.11 => NOT FORMED (effective number 56 below 150)
+    wider rho 6-20 kAU, class A, test, baseline below the cut: 62 -> 583; 10; 0.2377; -0.06, +0.04, +0.00, -0.02, +0.00 => NOT FORMED (effective number 10 below 150)
+    third 1 of e, WB5, 0.2-2 kAU, class A: 1374 -> 3820; 1352; 0.0012; +0.29, +0.13, +0.01, -0.13, -0.05
+    third 2 of e, WB5, 0.2-2 kAU, class A: 1271 -> 3820; 1263; 0.0011; +0.01, -0.01, +0.08, +0.02, -0.02
+    third 3 of e, WB5, 0.2-2 kAU, class A: 1175 -> 3820; 1152; 0.0011; -0.34, -0.14, -0.11, +0.12, +0.09
+    third 1 of asymmetry a, WB5, 0.2-2 kAU, class A: 1463 -> 3820; 1366; 0.0012; +0.20, +0.16, -0.29, -0.12, -0.10
+    third 2 of asymmetry a, WB5, 0.2-2 kAU, class A: 1252 -> 3820; 1228; 0.0011; +0.03, -0.02, +0.07, +0.00, +0.03
+    third 3 of asymmetry a, WB5, 0.2-2 kAU, class A: 1105 -> 3820; 911; 0.0023; -0.25, -0.20, +0.29, +0.13, +0.10
+    third 1 of larger EDR3 ruwe, WB5, 0.2-2 kAU, class A: 1269 -> 3820; 1263; 0.0009; +0.16, +0.07, -0.02, -0.02, -0.43
+    third 2 of larger EDR3 ruwe, WB5, 0.2-2 kAU, class A: 1281 -> 3820; 1201; 0.0015; +0.04, +0.01, +0.05, -0.03, +0.07
+    third 3 of larger EDR3 ruwe, WB5, 0.2-2 kAU, class A: 1270 -> 3820; 1213; 0.0012; -0.22, -0.09, -0.02, +0.08, +0.38
+    third 1 of larger EDR3 excess-noise significance, WB5, 0.2-2 kAU, class A: 1406 -> 3820; 58; 0.1022; +0.10, +0.11, +0.08, -0.25, -0.28 => NOT FORMED (effective number 58 below 200)
+    third 2 of larger EDR3 excess-noise significance, WB5, 0.2-2 kAU, class A: 1249 -> 3820; 934; 0.0036; +0.04, +0.06, +0.05, -0.04, +0.14
+    third 3 of larger EDR3 excess-noise significance, WB5, 0.2-2 kAU, class A: 1165 -> 3820; 315; 0.0093; -0.38, -0.24, +0.11, +0.20, +0.21
+    third 1 of e, own clean cut, WB5, 0.2-2 kAU, class A: 1549 -> 4272; 1528; 0.0010; +0.30, +0.13, +0.02, -0.13, -0.10
+    third 2 of e, own clean cut, WB5, 0.2-2 kAU, class A: 1422 -> 4272; 1414; 0.0009; +0.01, +0.00, +0.08, +0.01, -0.01
+    third 3 of e, own clean cut, WB5, 0.2-2 kAU, class A: 1301 -> 4272; 1273; 0.0010; -0.36, -0.15, -0.11, +0.15, +0.14
+    third 1 of e, WB5, 2-6 kAU, class A: 1041 -> 2721; 1021; 0.0017; +0.29, +0.10, +0.01, -0.20, -0.13
+    third 2 of e, WB5, 2-6 kAU, class A: 919 -> 2721; 910; 0.0013; -0.04, -0.04, +0.08, +0.07, -0.02
+    third 3 of e, WB5, 2-6 kAU, class A: 761 -> 2721; 730; 0.0022; -0.34, -0.10, -0.11, +0.18, +0.20
+    third 1 of asymmetry a, WB5, 2-6 kAU, class A: 1028 -> 2721; 958; 0.0016; +0.15, +0.12, -0.19, -0.04, -0.03
+    third 2 of asymmetry a, WB5, 2-6 kAU, class A: 901 -> 2721; 889; 0.0013; +0.04, -0.01, +0.02, -0.08, -0.04
+    third 3 of asymmetry a, WB5, 2-6 kAU, class A: 792 -> 2721; 673; 0.0033; -0.17, -0.14, +0.18, +0.13, +0.09
+    third 1 of larger EDR3 ruwe, WB5, 2-6 kAU, class A: 1090 -> 2721; 1056; 0.0015; +0.13, +0.04, +0.05, -0.07, -0.37
+    third 2 of larger EDR3 ruwe, WB5, 2-6 kAU, class A: 816 -> 2721; 725; 0.0026; +0.01, -0.01, +0.06, +0.01, +0.08
+    third 3 of larger EDR3 ruwe, WB5, 2-6 kAU, class A: 815 -> 2721; 794; 0.0020; -0.17, -0.06, -0.09, +0.09, +0.44
+    third 1 of larger EDR3 excess-noise significance, WB5, 2-6 kAU, class A: 863 -> 2721; 27; 0.1712; +0.21, +0.40, -0.45, -0.30, -0.68 => NOT FORMED (effective number 27 below 200)
+    third 2 of larger EDR3 excess-noise significance, WB5, 2-6 kAU, class A: 722 -> 2721; 540; 0.0052; +0.05, +0.08, -0.01, -0.04, +0.07
+    third 3 of larger EDR3 excess-noise significance, WB5, 2-6 kAU, class A: 1136 -> 2721; 280; 0.0183; -0.30, -0.25, +0.26, +0.24, +0.14
+    third 1 of e, own clean cut, WB5, 2-6 kAU, class A: 1174 -> 2979; 1155; 0.0014; +0.30, +0.10, +0.03, -0.22, -0.13
+    third 2 of e, own clean cut, WB5, 2-6 kAU, class A: 998 -> 2979; 991; 0.0012; -0.05, -0.03, +0.07, +0.08, -0.00
+    third 3 of e, own clean cut, WB5, 2-6 kAU, class A: 807 -> 2979; 773; 0.0020; -0.37, -0.11, -0.13, +0.20, +0.21
+    third 1 of e, paper, 0.2-2 kAU, class A: 902 -> 2569; 882; 0.0020; +0.20, +0.09, +0.06, -0.05, -0.07
+    third 2 of e, paper, 0.2-2 kAU, class A: 853 -> 2569; 849; 0.0013; +0.05, +0.02, +0.03, -0.04, -0.04
+    third 3 of e, paper, 0.2-2 kAU, class A: 814 -> 2569; 806; 0.0016; -0.29, -0.12, -0.10, +0.11, +0.14
+    third 1 of asymmetry a, paper, 0.2-2 kAU, class A: 874 -> 2569; 792; 0.0018; +0.15, +0.13, -0.01, -0.06, -0.08
+    third 2 of asymmetry a, paper, 0.2-2 kAU, class A: 875 -> 2569; 866; 0.0016; +0.08, +0.03, +0.02, -0.07, -0.02
+    third 3 of asymmetry a, paper, 0.2-2 kAU, class A: 820 -> 2569; 655; 0.0065; -0.30, -0.21, +0.04, +0.22, +0.13
+    third 1 of larger EDR3 ruwe, paper, 0.2-2 kAU, class A: 891 -> 2569; 717; 0.0037; +0.13, +0.06, -0.09, -0.01, -0.36
+    third 2 of larger EDR3 ruwe, paper, 0.2-2 kAU, class A: 841 -> 2569; 785; 0.0017; +0.08, +0.03, +0.15, +0.00, -0.00
+    third 3 of larger EDR3 ruwe, paper, 0.2-2 kAU, class A: 837 -> 2569; 803; 0.0020; -0.17, -0.08, +0.04, +0.02, +0.38
+    third 1 of larger EDR3 excess-noise significance, paper, 0.2-2 kAU, class A: 817 -> 2569; 202; 0.0232; +0.26, +0.26, +0.15, -0.20, -0.23
+    third 2 of larger EDR3 excess-noise significance, paper, 0.2-2 kAU, class A: 872 -> 2569; 609; 0.0090; -0.21, -0.17, +0.13, +0.13, +0.07
+    third 3 of larger EDR3 excess-noise significance, paper, 0.2-2 kAU, class A: 880 -> 2569; 424; 0.0189; -0.39, -0.29, -0.01, +0.38, +0.23
+    third 1 of e, paper, 2-6 kAU, class A: 433 -> 1196; 429; 0.0036; +0.26, +0.12, +0.11, -0.16, -0.07
+    third 2 of e, paper, 2-6 kAU, class A: 398 -> 1196; 395; 0.0033; +0.03, +0.00, +0.06, -0.07, -0.04
+    third 3 of e, paper, 2-6 kAU, class A: 365 -> 1196; 356; 0.0042; -0.36, -0.16, -0.21, +0.28, +0.11
+    third 1 of asymmetry a, paper, 2-6 kAU, class A: 420 -> 1196; 393; 0.0036; +0.21, +0.17, +0.02, -0.16, -0.07
+    third 2 of asymmetry a, paper, 2-6 kAU, class A: 406 -> 1196; 402; 0.0033; -0.04, -0.02, -0.02, +0.03, -0.01
+    third 3 of asymmetry a, paper, 2-6 kAU, class A: 370 -> 1196; 332; 0.0075; -0.25, -0.20, +0.04, +0.21, +0.12
+    third 1 of larger EDR3 ruwe, paper, 2-6 kAU, class A: 450 -> 1196; 373; 0.0077; +0.16, +0.08, +0.02, -0.05, -0.34
+    third 2 of larger EDR3 ruwe, paper, 2-6 kAU, class A: 408 -> 1196; 388; 0.0033; +0.09, -0.02, +0.08, -0.08, +0.16
+    third 3 of larger EDR3 ruwe, paper, 2-6 kAU, class A: 338 -> 1196; 323; 0.0046; -0.28, -0.10, -0.04, +0.17, +0.30
+    third 1 of larger EDR3 excess-noise significance, paper, 2-6 kAU, class A: 381 -> 1196; 122; 0.0336; +0.26, +0.22, +0.23, -0.23, +0.02 => NOT FORMED (effective number 122 below 200)
+    third 2 of larger EDR3 excess-noise significance, paper, 2-6 kAU, class A: 404 -> 1196; 325; 0.0089; -0.27, -0.24, +0.15, +0.14, -0.00
+    third 3 of larger EDR3 excess-noise significance, paper, 2-6 kAU, class A: 411 -> 1196; 240; 0.0245; -0.28, -0.23, +0.00, +0.33, +0.17
+    kappa 0.2-2 kAU, all pairs, common clean cut: 442 -> 426; 345; 0.0066; -0.23, -0.12, +0.21, +0.06, +0.02
+    kappa 0.2-2 kAU, all pairs, own clean cuts: 552 -> 426; 422; 0.0053; -0.26, -0.13, +0.24, +0.03, +0.42
+    kappa 0.2-2 kAU, all pairs, u up to 1.414: 442 -> 426; 345; 0.0066; -0.23, -0.12, +0.21, +0.06, +0.02
+    rho 0.2-2 kAU, all pairs, test, all: 6810 -> 3550; 4851; 0.0004; +1.54, +0.47, +0.90, -0.36, -0.19
+    wider rho 0.2-2 kAU, all pairs, test, all: 6810 -> 3550; 19; 0.2139; +0.09, -0.05, +0.00, +0.04, -0.00 => NOT FORMED (effective number 19 below 150)
+    rho 0.2-2 kAU, all pairs, test, far: 1830 -> 3550; 78; 0.0577; +2.57, +0.76, +0.96, -0.54, -0.23 => NOT FORMED (effective number 78 below 150)
+    wider rho 0.2-2 kAU, all pairs, test, far: 1830 -> 3550 => NOT FORMED (no weights exist)
+    rho 0.2-2 kAU, all pairs, test, baseline above the cut: 4610 -> 3550; 2147; 0.0015; +0.99, +0.26, +1.25, -0.25, -0.10
+    wider rho 0.2-2 kAU, all pairs, test, baseline above the cut: 4610 -> 3550 => NOT FORMED (no weights exist)
+    rho 0.2-2 kAU, all pairs, test, baseline below the cut: 370 -> 3550; 338; 0.0046; +0.43, +0.14, +0.43, -0.20, +0.01
+    wider rho 0.2-2 kAU, all pairs, test, baseline below the cut: 370 -> 3550; 44; 0.1288; -0.01, -0.04, -0.00, -0.00, -0.00 => NOT FORMED (effective number 44 below 150)
+    kappa 2-6 kAU, all pairs, common clean cut: 238 -> 280; 174; 0.0149; -0.13, -0.03, +0.16, +0.15, +0.14 => NOT FORMED (effective number 174 below 300)
+    kappa 2-6 kAU, all pairs, own clean cuts: 280 -> 280; 206; 0.0114; -0.17, -0.06, +0.19, +0.15, +0.44 => NOT FORMED (effective number 206 below 300)
+    kappa 2-6 kAU, all pairs, u up to 1.414: 238 -> 280; 174; 0.0149; -0.13, -0.03, +0.16, +0.15, +0.14 => NOT FORMED (effective number 174 below 300)
+    rho 2-6 kAU, all pairs, test, all: 4448 -> 1672; 3442; 0.0008; +1.57, +0.49, +0.86, -0.61, -0.15
+    wider rho 2-6 kAU, all pairs, test, all: 4448 -> 1672; 34; 0.0820; +0.15, +0.02, +0.00, +0.09, -0.00 => NOT FORMED (effective number 34 below 150)
+    rho 2-6 kAU, all pairs, test, far: 1811 -> 1672; 211; 0.0470; +2.36, +0.71, +0.74, -0.83, -0.27
+    wider rho 2-6 kAU, all pairs, test, far: 1811 -> 1672 => NOT FORMED (no weights exist)
+    rho 2-6 kAU, all pairs, test, baseline above the cut: 2470 -> 1672; 1067; 0.0034; +0.90, +0.22, +1.22, -0.46, -0.09
+    wider rho 2-6 kAU, all pairs, test, baseline above the cut: 2470 -> 1672 => NOT FORMED (no weights exist)
+    rho 2-6 kAU, all pairs, test, baseline below the cut: 167 -> 1672; 145; 0.0155; +0.41, +0.22, +0.30, -0.20, +0.19 => NOT FORMED (effective number 145 below 150)
+    wider rho 2-6 kAU, all pairs, test, baseline below the cut: 167 -> 1672; 27; 0.0997; +0.03, +0.02, +0.00, +0.04, -0.00 => NOT FORMED (effective number 27 below 150)
+    kappa 6-20 kAU, all pairs, common clean cut: 107 -> 126; 60; 0.0455; -0.04, -0.04, +0.19, +0.04, +0.26 => NOT FORMED (effective number 60 below 300)
+    kappa 6-20 kAU, all pairs, own clean cuts: 123 -> 126; 70; 0.0353; -0.10, -0.10, +0.23, +0.15, +0.51 => NOT FORMED (effective number 70 below 300)
+    kappa 6-20 kAU, all pairs, u up to 1.414: 107 -> 126; 60; 0.0451; -0.04, -0.04, +0.19, +0.03, +0.26 => NOT FORMED (effective number 60 below 300)
+    rho 6-20 kAU, all pairs, test, all: 2176 -> 779; 1572; 0.0021; +1.62, +0.47, +0.91, -0.59, -0.18
+    wider rho 6-20 kAU, all pairs, test, all: 2176 -> 779; 12; 0.2826; +0.13, -0.01, +0.00, -0.04, -0.00 => NOT FORMED (effective number 12 below 150)
+    rho 6-20 kAU, all pairs, test, far: 907 -> 779; 97; 0.0745; +2.36, +0.67, +0.92, -0.81, -0.17 => NOT FORMED (effective number 97 below 150)
+    wider rho 6-20 kAU, all pairs, test, far: 907 -> 779 => NOT FORMED (no weights exist)
+    rho 6-20 kAU, all pairs, test, baseline above the cut: 1175 -> 779; 383; 0.0132; +0.98, +0.24, +1.22, -0.45, -0.13
+    wider rho 6-20 kAU, all pairs, test, baseline above the cut: 1175 -> 779 => NOT FORMED (no weights exist)
+    rho 6-20 kAU, all pairs, test, baseline below the cut: 94 -> 779; 83; 0.0210; +0.36, +0.20, +0.33, -0.17, +0.02 => NOT FORMED (effective number 83 below 150)
+    wider rho 6-20 kAU, all pairs, test, baseline below the cut: 94 -> 779; 30; 0.1417; +0.01, -0.01, +0.00, -0.06, +0.00 => NOT FORMED (effective number 30 below 150)
+    third 1 of e, WB5, 0.2-2 kAU, all pairs: 2270 -> 6810; 2194; 0.0009; +0.32, +0.14, -0.01, -0.10, -0.07
+    third 2 of e, WB5, 0.2-2 kAU, all pairs: 2270 -> 6810; 2262; 0.0005; +0.03, -0.00, +0.05, -0.00, -0.01
+    third 3 of e, WB5, 0.2-2 kAU, all pairs: 2270 -> 6810; 2182; 0.0006; -0.33, -0.13, -0.06, +0.10, +0.08
+    third 1 of asymmetry a, WB5, 0.2-2 kAU, all pairs: 2270 -> 6810; 2106; 0.0009; +0.22, +0.17, -0.33, -0.08, -0.12
+    third 2 of asymmetry a, WB5, 0.2-2 kAU, all pairs: 2270 -> 6810; 2227; 0.0006; +0.04, -0.00, +0.03, +0.02, -0.01
+    third 3 of asymmetry a, WB5, 0.2-2 kAU, all pairs: 2270 -> 6810; 1913; 0.0012; -0.23, -0.17, +0.27, +0.05, +0.12
+    third 1 of larger EDR3 ruwe, WB5, 0.2-2 kAU, all pairs: 2270 -> 6810; 2242; 0.0006; +0.17, +0.07, -0.02, -0.02, -0.43
+    third 2 of larger EDR3 ruwe, WB5, 0.2-2 kAU, all pairs: 2270 -> 6810; 2154; 0.0008; +0.03, +0.01, +0.04, -0.01, +0.05
+    third 3 of larger EDR3 ruwe, WB5, 0.2-2 kAU, all pairs: 2270 -> 6810; 2183; 0.0007; -0.22, -0.10, +0.00, +0.05, +0.38
+    third 1 of larger EDR3 excess-noise significance, WB5, 0.2-2 kAU, all pairs: 2270 -> 6810; 85; 0.0721; +0.25, +0.18, -0.15, -0.21, -0.44 => NOT FORMED (effective number 85 below 200)
+    third 2 of larger EDR3 excess-noise significance, WB5, 0.2-2 kAU, all pairs: 2270 -> 6810; 1649; 0.0021; +0.02, +0.05, +0.05, -0.03, +0.09
+    third 3 of larger EDR3 excess-noise significance, WB5, 0.2-2 kAU, all pairs: 2270 -> 6810; 627; 0.0053; -0.37, -0.20, +0.13, +0.14, +0.19
+    third 1 of e, own clean cut, WB5, 0.2-2 kAU, all pairs: 2581 -> 7741; 2491; 0.0008; +0.33, +0.15, +0.00, -0.11, -0.11
+    third 2 of e, own clean cut, WB5, 0.2-2 kAU, all pairs: 2580 -> 7741; 2570; 0.0005; +0.04, +0.01, +0.05, +0.00, -0.01
+    third 3 of e, own clean cut, WB5, 0.2-2 kAU, all pairs: 2580 -> 7741; 2478; 0.0005; -0.35, -0.14, -0.07, +0.11, +0.13
+    third 1 of e, WB5, 2-6 kAU, all pairs: 1668 -> 4448; 1635; 0.0010; +0.28, +0.09, +0.02, -0.19, -0.11
+    third 2 of e, WB5, 2-6 kAU, all pairs: 1500 -> 4448; 1491; 0.0008; -0.02, -0.01, +0.05, +0.02, -0.03
+    third 3 of e, WB5, 2-6 kAU, all pairs: 1280 -> 4448; 1221; 0.0016; -0.35, -0.10, -0.09, +0.21, +0.17
+    third 1 of asymmetry a, WB5, 2-6 kAU, all pairs: 1558 -> 4448; 1483; 0.0009; +0.13, +0.10, -0.19, -0.04, -0.04
+    third 2 of asymmetry a, WB5, 2-6 kAU, all pairs: 1525 -> 4448; 1509; 0.0008; +0.04, -0.01, +0.02, -0.07, -0.02
+    third 3 of asymmetry a, WB5, 2-6 kAU, all pairs: 1365 -> 4448; 1217; 0.0017; -0.16, -0.12, +0.19, +0.11, +0.07
+    third 1 of larger EDR3 ruwe, WB5, 2-6 kAU, all pairs: 1747 -> 4448; 1689; 0.0010; +0.12, +0.03, +0.06, -0.08, -0.37
+    third 2 of larger EDR3 ruwe, WB5, 2-6 kAU, all pairs: 1326 -> 4448; 1214; 0.0014; +0.04, -0.00, +0.05, -0.01, +0.07
+    third 3 of larger EDR3 ruwe, WB5, 2-6 kAU, all pairs: 1375 -> 4448; 1351; 0.0013; -0.19, -0.05, -0.09, +0.12, +0.43
+    third 1 of larger EDR3 excess-noise significance, WB5, 2-6 kAU, all pairs: 1298 -> 4448; 34; 0.1528; +0.12, +0.34, -0.38, -0.23, -0.63 => NOT FORMED (effective number 34 below 200)
+    third 2 of larger EDR3 excess-noise significance, WB5, 2-6 kAU, all pairs: 1216 -> 4448; 906; 0.0030; +0.05, +0.07, +0.01, -0.02, +0.05
+    third 3 of larger EDR3 excess-noise significance, WB5, 2-6 kAU, all pairs: 1934 -> 4448; 550; 0.0093; -0.29, -0.20, +0.19, +0.22, +0.20
+    third 1 of e, own clean cut, WB5, 2-6 kAU, all pairs: 1872 -> 4904; 1839; 0.0009; +0.29, +0.09, +0.03, -0.20, -0.12
+    third 2 of e, own clean cut, WB5, 2-6 kAU, all pairs: 1654 -> 4904; 1646; 0.0007; -0.02, -0.01, +0.04, +0.03, -0.02
+    third 3 of e, own clean cut, WB5, 2-6 kAU, all pairs: 1378 -> 4904; 1316; 0.0014; -0.37, -0.11, -0.10, +0.24, +0.20
+    third 1 of e, paper, 0.2-2 kAU, all pairs: 1184 -> 3550; 1159; 0.0014; +0.21, +0.10, +0.05, -0.05, -0.06
+    third 2 of e, paper, 0.2-2 kAU, all pairs: 1183 -> 3550; 1178; 0.0010; +0.06, +0.02, +0.03, -0.06, -0.04
+    third 3 of e, paper, 0.2-2 kAU, all pairs: 1183 -> 3550; 1173; 0.0011; -0.29, -0.13, -0.08, +0.13, +0.10
+    third 1 of asymmetry a, paper, 0.2-2 kAU, all pairs: 1184 -> 3550; 1070; 0.0014; +0.16, +0.13, -0.04, -0.07, -0.10
+    third 2 of asymmetry a, paper, 0.2-2 kAU, all pairs: 1183 -> 3550; 1176; 0.0011; +0.10, +0.04, -0.03, -0.08, -0.01
+    third 3 of asymmetry a, paper, 0.2-2 kAU, all pairs: 1183 -> 3550; 963; 0.0039; -0.31, -0.21, +0.06, +0.24, +0.10
+    third 1 of larger EDR3 ruwe, paper, 0.2-2 kAU, all pairs: 1184 -> 3550; 969; 0.0023; +0.14, +0.07, -0.09, -0.01, -0.39
+    third 2 of larger EDR3 ruwe, paper, 0.2-2 kAU, all pairs: 1183 -> 3550; 1111; 0.0012; +0.06, +0.01, +0.16, +0.01, +0.02
+    third 3 of larger EDR3 ruwe, paper, 0.2-2 kAU, all pairs: 1183 -> 3550; 1138; 0.0014; -0.17, -0.08, +0.02, +0.02, +0.36
+    third 1 of larger EDR3 excess-noise significance, paper, 0.2-2 kAU, all pairs: 1184 -> 3550; 323; 0.0120; +0.28, +0.24, +0.12, -0.18, -0.25
+    third 2 of larger EDR3 excess-noise significance, paper, 0.2-2 kAU, all pairs: 1183 -> 3550; 790; 0.0081; -0.19, -0.15, +0.12, +0.11, +0.08
+    third 3 of larger EDR3 excess-noise significance, paper, 0.2-2 kAU, all pairs: 1183 -> 3550; 626; 0.0079; -0.40, -0.30, -0.05, +0.41, +0.20
+    third 1 of e, paper, 2-6 kAU, all pairs: 591 -> 1672; 588; 0.0023; +0.26, +0.13, +0.08, -0.20, -0.06
+    third 2 of e, paper, 2-6 kAU, all pairs: 567 -> 1672; 566; 0.0020; +0.04, +0.01, +0.05, -0.06, -0.04
+    third 3 of e, paper, 2-6 kAU, all pairs: 514 -> 1672; 510; 0.0024; -0.36, -0.17, -0.16, +0.31, +0.10
+    third 1 of asymmetry a, paper, 2-6 kAU, all pairs: 560 -> 1672; 532; 0.0025; +0.18, +0.14, -0.01, -0.17, -0.06
+    third 2 of asymmetry a, paper, 2-6 kAU, all pairs: 587 -> 1672; 582; 0.0021; +0.01, +0.00, +0.01, +0.01, +0.01
+    third 3 of asymmetry a, paper, 2-6 kAU, all pairs: 525 -> 1672; 486; 0.0046; -0.24, -0.18, +0.01, +0.22, +0.06
+    third 1 of larger EDR3 ruwe, paper, 2-6 kAU, all pairs: 628 -> 1672; 534; 0.0047; +0.15, +0.09, -0.02, -0.08, -0.36
+    third 2 of larger EDR3 ruwe, paper, 2-6 kAU, all pairs: 572 -> 1672; 549; 0.0023; +0.05, -0.01, +0.10, -0.06, +0.15
+    third 3 of larger EDR3 ruwe, paper, 2-6 kAU, all pairs: 472 -> 1672; 449; 0.0032; -0.23, -0.11, -0.01, +0.17, +0.33
+    third 1 of larger EDR3 excess-noise significance, paper, 2-6 kAU, all pairs: 516 -> 1672; 184; 0.0214; +0.27, +0.22, +0.10, -0.20, -0.08 => NOT FORMED (effective number 184 below 200)
+    third 2 of larger EDR3 excess-noise significance, paper, 2-6 kAU, all pairs: 580 -> 1672; 458; 0.0094; -0.24, -0.19, +0.15, +0.12, +0.02
+    third 3 of larger EDR3 excess-noise significance, paper, 2-6 kAU, all pairs: 576 -> 1672; 331; 0.0207; -0.33, -0.27, +0.04, +0.46, +0.22
+  companion share wb5: [0.04, 0.07, 0.08, 0.06] (data/dr4_wx_sky.txt L66-69; step R, separation bins)
+  companion share p1: [0.01, 0.1, 0.03, 0.0] (data/dr4_wx_e3_sky_p1.txt L55-58; EDR3 mode, kE measured; the DR4-mode share is not in that record)
+  C4: pairs of each set by bin, and the effective number of its balanced close pairs for 2-6 | 6-20 kAU: class A, the paper's pairs alone 2569 1196 583, 2458 | 2396; class A, with the pairs removed
+        for an excess of error 2780 1307 645, 2656 | 2584; class A, with every pair of the shared range 5126 2714 1293, 4898 | 4896; all pairs, the paper's pairs alone 3550 1672 779, 3383 | 3305;
+        all pairs, with the pairs removed for an excess of error 3920 1839 873, 3721 | 3636; all pairs, with every pair of the shared range 8530 4309 2048, 7972 | 7850
+
+numbers formed: 55 of 124; not formed: kappa 0.2-2 kAU, class A, common clean cut; kappa 2-6 kAU, class A, common clean cut; kappa 6-20 kAU, class A, common clean cut; D, class A, common clean cut;
+      kappa 0.2-2 kAU, class A, own clean cuts; kappa 2-6 kAU, class A, own clean cuts; kappa 6-20 kAU, class A, own clean cuts; D, class A, own clean cuts; kappa 0.2-2 kAU, class A, u up to 1.414;
+      kappa 2-6 kAU, class A, u up to 1.414; kappa 6-20 kAU, class A, u up to 1.414; D, class A, u up to 1.414; kappa along the line, 0.2-2 kAU, class A; kappa along the line, 2-6 kAU, class A;
+      kappa along the line, 6-20 kAU, class A; kappa across the line, 0.2-2 kAU, class A; kappa across the line, 2-6 kAU, class A; kappa across the line, 6-20 kAU, class A; wider rho 0.2-2 kAU,
+      class A, test, all; wider rho 2-6 kAU, class A, test, all; wider rho 6-20 kAU, class A, test, all; rho 0.2-2 kAU, class A, test, far; rho 6-20 kAU, class A, test, far; wider rho 0.2-2 kAU,
+      class A, test, far; wider rho 2-6 kAU, class A, test, far; wider rho 6-20 kAU, class A, test, far; wider rho 0.2-2 kAU, class A, test, baseline above the cut; wider rho 2-6 kAU, class A, test,
+      baseline above the cut; wider rho 6-20 kAU, class A, test, baseline above the cut; rho 2-6 kAU, class A, test, baseline below the cut; rho 6-20 kAU, class A, test, baseline below the cut;
+      wider rho 0.2-2 kAU, class A, test, baseline below the cut; wider rho 2-6 kAU, class A, test, baseline below the cut; wider rho 6-20 kAU, class A, test, baseline below the cut; contrast in
+      larger EDR3 excess-noise significance, WB5, 0.2-2 kAU, class A; contrast in larger EDR3 excess-noise significance, WB5, 2-6 kAU, class A; contrast in larger EDR3 excess-noise significance,
+      paper, 2-6 kAU, class A; kappa 2-6 kAU, all pairs, common clean cut; kappa 6-20 kAU, all pairs, common clean cut; D, all pairs, common clean cut; kappa 2-6 kAU, all pairs, own clean cuts;
+      kappa 6-20 kAU, all pairs, own clean cuts; D, all pairs, own clean cuts; kappa 2-6 kAU, all pairs, u up to 1.414; kappa 6-20 kAU, all pairs, u up to 1.414; D, all pairs, u up to 1.414; kappa
+      along the line, 2-6 kAU, all pairs; kappa along the line, 6-20 kAU, all pairs; kappa across the line, 2-6 kAU, all pairs; kappa across the line, 6-20 kAU, all pairs; wider rho 0.2-2 kAU, all
+      pairs, test, all; wider rho 2-6 kAU, all pairs, test, all; wider rho 6-20 kAU, all pairs, test, all; rho 0.2-2 kAU, all pairs, test, far; rho 6-20 kAU, all pairs, test, far; wider rho 0.2-2
+      kAU, all pairs, test, far; wider rho 2-6 kAU, all pairs, test, far; wider rho 6-20 kAU, all pairs, test, far; wider rho 0.2-2 kAU, all pairs, test, baseline above the cut; wider rho 2-6 kAU,
+      all pairs, test, baseline above the cut; wider rho 6-20 kAU, all pairs, test, baseline above the cut; rho 2-6 kAU, all pairs, test, baseline below the cut; rho 6-20 kAU, all pairs, test,
+      baseline below the cut; wider rho 0.2-2 kAU, all pairs, test, baseline below the cut; wider rho 2-6 kAU, all pairs, test, baseline below the cut; wider rho 6-20 kAU, all pairs, test, baseline
+      below the cut; contrast in larger EDR3 excess-noise significance, WB5, 0.2-2 kAU, all pairs; contrast in larger EDR3 excess-noise significance, WB5, 2-6 kAU, all pairs; contrast in larger EDR3
+      excess-noise significance, paper, 2-6 kAU, all pairs
+  (skies "a": 400, 184 s)
+  (skies "b+": 400, 104 s)
+  (skies "b-": 400, 105 s)
+  (skies "c1": 400, 69 s)
+  (skies "c2": 400, 69 s)
+  (skies "c3": 400, 70 s)
+  (skies "c4": 400, 36 s)
+  (skies "g": 400, 111 s)
+  (skies "p 0.05 0.3 1": 200, 15 s)
+  (skies "pc 0.05 0.3 1": 100, 7 s)
+  (skies "p 0.05 0.3 0.5": 200, 15 s)
+  (skies "pc 0.05 0.3 0.5": 100, 7 s)
+  (skies "p 0.05 1 1": 200, 15 s)
+  (skies "pc 0.05 1 1": 100, 7 s)
+  (skies "p 0.05 1 0.5": 200, 15 s)
+  (skies "pc 0.05 1 0.5": 100, 7 s)
+  (skies "p 0.1 0.3 1": 200, 15 s)
+  (skies "pc 0.1 0.3 1": 100, 7 s)
+  (skies "p 0.1 0.3 0.5": 200, 15 s)
+  (skies "pc 0.1 0.3 0.5": 100, 7 s)
+  (skies "p 0.1 1 1": 200, 15 s)
+  (skies "pc 0.1 1 1": 100, 8 s)
+  (skies "p 0.1 1 0.5": 200, 15 s)
+  (skies "pc 0.1 1 0.5": 100, 7 s)
+
+NUMBERS ON THE SKIES: mean (scatter per sky), 400 skies; marks: (a) within 0.01 of 1 (of 0 for D and the contrasts), (b) the same for every kappa and every rho of seven numbers; "holds": share of
+      the first 100 skies of (a) (all 400 for the numbers of R1 to R4) whose 5th to 95th range holds the skies' mean
+  GATES SUMMARY rho 0.2-2 kAU, class A, test, all: (a) 0.9993 (0.0264) PASS; (b)+ 1.0017 (0.0257) PASS; (b)- 0.9969 (0.0275) PASS; holds 0.870 of 100; (g) 1.0255 (0.0287)
+REC ["num","[\"rho\", \"A\", \"all\", \"7\", 0]",[0.999336,0.026445,1.025489],1,1]
+  GATES SUMMARY rho 2-6 kAU, class A, test, all: (a) 0.9906 (0.0342) PASS; (b)+ 0.9935 (0.0342) PASS; (b)- 0.9878 (0.0348) FAILED; holds 0.920 of 100; (g) 0.9698 (0.0384)
+REC ["num","[\"rho\", \"A\", \"all\", \"7\", 1]",[0.990555,0.034187,0.969801],1,0]
+  GATES SUMMARY rho 6-20 kAU, class A, test, all: (a) 0.9974 (0.0517) PASS; (b)+ 1.0007 (0.0521) PASS; (b)- 0.9941 (0.0517) PASS; holds 0.860 of 100; (g) 1.0476 (0.0562)
+REC ["num","[\"rho\", \"A\", \"all\", \"7\", 2]",[0.997433,0.051681,1.047644],1,1]
+  GATES SUMMARY rho 2-6 kAU, class A, test, far: (a) 0.9801 (0.0717) FAILED; (b)+ 0.9775 (0.0811) FAILED; (b)- 0.9828 (0.0658) FAILED; holds 0.820 of 100; (g) 0.9569 (0.0797); resamples without
+        weights 0.0175
+REC ["num","[\"rho\", \"A\", \"far\", \"7\", 1]",[0.980091,0.071738,0.956946],0,0]
+  GATES SUMMARY rho 0.2-2 kAU, class A, test, baseline above the cut: (a) 1.0053 (0.0412) PASS; (b)+ 1.0109 (0.0396) FAILED; (b)- 0.9990 (0.0427) PASS; holds 0.860 of 100; (g) 1.0274 (0.0447)
+REC ["num","[\"rho\", \"A\", \"above\", \"7\", 0]",[1.005258,0.041236,1.027385],1,0]
+  GATES SUMMARY rho 2-6 kAU, class A, test, baseline above the cut: (a) 0.9982 (0.0551) PASS; (b)+ 1.0020 (0.0546) PASS; (b)- 0.9950 (0.0559) PASS; holds 0.870 of 100; (g) 0.9798 (0.0590)
+REC ["num","[\"rho\", \"A\", \"above\", \"7\", 1]",[0.998234,0.055067,0.979765],1,1]
+  GATES SUMMARY rho 6-20 kAU, class A, test, baseline above the cut: (a) 0.9873 (0.0860) FAILED; (b)+ 0.9931 (0.0847) PASS; (b)- 0.9808 (0.0860) FAILED; holds 0.870 of 100; (g) 1.0397 (0.0928)
+REC ["num","[\"rho\", \"A\", \"above\", \"7\", 2]",[0.987255,0.085991,1.039659],0,0]
+  GATES SUMMARY rho 0.2-2 kAU, class A, test, baseline below the cut: (a) 1.0027 (0.0728) PASS; (b)+ 1.0034 (0.0731) PASS; (b)- 1.0018 (0.0732) PASS; holds 0.840 of 100; (g) 1.0210 (0.0762)
+REC ["num","[\"rho\", \"A\", \"below\", \"7\", 0]",[1.002749,0.072807,1.021026],1,1]
+  GATES SUMMARY 1/rho 0.2-2 kAU, class A [marks of rho]: (a) 1.0014 (0.0266) PASS; (b)+ 0.9990 (0.0257) PASS; (b)- 1.0039 (0.0277) PASS; holds 0.910 of 400; (g) 0.9759 (0.0273)
+REC ["num","[\"inv\", \"A\", 0]",[1.001365,0.026551,0.975908],1,1]
+  GATES SUMMARY 1/rho 2-6 kAU, class A [marks of rho]: (a) 1.0107 (0.0349) PASS; (b)+ 1.0078 (0.0347) PASS; (b)- 1.0136 (0.0357) FAILED; holds 0.910 of 400; (g) 1.0327 (0.0407)
+REC ["num","[\"inv\", \"A\", 1]",[1.010736,0.034936,1.032745],1,0]
+  GATES SUMMARY contrast in e, WB5, 0.2-2 kAU, class A: (a) 0.0031 (0.0381) PASS; (b)+ 0.0011 (0.0388); (b)- 0.0053 (0.0380); holds 0.907 of 400; (g) 0.0001 (0.0422)
+REC ["num","[\"con\", \"wb5\", \"A\", \"e\", 0]",[0.003058,0.038109,0.00015],1,-1]
+  GATES SUMMARY contrast in e, WB5, 2-6 kAU, class A: (a) 0.0026 (0.0469) PASS; (b)+ 0.0054 (0.0477); (b)- -0.0009 (0.0470); holds 0.960 of 100; (g) 0.0008 (0.0548)
+REC ["num","[\"con\", \"wb5\", \"A\", \"e\", 1]",[0.002593,0.046868,0.000809],1,-1]
+  GATES SUMMARY contrast in asymmetry a, WB5, 0.2-2 kAU, class A: (a) 0.0025 (0.0448) PASS; (b)+ 0.0018 (0.0456); (b)- 0.0036 (0.0453); holds 0.900 of 100; (g) 0.0029 (0.0452)
+REC ["num","[\"con\", \"wb5\", \"A\", \"a\", 0]",[0.002536,0.044848,0.002892],1,-1]
+  GATES SUMMARY contrast in asymmetry a, WB5, 2-6 kAU, class A: (a) -0.0036 (0.0491) PASS; (b)+ -0.0066 (0.0496); (b)- -0.0005 (0.0492); holds 0.900 of 100; (g) -0.0103 (0.0560)
+REC ["num","[\"con\", \"wb5\", \"A\", \"a\", 1]",[-0.003552,0.049083,-0.010265],1,-1]
+  GATES SUMMARY contrast in larger EDR3 ruwe, WB5, 0.2-2 kAU, class A: (a) 0.0037 (0.0394) PASS; (b)+ 0.0061 (0.0398); (b)- 0.0006 (0.0398); holds 0.900 of 100; (g) 0.0031 (0.0440)
+REC ["num","[\"con\", \"wb5\", \"A\", \"ruwe\", 0]",[0.003748,0.039419,0.003097],1,-1]
+  GATES SUMMARY contrast in larger EDR3 ruwe, WB5, 2-6 kAU, class A: (a) -0.0038 (0.0475) PASS; (b)+ -0.0037 (0.0487); (b)- -0.0038 (0.0470); holds 0.930 of 100; (g) -0.0024 (0.0563)
+REC ["num","[\"con\", \"wb5\", \"A\", \"ruwe\", 1]",[-0.003784,0.047488,-0.002401],1,-1]
+  GATES SUMMARY contrast in e, own clean cut, WB5, 0.2-2 kAU, class A: (a) 0.0014 (0.0378) PASS; (b)+ -0.0006 (0.0383); (b)- 0.0036 (0.0379); holds 0.880 of 100; (g) -0.0007 (0.0396)
+REC ["num","[\"con\", \"wb5\", \"A\", \"e own\", 0]",[0.001359,0.037792,-0.000671],1,-1]
+  GATES SUMMARY contrast in e, own clean cut, WB5, 2-6 kAU, class A: (a) 0.0033 (0.0450) PASS; (b)+ 0.0059 (0.0457); (b)- 0.0002 (0.0449); holds 0.970 of 100; (g) 0.0001 (0.0523)
+REC ["num","[\"con\", \"wb5\", \"A\", \"e own\", 1]",[0.003342,0.044956,7.2e-05],1,-1]
+  GATES SUMMARY contrast in e, paper, 0.2-2 kAU, class A: (a) -0.0134 (0.0485) FAILED; (b)+ -0.0142 (0.0490); (b)- -0.0121 (0.0494); holds 0.880 of 100; (g) -0.0120 (0.0490)
+REC ["num","[\"con\", \"p1\", \"A\", \"e\", 0]",[-0.013397,0.048515,-0.012006],0,-1]
+  GATES SUMMARY contrast in e, paper, 2-6 kAU, class A: (a) 0.0060 (0.0701) PASS; (b)+ 0.0016 (0.0709); (b)- 0.0124 (0.0701); holds 0.880 of 100; (g) -0.0088 (0.0801)
+REC ["num","[\"con\", \"p1\", \"A\", \"e\", 1]",[0.005974,0.070095,-0.008799],1,-1]
+  GATES SUMMARY contrast in asymmetry a, paper, 0.2-2 kAU, class A: (a) -0.0024 (0.0516) PASS; (b)+ -0.0039 (0.0522); (b)- -0.0004 (0.0516); holds 0.910 of 100; (g) 0.0015 (0.0490)
+REC ["num","[\"con\", \"p1\", \"A\", \"a\", 0]",[-0.0024,0.051585,0.001527],1,-1]
+  GATES SUMMARY contrast in asymmetry a, paper, 2-6 kAU, class A: (a) 0.0006 (0.0716) PASS; (b)+ -0.0077 (0.0736); (b)- 0.0099 (0.0708); holds 0.930 of 100; (g) -0.0053 (0.0884)
+REC ["num","[\"con\", \"p1\", \"A\", \"a\", 1]",[0.000553,0.071554,-0.005253],1,-1]
+  GATES SUMMARY contrast in larger EDR3 ruwe, paper, 0.2-2 kAU, class A: (a) -0.0071 (0.0498) PASS; (b)+ 0.0020 (0.0520); (b)- -0.0170 (0.0488); holds 0.880 of 100; (g) -0.0025 (0.0536)
+REC ["num","[\"con\", \"p1\", \"A\", \"ruwe\", 0]",[-0.007084,0.049757,-0.002528],1,-1]
+  GATES SUMMARY contrast in larger EDR3 ruwe, paper, 2-6 kAU, class A: (a) -0.0037 (0.0723) PASS; (b)+ 0.0021 (0.0750); (b)- -0.0089 (0.0714); holds 0.880 of 100; (g) -0.0131 (0.0853)
+REC ["num","[\"con\", \"p1\", \"A\", \"ruwe\", 1]",[-0.003682,0.072262,-0.013119],1,-1]
+  GATES SUMMARY contrast in larger EDR3 excess-noise significance, paper, 0.2-2 kAU, class A: (a) 0.0082 (0.0838) PASS; (b)+ -0.0143 (0.0831); (b)- 0.0319 (0.0857); holds 0.920 of 100; (g) 0.0096
+        (0.0773)
+REC ["num","[\"con\", \"p1\", \"A\", \"xs\", 0]",[0.008212,0.083768,0.009629],1,-1]
+  GATES SUMMARY kappa 0.2-2 kAU, all pairs, common clean cut: (a) 1.0105 (0.0749) FAILED; (b)+ 1.0065 (0.0757) PASS; (b)- 1.0145 (0.0763) FAILED; holds 0.877 of 400; (g) 1.0296 (0.0739)
+REC ["num","[\"kappa\", \"all\", \"com\", 0]",[1.010501,0.074905,1.029608],0,0]
+  GATES SUMMARY kappa 0.2-2 kAU, all pairs, own clean cuts: (a) 1.0109 (0.0711) FAILED; (b)+ 1.0082 (0.0718) PASS; (b)- 1.0141 (0.0724) FAILED; holds 0.910 of 100; (g) 1.0308 (0.0713)
+REC ["num","[\"kappa\", \"all\", \"own\", 0]",[1.010885,0.071135,1.030845],0,0]
+  GATES SUMMARY kappa 0.2-2 kAU, all pairs, u up to 1.414: (a) 1.0105 (0.0749) FAILED; (b)+ 1.0072 (0.0747) PASS; (b)- 1.0148 (0.0766) FAILED; holds 0.890 of 100; (g) 1.0143 (0.0712)
+REC ["num","[\"kappa\", \"all\", \"slow\", 0]",[1.010501,0.074905,1.014266],0,0]
+  GATES SUMMARY kappa along the line, 0.2-2 kAU, all pairs: (a) 1.0108 (0.0961) FAILED; (b)+ 1.0071 (0.0960) PASS; (b)- 1.0151 (0.0978) FAILED; holds 0.910 of 100; (g) 1.0287 (0.0927)
+REC ["num","[\"along\", \"all\", 0]",[1.010768,0.096085,1.028724],0,0]
+  GATES SUMMARY kappa across the line, 0.2-2 kAU, all pairs: (a) 1.0157 (0.0973) FAILED; (b)+ 1.0107 (0.0983) FAILED; (b)- 1.0187 (0.0973) FAILED; holds 0.920 of 100; (g) 1.0383 (0.1019)
+REC ["num","[\"across\", \"all\", 0]",[1.015689,0.097326,1.038289],0,0]
+  GATES SUMMARY rho 0.2-2 kAU, all pairs, test, all: (a) 0.9997 (0.0209) PASS; (b)+ 1.0027 (0.0208) PASS; (b)- 0.9971 (0.0212) PASS; holds 0.890 of 100; (g) 1.0261 (0.0226)
+REC ["num","[\"rho\", \"all\", \"all\", \"7\", 0]",[0.999711,0.020945,1.026074],1,1]
+  GATES SUMMARY rho 2-6 kAU, all pairs, test, all: (a) 0.9951 (0.0278) PASS; (b)+ 0.9988 (0.0277) PASS; (b)- 0.9926 (0.0282) PASS; holds 0.920 of 100; (g) 0.9732 (0.0324)
+REC ["num","[\"rho\", \"all\", \"all\", \"7\", 1]",[0.995112,0.027844,0.973185],1,1]
+  GATES SUMMARY rho 6-20 kAU, all pairs, test, all: (a) 1.0031 (0.0426) PASS; (b)+ 1.0068 (0.0427) PASS; (b)- 0.9979 (0.0429) PASS; holds 0.920 of 100; (g) 1.0557 (0.0465)
+REC ["num","[\"rho\", \"all\", \"all\", \"7\", 2]",[1.003107,0.042593,1.055662],1,1]
+  GATES SUMMARY rho 2-6 kAU, all pairs, test, far: (a) 0.9866 (0.0654) FAILED; (b)+ 0.9857 (0.0738) FAILED; (b)- 0.9850 (0.0557) FAILED; holds 0.900 of 100; (g) 0.9647 (0.0816)
+REC ["num","[\"rho\", \"all\", \"far\", \"7\", 1]",[0.986583,0.065357,0.964657],0,0]
+  GATES SUMMARY rho 0.2-2 kAU, all pairs, test, baseline above the cut: (a) 1.0017 (0.0265) PASS; (b)+ 1.0061 (0.0262) PASS; (b)- 0.9978 (0.0271) PASS; holds 0.900 of 100; (g) 1.0265 (0.0284)
+REC ["num","[\"rho\", \"all\", \"above\", \"7\", 0]",[1.001702,0.026486,1.026526],1,1]
+  GATES SUMMARY rho 2-6 kAU, all pairs, test, baseline above the cut: (a) 0.9971 (0.0384) PASS; (b)+ 1.0015 (0.0380) PASS; (b)- 0.9951 (0.0383) PASS; holds 0.910 of 100; (g) 0.9773 (0.0442)
+REC ["num","[\"rho\", \"all\", \"above\", \"7\", 1]",[0.997068,0.038407,0.977283],1,1]
+  GATES SUMMARY rho 6-20 kAU, all pairs, test, baseline above the cut: (a) 0.9969 (0.0618) PASS; (b)+ 1.0020 (0.0609) PASS; (b)- 0.9897 (0.0613) FAILED; holds 0.870 of 100; (g) 1.0525 (0.0678)
+REC ["num","[\"rho\", \"all\", \"above\", \"7\", 2]",[0.996907,0.06177,1.052542],1,0]
+  GATES SUMMARY rho 0.2-2 kAU, all pairs, test, baseline below the cut: (a) 0.9992 (0.0583) PASS; (b)+ 0.9993 (0.0593) PASS; (b)- 0.9990 (0.0575) PASS; holds 0.910 of 100; (g) 1.0207 (0.0631)
+REC ["num","[\"rho\", \"all\", \"below\", \"7\", 0]",[0.999197,0.058253,1.020663],1,1]
+  GATES SUMMARY 1/rho 0.2-2 kAU, all pairs [marks of rho]: (a) 1.0007 (0.0209) PASS; (b)+ 0.9977 (0.0207) PASS; (b)- 1.0034 (0.0213) PASS; holds 0.910 of 400; (g) 0.9751 (0.0215)
+REC ["num","[\"inv\", \"all\", 0]",[1.000727,0.020939,0.975061],1,1]
+  GATES SUMMARY 1/rho 2-6 kAU, all pairs [marks of rho]: (a) 1.0057 (0.0281) PASS; (b)+ 1.0019 (0.0277) PASS; (b)- 1.0082 (0.0286) PASS; holds 0.917 of 400; (g) 1.0287 (0.0343)
+REC ["num","[\"inv\", \"all\", 1]",[1.005695,0.028079,1.028693],1,1]
+  GATES SUMMARY contrast in e, WB5, 0.2-2 kAU, all pairs: (a) 0.0018 (0.0284) PASS; (b)+ -0.0020 (0.0290); (b)- 0.0055 (0.0290); holds 0.910 of 400; (g) -0.0002 (0.0326)
+REC ["num","[\"con\", \"wb5\", \"all\", \"e\", 0]",[0.001776,0.028357,-0.000195],1,-1]
+  GATES SUMMARY contrast in e, WB5, 2-6 kAU, all pairs: (a) 0.0041 (0.0367) PASS; (b)+ 0.0065 (0.0376); (b)- 0.0019 (0.0372); holds 0.940 of 100; (g) 0.0024 (0.0427)
+REC ["num","[\"con\", \"wb5\", \"all\", \"e\", 1]",[0.004125,0.036724,0.002371],1,-1]
+  GATES SUMMARY contrast in asymmetry a, WB5, 0.2-2 kAU, all pairs: (a) 0.0021 (0.0347) PASS; (b)+ -0.0002 (0.0358); (b)- 0.0033 (0.0354); holds 0.890 of 100; (g) 0.0002 (0.0333)
+REC ["num","[\"con\", \"wb5\", \"all\", \"a\", 0]",[0.002052,0.034682,0.000159],1,-1]
+  GATES SUMMARY contrast in asymmetry a, WB5, 2-6 kAU, all pairs: (a) -0.0009 (0.0380) PASS; (b)+ -0.0012 (0.0386); (b)- 0.0015 (0.0382); holds 0.890 of 100; (g) -0.0046 (0.0421)
+REC ["num","[\"con\", \"wb5\", \"all\", \"a\", 1]",[-0.0009,0.037979,-0.004591],1,-1]
+  GATES SUMMARY contrast in larger EDR3 ruwe, WB5, 0.2-2 kAU, all pairs: (a) 0.0036 (0.0295) PASS; (b)+ 0.0064 (0.0298); (b)- -0.0005 (0.0307); holds 0.880 of 100; (g) 0.0027 (0.0324)
+REC ["num","[\"con\", \"wb5\", \"all\", \"ruwe\", 0]",[0.003617,0.029451,0.002663],1,-1]
+  GATES SUMMARY contrast in larger EDR3 ruwe, WB5, 2-6 kAU, all pairs: (a) 0.0013 (0.0373) PASS; (b)+ 0.0066 (0.0383); (b)- -0.0046 (0.0368); holds 0.860 of 100; (g) 0.0045 (0.0430)
+REC ["num","[\"con\", \"wb5\", \"all\", \"ruwe\", 1]",[0.001278,0.037277,0.004497],1,-1]
+  GATES SUMMARY contrast in e, own clean cut, WB5, 0.2-2 kAU, all pairs: (a) -0.0005 (0.0278) PASS; (b)+ -0.0046 (0.0285); (b)- 0.0033 (0.0286); holds 0.870 of 100; (g) -0.0016 (0.0303)
+REC ["num","[\"con\", \"wb5\", \"all\", \"e own\", 0]",[-0.000505,0.02783,-0.001618],1,-1]
+  GATES SUMMARY contrast in e, own clean cut, WB5, 2-6 kAU, all pairs: (a) 0.0055 (0.0350) PASS; (b)+ 0.0086 (0.0357); (b)- 0.0025 (0.0352); holds 0.940 of 100; (g) 0.0027 (0.0410)
+REC ["num","[\"con\", \"wb5\", \"all\", \"e own\", 1]",[0.005455,0.034979,0.002722],1,-1]
+  GATES SUMMARY contrast in e, paper, 0.2-2 kAU, all pairs: (a) -0.0045 (0.0420) PASS; (b)+ -0.0038 (0.0423); (b)- -0.0035 (0.0432); holds 0.840 of 100; (g) -0.0038 (0.0415)
+REC ["num","[\"con\", \"p1\", \"all\", \"e\", 0]",[-0.004486,0.042015,-0.003848],1,-1]
+  GATES SUMMARY contrast in e, paper, 2-6 kAU, all pairs: (a) 0.0080 (0.0605) PASS; (b)+ 0.0065 (0.0602); (b)- 0.0115 (0.0624); holds 0.880 of 100; (g) -0.0025 (0.0658)
+REC ["num","[\"con\", \"p1\", \"all\", \"e\", 1]",[0.00804,0.060534,-0.002538],1,-1]
+  GATES SUMMARY contrast in asymmetry a, paper, 0.2-2 kAU, all pairs: (a) -0.0021 (0.0433) PASS; (b)+ -0.0040 (0.0434); (b)- -0.0005 (0.0437); holds 0.900 of 100; (g) 0.0001 (0.0427)
+REC ["num","[\"con\", \"p1\", \"all\", \"a\", 0]",[-0.002144,0.04326,6.8e-05],1,-1]
+  GATES SUMMARY contrast in asymmetry a, paper, 2-6 kAU, all pairs: (a) 0.0048 (0.0620) PASS; (b)+ 0.0000 (0.0640); (b)- 0.0116 (0.0616); holds 0.890 of 100; (g) -0.0065 (0.0725)
+REC ["num","[\"con\", \"p1\", \"all\", \"a\", 1]",[0.004809,0.061986,-0.006538],1,-1]
+  GATES SUMMARY contrast in larger EDR3 ruwe, paper, 0.2-2 kAU, all pairs: (a) 0.0003 (0.0423) PASS; (b)+ 0.0097 (0.0441); (b)- -0.0084 (0.0418); holds 0.880 of 100; (g) 0.0014 (0.0466)
+REC ["num","[\"con\", \"p1\", \"all\", \"ruwe\", 0]",[0.000297,0.042331,0.001426],1,-1]
+  GATES SUMMARY contrast in larger EDR3 ruwe, paper, 2-6 kAU, all pairs: (a) 0.0005 (0.0625) PASS; (b)+ 0.0058 (0.0638); (b)- -0.0030 (0.0633); holds 0.880 of 100; (g) -0.0095 (0.0707)
+REC ["num","[\"con\", \"p1\", \"all\", \"ruwe\", 1]",[0.000479,0.062536,-0.009495],1,-1]
+  GATES SUMMARY contrast in larger EDR3 excess-noise significance, paper, 0.2-2 kAU, all pairs: (a) 0.0061 (0.0662) PASS; (b)+ -0.0113 (0.0658); (b)- 0.0235 (0.0689); holds 0.930 of 100; (g) 0.0044
+        (0.0640)
+REC ["num","[\"con\", \"p1\", \"all\", \"xs\", 0]",[0.006085,0.066167,0.004434],1,-1]
+  INFORMATION, NOT FORMED ON THE SKY, kappa 0.2-2 kAU, class A, common clean cut: (a) 1.0234 (0.0972) FAILED; (b)+ 1.0212 (0.0981) FAILED; (b)- 1.0244 (0.0977) FAILED; holds 0.892 of 400; (g) 1.0467
+        (0.1011)
+  INFORMATION, NOT FORMED ON THE SKY, kappa 2-6 kAU, class A, common clean cut: (a) 1.0173 (0.1231) FAILED; (b)+ 1.0229 (0.1238) FAILED; (b)- 1.0095 (0.1218) PASS; holds 0.890 of 100; (g) 0.9819
+        (0.1374); resamples without weights 0.0075
+  INFORMATION, NOT FORMED ON THE SKY, kappa 6-20 kAU, class A, common clean cut: (a) 0.9910 (0.1903) PASS; (b)+ 0.9889 (0.1887) FAILED; (b)- 0.9899 (0.1936) FAILED; holds 0.930 of 100; (g) 1.0436
+        (0.2236); resamples without weights 0.2829
+  INFORMATION, NOT FORMED ON THE SKY, D, class A, common clean cut: (a) -0.0086 (0.1517) PASS; (b)+ -0.0010 (0.1541); (b)- -0.0173 (0.1504); holds 0.917 of 400; (g) -0.0691 (0.1755); resamples
+        without weights 0.0075
+  INFORMATION, NOT FORMED ON THE SKY, kappa 2-6 kAU, all pairs, common clean cut: (a) 1.0131 (0.0924) FAILED; (b)+ 1.0206 (0.0929) FAILED; (b)- 1.0117 (0.0911) FAILED; holds 0.920 of 100; (g) 0.9786
+        (0.1073)
+  INFORMATION, NOT FORMED ON THE SKY, kappa 6-20 kAU, all pairs, common clean cut: (a) 0.9979 (0.1569) PASS; (b)+ 0.9996 (0.1560) PASS; (b)- 0.9972 (0.1580) PASS; holds 0.920 of 100; (g) 1.0390
+        (0.1754); resamples without weights 0.0100
+  INFORMATION, NOT FORMED ON THE SKY, D, all pairs, common clean cut: (a) 0.0012 (0.1161) PASS; (b)+ 0.0126 (0.1172); (b)- -0.0040 (0.1158); holds 0.920 of 400; (g) -0.0542 (0.1313)
+
+PLAIN LEVELS AND SHARES OF FAST PAIRS on (a) and (g), common clean cut, no weights: level mean (scatter); per cent of pairs with u in (1.414, 2]
+  (a), low, class A: 0.2-2 kAU 1.0016 (0.0188), 0.00 | 2-6 kAU 1.0090 (0.0289), 0.00 | 6-20 kAU 1.0018 (0.0413), 0.01
+  (a), low, all pairs: 0.2-2 kAU 1.0015 (0.0162), 0.00 | 2-6 kAU 1.0054 (0.0246), 0.00 | 6-20 kAU 0.9984 (0.0342), 0.05
+  (a), high, class A: 0.2-2 kAU 1.0019 (0.0199), 0.00 | 2-6 kAU 1.0032 (0.0264), 0.00 | 6-20 kAU 0.9919 (0.0366), 0.05
+  (a), high, all pairs: 0.2-2 kAU 1.0006 (0.0145), 0.00 | 2-6 kAU 1.0022 (0.0182), 0.00 | 6-20 kAU 0.9975 (0.0265), 0.05
+  (a), far, class A: 0.2-2 kAU 0.9987 (0.0266), 0.00 | 2-6 kAU 0.9969 (0.0291), 0.00 | 6-20 kAU 1.0011 (0.0385), 0.01
+  (a), far, all pairs: 0.2-2 kAU 1.0007 (0.0224), 0.00 | 2-6 kAU 0.9993 (0.0224), 0.00 | 6-20 kAU 1.0033 (0.0329), 0.01
+  (a), test, class A: 0.2-2 kAU 1.0008 (0.0158), 0.00 | 2-6 kAU 1.0004 (0.0198), 0.00 | 6-20 kAU 0.9962 (0.0265), 0.03
+  (a), test, all pairs: 0.2-2 kAU 1.0006 (0.0120), 0.00 | 2-6 kAU 1.0010 (0.0143), 0.00 | 6-20 kAU 0.9999 (0.0207), 0.03
+  (a), Gamma_bal of step W at 2-6 | 6-20 kAU, own clean cuts: WB5, class A 0.9999 (0.0123) | 0.9977 (0.0145); WB5, all pairs 1.0006 (0.0091) | 1.0000 (0.0111); paper, class A 1.0040 (0.0179) |
+        1.0000 (0.0222); paper, all pairs 1.0022 (0.0150) | 0.9984 (0.0186); both, class A 1.0010 (0.0108) | 0.9984 (0.0120); both, all pairs 1.0010 (0.0082) | 0.9996 (0.0097)
+  (g), low, class A: 0.2-2 kAU 1.0102 (0.0199), 0.06 | 2-6 kAU 1.1047 (0.0374), 0.78 | 6-20 kAU 1.0333 (0.0429), 0.28
+  (g), low, all pairs: 0.2-2 kAU 1.0098 (0.0174), 0.06 | 2-6 kAU 1.1018 (0.0310), 0.77 | 6-20 kAU 1.0282 (0.0360), 0.31
+  (g), high, class A: 0.2-2 kAU 1.0416 (0.0221), 0.34 | 2-6 kAU 1.0818 (0.0296), 0.69 | 6-20 kAU 1.0747 (0.0432), 0.86
+  (g), high, all pairs: 0.2-2 kAU 1.0388 (0.0156), 0.34 | 2-6 kAU 1.0808 (0.0234), 0.68 | 6-20 kAU 1.0829 (0.0331), 0.87
+  (g), far, class A: 0.2-2 kAU 1.0347 (0.0286), 0.28 | 2-6 kAU 1.0677 (0.0345), 0.59 | 6-20 kAU 1.0873 (0.0472), 0.76
+  (g), far, all pairs: 0.2-2 kAU 1.0353 (0.0247), 0.27 | 2-6 kAU 1.0687 (0.0273), 0.57 | 6-20 kAU 1.0863 (0.0385), 0.73
+  (g), test, class A: 0.2-2 kAU 1.0393 (0.0172), 0.32 | 2-6 kAU 1.0756 (0.0222), 0.65 | 6-20 kAU 1.0806 (0.0333), 0.81
+  (g), test, all pairs: 0.2-2 kAU 1.0379 (0.0127), 0.32 | 2-6 kAU 1.0758 (0.0171), 0.64 | 6-20 kAU 1.0842 (0.0257), 0.81
+  (g), Gamma_bal of step W at 2-6 | 6-20 kAU, own clean cuts: WB5, class A 1.0184 (0.0132) | 1.0209 (0.0166); WB5, all pairs 1.0194 (0.0096) | 1.0233 (0.0131); paper, class A 1.0459 (0.0202) |
+        1.0116 (0.0236); paper, all pairs 1.0446 (0.0171) | 1.0091 (0.0198); both, class A 1.0260 (0.0114) | 1.0180 (0.0133); both, all pairs 1.0257 (0.0084) | 1.0198 (0.0107)
+
+C4 ON THE SKIES, THE CUT UNDONE: mean (scatter); mark: on (a) the mean of the change from the paper's pairs alone within 0.005 of 0
+  the returned pairs apart, class A, level by bin: (a) 1.0025 (0.0679) | 0.9964 (0.0926) | 0.9948 (0.1192); (b)+ 1.0372 (0.0714) | 0.9982 (0.0939) | 0.9838 (0.1183); (b)- 0.9663 (0.0665) | 1.0010
+        (0.0929) | 0.9916 (0.1197); (c) returned close pairs 1.5013 (0.1017) | 0.9964 (0.0926) | 0.9948 (0.1192); (g) 1.0305 (0.0710) | 1.0561 (0.1064) | 1.0658 (0.1422)
+  class A, the paper's pairs alone, Gamma 2-6 kAU: (a) 1.0037 (0.0177); (b)+ 0.9952 (0.0176); (b)- 1.0170 (0.0183); (c) returned close pairs 1.0037 (0.0177); (g) 1.0457 (0.0199)
+REC ["c4","A","P",2.0,3,[1.003689,0.01773,0.0,0.0,0.0],1]
+  class A, the paper's pairs alone, Gamma 6-20 kAU: (a) 1.0000 (0.0220); (b)+ 0.9882 (0.0221); (b)- 1.0138 (0.0224); (c) returned close pairs 1.0000 (0.0220); (g) 1.0113 (0.0235)
+REC ["c4","A","P",2.0,4,[0.999977,0.022046,0.0,0.0,0.0],1]
+  class A, the paper's pairs alone, Gamma_bal 2-6 kAU: (a) 1.0040 (0.0179); (b)+ 1.0030 (0.0179); (b)- 1.0051 (0.0184); (c) returned close pairs 1.0040 (0.0179); (g) 1.0459 (0.0202)
+REC ["c4","A","P",2.0,5,[1.003971,0.017935,0.0,0.0,0.0],1]
+  class A, the paper's pairs alone, Gamma_bal 6-20 kAU: (a) 1.0000 (0.0222); (b)+ 0.9985 (0.0224); (b)- 1.0023 (0.0223); (c) returned close pairs 1.0000 (0.0222); (g) 1.0116 (0.0236)
+REC ["c4","A","P",2.0,6,[1.000015,0.022172,0.0,0.0,0.0],1]
+  GATES SUMMARY C4 class A, with the pairs removed for an excess of error, Gamma 2-6 kAU: (a) 1.0031 (0.0175) change -0.0006 (0.0049) PASS; (b)+ 0.9941 (0.0174) change -0.0012 (0.0049); (b)- 1.0171
+        (0.0180) change +0.0001 (0.0051); (c) returned close pairs 0.9847 (0.0171) change -0.0190 (0.0057); (g) 1.0429 (0.0191) change -0.0028 (0.0056)
+REC ["c4","A","N",2.0,3,[1.003112,0.017459,-0.000578,0.004917,-0.002769],1]
+  GATES SUMMARY C4 class A, with the pairs removed for an excess of error, Gamma 6-20 kAU: (a) 0.9996 (0.0208) change -0.0004 (0.0066) PASS; (b)+ 0.9869 (0.0208) change -0.0013 (0.0065); (b)- 1.0138
+        (0.0212) change +0.0000 (0.0067); (c) returned close pairs 0.9812 (0.0203) change -0.0188 (0.0071); (g) 1.0121 (0.0227) change +0.0008 (0.0073)
+REC ["c4","A","N",2.0,4,[0.999604,0.020787,-0.000373,0.006557,0.000771],1]
+  GATES SUMMARY C4 class A, with the pairs removed for an excess of error, Gamma_bal 2-6 kAU: (a) 1.0034 (0.0177) change -0.0006 (0.0050) PASS; (b)+ 1.0028 (0.0177) change -0.0002 (0.0050); (b)-
+        1.0041 (0.0181) change -0.0011 (0.0052); (c) returned close pairs 0.9847 (0.0173) change -0.0193 (0.0058); (g) 1.0431 (0.0194) change -0.0028 (0.0056)
+REC ["c4","A","N",2.0,5,[1.003355,0.017659,-0.000616,0.004993,-0.00276],1]
+  GATES SUMMARY C4 class A, with the pairs removed for an excess of error, Gamma_bal 6-20 kAU: (a) 0.9996 (0.0209) change -0.0004 (0.0066) PASS; (b)+ 0.9984 (0.0211) change -0.0000 (0.0065); (b)-
+        1.0015 (0.0211) change -0.0008 (0.0067); (c) returned close pairs 0.9813 (0.0205) change -0.0187 (0.0072); (g) 1.0124 (0.0227) change +0.0008 (0.0074)
+REC ["c4","A","N",2.0,6,[0.999595,0.020942,-0.00042,0.006565,0.000779],1]
+  GATES SUMMARY C4 class A, with every pair of the shared range, Gamma 2-6 kAU: (a) 1.0020 (0.0127) change -0.0017 (0.0123) PASS; (b)+ 0.9902 (0.0126) change -0.0050 (0.0131); (b)- 1.0201 (0.0133)
+        change +0.0031 (0.0120); (c) returned close pairs 0.9919 (0.0127) change -0.0118 (0.0125); (g) 1.0317 (0.0132) change -0.0140 (0.0143)
+REC ["c4","A","S",2.0,3,[1.001995,0.012728,-0.001694,0.012325,-0.014033],1]
+  GATES SUMMARY C4 class A, with every pair of the shared range, Gamma 6-20 kAU: (a) 0.9973 (0.0146) change -0.0027 (0.0161) PASS; (b)+ 0.9803 (0.0143) change -0.0079 (0.0169); (b)- 1.0170 (0.0151)
+        change +0.0032 (0.0157); (c) returned close pairs 0.9872 (0.0144) change -0.0128 (0.0163); (g) 1.0146 (0.0165) change +0.0033 (0.0181)
+REC ["c4","A","S",2.0,4,[0.997252,0.014552,-0.002725,0.016149,0.003317],1]
+  GATES SUMMARY C4 class A, with every pair of the shared range, Gamma_bal 2-6 kAU: (a) 1.0020 (0.0129) change -0.0020 (0.0122) PASS; (b)+ 1.0010 (0.0128) change -0.0020 (0.0130); (b)- 1.0032
+        (0.0133) change -0.0020 (0.0118); (c) returned close pairs 0.9911 (0.0128) change -0.0129 (0.0125); (g) 1.0324 (0.0132) change -0.0135 (0.0143)
+REC ["c4","A","S",2.0,5,[1.002009,0.012899,-0.001962,0.012216,-0.013488],1]
+  GATES SUMMARY C4 class A, with every pair of the shared range, Gamma_bal 6-20 kAU: (a) 0.9971 (0.0147) change -0.0029 (0.0161) PASS; (b)+ 0.9947 (0.0147) change -0.0038 (0.0169); (b)- 1.0002
+        (0.0151) change -0.0021 (0.0155); (c) returned close pairs 0.9862 (0.0146) change -0.0138 (0.0163); (g) 1.0154 (0.0164) change +0.0038 (0.0179)
+REC ["c4","A","S",2.0,6,[0.997065,0.014737,-0.00295,0.016062,0.003827],1]
+  class A, the paper's pairs alone, u up to 1.414, Gamma 2-6 kAU: (a) 1.0037 (0.0178); (b)+ 0.9955 (0.0177); (b)- 1.0169 (0.0184); (g) 1.0231 (0.0185)
+REC ["c4","A","P",1.414,3,[1.003673,0.017762,0.0,0.0,0.0],1]
+  class A, the paper's pairs alone, u up to 1.414, Gamma 6-20 kAU: (a) 0.9999 (0.0221); (b)+ 0.9885 (0.0221); (b)- 1.0137 (0.0224); (g) 1.0046 (0.0227)
+REC ["c4","A","P",1.414,4,[0.999881,0.022112,0.0,0.0,0.0],1]
+  class A, the paper's pairs alone, u up to 1.414, Gamma_bal 2-6 kAU: (a) 1.0040 (0.0180); (b)+ 1.0030 (0.0179); (b)- 1.0051 (0.0185); (g) 1.0232 (0.0188)
+REC ["c4","A","P",1.414,5,[1.003954,0.017967,0.0,0.0,0.0],1]
+  class A, the paper's pairs alone, u up to 1.414, Gamma_bal 6-20 kAU: (a) 0.9999 (0.0222); (b)+ 0.9985 (0.0224); (b)- 1.0021 (0.0223); (g) 1.0048 (0.0228)
+REC ["c4","A","P",1.414,6,[0.999918,0.022242,0.0,0.0,0.0],1]
+  GATES SUMMARY C4 class A, with the pairs removed for an excess of error, u up to 1.414, Gamma 2-6 kAU: (a) 1.0031 (0.0175) change -0.0006 (0.0049) PASS; (b)+ 0.9943 (0.0173) change -0.0012
+        (0.0049); (b)- 1.0170 (0.0181) change +0.0001 (0.0051); (g) 1.0215 (0.0180) change -0.0017 (0.0052)
+REC ["c4","A","N",1.414,3,[1.003096,0.017483,-0.000576,0.004919,-0.001656],1]
+  GATES SUMMARY C4 class A, with the pairs removed for an excess of error, u up to 1.414, Gamma 6-20 kAU: (a) 0.9995 (0.0208) change -0.0003 (0.0065) PASS; (b)+ 0.9872 (0.0207) change -0.0013
+        (0.0064); (b)- 1.0137 (0.0212) change +0.0001 (0.0067); (g) 1.0048 (0.0216) change +0.0002 (0.0065)
+REC ["c4","A","N",1.414,4,[0.999535,0.020822,-0.000346,0.006541,0.000156],1]
+  GATES SUMMARY C4 class A, with the pairs removed for an excess of error, u up to 1.414, Gamma_bal 2-6 kAU: (a) 1.0033 (0.0177) change -0.0006 (0.0050) PASS; (b)+ 1.0028 (0.0176) change -0.0002
+        (0.0049); (b)- 1.0040 (0.0181) change -0.0011 (0.0051); (g) 1.0215 (0.0183) change -0.0017 (0.0053)
+REC ["c4","A","N",1.414,5,[1.003339,0.017683,-0.000615,0.004995,-0.001677],1]
+  GATES SUMMARY C4 class A, with the pairs removed for an excess of error, u up to 1.414, Gamma_bal 6-20 kAU: (a) 0.9995 (0.0210) change -0.0004 (0.0066) PASS; (b)+ 0.9984 (0.0210) change -0.0001
+        (0.0065); (b)- 1.0014 (0.0211) change -0.0007 (0.0067); (g) 1.0049 (0.0218) change +0.0001 (0.0066)
+REC ["c4","A","N",1.414,6,[0.999524,0.020975,-0.000393,0.00655,0.000131],1]
+  GATES SUMMARY C4 class A, with every pair of the shared range, u up to 1.414, Gamma 2-6 kAU: (a) 1.0020 (0.0127) change -0.0017 (0.0123) PASS; (b)+ 0.9904 (0.0125) change -0.0051 (0.0131); (b)-
+        1.0200 (0.0133) change +0.0031 (0.0120); (g) 1.0150 (0.0122) change -0.0081 (0.0126)
+REC ["c4","A","S",1.414,3,[1.002003,0.012736,-0.00167,0.012342,-0.008142],1]
+  GATES SUMMARY C4 class A, with every pair of the shared range, u up to 1.414, Gamma 6-20 kAU: (a) 0.9967 (0.0145) change -0.0032 (0.0162) PASS; (b)+ 0.9798 (0.0143) change -0.0087 (0.0168); (b)-
+        1.0166 (0.0150) change +0.0029 (0.0157); (g) 1.0027 (0.0153) change -0.0019 (0.0169)
+REC ["c4","A","S",1.414,4,[0.996675,0.014456,-0.003206,0.016192,-0.001856],1]
+  GATES SUMMARY C4 class A, with every pair of the shared range, u up to 1.414, Gamma_bal 2-6 kAU: (a) 1.0020 (0.0129) change -0.0019 (0.0122) PASS; (b)+ 1.0009 (0.0128) change -0.0021 (0.0131);
+        (b)- 1.0032 (0.0133) change -0.0019 (0.0118); (g) 1.0152 (0.0124) change -0.0080 (0.0126)
+REC ["c4","A","S",1.414,5,[1.002016,0.012907,-0.001938,0.012235,-0.008008],1]
+  GATES SUMMARY C4 class A, with every pair of the shared range, u up to 1.414, Gamma_bal 6-20 kAU: (a) 0.9965 (0.0146) change -0.0034 (0.0161) PASS; (b)+ 0.9938 (0.0147) change -0.0047 (0.0168);
+        (b)- 0.9996 (0.0150) change -0.0025 (0.0155); (g) 1.0030 (0.0153) change -0.0018 (0.0168)
+REC ["c4","A","S",1.414,6,[0.996488,0.014648,-0.003429,0.016104,-0.001837],1]
+  the returned pairs apart, all pairs, level by bin: (a) 0.9992 (0.0523) | 0.9990 (0.0745) | 1.0051 (0.1021); (b)+ 1.0538 (0.0570) | 1.0344 (0.0792) | 1.0448 (0.1071); (b)- 0.9807 (0.0519) | 1.0450
+        (0.0773) | 1.0502 (0.1099); (c) returned close pairs 1.4957 (0.0784) | 0.9990 (0.0745) | 1.0051 (0.1021); (g) 1.0302 (0.0565) | 1.0599 (0.0868) | 1.0779 (0.1117)
+  all pairs, the paper's pairs alone, Gamma 2-6 kAU: (a) 1.0020 (0.0149); (b)+ 0.9919 (0.0148); (b)- 1.0261 (0.0155); (c) returned close pairs 1.0020 (0.0149); (g) 1.0446 (0.0170)
+REC ["c4","all","P",2.0,3,[1.001989,0.014916,0.0,0.0,0.0],1]
+  all pairs, the paper's pairs alone, Gamma 6-20 kAU: (a) 0.9984 (0.0185); (b)+ 0.9835 (0.0186); (b)- 1.0257 (0.0193); (c) returned close pairs 0.9984 (0.0185); (g) 1.0091 (0.0199)
+REC ["c4","all","P",2.0,4,[0.998407,0.018507,0.0,0.0,0.0],1]
+  all pairs, the paper's pairs alone, Gamma_bal 2-6 kAU: (a) 1.0022 (0.0150); (b)+ 1.0006 (0.0149); (b)- 1.0040 (0.0154); (c) returned close pairs 1.0022 (0.0150); (g) 1.0446 (0.0171)
+REC ["c4","all","P",2.0,5,[1.002203,0.015003,0.0,0.0,0.0],1]
+  all pairs, the paper's pairs alone, Gamma_bal 6-20 kAU: (a) 0.9984 (0.0186); (b)+ 0.9970 (0.0188); (b)- 1.0021 (0.0191); (c) returned close pairs 0.9984 (0.0186); (g) 1.0091 (0.0198)
+REC ["c4","all","P",2.0,6,[0.998388,0.018563,0.0,0.0,0.0],1]
+  GATES SUMMARY C4 all pairs, with the pairs removed for an excess of error, Gamma 2-6 kAU: (a) 1.0018 (0.0143) change -0.0002 (0.0044) PASS; (b)+ 0.9918 (0.0142) change -0.0001 (0.0045); (b)-
+        1.0267 (0.0148) change +0.0005 (0.0048); (c) returned close pairs 0.9791 (0.0139) change -0.0229 (0.0052); (g) 1.0418 (0.0161) change -0.0028 (0.0051)
+REC ["c4","all","N",2.0,3,[1.001797,0.014277,-0.000192,0.004443,-0.002809],1]
+  GATES SUMMARY C4 all pairs, with the pairs removed for an excess of error, Gamma 6-20 kAU: (a) 0.9989 (0.0179) change +0.0005 (0.0061) PASS; (b)+ 0.9849 (0.0180) change +0.0014 (0.0062); (b)-
+        1.0268 (0.0188) change +0.0012 (0.0067); (c) returned close pairs 0.9762 (0.0175) change -0.0222 (0.0066); (g) 1.0107 (0.0187) change +0.0017 (0.0067)
+REC ["c4","all","N",2.0,4,[0.998868,0.017933,0.00046,0.006116,0.001654],1]
+  GATES SUMMARY C4 all pairs, with the pairs removed for an excess of error, Gamma_bal 2-6 kAU: (a) 1.0021 (0.0143) change -0.0001 (0.0045) PASS; (b)+ 1.0010 (0.0143) change +0.0004 (0.0046); (b)-
+        1.0036 (0.0147) change -0.0004 (0.0048); (c) returned close pairs 0.9792 (0.0140) change -0.0230 (0.0053); (g) 1.0419 (0.0162) change -0.0027 (0.0051)
+REC ["c4","all","N",2.0,5,[1.002061,0.014349,-0.000142,0.004528,-0.002711],1]
+  GATES SUMMARY C4 all pairs, with the pairs removed for an excess of error, Gamma_bal 6-20 kAU: (a) 0.9989 (0.0181) change +0.0006 (0.0062) PASS; (b)+ 0.9985 (0.0183) change +0.0015 (0.0064); (b)-
+        1.0021 (0.0186) change +0.0001 (0.0067); (c) returned close pairs 0.9763 (0.0177) change -0.0221 (0.0067); (g) 1.0109 (0.0186) change +0.0018 (0.0068)
+REC ["c4","all","N",2.0,6,[0.99894,0.018054,0.000553,0.006218,0.001762],1]
+  GATES SUMMARY C4 all pairs, with every pair of the shared range, Gamma 2-6 kAU: (a) 1.0012 (0.0093) change -0.0008 (0.0109) PASS; (b)+ 0.9907 (0.0092) change -0.0013 (0.0113); (b)- 1.0321 (0.0099)
+        change +0.0060 (0.0108); (c) returned close pairs 0.9906 (0.0093) change -0.0114 (0.0110); (g) 1.0298 (0.0101) change -0.0147 (0.0135)
+REC ["c4","all","S",2.0,3,[1.001237,0.009328,-0.000752,0.010887,-0.014727],1]
+  GATES SUMMARY C4 all pairs, with every pair of the shared range, Gamma 6-20 kAU: (a) 0.9984 (0.0117) change +0.0000 (0.0145) PASS; (b)+ 0.9828 (0.0116) change -0.0007 (0.0152); (b)- 1.0354
+        (0.0125) change +0.0097 (0.0145); (c) returned close pairs 0.9878 (0.0116) change -0.0106 (0.0146); (g) 1.0170 (0.0130) change +0.0080 (0.0165)
+REC ["c4","all","S",2.0,4,[0.998419,0.011709,1.1e-05,0.014517,0.007976],1]
+  GATES SUMMARY C4 all pairs, with every pair of the shared range, Gamma_bal 2-6 kAU: (a) 1.0013 (0.0095) change -0.0009 (0.0107) PASS; (b)+ 0.9996 (0.0093) change -0.0010 (0.0112); (b)- 1.0038
+        (0.0099) change -0.0003 (0.0105); (c) returned close pairs 0.9895 (0.0094) change -0.0127 (0.0109); (g) 1.0307 (0.0101) change -0.0139 (0.0134)
+REC ["c4","all","S",2.0,5,[1.001277,0.009463,-0.000926,0.010727,-0.013919],1]
+  GATES SUMMARY C4 all pairs, with every pair of the shared range, Gamma_bal 6-20 kAU: (a) 0.9984 (0.0118) change +0.0000 (0.0143) PASS; (b)+ 0.9953 (0.0118) change -0.0017 (0.0151); (b)- 1.0032
+        (0.0124) change +0.0012 (0.0141); (c) returned close pairs 0.9865 (0.0117) change -0.0119 (0.0144); (g) 1.0180 (0.0128) change +0.0089 (0.0164)
+REC ["c4","all","S",2.0,6,[0.998405,0.011808,1.8e-05,0.014292,0.008875],1]
+  all pairs, the paper's pairs alone, u up to 1.414, Gamma 2-6 kAU: (a) 1.0020 (0.0149); (b)+ 0.9924 (0.0148); (b)- 1.0259 (0.0156); (g) 1.0224 (0.0158)
+REC ["c4","all","P",1.414,3,[1.002013,0.014944,0.0,0.0,0.0],1]
+  all pairs, the paper's pairs alone, u up to 1.414, Gamma 6-20 kAU: (a) 0.9985 (0.0185); (b)+ 0.9842 (0.0183); (b)- 1.0255 (0.0192); (g) 1.0030 (0.0195)
+REC ["c4","all","P",1.414,4,[0.998497,0.01846,0.0,0.0,0.0],1]
+  all pairs, the paper's pairs alone, u up to 1.414, Gamma_bal 2-6 kAU: (a) 1.0022 (0.0150); (b)+ 1.0008 (0.0149); (b)- 1.0041 (0.0155); (g) 1.0223 (0.0160)
+REC ["c4","all","P",1.414,5,[1.002227,0.015031,0.0,0.0,0.0],1]
+  all pairs, the paper's pairs alone, u up to 1.414, Gamma_bal 6-20 kAU: (a) 0.9985 (0.0185); (b)+ 0.9972 (0.0186); (b)- 1.0018 (0.0189); (g) 1.0029 (0.0195)
+REC ["c4","all","P",1.414,6,[0.9985,0.018509,0.0,0.0,0.0],1]
+  GATES SUMMARY C4 all pairs, with the pairs removed for an excess of error, u up to 1.414, Gamma 2-6 kAU: (a) 1.0018 (0.0143) change -0.0002 (0.0044) PASS; (b)+ 0.9923 (0.0141) change -0.0001
+        (0.0045); (b)- 1.0264 (0.0149) change +0.0005 (0.0047); (g) 1.0209 (0.0152) change -0.0015 (0.0047)
+REC ["c4","all","N",1.414,3,[1.001818,0.014304,-0.000195,0.004444,-0.001516],1]
+  GATES SUMMARY C4 all pairs, with the pairs removed for an excess of error, u up to 1.414, Gamma 6-20 kAU: (a) 0.9989 (0.0178) change +0.0004 (0.0061) PASS; (b)+ 0.9853 (0.0175) change +0.0011
+        (0.0061); (b)- 1.0266 (0.0187) change +0.0012 (0.0065); (g) 1.0039 (0.0182) change +0.0010 (0.0062)
+REC ["c4","all","N",1.414,4,[0.998913,0.01775,0.000416,0.006055,0.000962],1]
+  GATES SUMMARY C4 all pairs, with the pairs removed for an excess of error, u up to 1.414, Gamma_bal 2-6 kAU: (a) 1.0021 (0.0144) change -0.0001 (0.0045) PASS; (b)+ 1.0012 (0.0142) change +0.0003
+        (0.0046); (b)- 1.0036 (0.0148) change -0.0005 (0.0047); (g) 1.0209 (0.0153) change -0.0015 (0.0048)
+REC ["c4","all","N",1.414,5,[1.002083,0.014376,-0.000144,0.004528,-0.001467],1]
+  GATES SUMMARY C4 all pairs, with the pairs removed for an excess of error, u up to 1.414, Gamma_bal 6-20 kAU: (a) 0.9990 (0.0179) change +0.0005 (0.0062) PASS; (b)+ 0.9984 (0.0177) change +0.0012
+        (0.0063); (b)- 1.0019 (0.0185) change +0.0001 (0.0064); (g) 1.0039 (0.0183) change +0.0010 (0.0063)
+REC ["c4","all","N",1.414,6,[0.999007,0.017869,0.000508,0.006153,0.001009],1]
+  GATES SUMMARY C4 all pairs, with every pair of the shared range, u up to 1.414, Gamma 2-6 kAU: (a) 1.0012 (0.0093) change -0.0008 (0.0109) PASS; (b)+ 0.9911 (0.0090) change -0.0013 (0.0114); (b)-
+        1.0316 (0.0099) change +0.0057 (0.0108); (g) 1.0144 (0.0095) change -0.0081 (0.0118)
+REC ["c4","all","S",1.414,3,[1.001247,0.009341,-0.000765,0.010914,-0.008064],1]
+  GATES SUMMARY C4 all pairs, with every pair of the shared range, u up to 1.414, Gamma 6-20 kAU: (a) 0.9981 (0.0116) change -0.0004 (0.0144) PASS; (b)+ 0.9827 (0.0115) change -0.0015 (0.0148); (b)-
+        1.0343 (0.0124) change +0.0088 (0.0143); (g) 1.0049 (0.0122) change +0.0020 (0.0156)
+REC ["c4","all","S",1.414,4,[0.998063,0.011637,-0.000435,0.014427,0.001953],1]
+  GATES SUMMARY C4 all pairs, with every pair of the shared range, u up to 1.414, Gamma_bal 2-6 kAU: (a) 1.0013 (0.0095) change -0.0009 (0.0108) PASS; (b)+ 0.9998 (0.0092) change -0.0011 (0.0113);
+        (b)- 1.0035 (0.0099) change -0.0006 (0.0106); (g) 1.0146 (0.0096) change -0.0077 (0.0117)
+REC ["c4","all","S",1.414,5,[1.001288,0.009476,-0.000939,0.010755,-0.007736],1]
+  GATES SUMMARY C4 all pairs, with every pair of the shared range, u up to 1.414, Gamma_bal 6-20 kAU: (a) 0.9981 (0.0117) change -0.0004 (0.0142) PASS; (b)+ 0.9949 (0.0116) change -0.0023 (0.0147);
+        (b)- 1.0023 (0.0123) change +0.0006 (0.0138); (g) 1.0052 (0.0121) change +0.0023 (0.0154)
+REC ["c4","all","S",1.414,6,[0.998054,0.011738,-0.000446,0.014186,0.002289],1]
+  R5, class A, share of skies in which each sentence is made; columns: (a) | (b)+ | (b)- | (c) returned close pairs | (g)
+    R5 lowers: 0.000 | 0.000 | 0.000 | 0.460 | 0.005
+    R5 raises: 0.000 | 0.000 | 0.000 | 0.000 | 0.000
+    does not move: 0.290 | 0.290 | 0.240 | 0.000 | 0.105
+    R5 excess: 0.022 | 0.025 | 0.030 | 0.000 | 0.598
+    R5 deficit: 0.025 | 0.025 | 0.025 | 0.150 | 0.000
+    the change is not resolved: 0.710 | 0.710 | 0.760 | 0.540 | 0.890
+    mean half width of the 5th to 95th range of the change: 0.0083 | 0.0083 | 0.0086 | 0.0097 | 0.0091
+  R5, all pairs (no reading), share of skies in which each sentence is made; columns: (a) | (b)+ | (b)- | (c) returned close pairs | (g)
+    R5 lowers: 0.000 | 0.000 | 0.000 | 0.805 | 0.000
+    R5 raises: 0.000 | 0.000 | 0.000 | 0.000 | 0.000
+    does not move: 0.460 | 0.438 | 0.380 | 0.000 | 0.242
+    R5 excess: 0.022 | 0.018 | 0.028 | 0.000 | 0.765
+    R5 deficit: 0.020 | 0.028 | 0.020 | 0.362 | 0.000
+    the change is not resolved: 0.540 | 0.562 | 0.620 | 0.195 | 0.757
+    mean half width of the 5th to 95th range of the change: 0.0074 | 0.0076 | 0.0080 | 0.0088 | 0.0082
+
+(p) A PURGE, no mark, 200 skies per setting: share f of moved draws at every separation; those above x mas/yr leave the low side with probability P and join the high side
+  f 0.05, x 0.3 mas/yr, P 1: share of high-side pairs with a refused kick by bin 0.0209 0.0147 0.0104
+    class A: kappa 0.2-2 kAU 1.0942 (0.1077), kappa 2-6 kAU 1.0806 (0.1455), kappa 6-20 kAU 1.0885 (0.2443), D -0.0167 (0.1671); Gamma_bal 2-6 | 6-20 kAU WB5 1.0020 (0.0137) | 1.0010 (0.0184), paper
+          1.0047 (0.0187) | 1.0011 (0.0226), both 1.0024 (0.0114) | 1.0007 (0.0149)
+      C4, class A, with the pairs removed for an excess of error: level 0.2-2 kAU 1.0064 (0.0199), level 2-6 kAU 1.0160 (0.0316), level 6-20 kAU 1.0105 (0.0397), Gamma 2-6 kAU 1.0048 (0.0185) change
+            +0.0003 (0.0056), Gamma 6-20 kAU 1.0020 (0.0217) change +0.0009 (0.0070), Gamma_bal 2-6 kAU 1.0049 (0.0187) change +0.0002 (0.0055), Gamma_bal 6-20 kAU 1.0021 (0.0215) change +0.0009
+            (0.0070)
+      C4, class A, with every pair of the shared range: level 0.2-2 kAU 1.0407 (0.0168), level 2-6 kAU 1.0527 (0.0231), level 6-20 kAU 1.0415 (0.0319), Gamma 2-6 kAU 1.0058 (0.0141) change +0.0012
+            (0.0145), Gamma 6-20 kAU 1.0003 (0.0173) change -0.0008 (0.0185), Gamma_bal 2-6 kAU 1.0071 (0.0141) change +0.0024 (0.0142), Gamma_bal 6-20 kAU 1.0018 (0.0173) change +0.0007 (0.0182)
+      C4, class A, the returned pairs apart: level 1.0608 (0.0788) | 1.0693 (0.1080) | 1.0686 (0.1338)
+      low, class A: level 1.0019 (0.0200) | 1.0110 (0.0317) | 1.0043 (0.0425); per cent with u in (1.414, 2] 0.00 | 0.00 | 0.03
+      high, class A: level 1.0798 (0.0253) | 1.0854 (0.0323) | 1.0716 (0.0464); per cent with u in (1.414, 2] 0.68 | 0.73 | 0.80
+      far, class A: level 1.0394 (0.0307) | 1.0409 (0.0308) | 1.0564 (0.0422); per cent with u in (1.414, 2] 0.35 | 0.40 | 0.48
+    all pairs: kappa 0.2-2 kAU 1.0777 (0.0813), kappa 2-6 kAU 1.0858 (0.1173), kappa 6-20 kAU 1.0759 (0.1720), D 0.0045 (0.1326); Gamma_bal 2-6 | 6-20 kAU WB5 1.0038 (0.0101) | 1.0031 (0.0137),
+          paper 1.0036 (0.0161) | 0.9988 (0.0199), both 1.0036 (0.0084) | 1.0020 (0.0112)
+      C4, all pairs, with the pairs removed for an excess of error: level 0.2-2 kAU 1.0070 (0.0165), level 2-6 kAU 1.0145 (0.0260), level 6-20 kAU 1.0077 (0.0342), Gamma 2-6 kAU 1.0037 (0.0155)
+            change +0.0001 (0.0052), Gamma 6-20 kAU 1.0003 (0.0188) change +0.0012 (0.0071), Gamma_bal 2-6 kAU 1.0039 (0.0154) change +0.0003 (0.0052), Gamma_bal 6-20 kAU 1.0003 (0.0186) change
+            +0.0015 (0.0073)
+      C4, all pairs, with every pair of the shared range: level 0.2-2 kAU 1.0444 (0.0118), level 2-6 kAU 1.0551 (0.0167), level 6-20 kAU 1.0472 (0.0245), Gamma 2-6 kAU 1.0051 (0.0101) change +0.0014
+            (0.0132), Gamma 6-20 kAU 1.0013 (0.0133) change +0.0022 (0.0173), Gamma_bal 2-6 kAU 1.0067 (0.0099) change +0.0030 (0.0129), Gamma_bal 6-20 kAU 1.0031 (0.0134) change +0.0044 (0.0168)
+      C4, all pairs, the returned pairs apart: level 1.0600 (0.0579) | 1.0715 (0.0920) | 1.0741 (0.1185)
+      low, all pairs: level 1.0015 (0.0170) | 1.0088 (0.0270) | 0.9997 (0.0364); per cent with u in (1.414, 2] 0.00 | 0.00 | 0.07
+      high, all pairs: level 1.0751 (0.0172) | 1.0844 (0.0221) | 1.0765 (0.0336); per cent with u in (1.414, 2] 0.66 | 0.71 | 0.81
+      far, all pairs: level 1.0407 (0.0246) | 1.0451 (0.0268) | 1.0566 (0.0366); per cent with u in (1.414, 2] 0.34 | 0.38 | 0.47
+    moved draws lost to the catalogue's cut, then to the trim at u = 2 (and refused by the purge), share by bin: low 0.075, 0.014 (0.650) | 0.195, 0.016 (0.498) | 0.321, 0.016 (0.362); high 0.075,
+          0.040 | 0.182, 0.047 | 0.305, 0.058; far 0.101, 0.009 | 0.189, 0.013 | 0.315, 0.021
+  f 0.05, x 0.3 mas/yr, P 0.5: share of high-side pairs with a refused kick by bin 0.0102 0.0072 0.0051
+    class A: kappa 0.2-2 kAU 1.0595 (0.1219), kappa 2-6 kAU 1.0306 (0.1335), kappa 6-20 kAU 1.0351 (0.2004), D -0.0299 (0.1692); Gamma_bal 2-6 | 6-20 kAU WB5 1.0043 (0.0133) | 1.0024 (0.0161), paper
+          1.0071 (0.0189) | 1.0037 (0.0238), both 1.0048 (0.0112) | 1.0024 (0.0134)
+      C4, class A, with the pairs removed for an excess of error: level 0.2-2 kAU 1.0235 (0.0199), level 2-6 kAU 1.0361 (0.0315), level 6-20 kAU 1.0311 (0.0440), Gamma 2-6 kAU 1.0061 (0.0175) change
+            -0.0005 (0.0062), Gamma 6-20 kAU 1.0036 (0.0227) change +0.0003 (0.0073), Gamma_bal 2-6 kAU 1.0066 (0.0176) change -0.0005 (0.0062), Gamma_bal 6-20 kAU 1.0040 (0.0226) change +0.0003
+            (0.0074)
+      C4, class A, with every pair of the shared range: level 0.2-2 kAU 1.0424 (0.0164), level 2-6 kAU 1.0555 (0.0209), level 6-20 kAU 1.0453 (0.0303), Gamma 2-6 kAU 1.0063 (0.0127) change -0.0003
+            (0.0143), Gamma 6-20 kAU 1.0014 (0.0169) change -0.0019 (0.0183), Gamma_bal 2-6 kAU 1.0074 (0.0127) change +0.0003 (0.0141), Gamma_bal 6-20 kAU 1.0024 (0.0169) change -0.0013 (0.0178)
+      C4, class A, the returned pairs apart: level 1.0546 (0.0778) | 1.0528 (0.1143) | 1.0600 (0.1424)
+      low, class A: level 1.0210 (0.0211) | 1.0345 (0.0339) | 1.0280 (0.0455); per cent with u in (1.414, 2] 0.15 | 0.21 | 0.23
+      high, class A: level 1.0639 (0.0240) | 1.0721 (0.0281) | 1.0593 (0.0415); per cent with u in (1.414, 2] 0.55 | 0.62 | 0.68
+      far, class A: level 1.0455 (0.0307) | 1.0482 (0.0339) | 1.0566 (0.0457); per cent with u in (1.414, 2] 0.36 | 0.43 | 0.47
+    all pairs: kappa 0.2-2 kAU 1.0437 (0.0992), kappa 2-6 kAU 1.0391 (0.1040), kappa 6-20 kAU 1.0346 (0.1622), D -0.0051 (0.1356); Gamma_bal 2-6 | 6-20 kAU WB5 1.0046 (0.0104) | 1.0041 (0.0134),
+          paper 1.0059 (0.0162) | 1.0008 (0.0207), both 1.0048 (0.0089) | 1.0033 (0.0111)
+      C4, all pairs, with the pairs removed for an excess of error: level 0.2-2 kAU 1.0239 (0.0170), level 2-6 kAU 1.0346 (0.0259), level 6-20 kAU 1.0270 (0.0373), Gamma 2-6 kAU 1.0052 (0.0152)
+            change -0.0003 (0.0053), Gamma 6-20 kAU 1.0015 (0.0195) change +0.0008 (0.0072), Gamma_bal 2-6 kAU 1.0058 (0.0151) change -0.0001 (0.0053), Gamma_bal 6-20 kAU 1.0018 (0.0195) change
+            +0.0010 (0.0073)
+      C4, all pairs, with every pair of the shared range: level 0.2-2 kAU 1.0445 (0.0124), level 2-6 kAU 1.0565 (0.0152), level 6-20 kAU 1.0480 (0.0231), Gamma 2-6 kAU 1.0057 (0.0097) change +0.0002
+            (0.0130), Gamma 6-20 kAU 1.0017 (0.0129) change +0.0010 (0.0176), Gamma_bal 2-6 kAU 1.0069 (0.0096) change +0.0011 (0.0128), Gamma_bal 6-20 kAU 1.0030 (0.0131) change +0.0022 (0.0173)
+      C4, all pairs, the returned pairs apart: level 1.0524 (0.0616) | 1.0591 (0.0890) | 1.0661 (0.1244)
+      low, all pairs: level 1.0209 (0.0181) | 1.0321 (0.0280) | 1.0223 (0.0387); per cent with u in (1.414, 2] 0.16 | 0.20 | 0.27
+      high, all pairs: level 1.0614 (0.0166) | 1.0719 (0.0203) | 1.0639 (0.0305); per cent with u in (1.414, 2] 0.54 | 0.62 | 0.68
+      far, all pairs: level 1.0450 (0.0238) | 1.0472 (0.0260) | 1.0581 (0.0392); per cent with u in (1.414, 2] 0.34 | 0.40 | 0.45
+    moved draws lost to the catalogue's cut, then to the trim at u = 2 (and refused by the purge), share by bin: low 0.075, 0.014 (0.323) | 0.195, 0.016 (0.249) | 0.321, 0.016 (0.178); high 0.076,
+          0.041 | 0.183, 0.048 | 0.307, 0.059; far 0.101, 0.010 | 0.190, 0.012 | 0.313, 0.022
+  f 0.05, x 1 mas/yr, P 1: share of high-side pairs with a refused kick by bin 0.0107 0.0052 0.0020
+    class A: kappa 0.2-2 kAU 1.0763 (0.1074), kappa 2-6 kAU 1.0280 (0.1353), kappa 6-20 kAU 1.0175 (0.2303), D -0.0495 (0.1625); Gamma_bal 2-6 | 6-20 kAU WB5 0.9997 (0.0133) | 0.9952 (0.0168), paper
+          1.0102 (0.0187) | 1.0143 (0.0237), both 1.0023 (0.0111) | 1.0002 (0.0138)
+      C4, class A, with the pairs removed for an excess of error: level 0.2-2 kAU 1.0109 (0.0191), level 2-6 kAU 1.0292 (0.0297), level 6-20 kAU 1.0371 (0.0443), Gamma 2-6 kAU 1.0091 (0.0178) change
+            -0.0010 (0.0061), Gamma 6-20 kAU 1.0128 (0.0234) change -0.0016 (0.0076), Gamma_bal 2-6 kAU 1.0092 (0.0179) change -0.0010 (0.0062), Gamma_bal 6-20 kAU 1.0128 (0.0231) change -0.0015
+            (0.0076)
+      C4, class A, with every pair of the shared range: level 0.2-2 kAU 1.0404 (0.0151), level 2-6 kAU 1.0526 (0.0214), level 6-20 kAU 1.0411 (0.0302), Gamma 2-6 kAU 1.0059 (0.0125) change -0.0042
+            (0.0146), Gamma 6-20 kAU 1.0003 (0.0157) change -0.0141 (0.0179), Gamma_bal 2-6 kAU 1.0070 (0.0126) change -0.0032 (0.0145), Gamma_bal 6-20 kAU 1.0016 (0.0158) change -0.0128 (0.0175)
+      C4, class A, the returned pairs apart: level 1.0597 (0.0788) | 1.0513 (0.1126) | 1.0452 (0.1406)
+      low, class A: level 1.0068 (0.0199) | 1.0271 (0.0319) | 1.0362 (0.0464); per cent with u in (1.414, 2] 0.01 | 0.09 | 0.29
+      high, class A: level 1.0742 (0.0220) | 1.0726 (0.0294) | 1.0450 (0.0393); per cent with u in (1.414, 2] 0.66 | 0.65 | 0.59
+      far, class A: level 1.0423 (0.0302) | 1.0426 (0.0309) | 1.0564 (0.0467); per cent with u in (1.414, 2] 0.34 | 0.42 | 0.49
+    all pairs: kappa 0.2-2 kAU 1.0678 (0.0884), kappa 2-6 kAU 1.0381 (0.0999), kappa 6-20 kAU 1.0132 (0.1758), D -0.0294 (0.1247); Gamma_bal 2-6 | 6-20 kAU WB5 1.0013 (0.0094) | 0.9982 (0.0124),
+          paper 1.0093 (0.0162) | 1.0118 (0.0210), both 1.0031 (0.0079) | 1.0014 (0.0107)
+      C4, all pairs, with the pairs removed for an excess of error: level 0.2-2 kAU 1.0111 (0.0161), level 2-6 kAU 1.0280 (0.0250), level 6-20 kAU 1.0338 (0.0369), Gamma 2-6 kAU 1.0083 (0.0152)
+            change -0.0010 (0.0053), Gamma 6-20 kAU 1.0111 (0.0201) change -0.0010 (0.0071), Gamma_bal 2-6 kAU 1.0085 (0.0151) change -0.0007 (0.0053), Gamma_bal 6-20 kAU 1.0110 (0.0199) change
+            -0.0007 (0.0072)
+      C4, all pairs, with every pair of the shared range: level 0.2-2 kAU 1.0452 (0.0117), level 2-6 kAU 1.0540 (0.0163), level 6-20 kAU 1.0461 (0.0239), Gamma 2-6 kAU 1.0042 (0.0095) change -0.0051
+            (0.0135), Gamma 6-20 kAU 1.0004 (0.0124) change -0.0117 (0.0160), Gamma_bal 2-6 kAU 1.0057 (0.0094) change -0.0035 (0.0131), Gamma_bal 6-20 kAU 1.0021 (0.0124) change -0.0097 (0.0155)
+      C4, all pairs, the returned pairs apart: level 1.0597 (0.0597) | 1.0594 (0.0861) | 1.0593 (0.1157)
+      low, all pairs: level 1.0061 (0.0170) | 1.0249 (0.0269) | 1.0308 (0.0394); per cent with u in (1.414, 2] 0.01 | 0.09 | 0.32
+      high, all pairs: level 1.0731 (0.0166) | 1.0725 (0.0214) | 1.0556 (0.0284); per cent with u in (1.414, 2] 0.66 | 0.65 | 0.61
+      far, all pairs: level 1.0417 (0.0243) | 1.0470 (0.0259) | 1.0578 (0.0410); per cent with u in (1.414, 2] 0.34 | 0.40 | 0.48
+    moved draws lost to the catalogue's cut, then to the trim at u = 2 (and refused by the purge), share by bin: low 0.075, 0.014 (0.339) | 0.195, 0.016 (0.180) | 0.321, 0.016 (0.069); high 0.076,
+          0.041 | 0.184, 0.048 | 0.305, 0.059; far 0.102, 0.010 | 0.189, 0.013 | 0.311, 0.021
+  f 0.05, x 1 mas/yr, P 0.5: share of high-side pairs with a refused kick by bin 0.0053 0.0026 0.0010
+    class A: kappa 0.2-2 kAU 1.0495 (0.1100), kappa 2-6 kAU 1.0065 (0.1428), kappa 6-20 kAU 1.0217 (0.2464), D -0.0465 (0.1849); Gamma_bal 2-6 | 6-20 kAU WB5 1.0026 (0.0138) | 0.9984 (0.0155), paper
+          1.0096 (0.0188) | 1.0095 (0.0237), both 1.0043 (0.0113) | 1.0013 (0.0129)
+      C4, class A, with the pairs removed for an excess of error: level 0.2-2 kAU 1.0252 (0.0197), level 2-6 kAU 1.0422 (0.0318), level 6-20 kAU 1.0424 (0.0442), Gamma 2-6 kAU 1.0083 (0.0178) change
+            -0.0009 (0.0061), Gamma 6-20 kAU 1.0083 (0.0227) change -0.0009 (0.0079), Gamma_bal 2-6 kAU 1.0087 (0.0179) change -0.0009 (0.0062), Gamma_bal 6-20 kAU 1.0086 (0.0224) change -0.0009
+            (0.0079)
+      C4, class A, with every pair of the shared range: level 0.2-2 kAU 1.0431 (0.0153), level 2-6 kAU 1.0552 (0.0203), level 6-20 kAU 1.0444 (0.0306), Gamma 2-6 kAU 1.0058 (0.0122) change -0.0034
+            (0.0142), Gamma 6-20 kAU 1.0006 (0.0157) change -0.0087 (0.0183), Gamma_bal 2-6 kAU 1.0066 (0.0121) change -0.0030 (0.0141), Gamma_bal 6-20 kAU 1.0015 (0.0159) change -0.0080 (0.0179)
+      C4, class A, the returned pairs apart: level 1.0473 (0.0835) | 1.0429 (0.1111) | 1.0412 (0.1458)
+      low, class A: level 1.0234 (0.0211) | 1.0422 (0.0339) | 1.0426 (0.0468); per cent with u in (1.414, 2] 0.16 | 0.25 | 0.36
+      high, class A: level 1.0630 (0.0219) | 1.0654 (0.0273) | 1.0459 (0.0408); per cent with u in (1.414, 2] 0.55 | 0.58 | 0.60
+      far, class A: level 1.0432 (0.0299) | 1.0483 (0.0349) | 1.0530 (0.0428); per cent with u in (1.414, 2] 0.37 | 0.44 | 0.47
+    all pairs: kappa 0.2-2 kAU 1.0375 (0.0824), kappa 2-6 kAU 1.0132 (0.1055), kappa 6-20 kAU 1.0142 (0.1903), D -0.0261 (0.1378); Gamma_bal 2-6 | 6-20 kAU WB5 1.0032 (0.0102) | 1.0012 (0.0124),
+          paper 1.0084 (0.0162) | 1.0067 (0.0210), both 1.0044 (0.0085) | 1.0026 (0.0105)
+      C4, all pairs, with the pairs removed for an excess of error: level 0.2-2 kAU 1.0254 (0.0169), level 2-6 kAU 1.0407 (0.0260), level 6-20 kAU 1.0387 (0.0371), Gamma 2-6 kAU 1.0074 (0.0152)
+            change -0.0007 (0.0049), Gamma 6-20 kAU 1.0064 (0.0198) change -0.0002 (0.0071), Gamma_bal 2-6 kAU 1.0079 (0.0151) change -0.0005 (0.0049), Gamma_bal 6-20 kAU 1.0067 (0.0195) change
+            +0.0000 (0.0071)
+      C4, all pairs, with every pair of the shared range: level 0.2-2 kAU 1.0447 (0.0121), level 2-6 kAU 1.0548 (0.0164), level 6-20 kAU 1.0467 (0.0238), Gamma 2-6 kAU 1.0049 (0.0097) change -0.0032
+            (0.0132), Gamma 6-20 kAU 1.0009 (0.0122) change -0.0057 (0.0172), Gamma_bal 2-6 kAU 1.0060 (0.0096) change -0.0024 (0.0129), Gamma_bal 6-20 kAU 1.0021 (0.0124) change -0.0045 (0.0166)
+      C4, all pairs, the returned pairs apart: level 1.0475 (0.0594) | 1.0502 (0.0847) | 1.0547 (0.1166)
+      low, all pairs: level 1.0231 (0.0180) | 1.0397 (0.0282) | 1.0368 (0.0399); per cent with u in (1.414, 2] 0.16 | 0.24 | 0.39
+      high, all pairs: level 1.0601 (0.0170) | 1.0644 (0.0215) | 1.0528 (0.0299); per cent with u in (1.414, 2] 0.54 | 0.57 | 0.59
+      far, all pairs: level 1.0434 (0.0242) | 1.0486 (0.0272) | 1.0567 (0.0384); per cent with u in (1.414, 2] 0.35 | 0.42 | 0.47
+    moved draws lost to the catalogue's cut, then to the trim at u = 2 (and refused by the purge), share by bin: low 0.075, 0.014 (0.169) | 0.195, 0.016 (0.089) | 0.321, 0.016 (0.034); high 0.075,
+          0.041 | 0.183, 0.047 | 0.304, 0.058; far 0.101, 0.010 | 0.190, 0.013 | 0.313, 0.022
+  f 0.1, x 0.3 mas/yr, P 1: share of high-side pairs with a refused kick by bin 0.0435 0.0300 0.0214
+    class A: kappa 0.2-2 kAU 1.1774 (0.1109), kappa 2-6 kAU 1.1326 (0.1496), kappa 6-20 kAU 1.1775 (0.2724), D -0.0431 (0.1742); Gamma_bal 2-6 | 6-20 kAU WB5 1.0044 (0.0147) | 1.0025 (0.0169), paper
+          1.0050 (0.0187) | 1.0030 (0.0224), both 1.0039 (0.0115) | 1.0020 (0.0135)
+      C4, class A, with the pairs removed for an excess of error: level 0.2-2 kAU 1.0121 (0.0196), level 2-6 kAU 1.0226 (0.0304), level 6-20 kAU 1.0244 (0.0436), Gamma 2-6 kAU 1.0052 (0.0176) change
+            +0.0003 (0.0063), Gamma 6-20 kAU 1.0059 (0.0224) change +0.0029 (0.0083), Gamma_bal 2-6 kAU 1.0054 (0.0177) change +0.0004 (0.0063), Gamma_bal 6-20 kAU 1.0061 (0.0223) change +0.0031
+            (0.0083)
+      C4, class A, with every pair of the shared range: level 0.2-2 kAU 1.0799 (0.0180), level 2-6 kAU 1.0997 (0.0230), level 6-20 kAU 1.0882 (0.0312), Gamma 2-6 kAU 1.0092 (0.0135) change +0.0043
+            (0.0158), Gamma 6-20 kAU 1.0038 (0.0168) change +0.0008 (0.0193), Gamma_bal 2-6 kAU 1.0119 (0.0135) change +0.0069 (0.0160), Gamma_bal 6-20 kAU 1.0072 (0.0169) change +0.0041 (0.0194)
+      C4, class A, the returned pairs apart: level 1.1293 (0.0885) | 1.1330 (0.1183) | 1.1693 (0.1595)
+      low, class A: level 1.0025 (0.0202) | 1.0122 (0.0315) | 1.0088 (0.0431); per cent with u in (1.414, 2] 0.00 | 0.00 | 0.03
+      high, class A: level 1.1581 (0.0276) | 1.1687 (0.0348) | 1.1530 (0.0487); per cent with u in (1.414, 2] 1.32 | 1.44 | 1.63
+      far, class A: level 1.0890 (0.0357) | 1.0938 (0.0330) | 1.1055 (0.0512); per cent with u in (1.414, 2] 0.71 | 0.82 | 0.95
+    all pairs: kappa 0.2-2 kAU 1.1549 (0.0867), kappa 2-6 kAU 1.1394 (0.1176), kappa 6-20 kAU 1.1676 (0.2098), D -0.0160 (0.1328); Gamma_bal 2-6 | 6-20 kAU WB5 1.0057 (0.0113) | 1.0050 (0.0129),
+          paper 1.0042 (0.0162) | 1.0008 (0.0198), both 1.0051 (0.0091) | 1.0038 (0.0104)
+      C4, all pairs, with the pairs removed for an excess of error: level 0.2-2 kAU 1.0134 (0.0162), level 2-6 kAU 1.0213 (0.0265), level 6-20 kAU 1.0210 (0.0357), Gamma 2-6 kAU 1.0039 (0.0154)
+            change -0.0004 (0.0059), Gamma 6-20 kAU 1.0037 (0.0191) change +0.0025 (0.0076), Gamma_bal 2-6 kAU 1.0041 (0.0153) change -0.0001 (0.0059), Gamma_bal 6-20 kAU 1.0038 (0.0191) change
+            +0.0030 (0.0076)
+      C4, all pairs, with every pair of the shared range: level 0.2-2 kAU 1.0906 (0.0132), level 2-6 kAU 1.1072 (0.0192), level 6-20 kAU 1.1001 (0.0243), Gamma 2-6 kAU 1.0076 (0.0110) change +0.0034
+            (0.0141), Gamma 6-20 kAU 1.0044 (0.0131) change +0.0032 (0.0177), Gamma_bal 2-6 kAU 1.0110 (0.0110) change +0.0068 (0.0140), Gamma_bal 6-20 kAU 1.0082 (0.0132) change +0.0074 (0.0173)
+      C4, all pairs, the returned pairs apart: level 1.1251 (0.0671) | 1.1308 (0.1023) | 1.1610 (0.1303)
+      low, all pairs: level 1.0018 (0.0171) | 1.0103 (0.0273) | 1.0042 (0.0364); per cent with u in (1.414, 2] 0.00 | 0.00 | 0.07
+      high, all pairs: level 1.1541 (0.0193) | 1.1689 (0.0265) | 1.1595 (0.0345); per cent with u in (1.414, 2] 1.30 | 1.45 | 1.62
+      far, all pairs: level 1.0877 (0.0305) | 1.0936 (0.0264) | 1.1061 (0.0430); per cent with u in (1.414, 2] 0.70 | 0.78 | 0.89
+    moved draws lost to the catalogue's cut, then to the trim at u = 2 (and refused by the purge), share by bin: low 0.075, 0.014 (0.651) | 0.197, 0.015 (0.495) | 0.325, 0.016 (0.360); high 0.075,
+          0.041 | 0.183, 0.047 | 0.307, 0.059; far 0.101, 0.010 | 0.191, 0.013 | 0.309, 0.022
+  f 0.1, x 0.3 mas/yr, P 0.5: share of high-side pairs with a refused kick by bin 0.0209 0.0147 0.0105
+    class A: kappa 0.2-2 kAU 1.0946 (0.1114), kappa 2-6 kAU 1.0699 (0.1545), kappa 6-20 kAU 1.0687 (0.2429), D -0.0278 (0.1760); Gamma_bal 2-6 | 6-20 kAU WB5 1.0064 (0.0142) | 1.0050 (0.0189), paper
+          1.0100 (0.0191) | 1.0076 (0.0235), both 1.0071 (0.0113) | 1.0054 (0.0151)
+      C4, class A, with the pairs removed for an excess of error: level 0.2-2 kAU 1.0460 (0.0215), level 2-6 kAU 1.0656 (0.0336), level 6-20 kAU 1.0617 (0.0466), Gamma 2-6 kAU 1.0094 (0.0188) change
+            +0.0000 (0.0057), Gamma 6-20 kAU 1.0074 (0.0233) change +0.0004 (0.0079), Gamma_bal 2-6 kAU 1.0102 (0.0188) change +0.0001 (0.0057), Gamma_bal 6-20 kAU 1.0082 (0.0232) change +0.0006
+            (0.0078)
+      C4, class A, with every pair of the shared range: level 0.2-2 kAU 1.0849 (0.0180), level 2-6 kAU 1.1071 (0.0225), level 6-20 kAU 1.0959 (0.0358), Gamma 2-6 kAU 1.0102 (0.0135) change +0.0009
+            (0.0154), Gamma 6-20 kAU 1.0050 (0.0179) change -0.0020 (0.0177), Gamma_bal 2-6 kAU 1.0121 (0.0135) change +0.0021 (0.0154), Gamma_bal 6-20 kAU 1.0072 (0.0179) change -0.0004 (0.0176)
+      C4, class A, the returned pairs apart: level 1.1095 (0.0860) | 1.1226 (0.1156) | 1.1186 (0.1532)
+      low, class A: level 1.0407 (0.0219) | 1.0603 (0.0347) | 1.0556 (0.0469); per cent with u in (1.414, 2] 0.31 | 0.41 | 0.46
+      high, class A: level 1.1295 (0.0254) | 1.1441 (0.0329) | 1.1288 (0.0473); per cent with u in (1.414, 2] 1.09 | 1.23 | 1.36
+      far, class A: level 1.0852 (0.0324) | 1.0959 (0.0344) | 1.1073 (0.0558); per cent with u in (1.414, 2] 0.72 | 0.83 | 0.97
+    all pairs: kappa 0.2-2 kAU 1.0755 (0.0894), kappa 2-6 kAU 1.0791 (0.1208), kappa 6-20 kAU 1.0750 (0.1849), D 0.0007 (0.1363); Gamma_bal 2-6 | 6-20 kAU WB5 1.0078 (0.0114) | 1.0081 (0.0145),
+          paper 1.0085 (0.0168) | 1.0042 (0.0203), both 1.0078 (0.0089) | 1.0071 (0.0120)
+      C4, all pairs, with the pairs removed for an excess of error: level 0.2-2 kAU 1.0473 (0.0174), level 2-6 kAU 1.0638 (0.0285), level 6-20 kAU 1.0581 (0.0387), Gamma 2-6 kAU 1.0079 (0.0162)
+            change +0.0001 (0.0050), Gamma 6-20 kAU 1.0051 (0.0194) change +0.0014 (0.0075), Gamma_bal 2-6 kAU 1.0087 (0.0159) change +0.0002 (0.0050), Gamma_bal 6-20 kAU 1.0059 (0.0195) change
+            +0.0017 (0.0075)
+      C4, all pairs, with every pair of the shared range: level 0.2-2 kAU 1.0906 (0.0133), level 2-6 kAU 1.1106 (0.0181), level 6-20 kAU 1.1033 (0.0295), Gamma 2-6 kAU 1.0091 (0.0102) change +0.0013
+            (0.0144), Gamma 6-20 kAU 1.0058 (0.0149) change +0.0021 (0.0178), Gamma_bal 2-6 kAU 1.0114 (0.0101) change +0.0029 (0.0142), Gamma_bal 6-20 kAU 1.0084 (0.0150) change +0.0042 (0.0176)
+      C4, all pairs, the returned pairs apart: level 1.1040 (0.0633) | 1.1249 (0.0917) | 1.1330 (0.1241)
+      low, all pairs: level 1.0413 (0.0188) | 1.0576 (0.0300) | 1.0491 (0.0397); per cent with u in (1.414, 2] 0.32 | 0.40 | 0.47
+      high, all pairs: level 1.1258 (0.0189) | 1.1441 (0.0244) | 1.1367 (0.0404); per cent with u in (1.414, 2] 1.08 | 1.24 | 1.37
+      far, all pairs: level 1.0858 (0.0265) | 1.0964 (0.0293) | 1.1102 (0.0454); per cent with u in (1.414, 2] 0.70 | 0.80 | 0.94
+    moved draws lost to the catalogue's cut, then to the trim at u = 2 (and refused by the purge), share by bin: low 0.075, 0.014 (0.324) | 0.197, 0.015 (0.249) | 0.325, 0.016 (0.179); high 0.075,
+          0.041 | 0.183, 0.046 | 0.308, 0.058; far 0.099, 0.010 | 0.191, 0.013 | 0.312, 0.022
+  f 0.1, x 1 mas/yr, P 1: share of high-side pairs with a refused kick by bin 0.0219 0.0105 0.0040
+    class A: kappa 0.2-2 kAU 1.1379 (0.1184), kappa 2-6 kAU 1.0674 (0.1444), kappa 6-20 kAU 1.0441 (0.2343), D -0.0677 (0.1735); Gamma_bal 2-6 | 6-20 kAU WB5 1.0020 (0.0140) | 0.9988 (0.0187), paper
+          1.0167 (0.0188) | 1.0298 (0.0243), both 1.0055 (0.0114) | 1.0067 (0.0151)
+      C4, class A, with the pairs removed for an excess of error: level 0.2-2 kAU 1.0207 (0.0204), level 2-6 kAU 1.0509 (0.0315), level 6-20 kAU 1.0780 (0.0473), Gamma 2-6 kAU 1.0147 (0.0181) change
+            -0.0019 (0.0062), Gamma 6-20 kAU 1.0276 (0.0240) change -0.0024 (0.0084), Gamma_bal 2-6 kAU 1.0149 (0.0181) change -0.0018 (0.0062), Gamma_bal 6-20 kAU 1.0276 (0.0237) change -0.0022
+            (0.0083)
+      C4, class A, with every pair of the shared range: level 0.2-2 kAU 1.0815 (0.0179), level 2-6 kAU 1.1029 (0.0236), level 6-20 kAU 1.1000 (0.0363), Gamma 2-6 kAU 1.0099 (0.0137) change -0.0067
+            (0.0154), Gamma 6-20 kAU 1.0085 (0.0181) change -0.0215 (0.0199), Gamma_bal 2-6 kAU 1.0123 (0.0137) change -0.0044 (0.0152), Gamma_bal 6-20 kAU 1.0114 (0.0182) change -0.0184 (0.0195)
+      C4, class A, the returned pairs apart: level 1.1273 (0.0897) | 1.1045 (0.1169) | 1.1178 (0.1579)
+      low, class A: level 1.0119 (0.0199) | 1.0458 (0.0329) | 1.0738 (0.0491); per cent with u in (1.414, 2] 0.03 | 0.19 | 0.58
+      high, class A: level 1.1517 (0.0276) | 1.1479 (0.0340) | 1.1214 (0.0509); per cent with u in (1.414, 2] 1.33 | 1.30 | 1.27
+      far, class A: level 1.0845 (0.0348) | 1.0950 (0.0358) | 1.1140 (0.0495); per cent with u in (1.414, 2] 0.71 | 0.84 | 1.01
+    all pairs: kappa 0.2-2 kAU 1.1175 (0.0916), kappa 2-6 kAU 1.0850 (0.1089), kappa 6-20 kAU 1.0376 (0.1960), D -0.0311 (0.1296); Gamma_bal 2-6 | 6-20 kAU WB5 1.0030 (0.0113) | 0.9995 (0.0148),
+          paper 1.0154 (0.0164) | 1.0267 (0.0215), both 1.0057 (0.0091) | 1.0057 (0.0123)
+      C4, all pairs, with the pairs removed for an excess of error: level 0.2-2 kAU 1.0213 (0.0165), level 2-6 kAU 1.0497 (0.0268), level 6-20 kAU 1.0726 (0.0391), Gamma 2-6 kAU 1.0138 (0.0156)
+            change -0.0017 (0.0056), Gamma 6-20 kAU 1.0248 (0.0201) change -0.0024 (0.0079), Gamma_bal 2-6 kAU 1.0140 (0.0156) change -0.0015 (0.0055), Gamma_bal 6-20 kAU 1.0246 (0.0200) change
+            -0.0021 (0.0080)
+      C4, all pairs, with every pair of the shared range: level 0.2-2 kAU 1.0909 (0.0138), level 2-6 kAU 1.1066 (0.0177), level 6-20 kAU 1.1030 (0.0277), Gamma 2-6 kAU 1.0072 (0.0104) change -0.0083
+            (0.0146), Gamma 6-20 kAU 1.0055 (0.0143) change -0.0216 (0.0185), Gamma_bal 2-6 kAU 1.0102 (0.0104) change -0.0052 (0.0144), Gamma_bal 6-20 kAU 1.0089 (0.0142) change -0.0177 (0.0183)
+      C4, all pairs, the returned pairs apart: level 1.1209 (0.0645) | 1.1208 (0.0911) | 1.1214 (0.1329)
+      low, all pairs: level 1.0109 (0.0170) | 1.0426 (0.0281) | 1.0668 (0.0412); per cent with u in (1.414, 2] 0.02 | 0.18 | 0.59
+      high, all pairs: level 1.1481 (0.0203) | 1.1474 (0.0253) | 1.1254 (0.0368); per cent with u in (1.414, 2] 1.31 | 1.31 | 1.28
+      far, all pairs: level 1.0851 (0.0293) | 1.0970 (0.0280) | 1.1113 (0.0422); per cent with u in (1.414, 2] 0.70 | 0.81 | 0.96
+    moved draws lost to the catalogue's cut, then to the trim at u = 2 (and refused by the purge), share by bin: low 0.075, 0.014 (0.339) | 0.197, 0.015 (0.180) | 0.325, 0.016 (0.070); high 0.075,
+          0.041 | 0.184, 0.047 | 0.307, 0.059; far 0.099, 0.010 | 0.186, 0.013 | 0.314, 0.022
+  f 0.1, x 1 mas/yr, P 0.5: share of high-side pairs with a refused kick by bin 0.0107 0.0052 0.0021
+    class A: kappa 0.2-2 kAU 1.0742 (0.1076), kappa 2-6 kAU 1.0245 (0.1334), kappa 6-20 kAU 1.0283 (0.2406), D -0.0509 (0.1689); Gamma_bal 2-6 | 6-20 kAU WB5 1.0045 (0.0131) | 1.0024 (0.0185), paper
+          1.0151 (0.0192) | 1.0195 (0.0243), both 1.0071 (0.0116) | 1.0068 (0.0153)
+      C4, class A, with the pairs removed for an excess of error: level 0.2-2 kAU 1.0491 (0.0221), level 2-6 kAU 1.0778 (0.0341), level 6-20 kAU 1.0881 (0.0489), Gamma 2-6 kAU 1.0136 (0.0185) change
+            -0.0009 (0.0064), Gamma 6-20 kAU 1.0183 (0.0248) change -0.0007 (0.0087), Gamma_bal 2-6 kAU 1.0143 (0.0186) change -0.0008 (0.0065), Gamma_bal 6-20 kAU 1.0189 (0.0247) change -0.0006
+            (0.0087)
+      C4, class A, with every pair of the shared range: level 0.2-2 kAU 1.0849 (0.0171), level 2-6 kAU 1.1069 (0.0229), level 6-20 kAU 1.0988 (0.0363), Gamma 2-6 kAU 1.0101 (0.0131) change -0.0043
+            (0.0134), Gamma 6-20 kAU 1.0063 (0.0186) change -0.0127 (0.0185), Gamma_bal 2-6 kAU 1.0119 (0.0132) change -0.0032 (0.0132), Gamma_bal 6-20 kAU 1.0083 (0.0186) change -0.0112 (0.0179)
+      C4, class A, the returned pairs apart: level 1.0949 (0.0846) | 1.0987 (0.1228) | 1.1111 (0.1709)
+      low, class A: level 1.0454 (0.0222) | 1.0758 (0.0361) | 1.0857 (0.0493); per cent with u in (1.414, 2] 0.32 | 0.49 | 0.71
+      high, class A: level 1.1248 (0.0247) | 1.1315 (0.0283) | 1.1094 (0.0487); per cent with u in (1.414, 2] 1.08 | 1.17 | 1.19
+      far, class A: level 1.0882 (0.0310) | 1.0943 (0.0361) | 1.1115 (0.0492); per cent with u in (1.414, 2] 0.72 | 0.81 | 0.97
+    all pairs: kappa 0.2-2 kAU 1.0630 (0.0934), kappa 2-6 kAU 1.0314 (0.1033), kappa 6-20 kAU 1.0267 (0.1990), D -0.0316 (0.1438); Gamma_bal 2-6 | 6-20 kAU WB5 1.0054 (0.0107) | 1.0041 (0.0143),
+          paper 1.0134 (0.0170) | 1.0159 (0.0212), both 1.0072 (0.0091) | 1.0069 (0.0120)
+      C4, all pairs, with the pairs removed for an excess of error: level 0.2-2 kAU 1.0506 (0.0182), level 2-6 kAU 1.0756 (0.0285), level 6-20 kAU 1.0825 (0.0407), Gamma 2-6 kAU 1.0119 (0.0160)
+            change -0.0009 (0.0057), Gamma 6-20 kAU 1.0150 (0.0208) change -0.0004 (0.0078), Gamma_bal 2-6 kAU 1.0127 (0.0158) change -0.0007 (0.0058), Gamma_bal 6-20 kAU 1.0157 (0.0207) change
+            -0.0002 (0.0079)
+      C4, all pairs, with every pair of the shared range: level 0.2-2 kAU 1.0898 (0.0131), level 2-6 kAU 1.1075 (0.0190), level 6-20 kAU 1.1016 (0.0281), Gamma 2-6 kAU 1.0081 (0.0106) change -0.0047
+            (0.0141), Gamma 6-20 kAU 1.0054 (0.0147) change -0.0101 (0.0177), Gamma_bal 2-6 kAU 1.0101 (0.0106) change -0.0033 (0.0137), Gamma_bal 6-20 kAU 1.0077 (0.0147) change -0.0082 (0.0172)
+      C4, all pairs, the returned pairs apart: level 1.0973 (0.0630) | 1.1053 (0.0950) | 1.1165 (0.1363)
+      low, all pairs: level 1.0457 (0.0190) | 1.0726 (0.0308) | 1.0784 (0.0416); per cent with u in (1.414, 2] 0.32 | 0.48 | 0.72
+      high, all pairs: level 1.1213 (0.0188) | 1.1296 (0.0235) | 1.1159 (0.0359); per cent with u in (1.414, 2] 1.08 | 1.15 | 1.18
+      far, all pairs: level 1.0879 (0.0265) | 1.0969 (0.0296) | 1.1113 (0.0423); per cent with u in (1.414, 2] 0.71 | 0.79 | 0.94
+    moved draws lost to the catalogue's cut, then to the trim at u = 2 (and refused by the purge), share by bin: low 0.075, 0.014 (0.169) | 0.197, 0.015 (0.090) | 0.325, 0.016 (0.036); high 0.076,
+          0.040 | 0.182, 0.047 | 0.308, 0.058; far 0.101, 0.010 | 0.189, 0.013 | 0.313, 0.022
+
+(p) INTO THE CLASS, beside the plan, no mark, 100 skies per setting: the same purge with every refused draw dealt to the pairs with a baseline below the cut, which C4 returns
+  f 0.05, x 0.3 mas/yr, P 1: share of the class with a refused kick by bin 0.2629 0.2127 0.1377
+    class A: kappa 0.2-2 kAU 1.2075 (0.1133), kappa 2-6 kAU 1.1844 (0.1740), kappa 6-20 kAU 1.2185 (0.2743), D -0.0258 (0.1697); returned pairs apart 1.3248 (0.1070) | 1.3847 (0.1711) | 1.3445
+          (0.2206); Gamma_bal 2-6 | 6-20 kAU, the paper's pairs 1.0071 (0.0191) | 1.0024 (0.0223), with the pairs returned 1.0108 (0.0177) | 1.0068 (0.0213), change +0.0037 (0.0088) | +0.0044
+          (0.0106)
+    all pairs: kappa 0.2-2 kAU 1.1850 (0.0854), kappa 2-6 kAU 1.1891 (0.1302), kappa 6-20 kAU 1.2312 (0.2022), D 0.0003 (0.1252); returned pairs apart 1.3193 (0.0847) | 1.3844 (0.1339) | 1.3365
+          (0.1667); Gamma_bal 2-6 | 6-20 kAU, the paper's pairs 1.0051 (0.0162) | 0.9997 (0.0204), with the pairs returned 1.0076 (0.0154) | 1.0034 (0.0195), change +0.0024 (0.0077) | +0.0037
+          (0.0093)
+  f 0.05, x 0.3 mas/yr, P 0.5: share of the class with a refused kick by bin 0.1282 0.1057 0.0666
+    class A: kappa 0.2-2 kAU 1.1147 (0.1308), kappa 2-6 kAU 1.0869 (0.1702), kappa 6-20 kAU 1.0865 (0.2364), D -0.0304 (0.1881); returned pairs apart 1.1721 (0.0919) | 1.2081 (0.1229) | 1.1851
+          (0.1866); Gamma_bal 2-6 | 6-20 kAU, the paper's pairs 1.0095 (0.0197) | 1.0057 (0.0231), with the pairs returned 1.0109 (0.0180) | 1.0074 (0.0235), change +0.0014 (0.0068) | +0.0018
+          (0.0094)
+    all pairs: kappa 0.2-2 kAU 1.0958 (0.0950), kappa 2-6 kAU 1.0990 (0.1251), kappa 6-20 kAU 1.0950 (0.2064), D 0.0002 (0.1375); returned pairs apart 1.1665 (0.0718) | 1.2162 (0.1126) | 1.1929
+          (0.1396); Gamma_bal 2-6 | 6-20 kAU, the paper's pairs 1.0072 (0.0160) | 1.0021 (0.0206), with the pairs returned 1.0088 (0.0155) | 1.0047 (0.0199), change +0.0017 (0.0061) | +0.0026
+          (0.0081)
+  f 0.05, x 1 mas/yr, P 1: share of the class with a refused kick by bin 0.1353 0.0762 0.0257
+    class A: kappa 0.2-2 kAU 1.1847 (0.1233), kappa 2-6 kAU 1.1057 (0.1564), kappa 6-20 kAU 1.0538 (0.2520), D -0.0735 (0.1685); returned pairs apart 1.2951 (0.0987) | 1.2551 (0.1561) | 1.1194
+          (0.1557); Gamma_bal 2-6 | 6-20 kAU, the paper's pairs 1.0124 (0.0194) | 1.0159 (0.0238), with the pairs returned 1.0111 (0.0181) | 1.0093 (0.0231), change -0.0013 (0.0078) | -0.0066
+          (0.0086)
+    all pairs: kappa 0.2-2 kAU 1.1689 (0.0958), kappa 2-6 kAU 1.1116 (0.1255), kappa 6-20 kAU 1.0605 (0.2077), D -0.0534 (0.1350); returned pairs apart 1.2901 (0.0763) | 1.2575 (0.1250) | 1.1191
+          (0.1266); Gamma_bal 2-6 | 6-20 kAU, the paper's pairs 1.0106 (0.0166) | 1.0129 (0.0224), with the pairs returned 1.0080 (0.0157) | 1.0049 (0.0210), change -0.0025 (0.0070) | -0.0080
+          (0.0078)
+  f 0.05, x 1 mas/yr, P 0.5: share of the class with a refused kick by bin 0.0668 0.0374 0.0128
+    class A: kappa 0.2-2 kAU 1.1070 (0.1081), kappa 2-6 kAU 1.0264 (0.1606), kappa 6-20 kAU 1.0351 (0.2340), D -0.0824 (0.1881); returned pairs apart 1.1663 (0.0869) | 1.1435 (0.1549) | 1.1000
+          (0.1872); Gamma_bal 2-6 | 6-20 kAU, the paper's pairs 1.0118 (0.0195) | 1.0114 (0.0235), with the pairs returned 1.0105 (0.0179) | 1.0087 (0.0227), change -0.0013 (0.0079) | -0.0027
+          (0.0099)
+    all pairs: kappa 0.2-2 kAU 1.0894 (0.0853), kappa 2-6 kAU 1.0508 (0.1168), kappa 6-20 kAU 1.0356 (0.1933), D -0.0390 (0.1410); returned pairs apart 1.1645 (0.0676) | 1.1580 (0.1284) | 1.1072
+          (0.1430); Gamma_bal 2-6 | 6-20 kAU, the paper's pairs 1.0096 (0.0162) | 1.0078 (0.0218), with the pairs returned 1.0083 (0.0149) | 1.0051 (0.0209), change -0.0013 (0.0069) | -0.0027
+          (0.0088)
+  f 0.1, x 0.3 mas/yr, P 1: share of the class with a refused kick by bin 0.5464 0.4365 0.2855
+    class A: kappa 0.2-2 kAU 1.3876 (0.1601), kappa 2-6 kAU 1.3551 (0.1977), kappa 6-20 kAU 1.3834 (0.3320), D -0.0278 (0.2031); returned pairs apart 1.6498 (0.1291) | 1.7294 (0.1961) | 1.6229
+          (0.2779); Gamma_bal 2-6 | 6-20 kAU, the paper's pairs 1.0074 (0.0188) | 1.0045 (0.0220), with the pairs returned 1.0133 (0.0178) | 1.0100 (0.0236), change +0.0059 (0.0096) | +0.0055
+          (0.0142)
+    all pairs: kappa 0.2-2 kAU 1.3791 (0.1248), kappa 2-6 kAU 1.3707 (0.1520), kappa 6-20 kAU 1.4041 (0.2745), D -0.0081 (0.1508); returned pairs apart 1.6604 (0.1109) | 1.7398 (0.1722) | 1.6761
+          (0.2261); Gamma_bal 2-6 | 6-20 kAU, the paper's pairs 1.0057 (0.0160) | 1.0019 (0.0201), with the pairs returned 1.0085 (0.0156) | 1.0078 (0.0210), change +0.0029 (0.0090) | +0.0058
+          (0.0136)
+  f 0.1, x 0.3 mas/yr, P 0.5: share of the class with a refused kick by bin 0.2626 0.2143 0.1389
+    class A: kappa 0.2-2 kAU 1.2213 (0.1243), kappa 2-6 kAU 1.1635 (0.1718), kappa 6-20 kAU 1.2082 (0.2909), D -0.0538 (0.1852); returned pairs apart 1.3773 (0.1099) | 1.4085 (0.1663) | 1.4049
+          (0.2077); Gamma_bal 2-6 | 6-20 kAU, the paper's pairs 1.0114 (0.0193) | 1.0093 (0.0233), with the pairs returned 1.0134 (0.0175) | 1.0132 (0.0233), change +0.0020 (0.0085) | +0.0040
+          (0.0104)
+    all pairs: kappa 0.2-2 kAU 1.1899 (0.0928), kappa 2-6 kAU 1.1692 (0.1353), kappa 6-20 kAU 1.2262 (0.2317), D -0.0210 (0.1356); returned pairs apart 1.3652 (0.0812) | 1.4145 (0.1302) | 1.4004
+          (0.1802); Gamma_bal 2-6 | 6-20 kAU, the paper's pairs 1.0092 (0.0166) | 1.0056 (0.0203), with the pairs returned 1.0103 (0.0158) | 1.0093 (0.0206), change +0.0012 (0.0070) | +0.0036
+          (0.0101)
+  f 0.1, x 1 mas/yr, P 1: share of the class with a refused kick by bin 0.2751 0.1530 0.0540
+    class A: kappa 0.2-2 kAU 1.3634 (0.1619), kappa 2-6 kAU 1.1989 (0.1754), kappa 6-20 kAU 1.0921 (0.2597), D -0.1319 (0.1800); returned pairs apart 1.5903 (0.1423) | 1.5049 (0.2055) | 1.2436
+          (0.2067); Gamma_bal 2-6 | 6-20 kAU, the paper's pairs 1.0183 (0.0191) | 1.0301 (0.0238), with the pairs returned 1.0158 (0.0190) | 1.0171 (0.0223), change -0.0025 (0.0106) | -0.0131
+          (0.0113)
+    all pairs: kappa 0.2-2 kAU 1.3361 (0.1266), kappa 2-6 kAU 1.2055 (0.1424), kappa 6-20 kAU 1.0879 (0.2330), D -0.1053 (0.1431); returned pairs apart 1.5949 (0.1012) | 1.5106 (0.1582) | 1.2594
+          (0.1713); Gamma_bal 2-6 | 6-20 kAU, the paper's pairs 1.0163 (0.0166) | 1.0270 (0.0225), with the pairs returned 1.0106 (0.0158) | 1.0109 (0.0215), change -0.0057 (0.0087) | -0.0161
+          (0.0099)
+  f 0.1, x 1 mas/yr, P 0.5: share of the class with a refused kick by bin 0.1346 0.0757 0.0275
+    class A: kappa 0.2-2 kAU 1.1746 (0.1296), kappa 2-6 kAU 1.1102 (0.1658), kappa 6-20 kAU 1.0571 (0.2542), D -0.0609 (0.1819); returned pairs apart 1.3207 (0.1010) | 1.3189 (0.1581) | 1.1928
+          (0.1967); Gamma_bal 2-6 | 6-20 kAU, the paper's pairs 1.0160 (0.0194) | 1.0203 (0.0243), with the pairs returned 1.0158 (0.0188) | 1.0153 (0.0239), change -0.0002 (0.0080) | -0.0050
+          (0.0100)
+    all pairs: kappa 0.2-2 kAU 1.1589 (0.1020), kappa 2-6 kAU 1.1009 (0.1277), kappa 6-20 kAU 1.0660 (0.2168), D -0.0543 (0.1489); returned pairs apart 1.3211 (0.0806) | 1.3009 (0.1252) | 1.1906
+          (0.1584); Gamma_bal 2-6 | 6-20 kAU, the paper's pairs 1.0140 (0.0170) | 1.0165 (0.0220), with the pairs returned 1.0117 (0.0167) | 1.0102 (0.0207), change -0.0022 (0.0069) | -0.0063
+          (0.0094)
+
+(e), (c) HOW OFTEN EACH SENTENCE IS MADE, common clean cut; share of skies; columns: (a) | (b)+ | (b)- | (c) high side close | (c) upper third of e | (c) paper 2-6 kAU | (g)
+  class A, R1 higher (NUMBER NOT FORMED ON THE SKY): 0.020 | 0.020 | 0.020 | 0.200 | 0.135 | 0.020 | 0.045
+  class A, R1 lower (NUMBER NOT FORMED ON THE SKY): 0.022 | 0.028 | 0.018 | 0.005 | 0.005 | 0.022 | 0.010
+  class A, R2 less (NUMBER NOT FORMED ON THE SKY): 0.028 | 0.030 | 0.028 | 0.003 | 0.013 | 0.003 | 0.018
+  class A, R2 more (NUMBER NOT FORMED ON THE SKY): 0.018 | 0.020 | 0.020 | 0.090 | 0.050 | 0.090 | 0.085
+  class A, R3 rises: 0.020 | 0.022 | 0.033 | 0.070 | 0.677 | 0.020 | 0.030
+  class A, R3 falls: 0.022 | 0.022 | 0.020 | 0.003 | 0.000 | 0.022 | 0.033
+  class A, R4 above: 0.030 | 0.018 | 0.040 | 0.030 | 0.030 | 0.762 | 0.125
+  class A, R4 below: 0.015 | 0.013 | 0.015 | 0.015 | 0.015 | 0.000 | 0.007
+  class A, R4 close above: 0.033 | 0.015 | 0.048 | 0.000 | 0.000 | 0.033 | 0.000
+  class A, R4 close below: 0.022 | 0.025 | 0.020 | 0.468 | 0.203 | 0.022 | 0.152
+  class A, any of those formed: 0.138 | 0.113 | 0.165 | 0.530 | 0.745 | 0.782 | 0.307
+  class A, mean of the number on the skies of (c): R1 on (c) high side close 1.1257 (0.1069); R2 on (c) high side close -0.1039 (0.1517); R3 on (c) upper third of e 0.0983 (0.0381); R4 on (c) paper
+        2-6 kAU 1.1117 (0.0384)
+  all pairs (no reading), R1 higher: 0.018 | 0.020 | 0.025 | 0.287 | 0.163 | 0.018 | 0.040
+  all pairs (no reading), R1 lower: 0.022 | 0.025 | 0.025 | 0.000 | 0.000 | 0.022 | 0.007
+  all pairs (no reading), R2 less (NUMBER NOT FORMED ON THE SKY): 0.018 | 0.022 | 0.018 | 0.003 | 0.003 | 0.003 | 0.010
+  all pairs (no reading), R2 more (NUMBER NOT FORMED ON THE SKY): 0.015 | 0.018 | 0.015 | 0.115 | 0.075 | 0.115 | 0.095
+  all pairs (no reading), R3 rises: 0.020 | 0.015 | 0.033 | 0.115 | 0.902 | 0.020 | 0.030
+  all pairs (no reading), R3 falls: 0.025 | 0.043 | 0.015 | 0.003 | 0.000 | 0.025 | 0.045
+  all pairs (no reading), R4 above: 0.022 | 0.015 | 0.020 | 0.022 | 0.022 | 0.915 | 0.180
+  all pairs (no reading), R4 below: 0.018 | 0.030 | 0.015 | 0.018 | 0.018 | 0.000 | 0.007
+  all pairs (no reading), R4 close above: 0.022 | 0.018 | 0.035 | 0.000 | 0.000 | 0.022 | 0.003
+  all pairs (no reading), R4 close below: 0.030 | 0.033 | 0.022 | 0.787 | 0.345 | 0.030 | 0.217
+  all pairs, any of those formed: 0.160 | 0.175 | 0.163 | 0.840 | 0.953 | 0.932 | 0.435
+  all pairs, mean of the number on the skies of (c): R1 on (c) high side close 1.1116 (0.0824); R2 on (c) high side close -0.0941 (0.1161); R3 on (c) upper third of e 0.0971 (0.0284); R4 on (c)
+        paper 2-6 kAU 1.1061 (0.0309)
+GATES SUMMARY sentence "R1 higher": made on 0.020 of (a), 0.020 of (b)+, 0.020 of (b)-; power 0.200 on (c) high side close => NOT READ ON THE SKY: number not formed
+REC ["call","R1 higher",0.02]
+GATES SUMMARY sentence "R1 lower": made on 0.022 of (a), 0.028 of (b)+, 0.018 of (b)- => NOT READ ON THE SKY: number not formed
+REC ["call","R1 lower",0.0275]
+GATES SUMMARY sentence "R2 more": made on 0.018 of (a), 0.020 of (b)+, 0.020 of (b)-; power 0.090 on (c) high side close => NOT READ ON THE SKY: number not formed
+REC ["call","R2 more",0.02]
+GATES SUMMARY sentence "R2 less": made on 0.028 of (a), 0.030 of (b)+, 0.028 of (b)- => NOT READ ON THE SKY: number not formed
+REC ["call","R2 less",0.03]
+GATES SUMMARY sentence "R3 rises": made on 0.020 of (a), 0.022 of (b)+, 0.033 of (b)-; power 0.677 on (c) upper third of e => READ ON THE SKY
+REC ["call","R3 rises",0.0325]
+GATES SUMMARY sentence "R3 falls": made on 0.022 of (a), 0.022 of (b)+, 0.020 of (b)- => READ ON THE SKY
+REC ["call","R3 falls",0.0225]
+GATES SUMMARY sentence "R4 above": made on 0.030 of (a), 0.018 of (b)+, 0.040 of (b)-; power 0.762 on (c) paper 2-6 kAU => READ ON THE SKY
+REC ["call","R4 above",0.04]
+GATES SUMMARY sentence "R4 below": made on 0.015 of (a), 0.013 of (b)+, 0.015 of (b)- => READ ON THE SKY
+REC ["call","R4 below",0.015]
+GATES SUMMARY sentence "R4 close above": made on 0.033 of (a), 0.015 of (b)+, 0.048 of (b)- => READ ON THE SKY
+REC ["call","R4 close above",0.0475]
+GATES SUMMARY sentence "R4 close below": made on 0.022 of (a), 0.025 of (b)+, 0.020 of (b)- => READ ON THE SKY
+REC ["call","R4 close below",0.025]
+GATES SUMMARY sentence "R5 lowers": made on 0.000 of (a), 0.000 of (b)+, 0.000 of (b)-; power 0.460 on (c) returned close pairs => READ ON THE SKY
+REC ["call","R5 lowers",0.0]
+GATES SUMMARY sentence "R5 raises": made on 0.000 of (a), 0.000 of (b)+, 0.000 of (b)- => READ ON THE SKY
+REC ["call","R5 raises",0.0]
+GATES SUMMARY sentence "R5 excess": made on 0.022 of (a), 0.025 of (b)+, 0.030 of (b)- => READ ON THE SKY
+REC ["call","R5 excess",0.03]
+GATES SUMMARY sentence "R5 deficit": made on 0.025 of (a), 0.025 of (b)+, 0.025 of (b)- => READ ON THE SKY
+REC ["call","R5 deficit",0.025]
+gates done in 968 s
+finished 2026-12-23T21:36:56Z; total run time 967.6 s
