@@ -1989,3 +1989,145 @@ are read with DR4 radial velocities. Descriptive; no test; no probability moves.
        close pairs' speeds over the reference (2 to 8 per cent by angle; the cell below 15
        degrees, 7 per cent, no longer stands apart); why the paper's bin holds twice the
        share. The widest bin was not read against this reference.
+
+## Dated addition, 2026-12-23, 12:06 UTC: step S, where the two-part form fails; plan before its look
+
+Written and published before the look it describes. Descriptive; no archive query; no test; no
+probability moves. Pairs, samples, bins, cells and the chi-square are those of step F.
+
+Why. The two-part form of step F (a power law of index a with a share w of orbits at
+eccentricity 0.95 to 0.995) describes the speeds by angle; it does not describe the counts of
+angles in the two closer bins. Taken apart, the WB5 pairs pass and the paper's pairs fail on
+the counts (12.7 against a 95th percentile of 9.0 at 0.2 to 2 kAU; 12.1 against 9.4 at 2 to 6
+kAU), and the paper's bin at 2 to 6 kAU asks for twice the share (0.16 against 0.08). No
+reading had been fixed for the samples apart, and the rule of step F refuses a true form in
+about one bin of nine. The record does not yet say in which cells the counts fail, nor in
+which pairs. Two things already in the record narrow the question. The pairs of unequal masses
+alone give, for the paper's pairs, a share of 0.14 and a counts' term of 11.3 at 2 to 6 kAU,
+and 0.02 and 14.6 in the close bin (data/dr4_wx_form_sky.txt), close to the values with all
+pairs (0.16 and 12.1; 0.06 and 12.7): the pairs of nearly equal masses are not the reason. And
+the share is not new to this program: the model of the paper's own fits carries it, and its
+weight was bracketed at 0.15 on EDR3 motions, the bin at 2 to 6 kAU leaning to 0.20 (LOG.md,
+stage 4QM). The reference of this open read had been one power law until step F.
+
+S1. The counts by cell. For each sample and for both together, in every bin: the count in each
+    of the six cells of the folded angle, the count expected under the two-part fit of step F,
+    and the residual in units of its expected scatter. A description: it says where the counts
+    fail.
+
+S2. The lower edge of the share's window as a third parameter. The form becomes
+    f(e) = (1 - w) x (power law of index a) + w x (uniform between e1 and 0.995), with e1 at
+    0.60, 0.70, 0.80, 0.90, 0.95 or 0.98 and the grids of a and w of step F. At e1 = 0.95 it is
+    the form of step F; at w = 0 every edge is the same form. Fitted per bin, for each sample
+    and for both together, on the chi-square of step F (counts and centred medians). Printed
+    at each e1: the least chi-square, its two terms and the fitted a and w; the best
+    (a, w, e1); the share of resamples in which each e1 is the best.
+
+S3. In which pairs the counts fail. In each of the two closer bins and for each sample the
+    pairs are divided in two parts, in turn, by eleven properties, the first ten of which do
+    not use the measured relative motion: at the median of (1) the angular separation, (2) the
+    distance, (3) the ratio of the pair's noise to its circular speed, (4) the scale of the depth term
+    (separation over distance, times the pair's speed across the sky) over the circular speed,
+    (5) the total mass, (6) the projected separation, (7) the G magnitude of the fainter star;
+    and by (8) mass ratio of 0.9 and above or below, (9) DR4 radial velocities for both stars
+    or not, (10) the lower or the upper of the two quartiles of ruwe that make the clean
+    sample; and (11) at the median of the difference between the two releases' relative proper
+    motions in formal errors, which holds errors and almost no orbital motion (step N-a) and
+    marks stars whose astrometry is disturbed. In each part the two-part form of step F is
+    refitted. Printed for each part: a, w, the two terms of the chi-square, the counts by cell
+    with their residuals as in S1; and the difference of w between the two parts in units of
+    its scatter over simulated skies divided in the same way.
+
+S4. The two samples at equal composition. In each of the two closer bins the WB5 pairs are
+    weighted so that their distribution over nine cells equals that of the paper's pairs, and
+    the two-part form is refitted with the weights; twice, with cells of (i) thirds of total
+    mass by thirds of distance and (ii) thirds of projected separation by thirds of distance,
+    the edges taken from the paper's pairs of that bin. Printed: the occupation of the cells,
+    the largest weight, the effective number of pairs, a, w, the chi-square, and the
+    difference of w between the paper's pairs and the weighted WB5 pairs in units of its
+    scatter on simulated skies in which both samples are drawn anew and edges and weights are
+    rebuilt.
+
+S5. The number of step R (all angles) against the reference of the best form of S2 in every
+    bin, at 2 to 6 and 6 to 20 kAU, for each sample and for both as one, with 5th to 95th
+    ranges over resamples in which a, w and e1 are refitted. Beside it the number of step F.
+
+S6. The level, a description. Against the fitted reference the sky's median speed is 2 to 8
+    per cent high by angle in the close bin (twenty-fourth addition). Printed: the sky's
+    excess over the reference of step F per bin and sample, all angles together; and, from
+    simulated skies, by how much unseen companions at 1, 2 and 4 times the matched share (the
+    skies of step K) raise the median speed of each bin over a reference without them. No
+    reading.
+
+S7. The same in the EDR3 motions, a description without gates of its own. The fit of step F
+    and the table of S1 are repeated with the EDR3 relative motions of the same pairs against
+    the EDR3 reference of step X, for each sample in the two closer bins. If the counts fail
+    in the same cells in both releases, the failure belongs to the pairs and not to one
+    release's proper motions.
+
+Gates on simulated skies, before the sky.
+(a) Identity. With e1 held at 0.95 the program returns the fits and numbers of step F's
+    program on the same simulated sky bit for bit. On the sky, the fits and numbers of the
+    twenty-fourth addition are reproduced to the last printed digit before any new number is
+    printed.
+(b) Skies of the two-part kind (gate (a) of step F: a = 1.0; w = 0.10, 0.10, 0.04, 0.00 from
+    the close bin outward; edge 0.95), fitted with three parameters. Printed: how often each
+    e1 is chosen; the share of fits at an end of a grid; on 100 of the skies, the share whose
+    5th to 95th range of the number holds 1. The number of S5 lies within 0.01 of 1 in the
+    mean in each wide bin, and within 0.01 of 1.05 with the wide pairs' speeds times 1.05; a
+    bin that fails is not read in S5.
+(c) Skies with a wider window, two truths: a = 1.0 with e1 = 0.80 and w = 0.16, 0.16, 0.06,
+    0.00, and with e1 = 0.60 and w = 0.30, 0.30, 0.10, 0.00. Printed, per bin, for each sample
+    and for both together: how often each e1 is returned, and the power, which is the share of
+    skies in which the fall of the least chi-square from e1 = 0.95 to the best e1 exceeds its
+    95th percentile on the skies of (b). The number of S5 lies within 0.01 of 1 in the mean,
+    else the bin is not read. Without a pass mark: the number that the two-part fit of step F
+    gives on these skies, which is what the numbers of the twenty-fourth addition would be
+    worth if the window were wider.
+(d) The count of false leads. On the skies of (b), where no property of a pair carries
+    information, the readings of S3 and S4 below are applied. Printed: the share of skies in
+    which each fires, for one property and for at least one of the eleven, and the scatter of
+    every difference of w.
+(e) Skies of one power law (1.6, 1.6, 1.3, 0.8): the number of S5 lies within 0.01 of 1 in the
+    mean, else the bin is not read.
+(f) Skies whose second part is not a window: a power law of index 1.0 with a share of 0.20,
+    0.20, 0.08, 0.00 of orbits drawn from a power law of index 12. The number of S5 lies
+    within 0.01 of 1 in the mean, else the bin is not read.
+
+Readings fixed now.
+- S2, the edge, in each of the two closer bins, for both samples together and for the paper's
+  pairs: the fall of the least chi-square from e1 = 0.95 to the best e1 is set against the 95th
+  percentile of that fall on the skies of gate (b). The reading is made only where gate (c)
+  shows a power of at least 0.80 for the truth at 0.80; elsewhere: "the edge of the window
+  cannot be determined at this number of pairs". Where it is made, above the percentile: "a
+  window that begins below [or above] 0.95 is preferred", the value itself being given only by
+  the printed profile; otherwise "no other edge is preferred to 0.95".
+- S2, the form, by the rule of the twenty-second addition, now for each sample as well: at the
+  best three-parameter fit the total chi-square and each of its two terms are set against their
+  95th percentiles on the skies of gate (b) fitted in the same way. All three below: "no
+  discrepancy is detected"; otherwise "the form with a free edge does not describe this bin",
+  with the term that fails. Passing is not proof of the form.
+- S3: a property is called a lead in a bin if the difference of w between its two parts exceeds
+  three times the simulated scatter in one sample, or twice the scatter with the same sign in
+  both samples. The rate at which this fires by chance is that of gate (d); for independent
+  Gaussian differences it would be 0.6 per cent per property and bin, 13 per cent over all.
+- S4, for each of the two weightings: beyond twice the scatter, "the two samples differ in the
+  share at equal composition"; otherwise "no difference is seen at equal composition", with
+  the scatter, which says how large a difference could have been seen.
+- S5: the number is quoted with its range and with its distance from its mean on the skies of
+  gate (b) in units of their scatter; within twice the scatter it is said not to differ from 1.
+- No verdict on a law of gravity is drawn.
+
+Weakness, stated now. Each added parameter and each division makes it easier to find a form
+that fits: a form that passes is not thereby shown to be the true one, and a lead of S3 is a
+place to look, not a cause; a difference of the share between two parts need not be where the
+counts fail, which is why the counts by cell are printed for each part. The paper's pairs fail
+on the counts by a moderate margin in each of two bins; a part of that may be chance, and
+nothing here can exclude it. The halves of the paper's bin at 2 to 6 kAU hold about 840 pairs
+each; the scatter printed with gate (d) says what S3 can see there. Properties (3) and (10)
+are tied to how the samples were selected, (4) uses the mean of the same proper motions
+whose difference is the relative motion, and (11) uses the measured motions themselves,
+through the difference between the releases. The weighting of S4 leaves the history of the
+precision cuts, the brightness and the unseen companions unmatched. An error common to the
+simulated skies and the reference passes every gate. The upper end of the window (0.995) is
+not varied.
