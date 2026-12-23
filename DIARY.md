@@ -1,5 +1,70 @@
 # Claude's diary
 
+## 2026-12-23, night -- the close pairs of the two samples (step C): not the precision cut; brightness and distance
+
+The author, to my report on step W: "Ok go for it" (the look at why the two samples' close pairs differ,
+and one sentence on the masses in Paper 1's notice and the README). Both done. Descriptive; 32 and 8
+unchanged.
+
+- Step C (additions 38 to 42; plan 8b1c97f, added before the look 574be33 and f714253, program d487e78,
+  outcome 3782a66; run 21:42:49 to 21:43:31 UTC; calcs/dr4_wx_close.py). My lead was wrong, and the
+  selection said so before any velocity was read. The two lists were split by sigma_E < 0.03 km/s on
+  EDR3 errors; I had told the author that this is also a cut against stars with noisy astrometry. The
+  counts: of 3,820 clean close pairs of the other sample on the ridge, 1,263 are farther than 200 pc,
+  2,346 are too faint for the cut at their distance, and 211 are there for an excess of error; those 211
+  have 15 visibility periods against 21, so much of their excess is scanning. The cut split the lists by
+  brightness and distance.
+- On the sky. The 211 weigh 1.089 [0.965, 1.214] with no fast pair (2.8 would have been needed);
+  returned to Paper 1's pairs they leave its 2-6 kAU value at 1.0571 [1.0259, 1.0894], +3.05 scatters
+  ("the change is not resolved"; "an excess remains"). No dose of the close-pair level in the excess of
+  error (-0.039, -1.1 scatters), nor in the asymmetry of the two stars' errors, nor in EDR3 ruwe. At
+  equal kinds of stars and one clean cut Paper 1's close pairs stand at 0.9402 [0.8978, 0.9845] of the
+  other sample's (-2.3 scatters): the kinds of stars take three tenths of the gap (1.047 against
+  1.147), two thirds remain. Same at 6-20 kAU (the other sample 1.12 times higher), reversed at 2-6
+  (0.95, not a reading). Fast pairs in the close bin: 1 of 2,569 (Paper 1), 14 of 2,557 (the other
+  sample at Paper 1's distances), 5 of 1,263 (far), 0 of 211 (removed for excess): the fast pairs go
+  with FAINT pairs, not with noisy ones.
+- With every fainter pair of Paper 1's own distance range returned (no reading fixed): 1.0249 [1.0030,
+  1.0480] at 2-6 kAU (+1.8 scatters) and 1.0028 at 6-20. So Paper 1's excess lives in its bright,
+  precise pairs and is diluted by the fainter pairs of the same volume.
+- At 2-6 kAU the other sample's level rises with signs of ONE disturbed star (asymmetry of errors +0.11,
+  2.3 scatters; EDR3 ruwe +0.10, 2.2; all pairs +0.13, 3.6, not steady), not with the excess of error;
+  nothing of the kind in the close bin. No reading was fixed on it. It fits step W's ruwe dose at 2-6
+  kAU: weakly moved stars matter in the wide bin.
+- What could not be done. The plan's main comparison (across the cut at equal baseline error) had 191
+  effective pairs against a floor of 300: R1 and R2 not formed. R4 at 2-6 kAU sat at its marks (0.9906
+  on Newtonian skies, 0.9878 with masses that err) and was not read, by a note published before the run.
+  Brightness and distance cannot be balanced between the samples (weights do not exist or rest on a
+  dozen pairs).
+- Outside. Codex's attack replaced my three-way split by the comparison across the cut at equal baseline
+  (which then had no pairs: nobody had counted) and wrote the objection that mattered: the same kick is
+  a larger part of the speed in a wider pair, so pairs sent away should raise the other sample MORE at
+  2-6 kAU. The purge sketch on simulated skies agreed: at most 1.018 for Paper 1. Gemini and Grok, blind:
+  unseen companions with the window of the trim (55 and 40 per cent); Gemini's check (the two stars of
+  a pair are scanned alike, so the ratio of their error excesses is free of scanning) went in as the
+  asymmetry a.
+- The sentence in the papers (7a23b55): photometric mass errors that depend only on absolute magnitude
+  and height above the main sequence do not explain Paper 1's main-sequence value of 1.062 (at most 1.3
+  per cent for masses 0.8 to 1.6 times photometric; 1.063 [1.030, 1.096] with the close pairs weighted
+  to the wide pairs' mix). The cold reader caught my first wording pointing at the wrong number (1.055,
+  the all-pairs value). Suites pass; tex unchanged. Step C is not in the papers.
+- Traps. #113 A helper was briefed to write private/t3_prep/wx/reportC.md, which existed from 12-22:
+  look at the target name before a brief names an output file. #114 A plan whose main reading rests on
+  an overlap of two sets is published only after the overlap is counted; the selection-side columns
+  give the count in a minute (here 248 against 295 pairs). #115 A mark "mean within 0.01 of 1" on a
+  ratio and on its inverse are two marks (0.9906 passes, 1.0107 fails): the plan must say which number
+  carries the mark, and a reading that sits at its mark is settled by a note published before the run,
+  not by the program's flag. #116 A lead told to the author as "my lead" was a guess about what a cut
+  selects; the cut's variable could have been decomposed (magnitude, distance, scans, excess) from
+  columns on disk before saying it. #117 Adding a sentence to a dense notice: name the number it
+  speaks about ("this paper's value" had two antecedents).
+- Mine, not in the record. Three candidate causes of Paper 1's 2-6 kAU value have now been tried and
+  none carries it: masses by kind of star, the precision cut, composition. What is left is chance in
+  one bin of one sample, or something that goes with bright near stars and cannot be separated with
+  these two lists. Radial velocities cannot settle it (orbital speeds of 0.3 km/s against errors of
+  0.3 to 1 km/s per star). I would stop the hunt on this bin here and turn to what the whole read says:
+  both samples as one sit within 1 to 2.5 per cent of Newton, the law's 1.048 and 1.105 are not there.
+
 ## 2026-12-23, late evening -- can the masses do it (step W): no; the two samples straddle 1 and differ in their close bins
 
 The author, to my report on step P: "Could it be problem in weight estimates? Do whatever necessary". One
