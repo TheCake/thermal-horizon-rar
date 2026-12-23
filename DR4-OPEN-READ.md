@@ -4017,3 +4017,57 @@ that contrast must lie within 0.01 of 0, as for the others.
 No reading is fixed on a: R3 stays on e. If the level of the close pairs follows e and not a,
 the scanning or the sky is the likelier carrier; if it follows a as well, something that
 belongs to one star of the pair is.
+
+## Dated addition, 2026-12-23, 21:12 UTC: step C, what the counts allow; a reading added before the look
+
+Written and published before the look of step C; no velocity of the sky has been read. The
+first record of the program, made from the photometry and the errors alone, gives counts that
+bear on the plan. The program is not finished; its full record of counts (C0) follows with
+its gates.
+
+The cut separated the two lists by brightness and distance far more than by an excess of
+error. Of the 3,820 clean close pairs of the test's sample with both stars on the ridge
+(common clean cut), 1,263 are far, 2,346 have a baseline above the cut and 211 a baseline
+below it: about one in eighteen is in that sample because of an excess of error. Across the
+cut at equal baseline error the overlap holds 248 pairs of the high side (effective number
+191) against 295 of the low side in the close bin, and 146 against 198 at 2 to 6 kAU. That is
+below the floor of 300 which the plan set, so by its rule kappa is not formed on the ridge
+and R1 and R2 will not be read; with all pairs the close bin passes (345) and the wider bins
+do not (174 and 60). The wider balance between the samples fails as well: weights that
+make the test's pairs like the paper's in distance and apparent brightness together either do
+not exist or rest on about a dozen pairs. These
+are findings about the selection, and they stand whatever the velocities say: the close pairs
+of the two samples differ, first, in how bright and how near they are.
+
+The thought of the plan can still be tried, and more directly. The pairs of the test's sample
+with a baseline below the cut are the pairs of the paper's own range of distance and
+brightness that the cut removed for an excess of error: 211, 111 and 62 on the ridge at 0.2
+to 2, 2 to 6 and 6 to 20 kAU (370 and 167 with all pairs in the first two). Added before the
+look:
+
+C4. The cut undone. The paper's clean pairs with those pairs returned (common clean cut), as
+    one set: its level by bin, Gamma and Gamma_bal of step W at 2 to 6 and 6 to 20 kAU, and
+    the change from the paper's pairs alone, with its range (resamples of both sets
+    together). The returned pairs apart: their level by bin with its range and their share of
+    pairs with u in (1.414, 2]. Beside: the same with every pair of the shared range returned
+    (those with a baseline above the cut as well), and with the pairs above u = 1.414 set
+    aside. Class A and all pairs.
+    Simulated skies: on (a) the mean of the change within 0.005 of 0, and the share of skies
+    in which each sentence of R5 is made; a case of power with the orbital speeds of the
+    returned close pairs times sqrt(1.5); on (p), C4 for each setting.
+R5. On class A at 2 to 6 kAU, the change of Gamma_bal when the pairs removed for an excess of
+    error are returned. Its whole range below -0.01: "returning the pairs that the cut removed
+    for an excess of error lowers the paper's value at 2 to 6 kAU"; above +0.01: "raises it";
+    within 0.01 of zero: "does not move it"; otherwise "the change is not resolved". And
+    Gamma_bal of the set with the pairs returned against its mean and scatter on (a), by the
+    rule of step W: "an excess remains", "it does not differ from the Newtonian value", or "a
+    deficit".
+- If the cut made the paper's excess by taking strongly moved pairs out of its close bin,
+  returning them must lower the value toward 1, and their own level in the close bin must
+  stand far above the paper's: near 2.8 to bring the close bin to the level of the bin at 2
+  to 6 kAU, since they are one twelfth as many as the paper's pairs there.
+
+A floor changed, for descriptions only: rho of a class is formed with an effective number of
+at least 150 (the plan said 200) if no pair holds more than 0.05 of the weight, so that the
+class with a baseline below the cut (198 of 211 in the close bin) is printed. The floor of
+kappa stays at 300.
