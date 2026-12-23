@@ -1,0 +1,668 @@
+dr4_wx_height.py mode gates; started 2026-12-23T15:25:16Z (UTC, from the clock)
+program calcs/dr4_wx_height.py SHA-256 ad209dbdeff42967d471a2232f9306e3bd3ffd22e3bb996866287231ff9c420d
+imported calcs/dr4_wx_jeans.py SHA-256 11884e00f32fe9df4b2e832d1d4ee3a7723a595912792c18f02238a5d3b751e0
+imported calcs/dr4_wx_form.py SHA-256 efb529fe38a527d81733b3c7016fd1fb12797dde0a66b8ba921ec9c9151b07fa
+imported calcs/dr4_wx_uneq.py SHA-256 3999b6b119758422a197ef03a00853e6197a517a6bed0840e977f5ee7dd33b39
+imported calcs/dr4_wx_rad.py SHA-256 7e5fed1ed96a7f953f797200a8d1045eb33abeb6111eaffa7f34a2cd7341b9e2
+imported calcs/dr4_wx_idx.py SHA-256 0daf60dac902300c4fdeb67ac69daeb3cf32c93f737baf0eed24258c65f31b2c
+imported calcs/dr4_wx_read.py SHA-256 aa5a2525c6da6aa8ee4e44074e2e53edc169c2a0d65d8e7e73b69ede2380ace2 (asserted)
+imported calcs/dr4_wx_common.py SHA-256 9d2aae6c52f46f9a0823794efbfcd80cfcf01730c7e354f708412fa0b75d758a (asserted)
+imported calcs/dr4_wx_e3.py SHA-256 c053408a8f365602465915e6852b7c0d4cb83442d69d2b6cdb8a9591912b1a54
+imported calcs/dr4_wx_match.py SHA-256 951dd7e20fc1953cce10552752e00b2c3d23148779b151112a0dace29eb5536c
+imported calcs/dr4_wx_p1pairs.py SHA-256 1fc72798883325c6d9c749300804e5aafa9834f63d01e999712e79c376f551d9
+imported calcs/dr4_wx_noise.py SHA-256 8ac6112d5c7352875097142050ab2a19447ca695861e97c085b6f7a392acb83a
+factor file data/dr4_wx_factors_kke.txt sha256 1a082660e2242b6ef033c0e8308a4d21ba3bccfde0a8778ef678eeb127a2f87f: k [1.054, 1.208, 1.112, 1.078, 1.062], kE [1.499, 1.449, 1.416, 1.449, 1.424] (by
+      angular slice)
+sample wb5: calcs/dr4_wx_common.load_pairs() (properties only; measured velocities removed); main sample 15555 pairs; bins 7741/4904/2384/526; pairs without a surviving reference draw 0
+sample p1: calcs/dr4_wx_p1pairs.load_pairs_p1() (properties only; measured velocities removed); main sample 6154 pairs; bins 3550/1672/779/153; pairs without a surviving reference draw 0
+pairs in both samples: 0
+paper's pairs: 14070; without a radial velocity: catalogue 3780, DR4 rule 89; with one in the catalogue but not under the DR4 rule 0; samples main 6154 (without: 1388, 41)
+BP-RP: EDR3, data/edr3_binaries.fits.gz through data/dr4_wx_height_cols.npz; source ids and G of 21709 clean pairs equal those of the loaders
+  companion share wb5: [0.04, 0.07, 0.08, 0.06] (data/dr4_wx_sky.txt L66-69; step R, separation bins)
+  companion share p1: [0.01, 0.1, 0.03, 0.0] (data/dr4_wx_e3_sky_p1.txt L55-58; EDR3 mode, kE measured; the DR4-mode share is not in that record)
+setup 45.0 s; 800 skies per case; 2000 dealings, the same for every sky; form of the reference fitted on every sky; bins 0.2-2 kAU | 2-6 kAU | 6-20 kAU | 20-50 kAU
+
+P1. THE CLASSES, from photometry alone (no velocity)
+  ridge: 36 of 40 bins of BP-RP between 0.390 and 3.577, M_G 2.90 to 12.90; steps back in M_G 0
+  4 bins at the blue end left out: white dwarfs, M_G 12.04 to 12.84; by the ridge as the plan words it, from BP-RP 0.036, 227 stars and 202 pairs are in another class; from A, B, L to the rest go
+        117, 23, 40 pairs
+  stars, WB5: 31110; high 11.6%, on the ridge 73.6%, low 9.8%, outside 5.0% (1554: no colour 4, colour out of range 527, more than 1.2 mag below 351, more than 1.2 mag above 672); stars in pairs the
+        catalogue does not call MSMS: 513 of the outside ones, 421 of the others
+  stars, paper: 12308; high 6.5%, on the ridge 82.9%, low 7.5%, outside 3.1% (386: no colour 0, colour out of range 145, more than 1.2 mag below 56, more than 1.2 mag above 185); stars in pairs the
+        catalogue does not call MSMS: 132 of the outside ones, 106 of the others
+  stars, both: 43418; high 10.2%, on the ridge 76.2%, low 9.1%, outside 4.5% (1940: no colour 4, colour out of range 672, more than 1.2 mag below 407, more than 1.2 mag above 857); stars in pairs
+        the catalogue does not call MSMS: 645 of the outside ones, 527 of the others
+  pairs per class, count (share of the pairs of the bin): A, B, L, rest
+    all colours, WB5: 0.2-2 kAU 4272 (55.2%), 1189 (15.4%), 1429 (18.5%), 851 (11.0%) | 2-6 kAU 2979 (60.7%), 975 (19.9%), 529 (10.8%), 421 (8.6%) | 6-20 kAU 1462 (61.3%), 460 (19.3%), 267 (11.2%),
+          195 (8.2%) | 20-50 kAU 337 (64.1%), 100 (19.0%), 53 (10.1%), 36 (6.8%)
+    all colours, paper: 0.2-2 kAU 2569 (72.4%), 332 (9.4%), 431 (12.1%), 218 (6.1%) | 2-6 kAU 1196 (71.5%), 218 (13.0%), 167 (10.0%), 91 (5.4%) | 6-20 kAU 583 (74.8%), 84 (10.8%), 69 (8.9%), 43
+          (5.5%) | 20-50 kAU 108 (70.6%), 24 (15.7%), 13 (8.5%), 8 (5.2%)
+    all colours, both: 0.2-2 kAU 6841 (60.6%), 1521 (13.5%), 1860 (16.5%), 1069 (9.5%) | 2-6 kAU 4175 (63.5%), 1193 (18.1%), 696 (10.6%), 512 (7.8%) | 6-20 kAU 2045 (64.7%), 544 (17.2%), 336
+          (10.6%), 238 (7.5%) | 20-50 kAU 445 (65.5%), 124 (18.3%), 66 (9.7%), 44 (6.5%)
+    redder pairs, WB5: 0.2-2 kAU 3856 (58.0%), 1038 (15.6%), 1256 (18.9%), 498 (7.5%) | 2-6 kAU 2483 (62.7%), 773 (19.5%), 465 (11.7%), 237 (6.0%) | 6-20 kAU 1206 (62.5%), 361 (18.7%), 233 (12.1%),
+          129 (6.7%) | 20-50 kAU 260 (66.5%), 63 (16.1%), 45 (11.5%), 23 (5.9%)
+    redder pairs, paper: 0.2-2 kAU 2043 (74.3%), 219 (8.0%), 375 (13.6%), 111 (4.0%) | 2-6 kAU 900 (74.5%), 130 (10.8%), 131 (10.8%), 47 (3.9%) | 6-20 kAU 425 (78.0%), 45 (8.3%), 46 (8.4%), 29
+          (5.3%) | 20-50 kAU 78 (75.7%), 14 (13.6%), 7 (6.8%), 4 (3.9%)
+    redder pairs, both: 0.2-2 kAU 5899 (62.8%), 1257 (13.4%), 1631 (17.4%), 609 (6.5%) | 2-6 kAU 3383 (65.5%), 903 (17.5%), 596 (11.5%), 284 (5.5%) | 6-20 kAU 1631 (65.9%), 406 (16.4%), 279 (11.3%),
+          158 (6.4%) | 20-50 kAU 338 (68.4%), 77 (15.6%), 52 (10.5%), 27 (5.5%)
+  pairs of class A in the nine cells of mass and distance (rows of mass, light to heavy; near to far), both samples; and the share of B in the cell
+    0.2-2 kAU: A 865 743 225 523 782 1111 650 736 1206; share of B 0.092 0.182 0.254 0.057 0.098 0.154 0.087 0.145 0.183
+      2-6 kAU: A 264 317 142 262 482 805 241 461 1201; share of B 0.090 0.167 0.230 0.071 0.152 0.196 0.159 0.207 0.231
+     6-20 kAU: A 98 151 67 108 248 416 125 245 587; share of B 0.080 0.160 0.233 0.087 0.142 0.173 0.132 0.173 0.224
+    20-50 kAU: A 20 23 17 14 45 97 20 51 158; share of B 0.105 0.196 0.133 0.087 0.182 0.152 0.167 0.190 0.226
+  width of delta (1.4826 median absolute deviation) and share of high and of low stars, by eighths of colour, both samples
+    BP-RP 0.39 to 0.85: 0.304 mag; high 17.7%, low 3.4%
+    BP-RP 0.85 to 1.13: 0.199 mag; high 9.3%, low 2.4%
+    BP-RP 1.13 to 1.53: 0.137 mag; high 4.0%, low 0.8%
+    BP-RP 1.53 to 1.92: 0.171 mag; high 3.1%, low 3.5%
+    BP-RP 1.92 to 2.22: 0.265 mag; high 5.8%, low 12.4%
+    BP-RP 2.22 to 2.47: 0.366 mag; high 10.6%, low 18.0%
+    BP-RP 2.47 to 2.71: 0.429 mag; high 16.3%, low 18.6%
+    BP-RP 2.71 to 3.58: 0.411 mag; high 18.3%, low 17.2%
+  correlation of the two stars' delta: 0.535 (19967 pairs without a star outside); within 0.83 mag 0.549
+  share of high stars, per cent, by fifths of a property of the pair (stars not outside)
+    WB5, distance, pc, all colours: 8.6 | 11.9 | 13.4 | 13.1 | 13.6; edges 125.4, 157.4, 188.8, 217.7
+    WB5, distance, pc, redder pairs: 8.2 | 12.0 | 13.2 | 12.8 | 13.3; edges 125.4, 157.4, 188.8, 217.7
+    WB5, separation, arcsec, all colours: 11.0 | 11.5 | 13.1 | 12.8 | 12.8; edges 6.121, 9.355, 15.87, 33.81
+    WB5, separation, arcsec, redder pairs: 11.1 | 11.1 | 12.7 | 12.7 | 12.1; edges 6.121, 9.355, 15.87, 33.81
+    WB5, larger ruwe, all colours: 11.0 | 11.9 | 11.5 | 12.9 | 13.7; edges 0.9997, 1.014, 1.027, 1.043
+    WB5, larger ruwe, redder pairs: 10.5 | 11.6 | 11.0 | 12.7 | 13.9; edges 0.9997, 1.014, 1.027, 1.043
+    paper, distance, pc, all colours: 4.4 | 5.4 | 6.8 | 7.9 | 9.1; edges 76.01, 101.9, 126.6, 156.7
+    paper, distance, pc, redder pairs: 3.5 | 4.7 | 6.4 | 6.8 | 7.1; edges 76.01, 101.9, 126.6, 156.7
+    paper, separation, arcsec, all colours: 5.8 | 6.4 | 6.9 | 7.5 | 7.1; edges 6.646, 10.95, 19.6, 42.85
+    paper, separation, arcsec, redder pairs: 5.2 | 6.2 | 5.1 | 6.1 | 5.8; edges 6.646, 10.95, 19.6, 42.85
+    paper, larger ruwe, all colours: 5.8 | 6.2 | 6.5 | 7.1 | 8.1; edges 1.001, 1.016, 1.028, 1.04
+    paper, larger ruwe, redder pairs: 3.5 | 5.1 | 5.5 | 6.4 | 7.5; edges 1.001, 1.016, 1.028, 1.04
+
+  (skies "a": 93 s)
+  (skies "a x1.05": 53 s)
+  (skies "b1: f 0.124, twin law": 67 s)
+  (skies "b2: f 0.159, uniform q": 71 s)
+  (skies "b3: f 0.30, uniform q": 86 s)
+  (skies "b4: f 0.159 close, 0.212 wide": 74 s)
+  (skies "b5: b2 with motion": 73 s)
+  (skies "c1: mass x exp(-0.15 delta)": 53 s)
+  (skies "c2: mass x exp(+0.15 delta)": 54 s)
+
+(a) NEWTONIAN SKIES, two-part truth of step Q, every pair in its class of the sky; 800 skies; the marks are on all colours, the redder pairs beside them
+  marks: mean of level B - A and of level L - A within 0.02 of 0; mean Gamma of class A within 0.01 of 1, and of 1.05 on the skies with the speeds of the wide pairs x 1.05
+  (a)   WB5 0.2-2 kAU, all colours: level B - A -0.0015 (s.e. 0.0012, scatter 0.0332) PASS; dealings call higher 0.021, lower 0.035 | level L - A -0.0049 (s.e. 0.0011, scatter 0.0307) PASS; dealings
+        call higher 0.013, lower 0.039
+  (a)   WB5 0.2-2 kAU, redder pairs: level B - A -0.0005 (s.e. 0.0013, scatter 0.0358); dealings call higher 0.028, lower 0.040 | level L - A -0.0044 (s.e. 0.0012, scatter 0.0328); dealings call
+        higher 0.015, lower 0.036
+  (a)   WB5   2-6 kAU, all colours: level B - A +0.0014 (s.e. 0.0013, scatter 0.0377) PASS; dealings call higher 0.025, lower 0.029 | level L - A +0.0000 (s.e. 0.0016, scatter 0.0454) PASS; dealings
+        call higher 0.016, lower 0.025
+  (a)   WB5   2-6 kAU, redder pairs: level B - A +0.0017 (s.e. 0.0015, scatter 0.0416); dealings call higher 0.031, lower 0.031 | level L - A -0.0035 (s.e. 0.0017, scatter 0.0483); dealings call
+        higher 0.014, lower 0.030
+  (a)   WB5  6-20 kAU, all colours: level B - A +0.0061 (s.e. 0.0018, scatter 0.0517) PASS; dealings call higher 0.026, lower 0.015 | level L - A +0.0075 (s.e. 0.0023, scatter 0.0646) PASS; dealings
+        call higher 0.033, lower 0.015
+  (a)   WB5  6-20 kAU, redder pairs: level B - A +0.0045 (s.e. 0.0020, scatter 0.0572); dealings call higher 0.025, lower 0.014 | level L - A +0.0101 (s.e. 0.0025, scatter 0.0701); dealings call
+        higher 0.033, lower 0.016
+  (a)   WB5 20-50 kAU, all colours: level B - A +0.0074 (s.e. 0.0040, scatter 0.1125) PASS; dealings call higher 0.026, lower 0.014 | L: fewer than 100 pairs
+  (a)   WB5 20-50 kAU, redder pairs: B: fewer than 100 pairs | L: fewer than 100 pairs
+  (a) paper 0.2-2 kAU, all colours: level B - A -0.0097 (s.e. 0.0020, scatter 0.0563) PASS; dealings call higher 0.019, lower 0.026 | level L - A +0.0031 (s.e. 0.0019, scatter 0.0532) PASS; dealings
+        call higher 0.030, lower 0.022
+  (a) paper 0.2-2 kAU, redder pairs: level B - A -0.0061 (s.e. 0.0024, scatter 0.0674); dealings call higher 0.014, lower 0.019 | level L - A +0.0047 (s.e. 0.0021, scatter 0.0580); dealings call
+        higher 0.034, lower 0.019
+  (a) paper   2-6 kAU, all colours: level B - A -0.0102 (s.e. 0.0025, scatter 0.0699) PASS; dealings call higher 0.015, lower 0.036 | level L - A -0.0059 (s.e. 0.0029, scatter 0.0830) PASS; dealings
+        call higher 0.020, lower 0.036
+  (a) paper   2-6 kAU, redder pairs: level B - A -0.0141 (s.e. 0.0032, scatter 0.0901); dealings call higher 0.013, lower 0.034 | level L - A -0.0018 (s.e. 0.0033, scatter 0.0944); dealings call
+        higher 0.022, lower 0.028
+  (a) paper  6-20 kAU, all colours: B: fewer than 100 pairs | L: fewer than 100 pairs
+  (a) paper  6-20 kAU, redder pairs: B: fewer than 100 pairs | L: fewer than 100 pairs
+  (a) paper 20-50 kAU, all colours: B: fewer than 100 pairs | L: fewer than 100 pairs
+  (a) paper 20-50 kAU, redder pairs: B: fewer than 100 pairs | L: fewer than 100 pairs
+  (a)  both 0.2-2 kAU, all colours: level B - A -0.0036 (s.e. 0.0010, scatter 0.0284) PASS; dealings call higher 0.013, lower 0.039 | level L - A -0.0033 (s.e. 0.0009, scatter 0.0262) PASS; dealings
+        call higher 0.015, lower 0.039
+  (a)  both 0.2-2 kAU, redder pairs: level B - A -0.0018 (s.e. 0.0011, scatter 0.0313); dealings call higher 0.024, lower 0.035 | level L - A -0.0025 (s.e. 0.0010, scatter 0.0284); dealings call
+        higher 0.024, lower 0.030
+  (a)  both   2-6 kAU, all colours: level B - A -0.0017 (s.e. 0.0012, scatter 0.0337) PASS; dealings call higher 0.026, lower 0.035 | level L - A -0.0018 (s.e. 0.0014, scatter 0.0392) PASS; dealings
+        call higher 0.015, lower 0.029
+  (a)  both   2-6 kAU, redder pairs: level B - A -0.0016 (s.e. 0.0013, scatter 0.0379); dealings call higher 0.033, lower 0.033 | level L - A -0.0035 (s.e. 0.0015, scatter 0.0422); dealings call
+        higher 0.011, lower 0.024
+  (a)  both  6-20 kAU, all colours: level B - A +0.0034 (s.e. 0.0016, scatter 0.0456) PASS; dealings call higher 0.030, lower 0.019 | level L - A +0.0063 (s.e. 0.0020, scatter 0.0567) PASS; dealings
+        call higher 0.035, lower 0.016
+  (a)  both  6-20 kAU, redder pairs: level B - A +0.0009 (s.e. 0.0018, scatter 0.0515); dealings call higher 0.020, lower 0.025 | level L - A +0.0087 (s.e. 0.0022, scatter 0.0631); dealings call
+        higher 0.037, lower 0.014
+  (a)  both 20-50 kAU, all colours: level B - A +0.0067 (s.e. 0.0035, scatter 0.0978) PASS; dealings call higher 0.022, lower 0.018 | L: fewer than 100 pairs
+  (a)  both 20-50 kAU, redder pairs: B: fewer than 100 pairs | L: fewer than 100 pairs
+  (a)   WB5   2-6 kAU, all colours, mean (scatter per sky): Gamma(A) 1.0000 (0.0120) PASS, Gamma(all) 1.0010 (0.0089), Gamma(B) 1.0016 (0.0219); x 1.05: Gamma(A) 1.0500 (0.0126) PASS, Gamma(all)
+        1.0510 (0.0093), Gamma(B) 1.0517 (0.0230); Gamma(A) - Gamma(all) -0.0010 (0.0075); median number A 1.0012 (0.0197), all 1.0019 (0.0158)
+  (a)   WB5   2-6 kAU, redder pairs, mean (scatter per sky): Gamma(A) 1.0005 (0.0127), Gamma(all) 1.0012 (0.0096), Gamma(B) 1.0018 (0.0235); x 1.05: Gamma(A) 1.0505 (0.0133), Gamma(all) 1.0512
+        (0.0101), Gamma(B) 1.0518 (0.0246); Gamma(A) - Gamma(all) -0.0007 (0.0077); median number A 1.0015 (0.0211), all 1.0022 (0.0173)
+  (a)   WB5  6-20 kAU, all colours, mean (scatter per sky): Gamma(A) 0.9980 (0.0144) PASS, Gamma(all) 1.0002 (0.0110), Gamma(B) 1.0019 (0.0276); x 1.05: Gamma(A) 1.0473 (0.0151) PASS, Gamma(all)
+        1.0495 (0.0116), Gamma(B) 1.0515 (0.0290); Gamma(A) - Gamma(all) -0.0022 (0.0095); median number A 0.9965 (0.0231), all 0.9989 (0.0191)
+  (a)   WB5  6-20 kAU, redder pairs, mean (scatter per sky): Gamma(A) 0.9982 (0.0156), Gamma(all) 1.0003 (0.0123), Gamma(B) 1.0008 (0.0304); x 1.05: Gamma(A) 1.0474 (0.0164), Gamma(all) 1.0495
+        (0.0129), Gamma(B) 1.0503 (0.0318); Gamma(A) - Gamma(all) -0.0021 (0.0100); median number A 0.9967 (0.0251), all 0.9988 (0.0206)
+  (a)   WB5 20-50 kAU, all colours, mean (scatter per sky): Gamma(A) 0.9971 (0.0278) PASS, Gamma(all) 0.9993 (0.0237), Gamma(B) 1.0010 (0.0525); x 1.05: Gamma(A) 1.0416 (0.0286) PASS, Gamma(all)
+        1.0423 (0.0242), Gamma(B) 1.0462 (0.0541); Gamma(A) - Gamma(all) -0.0023 (0.0190); median number A 0.9995 (0.0410), all 1.0008 (0.0360)
+  (a)   WB5 20-50 kAU, redder pairs, mean (scatter per sky): Gamma(A) 0.9938 (0.0315), Gamma(all) 0.9966 (0.0271), Gamma(B) fewer than 100 pairs; x 1.05: Gamma(A) 1.0375 (0.0324), Gamma(all) 1.0390
+        (0.0278), Gamma(B) fewer than 100 pairs; Gamma(A) - Gamma(all) -0.0028 (0.0208); median number A 0.9957 (0.0449), all 0.9977 (0.0388)
+  (a) paper   2-6 kAU, all colours, mean (scatter per sky): Gamma(A) 1.0036 (0.0170) PASS, Gamma(all) 1.0023 (0.0142), Gamma(B) 1.0039 (0.0419); x 1.05: Gamma(A) 1.0538 (0.0178) PASS, Gamma(all)
+        1.0523 (0.0149), Gamma(B) 1.0540 (0.0440); Gamma(A) - Gamma(all) +0.0014 (0.0089); median number A 1.0033 (0.0285), all 1.0029 (0.0252)
+  (a) paper   2-6 kAU, redder pairs, mean (scatter per sky): Gamma(A) 1.0040 (0.0193), Gamma(all) 1.0027 (0.0164), Gamma(B) 1.0007 (0.0544); x 1.05: Gamma(A) 1.0541 (0.0203), Gamma(all) 1.0528
+        (0.0172), Gamma(B) 1.0507 (0.0572); Gamma(A) - Gamma(all) +0.0013 (0.0097); median number A 1.0042 (0.0318), all 1.0042 (0.0281)
+  (a) paper  6-20 kAU, all colours, mean (scatter per sky): Gamma(A) 1.0002 (0.0227) PASS, Gamma(all) 0.9995 (0.0192), Gamma(B) fewer than 100 pairs; x 1.05: Gamma(A) 1.0495 (0.0238) PASS,
+        Gamma(all) 1.0482 (0.0200), Gamma(B) fewer than 100 pairs; Gamma(A) - Gamma(all) +0.0008 (0.0119); median number A 0.9992 (0.0367), all 0.9981 (0.0326)
+  (a) paper  6-20 kAU, redder pairs, mean (scatter per sky): Gamma(A) 1.0016 (0.0265), Gamma(all) 1.0004 (0.0235), Gamma(B) fewer than 100 pairs; x 1.05: Gamma(A) 1.0508 (0.0278), Gamma(all) 1.0490
+        (0.0245), Gamma(B) fewer than 100 pairs; Gamma(A) - Gamma(all) +0.0012 (0.0129); median number A 0.9999 (0.0412), all 0.9994 (0.0372)
+  (a) paper 20-50 kAU, all colours, mean (scatter per sky): Gamma(A) 0.9944 (0.0473) PASS, Gamma(all) 0.9952 (0.0406), Gamma(B) fewer than 100 pairs; x 1.05: Gamma(A) 1.0368 (0.0488) FAILED,
+        Gamma(all) 1.0363 (0.0420), Gamma(B) fewer than 100 pairs; Gamma(A) - Gamma(all) -0.0008 (0.0286); median number A 0.9896 (0.0700), all 0.9937 (0.0618)
+  (a) paper 20-50 kAU, redder pairs, mean (scatter per sky): Gamma(A) fewer than 100 pairs, Gamma(all) 0.9949 (0.0507), Gamma(B) fewer than 100 pairs; x 1.05: Gamma(A) fewer than 100 pairs,
+        Gamma(all) 1.0347 (0.0521), Gamma(B) fewer than 100 pairs; Gamma(A) - Gamma(all) fewer than 100 pairs; median number A fewer than 100 pairs, all 0.9934 (0.0727)
+  (a)  both   2-6 kAU, all colours, mean (scatter per sky): Gamma(A) 1.0010 (0.0103) PASS, Gamma(all) 1.0012 (0.0080), Gamma(B) 1.0024 (0.0203); x 1.05: Gamma(A) 1.0510 (0.0108) PASS, Gamma(all)
+        1.0513 (0.0084), Gamma(B) 1.0525 (0.0214); Gamma(A) - Gamma(all) -0.0003 (0.0058); median number A 1.0016 (0.0169), all 1.0019 (0.0141)
+  (a)  both   2-6 kAU, redder pairs, mean (scatter per sky): Gamma(A) 1.0014 (0.0112), Gamma(all) 1.0014 (0.0088), Gamma(B) 1.0017 (0.0225); x 1.05: Gamma(A) 1.0514 (0.0117), Gamma(all) 1.0515
+        (0.0092), Gamma(B) 1.0518 (0.0236); Gamma(A) - Gamma(all) -0.0001 (0.0061); median number A 1.0021 (0.0182), all 1.0023 (0.0154)
+  (a)  both  6-20 kAU, all colours, mean (scatter per sky): Gamma(A) 0.9986 (0.0124) PASS, Gamma(all) 1.0000 (0.0099), Gamma(B) 1.0024 (0.0250); x 1.05: Gamma(A) 1.0479 (0.0130) PASS, Gamma(all)
+        1.0491 (0.0104), Gamma(B) 1.0521 (0.0262); Gamma(A) - Gamma(all) -0.0013 (0.0074); median number A 0.9972 (0.0198), all 0.9985 (0.0168)
+  (a)  both  6-20 kAU, redder pairs, mean (scatter per sky): Gamma(A) 0.9991 (0.0136), Gamma(all) 1.0002 (0.0111), Gamma(B) 1.0004 (0.0282); x 1.05: Gamma(A) 1.0484 (0.0143), Gamma(all) 1.0493
+        (0.0116), Gamma(B) 1.0498 (0.0296); Gamma(A) - Gamma(all) -0.0011 (0.0081); median number A 0.9974 (0.0219), all 0.9987 (0.0184)
+  (a)  both 20-50 kAU, all colours, mean (scatter per sky): Gamma(A) 0.9966 (0.0243) PASS, Gamma(all) 0.9985 (0.0206), Gamma(B) 1.0015 (0.0465); x 1.05: Gamma(A) 1.0406 (0.0250) PASS, Gamma(all)
+        1.0411 (0.0212), Gamma(B) 1.0463 (0.0479); Gamma(A) - Gamma(all) -0.0019 (0.0161); median number A 0.9970 (0.0355), all 0.9984 (0.0320)
+  (a)  both 20-50 kAU, redder pairs, mean (scatter per sky): Gamma(A) 0.9945 (0.0282), Gamma(all) 0.9964 (0.0240), Gamma(B) fewer than 100 pairs; x 1.05: Gamma(A) 1.0376 (0.0289), Gamma(all) 1.0383
+        (0.0246), Gamma(B) fewer than 100 pairs; Gamma(A) - Gamma(all) -0.0019 (0.0179); median number A 0.9941 (0.0390), all 0.9957 (0.0342)
+
+(d) EVERY CASE of (a), (b), (c): level = C sky / C reference, pairs with u up to 2; mean (scatter per sky)
+  the motion of b5 is that of step K at the matched share, on pairs drawn at random; correlation put into the heights 0.549; widths by tenths of colour 0.242, 0.222, 0.161, 0.143, 0.205, 0.322,
+        0.422, 0.461, 0.454, 0.391
+  CASE a
+    a, all colours, WB5, 0.2-2 kAU: level all 0.9986 (0.0110), A 1.0000 (0.0154), B 0.9985 (0.0294), L 0.9952 (0.0258); share of B 0.1536; pairs (share of B) 1.414-1.5 0.01 (0.000), 1.5-2 0.00
+          (0.000), above 2 0.00 (0.000)
+    a, all colours, WB5, 2-6 kAU: level all 1.0006 (0.0137), A 1.0000 (0.0183), B 1.0013 (0.0321), L 1.0000 (0.0415); share of B 0.1988; pairs (share of B) 1.414-1.5 0.04 (0.061), 1.5-2 0.01
+          (0.200), above 2 0.00 (0.000); Gamma all 1.0010 (0.0089), A 1.0000 (0.0120)
+    a, all colours, WB5, 6-20 kAU: level all 0.9990 (0.0197), A 0.9961 (0.0253), B 1.0022 (0.0448), L 1.0035 (0.0603); share of B 0.1930; pairs (share of B) 1.414-1.5 0.26 (0.078), 1.5-2 0.41
+          (0.089), above 2 0.28 (0.036); Gamma all 1.0002 (0.0110), A 0.9980 (0.0144)
+    a, all colours, WB5, 20-50 kAU: level all 0.9977 (0.0460), A 0.9947 (0.0532), B 1.0021 (0.0993), L fewer than 100 pairs; share of B 0.1901; pairs (share of B) 1.414-1.5 1.05 (0.098), 1.5-2 2.65
+          (0.100), above 2 1.65 (0.075); Gamma all 0.9993 (0.0237), A 0.9971 (0.0278)
+    a, all colours, paper, 0.2-2 kAU: level all 1.0018 (0.0162), A 1.0021 (0.0192), B 0.9924 (0.0524), L 1.0052 (0.0494); share of B 0.0935; pairs (share of B) 1.414-1.5 0.00 (0.000), 1.5-2 0.00
+          (0.000), above 2 0.00 (0.000)
+    a, all colours, paper, 2-6 kAU: level all 1.0063 (0.0236), A 1.0094 (0.0284), B 0.9991 (0.0634), L 1.0034 (0.0764); share of B 0.1304; pairs (share of B) 1.414-1.5 0.01 (0.000), 1.5-2 0.01
+          (0.125), above 2 0.01 (0.000); Gamma all 1.0023 (0.0142), A 1.0036 (0.0170)
+    a, all colours, paper, 6-20 kAU: level all 1.0008 (0.0354), A 1.0027 (0.0417), B fewer than 100 pairs, L fewer than 100 pairs; share of B 0.1078; pairs (share of B) 1.414-1.5 0.12 (0.040), 1.5-2
+          0.34 (0.018), above 2 0.22 (0.000); Gamma all 0.9995 (0.0192), A 1.0002 (0.0227)
+    a, all colours, paper, 20-50 kAU: level all 0.9937 (0.0798), A 0.9928 (0.0926), B fewer than 100 pairs, L fewer than 100 pairs; share of B 0.1569; pairs (share of B) 1.414-1.5 0.35 (0.147),
+          1.5-2 0.83 (0.138), above 2 0.12 (0.000); Gamma all 0.9952 (0.0406), A 0.9944 (0.0473)
+    a, all colours, both, 0.2-2 kAU: level all 0.9996 (0.0094), A 1.0008 (0.0123), B 0.9972 (0.0255), L 0.9975 (0.0232); share of B 0.1347; pairs (share of B) 1.414-1.5 0.01 (0.000), 1.5-2 0.00
+          (0.000), above 2 0.00 (0.000)
+    a, all colours, both, 2-6 kAU: level all 1.0020 (0.0123), A 1.0027 (0.0158), B 1.0009 (0.0291), L 1.0009 (0.0362); share of B 0.1814; pairs (share of B) 1.414-1.5 0.05 (0.051), 1.5-2 0.02
+          (0.154), above 2 0.01 (0.000); Gamma all 1.0012 (0.0080), A 1.0010 (0.0103)
+    a, all colours, both, 6-20 kAU: level all 0.9994 (0.0173), A 0.9980 (0.0214), B 1.0014 (0.0409), L 1.0043 (0.0533); share of B 0.1720; pairs (share of B) 1.414-1.5 0.38 (0.065), 1.5-2 0.75
+          (0.057), above 2 0.50 (0.020); Gamma all 1.0000 (0.0099), A 0.9986 (0.0124)
+    a, all colours, both, 20-50 kAU: level all 0.9968 (0.0394), A 0.9942 (0.0465), B 1.0009 (0.0873), L fewer than 100 pairs; share of B 0.1826; pairs (share of B) 1.414-1.5 1.40 (0.110), 1.5-2 3.48
+          (0.109), above 2 1.77 (0.070); Gamma all 0.9985 (0.0206), A 0.9966 (0.0243)
+    a, redder pairs, both, 0.2-2 kAU: level all 0.9992 (0.0103), A 1.0002 (0.0132), B 0.9984 (0.0282), L 0.9976 (0.0251); share of B 0.1338; pairs (share of B) 1.414-1.5 0.01 (0.000), 1.5-2 0.00
+          (0.000), above 2 0.00 (0.000)
+    a, redder pairs, both, 2-6 kAU: level all 1.0020 (0.0137), A 1.0028 (0.0175), B 1.0011 (0.0328), L 0.9992 (0.0391); share of B 0.1748; pairs (share of B) 1.414-1.5 0.04 (0.057), 1.5-2 0.01
+          (0.182), above 2 0.01 (0.000); Gamma all 1.0014 (0.0088), A 1.0014 (0.0112)
+    a, redder pairs, both, 6-20 kAU: level all 0.9996 (0.0194), A 0.9983 (0.0238), B 0.9992 (0.0470), L 1.0069 (0.0581); share of B 0.1641; pairs (share of B) 1.414-1.5 0.33 (0.069), 1.5-2 0.66
+          (0.062), above 2 0.47 (0.021); Gamma all 1.0002 (0.0111), A 0.9991 (0.0136)
+    a, redder pairs, both, 20-50 kAU: level all 0.9923 (0.0461), A 0.9894 (0.0540), B fewer than 100 pairs, L fewer than 100 pairs; share of B 0.1559; pairs (share of B) 1.414-1.5 1.13 (0.102),
+          1.5-2 2.85 (0.098), above 2 1.42 (0.085); Gamma all 0.9964 (0.0240), A 0.9945 (0.0282)
+  CASE a x1.05
+    a x1.05, all colours, WB5, 0.2-2 kAU: level all 0.9986 (0.0110), A 1.0000 (0.0154), B 0.9985 (0.0294), L 0.9952 (0.0258); share of B 0.1536; pairs (share of B) 1.414-1.5 0.01 (0.000), 1.5-2 0.00
+          (0.000), above 2 0.00 (0.000)
+    a x1.05, all colours, WB5, 2-6 kAU: level all 1.1030 (0.0151), A 1.1024 (0.0202), B 1.1039 (0.0354), L 1.1024 (0.0457); share of B 0.1988; pairs (share of B) 1.414-1.5 0.57 (0.196), 1.5-2 0.02
+          (0.133), above 2 0.00 (0.000); Gamma all 1.0510 (0.0093), A 1.0500 (0.0126)
+    a x1.05, all colours, WB5, 6-20 kAU: level all 1.0999 (0.0216), A 1.0969 (0.0278), B 1.1039 (0.0492), L 1.1038 (0.0661); share of B 0.1930; pairs (share of B) 1.414-1.5 0.72 (0.127), 1.5-2 0.49
+          (0.085), above 2 0.27 (0.037); Gamma all 1.0495 (0.0116), A 1.0473 (0.0151)
+    a x1.05, all colours, WB5, 20-50 kAU: level all 1.0854 (0.0490), A 1.0856 (0.0570), B 1.0947 (0.1068), L fewer than 100 pairs; share of B 0.1901; pairs (share of B) 1.414-1.5 1.30 (0.127), 1.5-2
+          2.90 (0.096), above 2 1.67 (0.076); Gamma all 1.0423 (0.0242), A 1.0416 (0.0286)
+    a x1.05, all colours, paper, 0.2-2 kAU: level all 1.0018 (0.0162), A 1.0021 (0.0192), B 0.9924 (0.0524), L 1.0052 (0.0494); share of B 0.0935; pairs (share of B) 1.414-1.5 0.00 (0.000), 1.5-2
+          0.00 (0.000), above 2 0.00 (0.000)
+    a x1.05, all colours, paper, 2-6 kAU: level all 1.1093 (0.0260), A 1.1127 (0.0313), B 1.1014 (0.0698), L 1.1060 (0.0843); share of B 0.1304; pairs (share of B) 1.414-1.5 0.11 (0.105), 1.5-2 0.01
+          (0.111), above 2 0.01 (0.000); Gamma all 1.0523 (0.0149), A 1.0538 (0.0178)
+    a x1.05, all colours, paper, 6-20 kAU: level all 1.1009 (0.0388), A 1.1039 (0.0459), B fewer than 100 pairs, L fewer than 100 pairs; share of B 0.1078; pairs (share of B) 1.414-1.5 0.20 (0.051),
+          1.5-2 0.36 (0.024), above 2 0.23 (0.000); Gamma all 1.0482 (0.0200), A 1.0495 (0.0238)
+    a x1.05, all colours, paper, 20-50 kAU: level all 1.0774 (0.0857), A 1.0791 (0.0997), B fewer than 100 pairs, L fewer than 100 pairs; share of B 0.1569; pairs (share of B) 1.414-1.5 0.38
+          (0.160), 1.5-2 0.88 (0.125), above 2 0.13 (0.000); Gamma all 1.0363 (0.0420), A 1.0368 (0.0488)
+    a x1.05, all colours, both, 0.2-2 kAU: level all 0.9996 (0.0094), A 1.0008 (0.0123), B 0.9972 (0.0255), L 0.9975 (0.0232); share of B 0.1347; pairs (share of B) 1.414-1.5 0.01 (0.000), 1.5-2
+          0.00 (0.000), above 2 0.00 (0.000)
+    a x1.05, all colours, both, 2-6 kAU: level all 1.1046 (0.0135), A 1.1054 (0.0174), B 1.1035 (0.0321), L 1.1033 (0.0399); share of B 0.1814; pairs (share of B) 1.414-1.5 0.68 (0.182), 1.5-2 0.03
+          (0.125), above 2 0.01 (0.000); Gamma all 1.0513 (0.0084), A 1.0510 (0.0108)
+    a x1.05, all colours, both, 6-20 kAU: level all 1.1002 (0.0189), A 1.0989 (0.0235), B 1.1029 (0.0450), L 1.1032 (0.0583); share of B 0.1720; pairs (share of B) 1.414-1.5 0.92 (0.111), 1.5-2 0.84
+          (0.059), above 2 0.51 (0.020); Gamma all 1.0491 (0.0104), A 1.0479 (0.0130)
+    a x1.05, all colours, both, 20-50 kAU: level all 1.0836 (0.0422), A 1.0840 (0.0499), B 1.0925 (0.0938), L fewer than 100 pairs; share of B 0.1826; pairs (share of B) 1.414-1.5 1.68 (0.134),
+          1.5-2 3.78 (0.103), above 2 1.80 (0.070); Gamma all 1.0411 (0.0212), A 1.0406 (0.0250)
+    a x1.05, redder pairs, both, 0.2-2 kAU: level all 0.9992 (0.0103), A 1.0002 (0.0132), B 0.9984 (0.0282), L 0.9976 (0.0251); share of B 0.1338; pairs (share of B) 1.414-1.5 0.01 (0.000), 1.5-2
+          0.00 (0.000), above 2 0.00 (0.000)
+    a x1.05, redder pairs, both, 2-6 kAU: level all 1.1047 (0.0151), A 1.1055 (0.0193), B 1.1037 (0.0362), L 1.1015 (0.0430); share of B 0.1748; pairs (share of B) 1.414-1.5 0.58 (0.175), 1.5-2 0.03
+          (0.150), above 2 0.01 (0.000); Gamma all 1.0515 (0.0092), A 1.0514 (0.0117)
+    a x1.05, redder pairs, both, 6-20 kAU: level all 1.1001 (0.0213), A 1.0991 (0.0262), B 1.1004 (0.0516), L 1.1056 (0.0635); share of B 0.1641; pairs (share of B) 1.414-1.5 0.79 (0.109), 1.5-2
+          0.74 (0.066), above 2 0.47 (0.021); Gamma all 1.0493 (0.0116), A 1.0484 (0.0143)
+    a x1.05, redder pairs, both, 20-50 kAU: level all 1.0774 (0.0493), A 1.0771 (0.0578), B fewer than 100 pairs, L fewer than 100 pairs; share of B 0.1559; pairs (share of B) 1.414-1.5 1.36
+          (0.122), 1.5-2 3.10 (0.094), above 2 1.46 (0.085); Gamma all 1.0383 (0.0246), A 1.0376 (0.0289)
+  CASE b1: f 0.124, twin law: correlation of the simulated heights, companions included, within 0.83 mag: WB5 0.327, paper 0.315; hosts at the lowest mass of the table 0.44 per cent
+    b1, all colours, WB5, 0.2-2 kAU: level all 1.0644 (0.0119), A 1.0229 (0.0171), B 1.1549 (0.0262), L 1.0229 (0.0314); share of B 0.2386; pairs (share of B) 1.414-1.5 4.22 (0.626), 1.5-2 1.80
+          (0.668), above 2 0.00 (0.000)
+    b1, all colours, WB5, 2-6 kAU: level all 1.0680 (0.0150), A 1.0235 (0.0206), B 1.1716 (0.0344), L 1.0279 (0.0406); share of B 0.2345; pairs (share of B) 1.414-1.5 2.94 (0.652), 1.5-2 1.18
+          (0.697), above 2 0.00 (0.333); Gamma all 1.0017 (0.0091), A 1.0003 (0.0130)
+    b1, all colours, WB5, 6-20 kAU: level all 1.0657 (0.0214), A 1.0225 (0.0286), B 1.1685 (0.0486), L 1.0184 (0.0553); share of B 0.2351; pairs (share of B) 1.414-1.5 1.81 (0.607), 1.5-2 1.09
+          (0.514), above 2 0.28 (0.268); Gamma all 1.0006 (0.0113), A 0.9998 (0.0162)
+    b1, all colours, WB5, 20-50 kAU: level all 1.0554 (0.0483), A 1.0182 (0.0602), B 1.1507 (0.1003), L fewer than 100 pairs; share of B 0.2337; pairs (share of B) 1.414-1.5 1.53 (0.326), 1.5-2 2.98
+          (0.221), above 2 1.66 (0.115); Gamma all 0.9955 (0.0235), A 0.9974 (0.0308)
+    b1, all colours, paper, 0.2-2 kAU: level all 1.0706 (0.0177), A 1.0242 (0.0215), B 1.2060 (0.0442), L 1.0291 (0.0558); share of B 0.2140; pairs (share of B) 1.414-1.5 1.89 (0.725), 1.5-2 0.70
+          (0.731), above 2 0.00 (0.000)
+    b1, all colours, paper, 2-6 kAU: level all 1.0762 (0.0258), A 1.0304 (0.0304), B 1.2207 (0.0660), L 1.0293 (0.0782); share of B 0.2124; pairs (share of B) 1.414-1.5 0.98 (0.732), 1.5-2 0.38
+          (0.752), above 2 0.01 (0.000); Gamma all 1.0027 (0.0146), A 1.0031 (0.0179)
+    b1, all colours, paper, 6-20 kAU: level all 1.0691 (0.0381), A 1.0251 (0.0460), B 1.2128 (0.0946), L fewer than 100 pairs; share of B 0.2093; pairs (share of B) 1.414-1.5 0.60 (0.603), 1.5-2
+          0.54 (0.409), above 2 0.22 (0.168); Gamma all 0.9992 (0.0194), A 1.0003 (0.0244)
+    b1, all colours, paper, 20-50 kAU: level all 1.0506 (0.0837), A 1.0051 (0.0985), B fewer than 100 pairs, L fewer than 100 pairs; share of B 0.2089; pairs (share of B) 1.414-1.5 0.46 (0.375),
+          1.5-2 0.88 (0.252), above 2 0.13 (0.147); Gamma all 0.9899 (0.0403), A 0.9900 (0.0500)
+    b1, all colours, both, 0.2-2 kAU: level all 1.0664 (0.0103), A 1.0233 (0.0137), B 1.1698 (0.0230), L 1.0244 (0.0269); share of B 0.2309; pairs (share of B) 1.414-1.5 6.11 (0.657), 1.5-2 2.50
+          (0.686), above 2 0.00 (0.000)
+    b1, all colours, both, 2-6 kAU: level all 1.0701 (0.0134), A 1.0254 (0.0174), B 1.1832 (0.0308), L 1.0281 (0.0358); share of B 0.2289; pairs (share of B) 1.414-1.5 3.92 (0.672), 1.5-2 1.55
+          (0.710), above 2 0.01 (0.143); Gamma all 1.0012 (0.0082), A 1.0012 (0.0110)
+    b1, all colours, both, 6-20 kAU: level all 1.0665 (0.0188), A 1.0232 (0.0247), B 1.1785 (0.0438), L 1.0197 (0.0508); share of B 0.2288; pairs (share of B) 1.414-1.5 2.42 (0.606), 1.5-2 1.63
+          (0.479), above 2 0.50 (0.223); Gamma all 0.9995 (0.0102), A 1.0001 (0.0140)
+    b1, all colours, both, 20-50 kAU: level all 1.0543 (0.0414), A 1.0155 (0.0509), B 1.1569 (0.0885), L 0.9814 (0.1003); share of B 0.2281; pairs (share of B) 1.414-1.5 1.99 (0.337), 1.5-2 3.86
+          (0.228), above 2 1.79 (0.117); Gamma all 0.9934 (0.0204), A 0.9962 (0.0261)
+    b1, redder pairs, both, 0.2-2 kAU: level all 1.0655 (0.0113), A 1.0232 (0.0148), B 1.1625 (0.0245), L 1.0239 (0.0284); share of B 0.2438; pairs (share of B) 1.414-1.5 5.03 (0.668), 1.5-2 2.03
+          (0.718), above 2 0.00 (0.000)
+    b1, redder pairs, both, 2-6 kAU: level all 1.0698 (0.0149), A 1.0255 (0.0198), B 1.1771 (0.0342), L 1.0276 (0.0394); share of B 0.2385; pairs (share of B) 1.414-1.5 3.02 (0.683), 1.5-2 1.19
+          (0.725), above 2 0.01 (0.200); Gamma all 1.0014 (0.0090), A 1.0013 (0.0122)
+    b1, redder pairs, both, 6-20 kAU: level all 1.0663 (0.0211), A 1.0237 (0.0279), B 1.1722 (0.0497), L 1.0197 (0.0563); share of B 0.2358; pairs (share of B) 1.414-1.5 1.92 (0.603), 1.5-2 1.34
+          (0.474), above 2 0.47 (0.238); Gamma all 0.9997 (0.0114), A 1.0004 (0.0156)
+    b1, redder pairs, both, 20-50 kAU: level all 1.0482 (0.0484), A 1.0096 (0.0613), B 1.1394 (0.1038), L fewer than 100 pairs; share of B 0.2364; pairs (share of B) 1.414-1.5 1.56 (0.344), 1.5-2
+          3.16 (0.249), above 2 1.44 (0.144); Gamma all 0.9909 (0.0237), A 0.9933 (0.0314)
+  CASE b2: f 0.159, uniform q: correlation of the simulated heights, companions included, within 0.83 mag: WB5 0.344, paper 0.340; hosts at the lowest mass of the table 0.44 per cent
+    b2, all colours, WB5, 0.2-2 kAU: level all 1.0714 (0.0120), A 1.0388 (0.0169), B 1.1486 (0.0266), L 1.0349 (0.0312); share of B 0.2346; pairs (share of B) 1.414-1.5 4.15 (0.551), 1.5-2 1.54
+          (0.611), above 2 0.00 (0.000)
+    b2, all colours, WB5, 2-6 kAU: level all 1.0748 (0.0150), A 1.0397 (0.0204), B 1.1635 (0.0336), L 1.0409 (0.0411); share of B 0.2286; pairs (share of B) 1.414-1.5 2.78 (0.587), 1.5-2 1.08
+          (0.652), above 2 0.00 (0.333); Gamma all 1.0016 (0.0091), A 1.0005 (0.0127)
+    b2, all colours, WB5, 6-20 kAU: level all 1.0724 (0.0215), A 1.0389 (0.0291), B 1.1588 (0.0490), L 1.0316 (0.0571); share of B 0.2291; pairs (share of B) 1.414-1.5 1.76 (0.519), 1.5-2 0.99
+          (0.441), above 2 0.28 (0.255); Gamma all 1.0005 (0.0113), A 1.0001 (0.0161)
+    b2, all colours, WB5, 20-50 kAU: level all 1.0615 (0.0483), A 1.0335 (0.0608), B 1.1400 (0.0999), L fewer than 100 pairs; share of B 0.2268; pairs (share of B) 1.414-1.5 1.52 (0.317), 1.5-2 2.97
+          (0.211), above 2 1.66 (0.121); Gamma all 0.9952 (0.0233), A 0.9971 (0.0305)
+    b2, all colours, paper, 0.2-2 kAU: level all 1.0772 (0.0178), A 1.0409 (0.0212), B 1.1934 (0.0441), L 1.0424 (0.0563); share of B 0.2041; pairs (share of B) 1.414-1.5 1.85 (0.633), 1.5-2 0.57
+          (0.674), above 2 0.00 (0.000)
+    b2, all colours, paper, 2-6 kAU: level all 1.0829 (0.0259), A 1.0482 (0.0310), B 1.2060 (0.0674), L 1.0427 (0.0795); share of B 0.2018; pairs (share of B) 1.414-1.5 0.93 (0.613), 1.5-2 0.33
+          (0.684), above 2 0.01 (0.000); Gamma all 1.0027 (0.0146), A 1.0035 (0.0179)
+    b2, all colours, paper, 6-20 kAU: level all 1.0756 (0.0384), A 1.0411 (0.0459), B 1.2024 (0.0944), L fewer than 100 pairs; share of B 0.1978; pairs (share of B) 1.414-1.5 0.58 (0.553), 1.5-2
+          0.53 (0.355), above 2 0.22 (0.135); Gamma all 0.9992 (0.0194), A 1.0000 (0.0239)
+    b2, all colours, paper, 20-50 kAU: level all 1.0559 (0.0842), A 1.0190 (0.0962), B fewer than 100 pairs, L fewer than 100 pairs; share of B 0.1974; pairs (share of B) 1.414-1.5 0.46 (0.334),
+          1.5-2 0.89 (0.249), above 2 0.13 (0.149); Gamma all 0.9894 (0.0404), A 0.9886 (0.0477)
+    b2, all colours, both, 0.2-2 kAU: level all 1.0732 (0.0103), A 1.0395 (0.0135), B 1.1614 (0.0227), L 1.0367 (0.0268); share of B 0.2250; pairs (share of B) 1.414-1.5 6.01 (0.576), 1.5-2 2.11
+          (0.628), above 2 0.00 (0.000)
+    b2, all colours, both, 2-6 kAU: level all 1.0769 (0.0135), A 1.0421 (0.0174), B 1.1732 (0.0308), L 1.0412 (0.0359); share of B 0.2218; pairs (share of B) 1.414-1.5 3.71 (0.593), 1.5-2 1.42
+          (0.660), above 2 0.01 (0.143); Gamma all 1.0012 (0.0082), A 1.0012 (0.0108)
+    b2, all colours, both, 6-20 kAU: level all 1.0732 (0.0188), A 1.0395 (0.0251), B 1.1685 (0.0439), L 1.0325 (0.0520); share of B 0.2214; pairs (share of B) 1.414-1.5 2.33 (0.528), 1.5-2 1.52
+          (0.411), above 2 0.50 (0.201); Gamma all 0.9994 (0.0101), A 0.9999 (0.0139)
+    b2, all colours, both, 20-50 kAU: level all 1.0602 (0.0415), A 1.0307 (0.0515), B 1.1455 (0.0887), L 1.1268 (0.0498); share of B 0.2202; pairs (share of B) 1.414-1.5 1.97 (0.321), 1.5-2 3.86
+          (0.219), above 2 1.78 (0.123); Gamma all 0.9930 (0.0203), A 0.9955 (0.0258)
+    b2, redder pairs, both, 0.2-2 kAU: level all 1.0724 (0.0114), A 1.0390 (0.0146), B 1.1554 (0.0245), L 1.0360 (0.0285); share of B 0.2387; pairs (share of B) 1.414-1.5 4.93 (0.589), 1.5-2 1.73
+          (0.663), above 2 0.00 (0.000)
+    b2, redder pairs, both, 2-6 kAU: level all 1.0765 (0.0151), A 1.0419 (0.0197), B 1.1678 (0.0336), L 1.0403 (0.0395); share of B 0.2321; pairs (share of B) 1.414-1.5 2.86 (0.604), 1.5-2 1.07
+          (0.676), above 2 0.01 (0.200); Gamma all 1.0014 (0.0090), A 1.0014 (0.0119)
+    b2, redder pairs, both, 6-20 kAU: level all 1.0729 (0.0212), A 1.0397 (0.0280), B 1.1632 (0.0496), L 1.0320 (0.0579); share of B 0.2292; pairs (share of B) 1.414-1.5 1.83 (0.527), 1.5-2 1.25
+          (0.408), above 2 0.47 (0.214); Gamma all 0.9997 (0.0114), A 1.0003 (0.0154)
+    b2, redder pairs, both, 20-50 kAU: level all 1.0539 (0.0486), A 1.0236 (0.0615), B 1.1321 (0.1031), L fewer than 100 pairs; share of B 0.2295; pairs (share of B) 1.414-1.5 1.56 (0.326), 1.5-2
+          3.15 (0.243), above 2 1.44 (0.150); Gamma all 0.9905 (0.0237), A 0.9923 (0.0308)
+  CASE b3: f 0.30, uniform q: correlation of the simulated heights, companions included, within 0.83 mag: WB5 0.280, paper 0.268; hosts at the lowest mass of the table 0.44 per cent
+    b3, all colours, WB5, 0.2-2 kAU: level all 1.1358 (0.0128), A 1.0797 (0.0184), B 1.2313 (0.0260), L 1.0714 (0.0359); share of B 0.2958; pairs (share of B) 1.414-1.5 8.55 (0.580), 1.5-2 3.48
+          (0.619), above 2 0.00 (0.000)
+    b3, all colours, WB5, 2-6 kAU: level all 1.1408 (0.0160), A 1.0807 (0.0219), B 1.2478 (0.0319), L 1.0780 (0.0458); share of B 0.2936; pairs (share of B) 1.414-1.5 5.81 (0.595), 1.5-2 2.50
+          (0.672), above 2 0.00 (0.333); Gamma all 1.0022 (0.0091), A 1.0005 (0.0132)
+    b3, all colours, WB5, 6-20 kAU: level all 1.1373 (0.0231), A 1.0799 (0.0316), B 1.2411 (0.0453), L 1.0681 (0.0632); share of B 0.2950; pairs (share of B) 1.414-1.5 3.34 (0.570), 1.5-2 1.79
+          (0.537), above 2 0.28 (0.300); Gamma all 1.0007 (0.0115), A 1.0001 (0.0168)
+    b3, all colours, WB5, 20-50 kAU: level all 1.1183 (0.0510), A 1.0698 (0.0667), B 1.2137 (0.0956), L fewer than 100 pairs; share of B 0.2953; pairs (share of B) 1.414-1.5 1.93 (0.404), 1.5-2 3.33
+          (0.275), above 2 1.67 (0.139); Gamma all 0.9921 (0.0234), A 0.9950 (0.0321)
+    b3, all colours, paper, 0.2-2 kAU: level all 1.1442 (0.0191), A 1.0816 (0.0236), B 1.2777 (0.0395), L 1.0793 (0.0618); share of B 0.2780; pairs (share of B) 1.414-1.5 3.95 (0.641), 1.5-2 1.43
+          (0.720), above 2 0.00 (0.000)
+    b3, all colours, paper, 2-6 kAU: level all 1.1507 (0.0278), A 1.0896 (0.0345), B 1.2903 (0.0609), L 1.0804 (0.0908); share of B 0.2767; pairs (share of B) 1.414-1.5 2.00 (0.649), 1.5-2 0.78
+          (0.704), above 2 0.01 (0.000); Gamma all 1.0029 (0.0146), A 1.0038 (0.0194)
+    b3, all colours, paper, 6-20 kAU: level all 1.1417 (0.0408), A 1.0816 (0.0501), B 1.2830 (0.0851), L fewer than 100 pairs; share of B 0.2739; pairs (share of B) 1.414-1.5 1.05 (0.609), 1.5-2
+          0.74 (0.477), above 2 0.23 (0.204); Gamma all 0.9989 (0.0195), A 0.9999 (0.0252)
+    b3, all colours, paper, 20-50 kAU: level all 1.1110 (0.0883), A 1.0582 (0.0949), B fewer than 100 pairs, L fewer than 100 pairs; share of B 0.2758; pairs (share of B) 1.414-1.5 0.59 (0.428),
+          1.5-2 0.96 (0.347), above 2 0.13 (0.255); Gamma all 0.9847 (0.0401), A 0.9908 (0.0485)
+    b3, all colours, both, 0.2-2 kAU: level all 1.1384 (0.0111), A 1.0804 (0.0144), B 1.2453 (0.0215), L 1.0733 (0.0304); share of B 0.2902; pairs (share of B) 1.414-1.5 12.51 (0.599), 1.5-2 4.91
+          (0.649), above 2 0.00 (0.000)
+    b3, all colours, both, 2-6 kAU: level all 1.1433 (0.0144), A 1.0833 (0.0189), B 1.2581 (0.0289), L 1.0785 (0.0402); share of B 0.2893; pairs (share of B) 1.414-1.5 7.81 (0.609), 1.5-2 3.27
+          (0.680), above 2 0.01 (0.143); Gamma all 1.0012 (0.0082), A 1.0012 (0.0113)
+    b3, all colours, both, 6-20 kAU: level all 1.1384 (0.0201), A 1.0804 (0.0275), B 1.2509 (0.0400), L 1.0691 (0.0571); share of B 0.2898; pairs (share of B) 1.414-1.5 4.39 (0.579), 1.5-2 2.52
+          (0.520), above 2 0.50 (0.257); Gamma all 0.9989 (0.0102), A 0.9999 (0.0146)
+    b3, all colours, both, 20-50 kAU: level all 1.1167 (0.0440), A 1.0660 (0.0555), B 1.2182 (0.0842), L fewer than 100 pairs; share of B 0.2909; pairs (share of B) 1.414-1.5 2.52 (0.409), 1.5-2
+          4.30 (0.292), above 2 1.80 (0.147); Gamma all 0.9889 (0.0204), A 0.9929 (0.0269)
+    b3, redder pairs, both, 0.2-2 kAU: level all 1.1373 (0.0122), A 1.0797 (0.0159), B 1.2391 (0.0230), L 1.0723 (0.0320); share of B 0.3045; pairs (share of B) 1.414-1.5 10.32 (0.613), 1.5-2 4.09
+          (0.676), above 2 0.00 (0.000)
+    b3, redder pairs, both, 2-6 kAU: level all 1.1427 (0.0161), A 1.0827 (0.0213), B 1.2529 (0.0319), L 1.0773 (0.0442); share of B 0.3001; pairs (share of B) 1.414-1.5 6.03 (0.616), 1.5-2 2.56
+          (0.696), above 2 0.01 (0.200); Gamma all 1.0014 (0.0091), A 1.0013 (0.0125)
+    b3, redder pairs, both, 6-20 kAU: level all 1.1377 (0.0226), A 1.0803 (0.0310), B 1.2452 (0.0448), L 1.0677 (0.0641); share of B 0.2971; pairs (share of B) 1.414-1.5 3.43 (0.581), 1.5-2 2.04
+          (0.518), above 2 0.47 (0.275); Gamma all 0.9991 (0.0115), A 1.0002 (0.0162)
+    b3, redder pairs, both, 20-50 kAU: level all 1.1089 (0.0510), A 1.0579 (0.0668), B 1.2018 (0.0980), L fewer than 100 pairs; share of B 0.2994; pairs (share of B) 1.414-1.5 1.96 (0.412), 1.5-2
+          3.50 (0.317), above 2 1.45 (0.178); Gamma all 0.9860 (0.0235), A 0.9895 (0.0323)
+  CASE b4: f 0.159 close, 0.212 wide: correlation of the simulated heights, companions included, within 0.83 mag: WB5 0.331, paper 0.326; hosts at the lowest mass of the table 0.41 per cent
+    b4, all colours, WB5, 0.2-2 kAU: level all 1.0714 (0.0120), A 1.0388 (0.0169), B 1.1486 (0.0266), L 1.0349 (0.0312); share of B 0.2346; pairs (share of B) 1.414-1.5 4.15 (0.551), 1.5-2 1.54
+          (0.611), above 2 0.00 (0.000)
+    b4, all colours, WB5, 2-6 kAU: level all 1.0996 (0.0155), A 1.0544 (0.0209), B 1.1989 (0.0328), L 1.0542 (0.0426); share of B 0.2535; pairs (share of B) 1.414-1.5 3.87 (0.594), 1.5-2 1.56
+          (0.664), above 2 0.00 (0.333); Gamma all 1.0131 (0.0092), A 1.0076 (0.0129)
+    b4, all colours, WB5, 6-20 kAU: level all 1.0968 (0.0220), A 1.0537 (0.0301), B 1.1930 (0.0472), L 1.0452 (0.0595); share of B 0.2545; pairs (share of B) 1.414-1.5 2.33 (0.546), 1.5-2 1.25
+          (0.481), above 2 0.28 (0.282); Gamma all 1.0118 (0.0115), A 1.0072 (0.0164)
+    b4, all colours, WB5, 20-50 kAU: level all 1.0830 (0.0494), A 1.0461 (0.0634), B 1.1718 (0.0997), L fewer than 100 pairs; share of B 0.2533; pairs (share of B) 1.414-1.5 1.65 (0.354), 1.5-2 3.11
+          (0.237), above 2 1.66 (0.130); Gamma all 1.0052 (0.0236), A 1.0031 (0.0315)
+    b4, all colours, paper, 0.2-2 kAU: level all 1.0772 (0.0178), A 1.0409 (0.0212), B 1.1934 (0.0441), L 1.0424 (0.0563); share of B 0.2041; pairs (share of B) 1.414-1.5 1.85 (0.633), 1.5-2 0.57
+          (0.674), above 2 0.00 (0.000)
+    b4, all colours, paper, 2-6 kAU: level all 1.1084 (0.0266), A 1.0633 (0.0321), B 1.2417 (0.0652), L 1.0562 (0.0833); share of B 0.2306; pairs (share of B) 1.414-1.5 1.32 (0.640), 1.5-2 0.49
+          (0.694), above 2 0.01 (0.000); Gamma all 1.0144 (0.0148), A 1.0107 (0.0183)
+    b4, all colours, paper, 6-20 kAU: level all 1.1006 (0.0395), A 1.0557 (0.0473), B 1.2381 (0.0912), L fewer than 100 pairs; share of B 0.2269; pairs (share of B) 1.414-1.5 0.73 (0.589), 1.5-2
+          0.60 (0.400), above 2 0.22 (0.173); Gamma all 1.0107 (0.0197), A 1.0070 (0.0245)
+    b4, all colours, paper, 20-50 kAU: level all 1.0769 (0.0856), A 1.0332 (0.1043), B fewer than 100 pairs, L fewer than 100 pairs; share of B 0.2280; pairs (share of B) 1.414-1.5 0.51 (0.389),
+          1.5-2 0.91 (0.286), above 2 0.13 (0.206); Gamma all 0.9992 (0.0407), A 0.9952 (0.0512)
+    b4, all colours, both, 0.2-2 kAU: level all 1.0732 (0.0103), A 1.0395 (0.0135), B 1.1614 (0.0227), L 1.0367 (0.0268); share of B 0.2250; pairs (share of B) 1.414-1.5 6.01 (0.576), 1.5-2 2.11
+          (0.628), above 2 0.00 (0.000)
+    b4, all colours, both, 2-6 kAU: level all 1.1018 (0.0139), A 1.0570 (0.0179), B 1.2090 (0.0302), L 1.0546 (0.0375); share of B 0.2477; pairs (share of B) 1.414-1.5 5.19 (0.606), 1.5-2 2.06
+          (0.671), above 2 0.01 (0.143); Gamma all 1.0127 (0.0083), A 1.0083 (0.0110)
+    b4, all colours, both, 6-20 kAU: level all 1.0978 (0.0192), A 1.0543 (0.0261), B 1.2032 (0.0419), L 1.0459 (0.0539); share of B 0.2477; pairs (share of B) 1.414-1.5 3.06 (0.556), 1.5-2 1.85
+          (0.455), above 2 0.50 (0.233); Gamma all 1.0108 (0.0103), A 1.0070 (0.0143)
+    b4, all colours, both, 20-50 kAU: level all 1.0816 (0.0425), A 1.0432 (0.0531), B 1.1769 (0.0869), L fewer than 100 pairs; share of B 0.2476; pairs (share of B) 1.414-1.5 2.16 (0.362), 1.5-2
+          4.02 (0.248), above 2 1.79 (0.135); Gamma all 1.0030 (0.0206), A 1.0015 (0.0264)
+    b4, redder pairs, both, 0.2-2 kAU: level all 1.0724 (0.0114), A 1.0390 (0.0146), B 1.1554 (0.0245), L 1.0360 (0.0285); share of B 0.2387; pairs (share of B) 1.414-1.5 4.93 (0.589), 1.5-2 1.73
+          (0.663), above 2 0.00 (0.000)
+    b4, redder pairs, both, 2-6 kAU: level all 1.1014 (0.0155), A 1.0567 (0.0202), B 1.2033 (0.0327), L 1.0536 (0.0409); share of B 0.2581; pairs (share of B) 1.414-1.5 3.98 (0.614), 1.5-2 1.59
+          (0.688), above 2 0.01 (0.200); Gamma all 1.0129 (0.0091), A 1.0085 (0.0121)
+    b4, redder pairs, both, 6-20 kAU: level all 1.0972 (0.0217), A 1.0542 (0.0290), B 1.1978 (0.0475), L 1.0453 (0.0603); share of B 0.2553; pairs (share of B) 1.414-1.5 2.39 (0.555), 1.5-2 1.50
+          (0.452), above 2 0.47 (0.249); Gamma all 1.0110 (0.0115), A 1.0072 (0.0157)
+    b4, redder pairs, both, 20-50 kAU: level all 1.0748 (0.0495), A 1.0359 (0.0634), B 1.1610 (0.1017), L fewer than 100 pairs; share of B 0.2567; pairs (share of B) 1.414-1.5 1.70 (0.364), 1.5-2
+          3.28 (0.271), above 2 1.44 (0.164); Gamma all 1.0003 (0.0239), A 0.9982 (0.0315)
+  CASE b5: b2 with motion: correlation of the simulated heights, companions included, within 0.83 mag: WB5 0.344, paper 0.340; hosts at the lowest mass of the table 0.44 per cent
+    b5, all colours, WB5, 0.2-2 kAU: level all 1.1088 (0.0130), A 1.0759 (0.0190), B 1.1861 (0.0287), L 1.0739 (0.0340); share of B 0.2346; pairs (share of B) 1.414-1.5 9.49 (0.368), 1.5-2 21.77
+          (0.274), above 2 10.27 (0.263)
+    b5, all colours, WB5, 2-6 kAU: level all 1.1463 (0.0181), A 1.1110 (0.0241), B 1.2343 (0.0392), L 1.1170 (0.0485); share of B 0.2286; pairs (share of B) 1.414-1.5 9.35 (0.332), 1.5-2 25.94
+          (0.262), above 2 11.63 (0.261); Gamma all 1.0168 (0.0101), A 1.0162 (0.0142)
+    b5, all colours, WB5, 6-20 kAU: level all 1.1576 (0.0245), A 1.1248 (0.0342), B 1.2444 (0.0576), L 1.1188 (0.0728); share of B 0.2291; pairs (share of B) 1.414-1.5 5.36 (0.317), 1.5-2 16.59
+          (0.263), above 2 9.34 (0.260); Gamma all 1.0217 (0.0123), A 1.0225 (0.0179)
+    b5, all colours, WB5, 20-50 kAU: level all 1.1133 (0.0554), A 1.0885 (0.0695), B 1.1905 (0.1167), L fewer than 100 pairs; share of B 0.2268; pairs (share of B) 1.414-1.5 2.10 (0.288), 1.5-2 5.54
+          (0.221), above 2 3.38 (0.187); Gamma all 1.0018 (0.0257), A 1.0054 (0.0331)
+    b5, all colours, paper, 0.2-2 kAU: level all 1.0847 (0.0182), A 1.0481 (0.0218), B 1.2012 (0.0449), L 1.0511 (0.0576); share of B 0.2041; pairs (share of B) 1.414-1.5 2.40 (0.539), 1.5-2 2.25
+          (0.346), above 2 0.52 (0.254)
+    b5, all colours, paper, 2-6 kAU: level all 1.1745 (0.0310), A 1.1384 (0.0372), B 1.2994 (0.0775), L 1.1399 (0.0989); share of B 0.2018; pairs (share of B) 1.414-1.5 4.07 (0.296), 1.5-2 10.15
+          (0.243), above 2 2.59 (0.253); Gamma all 1.0406 (0.0164), A 1.0422 (0.0202)
+    b5, all colours, paper, 6-20 kAU: level all 1.1024 (0.0407), A 1.0675 (0.0489), B 1.2295 (0.0995), L fewer than 100 pairs; share of B 0.1978; pairs (share of B) 1.414-1.5 1.03 (0.401), 1.5-2
+          2.01 (0.261), above 2 0.60 (0.230); Gamma all 1.0080 (0.0200), A 1.0091 (0.0250)
+    b5, all colours, paper, 20-50 kAU: level all 1.0559 (0.0842), A 1.0190 (0.0962), B fewer than 100 pairs, L fewer than 100 pairs; share of B 0.1974; pairs (share of B) 1.414-1.5 0.46 (0.334),
+          1.5-2 0.89 (0.249), above 2 0.13 (0.149); Gamma all 0.9859 (0.0402), A 0.9852 (0.0478)
+    b5, all colours, both, 0.2-2 kAU: level all 1.1013 (0.0109), A 1.0658 (0.0145), B 1.1904 (0.0242), L 1.0683 (0.0285); share of B 0.2250; pairs (share of B) 1.414-1.5 11.89 (0.403), 1.5-2 24.02
+          (0.280), above 2 10.79 (0.263)
+    b5, all colours, both, 2-6 kAU: level all 1.1535 (0.0158), A 1.1188 (0.0205), B 1.2493 (0.0349), L 1.1216 (0.0420); share of B 0.2218; pairs (share of B) 1.414-1.5 13.41 (0.321), 1.5-2 36.09
+          (0.257), above 2 14.23 (0.259); Gamma all 1.0229 (0.0089), A 1.0242 (0.0119)
+    b5, all colours, both, 6-20 kAU: level all 1.1439 (0.0214), A 1.1087 (0.0285), B 1.2411 (0.0502), L 1.1085 (0.0643); share of B 0.2214; pairs (share of B) 1.414-1.5 6.39 (0.330), 1.5-2 18.60
+          (0.263), above 2 9.94 (0.258); Gamma all 1.0185 (0.0109), A 1.0196 (0.0151)
+    b5, all colours, both, 20-50 kAU: level all 1.1001 (0.0465), A 1.0713 (0.0571), B 1.1853 (0.1014), L 1.1822 (0.1171); share of B 0.2202; pairs (share of B) 1.414-1.5 2.56 (0.296), 1.5-2 6.43
+          (0.225), above 2 3.51 (0.185); Gamma all 0.9985 (0.0218), A 1.0019 (0.0274)
+    b5, redder pairs, both, 0.2-2 kAU: level all 1.1021 (0.0120), A 1.0673 (0.0158), B 1.1862 (0.0261), L 1.0691 (0.0306); share of B 0.2387; pairs (share of B) 1.414-1.5 9.98 (0.410), 1.5-2 21.57
+          (0.293), above 2 9.97 (0.285)
+    b5, redder pairs, both, 2-6 kAU: level all 1.1571 (0.0178), A 1.1234 (0.0231), B 1.2481 (0.0389), L 1.1237 (0.0468); share of B 0.2321; pairs (share of B) 1.414-1.5 10.57 (0.332), 1.5-2 30.95
+          (0.264), above 2 13.16 (0.279); Gamma all 1.0238 (0.0098), A 1.0253 (0.0132)
+    b5, redder pairs, both, 6-20 kAU: level all 1.1480 (0.0245), A 1.1140 (0.0323), B 1.2397 (0.0568), L 1.1117 (0.0710); share of B 0.2292; pairs (share of B) 1.414-1.5 5.05 (0.331), 1.5-2 15.85
+          (0.266), above 2 9.39 (0.270); Gamma all 1.0196 (0.0124), A 1.0210 (0.0170)
+    b5, redder pairs, both, 20-50 kAU: level all 1.0958 (0.0548), A 1.0674 (0.0673), B 1.1724 (0.1172), L fewer than 100 pairs; share of B 0.2295; pairs (share of B) 1.414-1.5 2.01 (0.304), 1.5-2
+          5.21 (0.239), above 2 2.99 (0.206); Gamma all 0.9956 (0.0256), A 0.9989 (0.0324)
+  CASE c1: mass x exp(-0.15 delta)
+    c1, all colours, WB5, 0.2-2 kAU: level all 1.0017 (0.0110), A 1.0019 (0.0154), B 1.0691 (0.0315), L 0.9443 (0.0244); share of B 0.1536; pairs (share of B) 1.414-1.5 0.08 (0.803), 1.5-2 0.00
+          (0.000), above 2 0.00 (0.000)
+    c1, all colours, WB5, 2-6 kAU: level all 1.0111 (0.0139), A 1.0025 (0.0184), B 1.0723 (0.0344), L 0.9438 (0.0392); share of B 0.1988; pairs (share of B) 1.414-1.5 0.11 (0.651), 1.5-2 0.01
+          (0.429), above 2 0.00 (0.000); Gamma all 1.0047 (0.0089), A 1.0003 (0.0120)
+    c1, all colours, WB5, 6-20 kAU: level all 1.0075 (0.0198), A 0.9968 (0.0253), B 1.0721 (0.0478), L 0.9466 (0.0571); share of B 0.1930; pairs (share of B) 1.414-1.5 0.31 (0.200), 1.5-2 0.41
+          (0.098), above 2 0.28 (0.036); Gamma all 1.0029 (0.0111), A 0.9974 (0.0144)
+    c1, all colours, WB5, 20-50 kAU: level all 1.0044 (0.0462), A 0.9937 (0.0531), B 1.0669 (0.1046), L fewer than 100 pairs; share of B 0.1901; pairs (share of B) 1.414-1.5 1.09 (0.129), 1.5-2 2.62
+          (0.105), above 2 1.64 (0.075); Gamma all 1.0011 (0.0237), A 0.9956 (0.0277)
+    c1, all colours, paper, 0.2-2 kAU: level all 0.9982 (0.0161), A 0.9976 (0.0191), B 1.0592 (0.0560), L 0.9472 (0.0465); share of B 0.0935; pairs (share of B) 1.414-1.5 0.01 (0.900), 1.5-2 0.00
+          (0.000), above 2 0.00 (0.000)
+    c1, all colours, paper, 2-6 kAU: level all 1.0083 (0.0236), A 1.0068 (0.0283), B 1.0665 (0.0677), L 0.9468 (0.0721); share of B 0.1304; pairs (share of B) 1.414-1.5 0.01 (0.400), 1.5-2 0.01
+          (0.125), above 2 0.01 (0.000); Gamma all 1.0051 (0.0143), A 1.0046 (0.0170)
+    c1, all colours, paper, 6-20 kAU: level all 1.0005 (0.0353), A 0.9988 (0.0415), B fewer than 100 pairs, L fewer than 100 pairs; share of B 0.1078; pairs (share of B) 1.414-1.5 0.12 (0.041),
+          1.5-2 0.34 (0.025), above 2 0.21 (0.000); Gamma all 1.0011 (0.0191), A 1.0005 (0.0227)
+    c1, all colours, paper, 20-50 kAU: level all 0.9938 (0.0796), A 0.9871 (0.0920), B fewer than 100 pairs, L fewer than 100 pairs; share of B 0.1569; pairs (share of B) 1.414-1.5 0.33 (0.169),
+          1.5-2 0.81 (0.138), above 2 0.12 (0.000); Gamma all 0.9971 (0.0406), A 0.9938 (0.0472)
+    c1, all colours, both, 0.2-2 kAU: level all 1.0006 (0.0094), A 1.0003 (0.0123), B 1.0669 (0.0273), L 0.9449 (0.0219); share of B 0.1347; pairs (share of B) 1.414-1.5 0.09 (0.817), 1.5-2 0.00
+          (0.000), above 2 0.00 (0.000)
+    c1, all colours, both, 2-6 kAU: level all 1.0104 (0.0124), A 1.0037 (0.0158), B 1.0712 (0.0312), L 0.9445 (0.0342); share of B 0.1814; pairs (share of B) 1.414-1.5 0.12 (0.625), 1.5-2 0.02
+          (0.267), above 2 0.01 (0.000); Gamma all 1.0035 (0.0080), A 1.0016 (0.0103)
+    c1, all colours, both, 6-20 kAU: level all 1.0058 (0.0174), A 0.9974 (0.0214), B 1.0707 (0.0436), L 0.9481 (0.0505); share of B 0.1720; pairs (share of B) 1.414-1.5 0.43 (0.155), 1.5-2 0.75
+          (0.065), above 2 0.49 (0.020); Gamma all 1.0010 (0.0099), A 0.9984 (0.0124)
+    c1, all colours, both, 20-50 kAU: level all 1.0020 (0.0396), A 0.9920 (0.0464), B 1.0629 (0.0919), L fewer than 100 pairs; share of B 0.1826; pairs (share of B) 1.414-1.5 1.42 (0.138), 1.5-2
+          3.43 (0.113), above 2 1.77 (0.070); Gamma all 0.9983 (0.0206), A 0.9955 (0.0243)
+    c1, redder pairs, both, 0.2-2 kAU: level all 0.9997 (0.0103), A 1.0005 (0.0131), B 1.0684 (0.0302), L 0.9428 (0.0237); share of B 0.1338; pairs (share of B) 1.414-1.5 0.07 (0.879), 1.5-2 0.00
+          (0.000), above 2 0.00 (0.000)
+    c1, redder pairs, both, 2-6 kAU: level all 1.0095 (0.0137), A 1.0046 (0.0176), B 1.0723 (0.0351), L 0.9398 (0.0368); share of B 0.1748; pairs (share of B) 1.414-1.5 0.10 (0.613), 1.5-2 0.02
+          (0.308), above 2 0.01 (0.000); Gamma all 1.0034 (0.0088), A 1.0019 (0.0112)
+    c1, redder pairs, both, 6-20 kAU: level all 1.0051 (0.0195), A 0.9983 (0.0239), B 1.0683 (0.0501), L 0.9483 (0.0549); share of B 0.1641; pairs (share of B) 1.414-1.5 0.36 (0.157), 1.5-2 0.66
+          (0.072), above 2 0.46 (0.022); Gamma all 1.0010 (0.0111), A 0.9987 (0.0136)
+    c1, redder pairs, both, 20-50 kAU: level all 0.9952 (0.0463), A 0.9878 (0.0539), B fewer than 100 pairs, L fewer than 100 pairs; share of B 0.1559; pairs (share of B) 1.414-1.5 1.13 (0.128),
+          1.5-2 2.81 (0.102), above 2 1.42 (0.085); Gamma all 0.9953 (0.0240), A 0.9931 (0.0281)
+  CASE c2: mass x exp(+0.15 delta)
+    c2, all colours, WB5, 0.2-2 kAU: level all 0.9981 (0.0110), A 0.9989 (0.0154), B 0.9349 (0.0275), L 1.0511 (0.0273); share of B 0.1536; pairs (share of B) 1.414-1.5 0.06 (0.000), 1.5-2 0.00
+          (0.000), above 2 0.00 (0.000)
+    c2, all colours, WB5, 2-6 kAU: level all 0.9926 (0.0136), A 0.9982 (0.0183), B 0.9374 (0.0300), L 1.0612 (0.0440); share of B 0.1988; pairs (share of B) 1.414-1.5 0.07 (0.000), 1.5-2 0.01
+          (0.200), above 2 0.00 (0.000); Gamma all 0.9972 (0.0089), A 0.9997 (0.0120)
+    c2, all colours, WB5, 6-20 kAU: level all 0.9930 (0.0196), A 0.9961 (0.0253), B 0.9392 (0.0421), L 1.0656 (0.0640); share of B 0.1930; pairs (share of B) 1.414-1.5 0.32 (0.039), 1.5-2 0.40
+          (0.084), above 2 0.27 (0.027); Gamma all 0.9974 (0.0111), A 0.9986 (0.0144)
+    c2, all colours, WB5, 20-50 kAU: level all 0.9933 (0.0458), A 0.9964 (0.0533), B 0.9441 (0.0946), L fewer than 100 pairs; share of B 0.1901; pairs (share of B) 1.414-1.5 1.07 (0.092), 1.5-2 2.70
+          (0.095), above 2 1.65 (0.074); Gamma all 0.9973 (0.0236), A 0.9985 (0.0278)
+    c2, all colours, paper, 0.2-2 kAU: level all 1.0073 (0.0163), A 1.0072 (0.0193), B 0.9323 (0.0493), L 1.0684 (0.0526); share of B 0.0935; pairs (share of B) 1.414-1.5 0.01 (0.000), 1.5-2 0.00
+          (0.000), above 2 0.00 (0.000)
+    c2, all colours, paper, 2-6 kAU: level all 1.0064 (0.0236), A 1.0125 (0.0285), B 0.9384 (0.0596), L 1.0652 (0.0812); share of B 0.1304; pairs (share of B) 1.414-1.5 0.02 (0.000), 1.5-2 0.01
+          (0.143), above 2 0.01 (0.000); Gamma all 0.9996 (0.0142), A 1.0027 (0.0170)
+    c2, all colours, paper, 6-20 kAU: level all 1.0032 (0.0356), A 1.0073 (0.0419), B fewer than 100 pairs, L fewer than 100 pairs; share of B 0.1078; pairs (share of B) 1.414-1.5 0.14 (0.035),
+          1.5-2 0.35 (0.018), above 2 0.23 (0.000); Gamma all 0.9979 (0.0192), A 1.0000 (0.0227)
+    c2, all colours, paper, 20-50 kAU: level all 0.9951 (0.0801), A 0.9990 (0.0932), B fewer than 100 pairs, L fewer than 100 pairs; share of B 0.1569; pairs (share of B) 1.414-1.5 0.34 (0.139),
+          1.5-2 0.84 (0.132), above 2 0.13 (0.000); Gamma all 0.9932 (0.0407), A 0.9950 (0.0473)
+    c2, all colours, both, 0.2-2 kAU: level all 1.0010 (0.0094), A 1.0020 (0.0123), B 0.9343 (0.0240), L 1.0551 (0.0246); share of B 0.1347; pairs (share of B) 1.414-1.5 0.08 (0.000), 1.5-2 0.00
+          (0.000), above 2 0.00 (0.000)
+    c2, all colours, both, 2-6 kAU: level all 0.9961 (0.0122), A 1.0023 (0.0158), B 0.9376 (0.0273), L 1.0621 (0.0384); share of B 0.1814; pairs (share of B) 1.414-1.5 0.09 (0.000), 1.5-2 0.01
+          (0.167), above 2 0.01 (0.000); Gamma all 0.9990 (0.0080), A 1.0004 (0.0103)
+    c2, all colours, both, 6-20 kAU: level all 0.9955 (0.0172), A 0.9993 (0.0214), B 0.9390 (0.0385), L 1.0658 (0.0565); share of B 0.1720; pairs (share of B) 1.414-1.5 0.46 (0.038), 1.5-2 0.75
+          (0.053), above 2 0.50 (0.015); Gamma all 0.9989 (0.0100), A 0.9989 (0.0124)
+    c2, all colours, both, 20-50 kAU: level all 0.9937 (0.0392), A 0.9970 (0.0466), B 0.9453 (0.0833), L fewer than 100 pairs; share of B 0.1826; pairs (share of B) 1.414-1.5 1.41 (0.104), 1.5-2
+          3.54 (0.103), above 2 1.77 (0.069); Gamma all 0.9985 (0.0205), A 0.9977 (0.0243)
+    c2, redder pairs, both, 0.2-2 kAU: level all 1.0010 (0.0104), A 1.0005 (0.0132), B 0.9352 (0.0264), L 1.0577 (0.0267); share of B 0.1338; pairs (share of B) 1.414-1.5 0.07 (0.000), 1.5-2 0.00
+          (0.000), above 2 0.00 (0.000)
+    c2, redder pairs, both, 2-6 kAU: level all 0.9969 (0.0136), A 1.0016 (0.0175), B 0.9369 (0.0307), L 1.0639 (0.0416); share of B 0.1748; pairs (share of B) 1.414-1.5 0.09 (0.000), 1.5-2 0.01
+          (0.200), above 2 0.01 (0.000); Gamma all 0.9995 (0.0088), A 1.0008 (0.0112)
+    c2, redder pairs, both, 6-20 kAU: level all 0.9964 (0.0193), A 0.9989 (0.0238), B 0.9369 (0.0442), L 1.0713 (0.0616); share of B 0.1641; pairs (share of B) 1.414-1.5 0.41 (0.040), 1.5-2 0.66
+          (0.058), above 2 0.47 (0.016); Gamma all 0.9995 (0.0111), A 0.9995 (0.0136)
+    c2, redder pairs, both, 20-50 kAU: level all 0.9913 (0.0460), A 0.9916 (0.0541), B fewer than 100 pairs, L fewer than 100 pairs; share of B 0.1559; pairs (share of B) 1.414-1.5 1.14 (0.093),
+          1.5-2 2.90 (0.093), above 2 1.43 (0.084); Gamma all 0.9973 (0.0240), A 0.9957 (0.0282)
+
+(d) HOW OFTEN EACH SENTENCE IS MADE, both samples as one; share of skies; columns: a | a x1.05 | b1 | b2 | b3 | b4 | b5 | c1 | c2
+  all colours, L1 B higher: 0.013 | 0.013 | 0.999 | 0.998 | 1.000 | 0.998 | 0.995 | 0.645 | 0.000
+  all colours, L1 B lower: 0.039 | 0.039 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.667
+  all colours, L1 L higher: 0.015 | 0.015 | 0.033 | 0.028 | 0.019 | 0.028 | 0.028 | 0.000 | 0.521
+  all colours, L1 L lower: 0.039 | 0.039 | 0.018 | 0.024 | 0.021 | 0.024 | 0.022 | 0.541 | 0.000
+  all colours, L3 excess 2-6 kAU: 0.020 | 0.996 | 0.029 | 0.024 | 0.033 | 0.117 | 0.606 | 0.020 | 0.020
+  all colours, L3 deficit 2-6 kAU: 0.025 | 0.000 | 0.031 | 0.033 | 0.041 | 0.004 | 0.000 | 0.022 | 0.030
+  all colours, L3 cut upward 2-6 kAU: 0.028 | 0.030 | 0.060 | 0.050 | 0.069 | 0.016 | 0.087 | 0.020 | 0.046
+  all colours, L3 cut downward 2-6 kAU: 0.018 | 0.021 | 0.052 | 0.040 | 0.074 | 0.159 | 0.043 | 0.039 | 0.009
+  all colours, L3 excess 6-20 kAU: 0.024 | 0.973 | 0.050 | 0.056 | 0.060 | 0.136 | 0.393 | 0.022 | 0.024
+  all colours, L3 deficit 6-20 kAU: 0.021 | 0.000 | 0.026 | 0.025 | 0.030 | 0.007 | 0.000 | 0.024 | 0.021
+  all colours, L3 cut upward 6-20 kAU: 0.026 | 0.037 | 0.089 | 0.090 | 0.116 | 0.050 | 0.107 | 0.015 | 0.040
+  all colours, L3 cut downward 6-20 kAU: 0.015 | 0.021 | 0.031 | 0.036 | 0.049 | 0.110 | 0.049 | 0.033 | 0.011
+  all colours, L3 excess 20-50 kAU: 0.024 | 0.415 | 0.036 | 0.029 | 0.024 | 0.044 | 0.060 | 0.022 | 0.026
+  all colours, L3 deficit 20-50 kAU: 0.019 | 0.000 | 0.026 | 0.031 | 0.055 | 0.018 | 0.022 | 0.021 | 0.016
+  all colours, L3 cut upward 20-50 kAU: 0.020 | 0.026 | 0.065 | 0.055 | 0.107 | 0.050 | 0.072 | 0.019 | 0.024
+  all colours, L3 cut downward 20-50 kAU: 0.028 | 0.020 | 0.015 | 0.016 | 0.025 | 0.044 | 0.018 | 0.034 | 0.019
+  all colours, L4 over-represented: 0.001 | 0.003 | 0.925 | 0.801 | 0.946 | 0.853 | 0.301 | 0.007 | 0.001
+  all colours, the rule of L1 (no reading), B higher 2-6 kAU: 0.026 | 0.026 | 0.999 | 0.980 | 0.999 | 0.995 | 0.919 | 0.519 | 0.000
+  all colours, the rule of L1 (no reading), B lower 2-6 kAU: 0.035 | 0.035 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.490
+  all colours, the rule of L1 (no reading), B higher 6-20 kAU: 0.030 | 0.030 | 0.910 | 0.781 | 0.948 | 0.880 | 0.629 | 0.326 | 0.000
+  all colours, the rule of L1 (no reading), B lower 6-20 kAU: 0.019 | 0.018 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.228
+  all colours, the rule of L1 (no reading), B higher 20-50 kAU: 0.022 | 0.022 | 0.275 | 0.203 | 0.346 | 0.276 | 0.181 | 0.092 | 0.005
+  all colours, the rule of L1 (no reading), B lower 20-50 kAU: 0.018 | 0.021 | 0.000 | 0.001 | 0.000 | 0.003 | 0.001 | 0.003 | 0.054
+  all colours, the rule of L1 (no reading), L higher 2-6 kAU: 0.015 | 0.015 | 0.019 | 0.024 | 0.016 | 0.022 | 0.024 | 0.000 | 0.275
+  all colours, the rule of L1 (no reading), L lower 2-6 kAU: 0.029 | 0.029 | 0.016 | 0.016 | 0.013 | 0.015 | 0.011 | 0.270 | 0.000
+  all colours, the rule of L1 (no reading), L higher 6-20 kAU: 0.035 | 0.034 | 0.016 | 0.018 | 0.014 | 0.016 | 0.022 | 0.001 | 0.199
+  all colours, the rule of L1 (no reading), L lower 6-20 kAU: 0.016 | 0.018 | 0.019 | 0.030 | 0.025 | 0.025 | 0.040 | 0.102 | 0.000
+  all colours, the rule of L1 (no reading), L higher 20-50 kAU: 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000
+  all colours, the rule of L1 (no reading), L lower 20-50 kAU: 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000
+  all colours, pairs with u in 1.414-2 in the three closer bins, mean per sky (share of B): 1.2 (0.060) | 2.5 (0.113) | 18.1 (0.646) | 17.1 (0.572) | 35.4 (0.608) | 20.3 (0.585) | 110.4 (0.291) |
+        1.4 (0.190) | 1.4 (0.043)
+  redder pairs, L1 B higher: 0.024 | 0.024 | 0.999 | 0.993 | 0.999 | 0.993 | 0.981 | 0.579 | 0.000
+  redder pairs, L1 B lower: 0.035 | 0.035 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.562
+  redder pairs, L1 L higher: 0.024 | 0.024 | 0.036 | 0.026 | 0.018 | 0.026 | 0.019 | 0.000 | 0.502
+  redder pairs, L1 L lower: 0.030 | 0.030 | 0.018 | 0.026 | 0.022 | 0.026 | 0.024 | 0.520 | 0.000
+  redder pairs, L3 excess 2-6 kAU: 0.020 | 0.991 | 0.028 | 0.024 | 0.033 | 0.104 | 0.542 | 0.024 | 0.015
+  redder pairs, L3 deficit 2-6 kAU: 0.024 | 0.000 | 0.031 | 0.031 | 0.035 | 0.005 | 0.000 | 0.022 | 0.025
+  redder pairs, L3 cut upward 2-6 kAU: 0.025 | 0.030 | 0.070 | 0.044 | 0.084 | 0.019 | 0.099 | 0.022 | 0.044
+  redder pairs, L3 cut downward 2-6 kAU: 0.018 | 0.028 | 0.060 | 0.062 | 0.087 | 0.159 | 0.052 | 0.037 | 0.007
+  redder pairs, L3 excess 6-20 kAU: 0.025 | 0.932 | 0.050 | 0.045 | 0.055 | 0.113 | 0.365 | 0.021 | 0.025
+  redder pairs, L3 deficit 6-20 kAU: 0.018 | 0.000 | 0.028 | 0.031 | 0.031 | 0.010 | 0.000 | 0.019 | 0.016
+  redder pairs, L3 cut upward 6-20 kAU: 0.028 | 0.033 | 0.091 | 0.098 | 0.120 | 0.043 | 0.120 | 0.021 | 0.035
+  redder pairs, L3 cut downward 6-20 kAU: 0.021 | 0.022 | 0.046 | 0.040 | 0.056 | 0.104 | 0.048 | 0.024 | 0.013
+  redder pairs, L3 excess 20-50 kAU: 0.025 | 0.314 | 0.029 | 0.030 | 0.030 | 0.045 | 0.056 | 0.024 | 0.028
+  redder pairs, L3 deficit 20-50 kAU: 0.028 | 0.000 | 0.039 | 0.043 | 0.060 | 0.031 | 0.026 | 0.031 | 0.022
+  redder pairs, L3 cut upward 20-50 kAU: 0.021 | 0.030 | 0.068 | 0.064 | 0.106 | 0.048 | 0.079 | 0.019 | 0.025
+  redder pairs, L3 cut downward 20-50 kAU: 0.033 | 0.026 | 0.044 | 0.035 | 0.052 | 0.066 | 0.036 | 0.031 | 0.029
+  redder pairs, L4 over-represented: 0.001 | 0.001 | 0.858 | 0.693 | 0.900 | 0.744 | 0.220 | 0.007 | 0.001
+  redder pairs, the rule of L1 (no reading), B higher 2-6 kAU: 0.033 | 0.034 | 0.986 | 0.929 | 0.995 | 0.980 | 0.821 | 0.425 | 0.000
+  redder pairs, the rule of L1 (no reading), B lower 2-6 kAU: 0.033 | 0.033 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.001 | 0.405
+  redder pairs, the rule of L1 (no reading), B higher 6-20 kAU: 0.020 | 0.020 | 0.799 | 0.646 | 0.887 | 0.792 | 0.492 | 0.230 | 0.000
+  redder pairs, the rule of L1 (no reading), B lower 6-20 kAU: 0.025 | 0.024 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.188
+  redder pairs, the rule of L1 (no reading), B higher 20-50 kAU: 0.000 | 0.000 | 0.180 | 0.128 | 0.237 | 0.175 | 0.113 | 0.000 | 0.000
+  redder pairs, the rule of L1 (no reading), B lower 20-50 kAU: 0.000 | 0.000 | 0.001 | 0.001 | 0.000 | 0.001 | 0.003 | 0.000 | 0.000
+  redder pairs, the rule of L1 (no reading), L higher 2-6 kAU: 0.011 | 0.011 | 0.020 | 0.029 | 0.014 | 0.021 | 0.019 | 0.000 | 0.249
+  redder pairs, the rule of L1 (no reading), L lower 2-6 kAU: 0.024 | 0.024 | 0.018 | 0.020 | 0.014 | 0.014 | 0.014 | 0.296 | 0.000
+  redder pairs, the rule of L1 (no reading), L higher 6-20 kAU: 0.037 | 0.034 | 0.025 | 0.026 | 0.021 | 0.022 | 0.024 | 0.001 | 0.198
+  redder pairs, the rule of L1 (no reading), L lower 6-20 kAU: 0.014 | 0.016 | 0.024 | 0.029 | 0.028 | 0.030 | 0.043 | 0.086 | 0.000
+  redder pairs, the rule of L1 (no reading), L higher 20-50 kAU: 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000
+  redder pairs, the rule of L1 (no reading), L lower 20-50 kAU: 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000
+  redder pairs, pairs with u in 1.414-2 in the three closer bins, mean per sky (share of B): 1.0 (0.066) | 2.2 (0.112) | 14.5 (0.656) | 13.7 (0.584) | 28.5 (0.620) | 16.1 (0.595) | 94.0 (0.298) |
+        1.2 (0.193) | 1.2 (0.047)
+
+REC ["gam","wb5",0,"all",[1.00101,1.00019,0.99935],[0.00889,0.01105,0.02368]]
+REC ["gam","wb5",0,"A",[1.00002,0.99801,0.99707],[0.01199,0.01441,0.02777]]
+REC ["gam","wb5",0,"B",[1.00161,1.00193,1.00096],[0.02188,0.02764,0.05249]]
+REC ["cut","wb5",0,"A",[-0.001,-0.00218,-0.00228],[0.00753,0.00946,0.01903]]
+REC ["med","wb5",0,"all",[1.0019,0.99885,1.00082],[0.01578,0.01913,0.03597]]
+REC ["med","wb5",0,"A",[1.00116,0.99652,0.99949],[0.01975,0.02308,0.04102]]
+REC ["gam","p1",0,"all",[1.00229,0.99945,0.99523],[0.01422,0.01916,0.04063]]
+REC ["gam","p1",0,"A",[1.00364,1.00021,0.9944],[0.017,0.02267,0.04726]]
+REC ["cut","p1",0,"A",[0.00135,0.00076,-0.00083],[0.00891,0.01192,0.02858]]
+REC ["med","p1",0,"all",[1.00287,0.99809,0.99373],[0.02523,0.03256,0.06181]]
+REC ["med","p1",0,"A",[1.00334,0.99925,0.98959],[0.02847,0.03672,0.07003]]
+REC ["gam","both",0,"all",[1.00124,0.99995,0.9985],[0.00798,0.00994,0.02058]]
+REC ["gam","both",0,"A",[1.00097,0.99863,0.99658],[0.01028,0.01235,0.02431]]
+REC ["gam","both",0,"B",[1.00238,1.00245,1.00148],[0.02034,0.02498,0.04652]]
+REC ["cut","both",0,"A",[-0.00027,-0.00132,-0.00192],[0.00583,0.00739,0.01614]]
+REC ["med","both",0,"all",[1.00187,0.9985,0.99841],[0.01408,0.01684,0.03199]]
+REC ["med","both",0,"A",[1.00161,0.99723,0.99699],[0.0169,0.0198,0.03548]]
+REC ["close",0,0,"all",[0.99959],[0.00936]]
+REC ["close",0,0,"A",[1.00082],[0.01232]]
+REC ["close",0,0,"B",[0.99719],[0.02555]]
+REC ["close",0,0,"L",[0.99748],[0.02321]]
+REC ["close",1,0,"all",[1.06637],[0.01026]]
+REC ["close",1,0,"A",[1.02334],[0.01373]]
+REC ["close",1,0,"B",[1.16976],[0.02297]]
+REC ["close",1,0,"L",[1.02439],[0.0269]]
+REC ["close",2,0,"all",[1.07321],[0.01029]]
+REC ["close",2,0,"A",[1.03955],[0.01352]]
+REC ["close",2,0,"B",[1.16137],[0.02272]]
+REC ["close",2,0,"L",[1.03668],[0.02683]]
+REC ["close",3,0,"all",[1.13841],[0.01107]]
+REC ["close",3,0,"A",[1.08036],[0.01442]]
+REC ["close",3,0,"B",[1.24527],[0.02151]]
+REC ["close",3,0,"L",[1.07331],[0.03044]]
+REC ["close",4,0,"all",[1.07321],[0.01029]]
+REC ["close",4,0,"A",[1.03955],[0.01352]]
+REC ["close",4,0,"B",[1.16137],[0.02272]]
+REC ["close",4,0,"L",[1.03668],[0.02683]]
+REC ["close",5,0,"all",[1.10127],[0.01087]]
+REC ["close",5,0,"A",[1.0658],[0.01451]]
+REC ["close",5,0,"B",[1.19038],[0.02424]]
+REC ["close",5,0,"L",[1.06828],[0.02847]]
+REC ["close",6,0,"all",[1.00058],[0.00936]]
+REC ["close",6,0,"A",[1.00033],[0.01231]]
+REC ["close",6,0,"B",[1.06692],[0.02734]]
+REC ["close",6,0,"L",[0.94494],[0.02194]]
+REC ["close",7,0,"all",[1.00102],[0.00941]]
+REC ["close",7,0,"A",[1.00199],[0.01235]]
+REC ["close",7,0,"B",[0.93431],[0.02395]]
+REC ["close",7,0,"L",[1.0551],[0.02463]]
+REC ["gam","wb5",1,"all",[1.0012,1.00026,0.9966],[0.0096,0.01229,0.02713]]
+REC ["gam","wb5",1,"A",[1.00047,0.99819,0.99376],[0.01272,0.0156,0.03153]]
+REC ["cut","wb5",1,"A",[-0.00074,-0.00206,-0.00284],[0.00773,0.00997,0.0208]]
+REC ["med","wb5",1,"all",[1.00221,0.99883,0.99772],[0.01734,0.02061,0.03879]]
+REC ["med","wb5",1,"A",[1.0015,0.9967,0.9957],[0.02107,0.02514,0.04494]]
+REC ["gam","p1",1,"all",[1.00273,1.00039,0.99488],[0.01638,0.02346,0.05068]]
+REC ["med","p1",1,"all",[1.0042,0.99936,0.99345],[0.02806,0.03723,0.07273]]
+REC ["gam","both",1,"all",[1.00144,1.00022,0.99641],[0.00878,0.01107,0.02398]]
+REC ["gam","both",1,"A",[1.00136,0.99912,0.99447],[0.01117,0.01361,0.02815]]
+REC ["cut","both",1,"A",[-8e-05,-0.0011,-0.00194],[0.00613,0.00809,0.01789]]
+REC ["med","both",1,"all",[1.00226,0.99868,0.99567],[0.01538,0.01843,0.03424]]
+REC ["med","both",1,"A",[1.0021,0.99738,0.99407],[0.01825,0.02185,0.039]]
+REC ["close",0,1,"all",[0.99915],[0.01034]]
+REC ["close",0,1,"A",[1.00016],[0.01315]]
+REC ["close",0,1,"B",[0.99838],[0.02823]]
+REC ["close",0,1,"L",[0.99764],[0.02509]]
+REC ["close",1,1,"all",[1.06552],[0.01129]]
+REC ["close",1,1,"A",[1.02319],[0.01485]]
+REC ["close",1,1,"B",[1.16252],[0.02447]]
+REC ["close",1,1,"L",[1.0239],[0.0284]]
+REC ["close",2,1,"all",[1.07236],[0.01135]]
+REC ["close",2,1,"A",[1.03901],[0.01455]]
+REC ["close",2,1,"B",[1.15541],[0.02449]]
+REC ["close",2,1,"L",[1.03601],[0.02852]]
+REC ["close",3,1,"all",[1.13733],[0.0122]]
+REC ["close",3,1,"A",[1.07968],[0.01591]]
+REC ["close",3,1,"B",[1.23908],[0.02304]]
+REC ["close",3,1,"L",[1.07231],[0.032]]
+REC ["close",4,1,"all",[1.07236],[0.01135]]
+REC ["close",4,1,"A",[1.03901],[0.01455]]
+REC ["close",4,1,"B",[1.15541],[0.02449]]
+REC ["close",4,1,"L",[1.03601],[0.02852]]
+REC ["close",5,1,"all",[1.10209],[0.01198]]
+REC ["close",5,1,"A",[1.06733],[0.01578]]
+REC ["close",5,1,"B",[1.18619],[0.02606]]
+REC ["close",5,1,"L",[1.06912],[0.03058]]
+REC ["close",6,1,"all",[0.99975],[0.01033]]
+REC ["close",6,1,"A",[1.00048],[0.01315]]
+REC ["close",6,1,"B",[1.06835],[0.03023]]
+REC ["close",6,1,"L",[0.9428],[0.02367]]
+REC ["close",7,1,"all",[1.00098],[0.01039]]
+REC ["close",7,1,"A",[1.00051],[0.01317]]
+REC ["close",7,1,"B",[0.93516],[0.02644]]
+REC ["close",7,1,"L",[1.05773],[0.02668]]
+REC ["call","L1 B higher",0,"",[0.0125],[0.99875,0.9975]]
+REC ["call","L1 B lower",0,"",[0.03875],[0.0,0.0]]
+REC ["call","L1 L higher",0,"",[0.015],[0.0325,0.0275]]
+REC ["call","L1 L lower",0,"",[0.03875],[0.0175,0.02375]]
+REC ["call","L3 excess 2-6 kAU",0,"",[0.02],[0.02875,0.02375]]
+REC ["call","L3 deficit 2-6 kAU",0,"",[0.025],[0.03125,0.0325]]
+REC ["call","L3 cut upward 2-6 kAU",0,"",[0.0275],[0.06,0.05]]
+REC ["call","L3 cut downward 2-6 kAU",0,"",[0.0175],[0.0525,0.04]]
+REC ["call","L3 excess 6-20 kAU",0,"",[0.02375],[0.05,0.05625]]
+REC ["call","L3 deficit 6-20 kAU",0,"",[0.02125],[0.02625,0.025]]
+REC ["call","L3 cut upward 6-20 kAU",0,"",[0.02625],[0.08875,0.09]]
+REC ["call","L3 cut downward 6-20 kAU",0,"",[0.015],[0.03125,0.03625]]
+REC ["call","L3 excess 20-50 kAU",0,"",[0.02375],[0.03625,0.02875]]
+REC ["call","L3 deficit 20-50 kAU",0,"",[0.01875],[0.02625,0.03125]]
+REC ["call","L3 cut upward 20-50 kAU",0,"",[0.02],[0.065,0.055]]
+REC ["call","L3 cut downward 20-50 kAU",0,"",[0.0275],[0.015,0.01625]]
+REC ["call","L4 over-represented",0,"",[0.00125],[0.925,0.80125]]
+
+P GATE 0.2-2 kAU: PASS | level B PASS, level L PASS
+GATES SUMMARY 0.2-2 kAU: PASS (level B PASS, level L PASS)
+P GATE 2-6 kAU: PASS | level B PASS, level L PASS, Gamma 1.0 PASS, Gamma 1.05 PASS
+GATES SUMMARY 2-6 kAU: PASS (level B PASS, level L PASS, Gamma 1.0 PASS, Gamma 1.05 PASS)
+P GATE 6-20 kAU: PASS | level B PASS, level L PASS, Gamma 1.0 PASS, Gamma 1.05 PASS
+GATES SUMMARY 6-20 kAU: PASS (level B PASS, level L PASS, Gamma 1.0 PASS, Gamma 1.05 PASS)
+P GATE 20-50 kAU: FAILED | level B PASS, level L PASS, Gamma 1.0 PASS, Gamma 1.05 FAILED | fails: Gamma 1.05 (paper)
+GATES SUMMARY 20-50 kAU: FAILED (level B PASS, level L PASS, Gamma 1.0 PASS, Gamma 1.05 FAILED), NOT READ (its gates of step Q failed)
+GATES SUMMARY sentence "L1 B higher": made on 0.013 of the skies of (a), 0.999 of b1, 0.998 of b2 => READ ON THE SKY
+GATES SUMMARY sentence "L1 B lower": made on 0.039 of the skies of (a), 0.000 of b1, 0.000 of b2 => READ ON THE SKY
+GATES SUMMARY sentence "L1 L higher": made on 0.015 of the skies of (a), 0.033 of b1, 0.028 of b2 => READ ON THE SKY
+GATES SUMMARY sentence "L1 L lower": made on 0.039 of the skies of (a), 0.018 of b1, 0.024 of b2 => READ ON THE SKY
+GATES SUMMARY sentence "L3 excess 2-6 kAU": made on 0.020 of the skies of (a), 0.029 of b1, 0.024 of b2 => READ ON THE SKY
+GATES SUMMARY sentence "L3 deficit 2-6 kAU": made on 0.025 of the skies of (a), 0.031 of b1, 0.033 of b2 => READ ON THE SKY
+GATES SUMMARY sentence "L3 cut upward 2-6 kAU": made on 0.028 of the skies of (a), 0.060 of b1, 0.050 of b2 => READ ON THE SKY
+GATES SUMMARY sentence "L3 cut downward 2-6 kAU": made on 0.018 of the skies of (a), 0.052 of b1, 0.040 of b2 => READ ON THE SKY
+GATES SUMMARY sentence "L3 excess 6-20 kAU": made on 0.024 of the skies of (a), 0.050 of b1, 0.056 of b2 => READ ON THE SKY
+GATES SUMMARY sentence "L3 deficit 6-20 kAU": made on 0.021 of the skies of (a), 0.026 of b1, 0.025 of b2 => READ ON THE SKY
+GATES SUMMARY sentence "L3 cut upward 6-20 kAU": made on 0.026 of the skies of (a), 0.089 of b1, 0.090 of b2 => READ ON THE SKY
+GATES SUMMARY sentence "L3 cut downward 6-20 kAU": made on 0.015 of the skies of (a), 0.031 of b1, 0.036 of b2 => READ ON THE SKY
+GATES SUMMARY sentence "L3 excess 20-50 kAU": made on 0.024 of the skies of (a), 0.036 of b1, 0.029 of b2 => NOT READ ON THE SKY (the bin failed the gates of step Q)
+GATES SUMMARY sentence "L3 deficit 20-50 kAU": made on 0.019 of the skies of (a), 0.026 of b1, 0.031 of b2 => NOT READ ON THE SKY (the bin failed the gates of step Q)
+GATES SUMMARY sentence "L3 cut upward 20-50 kAU": made on 0.020 of the skies of (a), 0.065 of b1, 0.055 of b2 => NOT READ ON THE SKY (the bin failed the gates of step Q)
+GATES SUMMARY sentence "L3 cut downward 20-50 kAU": made on 0.028 of the skies of (a), 0.015 of b1, 0.016 of b2 => NOT READ ON THE SKY (the bin failed the gates of step Q)
+GATES SUMMARY sentence "L4 over-represented": made on 0.001 of the skies of (a), 0.925 of b1, 0.801 of b2 => READ ON THE SKY
+gates done in 670 s
+finished 2026-12-23T15:36:27Z; total run time 670.4 s

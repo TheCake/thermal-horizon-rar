@@ -1,0 +1,84 @@
+dr4_wx_height.py mode selftest; started 2026-12-23T15:24:27Z (UTC, from the clock)
+program calcs/dr4_wx_height.py SHA-256 ad209dbdeff42967d471a2232f9306e3bd3ffd22e3bb996866287231ff9c420d
+imported calcs/dr4_wx_jeans.py SHA-256 11884e00f32fe9df4b2e832d1d4ee3a7723a595912792c18f02238a5d3b751e0
+imported calcs/dr4_wx_form.py SHA-256 efb529fe38a527d81733b3c7016fd1fb12797dde0a66b8ba921ec9c9151b07fa
+imported calcs/dr4_wx_uneq.py SHA-256 3999b6b119758422a197ef03a00853e6197a517a6bed0840e977f5ee7dd33b39
+imported calcs/dr4_wx_rad.py SHA-256 7e5fed1ed96a7f953f797200a8d1045eb33abeb6111eaffa7f34a2cd7341b9e2
+imported calcs/dr4_wx_idx.py SHA-256 0daf60dac902300c4fdeb67ac69daeb3cf32c93f737baf0eed24258c65f31b2c
+imported calcs/dr4_wx_read.py SHA-256 aa5a2525c6da6aa8ee4e44074e2e53edc169c2a0d65d8e7e73b69ede2380ace2 (asserted)
+imported calcs/dr4_wx_common.py SHA-256 9d2aae6c52f46f9a0823794efbfcd80cfcf01730c7e354f708412fa0b75d758a (asserted)
+imported calcs/dr4_wx_e3.py SHA-256 c053408a8f365602465915e6852b7c0d4cb83442d69d2b6cdb8a9591912b1a54
+imported calcs/dr4_wx_match.py SHA-256 951dd7e20fc1953cce10552752e00b2c3d23148779b151112a0dace29eb5536c
+imported calcs/dr4_wx_p1pairs.py SHA-256 1fc72798883325c6d9c749300804e5aafa9834f63d01e999712e79c376f551d9
+imported calcs/dr4_wx_noise.py SHA-256 8ac6112d5c7352875097142050ab2a19447ca695861e97c085b6f7a392acb83a
+(i) ridge and heights on a made-up main sequence
+  [PASS] ridge within 0.031 mag of the line put in (0.10 mag scatter, 8 per cent of the stars lifted by 0.75)
+  [PASS] lift given back: -0.750 (put in -0.750)
+  [PASS] with white dwarfs at its blue end: 8 bins left out, the ridge starts at colour 0.59 (the line put in starts at 0.60)
+  [PASS] lifted stars high, the others on the ridge, no colour outside
+  [PASS] limits of the star classes
+  [PASS] the sixteen combinations of two stars: A, B, L or rest
+(ii) dealings
+  [PASS] all pairs: every dealing uses each pair once and keeps the count of every class in every cell
+  [PASS] all pairs: sums and differences of level over the dealt classes == direct sums, largest difference 1e-12
+  [PASS] a subset: every dealing uses each pair once and keeps the count of every class in every cell
+  [PASS] a subset: sums and differences of level over the dealt classes == direct sums, largest difference 2e-13
+(iii) mass and light of a hidden companion against the table of the scout report (host mass, mass ratio: true over photometric mass, lift at the host)
+  [PASS] host 1.0: factor 1.724, 1.705, 1.581, 1.397; lift 0.753, 0.278, 0.060, 0.012; the host's mass comes back within 2e-16
+  [PASS] host 0.8: factor 1.773, 1.723, 1.578, 1.395; lift 0.753, 0.257, 0.077, 0.020; the host's mass comes back within 4e-16
+  [PASS] host 0.6: factor 1.781, 1.686, 1.559, 1.385; lift 0.753, 0.345, 0.131, 0.055; the host's mass comes back within 6e-16
+  [PASS] host 0.4: factor 1.664, 1.632, 1.508, 1.375; lift 0.753, 0.444, 0.264, 0.080; the host's mass comes back within 3e-16
+  [PASS] twin law: density above 0.9 over that below 6.01 (6); uniform law: mean 0.55
+(iv) the samples
+factor file data/dr4_wx_factors_kke.txt sha256 1a082660e2242b6ef033c0e8308a4d21ba3bccfde0a8778ef678eeb127a2f87f: k [1.054, 1.208, 1.112, 1.078, 1.062], kE [1.499, 1.449, 1.416, 1.449, 1.424] (by
+      angular slice)
+sample wb5: calcs/dr4_wx_common.load_pairs() (properties only; measured velocities removed); main sample 15555 pairs; bins 7741/4904/2384/526; pairs without a surviving reference draw 0
+sample p1: calcs/dr4_wx_p1pairs.load_pairs_p1() (properties only; measured velocities removed); main sample 6154 pairs; bins 3550/1672/779/153; pairs without a surviving reference draw 0
+pairs in both samples: 0
+paper's pairs: 14070; without a radial velocity: catalogue 3780, DR4 rule 89; with one in the catalogue but not under the DR4 rule 0; samples main 6154 (without: 1388, 41)
+BP-RP: EDR3, data/edr3_binaries.fits.gz through data/dr4_wx_height_cols.npz; source ids and G of 21709 clean pairs equal those of the loaders
+  [PASS] the ridge is monotonic: magnitude to colour and back within 4e-16; an equal companion lifts by 0.753 at every mass; lift at the combined colour for q = 0.8, 0.6, 0.4, hosts of 0.25 to 1.2:
+        -0.73 to -0.56, -0.60 to -0.29, -0.29 to -0.09
+  widths of the low side of delta by tenths of colour: 0.242, 0.222, 0.161, 0.143, 0.205, 0.322, 0.422, 0.461, 0.454, 0.391
+  [PASS] wb5: heights without companion: width over the one put in 0.9978, correlation of the two stars 0.548 (put in 0.549)
+  [PASS] wb5: no hosts, every factor 1
+  [PASS] wb5: f = 0.30: hosts 0.296, factor on the speed of pairs with a host 1.126, largest 1.331; 3 pairs below 1 (least 0.984: faint hosts, the light of a companion below 0.102 being that of
+        0.102); hosts at the lowest mass 0.52 per cent
+  [PASS] wb5: skies (c), k = -0.15: true over photometric mass, mean of class B 1.0708, of class L 0.9467, of class A 1.0018
+  [PASS] p1: heights without companion: width over the one put in 0.9983, correlation of the two stars 0.548 (put in 0.549)
+  [PASS] p1: no hosts, every factor 1
+  [PASS] p1: f = 0.30: hosts 0.299, factor on the speed of pairs with a host 1.129, largest 1.337; 0 pairs below 1 (least 1.000: faint hosts, the light of a companion below 0.102 being that of
+        0.102); hosts at the lowest mass 0.38 per cent
+  [PASS] p1: skies (c), k = -0.15: true over photometric mass, mean of class B 1.0670, of class L 0.9423, of class A 0.9961
+(v) C of the reference by class
+  [PASS] 0.2-2 kAU: orbits and noise alone, all 1.0011; A, B, L 0.9997 (s.e. 0.0012), 1.0050 (s.e. 0.0026), 1.0027 (s.e. 0.0023); all within 0.005; with the two geometric terms, all 1.0011; 0.9997,
+        1.0050, 1.0027
+  [PASS] 2-6 kAU: orbits and noise alone, all 0.9982; A, B, L 0.9982 (s.e. 0.0015), 0.9988 (s.e. 0.0029), 0.9976 (s.e. 0.0038); all within 0.005; with the two geometric terms, all 0.9990; 0.9987,
+        0.9993, 0.9993
+  [PASS] 6-20 kAU: orbits and noise alone, all 1.0030; A, B, L 1.0050 (s.e. 0.0026), 0.9991 (s.e. 0.0038), 0.9987 (s.e. 0.0047); all within 0.005; with the two geometric terms, all 1.0194; 1.0177,
+        1.0094, 1.0358
+  [PASS] 20-50 kAU: orbits and noise alone, all 0.9991; A, B, L 1.0036 (s.e. 0.0040), 0.9936 (s.e. 0.0073), 0.9872 (s.e. 0.0098); beyond 0.005 but within three errors of the 200 draws per pair; with
+        the two geometric terms, all 1.1673; 1.1362, 1.1060, 1.2843
+(vi) a factor per pair
+  [PASS] wb5: without noise C of every pair is multiplied by the square of its own factor
+  [PASS] wb5: C 1.1655 with noise added and subtracted, 1.1654 expected (error of the difference 0.0001)
+  [PASS] p1: without noise C of every pair is multiplied by the square of its own factor
+  [PASS] p1: C 1.1673 with noise added and subtracted, 1.1673 expected (error of the difference 0.0001)
+  [PASS] with factors of 1 the simulated sky == dr4_wx_jeans.put_sky bit for bit, companions' motion included
+(vii) sums by cell and class against dr4_wx_jeans and dr4_wx_form
+  [PASS] all classes together: C of sky and reference and its resamples == dr4_wx_jeans.Jeans.equal, largest difference 2e-15
+  [PASS] Gamma == dr4_wx_jeans.gamma: points 2e-15, resamples 6e-10 (its weights are in single precision)
+  [PASS] the median number == dr4_wx_form.Forms.number, largest difference 0e+00
+  [PASS] median number of class A, redder pairs: a resample of unit multiplicities returns the point, 0e+00
+  [PASS] Gamma of class A, and of class B among the redder pairs, at 6-20 kAU == a direct weighted sum, largest difference 2e-16
+  [PASS] the nine cells are terciles of mass and distance of the close pairs of the two full samples
+  [PASS] the bands of u up to 2 of the reference add up to its sums, largest difference 8e-16
+  [PASS] slope of counts put in 1.6 and 0.4: 1.591 (s.e. 0.007), 0.388 (s.e. 0.007)
+(viii) readings, guard
+  [PASS] L1, three sentences for each class
+  [PASS] L3, Gamma of class A
+  [PASS] L3, the change by the cut
+  [PASS] a sentence that failed on the skies of (a) is replaced
+  [PASS] marker and stopped record block, --after-stop frees, a finished record blocks always
+SELFTEST: 46 of 46 PASS
+finished 2026-12-23T15:25:16Z; total run time 49.0 s

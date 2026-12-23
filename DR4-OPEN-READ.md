@@ -2978,3 +2978,117 @@ than 100 pairs is printed as a count only. The skies of (b) deal companions with
 to ruwe, which the clean cut has already used against them, and give their motion, in the
 one case that has it, without regard to their mass or light; the photocentre of an equal
 pair does not move. The cases of (b) and (c) are cases, not measurements.
+
+## Dated addition, 2026-12-23, 15:43 UTC: step P, the program and its gates; readings restated
+
+Committed with the program and before its one run on the sky. The program is
+calcs/dr4_wx_height.py, SHA-256
+ad209dbdeff42967d471a2232f9306e3bd3ffd22e3bb996866287231ff9c420d. Its records so far hold no
+velocity of the sky: data/dr4_wx_height_selftest.txt (46 of 46 checks pass),
+data/dr4_wx_height_gates.txt (800 skies per case, 2,000 dealings) and
+data/dr4_wx_height_skytest.txt (the whole path of the sky run on one simulated sky; the
+twelve identity lines pass). With all classes taken together the program returns the C and
+the Gamma of step Q and the median number of step F.
+
+A deviation from the plan, made before the look. The plan draws the ridge from the 0.5th
+percentile of colour. That percentile is BP-RP 0.036, and in the four bluest of the forty
+bins the running median of M_G is 12.0 to 12.8, where the next bin has 2.90: those four bins
+hold mostly white dwarfs. Taken as worded, 170 white dwarfs would be "on the ridge" with a
+main-sequence mass (a count from colour, G and parallax, made apart; it is in no record).
+The program starts the ridge at BP-RP 0.390 and calls bluer stars "outside". 227 stars and
+202 pairs change class by it (117, 23 and 40 pairs leave classes A, B and L). The sky run
+prints the levels and their differences with the classes as worded as well, as a check
+without a reading.
+
+The classes, from photometry alone (P1). Of the stars of both samples 10.2 per cent are
+high, 76.2 on the ridge, 9.1 low and 4.5 outside (1,940 stars: 857 more than 1.2 mag above,
+407 more than 1.2 below, 672 with a colour out of range, 4 without a colour). High stars
+are 11.6 per cent in the test's sample (called the WB5 pairs in the additions above) and 6.5
+per cent in the paper's. Their share grows with distance (by fifths of distance 8.6 to 13.6
+per cent in the test's sample, 4.4 to 9.1 in the paper's). The two stars' heights correlate
+at 0.535, and at 0.549 for pairs with both within 0.83 mag of the ridge, the value used in
+the simulations. The width of delta is 0.14 to 0.17 mag at BP-RP 1.13 to 1.92 and 0.41 to
+0.43 beyond 2.47. Class B holds 0.135 of the pairs of the close bin. Class B of the paper's
+pairs at 6 to 20 kAU holds 84 pairs, so no level is printed for it.
+
+Gates. On the Newtonian skies (a) every mark is met at 0.2 to 2, 2 to 6 and 6 to 20 kAU,
+for each sample and for both as one (the paper's classes B and L hold fewer than 100 pairs
+at 6 to 20 kAU and have no mark there). For both as one the mean difference of level B
+minus A is -0.0036, -0.0017 and +0.0034 in the three bins and L minus A -0.0033, -0.0018
+and +0.0063 (mark 0.02); Gamma on class A is 1.0010 and 0.9986 at 2 to 6 and 6 to 20 kAU,
+and 1.0510 and 1.0479 with the wide pairs' speeds times 1.05 (mark 0.01). Its scatter per
+sky is 0.0103 and 0.0124, against 0.0080 and 0.0099 for all pairs; the difference between
+the two has a scatter of 0.0058 and 0.0074. At 20 to 50 kAU the mark with speeds times 1.05
+fails for the paper's pairs (1.0368), as in step Q, and the bin is not read; the program
+prints no level there either, which the plan did not say. Every sentence of L1, L3 and L4
+is made in at most 0.039 of the skies of (a), each direction counted apart, so all are read.
+
+The cases, both samples as one. Levels in the close bin with their scatter per sky, Gamma of
+all pairs at 2 to 6 and 6 to 20 kAU, and the number of pairs per sky with u in (1.414, 2]
+in the three closer bins with the share of class B among them. "Twins" is the law six times
+denser above a mass ratio of 0.9; "+ motion" is the second case with the motion of step K
+added; f 0.159 / 0.212 is the rate in the close and in the wide bins.
+
+  case                 all    A               B               L               Gamma          fast pairs
+  (a) Newton           0.9996 1.0008 (0.0123) 0.9972 (0.0255) 0.9975 (0.0232) 1.001, 1.000   1.2 (0.06)
+  (b) f 0.124, twins   1.0664 1.0233 (0.0137) 1.1698 (0.0230) 1.0244 (0.0269) 1.001, 1.000  18.1 (0.65)
+  (b) f 0.159, uniform 1.0732 1.0395 (0.0135) 1.1614 (0.0227) 1.0367 (0.0268) 1.001, 0.999  17.1 (0.57)
+  (b) f 0.30, uniform  1.1384 1.0804 (0.0144) 1.2453 (0.0215) 1.0733 (0.0304) 1.001, 0.999  35.4 (0.61)
+  (b) f 0.159 / 0.212  1.0732 1.0395 (0.0135) 1.1614 (0.0227) 1.0367 (0.0268) 1.013, 1.011  20.3 (0.59)
+  (b) f 0.159 + motion 1.1013 1.0658 (0.0145) 1.1904 (0.0242) 1.0683 (0.0285) 1.023, 1.019 110.4 (0.29)
+  (c) k = -0.15        1.0006 1.0003 (0.0123) 1.0669 (0.0273) 0.9449 (0.0219) 1.004, 1.001   1.4 (0.19)
+  (c) k = +0.15        1.0010 1.0020 (0.0123) 0.9343 (0.0240) 1.0551 (0.0246) 0.999, 0.999   1.4 (0.04)
+
+Without added motion, blended companions at the rates fitted earlier raise the level of all
+pairs by 7 per cent and a rate of 0.30 raises it by 14 per cent. The cut on height removes
+only part of this: class A still reads 2 and 4 per cent high at the two fitted rates and 8
+per cent high at 0.30. With the same rate in every bin and no added motion Gamma stays
+within 0.002 of its value on the skies of (a), for all pairs and for class A; with the
+motion of step K it rises by about 0.02 in both.
+
+What the readings can tell, restated before the look on what these skies show. The rules of
+the plan stand; these sentences go with them.
+- L1. "Higher" for class B is made in 0.995 to 1.000 of the skies with companions, and also
+  in 0.645 of the skies of (c) with k = -0.15, which hold no companion. The sentence on class
+  B alone therefore does not tell a companion from masses that err with the height. The
+  sentence on class L helps in one direction only: "lower" is made in 0.541 of the skies
+  with k = -0.15 and in 0.018 to 0.024 of those with companions, where class L sits within
+  0.01 of the level of class A. If "lower" is made, it speaks for masses that err with the
+  height, as far as the low stars of the sky are like the simulated ones; if it is not
+  made, nothing is decided. The two sentences are quoted together.
+- L2. The simulated skies hold more pairs of class B than the sky (0.225 to 0.231 of the
+  close bin in the first two cases, 0.290 in the third, against 0.135). The simulated
+  heights of single stars have the width of the sky's low side on both sides of the ridge,
+  and the companions come on top. Single stars on the high side dilute class B, so its
+  levels in the table are probably too low for their rates; by how much was not simulated,
+  nor what the width does to class A. The shares in which sentences are made are
+  approximate for the same reason. The rule of L2 is applied as written, but a level of B
+  above a case is not taken to exclude that rate. The sentence of L2 on the pairs on the
+  ridge is made above 1.109, the mean plus twice the scatter of the case f = 0.30.
+- L3. With the same rate of companions in every bin and no added motion "an excess" is made
+  in 0.02 to 0.06 of skies and "the cut changes it" in 0.03 to 0.12 in each direction. With
+  a rate a third higher in the wide bins these are 0.117 and 0.136 (an excess) and 0.159
+  and 0.110 (the cut changes it, downward). With the motion of step K "an excess" on class
+  A is made in 0.606 and 0.393 of skies: the cut does not remove companions that move the
+  star, and an excess is not read as stronger gravity. A factor of 1.05 on the wide pairs'
+  speeds is called an excess in 0.996 and 0.973 of skies. So on class A "it does not
+  differ" speaks against a factor of that size, unless something offsets it, and says
+  little about companions; "no change by the cut is resolved" says almost nothing about
+  them.
+- L4. With mass alone the sentence is made in 0.925 and 0.801 of skies of the first two
+  cases; with the motion of step K, dealt without regard to class, in 0.301, where 110 pairs
+  per sky lie in (1.414, 2] against 17 to 18 from mass alone. "No over-representation is
+  resolved" would not speak against companions that move the star.
+
+Weakness, added. On the skies of (a), in the close bin, "lower" is made more often than
+"higher" (0.039 against 0.013 for class B): both B and L lie 0.003 to 0.004 below A in the
+mean, within the mark, and the cause was not sought. The simulated pairs are less alike in
+height than the sky's once companions are added (correlation 0.27 to 0.34 against 0.549).
+Below 0.102 solar masses the companion's light is that of 0.102. The range of the dealings
+of a difference of level need not be centred on zero, so a difference is quoted with that
+range and never alone. The cases of (b) and (c) are taken one by one; none combines
+companions with masses that err. Gamma of a single sample is not matched in mass and
+distance, as in step Q. The identity lines hold C and Gamma of step Q; the median number of
+step F is printed again in P3 for all pairs and is to be compared with 0.9865 and 0.9947.
+Not exercised before the run: the reading of the measured velocities and the marker file
+of a real run (its guard is tested).
