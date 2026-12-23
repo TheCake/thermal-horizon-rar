@@ -191,17 +191,22 @@ at 2 to 6 kAU, 3.4 times the scatter of their Newtonian simulations above the
 mean, against 0.995 [0.974, 1.018] for the test's pairs, and both samples give
 1.00 at 6 to 20 kAU, where the law's factor is larger. The samples differ at 2
 to 6 kAU mainly through the close pairs used for comparison; the difference is
-not understood. The second statistic exceeds the median one by 2.7 and 2.5 times
-the scatter of their difference in Newtonian simulations, which is unexplained,
-and it puts the pairs' dynamical masses at 1.15 to 1.22 times their photometric
-ones for the assumed distribution of semi-major axes, which is not explained
-either. At 20 to 50 kAU no value is quoted, because the checks on simulated data
-fail there. For Paper 1's pairs the Newtonian value of the ratio of median
-velocities that the paper reports as a residual (1.060 against 1.010 to 1.020
-modelled) is 1.02 to 1.09, depending on the eccentricity law and the hidden
-companions assumed, so the residual does not establish an excess; the paper's
-notice of 2026-12-22, updated on 2026-12-23, gives the numbers and the cautions.
-The records name the files with the archive job identifiers and creation times.
+not understood. Photometric mass errors that depend only on a star's absolute
+magnitude and height above the main sequence do not explain Paper 1's
+main-sequence value of 1.062: with true masses 0.8 to 1.6 times the photometric
+ones they raise it by at most 1.3%, and with the close pairs weighted to the
+wide pairs' mix of these properties it is 1.063 [1.030, 1.096]. The second
+statistic exceeds the median one by 2.7 and 2.5 times the scatter of their
+difference in Newtonian simulations, which is unexplained, and it puts the
+pairs' dynamical masses at 1.15 to 1.22 times their photometric ones for the
+assumed distribution of semi-major axes, which is not explained either. At 20 to
+50 kAU no value is quoted, because the checks on simulated data fail there. For
+Paper 1's pairs the Newtonian value of the ratio of median velocities that the
+paper reports as a residual (1.060 against 1.010 to 1.020 modelled) is 1.02 to
+1.09, depending on the eccentricity law and the hidden companions assumed, so
+the residual does not establish an excess; the paper's notice of 2026-12-22,
+updated on 2026-12-23, gives the numbers and the cautions. The records name the
+files with the archive job identifiers and creation times.
 
 ## What we do NOT claim
 
