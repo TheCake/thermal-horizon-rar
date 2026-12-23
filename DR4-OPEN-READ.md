@@ -3830,3 +3830,166 @@ delta is M_G minus the ridge, so a star above the ridge has a negative delta.
     sample reads below 1 with the fast pairs set aside, and what the trims give on skies with masses
     that err, which were not simulated; what the pairs above 1.414 are; whether the paper's value at
     2 to 6 kAU is chance in one bin of one sample; 20 to 50 kAU, not read.
+
+## Dated addition, 2026-12-23, 20:45 UTC: step C, the close pairs of the two samples; plan
+
+Written and published before the look it describes. Descriptive; no archive query; no test; no
+probability moves. Pairs, samples, bins, the reference, the statistic C, the heights, the
+classes, the seven numbers of the kinds of stars and the balance are those of steps Q, P and W.
+
+Why. Step W left the two samples on opposite sides of 1 at 2 to 6 kAU and found that they
+differ in their close bins. With both stars on the ridge the level (dynamical over photometric
+mass for a^-1.6) is 1.047, 1.182 and 1.046 for the paper's pairs at 0.2 to 2, 2 to 6 and 6 to 20
+kAU, and 1.147, 1.136 and 1.155 for the test's sample. In the close bin the test's level is the
+higher in every part of twelve properties taken one at a time. The question put here: what
+separates the close pairs of the two samples, and does it bear on the paper's excess at 2 to 6
+kAU?
+
+How the two lists were cut, from the programs that made them. Both take the same cuts on the
+EDR3 catalogue (chance-alignment ratio below 0.01, parallax over error above 20, parallaxes of
+the two stars agreeing within 3 errors, 2.6 < M_G < 14.2, 200 to 50,000 AU) but for three. The
+paper's pairs have both parallaxes above 5 mas and sigma_E < 0.03 km/s, with
+    sigma_E = 4.74047 / parallax x sqrt(sum of the four EDR3 proper-motion errors squared).
+The test's sample has parallaxes above 4 mas and the same statistic below 0.03 km/s on EDR3
+errors scaled to the size forecast for DR4 (factors 0.24 to 0.36 by magnitude), and it leaves
+out the paper's pairs. A pair of the test's sample with both stars above 5 mas is therefore
+there because its sigma_E is 0.03 km/s or more (27,007 of the 38,772 listed); the other 11,765
+have a star between 4 and 5 mas. The clean half is cut at the median of the larger DR4 ruwe of
+each sample apart: 1.0540 for the paper's pairs and 1.0716 for the test's sample.
+
+The thought to be tried. A star's formal error in EDR3 is large because the star is faint,
+because it was scanned less often, or because its images did not fit the motion of a single
+star (the errors grow with the excess noise of the fit). The third sorts stars by unseen
+companions. A cut on sigma_E would then take out of the paper's list pairs whose stars are
+moved by a companion and send them to the other sample. In a close pair (circular speed about
+1 km/s) only a strongly moved star changes the speeds; at 2 to 6 kAU (0.4 km/s) a weakly moved
+one does, and the cut may leave it in. Against the thought: the same motion is a larger part
+of the circular speed in a wider pair, so pairs sent away should raise the other sample's
+level more at 2 to 6 kAU than in the close bin, unless they leave it there through the
+catalogue's cut on relative motion or the trim at u = 2; a star's motion can be changed by a
+companion with little excess noise, and the reverse; a companion too tight to move the
+photocentre adds mass and leaves the errors alone; and in both samples the level of the close
+bin follows neither the DR4 ruwe inside the clean half nor the change of motion between the
+releases (step W, W4). The other readings in play: the composition of the samples (the test's
+stars are fainter and lighter, and the level follows the kind of star), the different clean
+cuts, and chance.
+
+Definitions.
+- sigma_E as above, from the EDR3 errors, for every pair of both samples. The baseline error
+  sigma_B: the same with each of a star's two EDR3 proper-motion errors replaced by the median
+  of that error among the stars of both lists of the same G (running median, 40 parts of equal
+  number). e = sigma_E / sigma_B, the excess of error. The lists were themselves cut on these
+  errors, so sigma_B is the baseline of the selected lists, not of all stars. Read beside e,
+  from the catalogue file on disk: the larger EDR3 ruwe of the pair, the larger EDR3
+  excess-noise significance, the larger ipd_frac_multi_peak, the smaller number of visibility
+  periods.
+- Shared range: both parallaxes above 5 mas. The low side: sigma_E < 0.03 km/s (the paper's
+  pairs); the high side: sigma_E >= 0.03 (the test's pairs of the shared range). Classes of the
+  test's pairs, for description: far (a star between 4 and 5 mas); baseline above the cut
+  (shared range, sigma_B >= 0.03); baseline below the cut (shared range, sigma_B < 0.03 <=
+  sigma_E, so e above 1).
+- The common clean cut: larger DR4 ruwe up to 1.0540 on both sides. It is used wherever the
+  two samples are compared; each sample's own cut is printed beside.
+- Bands. The overlap interval of sigma_B runs from the 5th percentile of the high side to the
+  95th percentile of the low side (close pairs, common clean cut). Eight bands of sigma_B with
+  equal numbers of the close pairs inside it; pairs outside the interval are left out, and the
+  share of each side that stays is printed. Bands and edges are fixed from the whole set and
+  are not drawn again in the resamples.
+- Across the cut. In a bin, the pairs of the high side get weights exp(theta Z) such that
+  their composition equals that of the low side: Z holds the seven numbers of step W and the
+  band (so both sides have the same distribution over the bands). Then
+      kappa = level of the weighted high side / level of the low side,
+  the factor by which the pairs with the larger EDR3 errors stand above those with the
+  smaller, at equal baseline error and kinds of stars. D = ln kappa at 2 to 6 kAU minus ln
+  kappa in the close bin. Ranges: 5th to 95th over 2,000 resamples of the pairs of both sides
+  and both bins together, the weights solved again; failed solves are counted. Not formed if
+  the effective number of a side is below 300, or if more than 0.05 of the solves fail.
+- Between the samples, for description: rho = level of a set S of the test's pairs weighted to
+  the composition (seven numbers) of the paper's pairs of the same bin, over the level of the
+  paper's pairs; a wider rho with ln distance, ln total photometric mass, G of the fainter
+  star, ln projected separation and the larger DR4 ruwe added. Printed with every weighted
+  number: the effective number, the largest share of the weight held by one pair, and the
+  difference of the weighted means of distance, of both magnitudes, of angular separation and
+  of ruwe from the target in units of the target's spread.
+
+C0. Before any velocity, printed with the gates: by sample, class and bin, for class A and for
+    all pairs, the counts; the medians of sigma_E, sigma_B, e, the EDR3 columns read beside,
+    the larger DR4 ruwe, G of the fainter star and the distance; the number of far pairs with
+    sigma_E below 0.03 km/s; the counts of the classes with sigma_B from 20 and from 80 parts
+    and with the median taken by G and number of visibility periods; the bands with the counts
+    of both sides; the effective numbers and the other diagnostics of every weighted number.
+C1. Across the cut at equal baseline error: kappa at 0.2 to 2, 2 to 6 and 6 to 20 kAU, and D,
+    with ranges. Beside: the same with each sample's own clean cut; with the pairs above u =
+    1.414 set aside on both sides; the two terms of C apart (along and across the line joining
+    the stars); the share of pairs with u in (1.414, 2] on each side.
+C2. Between the samples at equal kinds of stars: rho and the wider rho by bin for the test's
+    sample (common clean cut) and for its three classes apart. The far class cannot be made
+    alike in distance; its numbers are description only.
+C3. The dose inside each sample, in the close bin and at 2 to 6 kAU: the level in thirds of e
+    (edges from the clean close pairs of that sample), each third weighted to the composition
+    of the sample's whole bin; the contrast of the upper against the lower third with its
+    range; the share of pairs with u in (1.414, 2] in each third. The same in thirds of the
+    larger EDR3 ruwe and of the larger excess-noise significance.
+
+Simulated skies, before the sky; they use the sky's photometry and astrometric errors and no
+velocity of the sky. They hold the pairs that passed the cuts and draw no selection again; in
+(a) to (c) nothing links a star's errors to its motion.
+(a) Newtonian skies with the photometric masses true. The mean over skies of every kappa and
+    rho within 0.01 of 1, of D and of every contrast of C3 within 0.01 of 0. The scatter over
+    skies of each number is its unit below, and each number is read against its mean on these
+    skies. The share of skies in which the range of a number holds its value on the skies'
+    mean is printed. What fails a mark is not read.
+(b) The masses err with the kind of star (the two cases of step W): every kappa and every rho
+    of seven numbers within 0.01 of 1.
+(c) Power, for each reading apart. The skies of (a) with the orbital speeds times sqrt(1.10)
+    for the close pairs of the high side (R1; R2 by D); for the upper third of e in the test's
+    close bin (R3); for the paper's pairs at 2 to 6 kAU (R4). Printed: the mean of the number
+    and the share of skies in which the sentence names it.
+(g) The motion of unseen companions at the matched shares of step K, as in step W: every
+    number of C1 to C3, printed without a mark.
+(p) A purge, printed without a mark. One share f of the pairs at every separation has a star
+    moved by a companion (f = 0.05 and 0.10; kicks of step K). A draw whose kick exceeds x
+    mas/yr on the sky (x = 0.3 and 1.0) is taken out of the low side with probability 1, and
+    in a second case 0.5, and such draws are added to the high side in the proportion of the
+    two counts. Printed for each setting: the levels by bin and side, kappa in the three bins
+    and D, Gamma_bal of each sample and of both, the shares of pairs with u in (1.414, 2], and
+    the share of the moved pairs lost to the catalogue's cut and to the trim, by bin. A purge
+    answers the question only if one setting gives the sky's kappa in all three bins, the
+    shares of fast pairs and both samples' Gamma_bal together; a share and a threshold chosen
+    to resemble the sky in one of them explain nothing.
+(e) The share of skies of (a) and of (b) in which each sentence below is made, and in which
+    any of the sentences that name a direction is made. A sentence wrong in more than 0.05 of
+    the skies of (a) or of (b) is not read on the sky.
+(f) Identity. On the sky the levels and Gamma_bal of step W are reproduced to the last printed
+    digit before any new number is printed.
+
+Readings fixed now, on class A with the common clean cut; all pairs are quoted beside them.
+R1. The close bin across the cut. kappa against its mean and scatter on (a). Beyond twice the
+    scatter and with a range that excludes that mean: "at equal baseline error and kinds of
+    stars, the close pairs with the larger EDR3 errors stand higher" (or "lower"); otherwise
+    "no difference of the close pairs across the cut is resolved".
+R2. The two bins. D by the same rule: "the cut separates the close pairs more than the pairs
+    at 2 to 6 kAU" (D below zero), "less" (above), or "no difference between the two bins is
+    resolved".
+R3. The dose in the close bin of the test's sample. The contrast in e by the same rule:
+    "between the lowest and the highest third of the excess of EDR3 error the level of the
+    close pairs rises" (or "falls"); otherwise "no difference between the thirds is resolved".
+    It is a contrast of two thirds, not a trend.
+R4. The paper's pairs at 2 to 6 kAU against like pairs of the test's sample. 1 / rho there by
+    the same rule: "at equal kinds of stars the paper's pairs at 2 to 6 kAU stand above the
+    test's", "below", or "no difference is resolved". The same for the close bin.
+- A difference across the cut does not show companions by itself: e also follows crowding and
+  the scanning. No cause is concluded from one sentence; no verdict on a law of gravity is
+  drawn. The question was chosen after step W showed the close bins to differ, so R4 in the
+  close bin repeats what was seen; R1 to R3 were not seen.
+
+Weakness, stated now. sigma_B uses the magnitude alone and comes from stars that were cut on
+their errors, so e carries the scanning and the selection with the excess noise; C0 shows how
+far the classes depend on it. Weights make compositions equal in their means, not in every
+respect; the two samples overlap little in apparent brightness, and what cannot be made alike
+is printed as such. The skies know nothing of a link between astrometric error and unseen
+companions but for the sketch of (p), whose link is assumed; a companion too tight to disturb
+the astrometry raises the level with no dose in e, and cancels in a ratio of bins only if its
+share of the mass is the same in both. The DR4 excess noise of the two samples comes from
+different archive tables and is not used. The readings are four and the rest is description.
+If the paper's excess is chance in one bin of one sample, nothing here will remove it.
