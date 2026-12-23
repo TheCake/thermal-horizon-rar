@@ -2131,3 +2131,117 @@ through the difference between the releases. The weighting of S4 leaves the hist
 precision cuts, the brightness and the unseen companions unmatched. An error common to the
 simulated skies and the reference passes every gate. The upper end of the window (0.995) is
 not varied.
+
+## Dated addition, 2026-12-23, 12:43 UTC: step Q, a statistic that needs no eccentricity law; plan
+
+Written and published before the look it describes. Descriptive; no archive query; no test; no
+probability moves. Pairs, samples, bins and the reference are those of steps R to F.
+
+Why. Every number of this record so far compares medians of the scaled speed with a reference
+that must assume how eccentric the orbits are, and steps I to F were spent on that assumption.
+Stellar dynamics has a statistic that does not need it. For bound pairs in a steady state,
+oriented at random, with semi-major axes following a power law a^-alpha and eccentricities
+distributed alike at every semi-major axis, the spherical Jeans equation, projected on the
+sky, gives at a fixed projected separation s
+
+    C = lambda <v_par^2> s / (G M) + mu <v_perp^2> s / (G M) = 1,
+    mu = Gamma((alpha+1)/2) Gamma((alpha+5)/2) / [Gamma((alpha+2)/2) Gamma((alpha+4)/2)],
+    lambda = (alpha + 1) mu,
+
+where v_par and v_perp are the components of the relative velocity on the sky along and across
+the line joining the two stars. It holds for any distribution of eccentricities: more radial
+orbits move weight from the second term to the first and the sum does not change. For alpha =
+1 the coefficients are those of the proper-motion mass estimator of Leonard and Merritt (1989,
+ApJ 339, 195), which is a mean over a whole cluster; the relation here is the same balance at
+one projected separation. A force stronger by a constant factor at the separations that
+contribute raises C by that factor. We have not found it used on wide pairs; that is not a
+claim that it is new. It needs true masses, orbital phases uniform in time, and a sample
+chosen without regard to the relative velocity at given separation and mass.
+Checked on simulated orbits (calcs/dr4_wx_jeans_check.py, record data/dr4_wx_jeans_check.txt,
+no data of the sky): for seven eccentricity laws from circular orbits to e = 0.99 and alpha =
+1.0, 1.5, 2.0, C lies within 0.11 per cent of 1 in all 21 cases, where the median of the
+scaled speed differs by 59 to 74 per cent between the laws. The same record gives what breaks
+it: a slope alpha wrong by 0.2 moves C by about 3 per cent; a noise variance wrong by a tenth
+moves it by 0.5, 2 and 5 per cent at a noise of 0.1, 0.2 and 0.3 circular speeds per
+component; five per cent of pairs with an unseen companion add 2 to 7 per cent, and more the
+wider the pair if the added speed is fixed in km/s; a share of very eccentric orbits present
+only at semi-major axes below 6 units moves the ratio of C between wide and close pairs by at
+most 0.6 per cent (the ratio of medians by 1.9); a force 10 per cent stronger beyond 6 units
+reads 10 per cent high at 6 to 20 units and 3 to 4 per cent high at 2 to 6.
+
+Definitions. u_par and u_perp are a pair's two components in units of sqrt(G M / s), from the
+relative velocity as read in steps R to F; n_par and n_perp are the pair's noise variances in
+the same units, from its covariance times the noise factor of step N. The weights use alpha =
+1.6, the separation law of the reference (lambda = 4.010, mu = 1.542). Per bin
+
+    C = lambda mean(u_par^2 - n_par) + mu mean(u_perp^2 - n_perp),
+
+over pairs with u at or below 2: without noise a bound pair cannot exceed 1.414, and in the
+check this trim changes C by less than 0.2 per cent for a noise up to 0.25 circular speeds per
+component, while a trim at 1.5 changes it by up to 5 per cent. The trim is a cut on the
+relative velocity, which step R did not allow itself; the numbers without it and with trims at
+1.5 and 2.5 are printed beside. One per cent of pairs just below the trim, moving along the
+line, would raise C by 16 per cent (lambda x 4 x 0.01): the tail is this statistic's weak
+side.
+
+Q1. Against the reference. C for the sky and for the reference simulated pair by pair (noise,
+    the two geometric terms, the catalogue's cut, the same trim, the same subtraction), and
+        Gamma = sqrt{ [C_sky / C_ref]_bin / [C_sky / C_ref]_close bin },
+    the scale of the speeds of a wide bin relative to the close bin, comparable with the
+    number of step R. For each sample and for both as one (anchor matched as in step M), with
+    5th to 95th ranges over 2,000 resamples. The reference has the two-part form of step F as
+    fitted.
+Q2. Without any simulated orbit: C of the sky alone per bin, which under Newton is the mean
+    ratio of dynamical to photometric mass, and the square root of its ratio between a wide
+    bin and the close bin. Beside it the same with alpha = 1.0, 1.3 and 2.0 in the weights,
+    and the size of the two geometric terms in C as the reference gives it.
+Q3. The two terms apart, per bin and sample: mean(u_par^2 - n_par) and mean(u_perp^2 -
+    n_perp), sky and reference. A description: it shows where a difference between sky and
+    reference sits.
+
+Gates on simulated skies, before the sky.
+(a) The form does not matter. Skies drawn with one power law of index 0.5, 1.0, 1.6 and 2.5,
+    with the two-part form of step F's gate (a), and with the two-part form that differs from
+    bin to bin (gate (a2) of step F), all read against ONE reference of index 1.0 in every
+    bin: in each wide bin the mean of Gamma lies within 0.01 of 1 for each of the six truths,
+    and the largest minus the smallest of the six means is at most 0.01. A bin that fails is
+    not read. Printed beside it: the number of step R on the same skies against the same
+    reference. (Which reference is used on the sky then changes Gamma by an amount that does
+    not depend on the sky; that amount is printed for references of index 1.0 and 2.0 against
+    the two-part one.)
+(b) Skies of the two-part kind with the wide pairs' orbital speeds times 1.05 and times 0.95,
+    the factor applied before noise, geometric terms and the catalogue's cut: the mean of
+    Gamma within 0.01 of 1.05 and of 0.95. A bin that fails is not read.
+(c) Printed without a pass mark, the shift of Gamma for: unseen companions at 1, 2 and 4
+    times the matched share (the skies of step K) against a reference without them; a true
+    noise 1.25 and 0.8 times the assumed; the radial-velocity term drawn at 70 km/s; skies
+    whose separation law is a^-1 and a^-2 read against the reference of a^-1.6.
+(d) The scatter of Gamma per sky; on 100 skies the share whose 5th to 95th range holds 1; the
+    mean and the scatter over skies of the difference between Gamma and the number of step F.
+(e) Q2 on the Newtonian skies of (a): the mean of its square-root ratio lies within 0.01 of 1,
+    else Q2 is printed without a reading.
+(f) Identity. On the sky the numbers of the twenty-fourth addition are reproduced to the last
+    printed digit before any new number is printed.
+
+Readings fixed now, for both samples as one, in each wide bin that passes its gates.
+- Gamma is quoted with its range and with its distance from its mean on the Newtonian two-part
+  skies of (a) in units of their scatter. Within twice the scatter: "it does not differ from
+  1"; above: "an excess"; below: "a deficit".
+- The two statistics: the difference between Gamma and the number of step F, minus its mean
+  in (d), against its scatter in (d). Within twice: "the two statistics are compatible".
+  Otherwise "they differ", and neither is preferred: unseen companions and noise raise Gamma
+  more than the median, a wrong eccentricity law moves the median and not Gamma.
+- An excess is reported with the multiple of the matched share of unseen companions that
+  would produce it, by interpolation in (c), and is not read as stronger gravity.
+- No verdict on a law of gravity is drawn.
+
+Weakness, stated now. Second moments heed the tail: unseen companions and a wrong noise count
+for more here than in a median, and both grow with separation in scaled units, as a stronger
+force would. Photometric masses with a scatter of a tenth raise C by about 1 per cent, and
+any error of the masses enters in full; what is common to the bins cancels in Gamma, what
+differs between them does not. The identity needs a population without a scale; the share of
+step F ends near 6 kAU and the separation law may bend, which gate (a) covers only for the
+truths it holds. The slope alpha enters the weights; Q2 prints what it costs. Pairs that are
+not bound, or not in a steady state, are outside the identity. The reach is that of the
+median, not better: about 1.4 per cent on the scale of the speeds for two bins of 6,500 and
+3,200 pairs in the check.

@@ -1,0 +1,191 @@
+
+=== 1. COEFFICIENTS   [0 s]
+ alpha gamma      k     lambda      mu   lam+mu  dlnQ/dalpha at fixed moments (circ, thermal, radial)
+  1.0   3.0  0.785398 3.395305 1.697653 5.092958   -0.030 +0.136 +0.303
+  1.3   3.3  0.809279 3.703257 1.610112 5.313369   -0.007 +0.145 +0.277
+  1.5   3.5  0.822504 3.907928 1.563171 5.471099   +0.004 +0.147 +0.262
+  1.6   3.6  0.828464 4.010100 1.542346 5.552447   +0.009 +0.148 +0.255
+  2.0   4.0  0.848826 4.417865 1.472622 5.890486   +0.022 +0.147 +0.230
+
+=== 2. MONTE CARLO, a in [0.3, 3000] (4 decades), window s in [1,3]; 2e7 orbits per case   [0 s]
+(largest r of the smallest orbit is 0.6 < 1; upper end is 1000 x the window's top)
+ alpha form          pairs      Q       se     (Q-1)%  <u_par^2> <u_perp^2>  median u | scale-free check Q, se
+  1.0  circular      2386842 1.00020 0.00026 +0.020   0.0983    0.3926    0.6756  | 0.99984 0.00028
+  1.0  uniform       2386320 1.00096 0.00050 +0.096   0.1638    0.2620    0.6050  | 0.99947 0.00055
+  1.0  thermal       2385204 0.99968 0.00059 -0.032   0.1962    0.1964    0.5491  | 1.00019 0.00064
+  1.0  e^2.5         2388405 1.00052 0.00066 +0.052   0.2234    0.1426    0.4996  | 1.00029 0.00072
+  1.0  e=0.9         2384398 1.00111 0.00073 +0.111   0.2576    0.0746    0.4236  | 1.00020 0.00080
+  1.0  e=0.99        2385970 0.99916 0.00082 -0.084   0.2904    0.0078    0.3681  | 0.99976 0.00089
+  1.0  thermal+10%   2386178 1.00055 0.00061 +0.055   0.2054    0.1787    0.5363  | 1.00065 0.00067
+        spread of the median u over the seven forms: 58.8 %
+  1.5  circular      4086644 1.00003 0.00019 +0.003   0.0914    0.4113    0.6891  | 1.00000 0.00028
+  1.5  uniform       4356139 1.00000 0.00039 -0.000   0.1543    0.2541    0.5926  | 0.99976 0.00056
+  1.5  thermal       4486888 0.99991 0.00044 -0.009   0.1828    0.1827    0.5301  | 1.00037 0.00064
+  1.5  e^2.5         4598821 0.99952 0.00049 -0.048   0.2044    0.1284    0.4797  | 0.99933 0.00070
+  1.5  e=0.9         4738888 1.00011 0.00053 +0.011   0.2308    0.0629    0.4044  | 0.99950 0.00077
+  1.5  e=0.99        4887728 1.00021 0.00058 +0.021   0.2535    0.0062    0.3480  | 0.99981 0.00083
+  1.5  thermal+10%   4522416 0.99986 0.00046 -0.014   0.1898    0.1650    0.5158  | 0.99995 0.00067
+        spread of the median u over the seven forms: 67.1 %
+  2.0  circular      3143611 0.99978 0.00022 -0.022   0.0849    0.4242    0.6981  | 1.00037 0.00030
+  2.0  uniform       3665331 0.99989 0.00044 -0.011   0.1454    0.2427    0.5750  | 0.99891 0.00060
+  2.0  thermal       3929439 0.99980 0.00049 -0.020   0.1697    0.1698    0.5103  | 0.99963 0.00068
+  2.0  e^2.5         4139647 0.99938 0.00053 -0.062   0.1872    0.1169    0.4610  | 0.99929 0.00072
+  2.0  e=0.9         4416492 0.99979 0.00056 -0.021   0.2072    0.0574    0.3894  | 0.99978 0.00077
+  2.0  e=0.99        4680385 1.00053 0.00059 +0.053   0.2246    0.0057    0.3309  | 0.99971 0.00083
+  2.0  thermal+10%   3997814 0.99920 0.00051 -0.080   0.1756    0.1517    0.4943  | 1.00060 0.00070
+        spread of the median u over the seven forms: 74.3 %
+PASS MARK |Q-1|<0.5% in every case: PASS (0 of 21 outside); largest Kepler residual 9.8e-13
+
+=== 3(i). BREAK in p(a), slope change 0.5 at 3 x sqrt(3) = 5.196 (3 x window centre); window [1,3]; 1e7 orbits   [388 s]
+ a1->a2     form         alpha_local  Q(local)-1 %   Q(inner slope)-1 %   se %
+ 1.0->1.5  circular      1.028      +0.63          +0.72            0.03
+ 1.0->1.5  thermal       1.036      +0.30          -0.20            0.06
+ 1.0->1.5  thermal+10%   1.035      +0.25          -0.28            0.06
+ 1.0->1.5  e=0.99        1.029      -0.64          -1.50            0.08
+ 1.5->2.0  circular      1.514      +0.28          +0.27            0.03
+ 1.5->2.0  thermal       1.515      +0.06          -0.16            0.06
+ 1.5->2.0  thermal+10%   1.518      +0.11          -0.18            0.06
+ 1.5->2.0  e=0.99        1.515      -0.30          -0.68            0.08
+ 1.5->1.0  circular      1.478      -0.45          -0.44            0.03
+ 1.5->1.0  thermal       1.476      -0.10          +0.26            0.08
+ 1.5->1.0  thermal+10%   1.468      -0.26          +0.24            0.08
+ 1.5->1.0  e=0.99        1.477      +0.64          +1.24            0.10
+
+=== 3(ii). f(e) DEPENDS ON a: thermal + 10% in [0.95,0.995] only for a<6; a in [0.2,2e4]; 3e7 orbits   [472 s]
+ alpha 1.0 thermal, no extra  Q: 1.0007(0.0005) 1.0001(0.0005) 0.9993(0.0005) | 6-20/0.5-2 0.9986  6-20/2-6 0.9992  2-6/0.5-2 0.9995
+        with the local slope 1.0008 1.0001 0.9990 | wide/close 0.9982 || median u ratio 6-20/0.5-2 0.9997, 2-6/0.5-2 1.0000
+ alpha 1.0 extra for a<6      Q: 0.9972(0.0005) 0.9943(0.0005) 0.9958(0.0005) | 6-20/0.5-2 0.9986  6-20/2-6 1.0015  2-6/0.5-2 0.9971
+        with the local slope 0.9973 0.9924 0.9987 | wide/close 1.0013 || median u ratio 6-20/0.5-2 1.0192, 2-6/0.5-2 1.0046
+ alpha 1.5 thermal, no extra  Q: 0.9997(0.0003) 1.0003(0.0005) 0.9998(0.0006) | 6-20/0.5-2 1.0001  6-20/2-6 0.9995  2-6/0.5-2 1.0006
+        with the local slope 0.9996 1.0008 0.9995 | wide/close 0.9998 || median u ratio 6-20/0.5-2 1.0001, 2-6/0.5-2 1.0002
+ alpha 1.5 extra for a<6      Q: 0.9990(0.0003) 0.9958(0.0005) 0.9935(0.0006) | 6-20/0.5-2 0.9945  6-20/2-6 0.9978  2-6/0.5-2 0.9968
+        with the local slope 0.9991 0.9942 0.9981 | wide/close 0.9990 || median u ratio 6-20/0.5-2 1.0186, 2-6/0.5-2 1.0028
+
+=== 3(iii). NOISE per component (rms in circular speeds), subtracted variance wrong by +10/-10 %   [576 s]
+ alpha 1.0 rms 0.1: Q-1 % exact +0.02, +10% -0.48, -10% +0.53, not subtracted +5.1   (analytic 10% term 0.51; se 0.06)
+ alpha 1.0 rms 0.2: Q-1 % exact -0.05, +10% -2.09, -10% +1.98, not subtracted +20.3   (analytic 10% term 2.04; se 0.07)
+ alpha 1.0 rms 0.3: Q-1 % exact +0.01, +10% -4.57, -10% +4.60, not subtracted +45.9   (analytic 10% term 4.58; se 0.09)
+ alpha 1.5 rms 0.1: Q-1 % exact -0.00, +10% -0.55, -10% +0.55, not subtracted +5.5   (analytic 10% term 0.55; se 0.05)
+ alpha 1.5 rms 0.2: Q-1 % exact -0.00, +10% -2.19, -10% +2.19, not subtracted +21.9   (analytic 10% term 2.19; se 0.06)
+ alpha 1.5 rms 0.3: Q-1 % exact -0.01, +10% -4.93, -10% +4.92, not subtracted +49.2   (analytic 10% term 4.92; se 0.07)
+
+=== 3(iv). HEAVY TAIL and TRIMMING   [578 s]
+Bound pairs obey u <= sqrt(2) = 1.414; largest noise-free u in the samples: 1.40804. A trim at 1.5 or 2.0 therefore removes nothing without noise.
+tail A: 5% of pairs, 3D rms 0.5 (0.289 per component); tail B: 0.5 per component
+ alpha 1.0, thermal: Q-1 in % by cut (None, 1.0, 1.2, 1.5, 2.0)
+   noise 0.00 no tail    -0.03  -14.90   -2.45   -0.03   -0.03
+   noise 0.00 tail A     +2.09  -14.48   -1.57   +1.74   +2.08
+   noise 0.00 tail B     +6.32  -14.17   -0.82   +3.66   +5.79
+   noise 0.15 no tail    -0.05  -23.56   -7.96   -0.47   -0.05
+   noise 0.15 tail A     +2.06  -23.20   -7.20   +1.13   +2.03
+   noise 0.15 tail B     +6.28  -22.91   -6.51   +2.84   +5.60
+   noise 0.25 no tail    -0.07  -39.51  -19.37   -3.82   -0.11
+   noise 0.25 tail A     +2.03  -39.21  -18.74   -2.50   +1.92
+   noise 0.25 tail B     +6.25  -38.97  -18.15   -1.04   +5.23
+  spread over the seven forms (max-min, %), and Q-1 by form, no tail
+   noise 0.00 cut None spread   0.19   circular:+0.02 uniform:+0.10 thermal:-0.03 e^2.5:+0.05 e=0.9:+0.11 e=0.99:-0.08 thermal+10%:+0.05
+   noise 0.00 cut 1.0  spread  31.22   circular:+0.02 uniform:-10.30 thermal:-14.90 e^2.5:-18.51 e=0.9:-23.39 e=0.99:-26.32 thermal+10%:-15.96
+   noise 0.00 cut 1.2  spread   8.76   circular:+0.02 uniform:-1.33 thermal:-2.45 e^2.5:-3.47 e=0.9:-4.75 e=0.99:-8.45 thermal+10%:-2.89
+   noise 0.00 cut 1.5  spread   0.19   circular:+0.02 uniform:+0.10 thermal:-0.03 e^2.5:+0.05 e=0.9:+0.11 e=0.99:-0.08 thermal+10%:+0.05
+   noise 0.00 cut 2.0  spread   0.19   circular:+0.02 uniform:+0.10 thermal:-0.03 e^2.5:+0.05 e=0.9:+0.11 e=0.99:-0.08 thermal+10%:+0.05
+   noise 0.15 cut None spread   0.15   circular:+0.03 uniform:+0.08 thermal:-0.06 e^2.5:+0.07 e=0.9:+0.09 e=0.99:-0.06 thermal+10%:+0.06
+   noise 0.15 cut 1.0  spread  29.02   circular:-11.33 uniform:-19.53 thermal:-23.60 e^2.5:-26.75 e=0.9:-30.67 e=0.99:-33.32 thermal+10%:-24.48
+   noise 0.15 cut 1.2  spread  14.14   circular:-1.79 uniform:-5.77 thermal:-7.94 e^2.5:-9.65 e=0.9:-12.05 e=0.99:-14.71 thermal+10%:-8.47
+   noise 0.15 cut 1.5  spread   1.34   circular:+0.02 uniform:-0.18 thermal:-0.46 e^2.5:-0.48 e=0.9:-0.63 e=0.99:-1.31 thermal+10%:-0.42
+   noise 0.15 cut 2.0  spread   0.15   circular:+0.03 uniform:+0.08 thermal:-0.06 e^2.5:+0.07 e=0.9:+0.09 e=0.99:-0.06 thermal+10%:+0.06
+   noise 0.25 cut None spread   0.15   circular:+0.05 uniform:+0.07 thermal:-0.08 e^2.5:+0.08 e=0.9:+0.07 e=0.99:-0.04 thermal+10%:+0.07
+   noise 0.25 cut 1.0  spread  27.14   circular:-30.28 uniform:-36.56 thermal:-39.49 e^2.5:-41.75 e=0.9:-44.52 e=0.99:-46.59 thermal+10%:-40.19
+   noise 0.25 cut 1.2  spread  17.29   circular:-12.00 uniform:-16.89 thermal:-19.36 e^2.5:-21.21 e=0.9:-23.68 e=0.99:-25.86 thermal+10%:-19.90
+   noise 0.25 cut 1.5  spread   5.42   circular:-1.30 uniform:-2.82 thermal:-3.83 e^2.5:-4.33 e=0.9:-5.26 e=0.99:-6.50 thermal+10%:-3.94
+   noise 0.25 cut 2.0  spread   0.17   circular:+0.04 uniform:+0.05 thermal:-0.11 e^2.5:+0.04 e=0.9:+0.03 e=0.99:-0.12 thermal+10%:+0.04
+  response of trimmed Q to GM x1.10 (thermal, true value +10): noise 0.15 cut 1.5: +9.53; noise 0.15 cut 2.0: +10.00; noise 0.25 cut 1.5: +8.56; noise 0.25 cut 2.0: +9.97
+ alpha 1.5, thermal: Q-1 in % by cut (None, 1.0, 1.2, 1.5, 2.0)
+   noise 0.00 no tail    -0.01  -11.87   -1.51   -0.01   -0.01
+   noise 0.00 tail A     +2.25  -11.36   -0.42   +1.96   +2.24
+   noise 0.00 tail B     +6.79  -11.00   +0.46   +4.16   +6.31
+   noise 0.15 no tail    -0.05  -20.61   -6.31   -0.32   -0.05
+   noise 0.15 tail A     +2.21  -20.16   -5.37   +1.48   +2.19
+   noise 0.15 tail B     +6.75  -19.82   -4.58   +3.46   +6.13
+   noise 0.25 no tail    -0.09  -37.07  -17.27   -3.11   -0.11
+   noise 0.25 tail A     +2.18  -36.71  -16.51   -1.59   +2.09
+   noise 0.25 tail B     +6.72  -36.42  -15.85   +0.09   +5.76
+  spread over the seven forms (max-min, %), and Q-1 by form, no tail
+   noise 0.00 cut None spread   0.07   circular:+0.00 uniform:-0.00 thermal:-0.01 e^2.5:-0.05 e=0.9:+0.01 e=0.99:+0.02 thermal+10%:-0.01
+   noise 0.00 cut 1.0  spread  22.24   circular:+0.00 uniform:-8.53 thermal:-11.87 e^2.5:-14.42 e=0.9:-17.58 e=0.99:-19.55 thermal+10%:-12.65
+   noise 0.00 cut 1.2  spread   4.82   circular:+0.00 uniform:-0.90 thermal:-1.51 e^2.5:-2.12 e=0.9:-2.77 e=0.99:-4.73 thermal+10%:-1.81
+   noise 0.00 cut 1.5  spread   0.07   circular:+0.00 uniform:-0.00 thermal:-0.01 e^2.5:-0.05 e=0.9:+0.01 e=0.99:+0.02 thermal+10%:-0.01
+   noise 0.00 cut 2.0  spread   0.07   circular:+0.00 uniform:-0.00 thermal:-0.01 e^2.5:-0.05 e=0.9:+0.01 e=0.99:+0.02 thermal+10%:-0.01
+   noise 0.15 cut None spread   0.05   circular:+0.01 uniform:-0.02 thermal:-0.02 e^2.5:-0.01 e=0.9:+0.01 e=0.99:+0.00 thermal+10%:+0.03
+   noise 0.15 cut 1.0  spread  20.65   circular:-10.82 uniform:-17.64 thermal:-20.59 e^2.5:-22.78 e=0.9:-25.42 e=0.99:-27.17 thermal+10%:-21.26
+   noise 0.15 cut 1.2  spread   9.32   circular:-1.76 uniform:-4.83 thermal:-6.32 e^2.5:-7.44 e=0.9:-8.90 e=0.99:-10.46 thermal+10%:-6.66
+   noise 0.15 cut 1.5  spread   0.70   circular:-0.00 uniform:-0.18 thermal:-0.28 e^2.5:-0.36 e=0.9:-0.43 e=0.99:-0.70 thermal+10%:-0.27
+   noise 0.15 cut 2.0  spread   0.05   circular:+0.01 uniform:-0.02 thermal:-0.02 e^2.5:-0.01 e=0.9:+0.01 e=0.99:+0.00 thermal+10%:+0.03
+   noise 0.25 cut None spread   0.09   circular:+0.02 uniform:-0.02 thermal:-0.03 e^2.5:+0.01 e=0.9:+0.00 e=0.99:-0.00 thermal+10%:+0.06
+   noise 0.25 cut 1.0  spread  18.60   circular:-29.85 uniform:-34.96 thermal:-37.07 e^2.5:-38.52 e=0.9:-40.21 e=0.99:-41.55 thermal+10%:-37.57
+   noise 0.25 cut 1.2  spread  11.51   circular:-11.89 uniform:-15.64 thermal:-17.27 e^2.5:-18.51 e=0.9:-20.05 e=0.99:-21.39 thermal+10%:-17.63
+   noise 0.25 cut 1.5  spread   3.39   circular:-1.34 uniform:-2.49 thermal:-3.07 e^2.5:-3.40 e=0.9:-3.96 e=0.99:-4.62 thermal+10%:-3.15
+   noise 0.25 cut 2.0  spread   0.09   circular:+0.02 uniform:-0.04 thermal:-0.05 e^2.5:-0.01 e=0.9:-0.03 e=0.99:-0.05 thermal+10%:+0.04
+  response of trimmed Q to GM x1.10 (thermal, true value +10): noise 0.15 cut 1.5: +9.69; noise 0.15 cut 2.0: +10.00; noise 0.25 cut 1.5: +8.81; noise 0.25 cut 2.0: +9.98
+
+ Statistics from quantiles: S = (1-c) q_x(u_par^2) + c q_x(u_perp^2); c chosen on the seven forms, then four hold-out forms
+  alpha 1.0 noise 0.0: median u spread 58.8 %
+    q0.3: c=+0.15 spread    6.0 %  (four broad forms only   3.9 %; with hold-out forms   41.7 %)
+    q0.4: c=+0.17 spread   10.4 %  (four broad forms only   4.1 %; with hold-out forms   34.1 %)
+    q0.5: c=+0.19 spread   12.9 %  (four broad forms only   4.3 %; with hold-out forms   23.6 %)  par medians [0.052 0.083 0.097 0.109 0.123 0.13  0.1  ] perp [0.344 0.158 0.098 0.061 0.048 0.005 0.076]
+    q0.6: c=+0.22 spread   13.6 %  (four broad forms only   4.1 %; with hold-out forms   16.8 %)
+    q0.7: c=+0.26 spread   11.9 %  (four broad forms only   3.1 %; with hold-out forms   13.1 %)
+    q0.8: c=+0.32 spread    7.1 %  (four broad forms only   1.1 %; with hold-out forms    8.4 %)
+    q0.9: c=+0.40 spread    7.0 %  (four broad forms only   2.7 %; with hold-out forms   12.9 %)
+  alpha 1.0 noise 0.15: median u spread 50.8 %
+    q0.3: c=+0.15 spread    9.4 %  (four broad forms only   5.4 %; with hold-out forms   25.6 %)
+    q0.4: c=+0.17 spread    9.8 %  (four broad forms only   4.4 %; with hold-out forms   22.4 %)
+    q0.5: c=+0.20 spread   10.3 %  (four broad forms only   4.0 %; with hold-out forms   18.9 %)
+    q0.6: c=+0.23 spread   10.6 %  (four broad forms only   3.5 %; with hold-out forms   14.2 %)
+    q0.7: c=+0.28 spread    8.6 %  (four broad forms only   2.2 %; with hold-out forms    9.9 %)
+    q0.8: c=+0.33 spread    4.3 %  (four broad forms only   1.4 %; with hold-out forms    4.3 %)
+    q0.9: c=+0.40 spread    5.3 %  (four broad forms only   2.2 %; with hold-out forms    7.7 %)
+  alpha 1.5 noise 0.0: median u spread 67.1 %
+    q0.3: c=+0.14 spread    9.3 %  (four broad forms only   5.5 %; with hold-out forms   41.6 %)
+    q0.4: c=+0.15 spread   11.0 %  (four broad forms only   5.0 %; with hold-out forms   34.8 %)
+    q0.5: c=+0.17 spread   11.8 %  (four broad forms only   4.6 %; with hold-out forms   25.8 %)  par medians [0.044 0.078 0.092 0.101 0.111 0.116 0.093] perp [0.374 0.152 0.091 0.057 0.048 0.005 0.07 ]
+    q0.6: c=+0.19 spread   11.6 %  (four broad forms only   3.9 %; with hold-out forms   17.3 %)
+    q0.7: c=+0.22 spread    9.8 %  (four broad forms only   2.8 %; with hold-out forms   11.4 %)
+    q0.8: c=+0.27 spread    6.0 %  (four broad forms only   1.0 %; with hold-out forms    7.3 %)
+    q0.9: c=+0.34 spread    5.9 %  (four broad forms only   2.4 %; with hold-out forms   14.8 %)
+  alpha 1.5 noise 0.15: median u spread 57.2 %
+    q0.3: c=+0.14 spread   11.3 %  (four broad forms only   6.6 %; with hold-out forms   27.1 %)
+    q0.4: c=+0.15 spread   10.8 %  (four broad forms only   6.1 %; with hold-out forms   23.2 %)
+    q0.5: c=+0.17 spread   10.1 %  (four broad forms only   4.8 %; with hold-out forms   18.9 %)
+    q0.6: c=+0.20 spread    8.7 %  (four broad forms only   3.3 %; with hold-out forms   13.9 %)
+    q0.7: c=+0.24 spread    7.4 %  (four broad forms only   2.1 %; with hold-out forms    9.1 %)
+    q0.8: c=+0.28 spread    3.6 %  (four broad forms only   1.2 %; with hold-out forms    3.6 %)
+    q0.9: c=+0.34 spread    4.8 %  (four broad forms only   2.2 %; with hold-out forms    8.3 %)
+
+=== 3(v). GM x b FOR r>6 IN THE FORCE; orbits set by peri/apocentre a(1-+e); time weights by quadrature   [616 s]
+ alpha 1.5 thermal      b=1.0: Q 0.9993(0.0009) 1.0010(0.0010) 1.0001(0.0010) | 6-20/0.5-2 1.0008  6-20/2-6 0.9991 || median u 6-20/0.5-2 1.0013
+ alpha 1.5 e=0.9        b=1.0: Q 1.0003(0.0011) 1.0006(0.0012) 1.0021(0.0012) | 6-20/0.5-2 1.0018  6-20/2-6 1.0015 || median u 6-20/0.5-2 1.0021
+ alpha 1.5 uniform      b=1.1: Q 1.0003(0.0008) 1.0284(0.0009) 1.0980(0.0009) | 6-20/0.5-2 1.0977  6-20/2-6 1.0677 || median u 6-20/0.5-2 1.0436
+ alpha 1.5 thermal      b=1.1: Q 1.0007(0.0009) 1.0326(0.0011) 1.0983(0.0011) | 6-20/0.5-2 1.0976  6-20/2-6 1.0636 || median u 6-20/0.5-2 1.0399
+ alpha 1.5 e=0.9        b=1.1: Q 1.0025(0.0011) 1.0360(0.0013) 1.1032(0.0013) | 6-20/0.5-2 1.1005  6-20/2-6 1.0649 || median u 6-20/0.5-2 1.0382
+ alpha 1.5 thermal+10%  b=1.1: Q 1.0031(0.0010) 1.0324(0.0011) 1.0975(0.0011) | 6-20/0.5-2 1.0941  6-20/2-6 1.0630 || median u 6-20/0.5-2 1.0377
+ alpha 1.0 thermal      b=1.1: Q 1.0025(0.0013) 1.0417(0.0015) 1.0987(0.0015) | 6-20/0.5-2 1.0960  6-20/2-6 1.0547 || median u 6-20/0.5-2 1.0405
+
+=== 4. REACH (alpha 1.5, thermal): standard error in %, 1500 resamples; slope free = alpha fitted to the same pairs   [714 s]
+ N=6500 noise 0.15 no tail  trim None: Q-1 -0.02 | se fixed slope 1.38 (sd/sqrt N 1.36), slope free 1.50 | median u se 0.88 (x2 = 1.76 in GM)
+ N=6500 noise 0.15 no tail  trim 2.0 : Q-1 -0.02 | se fixed slope 1.38 (sd/sqrt N 1.36), slope free 1.50 | median u se 0.88 (x2 = 1.76 in GM)
+ N=6500 noise 0.15 tail A   trim None: Q-1 +2.26 | se fixed slope 1.37 (sd/sqrt N 1.37), slope free 1.45 | median u se 0.88 (x2 = 1.77 in GM)
+ N=6500 noise 0.15 tail A   trim 2.0 : Q-1 +2.24 | se fixed slope 1.36 (sd/sqrt N 1.37), slope free 1.50 | median u se 0.86 (x2 = 1.72 in GM)
+ N=6500 noise 0.15 tail B   trim None: Q-1 +6.83 | se fixed slope 1.46 (sd/sqrt N 1.46), slope free 1.54 | median u se 0.89 (x2 = 1.78 in GM)
+ N=6500 noise 0.15 tail B   trim 2.0 : Q-1 +6.16 | se fixed slope 1.45 (sd/sqrt N 1.42), slope free 1.55 | median u se 0.89 (x2 = 1.77 in GM)
+ N=3200 noise 0.25 no tail  trim None: Q-1 -0.03 | se fixed slope 2.39 (sd/sqrt N 2.40), slope free 2.54 | median u se 1.21 (x2 = 2.43 in GM)
+ N=3200 noise 0.25 no tail  trim 2.0 : Q-1 -0.05 | se fixed slope 2.42 (sd/sqrt N 2.39), slope free 2.54 | median u se 1.27 (x2 = 2.54 in GM)
+ N=3200 noise 0.25 tail A   trim None: Q-1 +2.24 | se fixed slope 2.42 (sd/sqrt N 2.40), slope free 2.53 | median u se 1.23 (x2 = 2.47 in GM)
+ N=3200 noise 0.25 tail A   trim 2.0 : Q-1 +2.16 | se fixed slope 2.41 (sd/sqrt N 2.40), slope free 2.57 | median u se 1.22 (x2 = 2.44 in GM)
+ N=3200 noise 0.25 tail B   trim None: Q-1 +6.81 | se fixed slope 2.52 (sd/sqrt N 2.48), slope free 2.62 | median u se 1.24 (x2 = 2.48 in GM)
+ N=3200 noise 0.25 tail B   trim 2.0 : Q-1 +5.82 | se fixed slope 2.43 (sd/sqrt N 2.43), slope free 2.58 | median u se 1.24 (x2 = 2.48 in GM)
+ ratio of the two samples, no tail, trim None: se 2.76 % in Q (slope free 2.95) = 1.38 % in speed; ratio of medians 1.50 % in speed
+ ratio of the two samples, no tail, trim 2.0: se 2.79 % in Q (slope free 2.95) = 1.39 % in speed; ratio of medians 1.54 % in speed
+ ratio of the two samples, tail A, trim 2.0: se 2.77 % in Q (slope free 2.98) = 1.39 % in speed; ratio of medians 1.50 % in speed
+ companions with a FIXED speed (5% of pairs, 3D rms 0.5 circular speeds at s=2): added to Q +2.28 % at s=2, +13.68 % at s=12 (analytic, no trim)
+
+DONE in 720 s; largest Kepler residual 1.0e-12
