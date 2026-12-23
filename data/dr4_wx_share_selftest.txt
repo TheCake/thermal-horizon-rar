@@ -1,0 +1,98 @@
+dr4_wx_share.py mode selftest; started 2026-12-23T12:31:36Z (UTC, from the clock)
+program calcs/dr4_wx_share.py SHA-256 211de107606f311ae436c0ee31008b0629cce3271f0d94fdefdff985d276e5b1
+imported calcs/dr4_wx_form.py SHA-256 efb529fe38a527d81733b3c7016fd1fb12797dde0a66b8ba921ec9c9151b07fa
+imported calcs/dr4_wx_uneq.py SHA-256 3999b6b119758422a197ef03a00853e6197a517a6bed0840e977f5ee7dd33b39
+imported calcs/dr4_wx_rad.py SHA-256 7e5fed1ed96a7f953f797200a8d1045eb33abeb6111eaffa7f34a2cd7341b9e2
+imported calcs/dr4_wx_idx.py SHA-256 0daf60dac902300c4fdeb67ac69daeb3cf32c93f737baf0eed24258c65f31b2c
+imported calcs/dr4_wx_read.py SHA-256 aa5a2525c6da6aa8ee4e44074e2e53edc169c2a0d65d8e7e73b69ede2380ace2 (asserted)
+imported calcs/dr4_wx_common.py SHA-256 9d2aae6c52f46f9a0823794efbfcd80cfcf01730c7e354f708412fa0b75d758a (asserted)
+imported calcs/dr4_wx_e3.py SHA-256 c053408a8f365602465915e6852b7c0d4cb83442d69d2b6cdb8a9591912b1a54
+imported calcs/dr4_wx_match.py SHA-256 951dd7e20fc1953cce10552752e00b2c3d23148779b151112a0dace29eb5536c
+imported calcs/dr4_wx_p1pairs.py SHA-256 1fc72798883325c6d9c749300804e5aafa9834f63d01e999712e79c376f551d9
+imported calcs/dr4_wx_noise.py SHA-256 8ac6112d5c7352875097142050ab2a19447ca695861e97c085b6f7a392acb83a
+(i) the form
+  [PASS] e1 = 0.95 is dr4_wx_form.form_weight, bit for bit
+  [PASS] the coded spec carries a = 0.85, w = 0.06, e1 = 0.70
+  [PASS] the weights have mean 1 for every e1 and for the second part of index 12 (normalisation), within 0.02
+factor file data/dr4_wx_factors_kke.txt sha256 1a082660e2242b6ef033c0e8308a4d21ba3bccfde0a8778ef678eeb127a2f87f: k [1.054, 1.208, 1.112, 1.078, 1.062], kE [1.499, 1.449, 1.416, 1.449, 1.424] (by angular slice)
+sample wb5: calcs/dr4_wx_common.load_pairs() (properties only; measured velocities removed); main sample 15555 pairs; bins 7741/4904/2384/526; pairs without a surviving reference draw 0
+sample p1: calcs/dr4_wx_p1pairs.load_pairs_p1() (properties only; measured velocities removed); main sample 6154 pairs; bins 3550/1672/779/153; pairs without a surviving reference draw 0
+pairs in both samples: 0
+paper's pairs: 14070; without a radial velocity: catalogue 3780, DR4 rule 89; with one in the catalogue but not under the DR4 rule 0; samples main 6154 (without: 1388, 41)
+COMPOSITION of the clean samples (properties only), medians per bin: 0.2-2 kAU | 2-6 kAU | 6-20 kAU | 20-50 kAU
+   wb5      dist_pc: 160 | 184 | 186 | 195
+   wb5 theta_arcsec: 6.7 | 18.5 | 54.2 | 151.2
+   wb5         mtot: 1.02 | 1.18 | 1.20 | 1.25
+   wb5     sigv_kms: 0.0124 | 0.0121 | 0.0122 | 0.0116
+   wb5   sig_scaled: 0.0138 | 0.0222 | 0.0382 | 0.0602
+   wb5 pairs 7741/4904/2384/526; distance 37 to 250 pc, beyond 200 pc 0.328 of the pairs
+    p1      dist_pc: 106 | 121 | 128 | 139
+    p1 theta_arcsec: 8.3 | 27.5 | 77.5 | 202.4
+    p1         mtot: 1.33 | 1.43 | 1.43 | 1.49
+    p1     sigv_kms: 0.0041 | 0.0044 | 0.0044 | 0.0045
+    p1   sig_scaled: 0.0036 | 0.0070 | 0.0118 | 0.0196
+    p1 pairs 3550/1672/779/153; distance 9 to 200 pc, beyond 200 pc 0.000 of the pairs
+  [PASS] a sky drawn with e1 = 0.95 == dr4_wx_form.mock, bit for bit
+  [PASS] the same sky while the difference of the two releases is kept: unchanged
+  [PASS] wb5: |v~ EDR3 - v~ DR4| of the same draw is not larger than the kept |difference|
+    wb5: |D| in formal errors on this simulated sky, median 1.72; 2 clean pairs without a positive variance
+  [PASS] p1: |v~ EDR3 - v~ DR4| of the same draw is not larger than the kept |difference|
+    p1: |D| in formal errors on this simulated sky, median 1.73; 1 clean pairs without a positive variance
+(ii) THE BANK, per bin: draws per pair in the window e1 to 0.995; share of pairs without one; effective number of draws (sum of weights)^2/(sum of squares) of the box; share of the weight in the box at a = 1.0, w = 0.10, mean over the pairs; last: that share in the simulator's bank of 1,000,000 orbits, no selection
+    e1 0.60  wb5: 79.4, 0.000, 559834, 0.1029 | 79.3, 0.000, 354325, 0.1028 | 79.5, 0.000, 172606, 0.1029 | 78.7, 0.000, 37820, 0.1029; 0.1030
+    e1 0.60   p1: 79.4, 0.000, 256792, 0.1029 | 79.5, 0.000, 121134, 0.1030 | 79.5, 0.000, 56443, 0.1030 | 78.5, 0.000, 10996, 0.1031; 0.1030
+    e1 0.70  wb5: 59.3, 0.000, 417885, 0.1043 | 59.2, 0.000, 264339, 0.1043 | 59.4, 0.000, 128914, 0.1045 | 58.8, 0.000, 28218, 0.1044; 0.1047
+    e1 0.70   p1: 59.3, 0.000, 191736, 0.1044 | 59.3, 0.000, 90285, 0.1043 | 59.5, 0.000, 42148, 0.1044 | 59.2, 0.000, 8279, 0.1052; 0.1047
+    e1 0.80  wb5: 39.2, 0.000, 276136, 0.1059 | 39.2, 0.000, 174748, 0.1058 | 39.3, 0.000, 85344, 0.1061 | 39.0, 0.000, 18732, 0.1063; 0.1065
+    e1 0.80   p1: 39.2, 0.000, 126444, 0.1057 | 39.3, 0.000, 59859, 0.1061 | 39.4, 0.000, 27938, 0.1063 | 38.8, 0.000, 5431, 0.1061; 0.1065
+    e1 0.90  wb5: 19.1, 0.000, 135011, 0.1076 | 19.1, 0.000, 85573, 0.1077 | 19.2, 0.000, 41773, 0.1078 | 18.9, 0.000, 9109, 0.1075; 0.1084
+    e1 0.90   p1: 19.2, 0.000, 61971, 0.1076 | 19.2, 0.000, 29284, 0.1079 | 19.1, 0.000, 13564, 0.1075 | 19.1, 0.000, 2677, 0.1085; 0.1084
+    e1 0.95  wb5: 9.0, 0.000, 63882, 0.1077 | 9.0, 0.000, 40181, 0.1072 | 9.0, 0.000, 19700, 0.1080 | 9.0, 0.000, 4317, 0.1076; 0.1091
+    e1 0.95   p1: 8.9, 0.000, 28989, 0.1067 | 9.1, 0.001, 13896, 0.1086 | 9.0, 0.000, 6423, 0.1081 | 8.8, 0.000, 1238, 0.1067; 0.1091
+    e1 0.98  wb5: 3.0, 0.046, 21210, 0.1054 | 3.0, 0.047, 13538, 0.1062 | 3.0, 0.053, 6634, 0.1064 | 2.9, 0.044, 1413, 0.1041; 0.1097
+    e1 0.98   p1: 3.0, 0.046, 9766, 0.1054 | 3.0, 0.054, 4645, 0.1068 | 3.0, 0.042, 2173, 0.1086 | 2.9, 0.078, 404, 0.1019; 0.1097
+(iii) e1 = 0.95 against dr4_wx_form.Forms
+  (tables of six e1 and of the parts of ten properties: 99 s)
+  [PASS] tables of the grid, bit for bit, both summed in a fixed order (41 s)
+    as run, sums on the GPU in no fixed order: largest difference of the tables 1.8e-15; dr4_wx_form.Forms built twice differs from itself by 1.8e-15
+  [PASS] as run: tables equal within 1e-12
+  [PASS] medians and covariance of the sky
+  [PASS] every fit (free and restricted), bit for bit, sums in a fixed order
+  [PASS] as run: a and w of every fit
+  [PASS] the numbers, bit for bit, sums in a fixed order
+  [PASS] quick() == dr4_wx_form.Forms.fit at every e1
+  [PASS] as run: the numbers within 1e-12
+  (reference of 200 resamples at six e1: 58 s)
+  [PASS] e1 held at 0.95: the refits of 200 resamples
+  [PASS] e1 held at 0.95: the resampled numbers (largest relative difference 0.0e+00)
+  [PASS] e1 refitted: a and w are those of dr4_wx_form.Forms.refit at the chosen e1
+(iv) tables at another e1 against a direct count
+  [PASS] e1 0.60, a = 1.0, w = 0.16, wb5 at 2-6 kAU: shares 2.1e-15, medians 0.0003 (within 0.003)
+  [PASS] e1 0.70, a = 1.0, w = 0.16, wb5 at 2-6 kAU: shares 4.8e-15, medians 0.0001 (within 0.003)
+  [PASS] e1 0.98, a = 1.0, w = 0.16, wb5 at 2-6 kAU: shares 3.7e-15, medians 0.0004 (within 0.003)
+(v) S3, S4, S7
+     wb5 0.2-2 kAU, pairs in part 1 / part 2: angular separation 3871/3870; distance 3871/3870; noise / circular speed 3871/3870; depth term / circular speed 3871/3870; total mass 3871/3870; projected separation 3871/3870; G of the fainter star 3871/3870; mass ratio >= 0.9 1161/6580; DR4 RV for both stars 3336/4405; lower ruwe quartile 3909/3832
+     wb5   2-6 kAU, pairs in part 1 / part 2: angular separation 2452/2452; distance 2452/2452; noise / circular speed 2452/2452; depth term / circular speed 2452/2452; total mass 2452/2452; projected separation 2452/2452; G of the fainter star 2452/2452; mass ratio >= 0.9 667/4237; DR4 RV for both stars 2741/2163; lower ruwe quartile 2721/2183
+      p1 0.2-2 kAU, pairs in part 1 / part 2: angular separation 1775/1775; distance 1775/1775; noise / circular speed 1775/1775; depth term / circular speed 1775/1775; total mass 1775/1775; projected separation 1775/1775; G of the fainter star 1775/1775; mass ratio >= 0.9 848/2702; DR4 RV for both stars 3107/443; lower ruwe quartile 1732/1818
+      p1   2-6 kAU, pairs in part 1 / part 2: angular separation 836/836; distance 836/836; noise / circular speed 836/836; depth term / circular speed 836/836; total mass 836/836; projected separation 836/836; G of the fainter star 836/836; mass ratio >= 0.9 309/1363; DR4 RV for both stars 1517/155; lower ruwe quartile 931/741
+  [PASS] a part that holds every pair: the fit of the whole bin (largest difference 1.8e-12)
+  [PASS] weights of 1: the fit of the whole bin (largest difference 1.8e-12)
+  [PASS] weighted median: GPU == dr4_wx_match.wmed_rows
+  [PASS] wb5, property (11) at 2-6 kAU (2452/2452): tables made for many skies at once == tables of the part, shares 5.2e-08, medians 0.0015 (within 0.004)
+  [PASS] p1, property (11) at 2-6 kAU (836/835): tables made for many skies at once == tables of the part, shares 5.6e-08, medians 0.0024 (within 0.004)
+  [PASS] S4 mass x distance, 0.2-2 kAU: weighted WB5 shares of the nine cells == the paper's; pairs per cell wb5 [379, 1445, 2758, 45, 221, 1851, 9, 37, 996], p1 [658, 423, 103, 277, 428, 478, 249, 332, 602]; edges [1.109, 1.563], [85.9, 127.5] pc; effective number 890 of 7741, largest weight 60.33
+  [PASS] S4 mass x distance, 2-6 kAU: weighted WB5 shares of the nine cells == the paper's; pairs per cell wb5 [266, 722, 1667, 32, 155, 1206, 3, 35, 818], p1 [315, 183, 60, 138, 194, 225, 105, 180, 272]; edges [1.228, 1.648], [101.3, 144.1] pc; effective number 467 of 4904, largest weight 102.66
+  [PASS] S4 separation x distance, 0.2-2 kAU: weighted WB5 shares of the nine cells == the paper's; pairs per cell wb5 [231, 616, 348, 106, 587, 2157, 96, 500, 3100], p1 [638, 412, 134, 271, 398, 514, 275, 373, 535]; edges [0.71, 1.145], [85.9, 127.5] pc; effective number 2909 of 7741, largest weight 6.25
+  [PASS] S4 separation x distance, 2-6 kAU: weighted WB5 shares of the nine cells == the paper's; pairs per cell wb5 [114, 333, 1227, 91, 270, 1183, 96, 309, 1281], p1 [169, 182, 207, 212, 184, 161, 177, 191, 189]; edges [2.721, 3.785], [101.3, 144.1] pc; effective number 1866 of 4904, largest weight 6.83
+  [PASS] S6: median of the reference of a whole bin == the table of the contrast
+  [PASS] the rule of a lead: 2.5 and 2.5 yes, 2.5 and -2.5 no, 3.5 alone yes, 2.9 alone no
+factor file data/dr4_wx_factors_kke.txt sha256 1a082660e2242b6ef033c0e8308a4d21ba3bccfde0a8778ef678eeb127a2f87f: k [1.054, 1.208, 1.112, 1.078, 1.062], kE [1.499, 1.449, 1.416, 1.449, 1.424] (by angular slice)
+sample wb5: calcs/dr4_wx_common.load_pairs() (properties only; measured velocities removed); main sample 15555 pairs; bins 7741/4904/2384/526; pairs without a surviving reference draw 0
+sample p1: calcs/dr4_wx_p1pairs.load_pairs_p1() (properties only; measured velocities removed); main sample 6154 pairs; bins 3550/1672/779/153; pairs without a surviving reference draw 0
+pairs in both samples: 0
+  [PASS] S7: the same pairs in the same bins
+  [PASS] S7: same orbits and selection as the DR4 reference, other velocities (wb5)
+  [PASS] S7: the builder of the EDR3 velocities called on random proper motions; rows of the clean pairs
+  [PASS] guard: the marker blocks, --after-stop frees, a finished record blocks always
+SELFTEST: 36 of 36 PASS
+finished 2026-12-23T12:36:43Z; total run time 307.0 s

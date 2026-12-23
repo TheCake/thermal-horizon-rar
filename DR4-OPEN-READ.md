@@ -2245,3 +2245,111 @@ truths it holds. The slope alpha enters the weights; Q2 prints what it costs. Pa
 not bound, or not in a steady state, are outside the identity. The reach is that of the
 median, not better: about 1.4 per cent on the scale of the speeds for two bins of 6,500 and
 3,200 pairs in the check.
+
+## Dated addition, 2026-12-23, 12:57 UTC: step S, the program and its gates; readings restated
+
+Before the sky run. Program calcs/dr4_wx_share.py, SHA-256
+211de107606f311ae436c0ee31008b0629cce3271f0d94fdefdff985d276e5b1; records
+data/dr4_wx_share_selftest.txt (36 of 36 lines pass), data/dr4_wx_share_gates.txt (200 simulated
+skies per truth) and data/dr4_wx_share_skytest.txt (the whole run rehearsed on a simulated
+sky). Nothing of step S has been run on the sky.
+
+1. Gates.
+   (a) Identity. The comparison as the plan words it, bit for bit, is not met as run: the
+       weighted counts are summed on the graphics processor in no fixed order, and step F's
+       program differs from itself in the same way (tables by 1.8e-15). With the sums in a
+       fixed order the two programs give identical tables, and fits and numbers agree bit for
+       bit in 60 of 60 cases. As run, a and w are equal and the numbers agree within 1e-9 in
+       60 of 60 cases, and the means, scatters and 95th percentiles of step F's gates record
+       are returned to six decimals. The gate is counted as passed on these lines.
+   (b), (c), (e), (f): the number of S5, mean over 200 skies, both samples as one, at 2 to 6, 6 to 20
+       and 20 to 50 kAU:
+           (b) two-part skies             1.0006   0.9961   0.9952
+           (b) speeds times 1.05          1.0506   1.0446   1.0405
+           (c) window from 0.80           1.0012   0.9971   0.9987
+           (c) window from 0.60           1.0014   0.9983   0.9969
+           (e) one power law              1.0002   0.9976   1.0009
+           (f) second part a power law    1.0003   0.9977   1.0047
+       All pass for both as one and for the WB5 pairs. For the paper's pairs the bin at 20 to
+       50 kAU FAILS twice (1.0395 for 1.05; 0.9867 with the window from 0.80). S5 is read at
+       2 to 6 and 6 to 20 kAU and not at 20 to 50 kAU. The 5th to 95th range holds 1 in 0.87
+       to 0.94 of 100 skies (0.90 intended).
+       Without a pass mark: on the skies of (c), (e) and (f) the two-part fit of step F gives
+       0.9946 to 1.0047 at 2 to 6 and 6 to 20 kAU over the three samples. In the mean, and
+       for the forms simulated here, a wider window or a smooth second part would have moved
+       the numbers of the twenty-fourth addition by about half a per cent.
+   (c) Power of the fit of the edge: the share of skies with a true window from 0.80 in which
+       the fall of the chi-square exceeds its 95th percentile on skies with the window from
+       0.95: both samples 0.995 at 0.2 to 2 kAU and 0.760 at 2 to 6 kAU; the paper's pairs
+       0.590 and 0.225. By the rule of the plan the reading on the edge is made in one case
+       only of the four it names, both samples together at 0.2 to 2 kAU. In the three others
+       the sentence will be that the edge cannot be determined at this number of pairs:
+       nothing will be said about the edge in the paper's pairs, where the counts fail. (For
+       the WB5 pairs alone at 0.2 to 2 kAU, for which no reading was fixed, the power is
+       0.850.) The window from 0.98 is realised with a share 1 to 4 per cent below its nominal
+       value in the three closer bins (few orbits of the bank lie there).
+   (d) Leads by chance, counted on skies where no property carries information: at least one
+       of the eleven properties in 0.050 of skies per bin, in either bin 0.100 (the estimate
+       for independent Gaussian differences was 0.13). The reading of S4 fires by chance in
+       0.020 to 0.050 of skies, by bin and weighting, and in 0.110 in at least one of the
+       four.
+
+2. Four readings restated before the look, on what the simulated skies show.
+   - S2, the form. Per case the rule refuses the true form in 0.090 to 0.115 of skies, and in
+     at least one of the nine cases (three samples, three closer bins) in 0.515 of skies. One
+     refusal among the nine is therefore not a finding. For the question of this step the
+     reading is: if the form with a free edge is refused for the paper's pairs in both of the
+     two closer bins, "the paper's pairs are not described by it" (by chance about one sky in
+     a hundred if the two bins were independent, which was not counted); if in one, "not
+     decided"; if in neither, "with a free edge no discrepancy is detected in the paper's
+     pairs". The sentences the program prints case by case remain as descriptions.
+   - S2, the edge. The one reading that is made rests on a low threshold: with both samples
+     at 0.2 to 2 kAU the edge 0.95 wins in 0.945 of the skies of (b), so that the 95th
+     percentile of the fall is 0.33. It fires in 0.855 of the skies of (f), whose second part
+     is no window, and it fired on the rehearsal sky, whose truth is power laws with unseen
+     companions and no second part (a fall of 0.98). Restated: above the percentile the
+     sentence is "an edge below [or above] 0.95 fits better than 0.95, which does not show
+     that there is a window"; and if the form with a free edge is refused in that bin, the
+     edge is not read at all.
+   - S4 has little power. With step F's shares at 2 to 6 kAU as the truth in both bins (0.16
+     in the paper's pairs, 0.08 in the WB5 pairs) it fires in 0.325 and 0.155 of skies with
+     cells of mass by distance (0.2 to 2 and 2 to 6 kAU) and in 0.665 and 0.345 with cells of
+     separation by distance; the scatter of the difference is 0.051, 0.061, 0.031 and 0.043.
+     At 2 to 6 kAU "no difference is seen" will therefore mean only that none above 0.12, or
+     0.09, is seen.
+     The reason for the first weighting: the WB5 list holds almost no heavy nearby pairs (one
+     cell at 2 to 6 kAU has 3 WB5 pairs against 105 of the paper's; the effective number is
+     467 of 4,904 pairs).
+   - S3. A lead does not name its cause, because the properties go together: on skies whose
+     share sits wholly in the nearer half of the pairs, the distance leads in every sky, and
+     the total mass in 0.86 and 0.28 of skies (0.2 to 2 and 2 to 6 kAU), the angular
+     separation in 0.15 and 0.47, the radial velocities in 0.45 and 0.33, the magnitude in
+     0.36 and 0.27. For the paper's pairs at 2 to 6 kAU a lead in that sample alone needs a
+     difference of the share of 0.16 to 0.25, as large as the share itself or larger.
+
+3. Choices and departures. Property (3) uses the formal DR4 error over the circular speed,
+   without the noise factor; (7) is the larger of the two EDR3 G magnitudes; (11) is the size
+   of the difference between the releases in formal errors, diagonal elements only, as in F4.
+   A best fit with w = 0 is counted as the edge 0.95. The scatter of S4 comes from skies in
+   which the pairs of a bin are drawn with replacement. S7 reads the paper's pairs with the
+   catalogue's radial velocities, as step X did, not with DR4's. The unseen companions of step
+   K's skies add a velocity and no mass, so S6 gives what their motion does and not what their
+   mass does: at 1, 2 and 4 times the matched share the logarithm of the median speed rises by
+   0.007, 0.014, 0.029 at 0.2 to 2 kAU, by 0.019, 0.039, 0.082 at 2 to 6 kAU and by 0.017,
+   0.035, 0.075 at 6 to 20 kAU (both samples; the matched share of the paper's pairs is
+   that of step X's record, formed on EDR3 motions).
+
+4. The two samples, from their selection (no measured motion). Both come from the EDR3
+   catalogue of pairs with the same cuts on chance alignment, on the precision and agreement
+   of the parallaxes, on separation and on absolute magnitude (the paper's table of cuts;
+   PREREG-DR4-WB1.md; the sixth addition). The paper's pairs: both parallaxes above 5 mas,
+   formal error of the relative velocity below 0.03 km/s on EDR3 errors. The WB5 pairs: above
+   4 mas, below 0.03 km/s on the errors forecast for DR4, the paper's pairs taken out. Median
+   distance by bin 106, 121, 128, 139 pc against 160, 184, 186, 195 pc; median total mass
+   1.33 to 1.49 against 1.02 to 1.25 solar masses; median formal DR4 error of the relative
+   velocity 0.004 against 0.012 km/s (data/dr4_wx_share_selftest.txt). The paper's pairs are
+   measured about three times more finely. Stated before the look: a failure of a form that
+   is seen only in the finer sample need not be a property of that sample.
+
+The sky run is made once, with the identity lines first (48 lines of step F's record, compared
+character by character; if one differs the run stops before any new number).
