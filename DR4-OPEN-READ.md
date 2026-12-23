@@ -3295,3 +3295,139 @@ no test; no probability moves.
    star in the close bin; why the two terms of C depart in opposite directions in classes A and B
    in the close bin; companions together with masses that err, simulated in no case; 20 to 50 kAU,
    not read.
+
+## Dated addition, 2026-12-23, 16:28 UTC: step W, can the masses do it; plan
+
+Written and published before the look it describes. Descriptive; no archive query; no test; no
+probability moves. Pairs, samples, bins, the reference, the statistic C, the heights and the
+classes are those of steps Q and P.
+
+Why. Step P left two samples that disagree: with both stars on the ridge the paper's pairs read
+1.0622 [1.0296, 1.0954] at 2 to 6 kAU over their close bin where the test's sample reads 0.9951,
+and both read 1.00 at 6 to 20 kAU. The question put here is whether the photometric masses do
+this. A mass error common to the bins cancels in a ratio of bins. One that depends on the kind
+of star does not cancel if the bins hold different kinds of stars, and the single samples were
+read without matching. The record shows that the level follows the kind of star (by the G
+magnitude of the fainter star 1.066, 1.147, 1.228 in the close bin, 1.171, 1.147, 1.201 at 2 to
+6 kAU; by height 1.286, 1.110, 1.039), and the paper's pairs are the bright ones (median G of
+the fainter star 13.9 against 16.0). To give 1.0622 on speeds, the mean factor on the masses
+would have to be 12.8 per cent larger in the paper's bin at 2 to 6 kAU than in its close bin.
+
+Definitions.
+- For a pair i, q_i = lambda (u_par^2 - n_par) + mu (u_perp^2 - n_perp), in units of the
+  photometric masses as before, pairs with u up to 2; c_i is the mean of the same quantity
+  over the pair's own reference orbits. The level of a set of pairs is the sum of q over the
+  sum of c, as in step P.
+- Kinds of stars. A star's true mass is taken as g times its photometric mass, with g any
+  function of the form g = a_k + b delta + e delta^2: a_k one constant for each fifth of the
+  absolute magnitude M_G (the fifths of all stars of the clean close pairs of both samples),
+  delta the height of step P held within -1.2 and 1.2 (0 for a star without one). A pair then
+  has the factor G_i = sum over k of beta_k X_ik, with seven numbers X_ik that are photometry
+  alone: the share of the pair's photometric mass in each fifth of M_G, and the mass-weighted
+  delta and delta^2 of its two stars. The composition of a set of pairs is the c-weighted
+  mean of each X_k. Under Newton the level of a set is beta times its composition.
+- Balance. The close pairs of a sample are given weights w_i = exp(theta X_i) such that their
+  composition (weights w_i c_i) equals that of the wide bin of the same sample; theta is the
+  solution of that condition, unique when one exists. The balanced number is
+      Gamma_bal = sqrt(level of the wide bin / level of the balanced close pairs).
+  For any beta the two levels are then the same multiple of what gravity does, so every mass
+  error of the form above cancels, in each sample apart, without being estimated. Printed
+  with it: the effective number of close pairs, (sum w)^2 / sum w^2. If no weights exist (the
+  wide bin's composition lies outside what the close pairs span), that is printed and the
+  number is not formed. For both samples as one the share of the paper's pairs is an eighth
+  number to balance.
+- Ranges are 5th to 95th over 2,000 resamples of the pairs, the weights solved again in each.
+- Class A (both stars within 0.4 mag of the ridge) is read first, because the disagreement
+  was stated there; all pairs are printed beside it.
+
+W0. From photometry alone, before any velocity: the composition of every bin, for each sample
+    and for both, class A and all pairs; and the largest ratio of mean mass factors between a
+    wide bin and the close bin of the same sample that any g can give when its values per fifth
+    of M_G and per class of height (above, on, below the ridge: fifteen kinds) lie between 1.0
+    and 1.3, and between 0.8 and 1.6, as a factor on speeds (its square root). The sky's levels
+    by kind of star lie between 1.04 and 1.29. This is the most that masses erring by kind of
+    star could do; it is printed with the gates, before the sky.
+W1. The balanced numbers: Gamma_bal with its range beside Gamma, the change between the two
+    with its range, and the effective number, at 2 to 6 and 6 to 20 kAU, for the paper's
+    pairs, the test's sample and both, class A and all pairs. The difference between the two
+    samples, Gamma_bal of the paper's pairs minus that of the test's sample, with its range.
+W2. A wider balance, printed beside without a reading: the same with three more numbers
+    balanced, the logarithm of the distance, the logarithm of the total photometric mass and
+    the G magnitude of the brighter star. It removes, besides masses, whatever follows
+    distance and apparent brightness in the close pairs.
+W3. An effective correction fitted on the close pairs, printed beside without a reading: the
+    seven coefficients beta by least squares of q_i - c_i G_i on the pairs at 0.2 to 2 kAU
+    (each sample, and both), required to give positive factors, with ranges; the factor g by
+    fifth of M_G at delta 0, -0.6 and +0.6; the level it predicts for each wide bin from its
+    composition; Gamma_cal = Gamma x sqrt(predicted level of the close bin / predicted level
+    of the wide bin), which is exact for such a fit; the same without the pairs above 1.414.
+    It is called effective because the close pairs' level holds unseen companions and
+    whatever else follows the kind of star, not masses alone.
+W4. Descriptions: the level at 2 to 6 kAU and in the close bin, with ranges, in the parts of
+    the paper's pairs, of the test's sample and of both by G of the brighter star (up to 13,
+    above), G of the fainter star, M_G of the heavier star, mass ratio, total mass, distance,
+    galactic latitude, colour, class of height, ruwe quartile inside the clean cut, the
+    difference between the two releases, and whether both stars have a radial velocity. No
+    dealings and no sentence: the properties go together, and the parts are many.
+W5. The pairs above the bound with the effective correction: counts of pairs with u /
+    sqrt(G_i) in (1.414, 2] and above 2, by bin and sample, beside the counts of step P.
+
+Simulated skies, before the sky; they use the sky's photometry and no velocity of the sky. In
+all of them the factor on a pair's orbital speed is applied before noise, the geometric terms
+and the catalogue's cut, so pairs cross the cut and the trim as they would.
+(a) Newtonian skies with the photometric masses true: the mean of Gamma_bal over skies within
+    0.01 of 1 in each wide bin, for each sample and for both, class A and all pairs; within
+    0.01 of 1.05 with the wide pairs' orbital speeds times 1.05; its scatter beside that of
+    Gamma. A bin and sample that fails is not read.
+(b) Newtonian skies in which the masses err with the kind of star: true mass = photometric
+    mass x exp(-0.3 delta) x (1 + 0.08 (M_G - 6.5)), and the case with the second factor
+    reversed. Printed: Gamma (what such an error alone produces in each sample) and Gamma_bal,
+    which must lie within 0.01 of 1, and within 0.01 of 1.05 with the speeds times 1.05.
+(c) The second case of step P's skies with companions that carry mass and light, with the
+    mass error of (b) added: printed, no mark.
+(d) The skies of (a) in which the paper's Gamma of class A at 2 to 6 kAU lies more than twice
+    its scatter above its mean: the mean of Gamma_bal among them, printed. An excess that is
+    chance should stay under the balance.
+(e) The share of skies in which each sentence below is made, on (a) and (b), where "an excess
+    remains", "a deficit", "the balance lowers it", "the balance raises it" and "the two
+    samples differ" are wrong, and on the skies of (a) with the speeds of the paper's pairs at
+    2 to 6 kAU alone times 1.05, where the first and the last are right. A sentence that is
+    wrong in more than 0.05 of the skies of (a) or (b) is not read on the sky.
+(f) Identity. On the sky the levels and Gamma of step P for all pairs and for class A are
+    reproduced to the last printed digit before any new number is printed.
+
+Readings fixed now, on class A; all pairs are quoted beside them.
+R0. From W0, before the sky: if the largest factor on speeds that masses between 1.0 and 1.3
+    by kind of star can give between the paper's close bin and its bin at 2 to 6 kAU is below
+    1.02, "masses that err by the kind of star cannot give the paper's excess at 2 to 6 kAU,
+    whatever their errors within that range"; if it reaches 1.0622, "they could"; between the
+    two, "they could give part of it", with the number.
+R1. The paper's pairs at 2 to 6 kAU: Gamma_bal against its mean and scatter on the skies of
+    (a). Within twice the scatter: "with the kinds of stars balanced, the paper's value at 2
+    to 6 kAU does not differ from the Newtonian value"; above: "an excess remains with the
+    kinds of stars balanced"; below: "a deficit". The change Gamma_bal minus Gamma: if its
+    whole range lies within 0.01 of zero, "the balance does not move it"; if its whole range
+    lies below -0.01, "the balance lowers it"; above +0.01, "the balance raises it";
+    otherwise "the change is not resolved".
+R2. The two samples at 2 to 6 kAU: the difference of their Gamma_bal. If its range excludes
+    zero, "the two samples differ with the kinds of stars balanced"; if its whole range lies
+    within 0.02 of zero, "the two samples agree"; otherwise "not resolved".
+R3. Both samples as one, each wide bin that passes (a): Gamma_bal against its skies by the
+    rule of R1's first part.
+- An excess that remains is not read as stronger gravity: the balance removes what follows
+  the magnitude and height of the stars, and nothing else. A value that does not differ does
+  not show that the masses were the cause unless the balance lowered it.
+- No verdict on a law of gravity is drawn.
+
+Weakness, stated now. The balance compares the wide pairs with close pairs of the same kinds
+of stars; it removes a mass error of the stated form and no other, and a form with more terms
+could differ. It takes the close and the wide pairs of a kind of star as alike in everything
+but separation: a share of unseen companions that changes with separation is not removed, and
+the clean cut on ruwe works better for bright and near stars. The weights lower the effective
+number of close pairs, so the ranges widen. The catalogue's cut on relative proper motion is
+in physical units and the trim at 2 is in photometric units; the skies of (b) carry both, the
+sky may differ from them. The effective correction of W3 is ruled by the fast pairs, as any
+least squares on squared speeds is. Step P found the two terms of C departing from the
+reference in opposite directions in classes A and B, which one factor on the mass cannot
+mend. If the excess of the paper's pairs is chance in one bin of one sample (3.4 scatters,
+seen with no reading fixed for it), no balance will remove it and none should; (d) shows it.
