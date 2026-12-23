@@ -1,0 +1,348 @@
+dr4_wx_close.py mode sky; started 2026-12-23T21:42:49Z (UTC, from the clock)
+program calcs/dr4_wx_close.py SHA-256 803705abe9b2fe9a7359ec5c2fc319a4ecf51b0411b9bde48c4beffbb562f3e6
+imported calcs/dr4_wx_weigh.py SHA-256 c0e6f33400601d76a80411383c39e8abdac958af561df0d88f455f0aaf6d7e9c
+imported calcs/dr4_wx_height.py SHA-256 ad209dbdeff42967d471a2232f9306e3bd3ffd22e3bb996866287231ff9c420d
+imported calcs/dr4_wx_jeans.py SHA-256 11884e00f32fe9df4b2e832d1d4ee3a7723a595912792c18f02238a5d3b751e0
+imported calcs/dr4_wx_form.py SHA-256 efb529fe38a527d81733b3c7016fd1fb12797dde0a66b8ba921ec9c9151b07fa
+imported calcs/dr4_wx_uneq.py SHA-256 3999b6b119758422a197ef03a00853e6197a517a6bed0840e977f5ee7dd33b39
+imported calcs/dr4_wx_rad.py SHA-256 7e5fed1ed96a7f953f797200a8d1045eb33abeb6111eaffa7f34a2cd7341b9e2
+imported calcs/dr4_wx_idx.py SHA-256 0daf60dac902300c4fdeb67ac69daeb3cf32c93f737baf0eed24258c65f31b2c
+imported calcs/dr4_wx_read.py SHA-256 aa5a2525c6da6aa8ee4e44074e2e53edc169c2a0d65d8e7e73b69ede2380ace2 (asserted)
+imported calcs/dr4_wx_common.py SHA-256 9d2aae6c52f46f9a0823794efbfcd80cfcf01730c7e354f708412fa0b75d758a (asserted)
+imported calcs/dr4_wx_e3.py SHA-256 c053408a8f365602465915e6852b7c0d4cb83442d69d2b6cdb8a9591912b1a54
+imported calcs/dr4_wx_match.py SHA-256 951dd7e20fc1953cce10552752e00b2c3d23148779b151112a0dace29eb5536c
+imported calcs/dr4_wx_p1pairs.py SHA-256 1fc72798883325c6d9c749300804e5aafa9834f63d01e999712e79c376f551d9
+imported calcs/dr4_wx_noise.py SHA-256 8ac6112d5c7352875097142050ab2a19447ca695861e97c085b6f7a392acb83a
+gates record data/dr4_wx_close_gates.txt, made by this version of the program; numbers that failed the mark of (a): rho 2-6 kAU, class A, test, far; rho 6-20 kAU, class A, test, baseline above the
+      cut; contrast in e, paper, 0.2-2 kAU, class A; kappa 0.2-2 kAU, all pairs, common clean cut; kappa 0.2-2 kAU, all pairs, own clean cuts; kappa 0.2-2 kAU, all pairs, u up to 1.414; kappa along
+      the line, 0.2-2 kAU, all pairs; kappa across the line, 0.2-2 kAU, all pairs; rho 2-6 kAU, all pairs, test, far; sentences not read: none
+factor file data/dr4_wx_factors_kke.txt sha256 1a082660e2242b6ef033c0e8308a4d21ba3bccfde0a8778ef678eeb127a2f87f: k [1.054, 1.208, 1.112, 1.078, 1.062], kE [1.499, 1.449, 1.416, 1.449, 1.424] (by
+      angular slice)
+sample wb5: calcs/dr4_wx_common.load_pairs(); main sample 15555 pairs; bins 7741/4904/2384/526; pairs without a surviving reference draw 0
+sample p1: calcs/dr4_wx_p1pairs.load_pairs_p1(); main sample 6154 pairs; bins 3550/1672/779/153; pairs without a surviving reference draw 0
+pairs in both samples: 0
+paper's pairs: 14070; without a radial velocity: catalogue 3780, DR4 rule 89; with one in the catalogue but not under the DR4 rule 0; samples main 6154 (without: 1388, 41)
+BP-RP: EDR3, data/edr3_binaries.fits.gz through data/dr4_wx_height_cols.npz; source ids and G of 21709 clean pairs equal those of the loaders
+
+IDENTITY [REAL SKY], (f): Gamma_bal with its range, level of the wide bin, of the balanced close pairs and of the close pairs of step W against data/dr4_wx_weigh_sky.txt; the run stops here if a
+      line fails
+  WB5, 2-6 kAU, class A: 0.9980 [0.9761, 1.0211]; 1.1356; 1.1400; 1.1469; recorded 0.9980 [0.9761, 1.0211]; 1.1356; 1.1400; 1.1469  PASS
+  WB5, 2-6 kAU, all pairs: 0.9932 [0.9756, 1.0106]; 1.1673; 1.1833; 1.1868; recorded 0.9932 [0.9756, 1.0106]; 1.1673; 1.1833; 1.1868  PASS
+  WB5, 6-20 kAU, class A: 1.0081 [0.9790, 1.0378]; 1.1546; 1.1361; 1.1469; recorded 1.0081 [0.9790, 1.0378]; 1.1546; 1.1361; 1.1469  PASS
+  WB5, 6-20 kAU, all pairs: 1.0222 [0.9996, 1.0447]; 1.2334; 1.1804; 1.1868; recorded 1.0222 [0.9996, 1.0447]; 1.2334; 1.1804; 1.1868  PASS
+  paper, 2-6 kAU, class A: 1.0628 [1.0300, 1.0960]; 1.1816; 1.0461; 1.0473; recorded 1.0628 [1.0300, 1.0960]; 1.1816; 1.0461; 1.0473  PASS
+  paper, 2-6 kAU, all pairs: 1.0575 [1.0290, 1.0871]; 1.1873; 1.0617; 1.0666; recorded 1.0575 [1.0290, 1.0871]; 1.1873; 1.0617; 1.0666  PASS
+  paper, 6-20 kAU, class A: 1.0015 [0.9601, 1.0444]; 1.0462; 1.0430; 1.0473; recorded 1.0015 [0.9601, 1.0444]; 1.0462; 1.0430; 1.0473  PASS
+  paper, 6-20 kAU, all pairs: 1.0163 [0.9807, 1.0534]; 1.0888; 1.0542; 1.0666; recorded 1.0163 [0.9807, 1.0534]; 1.0888; 1.0542; 1.0666  PASS
+  both, 2-6 kAU, class A: 1.0163 [0.9973, 1.0362]; 1.1483; 1.1118; 1.1095; recorded 1.0163 [0.9973, 1.0362]; 1.1483; 1.1118; 1.1095  PASS
+  both, 2-6 kAU, all pairs: 1.0086 [0.9934, 1.0235]; 1.1722; 1.1523; 1.1491; recorded 1.0086 [0.9934, 1.0235]; 1.1722; 1.1523; 1.1491  PASS
+  both, 6-20 kAU, class A: 1.0071 [0.9831, 1.0315]; 1.1238; 1.1079; 1.1095; recorded 1.0071 [0.9831, 1.0315]; 1.1238; 1.1079; 1.1095  PASS
+  both, 6-20 kAU, all pairs: 1.0211 [1.0017, 1.0403]; 1.1975; 1.1486; 1.1491; recorded 1.0211 [1.0017, 1.0403]; 1.1975; 1.1486; 1.1491  PASS
+EDR3 columns: data/edr3_binaries.fits.gz through data/dr4_wx_close_cols.npz; source ids, proper-motion errors, G and ruwe of 52843 listed pairs equal those of data/dr4_wx_edr3_cols.npz and
+      data/dr4_wx_p1_cols.npz exactly
+the cache against the loaders: source ids, EDR3 proper-motion errors, parallaxes and G of 21709 clean pairs are equal exactly
+
+C1 [REAL SKY]. ACROSS THE CUT AT EQUAL BASELINE ERROR AND KINDS OF STARS; high side: the test's pairs with both stars above 5 mas (sigma_E >= 0.03); low side: the paper's; [5th, 95th] of 2,000
+      resamples, weights solved again in each
+  kappa 0.2-2 kAU, class A, common clean cut: not formed (effective number 191 below 300); 248 and 295 pairs
+      along the line not formed (effective number 191 below 300)
+      across the line not formed (effective number 191 below 300)
+  kappa 2-6 kAU, class A, common clean cut: not formed (effective number 91 below 300); 146 and 198 pairs
+      along the line not formed (effective number 91 below 300)
+      across the line not formed (effective number 91 below 300)
+  kappa 6-20 kAU, class A, common clean cut: not formed (effective number 34 below 300); 57 and 99 pairs
+      along the line not formed (effective number 34 below 300)
+      across the line not formed (effective number 34 below 300)
+  D, class A, common clean cut: not formed (effective number 191 below 300)
+  kappa 0.2-2 kAU, class A, own clean cuts: not formed (effective number 231 below 300); 306 and 295 pairs
+  kappa 2-6 kAU, class A, own clean cuts: not formed (effective number 109 below 300); 170 and 198 pairs
+  kappa 6-20 kAU, class A, own clean cuts: not formed (effective number 40 below 300); 69 and 99 pairs
+  D, class A, own clean cuts: not formed (effective number 231 below 300)
+  kappa 0.2-2 kAU, class A, u up to 1.414: not formed (effective number 191 below 300); 248 and 295 pairs
+  kappa 2-6 kAU, class A, u up to 1.414: not formed (effective number 91 below 300); 146 and 198 pairs
+  kappa 6-20 kAU, class A, u up to 1.414: not formed (effective number 34 below 300); 57 and 99 pairs
+  D, class A, u up to 1.414: not formed (effective number 191 below 300)
+  kappa 0.2-2 kAU, all pairs, common clean cut: not read: mark (a) failed
+      along the line not read: mark (a) failed
+      across the line not read: mark (a) failed
+  kappa 2-6 kAU, all pairs, common clean cut: not formed (effective number 174 below 300); 238 and 280 pairs
+      along the line not formed (effective number 174 below 300)
+      across the line not formed (effective number 174 below 300)
+  kappa 6-20 kAU, all pairs, common clean cut: not formed (effective number 60 below 300); 107 and 126 pairs
+      along the line not formed (effective number 60 below 300)
+      across the line not formed (effective number 60 below 300)
+  D, all pairs, common clean cut: not formed (effective number 174 below 300)
+  kappa 0.2-2 kAU, all pairs, own clean cuts: not read: mark (a) failed
+  kappa 2-6 kAU, all pairs, own clean cuts: not formed (effective number 206 below 300); 280 and 280 pairs
+  kappa 6-20 kAU, all pairs, own clean cuts: not formed (effective number 70 below 300); 123 and 126 pairs
+  D, all pairs, own clean cuts: not formed (effective number 206 below 300)
+  kappa 0.2-2 kAU, all pairs, u up to 1.414: not read: mark (a) failed
+  kappa 2-6 kAU, all pairs, u up to 1.414: not formed (effective number 174 below 300); 238 and 280 pairs
+  kappa 6-20 kAU, all pairs, u up to 1.414: not formed (effective number 60 below 300); 107 and 126 pairs
+  D, all pairs, u up to 1.414: not formed (effective number 174 below 300)
+  plain levels, common clean cut, every pair of the side, no weights, and pairs with u in (1.414, 2]
+    low, class A: 0.2-2 kAU 1.0473 [1.0140, 1.0814], 1 of 2569 (0.04%), above 2: 0 | 2-6 kAU 1.1816 [1.1209, 1.2429], 10 of 1196 (0.84%), above 2: 1 | 6-20 kAU 1.0462 [0.9653, 1.1293], 5 of 583
+          (0.86%), above 2: 1
+    high, class A: 0.2-2 kAU 1.1655 [1.1276, 1.2069], 14 of 2557 (0.55%), above 2: 0 | 2-6 kAU 1.1354 [1.0796, 1.1969], 15 of 1518 (0.99%), above 2: 5 | 6-20 kAU 1.1437 [1.0631, 1.2261], 13 of 710
+          (1.83%), above 2: 4
+    far, class A: 0.2-2 kAU 1.0986 [1.0471, 1.1502], 5 of 1263 (0.40%), above 2: 1 | 2-6 kAU 1.1308 [1.0708, 1.1943], 15 of 1203 (1.25%), above 2: 0 | 6-20 kAU 1.1848 [1.0947, 1.2828], 9 of 640
+          (1.41%), above 2: 1
+    test, class A: 0.2-2 kAU 1.1434 [1.1127, 1.1760], 19 of 3820 (0.50%), above 2: 1 | 2-6 kAU 1.1333 [1.0934, 1.1770], 30 of 2721 (1.10%), above 2: 5 | 6-20 kAU 1.1629 [1.1028, 1.2261], 22 of 1350
+          (1.63%), above 2: 5
+    low, all pairs: 0.2-2 kAU 1.0666 [1.0371, 1.0963], 5 of 3550 (0.14%), above 2: 0 | 2-6 kAU 1.1873 [1.1346, 1.2434], 19 of 1672 (1.14%), above 2: 1 | 6-20 kAU 1.0888 [1.0201, 1.1596], 7 of 779
+          (0.90%), above 2: 1
+    high, all pairs: 0.2-2 kAU 1.1953 [1.1663, 1.2260], 38 of 4980 (0.76%), above 2: 4 | 2-6 kAU 1.1596 [1.1177, 1.2047], 32 of 2637 (1.21%), above 2: 5 | 6-20 kAU 1.2035 [1.1403, 1.2684], 24 of
+          1269 (1.89%), above 2: 5
+    far, all pairs: 0.2-2 kAU 1.1491 [1.1021, 1.1959], 9 of 1830 (0.49%), above 2: 2 | 2-6 kAU 1.1438 [1.0910, 1.1982], 23 of 1811 (1.27%), above 2: 1 | 6-20 kAU 1.2337 [1.1593, 1.3141], 14 of 907
+          (1.54%), above 2: 1
+    test, all pairs: 0.2-2 kAU 1.1829 [1.1579, 1.2087], 47 of 6810 (0.69%), above 2: 6 | 2-6 kAU 1.1532 [1.1200, 1.1871], 55 of 4448 (1.24%), above 2: 6 | 6-20 kAU 1.2159 [1.1674, 1.2665], 38 of
+          2176 (1.75%), above 2: 6
+
+C2 [REAL SKY]. BETWEEN THE SAMPLES AT EQUAL KINDS OF STARS, a description: level of the test's pairs weighted to the paper's of the same bin over the level of the paper's; common clean cut
+  rho 0.2-2 kAU, class A, test, all: 1.0636 [1.0158, 1.1138] (skies 0.9993 (0.0264), distance +2.43; companions (g) 1.0255); level 1.1139 against 1.0473; effective number 2464 of 3820
+  rho 2-6 kAU, class A, test, all: 0.9518 [0.8930, 1.0204] (skies 0.9906 (0.0342), distance -1.13; companions (g) 0.9698), mark (b) FAILED; level 1.1246 against 1.1816; effective number 2143 of 2721
+  rho 6-20 kAU, class A, test, all: 1.1183 [1.0130, 1.2333] (skies 0.9974 (0.0517), distance +2.34; companions (g) 1.0476); level 1.1700 against 1.0462; effective number 1044 of 1350
+  wider rho 0.2-2 kAU, class A, test, all: not formed (effective number 12 below 150); 3820 pairs
+  wider rho 2-6 kAU, class A, test, all: not formed (no weights exist); 2721 pairs
+  wider rho 6-20 kAU, class A, test, all: not formed (effective number 10 below 150); 1350 pairs
+  rho 0.2-2 kAU, class A, test, far: not formed (effective number 69 below 150); 1263 pairs
+  rho 2-6 kAU, class A, test, far: not read: mark (a) failed; 1203 pairs
+  rho 6-20 kAU, class A, test, far: not formed (effective number 148 below 150); 640 pairs
+  wider rho 0.2-2 kAU, class A, test, far: not formed (no weights exist); 1263 pairs
+  wider rho 2-6 kAU, class A, test, far: not formed (no weights exist); 1203 pairs
+  wider rho 6-20 kAU, class A, test, far: not formed (no weights exist); 640 pairs
+  rho 0.2-2 kAU, class A, test, baseline above the cut: 1.0504 [0.9818, 1.1223] (skies 1.0053 (0.0412), distance +1.10; companions (g) 1.0274), mark (b) FAILED; level 1.1001 against 1.0473;
+        effective number 761 of 2346
+  rho 2-6 kAU, class A, test, baseline above the cut: 0.9081 [0.8229, 1.0057] (skies 0.9982 (0.0551), distance -1.64; companions (g) 0.9798); level 1.0729 against 1.1816; effective number 451 of
+        1407
+  rho 6-20 kAU, class A, test, baseline above the cut: not read: mark (a) failed; 648 pairs
+  wider rho 0.2-2 kAU, class A, test, baseline above the cut: not formed (no weights exist); 2346 pairs
+  wider rho 2-6 kAU, class A, test, baseline above the cut: not formed (no weights exist); 1407 pairs
+  wider rho 6-20 kAU, class A, test, baseline above the cut: not formed (no weights exist); 648 pairs
+  rho 0.2-2 kAU, class A, test, baseline below the cut: 1.0401 [0.9077, 1.1705] (skies 1.0027 (0.0728), distance +0.51; companions (g) 1.0210); level 1.0893 against 1.0473; effective number 198 of
+        211
+  rho 2-6 kAU, class A, test, baseline below the cut: not formed (effective number 91 below 150); 111 pairs
+  rho 6-20 kAU, class A, test, baseline below the cut: not formed (effective number 56 below 150); 62 pairs
+  wider rho 0.2-2 kAU, class A, test, baseline below the cut: not formed (effective number 21 below 150); 211 pairs
+  wider rho 2-6 kAU, class A, test, baseline below the cut: not formed (no weights exist); 111 pairs
+  wider rho 6-20 kAU, class A, test, baseline below the cut: not formed (effective number 10 below 150); 62 pairs
+  rho 0.2-2 kAU, all pairs, test, all: 1.0751 [1.0364, 1.1153] (skies 0.9997 (0.0209), distance +3.60; companions (g) 1.0261); level 1.1466 against 1.0666; effective number 4850 of 6810
+  rho 2-6 kAU, all pairs, test, all: 0.9515 [0.9014, 1.0086] (skies 0.9951 (0.0278), distance -1.57; companions (g) 0.9732); level 1.1297 against 1.1873; effective number 3442 of 4448
+  rho 6-20 kAU, all pairs, test, all: 1.1064 [1.0199, 1.2018] (skies 1.0031 (0.0426), distance +2.42; companions (g) 1.0557); level 1.2046 against 1.0888; effective number 1572 of 2176
+  wider rho 0.2-2 kAU, all pairs, test, all: not formed (effective number 19 below 150); 6810 pairs
+  wider rho 2-6 kAU, all pairs, test, all: not formed (effective number 34 below 150); 4448 pairs
+  wider rho 6-20 kAU, all pairs, test, all: not formed (effective number 12 below 150); 2176 pairs
+  rho 0.2-2 kAU, all pairs, test, far: not formed (effective number 78 below 150); 1830 pairs
+  rho 2-6 kAU, all pairs, test, far: not read: mark (a) failed; 1811 pairs
+  rho 6-20 kAU, all pairs, test, far: not formed (effective number 97 below 150); 907 pairs
+  wider rho 0.2-2 kAU, all pairs, test, far: not formed (no weights exist); 1830 pairs
+  wider rho 2-6 kAU, all pairs, test, far: not formed (no weights exist); 1811 pairs
+  wider rho 6-20 kAU, all pairs, test, far: not formed (no weights exist); 907 pairs
+  rho 0.2-2 kAU, all pairs, test, baseline above the cut: 1.0892 [1.0393, 1.1414] (skies 1.0017 (0.0265), distance +3.30; companions (g) 1.0265); level 1.1617 against 1.0666; effective number 2146
+        of 4610
+  rho 2-6 kAU, all pairs, test, baseline above the cut: 0.9367 [0.8741, 1.0057] (skies 0.9971 (0.0384), distance -1.57; companions (g) 0.9773); level 1.1122 against 1.1873; effective number 1067 of
+        2470
+  rho 6-20 kAU, all pairs, test, baseline above the cut: 1.1421 [1.0095, 1.2929] (skies 0.9969 (0.0618), distance +2.35; companions (g) 1.0525), mark (b) FAILED; level 1.2435 against 1.0888;
+        effective number 383 of 1175
+  wider rho 0.2-2 kAU, all pairs, test, baseline above the cut: not formed (no weights exist); 4610 pairs
+  wider rho 2-6 kAU, all pairs, test, baseline above the cut: not formed (no weights exist); 2470 pairs
+  wider rho 6-20 kAU, all pairs, test, baseline above the cut: not formed (no weights exist); 1175 pairs
+  rho 0.2-2 kAU, all pairs, test, baseline below the cut: 0.9954 [0.8997, 1.0923] (skies 0.9992 (0.0583), distance -0.06; companions (g) 1.0207); level 1.0617 against 1.0666; effective number 338 of
+        370
+  rho 2-6 kAU, all pairs, test, baseline below the cut: not formed (effective number 145 below 150); 167 pairs
+  rho 6-20 kAU, all pairs, test, baseline below the cut: not formed (effective number 83 below 150); 94 pairs
+  wider rho 0.2-2 kAU, all pairs, test, baseline below the cut: not formed (effective number 44 below 150); 370 pairs
+  wider rho 2-6 kAU, all pairs, test, baseline below the cut: not formed (effective number 27 below 150); 167 pairs
+  wider rho 6-20 kAU, all pairs, test, baseline below the cut: not formed (effective number 30 below 150); 94 pairs
+  the far class cannot be made alike in distance: its numbers are description only
+
+C3 [REAL SKY]. THE DOSE INSIDE EACH SAMPLE: level by thirds, each weighted to the composition of the whole bin; common clean cut; contrast = ln(upper / lower)
+  contrast in e, WB5, 0.2-2 kAU, class A: -0.0389 [-0.1099, +0.0314] (skies +0.0031 (0.0381), distance -1.10; companions (g) +0.0001)
+      third 1 1.1517 [1.1006, 1.2048], fast 4 of 1374 (0.29%), above 2: 1; third 2 1.1693 [1.1131, 1.2297], fast 10 of 1271 (0.79%), above 2: 0; third 3 1.1077 [1.0518, 1.1672], fast 5 of 1175
+            (0.43%), above 2: 0
+  contrast in e, WB5, 2-6 kAU, class A: +0.0107 [-0.0827, +0.1033] (skies +0.0026 (0.0469), distance +0.17; companions (g) +0.0008)
+      third 1 1.1305 [1.0659, 1.2024], fast 10 of 1041 (0.96%), above 2: 1; third 2 1.1274 [1.0582, 1.2024], fast 9 of 919 (0.98%), above 2: 1; third 3 1.1427 [1.0630, 1.2296], fast 11 of 761
+            (1.45%), above 2: 3
+  contrast in asymmetry a, WB5, 0.2-2 kAU, class A: -0.0361 [-0.1085, +0.0379] (skies +0.0025 (0.0448), distance -0.86; companions (g) +0.0029)
+      third 1 1.1617 [1.1126, 1.2145], fast 7 of 1463 (0.48%), above 2: 1; third 2 1.1501 [1.0927, 1.2069], fast 7 of 1252 (0.56%), above 2: 0; third 3 1.1205 [1.0543, 1.1908], fast 5 of 1105
+            (0.45%), above 2: 0
+  contrast in asymmetry a, WB5, 2-6 kAU, class A: +0.1109 [+0.0131, +0.2111] (skies -0.0036 (0.0491), distance +2.33; companions (g) -0.0103)
+      third 1 1.1030 [1.0400, 1.1667], fast 11 of 1028 (1.07%), above 2: 0; third 2 1.0997 [1.0328, 1.1724], fast 9 of 901 (1.00%), above 2: 2; third 3 1.2324 [1.1394, 1.3385], fast 10 of 792
+            (1.26%), above 2: 3
+  contrast in larger EDR3 ruwe, WB5, 0.2-2 kAU, class A: +0.0416 [-0.0271, +0.1094] (skies +0.0037 (0.0394), distance +0.96; companions (g) +0.0031)
+      third 1 1.1105 [1.0613, 1.1616], fast 5 of 1269 (0.39%), above 2: 0; third 2 1.1494 [1.0928, 1.2039], fast 6 of 1281 (0.47%), above 2: 1; third 3 1.1577 [1.1003, 1.2183], fast 8 of 1270
+            (0.63%), above 2: 0
+  contrast in larger EDR3 ruwe, WB5, 2-6 kAU, class A: +0.1022 [+0.0059, +0.1928] (skies -0.0038 (0.0475), distance +2.23; companions (g) -0.0024)
+      third 1 1.1235 [1.0558, 1.1974], fast 11 of 1090 (1.01%), above 2: 2; third 2 1.0353 [0.9646, 1.1069], fast 4 of 816 (0.49%), above 2: 1; third 3 1.2444 [1.1592, 1.3366], fast 15 of 815
+            (1.84%), above 2: 2
+  contrast in larger EDR3 excess-noise significance, WB5, 0.2-2 kAU, class A: not formed (effective number 58 below 200)
+      third 1 fast 7 of 1406 (0.50%), above 2: 0; third 2 fast 6 of 1249 (0.48%), above 2: 1; third 3 fast 6 of 1165 (0.52%), above 2: 0
+  contrast in larger EDR3 excess-noise significance, WB5, 2-6 kAU, class A: not formed (effective number 27 below 200)
+      third 1 fast 7 of 863 (0.81%), above 2: 2; third 2 fast 7 of 722 (0.97%), above 2: 1; third 3 fast 16 of 1136 (1.41%), above 2: 2
+  contrast in e, own clean cut, WB5, 0.2-2 kAU, class A: -0.0516 [-0.1175, +0.0138] (skies +0.0014 (0.0378), distance -1.40; companions (g) -0.0007)
+      third 1 1.1661 [1.1166, 1.2166], fast 5 of 1549 (0.32%), above 2: 1; third 2 1.1585 [1.1064, 1.2165], fast 12 of 1422 (0.84%), above 2: 1; third 3 1.1074 [1.0553, 1.1611], fast 5 of 1301
+            (0.38%), above 2: 0
+  contrast in e, own clean cut, WB5, 2-6 kAU, class A: +0.0075 [-0.0765, +0.0897] (skies +0.0033 (0.0450), distance +0.09; companions (g) +0.0001)
+      third 1 1.1315 [1.0691, 1.1975], fast 11 of 1174 (0.94%), above 2: 1; third 2 1.1321 [1.0618, 1.2070], fast 12 of 998 (1.20%), above 2: 1; third 3 1.1400 [1.0676, 1.2175], fast 9 of 807
+            (1.12%), above 2: 3
+  contrast in e, paper, 0.2-2 kAU, class A: not read: mark (a) failed
+      third 1 fast 1 of 902 (0.11%), above 2: 0; third 2 fast 0 of 853 (0.00%), above 2: 0; third 3 fast 0 of 814 (0.00%), above 2: 0
+  contrast in e, paper, 2-6 kAU, class A: +0.0309 [-0.1069, +0.1726] (skies +0.0060 (0.0701), distance +0.36; companions (g) -0.0088)
+      third 1 1.1749 [1.0696, 1.2865], fast 3 of 433 (0.69%), above 2: 1; third 2 1.1924 [1.0936, 1.2927], fast 4 of 398 (1.01%), above 2: 0; third 3 1.2117 [1.0894, 1.3467], fast 3 of 365 (0.82%),
+            above 2: 0
+  contrast in asymmetry a, paper, 0.2-2 kAU, class A: -0.0038 [-0.0926, +0.0783] (skies -0.0024 (0.0516), distance -0.03; companions (g) +0.0015)
+      third 1 1.0455 [0.9841, 1.1088], fast 0 of 874 (0.00%), above 2: 0; third 2 1.0919 [1.0363, 1.1479], fast 0 of 875 (0.00%), above 2: 0; third 3 1.0415 [0.9769, 1.1029], fast 1 of 820 (0.12%),
+            above 2: 0
+  contrast in asymmetry a, paper, 2-6 kAU, class A: +0.1115 [-0.0219, +0.2436] (skies +0.0006 (0.0716), distance +1.55; companions (g) -0.0053)
+      third 1 1.0837 [0.9892, 1.1890], fast 2 of 420 (0.48%), above 2: 1; third 2 1.2451 [1.1393, 1.3604], fast 5 of 406 (1.23%), above 2: 0; third 3 1.2116 [1.1026, 1.3271], fast 3 of 370 (0.81%),
+            above 2: 0
+  contrast in larger EDR3 ruwe, paper, 0.2-2 kAU, class A: -0.0063 [-0.0871, +0.0783] (skies -0.0071 (0.0498), distance +0.02; companions (g) -0.0025)
+      third 1 1.0552 [0.9935, 1.1191], fast 0 of 891 (0.00%), above 2: 0; third 2 1.0576 [0.9992, 1.1190], fast 1 of 841 (0.12%), above 2: 0; third 3 1.0486 [0.9905, 1.1090], fast 0 of 837 (0.00%),
+            above 2: 0
+  contrast in larger EDR3 ruwe, paper, 2-6 kAU, class A: -0.1186 [-0.2479, +0.0032] (skies -0.0037 (0.0723), distance -1.59; companions (g) -0.0131)
+      third 1 1.2121 [1.1084, 1.3214], fast 6 of 450 (1.33%), above 2: 0; third 2 1.2449 [1.1351, 1.3670], fast 4 of 408 (0.98%), above 2: 1; third 3 1.0766 [0.9743, 1.1814], fast 0 of 338 (0.00%),
+            above 2: 0
+  contrast in larger EDR3 excess-noise significance, paper, 0.2-2 kAU, class A: +0.0243 [-0.0932, +0.1484] (skies +0.0082 (0.0838), distance +0.19; companions (g) +0.0096)
+      third 1 1.0116 [0.9160, 1.1203], fast 0 of 817 (0.00%), above 2: 0; third 2 0.9926 [0.9311, 1.0539], fast 0 of 872 (0.00%), above 2: 0; third 3 1.0365 [0.9766, 1.1071], fast 1 of 880 (0.11%),
+            above 2: 0
+  contrast in larger EDR3 excess-noise significance, paper, 2-6 kAU, class A: not formed (effective number 122 below 200)
+      third 1 fast 5 of 381 (1.31%), above 2: 0; third 2 fast 5 of 404 (1.24%), above 2: 1; third 3 fast 0 of 411 (0.00%), above 2: 0
+  contrast in e, WB5, 0.2-2 kAU, all pairs: -0.0457 [-0.1007, +0.0079] (skies +0.0018 (0.0284), distance -1.67; companions (g) -0.0002)
+      third 1 1.2009 [1.1557, 1.2467], fast 14 of 2270 (0.62%), above 2: 4; third 2 1.2044 [1.1605, 1.2496], fast 17 of 2270 (0.75%), above 2: 2; third 3 1.1473 [1.1038, 1.1923], fast 16 of 2270
+            (0.70%), above 2: 0
+  contrast in e, WB5, 2-6 kAU, all pairs: -0.0116 [-0.0844, +0.0595] (skies +0.0041 (0.0367), distance -0.43; companions (g) +0.0024)
+      third 1 1.1681 [1.1140, 1.2267], fast 22 of 1668 (1.32%), above 2: 1; third 2 1.1382 [1.0829, 1.1960], fast 16 of 1500 (1.07%), above 2: 1; third 3 1.1546 [1.0939, 1.2195], fast 17 of 1280
+            (1.33%), above 2: 4
+  contrast in asymmetry a, WB5, 0.2-2 kAU, all pairs: -0.0250 [-0.0804, +0.0301] (skies +0.0021 (0.0347), distance -0.78; companions (g) +0.0002)
+      third 1 1.1944 [1.1527, 1.2389], fast 19 of 2270 (0.84%), above 2: 5; third 2 1.1908 [1.1476, 1.2341], fast 16 of 2270 (0.70%), above 2: 1; third 3 1.1650 [1.1176, 1.2142], fast 12 of 2270
+            (0.53%), above 2: 0
+  contrast in asymmetry a, WB5, 2-6 kAU, all pairs: +0.0906 [+0.0140, +0.1692] (skies -0.0009 (0.0380), distance +2.41; companions (g) -0.0046)
+      third 1 1.1331 [1.0767, 1.1885], fast 22 of 1558 (1.41%), above 2: 0; third 2 1.1141 [1.0629, 1.1715], fast 15 of 1525 (0.98%), above 2: 3; third 3 1.2405 [1.1707, 1.3145], fast 18 of 1365
+            (1.32%), above 2: 3
+  contrast in larger EDR3 ruwe, WB5, 0.2-2 kAU, all pairs: -0.0066 [-0.0613, +0.0447] (skies +0.0036 (0.0295), distance -0.35; companions (g) +0.0027)
+      third 1 1.1826 [1.1380, 1.2256], fast 19 of 2270 (0.84%), above 2: 4; third 2 1.1750 [1.1339, 1.2173], fast 14 of 2270 (0.62%), above 2: 2; third 3 1.1748 [1.1309, 1.2207], fast 14 of 2270
+            (0.62%), above 2: 0
+  contrast in larger EDR3 ruwe, WB5, 2-6 kAU, all pairs: +0.1342 [+0.0638, +0.2017] (skies +0.0013 (0.0373), distance +3.57; companions (g) +0.0045)
+      third 1 1.1202 [1.0682, 1.1753], fast 16 of 1747 (0.92%), above 2: 2; third 2 1.0564 [1.0035, 1.1127], fast 11 of 1326 (0.83%), above 2: 2; third 3 1.2812 [1.2138, 1.3514], fast 28 of 1375
+            (2.04%), above 2: 2
+  contrast in larger EDR3 excess-noise significance, WB5, 0.2-2 kAU, all pairs: not formed (effective number 85 below 200)
+      third 1 fast 20 of 2270 (0.88%), above 2: 4; third 2 fast 13 of 2270 (0.57%), above 2: 2; third 3 fast 14 of 2270 (0.62%), above 2: 0
+  contrast in larger EDR3 excess-noise significance, WB5, 2-6 kAU, all pairs: not formed (effective number 34 below 200)
+      third 1 fast 11 of 1298 (0.85%), above 2: 2; third 2 fast 17 of 1216 (1.40%), above 2: 2; third 3 fast 27 of 1934 (1.40%), above 2: 2
+  contrast in e, own clean cut, WB5, 0.2-2 kAU, all pairs: -0.0420 [-0.0927, +0.0083] (skies -0.0005 (0.0278), distance -1.49; companions (g) -0.0016)
+      third 1 1.2075 [1.1655, 1.2497], fast 17 of 2581 (0.66%), above 2: 5; third 2 1.1968 [1.1560, 1.2395], fast 19 of 2580 (0.74%), above 2: 3; third 3 1.1578 [1.1170, 1.2000], fast 18 of 2580
+            (0.70%), above 2: 0
+  contrast in e, own clean cut, WB5, 2-6 kAU, all pairs: -0.0087 [-0.0758, +0.0562] (skies +0.0055 (0.0350), distance -0.40; companions (g) +0.0027)
+      third 1 1.1706 [1.1206, 1.2262], fast 24 of 1872 (1.28%), above 2: 1; third 2 1.1658 [1.1112, 1.2237], fast 22 of 1654 (1.33%), above 2: 2; third 3 1.1604 [1.1044, 1.2204], fast 16 of 1378
+            (1.16%), above 2: 4
+  contrast in e, paper, 0.2-2 kAU, all pairs: -0.0593 [-0.1254, +0.0107] (skies -0.0045 (0.0420), distance -1.30; companions (g) -0.0038)
+      third 1 1.1137 [1.0621, 1.1648], fast 1 of 1184 (0.08%), above 2: 0; third 2 1.0244 [0.9758, 1.0719], fast 3 of 1183 (0.25%), above 2: 0; third 3 1.0496 [0.9989, 1.1023], fast 1 of 1183
+            (0.08%), above 2: 0
+  contrast in e, paper, 2-6 kAU, all pairs: +0.0131 [-0.1021, +0.1353] (skies +0.0080 (0.0605), distance +0.08; companions (g) -0.0025)
+      third 1 1.1710 [1.0759, 1.2751], fast 5 of 591 (0.85%), above 2: 1; third 2 1.2218 [1.1334, 1.3126], fast 8 of 567 (1.41%), above 2: 0; third 3 1.1864 [1.0894, 1.2947], fast 6 of 514 (1.17%),
+            above 2: 0
+  contrast in asymmetry a, paper, 0.2-2 kAU, all pairs: +0.0019 [-0.0732, +0.0729] (skies -0.0021 (0.0433), distance +0.09; companions (g) +0.0001)
+      third 1 1.0606 [1.0113, 1.1144], fast 0 of 1184 (0.00%), above 2: 0; third 2 1.0944 [1.0470, 1.1427], fast 3 of 1183 (0.25%), above 2: 0; third 3 1.0626 [1.0083, 1.1192], fast 2 of 1183
+            (0.17%), above 2: 0
+  contrast in asymmetry a, paper, 2-6 kAU, all pairs: +0.0151 [-0.1059, +0.1294] (skies +0.0048 (0.0620), distance +0.17; companions (g) -0.0065)
+      third 1 1.1503 [1.0596, 1.2515], fast 4 of 560 (0.71%), above 2: 1; third 2 1.2492 [1.1545, 1.3503], fast 10 of 587 (1.70%), above 2: 0; third 3 1.1678 [1.0686, 1.2627], fast 5 of 525 (0.95%),
+            above 2: 0
+  contrast in larger EDR3 ruwe, paper, 0.2-2 kAU, all pairs: -0.0161 [-0.0898, +0.0559] (skies +0.0003 (0.0423), distance -0.39; companions (g) +0.0014)
+      third 1 1.0761 [1.0173, 1.1337], fast 0 of 1184 (0.00%), above 2: 0; third 2 1.0912 [1.0387, 1.1447], fast 4 of 1183 (0.34%), above 2: 0; third 3 1.0588 [1.0085, 1.1121], fast 1 of 1183
+            (0.08%), above 2: 0
+  contrast in larger EDR3 ruwe, paper, 2-6 kAU, all pairs: -0.0876 [-0.1979, +0.0217] (skies +0.0005 (0.0625), distance -1.41; companions (g) -0.0095)
+      third 1 1.2348 [1.1454, 1.3262], fast 11 of 628 (1.75%), above 2: 0; third 2 1.1463 [1.0576, 1.2434], fast 5 of 572 (0.87%), above 2: 1; third 3 1.1312 [1.0347, 1.2307], fast 3 of 472 (0.64%),
+            above 2: 0
+  contrast in larger EDR3 excess-noise significance, paper, 0.2-2 kAU, all pairs: +0.0333 [-0.0777, +0.1448] (skies +0.0061 (0.0662), distance +0.41; companions (g) +0.0044)
+      third 1 1.0390 [0.9591, 1.1243], fast 2 of 1184 (0.17%), above 2: 0; third 2 1.0684 [0.9984, 1.1507], fast 1 of 1183 (0.08%), above 2: 0; third 3 1.0742 [0.9956, 1.1608], fast 2 of 1183
+            (0.17%), above 2: 0
+  contrast in larger EDR3 excess-noise significance, paper, 2-6 kAU, all pairs: not formed (effective number 184 below 200)
+      third 1 fast 8 of 516 (1.55%), above 2: 0; third 2 fast 8 of 580 (1.38%), above 2: 1; third 3 fast 3 of 576 (0.52%), above 2: 0
+
+C4 [REAL SKY]. THE CUT UNDONE: the paper's clean pairs with pairs of the test's sample returned (common clean cut), as one set; change = minus the paper's pairs alone; [5th, 95th] of 2,000 joint
+      resamples; skies of (a): mean (scatter)
+  the returned pairs apart (removed for an excess of error), class A: level 0.2-2 kAU 1.0891 [0.9652, 1.2135], 0 of 211 (0.00%), above 2: 0 | 2-6 kAU 1.0749 [0.8541, 1.3278], 2 of 111 (1.80%), above
+        2: 1 | 6-20 kAU 1.0931 [0.8284, 1.3891], 1 of 62 (1.61%), above 2: 0
+  class A, the paper's pairs alone: pairs 2569 1196 583; level 1.0473 [1.0140, 1.0814] | 1.1816 [1.1209, 1.2429] | 1.0462 [0.9653, 1.1293]
+      Gamma 2-6 kAU: 1.0622 [1.0296, 1.0954] (skies 1.0037 (0.0177))
+      Gamma 6-20 kAU: 0.9995 [0.9581, 1.0428] (skies 1.0000 (0.0220))
+      Gamma_bal 2-6 kAU: 1.0628 [1.0300, 1.0960] (skies 1.0040 (0.0179)), effective number 2458
+      Gamma_bal 6-20 kAU: 1.0015 [0.9601, 1.0444] (skies 1.0000 (0.0222)), effective number 2397
+  class A, with the pairs removed for an excess of error: pairs 2780 1307 645; level 1.0505 [1.0185, 1.0827] | 1.1724 [1.1130, 1.2346] | 1.0508 [0.9737, 1.1322]
+      Gamma 2-6 kAU: 1.0565 [1.0251, 1.0885] (skies 1.0031 (0.0175)); change -0.0057 [-0.0162, +0.0057] (skies -0.0006 (0.0049); companions (g) -0.0028)
+      Gamma 6-20 kAU: 1.0002 [0.9604, 1.0418] (skies 0.9996 (0.0208)); change +0.0007 [-0.0127, +0.0160] (skies -0.0004 (0.0066); companions (g) +0.0008)
+      Gamma_bal 2-6 kAU: 1.0571 [1.0259, 1.0894] (skies 1.0034 (0.0177)), effective number 2656; change -0.0056 [-0.0166, +0.0062] (skies -0.0006 (0.0050); companions (g) -0.0028)
+      Gamma_bal 6-20 kAU: 1.0020 [0.9627, 1.0438] (skies 0.9996 (0.0209)), effective number 2584; change +0.0005 [-0.0133, +0.0161] (skies -0.0004 (0.0066); companions (g) +0.0008)
+  class A, with every pair of the shared range: pairs 5126 2714 1293; level 1.1063 [1.0809, 1.1329] | 1.1557 [1.1147, 1.2015] | 1.1000 [1.0408, 1.1607]
+      Gamma 2-6 kAU: 1.0221 [1.0006, 1.0445] (skies 1.0020 (0.0127)); change -0.0401 [-0.0651, -0.0150] (skies -0.0017 (0.0123); companions (g) -0.0140)
+      Gamma 6-20 kAU: 0.9972 [0.9671, 1.0259] (skies 0.9973 (0.0146)); change -0.0023 [-0.0345, +0.0314] (skies -0.0027 (0.0161); companions (g) +0.0033)
+      Gamma_bal 2-6 kAU: 1.0249 [1.0030, 1.0480] (skies 1.0020 (0.0129)), effective number 4898; change -0.0379 [-0.0631, -0.0129] (skies -0.0020 (0.0122); companions (g) -0.0135)
+      Gamma_bal 6-20 kAU: 1.0028 [0.9724, 1.0318] (skies 0.9971 (0.0147)), effective number 4896; change +0.0012 [-0.0300, +0.0341] (skies -0.0029 (0.0161); companions (g) +0.0038)
+  class A, the paper's pairs alone, u up to 1.414: pairs 2569 1196 583; level 1.0456 [1.0125, 1.0794] | 1.1228 [1.0718, 1.1749] | 0.9924 [0.9208, 1.0664]
+      Gamma 2-6 kAU: 1.0362 [1.0059, 1.0658] (skies 1.0037 (0.0178))
+      Gamma 6-20 kAU: 0.9742 [0.9352, 1.0131] (skies 0.9999 (0.0221))
+      Gamma_bal 2-6 kAU: 1.0369 [1.0073, 1.0671] (skies 1.0040 (0.0180)), effective number 2458
+      Gamma_bal 6-20 kAU: 0.9763 [0.9373, 1.0162] (skies 0.9999 (0.0222)), effective number 2396
+  class A, with the pairs removed for an excess of error, u up to 1.414: pairs 2780 1307 645; level 1.0489 [1.0175, 1.0811] | 1.1041 [1.0564, 1.1527] | 0.9914 [0.9244, 1.0622]
+      Gamma 2-6 kAU: 1.0260 [0.9983, 1.0535] (skies 1.0031 (0.0175)); change -0.0103 [-0.0177, -0.0026] (skies -0.0006 (0.0049); companions (g) -0.0017)
+      Gamma 6-20 kAU: 0.9722 [0.9365, 1.0092] (skies 0.9995 (0.0208)); change -0.0020 [-0.0129, +0.0096] (skies -0.0003 (0.0065); companions (g) +0.0002)
+      Gamma_bal 2-6 kAU: 1.0268 [0.9984, 1.0550] (skies 1.0033 (0.0177)), effective number 2656; change -0.0102 [-0.0179, -0.0021] (skies -0.0006 (0.0050); companions (g) -0.0017)
+      Gamma_bal 6-20 kAU: 0.9741 [0.9382, 1.0120] (skies 0.9995 (0.0210)), effective number 2584; change -0.0022 [-0.0134, +0.0095] (skies -0.0004 (0.0066); companions (g) +0.0001)
+  class A, with every pair of the shared range, u up to 1.414: pairs 5126 2714 1293; level 1.0884 [1.0646, 1.1138] | 1.0895 [1.0562, 1.1254] | 1.0123 [0.9658, 1.0625]
+      Gamma 2-6 kAU: 1.0005 [0.9815, 1.0195] (skies 1.0020 (0.0127)); change -0.0357 [-0.0578, -0.0144] (skies -0.0017 (0.0123); companions (g) -0.0081)
+      Gamma 6-20 kAU: 0.9644 [0.9397, 0.9892] (skies 0.9967 (0.0145)); change -0.0098 [-0.0385, +0.0173] (skies -0.0032 (0.0162); companions (g) -0.0019)
+      Gamma_bal 2-6 kAU: 1.0033 [0.9839, 1.0227] (skies 1.0020 (0.0129)), effective number 4898; change -0.0336 [-0.0557, -0.0125] (skies -0.0019 (0.0122); companions (g) -0.0080)
+      Gamma_bal 6-20 kAU: 0.9694 [0.9440, 0.9945] (skies 0.9965 (0.0146)), effective number 4893; change -0.0069 [-0.0349, +0.0203] (skies -0.0034 (0.0161); companions (g) -0.0018)
+  the returned pairs apart (removed for an excess of error), all pairs: level 0.2-2 kAU 1.0719 [0.9760, 1.1614], 2 of 370 (0.54%), above 2: 0 | 2-6 kAU 1.0235 [0.8568, 1.2092], 2 of 167 (1.20%),
+        above 2: 1 | 6-20 kAU 1.2516 [0.9790, 1.5447], 4 of 94 (4.26%), above 2: 0
+  all pairs, the paper's pairs alone: pairs 3550 1672 779; level 1.0666 [1.0371, 1.0963] | 1.1873 [1.1346, 1.2434] | 1.0888 [1.0201, 1.1596]
+      Gamma 2-6 kAU: 1.0551 [1.0275, 1.0846] (skies 1.0020 (0.0149))
+      Gamma 6-20 kAU: 1.0103 [0.9747, 1.0470] (skies 0.9984 (0.0185))
+      Gamma_bal 2-6 kAU: 1.0575 [1.0290, 1.0871] (skies 1.0022 (0.0150)), effective number 3382
+      Gamma_bal 6-20 kAU: 1.0163 [0.9807, 1.0534] (skies 0.9984 (0.0186)), effective number 3305
+  all pairs, with the pairs removed for an excess of error: pairs 3920 1839 873; level 1.0671 [1.0396, 1.0950] | 1.1724 [1.1202, 1.2244] | 1.1063 [1.0366, 1.1756]
+      Gamma 2-6 kAU: 1.0482 [1.0211, 1.0762] (skies 1.0018 (0.0143)); change -0.0069 [-0.0154, +0.0024] (skies -0.0002 (0.0044); companions (g) -0.0028)
+      Gamma 6-20 kAU: 1.0182 [0.9838, 1.0542] (skies 0.9989 (0.0179)); change +0.0079 [-0.0064, +0.0230] (skies +0.0005 (0.0061); companions (g) +0.0017)
+      Gamma_bal 2-6 kAU: 1.0502 [1.0224, 1.0783] (skies 1.0021 (0.0143)), effective number 3720; change -0.0073 [-0.0160, +0.0020] (skies -0.0001 (0.0045); companions (g) -0.0027)
+      Gamma_bal 6-20 kAU: 1.0229 [0.9883, 1.0584] (skies 0.9989 (0.0181)), effective number 3636; change +0.0066 [-0.0078, +0.0223] (skies +0.0006 (0.0062); companions (g) +0.0018)
+  all pairs, with every pair of the shared range: pairs 8530 4309 2048; level 1.1418 [1.1214, 1.1633] | 1.1704 [1.1373, 1.2062] | 1.1599 [1.1135, 1.2086]
+      Gamma 2-6 kAU: 1.0124 [0.9945, 1.0302] (skies 1.0012 (0.0093)); change -0.0427 [-0.0644, -0.0207] (skies -0.0008 (0.0109); companions (g) -0.0147)
+      Gamma 6-20 kAU: 1.0079 [0.9853, 1.0300] (skies 0.9984 (0.0117)); change -0.0025 [-0.0322, +0.0269] (skies +0.0000 (0.0145); companions (g) +0.0080)
+      Gamma_bal 2-6 kAU: 1.0154 [0.9980, 1.0331] (skies 1.0013 (0.0095)), effective number 7971; change -0.0421 [-0.0640, -0.0200] (skies -0.0009 (0.0107); companions (g) -0.0139)
+      Gamma_bal 6-20 kAU: 1.0132 [0.9906, 1.0363] (skies 0.9984 (0.0118)), effective number 7849; change -0.0031 [-0.0331, +0.0259] (skies +0.0000 (0.0143); companions (g) +0.0089)
+  all pairs, the paper's pairs alone, u up to 1.414: pairs 3550 1672 779; level 1.0593 [1.0301, 1.0888] | 1.1112 [1.0656, 1.1554] | 1.0407 [0.9777, 1.1042]
+      Gamma 2-6 kAU: 1.0242 [0.9990, 1.0508] (skies 1.0020 (0.0149))
+      Gamma 6-20 kAU: 0.9912 [0.9585, 1.0238] (skies 0.9985 (0.0185))
+      Gamma_bal 2-6 kAU: 1.0263 [1.0009, 1.0520] (skies 1.0022 (0.0150)), effective number 3382
+      Gamma_bal 6-20 kAU: 0.9965 [0.9625, 1.0293] (skies 0.9985 (0.0185)), effective number 3305
+  all pairs, with the pairs removed for an excess of error, u up to 1.414: pairs 3920 1839 873; level 1.0589 [1.0313, 1.0869] | 1.0928 [1.0504, 1.1352] | 1.0359 [0.9762, 1.0952]
+      Gamma 2-6 kAU: 1.0159 [0.9923, 1.0412] (skies 1.0018 (0.0143)); change -0.0083 [-0.0149, -0.0014] (skies -0.0002 (0.0044); companions (g) -0.0015)
+      Gamma 6-20 kAU: 0.9891 [0.9582, 1.0204] (skies 0.9989 (0.0177)); change -0.0021 [-0.0123, +0.0086] (skies +0.0004 (0.0061); companions (g) +0.0010)
+      Gamma_bal 2-6 kAU: 1.0173 [0.9937, 1.0425] (skies 1.0021 (0.0144)), effective number 3720; change -0.0090 [-0.0157, -0.0018] (skies -0.0001 (0.0045); companions (g) -0.0015)
+      Gamma_bal 6-20 kAU: 0.9930 [0.9619, 1.0243] (skies 0.9990 (0.0179)), effective number 3635; change -0.0035 [-0.0137, +0.0074] (skies +0.0005 (0.0062); companions (g) +0.0010)
+  all pairs, with every pair of the shared range, u up to 1.414: pairs 8530 4309 2048; level 1.1109 [1.0924, 1.1310] | 1.0911 [1.0638, 1.1201] | 1.0710 [1.0328, 1.1124]
+      Gamma 2-6 kAU: 0.9911 [0.9757, 1.0064] (skies 1.0012 (0.0093)); change -0.0331 [-0.0522, -0.0135] (skies -0.0008 (0.0109); companions (g) -0.0081)
+      Gamma 6-20 kAU: 0.9819 [0.9624, 1.0024] (skies 0.9981 (0.0116)); change -0.0093 [-0.0352, +0.0159] (skies -0.0004 (0.0144); companions (g) +0.0020)
+      Gamma_bal 2-6 kAU: 0.9920 [0.9765, 1.0077] (skies 1.0013 (0.0095)), effective number 7970; change -0.0343 [-0.0533, -0.0148] (skies -0.0009 (0.0108); companions (g) -0.0077)
+      Gamma_bal 6-20 kAU: 0.9851 [0.9655, 1.0064] (skies 0.9981 (0.0117)), effective number 7837; change -0.0114 [-0.0368, +0.0139] (skies -0.0004 (0.0142); companions (g) +0.0023)
+
+READINGS OF C [REAL SKY], class A, common clean cut; all pairs beside
+  R1: kappa 0.2-2 kAU, class A, common clean cut: not formed (effective number 191 below 300)
+      kappa 0.2-2 kAU, all pairs, common clean cut: not read: mark (a) failed
+  R2: D, class A, common clean cut: not formed (effective number 191 below 300)
+      D, all pairs, common clean cut: not formed (effective number 174 below 300)
+  R3: contrast in e, WB5, 0.2-2 kAU, class A: -0.0389 [-0.1099, +0.0314] (skies +0.0031 (0.0381), distance -1.10; companions (g) +0.0001) => "no difference between the thirds is resolved"
+      contrast in e, WB5, 0.2-2 kAU, all pairs: -0.0457 [-0.1007, +0.0079] (skies +0.0018 (0.0284), distance -1.67; companions (g) -0.0002)
+  R4: 1/rho 2-6 kAU, class A: 1.0506 [0.9800, 1.1198] (skies 1.0107 (0.0349), distance +1.14; companions (g) 1.0327), mark (b) FAILED => "no difference is resolved"
+      1/rho 2-6 kAU, all pairs: 1.0510 [0.9915, 1.1094] (skies 1.0057 (0.0281), distance +1.61; companions (g) 1.0287)
+  R4 close: 1/rho 0.2-2 kAU, class A: 0.9402 [0.8978, 0.9845] (skies 1.0014 (0.0266), distance -2.30; companions (g) 0.9759) => "at equal kinds of stars the paper's close pairs stand below the
+        test's"
+      1/rho 0.2-2 kAU, all pairs: 0.9302 [0.8966, 0.9649] (skies 1.0007 (0.0209), distance -3.37; companions (g) 0.9751)
+  R5: Gamma_bal 2-6 kAU, class A, the paper's pairs 1.0628, with the removed pairs returned 1.0571 [1.0259, 1.0894]: change -0.0056 [-0.0166, +0.0062] (skies -0.0006 (0.0050)) => "the change is not
+        resolved"; the value against the skies 1.0034 (0.0177), distance +3.05 => "an excess remains"
+      Gamma_bal 2-6 kAU, all pairs, the paper's pairs 1.0575, with the removed pairs returned 1.0502 [1.0224, 1.0783]: change -0.0073 [-0.0160, +0.0020] (skies -0.0001 (0.0045)); the value against
+            the skies 1.0021 (0.0143), distance +3.36
+  R4 in the close bin repeats what step W showed; R3 is a contrast of two thirds, not a trend; no reading is fixed on the asymmetry a
+  a difference across the cut does not show companions by itself: e also follows crowding and the scanning; no cause is concluded from one sentence; no verdict on a law of gravity is drawn
+REAL SKY: done in 43 s
+finished 2026-12-23T21:43:31Z; total run time 42.6 s

@@ -4192,3 +4192,135 @@ in which a range holds the skies'
 mean was counted on 100 skies for the numbers outside the readings (0.82 to 0.97, expected
 0.90). The first version of this record had 500 skies per case; the present one has 400, with
 the part added by the fortieth addition.
+
+## Dated addition, 2026-12-23, 21:49 UTC: outcome of step C (the close pairs of the two samples)
+
+One run, 2026-12-23 21:42:49 to 21:43:31 UTC, record data/dr4_wx_close_sky.txt, program as
+committed in calcs/dr4_wx_close.py (SHA-256 803705abe9b2...). The twelve identity lines of step W
+are reproduced before any new number. Descriptive; no test; no probability moves.
+
+Terms are those of step W and of the plan. "Fast" pairs have u in (1.414, 2]. Ranges are 5th to
+95th; "skies" are Newtonian, mean (scatter); a distance is from that mean, in scatters;
+"companions" is the mean of skies with companions at the matched shares. The common clean cut holds
+unless said; (c) marks what is computed here from printed digits. Close is 0.2 to 2 kAU.
+
+1. The readings, on class A.
+   R1 and R2 (across the cut at equal baseline error) are not formed: the effective number is 191
+     in the close bin (248 and 295 pairs) and 91 at 2 to 6 kAU (146 and 198), below the floor of
+     300. With all pairs the close bin fails the mark of (a).
+   R3, the contrast in e in the test's close bin, ln(upper third / lower): -0.0389
+     [-0.1099, +0.0314], skies +0.0031 (0.0381), distance -1.10, companions +0.0001: "no difference
+     between the thirds is resolved". All pairs: -0.0457 [-0.1007, +0.0079], distance -1.67.
+   R4 in the close bin, the paper's level over that of like pairs of the test's sample: 0.9402
+     [0.8978, 0.9845], skies 1.0014 (0.0266), distance -2.30, companions 0.9759: "at equal kinds of
+     stars the paper's close pairs stand below the test's". All pairs: 0.9302 [0.8966, 0.9649],
+     distance -3.37. This repeats what step W had seen, as the plan says.
+   R5, the pairs removed for an excess of error returned, 2 to 6 kAU. Gamma_bal goes from 1.0628 to
+     1.0571 [1.0259, 1.0894]; change -0.0056 [-0.0166, +0.0062], skies -0.0006 (0.0050), companions
+     -0.0028: "the change is not resolved". The value against its skies, 1.0034 (0.0177), distance
+     +3.05: "an excess remains" (all pairs +3.36). That sentence is also made in 0.598 of the
+     skies with companions at the matched shares.
+   Not a reading: R4 at 2 to 6 kAU, whose rho fails the mark of (b). The number is 1.0506
+     [0.9800, 1.1198], skies 1.0107 (0.0349), distance +1.14, companions 1.0327; all pairs 1.0510,
+     distance +1.61. By the forty-first addition the sentence printed beside it is not read.
+
+2. Between the samples at equal kinds of stars (C2), a description. rho is the level of the test's
+   pairs, weighted to the paper's kinds of stars, over the paper's level (whole test's sample):
+                        rho                       skies             dist.   comp.    test's  paper's
+     class A, close     1.0636 [1.0158, 1.1138]   0.9993 (0.0264)   +2.43   1.0255   1.1139  1.0473
+              2 to 6    0.9518 [0.8930, 1.0204]   0.9906 (0.0342)   -1.13   0.9698   1.1246  1.1816
+              6 to 20   1.1183 [1.0130, 1.2333]   0.9974 (0.0517)   +2.34   1.0476   1.1700  1.0462
+     all pairs, close   1.0751 [1.0364, 1.1153]   0.9997 (0.0209)   +3.60   1.0261   1.1466  1.0666
+              2 to 6    0.9515 [0.9014, 1.0086]   0.9951 (0.0278)   -1.57   0.9732   1.1297  1.1873
+              6 to 20   1.1064 [1.0199, 1.2018]   1.0031 (0.0426)   +2.42   1.0557   1.2046  1.0888
+   Class A at 2 to 6 kAU fails the mark of (b). By class of the test's pairs, in the close bin: with
+   the baseline above the cut 1.0504 [0.9818, 1.1223], distance +1.10 (fails (b)), all pairs 1.0892
+   [1.0393, 1.1414], +3.30; below it 1.0401 [0.9077, 1.1705], +0.51, all pairs 0.9954 [0.8997,
+   1.0923], -0.06. At 2 to 6 kAU, baseline above: 0.9081 [0.8229, 1.0057], -1.64. The far class is
+   not formed or fails its mark in every bin, and the wider rho is formed nowhere.
+   What the kinds of stars take away. On the ridge step W had 1.0473 against 1.1469 in the close
+   bin, each sample with its own clean cut, a difference of 0.0996 (c). The common cut brings the
+   test's level to 1.1434 (0.0961 (c)), and equal kinds of stars to 1.1139 (0.0666 (c)). In the
+   central values the cut takes almost nothing, the kinds of stars about three tenths, and two
+   thirds remain; rho itself runs from 1.0158 to 1.1138. In the close bin the matched companions
+   give a difference of the same sign and less than half the size, which they do by
+   construction, their shares being fitted to each sample's own fast pairs.
+   The two sides of the cut in the close bin, class A, plain counts without weights: the paper's
+   pairs at a level of 1.0473 with 1 fast pair of 2,569 (0.04 per cent); the test's pairs of the
+   shared range 1.1655 with 14 of 2,557 (0.55); the far pairs 1.0986 with 5 of 1,263 (0.40); the
+   test's whole sample 1.1434 with 19 of 3,820 (0.50).
+
+3. The dose inside each sample (C3), class A. Contrasts of the upper against the lower third:
+                        close bin                           2 to 6 kAU
+     the test's, e      -0.0389 [-0.1099, +0.0314] -1.10    +0.0107 [-0.0827, +0.1033] +0.17
+                 a      -0.0361 [-0.1085, +0.0379] -0.86    +0.1109 [+0.0131, +0.2111] +2.33
+                 ruwe   +0.0416 [-0.0271, +0.1094] +0.96    +0.1022 [+0.0059, +0.1928] +2.23
+     the paper's, e     not read (fails its mark)           +0.0309 [-0.1069, +0.1726] +0.36
+                 a      -0.0038 [-0.0926, +0.0783] -0.03    +0.1115 [-0.0219, +0.2436] +1.55
+                 ruwe   -0.0063 [-0.0871, +0.0783] +0.02    -0.1186 [-0.2479, +0.0032] -1.59
+   The excess-noise significance is formed only for the paper's close pairs: +0.0243, +0.19. Levels
+   by third, lower to upper, with the number of fast pairs in each:
+     the test's, e      1.1517 1.1693 1.1077;  4, 10, 5     1.1305 1.1274 1.1427; 10, 9, 11
+                 a      1.1617 1.1501 1.1205;  7, 7, 5      1.1030 1.0997 1.2324; 11, 9, 10
+                 ruwe   1.1105 1.1494 1.1577;  5, 6, 8      1.1235 1.0353 1.2444; 11, 4, 15
+     the paper's, e     not read;  1, 0, 0                  1.1749 1.1924 1.2117;  3, 4, 3
+                 a      1.0455 1.0919 1.0415;  0, 0, 1      1.0837 1.2451 1.2116;  2, 5, 3
+                 ruwe   1.0552 1.0576 1.0486;  0, 1, 0      1.2121 1.2449 1.0766;  6, 4, 0
+   Shares of fast pairs in the test's sample, per cent: in e 0.29, 0.79, 0.43 (close) and 0.96,
+   0.98, 1.45; in ruwe 0.39, 0.47, 0.63 and 1.01, 0.49, 1.84. In the close bin nothing stands out in
+   either sample. At 2 to 6 kAU the test's sample is higher in the upper third of a and of the ruwe,
+   not of e; with all pairs +0.0906 (+2.41) in a and +0.1342 [+0.0638, +0.2017] (+3.57) in the ruwe.
+   The rise in the ruwe is not steady: the middle third is the lowest. The paper's pairs show no
+   resolved contrast: in a it has the sign and the size of the test's (+0.1115, +1.55), in the
+   ruwe the opposite sign (-0.1186, -1.59). These four are the only ones beyond two scatters of
+   29 (c), four of which are e again with the test's own clean cut; they lie in one bin of one
+   sample, they share pairs, and no reading was fixed on them. In the close bin the level
+   follows neither e nor a, so the question of the thirty-ninth addition gets no answer.
+
+4. The cut undone (C4). The returned pairs apart, level by bin, with fast pairs:
+     class A     1.0891 [0.9652, 1.2135]   1.0749 [0.8541, 1.3278]   1.0931 [0.8284, 1.3891]
+                 0 of 211                  2 of 111                  1 of 62
+     all pairs   1.0719 [0.9760, 1.1614]   1.0235 [0.8568, 1.2092]   1.2516 [0.9790, 1.5447]
+                 2 of 370                  2 of 167                  4 of 94
+   The paper's levels on class A go from 1.0473, 1.1816, 1.0462 to 1.0505, 1.1724, 1.0508: what
+   little Gamma_bal moves at 2 to 6 kAU (R5) comes more from the wide bin than from the close one;
+   at 6 to 20 kAU it is 1.0020 [0.9627, 1.0438], change +0.0005. All pairs: levels 1.0666, 1.1873,
+   1.0888 to 1.0671, 1.1724, 1.1063; Gamma_bal at 2 to 6 kAU 1.0575 to 1.0502 [1.0224, 1.0783],
+   change -0.0073 [-0.0160, +0.0020]; at 6 to 20 kAU 1.0229, change +0.0066 [-0.0078, +0.0223].
+   With every pair of the shared range returned, a set on which no reading was fixed, class A holds
+   5,126, 2,714 and 1,293 pairs, at levels 1.1063, 1.1557 and 1.1000 (all pairs 8,530, 4,309 and
+   2,048, at 1.1418, 1.1704 and 1.1599). Gamma_bal, and its change from the paper's alone:
+                              Gamma_bal                 dist. (c)  change
+     class A     2 to 6       1.0249 [1.0030, 1.0480]   +1.78      -0.0379 [-0.0631, -0.0129]
+                 6 to 20      1.0028 [0.9724, 1.0318]   +0.39      +0.0012 [-0.0300, +0.0341]
+     all pairs   2 to 6       1.0154 [0.9980, 1.0331]   +1.48      -0.0421 [-0.0640, -0.0200]
+                 6 to 20      1.0132 [0.9906, 1.0363]   +1.25      -0.0031 [-0.0331, +0.0259]
+   With pairs above u = 1.414 set aside, 2 to 6 kAU, the paper's alone, with the removed pairs, with
+   every pair: class A 1.0369, 1.0268, 1.0033; all pairs 1.0263, 1.0173, 0.9920. None of these
+   lies beyond two scatters of its skies (class A +1.83, +1.33, +0.10 (c); all pairs +1.61,
+   +1.06, -0.98 (c)): the excess that R5 finds rests in part on the few pairs above 1.414 (10 of
+   1,196 of the paper's at 2 to 6 kAU, 2 of 111 returned). The first step on class A is -0.0102
+   [-0.0179, -0.0021], -1.92 (c); by R5's line of -0.01 it would not be resolved either. No
+   reading was fixed on these sets.
+   With every pair returned the change at 2 to 6 kAU is the one resolved change of C4 (-2.94
+   and -3.85 (c) from its skies; companions give -0.014). Half to six tenths of that full set
+   are the test's pairs: its lower value restates that the samples differ and does not say which
+   of the two is right.
+
+5. The thought of the plan. By the fortieth addition a level near 2.8 of the returned close
+   pairs is needed to carry the whole excess. By the forty-first, a purge whose refused pairs
+   all go to the returned class would show them at 1.17 to 1.65 in the mean of the simulated
+   skies (scatter about 0.1); one spread over the whole high side, as the plan words it, at 1.05
+   to 1.13, which the sky's value does not tell from none. They stand at 1.0891 [0.9652,
+   1.2135], with no fast pair: 2.8 and most of 1.17 to 1.65 lie outside that range, the lower
+   end inside. No dose in e is resolved in the test's close bin. The cut on the EDR3 error is
+   not found to make the paper's excess. A weak purge is not excluded: R5 says "lowers" in 0.46
+   of skies when the returned close pairs stand at 1.5 times their level, and the class is
+   selected by scanning as much as by excess noise.
+
+6. Not concluded, and open: why, against like pairs of the test's sample, the paper's level is low
+   in its close bin and at 6 to 20 kAU, and high (not resolved) at 2 to 6. Brightness and distance
+   cannot be made alike between the samples (almost no overlap): what goes with them is not
+   separated.
+   Chance in one sample is not excluded. 20 to 50 kAU is not read. No cause is concluded, and no
+   verdict on a law of gravity is drawn.
