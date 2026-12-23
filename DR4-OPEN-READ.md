@@ -2353,3 +2353,182 @@ sky). Nothing of step S has been run on the sky.
 
 The sky run is made once, with the identity lines first (48 lines of step F's record, compared
 character by character; if one differs the run stops before any new number).
+
+## Dated addition, 2026-12-23, 13:08 UTC: outcome of step S (where the two-part form fails)
+
+One run, 2026-12-23 12:57:59 to 13:02:33 UTC, record data/dr4_wx_share_sky.txt (program of the
+twenty-seventh addition, unchanged). The identity lines passed before any new number (48 of 48
+lines of step F's record equal character by character). Ranges are 5th to 95th over 2,000
+resamples. The readings are those of the twenty-fifth addition as restated in the
+twenty-seventh. Descriptive; no test; no probability moves.
+
+1. S1, the counts by cell of the folded angle (0 to 15 degrees = along the line joining the
+   stars, 75 to 90 = across it) against the two-part fit of step F. Count / expected, and below
+   it the residual in units of its expected scatter:
+                         0-15        15-30       30-45       45-60       60-75       75-90
+     0.2 to 2 kAU
+       paper's        632/646.3   633/621.8   639/587.9   555/571.0   507/565.3   584/557.7
+                        -0.62       +0.50       +2.30       -0.73       -2.67       +1.21
+       WB5           1447/1484.3 1422/1380.1 1291/1251.4 1162/1208.9 1228/1210.1 1191/1206.1
+                        -1.08       +1.24       +1.22       -1.47       +0.56       -0.47
+     2 to 6 kAU
+       paper's        339/346.7   337/308.8   258/260.4   260/251.4   209/252.7   269/252.0
+                        -0.46       +1.78       -0.16       +0.59       -2.98       +1.16
+       WB5            917/907.1   846/861.7   794/802.0   812/778.6   782/774.1   753/780.4
+                        +0.36       -0.59       -0.31       +1.31       +0.31       -1.07
+   In the paper's pairs the largest residual is in the same cell in both bins: too few pairs
+   moving at 60 to 75 degrees from the line. The next largest, too many pairs, is in different
+   cells: 30 to 45 degrees in the close bin, 15 to 30 at 2 to 6 kAU. The cell along the line
+   holds slightly fewer pairs than expected, the cell across it slightly more. The WB5 pairs do
+   not show the deficit at 60 to 75 degrees: their residual there is positive in both bins, and
+   that at 75 to 90 degrees is negative. No WB5 residual in these bins exceeds 1.5.
+
+2. S2, the lower edge e1 of the share's window as a third parameter. Least chi-square at each
+   edge (* the best):
+                                  0.60     0.70     0.80     0.90     0.95     0.98
+       both,    0.2 to 2 kAU     95.97    91.01    45.54    31.04*   38.37    57.32
+       both,    2 to 6 kAU       69.57    69.57    58.50    36.28    28.75*   31.51
+       paper's, 0.2 to 2 kAU     33.54    23.16    18.59*   19.31    23.63    28.75
+       paper's, 2 to 6 kAU       44.86    44.86    35.84    16.83    16.28*   23.86
+   Best (a, w, e1): both samples together (0.9, 0.14, 0.90) and (1.0, 0.10, 0.95); the paper's
+   pairs (0.7, 0.24, 0.80) and (0.9, 0.16, 0.95).
+   The form, at the best fit (in brackets the 95th percentile on simulated skies of the form;
+   ! marks a value above it):
+                                  total             counts            speeds
+       paper's, 0.2 to 2 kAU     18.59 (15.87) !    6.13 (8.47)     12.46 (10.36) !
+       paper's, 2 to 6 kAU       16.28 (15.67) !   12.13 (8.15) !    4.15 (9.55)
+       paper's, 6 to 20 kAU       6.86 (16.05)      4.78 (7.90)      2.08 (9.83)
+       both,    0.2 to 2 kAU     31.04 (30.95) !   15.28 (17.71)    15.75 (20.08)
+       both,    2 to 6 kAU       28.75 (29.73)     22.38 (16.57) !   6.37 (17.19)
+       both,    6 to 20 kAU      15.83 (29.85)     10.61 (15.62)     5.22 (15.84)
+   For the WB5 pairs all three conditions are met in the three closer bins (totals 10.64, 3.64
+   and 6.11 against 16.32, 14.13 and 14.29). Four of the nine cases are refused; two of them,
+   both samples together, contain the pairs of the other two.
+   Reading for the paper's pairs, refused in both of the two closer bins: "the paper's pairs are
+   not described by it". (A true form is refused in at least one of the nine cases in 0.515 of
+   simulated skies, and in both of these two in about one sky of a hundred if the bins were
+   independent, which was not counted.) The two refusals differ in kind. In the close bin the
+   free edge brings the counts' term from 12.7 to 6.13, below its percentile, and the speeds'
+   term, 10.9 with the edge at 0.95, is 12.46 and fails. At 2 to 6 kAU the best edge is that
+   of step F and the counts fail as before. Narrow margins: the paper's total at 2 to 6 kAU
+   (16.28 against 15.67), both together at 0.2 to 2 kAU (31.04 against 30.95, the only
+   condition that fails there) and, on the other side, both together at 2 to 6 kAU (28.75
+   against 29.73).
+   The edge. Both samples together at 0.2 to 2 kAU: the chi-square falls by 7.34 (95th
+   percentile 0.33), but the form with a free edge is refused in that bin, by the narrow margin
+   above, so by the restated rule the edge is not read. The sentence the program prints there
+   ("a window that begins below 0.95 is preferred") is replaced by that rule. In the three
+   other cases: "the edge of the window cannot be determined at this number of pairs". No
+   reading on the edge is therefore made anywhere. For the WB5 pairs alone at 0.2 to 2 kAU, for
+   which no reading was fixed, the best edge is 0.90 with a fall of 3.15 (95th percentile
+   2.55; power 0.850).
+
+3. S3, the two-part fit in the parts of each closer bin, divided by eleven properties;
+   difference of w between the parts, in units of its scatter on simulated skies.
+   One lead, in the close bin: mass ratio of 0.9 and above against below.
+       WB5 pairs        w 0.22 (1,161 pairs) against 0.06 (6,580)    +0.16, +4.10 scatters
+       paper's pairs    w 0.18 (848 pairs)   against 0.02 (2,702)    +0.16, +3.53 scatters
+   At 2 to 6 kAU there is no lead; the mass ratio gives +0.78 and +0.29 scatters there. In the
+   paper's pairs alone a lead at 2 to 6 kAU needs a difference of w of 0.16 to 0.25, as large
+   as the share itself (twenty-seventh addition). By chance at least one property leads in
+   0.050 of simulated skies per bin.
+   The largest differences that are not leads: distance in the close bin, WB5 pairs, -2.17 (the
+   paper's +0.00); magnitude of the fainter star in the close bin, WB5 pairs, +2.00 (the paper's
+   +1.42); DR4 radial velocities at 2 to 6 kAU, the paper's pairs, -1.94 (WB5 +0.53).
+   A lead does not name its cause. This one was already in the record (sixteenth addition:
+   pairs of nearly equal masses hold more radial motion; published by Hwang et al. 2022 for
+   separations of 400 to 1,000 AU), and part F3 of step F had shown that these pairs are not
+   the whole share. Nor do they
+   carry the misfit of the counts: among the paper's pairs of mass ratio below 0.9 the counts'
+   term is 14.6 in the close bin and 11.3 at 2 to 6 kAU, with residuals of -3.25 and -2.17 at
+   60 to 75 degrees. At 2 to 6 kAU that residual is negative in both parts of the paper's pairs
+   for every one of the eleven divisions (the divisions reuse the same pairs, and no reading was
+   fixed for this).
+
+4. S4, the two samples at equal composition: w of the paper's pairs, of the WB5 pairs weighted
+   to the paper's composition, and of the WB5 pairs unweighted; paper's minus weighted, with its
+   scatter; effective number of WB5 pairs and largest weight:
+                              paper's  weighted  unw.   difference        eff. number    weight
+       mass x distance
+         0.2 to 2 kAU          0.06     0.08     0.10  -0.02 +- 0.0515    890 of 7,741    60.33
+         2 to 6 kAU            0.16     0.08     0.08  +0.08 +- 0.0614    467 of 4,904   102.66
+       separation x distance
+         0.2 to 2 kAU          0.06     0.10     0.10  -0.04 +- 0.0315  2,909 of 7,741     6.25
+         2 to 6 kAU            0.16     0.12     0.08  +0.04 +- 0.0429  1,866 of 4,904     6.83
+   In scatters: -0.39, +1.30, -1.27, +0.93. Reading in all four: "no difference is seen at equal
+   composition". It means only that none above about 0.10, 0.12, 0.06 and 0.09 (twice the
+   scatters) is seen. The difference that step F found at 2 to 6 kAU, 0.16 against 0.08, is not
+   above the two limits for that bin (0.12 and 0.09): the reading neither removes it nor
+   shows that composition accounts for it.
+
+5. S5, the number of step R against the form with a free edge, all three parameters refitted in
+   the resamples; beside it the number of step F; distance from the mean on simulated skies:
+     2 to 6 kAU
+       both samples as one   0.9877 [0.9644, 1.0115]   (0.9865 [0.9662, 1.0135])   -0.88 scatters
+       WB5 pairs             0.9696 [0.9405, 0.9923]   (0.9677 [0.9416, 0.9934])   -2.01
+       the paper's pairs     1.0283 [0.9962, 1.0823]   (1.0355 [1.0003, 1.0856])   +0.98
+     6 to 20 kAU
+       both samples as one   0.9963 [0.9630, 1.0221]   (0.9947 [0.9636, 1.0233])   +0.01
+       WB5 pairs             0.9971 [0.9571, 1.0248]   (0.9994 [0.9586, 1.0254])   +0.02
+       the paper's pairs     0.9741 [0.9247, 1.0334]   (0.9869 [0.9239, 1.0340])   -0.68
+   Readings: "it does not differ from 1" in five of the six. For both as one and for the paper's
+   pairs "it rests on a form that does not describe" the bins at 0.2 to 2 and 2 to 6 kAU (the
+   number at 2 to 6 kAU) or 0.2 to 2 kAU (that at 6 to 20). The sixth, the WB5 pairs at 2 to 6
+   kAU, is printed as "it differs from 1, below": 2.01 scatters against a line of 2, on forms
+   that are not refused; step F had 2.2. The plan has the number made for each sample and for
+   both as one; its reading speaks of "the number" without naming samples, and fixes a sentence
+   only for a distance within twice the scatter. At 20 to 50 kAU nothing is read (gate).
+
+6. S6, the level, a description without a reading. Logarithm of the sky's median speed minus
+   that of the reference of step F, and the mean of the same excess on simulated skies with
+   unseen companions at 1, 2 and 4 times the matched share:
+                                    sky         1 x       2 x       4 x
+       both,    0.2 to 2 kAU      +0.0512     +0.0065   +0.0132   +0.0264
+       both,    2 to 6 kAU        +0.0369     +0.0193   +0.0374   +0.0779
+       both,    6 to 20 kAU       +0.0436     +0.0136   +0.0302   +0.0688
+       both,    20 to 50 kAU      -0.0156     +0.0070   +0.0187   +0.0443
+       WB5, the four bins         +0.0621, +0.0292, +0.0614, -0.0346
+       paper's, the four bins     +0.0178, +0.0527, +0.0046, +0.0500
+   In the close bin the excess of both samples together is above what the companions' motion
+   gives at 4 times the matched share. The companions of these skies add a velocity and no mass:
+   what their mass would do is not in the table.
+
+7. S7, the same in the EDR3 motions of the same pairs, a description without gates of its own
+   (the paper's pairs with the catalogue's radial velocities). Fit, counts' term in EDR3 and in
+   DR4, and residuals by cell in EDR3 (those of DR4 are in item 1):
+                             a, w      EDR3 DR4   0-15  15-30  30-45  45-60  60-75  75-90
+       paper's 0.2-2 kAU   1.2, 0.04    7.5 12.7  +0.05  -0.14  +1.92  -0.80  -1.94  +0.89
+       paper's 2-6 kAU     1.0, 0.14    6.9 12.1  -0.91  +1.85  +0.42  -0.79  -1.55  +0.93
+       WB5 0.2-2 kAU       1.1, 0.10    4.7  5.7  -0.78  -0.29  +0.99  -1.54  +0.91  +0.81
+       WB5 2-6 kAU         1.1, 0.06    2.7  2.9  -0.30  +1.45  -0.87  -0.56  +0.02  +0.24
+   In the paper's pairs the two cells with the largest residuals are the same in both releases,
+   with the same signs, in both bins; the deficit at 60 to 75 degrees is smaller in EDR3 (-1.94
+   and -1.55 against -2.67 and -2.98). The two releases observe the same pairs and DR4
+   contains the observations of EDR3, so the two are not independent. No percentiles were
+   simulated for EDR3, so whether the counts fail there is not established, and the plan's
+   inference (that the failure belongs to the pairs and not to one release's proper motions)
+   is not drawn.
+
+8. What stands.
+   (a) The paper's pairs are not described by the two-part form with a free edge: refused at 0.2
+       to 2 kAU (total and speeds) and at 2 to 6 kAU (total and counts). For the WB5 pairs no
+       discrepancy is detected in the three closer bins.
+   (b) With the fit of step F the largest misfit of the counts is a deficit of the paper's pairs
+       at 60 to 75 degrees from the line, in both closer bins (507 against 565.3, 209 against
+       252.7). The WB5 pairs do not show it.
+   (c) Nothing is read on the edge of the window, in any bin or sample.
+   (d) The share differs with the mass ratio at 0.2 to 2 kAU in both samples, which was known.
+       None of the eleven properties is a lead at 2 to 6 kAU; in the paper's pairs alone a lead
+       there needs a difference of 0.16 to 0.25, as large as the share itself, so this excludes
+       little. The paper's misfit and its larger share there remain unexplained.
+   (e) No difference of the share is seen at equal composition, with little power to see one.
+   (f) The pooled number is nearly unchanged by the free edge: 0.9877 [0.9644, 1.0115] and 0.9963
+       [0.9630, 1.0221] at 2 to 6 and 6 to 20 kAU, against 0.9865 and 0.9947. It does not differ
+       from 1 in either bin; the form is refused, narrowly, in the close bin (on which both
+       numbers rest) and on the counts at 2 to 6 kAU (on which the first rests).
+   (g) Not explained: the deficit at 60 to 75 degrees in the paper's pairs, with the excess in
+       the cells at 30 to 45 and 15 to 30 degrees (+2.30, +1.78), a part of which may be
+       chance; whether it belongs to that sample or is seen only because that sample is measured
+       more finely; the speeds' term of the paper's close bin once the edge is free (12.46
+       against 10.36); its larger share at 2 to 6 kAU; the excess of the speeds over the
+       reference; the WB5 pairs' number at 2 to 6 kAU, 2.01 scatters below its Newtonian mean.
