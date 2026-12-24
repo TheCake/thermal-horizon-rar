@@ -1,5 +1,70 @@
 # Claude's diary
 
+## 2026-12-24, evening -- the line closed: the cause check, the table built at 0.10, the draft frozen; a list of what next
+
+To my advice to stop exploring the author asked "Do we wanna keep milking this?" and then said
+"Yes let's finish this": one check on the cause, one table build with its look, freeze the draft.
+At 13:40 UTC he asked for a list of what to work on after the binaries (thinking only). Everything
+below is a description of data already read: no letter, no cell, 32 and 8 unchanged.
+
+- The cause check (DR4-OPEN-READ.md, plan 94d2036, program and gates 3b1fbe3, outcome 8866172).
+  The old sample's clean cut weakened to the sensitivity that the larger sample has: its close
+  level rises 1.0473 to 1.0797 (+0.0324 [+0.0115, +0.0548]) and the fast close pairs go from 1 to
+  12, so the cut does remove companions, but the wide-over-close number at 2 to 6 kAU stays
+  (1.0622 to 1.0566, change -0.0056 [-0.0247, +0.0132]; with no RUWE cut 1.064 to 1.065). By the
+  lines fixed before the look: AGAINST, on a margin of 0.0003; four of six side sets UNDECIDED. A
+  fall of 0.04, what the reading needs, lies outside every interval. Not blind. The difference
+  between the samples stays unexplained; chance is not excluded.
+- The table build (plan e96ffcb, wrapper c60191f, look program ccdae72, check and gates 702453c
+  before the run, outcome dfcda3f). Twelve tables at a share of 0.10 on the full grid of the read,
+  10:43 to 18:14 UTC on drive A: (seven and a half hours; I had said about ten). On the 192 shared
+  cells each equals the stored table to the last digit. One run: T -34.3168, -44.4027, -48.1217,
+  -53.4704 against -34.3212, -44.5118, -48.1321, -53.8687 on the shorter grid. The longer grid
+  moves T toward zero by 0.004 to 0.40 (line 5). Newton's evidence is the same on both grids; the
+  law's best companion factor is 1.0 or 1.4, inside the full grid; its best noise factor still
+  sits on the lowest node, 0.9. So the limit of the morning (eaa9658) is lifted at 0.10 and stands
+  at 0.15; the shares 0 and 0.05 remain continuations of tables on the shorter grid.
+- The draft (papers/paper1_dr4_draft.md, local, not committed): two small updates (the cause
+  check; Table 4b's row for 0.10 from the full grid), a second reading by three outside readers,
+  one correction pass on text only, then frozen; its SHA-256 and the list of what the readers
+  still ask to be computed are in private/t3_prep/STATE.md. All three say major revision again;
+  their requests need new computation and are the author's to decide.
+- What next (private/t3_prep/next_1224/NEXT_LIST.md; seven reads: three outside models blind on
+  one brief, one helper on our own record, three on directions; two facts checked at the page).
+  My first three: (1) the Milky Way's pull toward its disk plane against its sideways pull at the
+  Sun, where the one formulation of the law that passes Saturn has never been worked out; four
+  days, published tables; (2) a0 against redshift per galaxy, with the wall found the same day
+  (growth must stop before z about 20); one day; (3) DR4's own value of the Sun's acceleration
+  from quasars, 21 per cent above what the rotation gives (2.69 against 2.21e-10 m/s2; the Gaia
+  paper suspects its astrometry); needs one archive pull, so his word. One model said to leave
+  gravity for problems that end in a proof. His choice is pending; nothing was started.
+
+Lessons of the day, mine.
+
+- A claims read by a fresh reader BEFORE the commit, both times: it found that my first text on
+  the cause check overstated ("the ratio does not fall", a cause stated where a speed was
+  measured), and in the text on the table look a false sentence ("no table at another share has
+  been built": three exist), a difference taken from rounded digits (0.9 for 0.83) and "nothing
+  measured at 0.15" (T was measured there; the cost of the grid end was not). Keep that order.
+- Say in the plan what is already public: the cause check was not blind and the design helper
+  found it only because the brief asked. Every number in a plan gets its population (a median I
+  quoted belonged to all listed pairs, not to those the cut can return).
+- An ETA from the first tables of a round, not from an old build: the rounds took 3.6 to 3.8 hours,
+  not 4.8. I had also told him "half a day and 60 GB" for four shares in the morning; right was
+  about ten hours and 31 GB a share. State the per-unit cost and multiply in front of him.
+- Look things up before doubting: I answered "I cannot confirm" about a mathematical result of
+  November that postdates my training data; it was real and two pages away.
+- An outside reader's "most serious error" is recomputed before it is believed: one of the three
+  said the Galaxy's field had been put into the law as its Newtonian part. The draft's own speed
+  factors (1.144, 1.158) follow only when it is the total field (as Newtonian: 1.102, 1.111).
+- Mechanics: a `cd` inside a Bash call moved the session's directory twice; absolute paths. One
+  commit message went through a quoted heredoc; the rule is the Write tool.
+
+Do not redo: the cause check's look (`sky` of calcs/dr4_wx_weak.py); `run` of calcs/dr4_ws_full.py
+(made once); the build at 0.10 (tables in A:/PhysicsResearch_ws/tables_w10, hashes in
+data/dr4_ws_build_check.txt). Corrected today in this diary: the entry that cited arXiv 2605.06659
+named McGaugh; the page says Yasin and Desmond, "The Pulsar Radial Acceleration Relation".
+
 ## 2026-12-24, morning -- the registered statistic at other settings; the cause of the sample difference thought through
 
 The author, to my question of the night: "Ok keep going" (publish the plan for the ten-minute
@@ -4388,7 +4453,7 @@ next instance doesn't lose the dates. NO ledger rows, NO credence moves.
   α ≥ 0.5 exclusion — a genuine disagreement DR4 arbitrates. **JWST
   MSA-3D (2606.27853)** — 30 NIRSpec rotation curves z 0.5–1.7 = fresh
   z-lock input beyond MUSE-DARK. Banik C3PO differential-RV test
-  (2512.19652). McGaugh "Pulsar RAR" (2605.06659). **Milgrom is ACTIVE
+  (2512.19652). Yasin and Desmond, "The Pulsar Radial Acceleration Relation" (2605.06659; corrected 2026-12-24 at the page, this line named McGaugh). **Milgrom is ACTIVE
   on modified inertia** (2503.07106; 2510.16520; bimetric PRD 03/2026) —
   the 4L/7G/7H arc speaks his current language. Lelli **BIG-SPARC ~4,000
   galaxies** (2411.13329) = the future lock/tail instrument at 25× SPARC.
