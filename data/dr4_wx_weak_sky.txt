@@ -1,0 +1,330 @@
+dr4_wx_weak.py mode sky; started 2026-12-24T11:18:28Z (UTC, from the clock)
+program calcs/dr4_wx_weak.py SHA-256 c4cc8f7682a7abcb89d8740d244be2ea870541a03c451af9eb36435d4369f43f
+imported calcs/dr4_wx_close.py SHA-256 803705abe9b2fe9a7359ec5c2fc319a4ecf51b0411b9bde48c4beffbb562f3e6
+imported calcs/dr4_wx_weigh.py SHA-256 c0e6f33400601d76a80411383c39e8abdac958af561df0d88f455f0aaf6d7e9c
+imported calcs/dr4_wx_height.py SHA-256 ad209dbdeff42967d471a2232f9306e3bd3ffd22e3bb996866287231ff9c420d
+imported calcs/dr4_wx_jeans.py SHA-256 11884e00f32fe9df4b2e832d1d4ee3a7723a595912792c18f02238a5d3b751e0
+imported calcs/dr4_wx_form.py SHA-256 efb529fe38a527d81733b3c7016fd1fb12797dde0a66b8ba921ec9c9151b07fa
+imported calcs/dr4_wx_uneq.py SHA-256 3999b6b119758422a197ef03a00853e6197a517a6bed0840e977f5ee7dd33b39
+imported calcs/dr4_wx_rad.py SHA-256 7e5fed1ed96a7f953f797200a8d1045eb33abeb6111eaffa7f34a2cd7341b9e2
+imported calcs/dr4_wx_idx.py SHA-256 0daf60dac902300c4fdeb67ac69daeb3cf32c93f737baf0eed24258c65f31b2c
+imported calcs/dr4_wx_read.py SHA-256 aa5a2525c6da6aa8ee4e44074e2e53edc169c2a0d65d8e7e73b69ede2380ace2
+imported calcs/dr4_wx_common.py SHA-256 9d2aae6c52f46f9a0823794efbfcd80cfcf01730c7e354f708412fa0b75d758a
+imported calcs/dr4_wx_e3.py SHA-256 c053408a8f365602465915e6852b7c0d4cb83442d69d2b6cdb8a9591912b1a54
+imported calcs/dr4_wx_match.py SHA-256 951dd7e20fc1953cce10552752e00b2c3d23148779b151112a0dace29eb5536c
+imported calcs/dr4_wx_p1pairs.py SHA-256 1fc72798883325c6d9c749300804e5aafa9834f63d01e999712e79c376f551d9
+imported calcs/dr4_wx_noise.py SHA-256 8ac6112d5c7352875097142050ab2a19447ca695861e97c085b6f7a392acb83a
+factor file data/dr4_wx_factors_kke.txt sha256 1a082660e2242b6ef033c0e8308a4d21ba3bccfde0a8778ef678eeb127a2f87f: k [1.054, 1.208, 1.112, 1.078, 1.062], kE [1.499, 1.449, 1.416, 1.449, 1.424] (by
+      angular slice)
+sample wb5: calcs/dr4_wx_common.load_pairs(); main sample 15555 pairs; bins 7741/4904/2384/526; pairs without a surviving reference draw 0
+sample p1: calcs/dr4_wx_p1pairs.load_pairs_p1(); main sample 6154 pairs; bins 3550/1672/779/153; pairs without a surviving reference draw 0
+pairs in both samples: 0
+paper's pairs: 14070; without a radial velocity: catalogue 3780, DR4 rule 89; with one in the catalogue but not under the DR4 rule 0; samples main 6154 (without: 1388, 41)
+BP-RP: EDR3, data/edr3_binaries.fits.gz through data/dr4_wx_height_cols.npz; source ids and G of 21709 clean pairs equal those of the loaders
+BP-RP: EDR3, data/edr3_binaries.fits.gz through data/dr4_wx_weak_cols.npz; source ids and G of 14070 pairs equal those of the loader
+
+GATES. Velocities of clean pairs only: those of every other pair of the paper's sample are nan in the arrays used here
+  [PASS] (0) the sky sums of all 5269 non-clean pairs of the pool are nan
+(a) the record on the clean pairs (data/dr4_wx_close_sky.txt)
+  [PASS] level of class A, 0.2-2 kAU: 1.0473 (record 1.0473)
+  [PASS] level of class A, 2-6 kAU: 1.1816 (record 1.1816)
+  [PASS] level of class A, 6-20 kAU: 1.0462 (record 1.0462)
+  [PASS] fast pairs of class A, 0.2-2 kAU: 1 of 2569 (record 1 of 2569)
+  [PASS] fast pairs of class A, 2-6 kAU: 10 of 1196 (record 10 of 1196)
+  [PASS] fast pairs of class A, 6-20 kAU: 5 of 583 (record 5 of 583)
+  [PASS] plain Gamma, 2 to 6 kAU, class A: 1.0622 (record 1.0622)
+  [PASS] Gamma_bal, 2 to 6 kAU, class A, the record's resamples: 1.0628 [1.0300, 1.0960] (record 1.0628 [1.0300, 1.0960])
+  [PASS] the fit of the form of the eccentricities on the clean pairs returns the held form: 1.1, 0.06 | 0.9, 0.16 | 1.0, 0.06 | 0.5, 0.00
+(b) classes from the colours of the local catalogue
+  [PASS] classes of the 6154 clean pairs against the stored ones (Height.cls): 0 differ
+(c) counts, 0.2-2 kAU / 2-6 kAU / 6-20 kAU: total; returned = total without (i)
+  [PASS] thresholds on the larger RUWE: paper 1.053954 (plan 1.053954), test 1.071583 (plan 1.071583)
+  (i) the clean cut: all pairs 3,550 / 1,672 / 779, class A 2,569 / 1,196 / 583
+  (ii) the weakened cut: all pairs 5,859 / 2,213 / 1,037, class A 3,889 / 1,524 / 728; returned, all pairs 2,309 / 541 / 258, class A 1,320 / 328 / 145
+  (iii-a) no RUWE cut, companion solutions left out: all pairs 6,551 / 2,404 / 1,101, class A 4,248 / 1,623 / 769; returned, all pairs 3,001 / 732 / 322, class A 1,679 / 427 / 186
+  (iii) no RUWE cut, companion solutions let in: all pairs 7,302 / 2,684 / 1,223, class A 4,637 / 1,777 / 827; returned, all pairs 3,752 / 1,012 / 444, class A 2,068 / 581 / 244
+  (ii) with S_like not by bin of separation: all pairs 5,932 / 2,201 / 1,029, class A 3,935 / 1,517 / 724; returned, all pairs 2,382 / 529 / 250, class A 1,366 / 321 / 141
+  (ii) with the threshold of the test's sample, 1.071583: all pairs 5,986 / 2,241 / 1,051, class A 3,965 / 1,541 / 735; returned, all pairs 2,436 / 569 / 272, class A 1,396 / 345 / 152
+  (ii) with companion solutions let in if RUWE' passes: all pairs 6,224 / 2,350 / 1,109, class A 4,098 / 1,607 / 769; returned, all pairs 2,674 / 678 / 330, class A 1,529 / 411 / 186
+  [PASS] i: all pairs 3,550 / 1,672 / 779, class A 2,569 / 1,196 / 583; plan 3,550 / 1,672 / 779, class A 2,569 / 1,196 / 583
+  [PASS] ii, returned: all pairs 2,309 / 541 / 258, class A 1,320 / 328 / 145; plan 2,309 / 541 / 258, class A 1,320 / 328 / 145
+  [PASS] iii, returned: all pairs 3,752 / 1,012 / 444, class A 2,068 / 581 / 244; plan 3,752 / 1,012 / 444, class A 2,068 / 581 / 244
+  median of f by bin: stars of the pairs above 4 arcsec, the ones that can be returned, 0.462 / 0.508 / 0.518 (three bins together 0.479); stars of all listed pairs, those within 4 arcsec included,
+        0.506 / 0.508 / 0.518 (together 0.507); the plan gives 0.51 without naming the stars; not a gate
+  sigma_B from 28,140 + 77,454 stars
+  [PASS] share of pairs above 4 arcsec with larger RUWE above 1.4, 0.2-2 kAU: test 0.221, paper 0.113 (plan 0.221, 0.113)
+  [PASS] share of pairs above 4 arcsec with larger RUWE above 1.4, 2-6 kAU: test 0.161, paper 0.085 (plan 0.161, 0.085)
+  share of pairs above 4 arcsec with larger RUWE above 1.4, 6-20 kAU: test 0.125, paper 0.064
+  [PASS] mean formal variance in u^2 of the pairs of class A returned by (ii): 0.00003 / 0.00014 / 0.00049 (plan 0.00003 / 0.00014 / 0.00049)
+  returned pairs without a surviving draw of the reference: (ii) 0, (iii) 0
+(d) nesting
+  [PASS] every clean pair passes (ii)
+  [PASS] (ii) is inside (iii-a), (iii-a) inside (iii)
+  [PASS] every clean pair passes the three variants of (ii)
+(e) mock identity: the pairs of class A returned by (ii) replaced by clean pairs of class A of the same bin, drawn with replacement; class A, the resampling of the look
+  [PASS] (i) read as the subset has the points of (a)
+  [PASS] dG of the mock: -0.0116 [-0.0274, +0.0033]; the range has 0 inside
+  [PASS] dL of the mock: +0.0059 [-0.0126, +0.0257]; the range has 0 inside
+  change of Gamma_bal of the mock: -0.0120 [-0.0278, +0.0033]
+  for information, 200 further draws: 0 inside the range of dG in 0.935, of dL in 0.945; readings AGAINST 0.875, UNDECIDED 0.125
+  [PASS] the lines of the plan on 6 made-up pairs of ranges give the expected reading
+gates: all passed
+
+THE LOOK [REAL SKY]. [5th, 95th] percentile of 2000 resamples of the weakened set, seed 20261224; (i) is read as its subset
+
+(ii) the weakened cut (the set that is read), form of the eccentricities of the clean pairs
+  class A: pairs 3889 / 1524 / 728, of them in (i) 2569 / 1196 / 583
+    level, 0.2-2 kAU: (i) 1.0473 [1.0134, 1.0799]; now 1.0797 [1.0513, 1.1076]; change +0.0324 [+0.0115, +0.0548]
+    level, 2-6 kAU: (i) 1.1816 [1.1196, 1.2478]; now 1.2054 [1.1453, 1.2664]; change +0.0238 [-0.0113, +0.0577]
+    level, 6-20 kAU: (i) 1.0462 [0.9644, 1.1336]; now 1.0858 [1.0097, 1.1668]; change +0.0396 [-0.0015, +0.0829]
+    Gamma, 2-6 kAU: (i) 1.0622 [1.0293, 1.0964]; now 1.0566 [1.0269, 1.0870]; change -0.0056 [-0.0247, +0.0132]
+    Gamma_bal, 2-6 kAU: (i) 1.0628 [1.0309, 1.0979]; now 1.0600 [1.0300, 1.0903]; change -0.0028 [-0.0221, +0.0162]
+    Gamma, 6-20 kAU: (i) 0.9995 [0.9574, 1.0436]; now 1.0028 [0.9652, 1.0432]; change +0.0033 [-0.0187, +0.0264]
+    Gamma_bal, 6-20 kAU: (i) 1.0015 [0.9592, 1.0463]; now 1.0077 [0.9699, 1.0484]; change +0.0062 [-0.0158, +0.0289]
+  all pairs: pairs 5859 / 2213 / 1037, of them in (i) 3550 / 1672 / 779
+    level, 0.2-2 kAU: (i) 1.0666 [1.0366, 1.0950]; now 1.1189 [1.0949, 1.1438]; change +0.0523 [+0.0304, +0.0740]
+    level, 2-6 kAU: (i) 1.1873 [1.1345, 1.2443]; now 1.2171 [1.1658, 1.2678]; change +0.0298 [-0.0003, +0.0609]
+    level, 6-20 kAU: (i) 1.0888 [1.0192, 1.1645]; now 1.1292 [1.0667, 1.1968]; change +0.0404 [-0.0007, +0.0843]
+    Gamma, 2-6 kAU: (i) 1.0551 [1.0263, 1.0844]; now 1.0430 [1.0174, 1.0680]; change -0.0121 [-0.0291, +0.0047]
+    Gamma_bal, 2-6 kAU: (i) 1.0575 [1.0285, 1.0876]; now 1.0488 [1.0224, 1.0743]; change -0.0087 [-0.0255, +0.0081]
+    Gamma, 6-20 kAU: (i) 1.0103 [0.9750, 1.0473]; now 1.0046 [0.9745, 1.0374]; change -0.0058 [-0.0274, +0.0165]
+    Gamma_bal, 6-20 kAU: (i) 1.0163 [0.9803, 1.0541]; now 1.0118 [0.9816, 1.0448]; change -0.0045 [-0.0266, +0.0175]
+  pairs with u in (1.414, 2], class A: 0.2-2 kAU 12 of 3889, above 2: 1 (returned alone 11 of 1320, above 2: 1) | 2-6 kAU 19 of 1524, above 2: 2 (returned alone 9 of 328, above 2: 1) | 6-20 kAU 8 of
+        728, above 2: 1 (returned alone 3 of 145, above 2: 0)
+  pairs with u in (1.414, 2], all pairs: 0.2-2 kAU 31 of 5859, above 2: 3 (returned alone 26 of 2309, above 2: 3) | 2-6 kAU 34 of 2213, above 2: 4 (returned alone 15 of 541, above 2: 3) | 6-20 kAU
+        15 of 1037, above 2: 4 (returned alone 8 of 258, above 2: 3)
+  the returned pairs alone, class A, level: 0.2-2 kAU 1.1426 [1.0883, 1.1988] (1320 pairs) | 2-6 kAU 1.2915 [1.1473, 1.4384] (328 pairs) | 6-20 kAU 1.2396 [1.0565, 1.4451] (145 pairs)
+  the returned pairs alone, all pairs, level: 0.2-2 kAU 1.1990 [1.1542, 1.2454] (2309 pairs) | 2-6 kAU 1.3087 [1.1979, 1.4219] (541 pairs) | 6-20 kAU 1.2471 [1.0992, 1.4020] (258 pairs)
+
+READING, class A under (ii)
+  dG, change of the plain Gamma at 2 to 6 kAU: -0.0056 [-0.0247, +0.0132]
+  dL, change of the close level: +0.0324 [+0.0115, +0.0548]
+  fast pairs: close 12 of 3889 ((i) 1); 2 to 6 kAU 19 of 1524 ((i) 10)
+  => AGAINST: "the weakened cut does not lower the ratio by what the reading needs"; "companions are returned, but they do not lower the ratio"
+  marker: five or more fast pairs among the close pairs
+
+PRINTED BESIDE AND NOT READ: the bracket and the variants, form of the eccentricities of the clean pairs
+(iii-a) no RUWE cut, companion solutions left out
+  class A: pairs 4248 / 1623 / 769, of them in (i) 2569 / 1196 / 583
+    level, 0.2-2 kAU: (i) 1.0473 [1.0135, 1.0808]; now 1.1767 [1.1433, 1.2108]; change +0.1294 [+0.1005, +0.1600]
+    level, 2-6 kAU: (i) 1.1816 [1.1218, 1.2438]; now 1.3346 [1.2699, 1.4080]; change +0.1530 [+0.1018, +0.2085]
+    level, 6-20 kAU: (i) 1.0462 [0.9668, 1.1390]; now 1.1394 [1.0651, 1.2218]; change +0.0932 [+0.0410, +0.1468]
+    Gamma, 2-6 kAU: (i) 1.0622 [1.0308, 1.0970]; now 1.0650 [1.0347, 1.0978]; change +0.0028 [-0.0242, +0.0303]
+    Gamma_bal, 2-6 kAU: (i) 1.0628 [1.0312, 1.0972]; now 1.0658 [1.0355, 1.0983]; change +0.0031 [-0.0240, +0.0305]
+    Gamma, 6-20 kAU: (i) 0.9995 [0.9582, 1.0467]; now 0.9840 [0.9484, 1.0235]; change -0.0155 [-0.0443, +0.0125]
+    Gamma_bal, 6-20 kAU: (i) 1.0015 [0.9594, 1.0480]; now 0.9861 [0.9499, 1.0259]; change -0.0154 [-0.0443, +0.0132]
+  all pairs: pairs 6551 / 2404 / 1101, of them in (i) 3550 / 1672 / 779
+    level, 0.2-2 kAU: (i) 1.0666 [1.0364, 1.0950]; now 1.2297 [1.2010, 1.2580]; change +0.1631 [+0.1374, +0.1905]
+    level, 2-6 kAU: (i) 1.1873 [1.1343, 1.2423]; now 1.3559 [1.2996, 1.4157]; change +0.1686 [+0.1236, +0.2179]
+    level, 6-20 kAU: (i) 1.0888 [1.0183, 1.1657]; now 1.1929 [1.1288, 1.2630]; change +0.1041 [+0.0557, +0.1539]
+    Gamma, 2-6 kAU: (i) 1.0551 [1.0289, 1.0836]; now 1.0501 [1.0259, 1.0753]; change -0.0050 [-0.0281, +0.0183]
+    Gamma_bal, 2-6 kAU: (i) 1.0575 [1.0306, 1.0864]; now 1.0528 [1.0281, 1.0791]; change -0.0048 [-0.0274, +0.0188]
+    Gamma, 6-20 kAU: (i) 1.0103 [0.9741, 1.0486]; now 0.9849 [0.9558, 1.0160]; change -0.0254 [-0.0514, +0.0006]
+    Gamma_bal, 6-20 kAU: (i) 1.0163 [0.9795, 1.0555]; now 0.9901 [0.9601, 1.0212]; change -0.0262 [-0.0522, -0.0004]
+  pairs with u in (1.414, 2], class A: 0.2-2 kAU 49 of 4248, above 2: 10 (returned alone 48 of 1679, above 2: 10) | 2-6 kAU 41 of 1623, above 2: 3 (returned alone 31 of 427, above 2: 2) | 6-20 kAU
+        12 of 769, above 2: 2 (returned alone 7 of 186, above 2: 1)
+  pairs with u in (1.414, 2], all pairs: 0.2-2 kAU 98 of 6551, above 2: 14 (returned alone 93 of 3001, above 2: 14) | 2-6 kAU 65 of 2404, above 2: 8 (returned alone 46 of 732, above 2: 7) | 6-20 kAU
+        21 of 1101, above 2: 5 (returned alone 14 of 322, above 2: 4)
+  the returned pairs alone, class A, level: 0.2-2 kAU 1.3751 [1.3071, 1.4445] (1679 pairs) | 2-6 kAU 1.7558 [1.5801, 1.9547] (427 pairs) | 6-20 kAU 1.4242 [1.2377, 1.6265] (186 pairs)
+  the returned pairs alone, all pairs, level: 0.2-2 kAU 1.4228 [1.3711, 1.4756] (3001 pairs) | 2-6 kAU 1.7387 [1.6084, 1.8880] (732 pairs) | 6-20 kAU 1.4384 [1.2955, 1.5865] (322 pairs)
+(iii) no RUWE cut, companion solutions let in
+  class A: pairs 4637 / 1777 / 827, of them in (i) 2569 / 1196 / 583
+    level, 0.2-2 kAU: (i) 1.0473 [1.0131, 1.0821]; now 1.2413 [1.2067, 1.2774]; change +0.1941 [+0.1622, +0.2280]
+    level, 2-6 kAU: (i) 1.1816 [1.1202, 1.2474]; now 1.4061 [1.3362, 1.4767]; change +0.2245 [+0.1674, +0.2845]
+    level, 6-20 kAU: (i) 1.0462 [0.9625, 1.1285]; now 1.2352 [1.1478, 1.3207]; change +0.1890 [+0.1207, +0.2601]
+    Gamma, 2-6 kAU: (i) 1.0622 [1.0296, 1.0966]; now 1.0643 [1.0334, 1.0947]; change +0.0021 [-0.0259, +0.0299]
+    Gamma_bal, 2-6 kAU: (i) 1.0628 [1.0307, 1.0960]; now 1.0635 [1.0335, 1.0940]; change +0.0007 [-0.0272, +0.0295]
+    Gamma, 6-20 kAU: (i) 0.9995 [0.9568, 1.0432]; now 0.9975 [0.9604, 1.0354]; change -0.0020 [-0.0348, +0.0318]
+    Gamma_bal, 6-20 kAU: (i) 1.0015 [0.9586, 1.0457]; now 0.9983 [0.9607, 1.0359]; change -0.0033 [-0.0363, +0.0302]
+  all pairs: pairs 7302 / 2684 / 1223, of them in (i) 3550 / 1672 / 779
+    level, 0.2-2 kAU: (i) 1.0666 [1.0361, 1.0957]; now 1.2990 [1.2701, 1.3283]; change +0.2324 [+0.2026, +0.2616]
+    level, 2-6 kAU: (i) 1.1873 [1.1340, 1.2412]; now 1.4342 [1.3778, 1.4916]; change +0.2469 [+0.1989, +0.2968]
+    level, 6-20 kAU: (i) 1.0888 [1.0158, 1.1608]; now 1.3138 [1.2400, 1.3883]; change +0.2250 [+0.1614, +0.2885]
+    Gamma, 2-6 kAU: (i) 1.0551 [1.0270, 1.0838]; now 1.0508 [1.0275, 1.0745]; change -0.0043 [-0.0282, +0.0202]
+    Gamma_bal, 2-6 kAU: (i) 1.0575 [1.0288, 1.0866]; now 1.0508 [1.0276, 1.0749]; change -0.0067 [-0.0307, +0.0182]
+    Gamma, 6-20 kAU: (i) 1.0103 [0.9738, 1.0479]; now 1.0057 [0.9754, 1.0356]; change -0.0047 [-0.0350, +0.0248]
+    Gamma_bal, 6-20 kAU: (i) 1.0163 [0.9788, 1.0541]; now 1.0080 [0.9777, 1.0387]; change -0.0083 [-0.0398, +0.0215]
+  pairs with u in (1.414, 2], class A: 0.2-2 kAU 80 of 4637, above 2: 14 (returned alone 79 of 2068, above 2: 14) | 2-6 kAU 59 of 1777, above 2: 7 (returned alone 49 of 581, above 2: 6) | 6-20 kAU
+        20 of 827, above 2: 2 (returned alone 15 of 244, above 2: 1)
+  pairs with u in (1.414, 2], all pairs: 0.2-2 kAU 150 of 7302, above 2: 24 (returned alone 145 of 3752, above 2: 24) | 2-6 kAU 92 of 2684, above 2: 14 (returned alone 73 of 1012, above 2: 13) |
+        6-20 kAU 35 of 1223, above 2: 5 (returned alone 28 of 444, above 2: 4)
+  the returned pairs alone, class A, level: 0.2-2 kAU 1.4829 [1.4193, 1.5496] (2068 pairs) | 2-6 kAU 1.8639 [1.7027, 2.0243] (581 pairs) | 6-20 kAU 1.6749 [1.4829, 1.8903] (244 pairs)
+  the returned pairs alone, all pairs, level: 0.2-2 kAU 1.5195 [1.4722, 1.5686] (3752 pairs) | 2-6 kAU 1.8406 [1.7260, 1.9601] (1012 pairs) | 6-20 kAU 1.6987 [1.5505, 1.8505] (444 pairs)
+(ii) with S_like not by bin of separation
+  class A: pairs 3935 / 1517 / 724, of them in (i) 2569 / 1196 / 583
+    level, 0.2-2 kAU: (i) 1.0473 [1.0125, 1.0789]; now 1.0813 [1.0523, 1.1101]; change +0.0340 [+0.0115, +0.0565]
+    level, 2-6 kAU: (i) 1.1816 [1.1212, 1.2459]; now 1.2040 [1.1451, 1.2628]; change +0.0225 [-0.0114, +0.0577]
+    level, 6-20 kAU: (i) 1.0462 [0.9637, 1.1278]; now 1.0795 [1.0035, 1.1542]; change +0.0332 [-0.0076, +0.0804]
+    Gamma, 2-6 kAU: (i) 1.0622 [1.0297, 1.0950]; now 1.0552 [1.0269, 1.0842]; change -0.0069 [-0.0255, +0.0123]
+    Gamma_bal, 2-6 kAU: (i) 1.0628 [1.0309, 1.0948]; now 1.0581 [1.0299, 1.0873]; change -0.0047 [-0.0232, +0.0145]
+    Gamma, 6-20 kAU: (i) 0.9995 [0.9569, 1.0397]; now 0.9992 [0.9602, 1.0358]; change -0.0003 [-0.0230, +0.0241]
+    Gamma_bal, 6-20 kAU: (i) 1.0015 [0.9583, 1.0427]; now 1.0036 [0.9644, 1.0408]; change +0.0020 [-0.0211, +0.0263]
+  all pairs: pairs 5932 / 2201 / 1029, of them in (i) 3550 / 1672 / 779
+    level, 0.2-2 kAU: (i) 1.0666 [1.0373, 1.0954]; now 1.1230 [1.0978, 1.1484]; change +0.0564 [+0.0345, +0.0775]
+    level, 2-6 kAU: (i) 1.1873 [1.1339, 1.2429]; now 1.2160 [1.1658, 1.2649]; change +0.0287 [-0.0020, +0.0586]
+    level, 6-20 kAU: (i) 1.0888 [1.0173, 1.1613]; now 1.1259 [1.0579, 1.1947]; change +0.0371 [-0.0034, +0.0804]
+    Gamma, 2-6 kAU: (i) 1.0551 [1.0266, 1.0839]; now 1.0406 [1.0153, 1.0642]; change -0.0145 [-0.0321, +0.0020]
+    Gamma_bal, 2-6 kAU: (i) 1.0575 [1.0289, 1.0864]; now 1.0465 [1.0212, 1.0702]; change -0.0110 [-0.0283, +0.0052]
+    Gamma, 6-20 kAU: (i) 1.0103 [0.9733, 1.0458]; now 1.0013 [0.9679, 1.0328]; change -0.0091 [-0.0302, +0.0135]
+    Gamma_bal, 6-20 kAU: (i) 1.0163 [0.9790, 1.0517]; now 1.0088 [0.9746, 1.0401]; change -0.0075 [-0.0293, +0.0150]
+  pairs with u in (1.414, 2], class A: 0.2-2 kAU 13 of 3935, above 2: 2 (returned alone 12 of 1366, above 2: 2) | 2-6 kAU 19 of 1517, above 2: 2 (returned alone 9 of 321, above 2: 1) | 6-20 kAU 8 of
+        724, above 2: 1 (returned alone 3 of 141, above 2: 0)
+  pairs with u in (1.414, 2], all pairs: 0.2-2 kAU 33 of 5932, above 2: 4 (returned alone 28 of 2382, above 2: 4) | 2-6 kAU 34 of 2201, above 2: 4 (returned alone 15 of 529, above 2: 3) | 6-20 kAU
+        15 of 1029, above 2: 3 (returned alone 8 of 250, above 2: 2)
+  the returned pairs alone, class A, level: 0.2-2 kAU 1.1451 [1.0909, 1.2011] (1366 pairs) | 2-6 kAU 1.2869 [1.1390, 1.4374] (321 pairs) | 6-20 kAU 1.2121 [1.0165, 1.4305] (141 pairs)
+  the returned pairs alone, all pairs, level: 0.2-2 kAU 1.2068 [1.1611, 1.2498] (2382 pairs) | 2-6 kAU 1.3063 [1.1893, 1.4214] (529 pairs) | 6-20 kAU 1.2374 [1.0894, 1.3957] (250 pairs)
+(ii) with the threshold of the test's sample, 1.071583
+  class A: pairs 3965 / 1541 / 735, of them in (i) 2569 / 1196 / 583
+    level, 0.2-2 kAU: (i) 1.0473 [1.0122, 1.0795]; now 1.0829 [1.0539, 1.1117]; change +0.0356 [+0.0136, +0.0587]
+    level, 2-6 kAU: (i) 1.1816 [1.1212, 1.2447]; now 1.2295 [1.1700, 1.2927]; change +0.0479 [+0.0069, +0.0925]
+    level, 6-20 kAU: (i) 1.0462 [0.9664, 1.1367]; now 1.0891 [1.0140, 1.1733]; change +0.0428 [+0.0005, +0.0880]
+    Gamma, 2-6 kAU: (i) 1.0622 [1.0299, 1.0951]; now 1.0656 [1.0366, 1.0963]; change +0.0034 [-0.0180, +0.0253]
+    Gamma_bal, 2-6 kAU: (i) 1.0628 [1.0310, 1.0959]; now 1.0683 [1.0388, 1.0988]; change +0.0055 [-0.0158, +0.0274]
+    Gamma, 6-20 kAU: (i) 0.9995 [0.9586, 1.0454]; now 1.0029 [0.9659, 1.0431]; change +0.0034 [-0.0200, +0.0280]
+    Gamma_bal, 6-20 kAU: (i) 1.0015 [0.9604, 1.0475]; now 1.0073 [0.9697, 1.0475]; change +0.0057 [-0.0174, +0.0301]
+  all pairs: pairs 5986 / 2241 / 1051, of them in (i) 3550 / 1672 / 779
+    level, 0.2-2 kAU: (i) 1.0666 [1.0364, 1.0958]; now 1.1236 [1.0980, 1.1494]; change +0.0570 [+0.0354, +0.0801]
+    level, 2-6 kAU: (i) 1.1873 [1.1304, 1.2422]; now 1.2370 [1.1860, 1.2904]; change +0.0497 [+0.0161, +0.0875]
+    level, 6-20 kAU: (i) 1.0888 [1.0216, 1.1661]; now 1.1357 [1.0715, 1.2040]; change +0.0469 [+0.0052, +0.0905]
+    Gamma, 2-6 kAU: (i) 1.0551 [1.0266, 1.0839]; now 1.0493 [1.0244, 1.0735]; change -0.0058 [-0.0244, +0.0135]
+    Gamma_bal, 2-6 kAU: (i) 1.0575 [1.0287, 1.0867]; now 1.0549 [1.0304, 1.0794]; change -0.0026 [-0.0215, +0.0170]
+    Gamma, 6-20 kAU: (i) 1.0103 [0.9756, 1.0488]; now 1.0054 [0.9766, 1.0381]; change -0.0050 [-0.0275, +0.0170]
+    Gamma_bal, 6-20 kAU: (i) 1.0163 [0.9805, 1.0542]; now 1.0125 [0.9826, 1.0456]; change -0.0038 [-0.0269, +0.0177]
+  pairs with u in (1.414, 2], class A: 0.2-2 kAU 14 of 3965, above 2: 2 (returned alone 13 of 1396, above 2: 2) | 2-6 kAU 23 of 1541, above 2: 2 (returned alone 13 of 345, above 2: 1) | 6-20 kAU 9
+        of 735, above 2: 1 (returned alone 4 of 152, above 2: 0)
+  pairs with u in (1.414, 2], all pairs: 0.2-2 kAU 34 of 5986, above 2: 4 (returned alone 29 of 2436, above 2: 4) | 2-6 kAU 39 of 2241, above 2: 4 (returned alone 20 of 569, above 2: 3) | 6-20 kAU
+        16 of 1051, above 2: 4 (returned alone 9 of 272, above 2: 3)
+  the returned pairs alone, class A, level: 0.2-2 kAU 1.1481 [1.0944, 1.2032] (1396 pairs) | 2-6 kAU 1.3937 [1.2308, 1.5827] (345 pairs) | 6-20 kAU 1.2478 [1.0643, 1.4421] (152 pairs)
+  the returned pairs alone, all pairs, level: 0.2-2 kAU 1.2064 [1.1631, 1.2526] (2436 pairs) | 2-6 kAU 1.3820 [1.2652, 1.5162] (569 pairs) | 6-20 kAU 1.2658 [1.1273, 1.4147] (272 pairs)
+(ii) with companion solutions let in if RUWE' passes
+  class A: pairs 4098 / 1607 / 769, of them in (i) 2569 / 1196 / 583
+    level, 0.2-2 kAU: (i) 1.0473 [1.0136, 1.0807]; now 1.1110 [1.0812, 1.1391]; change +0.0637 [+0.0384, +0.0880]
+    level, 2-6 kAU: (i) 1.1816 [1.1211, 1.2464]; now 1.2255 [1.1661, 1.2842]; change +0.0439 [+0.0052, +0.0833]
+    level, 6-20 kAU: (i) 1.0462 [0.9648, 1.1315]; now 1.1598 [1.0761, 1.2488]; change +0.1136 [+0.0554, +0.1772]
+    Gamma, 2-6 kAU: (i) 1.0622 [1.0298, 1.0971]; now 1.0503 [1.0211, 1.0794]; change -0.0119 [-0.0340, +0.0089]
+    Gamma_bal, 2-6 kAU: (i) 1.0628 [1.0299, 1.0976]; now 1.0535 [1.0244, 1.0833]; change -0.0093 [-0.0308, +0.0113]
+    Gamma, 6-20 kAU: (i) 0.9995 [0.9567, 1.0427]; now 1.0217 [0.9819, 1.0636]; change +0.0223 [-0.0074, +0.0530]
+    Gamma_bal, 6-20 kAU: (i) 1.0015 [0.9594, 1.0457]; now 1.0264 [0.9869, 1.0694]; change +0.0249 [-0.0047, +0.0548]
+  all pairs: pairs 6224 / 2350 / 1109, of them in (i) 3550 / 1672 / 779
+    level, 0.2-2 kAU: (i) 1.0666 [1.0376, 1.0966]; now 1.1503 [1.1243, 1.1759]; change +0.0837 [+0.0597, +0.1066]
+    level, 2-6 kAU: (i) 1.1873 [1.1349, 1.2440]; now 1.2420 [1.1914, 1.2903]; change +0.0547 [+0.0216, +0.0888]
+    level, 6-20 kAU: (i) 1.0888 [1.0194, 1.1648]; now 1.2042 [1.1365, 1.2788]; change +0.1155 [+0.0639, +0.1732]
+    Gamma, 2-6 kAU: (i) 1.0551 [1.0278, 1.0837]; now 1.0391 [1.0158, 1.0624]; change -0.0160 [-0.0354, +0.0029]
+    Gamma_bal, 2-6 kAU: (i) 1.0575 [1.0296, 1.0869]; now 1.0444 [1.0208, 1.0675]; change -0.0132 [-0.0320, +0.0054]
+    Gamma, 6-20 kAU: (i) 1.0103 [0.9758, 1.0469]; now 1.0232 [0.9916, 1.0572]; change +0.0128 [-0.0131, +0.0399]
+    Gamma_bal, 6-20 kAU: (i) 1.0163 [0.9815, 1.0530]; now 1.0296 [0.9977, 1.0642]; change +0.0134 [-0.0125, +0.0404]
+  pairs with u in (1.414, 2], class A: 0.2-2 kAU 19 of 4098, above 2: 1 (returned alone 18 of 1529, above 2: 1) | 2-6 kAU 25 of 1607, above 2: 3 (returned alone 15 of 411, above 2: 2) | 6-20 kAU 13
+        of 769, above 2: 1 (returned alone 8 of 186, above 2: 0)
+  pairs with u in (1.414, 2], all pairs: 0.2-2 kAU 45 of 6224, above 2: 6 (returned alone 40 of 2674, above 2: 6) | 2-6 kAU 42 of 2350, above 2: 7 (returned alone 23 of 678, above 2: 6) | 6-20 kAU
+        22 of 1109, above 2: 4 (returned alone 15 of 330, above 2: 3)
+  the returned pairs alone, class A, level: 0.2-2 kAU 1.2176 [1.1614, 1.2722] (1529 pairs) | 2-6 kAU 1.3520 [1.2141, 1.4891] (411 pairs) | 6-20 kAU 1.5034 [1.2849, 1.7475] (186 pairs)
+  the returned pairs alone, all pairs, level: 0.2-2 kAU 1.2614 [1.2147, 1.3064] (2674 pairs) | 2-6 kAU 1.3767 [1.2710, 1.4777] (678 pairs) | 6-20 kAU 1.4679 [1.3130, 1.6383] (330 pairs)
+
+PRINTED BESIDE AND NOT READ: the form of the eccentricities of the reference refitted to each set; (i) keeps its own
+  (i): 1.1, 0.06 | 0.9, 0.16 | 1.0, 0.06 | 0.5, 0.00 (exponent, share of very eccentric orbits; four bins)
+(ii) the weakened cut: 1.1, 0.08 | 1.0, 0.14 | 0.9, 0.06 | 0.8, 0.06
+  class A: pairs 3889 / 1524 / 728, of them in (i) 2569 / 1196 / 583
+    level, 0.2-2 kAU: (i) 1.0473 [1.0134, 1.0799]; now 1.0798 [1.0514, 1.1076]; change +0.0325 [+0.0115, +0.0547]
+    level, 2-6 kAU: (i) 1.1816 [1.1196, 1.2478]; now 1.2051 [1.1451, 1.2656]; change +0.0236 [-0.0118, +0.0575]
+    level, 6-20 kAU: (i) 1.0462 [0.9644, 1.1336]; now 1.0860 [1.0098, 1.1669]; change +0.0398 [-0.0014, +0.0830]
+    Gamma, 2-6 kAU: (i) 1.0622 [1.0293, 1.0964]; now 1.0564 [1.0267, 1.0867]; change -0.0057 [-0.0250, +0.0132]
+    Gamma_bal, 2-6 kAU: (i) 1.0628 [1.0309, 1.0979]; now 1.0598 [1.0299, 1.0904]; change -0.0030 [-0.0222, +0.0159]
+    Gamma, 6-20 kAU: (i) 0.9995 [0.9574, 1.0436]; now 1.0028 [0.9652, 1.0432]; change +0.0034 [-0.0188, +0.0264]
+    Gamma_bal, 6-20 kAU: (i) 1.0015 [0.9592, 1.0463]; now 1.0077 [0.9700, 1.0484]; change +0.0062 [-0.0157, +0.0289]
+  all pairs: pairs 5859 / 2213 / 1037, of them in (i) 3550 / 1672 / 779
+    level, 0.2-2 kAU: (i) 1.0666 [1.0366, 1.0950]; now 1.1189 [1.0949, 1.1438]; change +0.0523 [+0.0303, +0.0741]
+    level, 2-6 kAU: (i) 1.1873 [1.1345, 1.2443]; now 1.2169 [1.1655, 1.2675]; change +0.0296 [-0.0004, +0.0606]
+    level, 6-20 kAU: (i) 1.0888 [1.0192, 1.1645]; now 1.1293 [1.0669, 1.1970]; change +0.0406 [-0.0005, +0.0844]
+    Gamma, 2-6 kAU: (i) 1.0551 [1.0263, 1.0844]; now 1.0429 [1.0172, 1.0681]; change -0.0122 [-0.0291, +0.0046]
+    Gamma_bal, 2-6 kAU: (i) 1.0575 [1.0285, 1.0876]; now 1.0488 [1.0222, 1.0743]; change -0.0087 [-0.0256, +0.0080]
+    Gamma, 6-20 kAU: (i) 1.0103 [0.9750, 1.0473]; now 1.0047 [0.9746, 1.0375]; change -0.0057 [-0.0273, +0.0166]
+    Gamma_bal, 6-20 kAU: (i) 1.0163 [0.9803, 1.0541]; now 1.0119 [0.9816, 1.0449]; change -0.0044 [-0.0265, +0.0176]
+(iii-a) no RUWE cut, companion solutions left out: 1.1, 0.06 | 1.0, 0.14 | 0.9, 0.06 | 1.0, 0.04
+  class A: pairs 4248 / 1623 / 769, of them in (i) 2569 / 1196 / 583
+    level, 0.2-2 kAU: (i) 1.0473 [1.0135, 1.0808]; now 1.1767 [1.1433, 1.2108]; change +0.1294 [+0.1005, +0.1600]
+    level, 2-6 kAU: (i) 1.1816 [1.1218, 1.2438]; now 1.3344 [1.2699, 1.4078]; change +0.1528 [+0.1015, +0.2083]
+    level, 6-20 kAU: (i) 1.0462 [0.9668, 1.1390]; now 1.1396 [1.0651, 1.2219]; change +0.0933 [+0.0412, +0.1470]
+    Gamma, 2-6 kAU: (i) 1.0622 [1.0308, 1.0970]; now 1.0649 [1.0347, 1.0978]; change +0.0027 [-0.0243, +0.0303]
+    Gamma_bal, 2-6 kAU: (i) 1.0628 [1.0312, 1.0972]; now 1.0657 [1.0355, 1.0982]; change +0.0030 [-0.0240, +0.0304]
+    Gamma, 6-20 kAU: (i) 0.9995 [0.9582, 1.0467]; now 0.9841 [0.9484, 1.0237]; change -0.0154 [-0.0441, +0.0127]
+    Gamma_bal, 6-20 kAU: (i) 1.0015 [0.9594, 1.0480]; now 0.9862 [0.9500, 1.0260]; change -0.0153 [-0.0443, +0.0133]
+  all pairs: pairs 6551 / 2404 / 1101, of them in (i) 3550 / 1672 / 779
+    level, 0.2-2 kAU: (i) 1.0666 [1.0364, 1.0950]; now 1.2297 [1.2010, 1.2580]; change +0.1631 [+0.1374, +0.1905]
+    level, 2-6 kAU: (i) 1.1873 [1.1343, 1.2423]; now 1.3558 [1.2995, 1.4154]; change +0.1685 [+0.1236, +0.2179]
+    level, 6-20 kAU: (i) 1.0888 [1.0183, 1.1657]; now 1.1931 [1.1289, 1.2634]; change +0.1043 [+0.0559, +0.1540]
+    Gamma, 2-6 kAU: (i) 1.0551 [1.0289, 1.0836]; now 1.0500 [1.0258, 1.0753]; change -0.0050 [-0.0281, +0.0183]
+    Gamma_bal, 2-6 kAU: (i) 1.0575 [1.0306, 1.0864]; now 1.0527 [1.0281, 1.0790]; change -0.0048 [-0.0274, +0.0187]
+    Gamma, 6-20 kAU: (i) 1.0103 [0.9741, 1.0486]; now 0.9850 [0.9559, 1.0161]; change -0.0253 [-0.0513, +0.0008]
+    Gamma_bal, 6-20 kAU: (i) 1.0163 [0.9795, 1.0555]; now 0.9902 [0.9602, 1.0213]; change -0.0261 [-0.0520, -0.0003]
+(iii) no RUWE cut, companion solutions let in: 1.1, 0.06 | 0.9, 0.14 | 1.0, 0.06 | 0.9, 0.02
+  class A: pairs 4637 / 1777 / 827, of them in (i) 2569 / 1196 / 583
+    level, 0.2-2 kAU: (i) 1.0473 [1.0131, 1.0821]; now 1.2413 [1.2067, 1.2774]; change +0.1941 [+0.1622, +0.2280]
+    level, 2-6 kAU: (i) 1.1816 [1.1202, 1.2474]; now 1.4058 [1.3359, 1.4767]; change +0.2243 [+0.1672, +0.2845]
+    level, 6-20 kAU: (i) 1.0462 [0.9625, 1.1285]; now 1.2352 [1.1478, 1.3207]; change +0.1890 [+0.1207, +0.2601]
+    Gamma, 2-6 kAU: (i) 1.0622 [1.0296, 1.0966]; now 1.0642 [1.0334, 1.0946]; change +0.0020 [-0.0261, +0.0299]
+    Gamma_bal, 2-6 kAU: (i) 1.0628 [1.0307, 1.0960]; now 1.0634 [1.0333, 1.0938]; change +0.0006 [-0.0272, +0.0294]
+    Gamma, 6-20 kAU: (i) 0.9995 [0.9568, 1.0432]; now 0.9975 [0.9604, 1.0354]; change -0.0020 [-0.0348, +0.0318]
+    Gamma_bal, 6-20 kAU: (i) 1.0015 [0.9586, 1.0457]; now 0.9983 [0.9607, 1.0359]; change -0.0033 [-0.0363, +0.0302]
+  all pairs: pairs 7302 / 2684 / 1223, of them in (i) 3550 / 1672 / 779
+    level, 0.2-2 kAU: (i) 1.0666 [1.0361, 1.0957]; now 1.2990 [1.2701, 1.3283]; change +0.2324 [+0.2026, +0.2616]
+    level, 2-6 kAU: (i) 1.1873 [1.1340, 1.2412]; now 1.4341 [1.3778, 1.4918]; change +0.2468 [+0.1986, +0.2964]
+    level, 6-20 kAU: (i) 1.0888 [1.0158, 1.1608]; now 1.3138 [1.2400, 1.3883]; change +0.2250 [+0.1614, +0.2885]
+    Gamma, 2-6 kAU: (i) 1.0551 [1.0270, 1.0838]; now 1.0507 [1.0274, 1.0745]; change -0.0044 [-0.0283, +0.0201]
+    Gamma_bal, 2-6 kAU: (i) 1.0575 [1.0288, 1.0866]; now 1.0508 [1.0276, 1.0748]; change -0.0067 [-0.0308, +0.0182]
+    Gamma, 6-20 kAU: (i) 1.0103 [0.9738, 1.0479]; now 1.0057 [0.9754, 1.0356]; change -0.0047 [-0.0350, +0.0248]
+    Gamma_bal, 6-20 kAU: (i) 1.0163 [0.9788, 1.0541]; now 1.0080 [0.9777, 1.0387]; change -0.0083 [-0.0398, +0.0215]
+(ii) with S_like not by bin of separation: 1.1, 0.08 | 1.0, 0.14 | 0.9, 0.06 | 0.7, 0.06
+  class A: pairs 3935 / 1517 / 724, of them in (i) 2569 / 1196 / 583
+    level, 0.2-2 kAU: (i) 1.0473 [1.0125, 1.0789]; now 1.0814 [1.0525, 1.1100]; change +0.0341 [+0.0116, +0.0567]
+    level, 2-6 kAU: (i) 1.1816 [1.1212, 1.2459]; now 1.2038 [1.1446, 1.2626]; change +0.0222 [-0.0116, +0.0574]
+    level, 6-20 kAU: (i) 1.0462 [0.9637, 1.1278]; now 1.0796 [1.0036, 1.1542]; change +0.0334 [-0.0074, +0.0806]
+    Gamma, 2-6 kAU: (i) 1.0622 [1.0297, 1.0950]; now 1.0551 [1.0267, 1.0840]; change -0.0071 [-0.0256, +0.0122]
+    Gamma_bal, 2-6 kAU: (i) 1.0628 [1.0309, 1.0948]; now 1.0579 [1.0298, 1.0872]; change -0.0049 [-0.0234, +0.0143]
+    Gamma, 6-20 kAU: (i) 0.9995 [0.9569, 1.0397]; now 0.9992 [0.9603, 1.0359]; change -0.0003 [-0.0231, +0.0241]
+    Gamma_bal, 6-20 kAU: (i) 1.0015 [0.9583, 1.0427]; now 1.0036 [0.9644, 1.0409]; change +0.0020 [-0.0211, +0.0264]
+  all pairs: pairs 5932 / 2201 / 1029, of them in (i) 3550 / 1672 / 779
+    level, 0.2-2 kAU: (i) 1.0666 [1.0373, 1.0954]; now 1.1230 [1.0978, 1.1484]; change +0.0564 [+0.0344, +0.0775]
+    level, 2-6 kAU: (i) 1.1873 [1.1339, 1.2429]; now 1.2159 [1.1657, 1.2648]; change +0.0286 [-0.0022, +0.0585]
+    level, 6-20 kAU: (i) 1.0888 [1.0173, 1.1613]; now 1.1260 [1.0579, 1.1948]; change +0.0373 [-0.0032, +0.0805]
+    Gamma, 2-6 kAU: (i) 1.0551 [1.0266, 1.0839]; now 1.0405 [1.0153, 1.0641]; change -0.0145 [-0.0321, +0.0020]
+    Gamma_bal, 2-6 kAU: (i) 1.0575 [1.0289, 1.0864]; now 1.0464 [1.0212, 1.0701]; change -0.0111 [-0.0283, +0.0052]
+    Gamma, 6-20 kAU: (i) 1.0103 [0.9733, 1.0458]; now 1.0014 [0.9679, 1.0328]; change -0.0090 [-0.0302, +0.0136]
+    Gamma_bal, 6-20 kAU: (i) 1.0163 [0.9790, 1.0517]; now 1.0089 [0.9747, 1.0402]; change -0.0074 [-0.0292, +0.0151]
+(ii) with the threshold of the test's sample, 1.071583: 1.1, 0.08 | 1.0, 0.14 | 0.9, 0.06 | 0.8, 0.06
+  class A: pairs 3965 / 1541 / 735, of them in (i) 2569 / 1196 / 583
+    level, 0.2-2 kAU: (i) 1.0473 [1.0122, 1.0795]; now 1.0829 [1.0540, 1.1116]; change +0.0357 [+0.0137, +0.0586]
+    level, 2-6 kAU: (i) 1.1816 [1.1212, 1.2447]; now 1.2292 [1.1699, 1.2925]; change +0.0477 [+0.0066, +0.0922]
+    level, 6-20 kAU: (i) 1.0462 [0.9664, 1.1367]; now 1.0892 [1.0141, 1.1733]; change +0.0430 [+0.0007, +0.0880]
+    Gamma, 2-6 kAU: (i) 1.0622 [1.0299, 1.0951]; now 1.0654 [1.0364, 1.0963]; change +0.0032 [-0.0182, +0.0252]
+    Gamma_bal, 2-6 kAU: (i) 1.0628 [1.0310, 1.0959]; now 1.0681 [1.0388, 1.0986]; change +0.0054 [-0.0159, +0.0273]
+    Gamma, 6-20 kAU: (i) 0.9995 [0.9586, 1.0454]; now 1.0029 [0.9661, 1.0432]; change +0.0034 [-0.0200, +0.0281]
+    Gamma_bal, 6-20 kAU: (i) 1.0015 [0.9604, 1.0475]; now 1.0073 [0.9697, 1.0475]; change +0.0057 [-0.0173, +0.0301]
+  all pairs: pairs 5986 / 2241 / 1051, of them in (i) 3550 / 1672 / 779
+    level, 0.2-2 kAU: (i) 1.0666 [1.0364, 1.0958]; now 1.1236 [1.0981, 1.1495]; change +0.0570 [+0.0354, +0.0799]
+    level, 2-6 kAU: (i) 1.1873 [1.1304, 1.2422]; now 1.2368 [1.1858, 1.2898]; change +0.0495 [+0.0158, +0.0871]
+    level, 6-20 kAU: (i) 1.0888 [1.0216, 1.1661]; now 1.1359 [1.0717, 1.2042]; change +0.0471 [+0.0054, +0.0906]
+    Gamma, 2-6 kAU: (i) 1.0551 [1.0266, 1.0839]; now 1.0492 [1.0243, 1.0734]; change -0.0059 [-0.0246, +0.0135]
+    Gamma_bal, 2-6 kAU: (i) 1.0575 [1.0287, 1.0867]; now 1.0548 [1.0304, 1.0793]; change -0.0027 [-0.0215, +0.0169]
+    Gamma, 6-20 kAU: (i) 1.0103 [0.9756, 1.0488]; now 1.0055 [0.9767, 1.0382]; change -0.0049 [-0.0274, +0.0171]
+    Gamma_bal, 6-20 kAU: (i) 1.0163 [0.9805, 1.0542]; now 1.0126 [0.9827, 1.0456]; change -0.0037 [-0.0267, +0.0178]
+(ii) with companion solutions let in if RUWE' passes: 1.2, 0.06 | 1.0, 0.14 | 0.8, 0.08 | 0.6, 0.08
+  class A: pairs 4098 / 1607 / 769, of them in (i) 2569 / 1196 / 583
+    level, 0.2-2 kAU: (i) 1.0473 [1.0136, 1.0807]; now 1.1109 [1.0812, 1.1390]; change +0.0636 [+0.0384, +0.0880]
+    level, 2-6 kAU: (i) 1.1816 [1.1211, 1.2464]; now 1.2252 [1.1659, 1.2841]; change +0.0437 [+0.0050, +0.0830]
+    level, 6-20 kAU: (i) 1.0462 [0.9648, 1.1315]; now 1.1598 [1.0756, 1.2487]; change +0.1135 [+0.0552, +0.1772]
+    Gamma, 2-6 kAU: (i) 1.0622 [1.0298, 1.0971]; now 1.0502 [1.0209, 1.0794]; change -0.0120 [-0.0342, +0.0088]
+    Gamma_bal, 2-6 kAU: (i) 1.0628 [1.0299, 1.0976]; now 1.0534 [1.0244, 1.0830]; change -0.0094 [-0.0308, +0.0112]
+    Gamma, 6-20 kAU: (i) 0.9995 [0.9567, 1.0427]; now 1.0217 [0.9819, 1.0635]; change +0.0223 [-0.0074, +0.0529]
+    Gamma_bal, 6-20 kAU: (i) 1.0015 [0.9594, 1.0457]; now 1.0264 [0.9870, 1.0695]; change +0.0249 [-0.0049, +0.0549]
+  all pairs: pairs 6224 / 2350 / 1109, of them in (i) 3550 / 1672 / 779
+    level, 0.2-2 kAU: (i) 1.0666 [1.0376, 1.0966]; now 1.1503 [1.1243, 1.1759]; change +0.0837 [+0.0596, +0.1065]
+    level, 2-6 kAU: (i) 1.1873 [1.1349, 1.2440]; now 1.2418 [1.1911, 1.2901]; change +0.0545 [+0.0213, +0.0886]
+    level, 6-20 kAU: (i) 1.0888 [1.0194, 1.1648]; now 1.2042 [1.1363, 1.2787]; change +0.1154 [+0.0639, +0.1732]
+    Gamma, 2-6 kAU: (i) 1.0551 [1.0278, 1.0837]; now 1.0390 [1.0158, 1.0625]; change -0.0160 [-0.0354, +0.0028]
+    Gamma_bal, 2-6 kAU: (i) 1.0575 [1.0296, 1.0869]; now 1.0443 [1.0207, 1.0674]; change -0.0132 [-0.0321, +0.0053]
+    Gamma, 6-20 kAU: (i) 1.0103 [0.9758, 1.0469]; now 1.0232 [0.9916, 1.0572]; change +0.0128 [-0.0131, +0.0399]
+    Gamma_bal, 6-20 kAU: (i) 1.0163 [0.9815, 1.0530]; now 1.0296 [0.9978, 1.0643]; change +0.0134 [-0.0126, +0.0404]
+
+  a reading AGAINST does not clear unseen companions in general; a reading SUPPORTS is not an explanation; the ratio alone does not separate companions from chance; no verdict on a law of gravity is
+        drawn
+finished 2026-12-24T11:30:13Z; elapsed 705 s

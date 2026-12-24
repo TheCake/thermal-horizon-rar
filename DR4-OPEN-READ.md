@@ -4494,3 +4494,91 @@ If the look stops before its record is complete (fixed now): a partial file that
 "THE LOOK [REAL SKY]" is kept under a dated name, the stop is reported, and the look is repeated
 only with the program of the same SHA-256; a partial file without that line holds nothing of the
 sky and may be removed.
+
+## Dated addition, 2026-12-24, 11:35 UTC: outcome of step U (the paper's clean cut weakened)
+
+One look, 2026-12-24 11:18:28 to 11:30:13 UTC, record data/dr4_wx_weak_sky.txt (SHA-256
+d9118ca3852b...), program as committed (SHA-256 c4cc8f7682a7...); the gates were repeated in the
+run before any new number. Descriptive; no test; no probability moves. Terms are those of the
+plan; ranges are 5th to 95th over 2,000 resamples of the weakened set; (c) marks what is computed
+here from printed digits.
+
+1. The reading, class A under (ii): 3,889 / 1,524 / 728 pairs, of them clean 2,569 / 1,196 / 583.
+   dG, the change of the plain Gamma at 2 to 6 kAU: -0.0056 [-0.0247, +0.0132]. Gamma goes from
+     1.0622 to 1.0566 [1.0269, 1.0870].
+   dL, the change of the close level: +0.0324 [+0.0115, +0.0548]. The level goes from 1.0473 to
+     1.0797 [1.0513, 1.1076].
+   Fast pairs: close 12 of 3,889 (1 of 2,569 before); 2 to 6 kAU 19 of 1,524 (10 of 1,196).
+   By the lines of the plan: AGAINST, "the weakened cut does not lower the ratio by what the
+     reading needs", with the added sentence "companions are returned, but they do not lower the
+     ratio".
+   The marker: five or more fast pairs among the close pairs. In the plan's mock draws that came
+     out in 0.90 to 0.91 of the first two cases, in none of the third and fourth, in 0.006 of the
+     fifth.
+   How near the line. The lower end of the range of dG is -0.0247 and the line is -0.025: a
+     margin of 0.0003, which another seed of the resampling could remove (not measured). The word
+     AGAINST rests on that margin. What does not rest on it: zero lies inside the range of dG, and
+     the fall of about 0.04 of the strong form lies outside it.
+
+2. What the returned pairs are, class A under (ii). Their level alone: 1.1426 [1.0883, 1.1988] in
+   the close bin (1,320 pairs), 1.2915 [1.1473, 1.4384] at 2 to 6 kAU (328), 1.2396 [1.0565,
+   1.4451] at 6 to 20 kAU (145). Fast pairs among them: 11 of 1,320, 9 of 328, 3 of 145; above
+   u = 2 and so outside the level: 1, 1, 0. In the central values they are faster than the clean
+   pairs in every bin, and by no smaller a factor at 2 to 6 kAU than in the close bin; only in
+   the close bin is this resolved. The level of the whole set changes by +0.0324 [+0.0115,
+   +0.0548], +0.0238 [-0.0113, +0.0577] and +0.0396 [-0.0015, +0.0829], and no change of the ratio
+   is resolved. The ratio of the returned pairs alone is 1.063 (c), the root of 1.2915 over
+   1.1426; its two levels have ranges of 5 and 11 per cent to either side, so that number
+   separates nothing.
+
+3. Beside, not read. Class A; each set has resamples of its own, and ranges of different sets
+   are not paired with each other. "close" is the level of the close bin.
+                                         pairs              close   Gamma   dG
+     (ii), S_like not by bin             3935 / 1517 / 724  1.0813  1.0552  -0.0069 [-0.0255, +0.0123]
+     (ii), threshold 1.071583            3965 / 1541 / 735  1.0829  1.0656  +0.0034 [-0.0180, +0.0253]
+     (ii), companion solutions let in    4098 / 1607 / 769  1.1110  1.0503  -0.0119 [-0.0340, +0.0089]
+     (iii-a) no RUWE cut, solutions out  4248 / 1623 / 769  1.1767  1.0650  +0.0028 [-0.0242, +0.0303]
+     (iii) no RUWE cut, solutions in     4637 / 1777 / 827  1.2413  1.0643  +0.0021 [-0.0259, +0.0299]
+   Fast close pairs in these sets: 13, 14, 19, 49 and 80. All pairs under (ii): the close level
+   goes from 1.0666 to 1.1189 and Gamma from 1.0551 to 1.0430 [1.0174, 1.0680], a change of
+   -0.0121 [-0.0291, +0.0047]; under (iii) the close level is 1.2990 and Gamma 1.0508, a change of
+   -0.0043 [-0.0282, +0.0202]. Gamma_bal of class A under (ii) goes from 1.0628 to 1.0600 [1.0300,
+   1.0903], a change of -0.0028 [-0.0221, +0.0162]. With the form of the eccentricities refitted
+   to each set the values of dG differ from those above by at most 0.0002; for (ii) the range is
+   then [-0.0250, +0.0132], its lower end on the line. At 6 to 20 kAU, class A under (ii), Gamma
+   goes from 0.9995 to 1.0028, a change of +0.0033 [-0.0187, +0.0264]. One change of a ratio among
+   all those printed has a range that leaves zero out, barely: Gamma_bal at 6 to 20 kAU, all
+   pairs, (iii-a), -0.0262 [-0.0522, -0.0004]; no reading was fixed on it.
+   Put through the same lines (they were fixed for (ii) alone), the threshold variant and (iii-a)
+   would read AGAINST; S_like not by bin, companion solutions let in, (iii), and all pairs under
+   (ii) would read UNDECIDED, their lower ends lying between -0.0255 and -0.0340. On all pairs dG
+   is negative in all six sets, from -0.0043 to -0.0160; the two largest falls are -0.0160
+   [-0.0354, +0.0029] (companion solutions let in) and -0.0145 [-0.0321, +0.0020] (S_like not by
+   bin). There the threshold variant would read AGAINST and the other five UNDECIDED. In no set
+   does the range of dG lie wholly below zero, and in none does it reach -0.04. Gamma stays
+   between 1.050 and 1.066 on class A and between 1.039 and 1.051 on all pairs, and the lower end
+   of its own range is above 1.015 in every set.
+
+4. What it says. The clean cut does take faster pairs out of the paper's list, as unseen
+   companions would make them: with the cut weakened the close level rises, resolved, and the
+   fast close pairs go from 1 to 12. But the close level comes to 1.0797 [1.0513, 1.1076], short
+   of the 1.11 to 1.15 of the strong form and of the 1.143 of the test's clean pairs (common
+   cut): weakened in this way, the cut does not make the paper's close pairs look like the
+   test's. With no RUWE cut at all the close level of class A is 1.18 to 1.24, above both in the
+   central values. In the central values the returned pairs of (ii) stand above the clean ones
+   by the same factor in both bins, 1.091 close and 1.093 at 2 to 6 kAU (c), the second not
+   resolved. No fall of the ratio is found, and one of 0.04 lies outside the range: Gamma at 2
+   to 6 kAU is 1.05 to 1.07 on class A with the clean cut as it is, weakened, or dropped. The
+   thought of the plan, that a clean cut more sensitive in bright, near stars makes the paper's
+   pairs differ from the test's sample at 2 to 6 kAU, is not supported in the form that could be
+   tried.
+
+5. What it does not say. Nothing about the outset cut on sigma_E: the most disturbed pairs have
+   probably left the paper's list there, and this look cannot return them. Nothing on whether the
+   excess is real: the size of dG does not separate "nothing changes" (mean 0.000 in the plan's
+   table), "the excess was chance" (-0.013), "10 per cent faster in both bins" (-0.013) and "the
+   returned pairs are like the test's clean pairs" (-0.021); only the strong form (-0.044) lies
+   outside its range. The look was not blind (the plan names what was public beforehand, and
+   those numbers, of other statistics and cuts, point the same way). The difference between the
+   two samples at 2 to 6 kAU stays unexplained, and chance is not excluded. No letter, no cell,
+   no probability moves.
