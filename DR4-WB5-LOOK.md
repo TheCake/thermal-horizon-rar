@@ -267,3 +267,87 @@ to 0.05 is not known from this run, and no continuation of the lines above is of
 Nothing either about a noise factor below 0.9, another form of the eccentricity law, another model
 of the companions, or a scatter that follows the orbital speed. The fit of the wide pairs (k of
 500) was not recomputed.
+
+## Dated addition, 2026-12-24, 05:29 UTC: shares below 0.10 by continuing the tables; plan
+
+Written before anything of it is computed. Why: the outcome above leaves open the side that matters.
+The angles of the pairs give shares of 0.08, 0.10, 0.02 and 0.00 from the close bin outward, the
+law's own preference runs to the lowest share for which a table exists, and T shrinks toward that
+side. Tables at 0 and 0.05 do not exist; building them takes about eight hours of machine time.
+This addition tries a shorter way first and says how far it can be trusted.
+
+### The method
+
+A model population holds the same simulated orbits at every share w: one fixed draw per orbit
+decides whether it belongs to the part at eccentricity 0.95 to 0.995, and it does when the draw is
+below w. A table is the mean over orbits of each orbit's probability per cell, so its expectation
+is a straight line in w: P(w) = (1 - w) B + w E. Tables at lower shares can therefore be continued
+from the stored ones, cell by cell in probability (not in its logarithm):
+
+- form 1, from the two nearest: P(0.05) = 2 P(0.10) - P(0.15); P(0) = 3 P(0.10) - 2 P(0.15);
+- form 2, from a longer lever: P(0.05) = 1.5 P(0.10) - 0.5 P(0.20); P(0) = 2 P(0.10) - P(0.20).
+
+The continuation is exact in expectation and noisy in fact: the orbits between two shares stand in
+for others, and a cell can come out at or below the smallest value a table can hold. Such cells are
+set to the smallest value that the stored tables hold in the same block of cells (the builder floors
+an empty cell at 1e-5 before it adds the parts for chance alignments), the block is normalised
+again, and the number of such cells that hold pairs of the sky is printed. Read in the builder
+(calcs/stage9i_finealpha.py): the share enters only through the choice between two eccentricities
+per orbit by one fixed draw, and each block is normalised by the number of its draws. The floor is
+the one place where a table is not a straight line in w; the gates below measure what that costs.
+
+### Gates, on stored tables only (mode gates; they return numbers already in the record)
+
+The same forms, moved up so that the target exists:
+
+- g1 (form 1, one step): 2 P(0.15) - P(0.20) against the stored 0.10; 2 P(0.20) - P(0.25) against
+  the stored 0.15.
+- g2 (form 1, two steps): 3 P(0.20) - 2 P(0.25) against the stored 0.10.
+- g3 (form 2, one step): 1.5 P(0.15) - 0.5 P(0.25) against the stored 0.10.
+- g0 (between, no continuation): 0.5 P(0.10) + 0.5 P(0.20) against the stored 0.15.
+
+For each gate and reading: T, S and G from the continued tables minus those from the stored ones
+(the stored values are V1 of the outcome above, which the program must first return to 1e-6).
+The error of a form is the largest absolute difference over the readings and over T, S, G: e1 for
+one step of form 1 (g1, both targets), e2 for two steps (g2), e3 for form 2 (g3). Form 2 at a
+share of 0 has no gate of its own (it would need a table at 0.30); it is given the larger of e2
+and e3. If e1, e2 or e3 exceeds 10 the method is called too coarse for that form: its numbers are
+printed and nothing is read from them. If all forms are too coarse, nothing is read at all and the
+tables have to be built.
+
+### Variants (mode run, once; every one printed in the four readings, both forms)
+
+- L1. One share for all bins: 0.05 and 0.
+- L2. The close bin at 0.10, 0.15 and 0.20 (stored tables) with the three wide bins at 0.05 and at 0.
+- L3. Bin by bin, near what the angles give: 0.10, 0.10, 0, 0; and 0.10, 0.10, 0.05, 0 (close bin
+  outward). Only the two outer bins are continued.
+- L4. The flat average of the evidence over the six shares 0, 0.05, 0.10, 0.15, 0.20, 0.25 (one
+  share for all bins), and which of the six each hypothesis prefers.
+
+All on the shared grid of the outcome above. T, S, G with two nodes, the log evidence of each
+hypothesis and the best nodes are printed as before.
+
+### How it will be read (fixed now)
+
+Thresholds as before: T at most -10, S below 0, G at most -5, in all four readings. With e the
+error of the form in use:
+
+- "beyond the thresholds" if T + e <= -10, S + e < 0 and G + e <= -5 in all four readings;
+- "not beyond the thresholds" if in some reading T - e > -10, or S - e >= 0, or G - e > -5;
+- otherwise "not decided by this method".
+
+A variant is read only if both forms give the same of these three sentences; if they differ, "the
+forms disagree" and nothing is read. For L3, the first of its two sets is the one read. The
+sentences for the whole: if L1 at 0.05 and at 0, L2 and L3 are all "beyond the thresholds": "by
+continuation of the tables the three numbers stay beyond their thresholds down to a share of 0".
+If any is "not beyond": "by continuation of the tables the outcome of the rule depends on the share
+below 0.10", with the variants. Otherwise: "not decided; the tables have to be built".
+
+### What it is and is not
+
+A description of data already read, after T is known: no letter, no cell, 32 and 8 unchanged, the
+record of WB5 stands. No simulated sky: no rate of wrong outcomes. A continued table is not a built
+one: whatever this gives, tables at 0 and 0.05 remain the proper check, and a sentence read here is
+to be quoted with the word "continuation". The program (calcs/dr4_ws_low.py, new; it imports the
+frozen programs and calcs/dr4_ws_sens.py as libraries) is committed with the output of its gates
+before its run; the run is made once and refuses if its record data/dr4_ws_low.txt exists.
