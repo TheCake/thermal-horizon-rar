@@ -1,0 +1,12 @@
+Small identity builds before the build of the tables at a share of 0.10 (calcs/dr4_ws_build.py smoke)
+program SHA-256 9f883b2ab94b034d05662fdb131ae3611afb060ae90d00066834dbcf926493f0; started 2026-12-24T10:29:28Z; pass line: largest |difference| <= 1e-06, fixed
+(a) share 0.10, H0 67.4, population 31: noise [0.9, 16.5] x factor [0.5, 1.4] x width [0.0, 0.2] = 8 cells; stored table wb1q674w10rnp31
+(a) built in 6.73 min (0.841 min per cell, start-up included); card memory 3493 MiB before, peak 4637 MiB, difference 1144 MiB; peak working set 3.66 GiB, peak private 5.14 GiB; array pool on the card 0.05 GiB
+(a) largest |difference| in log probability against wb1q674w10rnp31: 0.000e+00 over 4423680 finite entries; NaN alike True; other stored arrays that differ: none -> PASS
+(a) the comparison can fail: against wb1q674w20rnp31 the largest |difference| is 3.443e+00 -> PASS
+(b) share 0.20, H0 73.0, population 202: noise [23.1, 32.3] x factor [2.0, 4.0] x width [0.3] = 4 cells; stored table wb4q730w20rnp202
+(b) built in 5.57 min (1.392 min per cell, start-up included); card memory 3236 MiB before, peak 3740 MiB, difference 504 MiB; peak working set 3.66 GiB, peak private 5.13 GiB; array pool on the card 0.05 GiB
+(b) largest |difference| in log probability against wb4q730w20rnp202: 0.000e+00 over 2211840 finite entries; NaN alike True; other stored arrays that differ: none -> PASS
+(b) the comparison can fail: against wb4q674w20rnp202 the largest |difference| is 2.680e+00 -> PASS
+ended 2026-12-24T10:41:47Z
+RESULT: PASS
