@@ -351,3 +351,23 @@ one: whatever this gives, tables at 0 and 0.05 remain the proper check, and a se
 to be quoted with the word "continuation". The program (calcs/dr4_ws_low.py, new; it imports the
 frozen programs and calcs/dr4_ws_sens.py as libraries) is committed with the output of its gates
 before its run; the run is made once and refuses if its record data/dr4_ws_low.txt exists.
+
+## Dated addition, 2026-12-24, 05:42 UTC: one sentence of the plan above corrected, before the run
+
+Found while the program was written, before any variant was computed. The plan says of the table
+builder that "each block is normalised by the number of its draws" and that "the floor is the one
+place where a table is not a straight line in w". The first is not exact and the second is wrong.
+The builder drops the draws beyond the catalogue's ceiling on the relative velocity and divides
+each block by the number of draws KEPT (calcs/stage9i_finealpha.py, the lines that form `keep` and
+the histogram that follows). That number changes with the share, because the two kinds of orbit
+pass the ceiling at different rates. A stored table is therefore the ratio of two straight lines
+in w, not a straight line, and a continuation carries a second source of error beside the floor
+and the noise of the orbits that stand in.
+
+What follows for this look. Nothing in the method, the gates, the variants or the readings is
+changed. The gates continue stored tables by the same steps and compare with stored tables, so
+their errors e1, e2 and e3 contain this effect as it is between the shares 0.10 and 0.25. They do
+not measure it at 0.05 or 0 separately; the ratio of two straight lines is smooth, so no jump is
+expected there, but that is an argument and not a measurement. The sentences of the plan stay as
+fixed, each to be quoted with the word "continuation", and tables built at 0 and 0.05 remain the
+proper check.
