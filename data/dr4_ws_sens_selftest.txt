@@ -1,0 +1,35 @@
+SELF-TEST of the second look at the statistic of WB5: the three checks of the plan; no variant is computed
+plan: DR4-WB5-LOOK.md, dated addition of 2026-12-24; a description of data already read: no letter, no cell
+no simulated sky is drawn, so no variant has a rate of wrong outcomes; "thresholds met" describes three numbers and is not the outcome of a test
+started 2026-12-24 05:15:56 UTC
+program calcs/dr4_ws_sens.py SHA-256 39d0f45b943453dfe03fee1ef274f190a3a12b6becf53cbe3404af918a972f49
+program calcs/dr4_wb5_read.py SHA-256 7fe67eb8db1afae1c8bc201186c25f33b17f1ad368b210a76a4c475c0ebdc183
+program calcs/dr4_wb5_free.py SHA-256 4b0d8a983c018b4dc5f51ec652dc9fdf657af3acb29514ead3202eb9b0e59df7
+program calcs/dr4_wb4_decide.py SHA-256 dc75475a1958e5b7f51d1927625d40f6e7c56c2f68e5a232be1c42c7b6201be4
+program calcs/dr4_wb1_power_full.py SHA-256 cb75d41efcdc0f1e9d5bdf34091ebe20502bfd5c2986c2dbafa9ba46aff92f21
+data data/dr4_wb5_data_all.npz SHA-256 bd78756011c111bdf387808c81f77175492b6c44cf07d64d1a56529169635a8a
+CHECK 1: the read's tables (wb4q), full grid, against data/dr4_wb5_read.txt to the four printed decimals
+  H0 674 A->B: T -81.0950 S -79.8910 G -80.3047; record T -81.0950 S -79.8910 G -80.3047: equal
+  H0 674 B->A: T -85.5616 S -85.4398 G -86.6205; record T -85.5616 S -85.4398 G -86.6205: equal
+  H0 730 A->B: T -91.9379 S -90.9601 G -90.6277; record T -91.9379 S -90.9601 G -90.6277: equal
+  H0 730 B->A: T -100.3940 S -100.5623 G -101.5983; record T -100.3940 S -100.5623 G -101.5983: equal
+CHECK 1: PASS
+CHECK 2: the read's tables cut to the shared grid against the first test's tables (wb1q) at 0.20 cut to the same
+  H0 674 A->B: |difference| of T 0.00e+00, S 0.00e+00, G 0.00e+00
+  H0 674 B->A: |difference| of T 0.00e+00, S 0.00e+00, G 0.00e+00
+  H0 730 A->B: |difference| of T 0.00e+00, S 0.00e+00, G 0.00e+00
+  H0 730 B->A: |difference| of T 0.00e+00, S 0.00e+00, G 0.00e+00
+CHECK 2: PASS (largest difference 0.00e+00, line 1e-06)
+CHECK 3: the freed noise factor against a brute-force sum on small synthetic tables
+  14 nodes, offsets -13 to 13: loop +1.133453556, t_free +1.133453556, own sums +1.133453556; two tables joined: loop -2.682152417, own -2.682152417; largest difference 0.00e+00
+  12 nodes, offsets -11 to 11: loop +2.157121835, t_free +2.157121835, own sums +2.157121835; two tables joined: loop -0.222634933, own -0.222634933; largest difference 5.68e-14
+CHECK 3: PASS (largest difference 5.68e-14, line 1e-09)
+COST OF THE SHORTER GRID, not a variant: the read's tables at 0.20 on the shared grid minus the full grid
+  H0 674 A->B: T -81.0950 (+0.0000); S -79.8999 (-0.0089); G -80.3654 (-0.0607)
+  H0 674 B->A: T -85.5616 (+0.0000); S -85.4325 (+0.0073); G -86.6206 (-0.0001)
+  H0 730 A->B: T -91.9379 (-0.0000); S -90.9202 (+0.0399); G -90.6884 (-0.0607)
+  H0 730 B->A: T -100.3940 (+0.0000); S -100.5252 (+0.0370); G -101.5985 (-0.0001)
+own sums against the frozen evidences and evidences_free on the same arrays: 36 comparisons, largest difference 0.00e+00 (the program stops above 1e-06)
+tables loaded: 24 (48 files); tags (six populations each): wb1q674w20rn, wb1q730w20rn, wb4q674w20rn, wb4q730w20rn
+elapsed 130 s; peak memory 11.3 GB; finished 2026-12-24 05:18:05 UTC
+RESULT: PASS
