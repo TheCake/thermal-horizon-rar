@@ -1,0 +1,52 @@
+Tables at a share of 0.10 against the stored tables wb1q at the same share, on the 192 shared cells (calcs/dr4_ws_build.py check)
+program SHA-256 9f883b2ab94b034d05662fdb131ae3611afb060ae90d00066834dbcf926493f0; started 2026-12-24T18:14:14Z; pass line: largest |difference| <= 1e-06, fixed
+ws4q674w10rnp31: largest |difference| 0.000e+00 over 106168320 finite entries; NaN alike True; other stored arrays that differ: none; full grid True; largest |sum of probabilities - 1| 5.6e-16, bins without a value 0 -> PASS
+  stage9i_tables_t3ws4q674w10rnp31_31_BE.npz 9513408 bytes SHA-256 a138cac7d938a40aa0755fc324072a4bb3f374ea00dc86188530f2282b2c6803
+  stage9i_lpp_t3ws4q674w10rnp31_31_BE.npy 2601123968 bytes SHA-256 499c47456bedb0cd2cceb4fd9df394ce6b6fd487af71c7fe5d15cfdad94e13be
+  stage9i_finealpha_t3ws4q674w10rnp31.txt 3311 bytes SHA-256 1d458ad1121e667f9a0b1d31d01890bc1897a56a7ff400fe95f86d1045a89287
+ws4q674w10rnp101: largest |difference| 0.000e+00 over 106168320 finite entries; NaN alike True; other stored arrays that differ: none; full grid True; largest |sum of probabilities - 1| 5.6e-16, bins without a value 0 -> PASS
+  stage9i_tables_t3ws4q674w10rnp101_101_BE.npz 9513408 bytes SHA-256 e062fd3c63398e620bfcc1a3bac0438f258a2780d071f7dbc958a7c572acee3c
+  stage9i_lpp_t3ws4q674w10rnp101_101_BE.npy 2601123968 bytes SHA-256 8848dee91949aacbb9f830c9c80f5235091c470165fc83c4c91499edcbce09ca
+  stage9i_finealpha_t3ws4q674w10rnp101.txt 3320 bytes SHA-256 b006c5420bfe692e54256f54ab64cd82717228f56936bd2dbd4bae86b8e0df42
+ws4q674w10rnp202: largest |difference| 0.000e+00 over 106168320 finite entries; NaN alike True; other stored arrays that differ: none; full grid True; largest |sum of probabilities - 1| 4.4e-16, bins without a value 0 -> PASS
+  stage9i_tables_t3ws4q674w10rnp202_202_BE.npz 9513408 bytes SHA-256 c47e60f37af98e00a149fde0be20b45837d44c142b081ee37f396d59ddf8aa43
+  stage9i_lpp_t3ws4q674w10rnp202_202_BE.npy 2601123968 bytes SHA-256 747a090fa1ab4efec64a131adb53894f50e7f0229ea5cb6d19f666ae7493810a
+  stage9i_finealpha_t3ws4q674w10rnp202.txt 3331 bytes SHA-256 da056903bf7e38f541c27e907d712ceca063348f1809205bd101647f07f3e3b9
+ws4q674w10rnp303: largest |difference| 0.000e+00 over 106168320 finite entries; NaN alike True; other stored arrays that differ: none; full grid True; largest |sum of probabilities - 1| 4.4e-16, bins without a value 0 -> PASS
+  stage9i_tables_t3ws4q674w10rnp303_303_BE.npz 9513408 bytes SHA-256 452c8fe6d6e8461b5ca653af765643d7c8b81b6d74633baf279b65e8fbf3f57b
+  stage9i_lpp_t3ws4q674w10rnp303_303_BE.npy 2601123968 bytes SHA-256 a68c8e04d6f71dea03ef1c7221ce8a04dc3deb6cb87129a131cc27912143cbfb
+  stage9i_finealpha_t3ws4q674w10rnp303.txt 3328 bytes SHA-256 77971fa963ba78b33007efc4d08527cad96d78a33acde29f22e3e8f7db51fbf1
+ws4q674w10rnp404: largest |difference| 0.000e+00 over 106168320 finite entries; NaN alike True; other stored arrays that differ: none; full grid True; largest |sum of probabilities - 1| 5.6e-16, bins without a value 0 -> PASS
+  stage9i_tables_t3ws4q674w10rnp404_404_BE.npz 9513408 bytes SHA-256 e707948de9752805972f89f753c39230ff679f0dd7f3b16d1b97ab4380df571f
+  stage9i_lpp_t3ws4q674w10rnp404_404_BE.npy 2601123968 bytes SHA-256 de9eab4e4ae067bacd1fe085856e47bae642aeb9418bf579db904c95652f5111
+  stage9i_finealpha_t3ws4q674w10rnp404.txt 3329 bytes SHA-256 18528c2f9a2ca829b451cb62cbc702140bf02250ec808487921606cbd7218c06
+ws4q674w10rnp505: largest |difference| 0.000e+00 over 106168320 finite entries; NaN alike True; other stored arrays that differ: none; full grid True; largest |sum of probabilities - 1| 6.7e-16, bins without a value 0 -> PASS
+  stage9i_tables_t3ws4q674w10rnp505_505_BE.npz 9513408 bytes SHA-256 a000ed761f428811aacc527f5a1fd63e3f129c843fabd9f3099aa5385f4092b9
+  stage9i_lpp_t3ws4q674w10rnp505_505_BE.npy 2601123968 bytes SHA-256 c5151de76e18681f6a7ab9a64dd4661f847238a2aec4726ed205f2446d6cae0f
+  stage9i_finealpha_t3ws4q674w10rnp505.txt 3328 bytes SHA-256 7383e4caf4bbb7d157c0de3f9dcce0e8a1689f95b15972f111c381c91e21c718
+ws4q730w10rnp31: largest |difference| 0.000e+00 over 106168320 finite entries; NaN alike True; other stored arrays that differ: none; full grid True; largest |sum of probabilities - 1| 5.6e-16, bins without a value 0 -> PASS
+  stage9i_tables_t3ws4q730w10rnp31_31_BE.npz 9513408 bytes SHA-256 8b28749d9dc48b6e7f4364d7f94710f1072c611b1f6f96d014ab06b862397717
+  stage9i_lpp_t3ws4q730w10rnp31_31_BE.npy 2601123968 bytes SHA-256 a2164f35c2ee72f9154fe4d765a6a9157ac53e1708c9c1b4bc089be030d61297
+  stage9i_finealpha_t3ws4q730w10rnp31.txt 3318 bytes SHA-256 8801712c6d049ec210982c72590df762a55c611fe3f2709928df29c8c79fccd3
+ws4q730w10rnp101: largest |difference| 0.000e+00 over 106168320 finite entries; NaN alike True; other stored arrays that differ: none; full grid True; largest |sum of probabilities - 1| 5.6e-16, bins without a value 0 -> PASS
+  stage9i_tables_t3ws4q730w10rnp101_101_BE.npz 9513408 bytes SHA-256 74a64016aed056303f15b4b41b9c126e0389009f3e9165c3f3d09f2fc6267ec0
+  stage9i_lpp_t3ws4q730w10rnp101_101_BE.npy 2601123968 bytes SHA-256 7315e92ff61701947b432c709d140f16ead1f83d685254e5fc5e90961bc5fd95
+  stage9i_finealpha_t3ws4q730w10rnp101.txt 3328 bytes SHA-256 48b373d4a10bde166badcaad46e805b7941886709425f063a7bbe7884226d7a0
+ws4q730w10rnp202: largest |difference| 0.000e+00 over 106168320 finite entries; NaN alike True; other stored arrays that differ: none; full grid True; largest |sum of probabilities - 1| 4.4e-16, bins without a value 0 -> PASS
+  stage9i_tables_t3ws4q730w10rnp202_202_BE.npz 9513408 bytes SHA-256 3341481fc4fe8c3b3ebb186e5f9dd1db3fbc6915e589de58bb723b513c3b8745
+  stage9i_lpp_t3ws4q730w10rnp202_202_BE.npy 2601123968 bytes SHA-256 4166544e77a1dbad243df758447b8fe236ebaf2b9f7d5951d12db275bf1da31f
+  stage9i_finealpha_t3ws4q730w10rnp202.txt 3331 bytes SHA-256 46cad3b0539a57cd2e673fbbea3b6e7573bd2dbb5f518f77509031b591cde7fc
+ws4q730w10rnp303: largest |difference| 0.000e+00 over 106168320 finite entries; NaN alike True; other stored arrays that differ: none; full grid True; largest |sum of probabilities - 1| 5.6e-16, bins without a value 0 -> PASS
+  stage9i_tables_t3ws4q730w10rnp303_303_BE.npz 9513408 bytes SHA-256 4a09048e77d4477cca50a3e44925872b889c096ef4c986a9adc47345b48cbb67
+  stage9i_lpp_t3ws4q730w10rnp303_303_BE.npy 2601123968 bytes SHA-256 75dbf21dea22ef3179676d5560ad1a939a45e5d94316304374c3a2da00df9351
+  stage9i_finealpha_t3ws4q730w10rnp303.txt 3331 bytes SHA-256 0e4c21c1f025fd7bfa5355eb729aa261f48cea0984403728b923abbd91feadf9
+ws4q730w10rnp404: largest |difference| 0.000e+00 over 106168320 finite entries; NaN alike True; other stored arrays that differ: none; full grid True; largest |sum of probabilities - 1| 5.6e-16, bins without a value 0 -> PASS
+  stage9i_tables_t3ws4q730w10rnp404_404_BE.npz 9513408 bytes SHA-256 cabab7de8272156710849ad66e0955d4048c433bc8a93c0132251dfb98cb379b
+  stage9i_lpp_t3ws4q730w10rnp404_404_BE.npy 2601123968 bytes SHA-256 004e99acf87446fcb98963435904bbff25ecb66f1cd6d046f1fe3e964acb1e8f
+  stage9i_finealpha_t3ws4q730w10rnp404.txt 3328 bytes SHA-256 76995d5381a1bd0ab44ec2ef2034002b266ec675ed92ca8021bda9aec650767c
+ws4q730w10rnp505: largest |difference| 0.000e+00 over 106168320 finite entries; NaN alike True; other stored arrays that differ: none; full grid True; largest |sum of probabilities - 1| 6.7e-16, bins without a value 0 -> PASS
+  stage9i_tables_t3ws4q730w10rnp505_505_BE.npz 9513408 bytes SHA-256 935bd268a98b94e83f941a79d49abf8ff88cf74d519a4ed5f7b0650cc637cb46
+  stage9i_lpp_t3ws4q730w10rnp505_505_BE.npy 2601123968 bytes SHA-256 febe04f73f4c6eea4c821da5ce9ab3c7bbbc5366d3aa034cdc5b39039ef995aa
+  stage9i_finealpha_t3ws4q730w10rnp505.txt 3328 bytes SHA-256 4810d364e5670f03c3d5c798389b46d50d1dea1ebd183e19bf33a7831a396c54
+ended 2026-12-24T18:15:26Z
+RESULT: PASS
