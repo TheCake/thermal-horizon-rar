@@ -465,3 +465,87 @@ what was computed. They are to be quoted with this limit: at shares other than 0
 the grid available at those shares, whose upper end the law's best companion motion factor
 reaches. Tables built at lower shares should carry the longer grid of the read. The record of WB5,
 its letter and its cell are unchanged.
+
+## Dated addition, 2026-12-24, 10:43 UTC: tables built at a share of 0.10 on the read's grid; plan
+
+Written before any of the twelve tables is built and before anything of the statistic is computed
+on them. Made beforehand, from 10:29 to 10:41 UTC: the small identity builds of gate b1 below (a
+few cells of model tables compared with stored tables; nothing of the sky's statistic), record
+data/dr4_ws_build_smoke.txt. Why this look: the addition of 06:07 UTC reported a grid
+end. At shares of 0.15 and below the tables exist only on a shorter grid, whose companion motion
+factor ends at 1.4, and the law's best factor sits on that end (at 0.10 in three of the four
+readings). The law's evidence may be understated there and T may lie nearer zero than printed. The
+share 0.10 is where the size of T is smallest among the shares with stored tables (-34.3, -44.5,
+-48.1, -53.9). One share is built, on the grid of the registered read, and the statistic is
+computed on it once. The other shares are not built: about ten hours of machine time each.
+
+### What is built
+
+Twelve model tables (populations 31, 101, 202, 303, 404, 505; H0 67.4 and 73.0) at a share of 0.10
+on the grid of the registered read: 14 noise nodes from 0.9 to 32.3, companion motion factors 0.5,
+0.7, 1.0, 1.4, 2.0, 2.8, 4.0, widths 0, 0.045, 0.1, 0.2, 0.3, 0.45 (588 cells a table), in one
+pass. A new wrapper (calcs/dr4_ws_build.py) takes the source of the generic builder as the frozen
+program of the first build makes it for the stored tables at a share of 0.10 on the shorter grid,
+replaces only the lists of companion factors and widths and lengthens the list of noise factors
+to 14 (the method of calcs/dr4_wb4_tables.py), and sets the same environment, variable by
+variable, as the one logged for the stored table; the share enters in one place
+(T3_ETAWR=1.05,0.10). It changes no existing file and writes outside the repository. About ten
+hours of GPU machine time, six tables side by side, and 31 GB; the tables are too large for the
+repository and are identified by their SHA-256 in the record of the check.
+
+### Gates (pass lines fixed now; a failed gate is reported as failed and nothing is read)
+
+- b1, before the build: the wrapper's path, run on a few cells at a share of 0.10 inside the
+  shorter grid, returns the stored table at those cells; run at 0.20 on a few cells outside the
+  shorter grid, it returns the stored table of the read. Largest difference in log probability at
+  most 1e-6. Already made, with that line fixed in the program: PASS, difference 0 on 8 cells
+  (share 0.10, H0 67.4, population 31) and on 4 cells (share 0.20, H0 73.0, population 202).
+- b2, after the build: on the 192 cells that the new tables share with the stored tables at 0.10
+  (the 12 noise nodes from 0.9 to 16.5, factors 0.5 to 1.4, widths 0 to 0.2), each of the twelve
+  new tables equals the stored one, at most 1e-6 in log probability.
+- g1: the program of the look, on the stored tables of the read, returns the registered T, S and G
+  to the four printed decimals.
+- g2: on the new tables cut to the shared grid of the outcome of 05:26 UTC, it returns the values
+  of that outcome at a share of 0.10, to 1e-6 against values recomputed by that program's path.
+
+### Variants (mode run, once; each in the four readings)
+
+- F1. A share of 0.10 in all bins, on the full grid. This is the one that is read.
+- F2. The close bin at 0.20 (the stored tables of the read) with the three wide bins at 0.10; and
+  the reverse, the close bin at 0.10 with the wide bins at 0.20. Full grid.
+- F3. The flat average of the evidence over the shares 0.10 and 0.20, one share for all bins, and
+  over the four combinations of F1, F2 and the registered setting. Full grid.
+- F4. For F1, G with the noise of the wide pairs entirely free of the close pairs' noise.
+
+Printed for each: T, S, G (two nodes), the log evidence of each hypothesis, the best node of each
+hypothesis on every axis by value, with a mark where it sits on an end of its grid. For F1 and F2
+also d, the value of T on the full grid minus the value on the shorter grid from the outcome of
+05:26 UTC (for F1: -34.3, -44.5, -48.1, -53.9).
+
+### How it will be read (fixed now)
+
+Thresholds as before: T at most -10, S below 0, G at most -5, in all four readings.
+
+- F1 beyond the thresholds in all four readings: "with tables built on the grid of the read, the
+  three numbers of the rule stay beyond their thresholds at a share of 0.10". Otherwise: "with
+  tables built on the grid of the read, the three numbers of the rule do not all stay beyond their
+  thresholds at a share of 0.10", with the readings and values.
+- The grid end. If d of F1 is at most 5 in size in all four readings: "the end of the shorter grid
+  at 1.4 is not what carried the numbers at this share". Otherwise: "the end of the shorter grid
+  moved T by up to [the largest size of d] at this share", with the sign in each reading (toward
+  zero or away from it).
+- If a best node of either hypothesis still sits on an end of the full grid, the axis and the value
+  are stated beside the sentences.
+- F2, F3 and F4 are printed beside F1 and compared with the same thresholds; no further sentence
+  is fixed for them.
+
+### What it is and is not
+
+A description of data already read, after T is known: no letter, no cell, 32 and 8 unchanged, the
+record of WB5 stands. No simulated sky is drawn, so no variant has a rate of wrong outcomes. One
+share only: it measures what the grid end cost at 0.10 and says nothing measured about 0.15, where
+the law's factor sat on the same end in two of four readings, nor about the shares 0 and 0.05,
+which remain continuations of tables and not built ones. The build starts after this addition is
+public. The program of the look (calcs/dr4_ws_full.py, new; it imports the frozen programs and
+calcs/dr4_ws_sens.py as libraries and changes none of them) is committed with the output of its
+gates before its run, and its run refuses if its record exists.
