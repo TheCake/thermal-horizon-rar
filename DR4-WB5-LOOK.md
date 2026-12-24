@@ -188,3 +188,82 @@ share and about two hours for a longer noise grid).
 
 The program is committed with its hash and the output of its checks before its run. It is run once
 (the run refuses if its record exists). Record: data/dr4_ws_sens.txt.
+
+## Dated addition, 2026-12-24, 05:26 UTC: outcome of the second look (the statistic under other settings)
+
+One run, 2026-12-24 05:19 to 05:23 UTC, record data/dr4_ws_sens.txt (SHA-256 4dcc489bcced...), program
+calcs/dr4_ws_sens.py as committed before the run (SHA-256 39d0f45b9434...; its checks in
+data/dr4_ws_sens_selftest.txt). The three checks pass in the run as well. A description of data
+already read, made after T was known: no letter, no cell, 32 and 8 unchanged; the record of WB5
+stands. No simulated sky was drawn, so no number below has a rate of wrong outcomes.
+
+Order of the four readings throughout: H0 67.4 A->B, B->A; H0 73.0 A->B, B->A. Negative favours
+Newton. The registered values: T -81.1, -85.6, -91.9, -100.4.
+
+Before the variants. Check 1: T, S and G of the record are returned to the four printed decimals.
+Check 2: the read's tables cut to the shared grid equal the first test's tables at 0.20 (difference
+0); at H0 67.4 this holds by construction, the read's shared nodes having been copied from those
+tables, at H0 73.0 the two sets were built apart. Check 3: the freed noise factor equals a
+brute-force sum to 6e-14. The shorter grid costs nothing in T (0.0000) and at most 0.04 in S and
+0.06 in G. The 96 table files of the first two tests have the hashes recorded when they were built.
+The values of the companion motion factor and of the second width on those tables are not stored
+in them: they are taken from the builders' text, and check 2 confirms them on the shared nodes only.
+
+1. The share of orbits at eccentricity 0.95 to 0.995, one value for all bins (V1). T:
+     share 0.10    -34.3   -44.5   -48.1   -53.9
+     share 0.15    -53.6   -67.2   -66.6   -75.6
+     share 0.20    -81.1   -85.6   -91.9  -100.4
+     share 0.25   -108.0  -112.9  -120.3  -127.3
+   S and G lie within 2.7 of T in every line. Each step of 0.05 in the share moves T by 18 to 28.
+   At 0.10 the size of T is 0.42, 0.52, 0.52 and 0.54 of the registered size.
+2. One share for the close bin and another for the wide bins (V2, sixteen combinations). T is of
+   the smallest size where both are 0.10 (the line above) and of the largest where both are 0.25.
+   Both shares matter, that of the wide bins more: with the close bin at 0.20 and the wide bins at
+   0.10, T is -54.1, -63.0, -65.2, -70.9; with the close bin at 0.10 and the wide bins at 0.20 it
+   is -65.1, -75.1, -76.1, -88.5. S is at most -35.6 and G at most -34.4 in every combination.
+3. The flat average of the evidence over the shares (V3): over the four of V1, T is -53.6, -67.2,
+   -66.6, -75.6 (the term at 0.15 carries the average under both hypotheses); over the sixteen of
+   V2, -51.1, -67.9, -64.9, -77.7.
+4. Which share the pairs prefer among these (no measurement of the share). With one share for all
+   bins both hypotheses prefer 0.15: under Newton 0.20 lies 10.3 to 10.7 lower, 0.10 lower by 49.9 to
+   54.8 and 0.25 by 76.3 to 80.5; under the law 0.10 lies 30.6 to 33.1 lower, 0.20 lower by 29.1 to
+   37.7 and 0.25 by 126 to 132. With two shares Newton prefers 0.20 for the close bin and 0.15 for
+   the wide bins; the law prefers 0.15 and 0.10, and 0.10 is the lowest share for which a table
+   exists. The test held 0.20 in every bin.
+5. The noise of the wide pairs freer than in G (V4), at 0.20 on the read's tables. G with two nodes
+   (registered): -80.3, -86.6, -90.6, -101.6; up to three nodes -80.0, -85.6, -90.2, -100.8; up to
+   five -77.2, -85.3, -90.1, -99.4; with the noise factors of close and wide pairs independent
+   -74.3, -83.8, -89.3, -98.3. Independent, at the other shares on the shared grid: 0.10 -33.1,
+   -45.3, -47.3, -54.8; 0.15 -52.7, -66.5, -66.0, -75.2; 0.25 -97.1, -103.0, -108.9, -115.3.
+   Against G with two nodes on the same tables that is a move toward zero of 1.3 to 6.0 at 0.20,
+   of at most 1.4 at 0.10 and 0.15, and of 10.0 to 11.7 at 0.25.
+6. The companion motion factor down to 0.25 (V5). T changes by at most 0.9 against V1 at any share
+   (0.10: -35.1, -44.5, -49.0, -53.9; the other three shares unchanged to the printed decimal).
+   Newton's best factor stays at 0.5 at the shares 0.15, 0.20 and 0.25 in all four readings, now
+   inside the grid; at 0.10 it is 0.35 in two readings and 0.5 in two.
+7. The floor of the noise grid, a proxy only (V6). Without the node 0.9: -81.6, -85.6, -92.0, -101.4.
+   Without 0.9 and 1.2: -81.2, -88.7, -91.8, -102.5. T does not move toward zero.
+
+The readings, by the wording fixed in the plan:
+
+- Share: "within the shares 0.10 to 0.25, alike or different for close and wide pairs, the three
+  numbers of the rule stay beyond their thresholds". Smallest and largest T of each reading: -108.0
+  and -34.3; -112.9 and -44.5; -120.3 and -48.1; -127.3 and -53.9. In the first reading the smallest
+  size is less than half of the registered one (0.423), so the sentence is added: "the margin
+  depends strongly on the share".
+- Noise: "tying the noise factor of the wide pairs to that of the close pairs is not what carries
+  the numbers" (G with all nodes at most -5 in all four readings, at 0.20 and at each other share).
+- Companion motion factor: "the end of the grid at 0.5 is not what carries the numbers"; Newton's
+  best node is inside the longer grid except as said in item 6.
+- V6 as numbers only: the law's evidence does not lean on the two lowest noise nodes. Nothing is
+  concluded about nodes below 0.9.
+
+What this does not say, as the plan set out. Nothing about a share below 0.10. That is where it
+matters: the angles of the pairs give 0.08, 0.10, 0.02 and 0.00 from the close bin outward
+(DR4-OPEN-READ.md, twenty-fourth addition), the law's own preference above runs to the lowest wide
+share available, and T shrinks toward that side by 18 to 23 per step of 0.05 between 0.15 and 0.10
+(c, from the printed digits). Whether the three numbers stay beyond their thresholds at shares of 0
+to 0.05 is not known from this run, and no continuation of the lines above is offered as a result.
+Nothing either about a noise factor below 0.9, another form of the eccentricity law, another model
+of the companions, or a scatter that follows the orbital speed. The fit of the wide pairs (k of
+500) was not recomputed.
