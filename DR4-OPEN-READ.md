@@ -4324,3 +4324,135 @@ unless said; (c) marks what is computed here from printed digits. Close is 0.2 t
    separated.
    Chance in one sample is not excluded. 20 to 50 kAU is not read. No cause is concluded, and no
    verdict on a law of gravity is drawn.
+
+## Dated addition, 2026-12-24, 10:54 UTC: step U, the clean cut of the paper's pairs weakened; plan
+
+Written and published before the look it describes. Descriptive; no archive query; no test; no
+probability moves. Pairs, samples, bins, the reference, the level, the classes and the balance
+are those of steps W and C. Class A has both stars on the ridge; close is 0.2 to 2 kAU; fast
+pairs have u in (1.414, 2]; Gamma is the root of the level at 2 to 6 kAU over the level of the
+close bin (in speed), Gamma_bal its balanced form of step W. Ranges are 5th to 95th.
+
+Why. Steps W and C left the difference between the two samples unexplained. On class A the
+paper's clean pairs stand at 2 to 6 kAU above their close pairs (Gamma 1.0622 plain, 1.0628
+balanced) and the test's sample does not; the paper's close pairs are the quieter (level 1.0473
+with 1 fast pair of 2,569, against 1.1434 with 19 of 3,820 for the test's sample under the
+common cut of step C). One reading has not been tried.
+An unseen third star is found more easily in a bright, near star, so one clean cut removes more
+of them from the paper's pairs than from the test's sample. With the catalogue's cut on relative
+motion and the limit of stability of inner orbits, that could leave the paper's close pairs
+quiet and its pairs at 2 to 6 kAU open to moved stars. If so, the paper's pairs under a clean cut
+weakened to the sensitivity that the test's sample has should look like the test's sample. The
+strong form of that reading, written down before the look: the close level rises to about 1.11
+to 1.15, the fast close pairs several times over, and Gamma falls to about 1.00 to 1.02, a
+change of about -0.04.
+
+What is known beforehand: the look is not blind. (1) D4 of this record: the median number at 2
+to 6 kAU is 1.061 for the clean sample, 1.062 for quartiles 1 to 3 and 1.069 [1.039, 1.096] for
+all 14,070 pairs; no fall. (2) data/dr4_t3_clean.txt, table B: the 4,019 pairs removed by "RUWE
+below 1.2" have medians 1.114, 1.166 and 1.092 times those of the kept pairs at 0.2 to 2, 2 to
+6 and 6 to 30 kAU, so the disturbed pairs are faster in both ranges and more so at 2 to 6 kAU.
+(3) No cleanliness cut lowered the wide-over-close ratio of these pairs (same file). These are
+other statistics and other cuts than the one below; they make the strong form unlikely
+beforehand. (4) The premise is half right: beyond 4 arcsec the share of pairs whose larger RUWE
+exceeds 1.4 is 0.221 in the test's close bin against 0.113 in the paper's, and 0.161 against
+0.085 at 2 to 6 kAU (counted for this plan; the program prints the counts again). The paper's
+outset cut on sigma_E has probably sent its most disturbed pairs to the other list (step C),
+and no weakening of a RUWE cut returns those.
+
+### The cut
+
+The clean cut of both samples (calcs/dr4_wx_read.py, main_mask): the larger DR4 RUWE of the two
+stars at or below the median of the sample (1.053954 for the paper's pairs), no companion
+solution adopted by DR4, separation above 4 arcsec. For the same companion the wobble on the sky
+goes with the parallax and is measured against the star's astrometric error, so RUWE^2 - 1 goes
+with the square of S, parallax over error. Per star of the paper's pairs, from catalogue columns:
+
+    sigma_B(G) = running median of root((pmra_error^2 + pmdec_error^2)/2), DR4, over the stars of
+                 both lists (the star's own error is not used: the excess sought inflates it)
+    S          = parallax / sigma_B(G)
+    S_like     = median S of the stars of the test's sample (kept pairs beyond 4 arcsec) in the
+                 same bin of separation, in bins of 0.5 mag of M_G (at least 50 stars),
+                 interpolated in ln S
+    f          = min(1, S_like / S)
+    RUWE'^2    = 1 + (RUWE^2 - 1) f^2 where RUWE > 1; RUWE' = RUWE elsewhere
+
+- (i) the clean cut as it is: the reference.
+- (ii) the weakened cut, the one that is read: larger RUWE' at or below 1.053954, no companion
+  solution, above 4 arcsec. It contains (i).
+- (iii) the bracket: no RUWE cut and companion solutions let in, above 4 arcsec; (iii-a) the same
+  with companion solutions left out.
+- Beside (ii): S_like not by bin of separation; the threshold of the test's sample, 1.071583;
+  pairs with a companion solution let in if RUWE' passes.
+
+Counts made for this plan from catalogue columns alone (no velocity; the program prints them
+again before its look), close / 2 to 6 / 6 to 20 kAU. Clean: 3,550 / 1,672 / 779 pairs, class A
+2,569 / 1,196 / 583. Returned by (ii): 2,309 / 541 / 258, class A 1,320 / 328 / 145. Returned by
+(iii): 3,752 / 1,012 / 444, class A 2,068 / 581 / 244. f has a median of 0.51.
+
+Held as they are for the clean pairs, so that the change is a change of pairs and of nothing
+else: the ridge and the classes' definition, the form of the eccentricities of the reference,
+the magnitude edges of the balance, the limit of 4 arcsec, the trim at u = 2 (the number of
+returned pairs above it is printed). The 211 pairs of step C are not among the returned pairs
+and are not added. One resampling of the weakened set, with (i) read as its subset.
+
+### Numbers and readings (fixed now)
+
+On class A under (ii): dG, the change of the plain Gamma from (i) to (ii), and dL, the change of
+the close level, each with its range from joint resamples of the pairs; the fast pairs in the
+close bin and at 2 to 6 kAU.
+
+- SUPPORTS, if the range of dG lies wholly below -0.01 and the range of dL wholly above 0: "the
+  weakened cut returns faster close pairs and lowers the ratio; the reading by unseen companions
+  is supported for this range".
+- AGAINST, if the range of dG does not lie wholly below 0 and its lower end is above -0.025: "the
+  weakened cut does not lower the ratio by what the reading needs". If the range of dL lies
+  wholly above 0, added: "companions are returned, but they do not lower the ratio".
+- UNDECIDED otherwise. Two cases are named in it: "the ratio falls and the close level rises, by
+  too little to explain the difference"; and "the ratio falls without a rise of the close
+  level, which is what chance gives".
+- Beside, a marker: five or more fast pairs among the close pairs of class A under (ii), or
+  fewer.
+
+How often each reading comes out when the answer is known (500 mock draws a case, stand-ins for
+the returned pairs drawn from clean pairs already in the record, plain Gamma):
+
+    the returned pairs are                           mean dG   SUPPORTS  AGAINST  UNDECIDED
+    like the test's clean pairs                      -0.021    0.286     0.064    0.650
+    as the strong form says (close set at 1.13)      -0.044    0.964     0.000    0.036
+    like the paper's own clean pairs                  0.000    0.000     0.866    0.134
+    such that the excess was chance, no companions   -0.013    0.002     0.332    0.666
+    10 per cent faster in both bins                  -0.013    0.048     0.258    0.694
+
+Five or more fast close pairs: 0.906 and 0.904 in the first two cases, 0 in the third and
+fourth, 0.006 in the fifth. So the look can tell the strong form from "nothing moves"; the weak
+form stays undecided in about two cases of three. The ratio alone does not separate companions
+from chance: if 1.06 is a high fluctuation, any fresh pairs pull it down; only the close level
+and the fast close pairs separate the two.
+
+What selection alone would do. A velocity fixed in km/s is a larger part of u^2 where the
+orbital speed is lower, so added noise raises Gamma; the reading predicts a fall. The amount is
+negligible: the statistic subtracts the formal noise, and the mean formal variance in u^2 of
+the returned pairs of class A is 0.00003, 0.00014 and 0.00049 in the three bins. A companion's
+motion is itself a velocity in km/s and raises Gamma too, so the predicted fall needs companions
+kept more in close pairs than in wide ones (the catalogue's cut and the trim remove kicked
+pairs more in the wide bins), or an effect through the mass. A fall also comes from the share
+returned, 0.34 of the close set against 0.22 at 2 to 6 kAU (the fifth case above).
+
+Printed beside and not read: Gamma_bal and its change; all pairs; (iii), (iii-a) and the three
+variants of (ii); the reference with the form of the eccentricities refitted to each set; the
+level and the fast pairs of the returned pairs alone, by bin; the 6 to 20 kAU bin.
+
+### What it is and is not
+
+One look, on pairs whose DR4 motions are already on disk; the colours of the pairs outside the
+clean half are read once from the local EDR3 catalogue. A reading AGAINST does not clear unseen
+companions in general: the most disturbed pairs left the paper's list at the outset and this
+look cannot return them. A reading SUPPORTS would not be an explanation either, only the first
+sign of one; one population of inner companions followed through both lists and their cuts
+would be. No letter, no cell, no probability moves. The program (calcs/dr4_wx_weak.py, new; it
+imports the programs of steps W and C as libraries and changes none of them) is committed with
+the output of its gates before the look: the gates return the clean numbers of the record
+(levels 1.0473, 1.1816, 1.0462; fast pairs 1 of 2,569, 10 of 1,196, 5 of 583; Gamma 1.0622;
+Gamma_bal 1.0628 [1.0300, 1.0960]) and print the counts above without any velocity of a
+returned pair. The look runs once and refuses if its record exists.
