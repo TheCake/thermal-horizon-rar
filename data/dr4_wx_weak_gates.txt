@@ -1,0 +1,73 @@
+dr4_wx_weak.py mode gates; started 2026-12-24T11:11:30Z (UTC, from the clock)
+program calcs/dr4_wx_weak.py SHA-256 c4cc8f7682a7abcb89d8740d244be2ea870541a03c451af9eb36435d4369f43f
+imported calcs/dr4_wx_close.py SHA-256 803705abe9b2fe9a7359ec5c2fc319a4ecf51b0411b9bde48c4beffbb562f3e6
+imported calcs/dr4_wx_weigh.py SHA-256 c0e6f33400601d76a80411383c39e8abdac958af561df0d88f455f0aaf6d7e9c
+imported calcs/dr4_wx_height.py SHA-256 ad209dbdeff42967d471a2232f9306e3bd3ffd22e3bb996866287231ff9c420d
+imported calcs/dr4_wx_jeans.py SHA-256 11884e00f32fe9df4b2e832d1d4ee3a7723a595912792c18f02238a5d3b751e0
+imported calcs/dr4_wx_form.py SHA-256 efb529fe38a527d81733b3c7016fd1fb12797dde0a66b8ba921ec9c9151b07fa
+imported calcs/dr4_wx_uneq.py SHA-256 3999b6b119758422a197ef03a00853e6197a517a6bed0840e977f5ee7dd33b39
+imported calcs/dr4_wx_rad.py SHA-256 7e5fed1ed96a7f953f797200a8d1045eb33abeb6111eaffa7f34a2cd7341b9e2
+imported calcs/dr4_wx_idx.py SHA-256 0daf60dac902300c4fdeb67ac69daeb3cf32c93f737baf0eed24258c65f31b2c
+imported calcs/dr4_wx_read.py SHA-256 aa5a2525c6da6aa8ee4e44074e2e53edc169c2a0d65d8e7e73b69ede2380ace2
+imported calcs/dr4_wx_common.py SHA-256 9d2aae6c52f46f9a0823794efbfcd80cfcf01730c7e354f708412fa0b75d758a
+imported calcs/dr4_wx_e3.py SHA-256 c053408a8f365602465915e6852b7c0d4cb83442d69d2b6cdb8a9591912b1a54
+imported calcs/dr4_wx_match.py SHA-256 951dd7e20fc1953cce10552752e00b2c3d23148779b151112a0dace29eb5536c
+imported calcs/dr4_wx_p1pairs.py SHA-256 1fc72798883325c6d9c749300804e5aafa9834f63d01e999712e79c376f551d9
+imported calcs/dr4_wx_noise.py SHA-256 8ac6112d5c7352875097142050ab2a19447ca695861e97c085b6f7a392acb83a
+factor file data/dr4_wx_factors_kke.txt sha256 1a082660e2242b6ef033c0e8308a4d21ba3bccfde0a8778ef678eeb127a2f87f: k [1.054, 1.208, 1.112, 1.078, 1.062], kE [1.499, 1.449, 1.416, 1.449, 1.424] (by
+      angular slice)
+sample wb5: calcs/dr4_wx_common.load_pairs(); main sample 15555 pairs; bins 7741/4904/2384/526; pairs without a surviving reference draw 0
+sample p1: calcs/dr4_wx_p1pairs.load_pairs_p1(); main sample 6154 pairs; bins 3550/1672/779/153; pairs without a surviving reference draw 0
+pairs in both samples: 0
+paper's pairs: 14070; without a radial velocity: catalogue 3780, DR4 rule 89; with one in the catalogue but not under the DR4 rule 0; samples main 6154 (without: 1388, 41)
+BP-RP: EDR3, data/edr3_binaries.fits.gz through data/dr4_wx_height_cols.npz; source ids and G of 21709 clean pairs equal those of the loaders
+BP-RP: EDR3, data/edr3_binaries.fits.gz through data/dr4_wx_weak_cols.npz; source ids and G of 14070 pairs equal those of the loader
+
+GATES. Velocities of clean pairs only: those of every other pair of the paper's sample are nan in the arrays used here
+  [PASS] (0) the sky sums of all 5269 non-clean pairs of the pool are nan
+(a) the record on the clean pairs (data/dr4_wx_close_sky.txt)
+  [PASS] level of class A, 0.2-2 kAU: 1.0473 (record 1.0473)
+  [PASS] level of class A, 2-6 kAU: 1.1816 (record 1.1816)
+  [PASS] level of class A, 6-20 kAU: 1.0462 (record 1.0462)
+  [PASS] fast pairs of class A, 0.2-2 kAU: 1 of 2569 (record 1 of 2569)
+  [PASS] fast pairs of class A, 2-6 kAU: 10 of 1196 (record 10 of 1196)
+  [PASS] fast pairs of class A, 6-20 kAU: 5 of 583 (record 5 of 583)
+  [PASS] plain Gamma, 2 to 6 kAU, class A: 1.0622 (record 1.0622)
+  [PASS] Gamma_bal, 2 to 6 kAU, class A, the record's resamples: 1.0628 [1.0300, 1.0960] (record 1.0628 [1.0300, 1.0960])
+  [PASS] the fit of the form of the eccentricities on the clean pairs returns the held form: 1.1, 0.06 | 0.9, 0.16 | 1.0, 0.06 | 0.5, 0.00
+(b) classes from the colours of the local catalogue
+  [PASS] classes of the 6154 clean pairs against the stored ones (Height.cls): 0 differ
+(c) counts, 0.2-2 kAU / 2-6 kAU / 6-20 kAU: total; returned = total without (i)
+  [PASS] thresholds on the larger RUWE: paper 1.053954 (plan 1.053954), test 1.071583 (plan 1.071583)
+  (i) the clean cut: all pairs 3,550 / 1,672 / 779, class A 2,569 / 1,196 / 583
+  (ii) the weakened cut: all pairs 5,859 / 2,213 / 1,037, class A 3,889 / 1,524 / 728; returned, all pairs 2,309 / 541 / 258, class A 1,320 / 328 / 145
+  (iii-a) no RUWE cut, companion solutions left out: all pairs 6,551 / 2,404 / 1,101, class A 4,248 / 1,623 / 769; returned, all pairs 3,001 / 732 / 322, class A 1,679 / 427 / 186
+  (iii) no RUWE cut, companion solutions let in: all pairs 7,302 / 2,684 / 1,223, class A 4,637 / 1,777 / 827; returned, all pairs 3,752 / 1,012 / 444, class A 2,068 / 581 / 244
+  (ii) with S_like not by bin of separation: all pairs 5,932 / 2,201 / 1,029, class A 3,935 / 1,517 / 724; returned, all pairs 2,382 / 529 / 250, class A 1,366 / 321 / 141
+  (ii) with the threshold of the test's sample, 1.071583: all pairs 5,986 / 2,241 / 1,051, class A 3,965 / 1,541 / 735; returned, all pairs 2,436 / 569 / 272, class A 1,396 / 345 / 152
+  (ii) with companion solutions let in if RUWE' passes: all pairs 6,224 / 2,350 / 1,109, class A 4,098 / 1,607 / 769; returned, all pairs 2,674 / 678 / 330, class A 1,529 / 411 / 186
+  [PASS] i: all pairs 3,550 / 1,672 / 779, class A 2,569 / 1,196 / 583; plan 3,550 / 1,672 / 779, class A 2,569 / 1,196 / 583
+  [PASS] ii, returned: all pairs 2,309 / 541 / 258, class A 1,320 / 328 / 145; plan 2,309 / 541 / 258, class A 1,320 / 328 / 145
+  [PASS] iii, returned: all pairs 3,752 / 1,012 / 444, class A 2,068 / 581 / 244; plan 3,752 / 1,012 / 444, class A 2,068 / 581 / 244
+  median of f by bin: stars of the pairs above 4 arcsec, the ones that can be returned, 0.462 / 0.508 / 0.518 (three bins together 0.479); stars of all listed pairs, those within 4 arcsec included,
+        0.506 / 0.508 / 0.518 (together 0.507); the plan gives 0.51 without naming the stars; not a gate
+  sigma_B from 28,140 + 77,454 stars
+  [PASS] share of pairs above 4 arcsec with larger RUWE above 1.4, 0.2-2 kAU: test 0.221, paper 0.113 (plan 0.221, 0.113)
+  [PASS] share of pairs above 4 arcsec with larger RUWE above 1.4, 2-6 kAU: test 0.161, paper 0.085 (plan 0.161, 0.085)
+  share of pairs above 4 arcsec with larger RUWE above 1.4, 6-20 kAU: test 0.125, paper 0.064
+  [PASS] mean formal variance in u^2 of the pairs of class A returned by (ii): 0.00003 / 0.00014 / 0.00049 (plan 0.00003 / 0.00014 / 0.00049)
+  returned pairs without a surviving draw of the reference: (ii) 0, (iii) 0
+(d) nesting
+  [PASS] every clean pair passes (ii)
+  [PASS] (ii) is inside (iii-a), (iii-a) inside (iii)
+  [PASS] every clean pair passes the three variants of (ii)
+(e) mock identity: the pairs of class A returned by (ii) replaced by clean pairs of class A of the same bin, drawn with replacement; class A, the resampling of the look
+  [PASS] (i) read as the subset has the points of (a)
+  [PASS] dG of the mock: -0.0116 [-0.0274, +0.0033]; the range has 0 inside
+  [PASS] dL of the mock: +0.0059 [-0.0126, +0.0257]; the range has 0 inside
+  change of Gamma_bal of the mock: -0.0120 [-0.0278, +0.0033]
+  for information, 200 further draws: 0 inside the range of dG in 0.935, of dL in 0.945; readings AGAINST 0.875, UNDECIDED 0.125
+  [PASS] the lines of the plan on 6 made-up pairs of ranges give the expected reading
+gates: all passed
+finished 2026-12-24T11:14:19Z; elapsed 169 s
+RESULT: PASS

@@ -4456,3 +4456,41 @@ the output of its gates before the look: the gates return the clean numbers of t
 (levels 1.0473, 1.1816, 1.0462; fast pairs 1 of 2,569, 10 of 1,196, 5 of 583; Gamma 1.0622;
 Gamma_bal 1.0628 [1.0300, 1.0960]) and print the counts above without any velocity of a
 returned pair. The look runs once and refuses if its record exists.
+
+## Dated addition, 2026-12-24, 11:18 UTC: step U, the program and its gates; a sentence made exact
+
+Before the look. Program calcs/dr4_wx_weak.py (SHA-256 c4cc8f7682a7...); record of its gates
+data/dr4_wx_weak_gates.txt (11:11 to 11:14 UTC), RESULT: PASS. No velocity of a returned pair
+entered any sum in the gates.
+
+1. The clean pairs through the program's own path return the record: levels of class A 1.0473,
+   1.1816, 1.0462; fast pairs 1 of 2,569, 10 of 1,196, 5 of 583; Gamma 1.0622; Gamma_bal 1.0628
+   [1.0300, 1.0960]. The classes formed from the colours read from the local catalogue equal the
+   stored classes in all 6,154 clean pairs.
+2. Every count of the plan is returned, with the shares of pairs whose larger RUWE exceeds 1.4
+   (0.221 against 0.113; 0.161 against 0.085; at 6 to 20 kAU 0.125 against 0.064) and the mean
+   formal variances (0.00003, 0.00014, 0.00049). Every clean pair passes (ii) and its variants.
+3. The paired machinery on a known answer: with the returned pairs of class A replaced by clean
+   pairs of the same bin, dG is -0.0116 [-0.0274, +0.0033] and dL +0.0059 [-0.0126, +0.0257], zero
+   inside both ranges. In 200 further draws zero lies inside the range of dG in 0.935 and of dL in
+   0.945, and the reading is AGAINST in 0.875 and UNDECIDED in 0.125 (the plan's third case:
+   0.866 and 0.134).
+
+One sentence of the plan made exact. "f has a median of 0.51" holds over the stars of all listed
+pairs of the paper's sample, those within 4 arcsec included (0.507). Over the stars of the pairs
+beyond 4 arcsec, the only ones the cut can return, the median is 0.479 (0.462, 0.508 and 0.518 in
+the three bins). No cut, count or line of the plan uses the median.
+
+Stated for the reading of the outcome. sigma_B is formed over the 28,140 stars of the paper's
+pairs and the 77,454 stars of the test's kept pairs (38,727 of the 38,772 listed; the others have
+no DR4 errors on disk). The resampling draws pairs from the whole weakened set, as the plan says,
+so the number of clean pairs varies from draw to draw and the range printed for (i) can differ
+slightly from the record's, while its point does not. Each set printed beside (ii) has resamples
+of its own, paired with (i) inside its draws; ranges of different sets are not paired with each
+other. The program computes on the processor alone; the gates reproduce the record's printed
+digits through the functions of the earlier steps.
+
+If the look stops before its record is complete (fixed now): a partial file that holds the line
+"THE LOOK [REAL SKY]" is kept under a dated name, the stop is reported, and the look is repeated
+only with the program of the same SHA-256; a partial file without that line holds nothing of the
+sky and may be removed.
