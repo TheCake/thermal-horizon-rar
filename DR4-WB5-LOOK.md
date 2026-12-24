@@ -549,3 +549,87 @@ which remain continuations of tables and not built ones. The build starts after 
 public. The program of the look (calcs/dr4_ws_full.py, new; it imports the frozen programs and
 calcs/dr4_ws_sens.py as libraries and changes none of them) is committed with the output of its
 gates before its run, and its run refuses if its record exists.
+
+## Dated addition, 2026-12-24, 18:29 UTC: outcome of the look on tables built at a share of 0.10
+
+The plan is the addition of 10:43 UTC above. What was done, in order. The twelve tables were built
+from 10:43 to 18:14 UTC (data/dr4_ws_build_log.txt, 12 of 12 finished). Gate b2
+(data/dr4_ws_build_check.txt, PASS): on the 192 shared cells each new table equals the stored
+table of the shorter grid at the same share, largest difference 0 in log probability over
+106,168,320 entries a table, no bin without a value; the size and SHA-256 of every file of the
+tables are in that record. Gates g1 and g2 (data/dr4_ws_full_gates.txt, PASS): the tables of the
+read return the registered T, S and G to the four printed decimals; the new tables cut to the
+shared grid return the values of the outcome of 05:26 UTC at a share of 0.10 (difference 0 from
+the recomputed values, at most 4.9e-05 from the record of four decimals). Both records were
+committed (702453c) before the run. The run was made once, 18:19 to 18:23 UTC; record
+data/dr4_ws_full.txt. Nothing was fetched from the archive.
+
+Order of the four readings throughout: H0 67.4 A->B, B->A; H0 73.0 A->B, B->A. Negative favours
+Newton. Thresholds as before: T at most -10, S below 0, G at most -5.
+
+### F1, the one that is read: a share of 0.10 in all bins, on the full grid
+
+                        T          S          G (two nodes)    d
+    H0 67.4, A->B    -34.3168   -35.6143   -34.3973         +0.0044
+    H0 67.4, B->A    -44.4027   -45.1142   -45.0080         +0.1091
+    H0 73.0, A->B    -48.1217   -49.6182   -48.0174         +0.0104
+    H0 73.0, B->A    -53.4704   -55.0708   -54.0738         +0.3983
+
+d is T on the full grid minus T on the shorter grid (-34.3212, -44.5118, -48.1321, -53.8687, the
+values of the second look). The thresholds are met in all four readings.
+
+The two sentences fixed in the plan, as fixed:
+
+- "with tables built on the grid of the read, the three numbers of the rule stay beyond their
+  thresholds at a share of 0.10";
+- "the end of the shorter grid at 1.4 is not what carried the numbers at this share": d is at
+  most 0.40 in size, against the line of 5. In all four readings it is toward zero.
+
+What d contains. The full grid is longer than the shorter one on three axes at once: the companion
+motion factor (to 4.0, from 1.4), the second width (to 0.45, from 0.2) and the noise factor (to
+32.3, from 16.5). d is the change from all three together, not from the end of the factor alone.
+Newton's log evidence is the same on both grids to the four printed decimals, so the whole of d is
+a gain of the law's. An evidence here is an unnormalised sum over the nodes, which added nodes can
+only raise; the longer axis of the factor alone therefore gives no more than d.
+
+### Best nodes of F1 on an end of the full grid (the plan asks for the axis and the value)
+
+- The law. Its best companion motion factor is 1.0 in the first reading and 1.4 in the other
+  three. On the full grid these are inside values: the nodes 2.0, 2.8 and 4.0 are not taken. Its
+  best noise factor is 0.9, the lowest node, in one of the two strata in every reading (Q1 in
+  three readings, Q2 in the reading H0 67.4, B->A). Its far-field share is 0.05 (an axis of two
+  nodes only) and its second width 0 (a natural lower end).
+- Newton. Companion motion factor 0.5, the lowest node, in all four readings; far-field share
+  0.05; second width 0. Its noise factors (1.2 to 3) are inside the grid.
+- The lower ends were not extended in this look. On the shorter grid the second look found that a
+  companion motion factor down to 0.25 moves T at a share of 0.10 away from zero, by 0.83 in the
+  readings A->B and by 0.03 in the readings B->A (data/dr4_ws_sens.txt; outcome of 05:26 UTC,
+  item 6). A noise factor below 0.9 has not been computed in any look.
+
+### Beside F1 (no sentence is fixed for these)
+
+The thresholds are met in all four readings of each. S and G are in the record.
+
+- F2, the close bin at 0.20 and the wide bins at 0.10: T -54.1062, -62.9767, -65.1917, -70.9462;
+  d is 0.0000 to the four decimals in all four readings (the added nodes carry a negligible part
+  of both sums there; S of this combination does change between the grids, by up to 0.04). The
+  reverse, the close bin at 0.10 and the wide bins at 0.20: T -65.1070, -75.0760, -76.0833,
+  -88.3781; d +0.0015, +0.0166, +0.0078, +0.0918.
+- F3, the evidence averaged over the shares 0.10 and 0.20, one share for all bins: T -73.9529,
+  -85.5096, -87.7434, -97.5037. Averaged over the four combinations of F1, F2 and the registered
+  setting: T -54.1113, -63.3028, -65.1968, -71.2722.
+- F4, the noise of the wide pairs entirely free of that of the close pairs, on the tables of F1:
+  G over all nodes -33.0686, -45.1608, -47.2584, -54.2492, against -34.3973, -45.0080, -48.0174,
+  -54.0738 with two nodes. The thresholds are met with G of all nodes as well.
+
+### What it is and is not
+
+A description of data already read, made after T was known: no letter, no cell, 32 and 8
+unchanged; the record of WB5 stands. No simulated sky was drawn, so no variant has a rate of wrong
+outcomes. One share was built. What this changes in the record: the limit stated in the addition
+of 06:07 UTC (at shares of 0.15 and below T may lie nearer to zero than printed, because the law's
+best factor sat on the end of the shorter grid) is measured at a share of 0.10, where the longer
+grid moves T toward zero by 0.004 to 0.40. It is not measured at 0.15, where the law's factor sat
+on the same end in two of the four readings and no table on the full grid exists; there the limit
+stands as stated. It stands as well for the values at 0 and 0.05, which remain continuations of
+tables on the shorter grid, not built ones. No table at another share was built in this look.
