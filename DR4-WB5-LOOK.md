@@ -371,3 +371,64 @@ not measure it at 0.05 or 0 separately; the ratio of two straight lines is smoot
 expected there, but that is an argument and not a measurement. The sentences of the plan stay as
 fixed, each to be quoted with the word "continuation", and tables built at 0 and 0.05 remain the
 proper check.
+
+## Dated addition, 2026-12-24, 06:01 UTC: outcome of the continuation (shares below 0.10)
+
+One run, 2026-12-24 05:46 to 05:59 UTC, record data/dr4_ws_low.txt (SHA-256 05e46d704a35...), program
+calcs/dr4_ws_low.py as committed before the run (SHA-256 d9bb2aad940c...; its gates in
+data/dr4_ws_low_gates.txt). A description of data already read, made after T was known: no letter,
+no cell, 32 and 8 unchanged; the record of WB5 stands. No simulated sky: no rate of wrong outcomes.
+Every number below at a share of 0.05 or 0 comes from continued tables, not from built ones.
+
+Order of the four readings: H0 67.4 A->B, B->A; H0 73.0 A->B, B->A. Negative favours Newton.
+
+The gates, on stored tables. The stored values of the outcome of 05:26 UTC are returned (against
+the four printed decimals of the record to half a unit of the last one, and to 1e-6 against values
+recomputed by the first program's path; the plan's 1e-6 against the record itself cannot be made
+with four decimals). Continued against stored, largest difference over the four readings and over
+T, S and G: between two stored shares 2.1 (g0); form 1, one step, 2.2 (e1); form 1, two steps, 8.0
+(e2); form 2, 3.0 (e3). None is above the line of 10. These are measured differences at the shares
+0.10 and 0.15. They are not bounds at 0.05 and 0.
+
+1. One share for all bins (L1). T:
+     share 0.05, form 1    -36.6   -40.9   -51.5   -49.3     form 2   -37.4   -42.1   -52.7   -50.1
+     share 0,    form 1    -56.6   -57.2   -71.6   -70.3     form 2   -59.6   -62.1   -77.3   -73.1
+   With the stored shares of the outcome above, T by share (first reading): 0: -57 or -60; 0.05:
+   -37; 0.10: -34; 0.15: -54; 0.20: -81; 0.25: -108. The size of T is smallest near 0.05 to 0.10
+   and grows on both sides; it does not go on shrinking toward a share of 0.
+2. The close bin at a stored share, the wide bins continued (L2), form 1. Wide bins at 0.05: close
+   bin 0.10: -33.7, -41.0, -48.4, -49.9; 0.15: -36.5, -44.6, -51.2, -54.0; 0.20: -50.3, -59.2, -65.6,
+   -68.8. Wide bins at 0: close bin 0.10: -48.4, -50.8, -61.9, -60.0; 0.15: -50.8, -53.0, -64.2,
+   -63.0; 0.20: -60.0, -62.3, -77.1, -72.2. Form 2 differs from form 1 by at most 5.7 in any line of
+   this addition.
+3. Bin by bin, near what the angles give (L3). Shares 0.10, 0.10, 0, 0 from the close bin outward:
+   -39.1, -50.0, -55.0, -60.6 (form 2: -39.7, -49.3, -55.5, -59.2). Shares 0.10, 0.10, 0.05, 0:
+   -35.4, -46.4, -50.5, -56.9 (form 2: -36.0, -45.6, -50.9, -55.7).
+4. The flat average of the evidence over the six shares (L4): -53.6, -67.2, -66.6, -75.6 in both
+   forms, the same as over the four stored shares, because the term at 0.15 carries it. The log
+   evidence of either hypothesis lies 163 to 190 lower at a share of 0.05 than at 0.15, and 396 to
+   414 lower at 0. That is not read as a measurement of the share: the gates measure the errors of
+   T, S and G, which are differences between the hypotheses, not of the log evidence itself, and
+   floored cells that hold pairs lower both hypotheses alike.
+5. Over all 22 lines of the run the T nearest to zero is -33.7, -40.9, -48.4 and -49.3 by reading
+   (0.42, 0.48, 0.53 and 0.49 of the registered size (c)), the largest S is -35.0 and the largest G
+   -33.8. Of the entries of the continued tables 0.9 to 1.6 per cent were set to the floor; of the
+   entries that hold pairs of the clean strata, 0.14 to 0.38 per cent.
+
+The readings, by the wording fixed in the plan. Every variant is "beyond the thresholds" in both
+forms, with the error of its form (2.2 or 3.0 at 0.05; 8.0 wherever a share of 0 enters). For the
+whole: "by continuation of the tables the three numbers stay beyond their thresholds down to a
+share of 0".
+
+Beside the plan. The per-variant sentences in the record do not carry the word "continuation"; it
+belongs to each of them. One line of the record ("thresholds met") is printed without the error of
+the form and is not a reading. The count of floored entries is pooled over both hypotheses.
+
+What this is and is not, as planned and as corrected at 05:42 UTC. A continued table is not a built
+one: the orbits between two stored shares stand in for others, the floor acts on up to 0.38 per
+cent of the entries that hold pairs, and a stored table is the ratio of two straight lines in the
+share. The gates contain all three between 0.10 and 0.25 and say nothing separate about 0.05 and 0.
+Tables built at 0 and 0.05 (about eight hours of machine time) remain the proper check. Not touched
+by either part of this look: a noise factor below 0.9, another form of the eccentricity law,
+another model of the companions, a scatter that follows the orbital speed, the fit of the wide
+pairs, and the rate of wrong outcomes at any setting other than the registered one.
