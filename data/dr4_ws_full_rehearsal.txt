@@ -1,0 +1,194 @@
+REHEARSAL of the look on tables built at a share of 0.10: the read's own tables (wb4q, share 0.20) stand in for the new ones
+plan: DR4-WB5-LOOK.md, dated addition of 2026-12-24, 10:43 UTC; a description of data already read: no letter, no cell
+no simulated sky is drawn, so no variant has a rate of wrong outcomes
+started 2026-12-24 11:04:23 UTC
+program calcs/dr4_ws_full.py SHA-256 16997491e092aa5213d2159e5f1034b3c43a8f99b50edb704d49d261dccf166d
+program calcs/dr4_ws_build.py SHA-256 9f883b2ab94b034d05662fdb131ae3611afb060ae90d00066834dbcf926493f0
+program calcs/dr4_ws_sens.py SHA-256 39d0f45b943453dfe03fee1ef274f190a3a12b6becf53cbe3404af918a972f49
+program calcs/dr4_wb5_read.py SHA-256 7fe67eb8db1afae1c8bc201186c25f33b17f1ad368b210a76a4c475c0ebdc183
+program calcs/dr4_wb5_free.py SHA-256 4b0d8a983c018b4dc5f51ec652dc9fdf657af3acb29514ead3202eb9b0e59df7
+program calcs/dr4_wb4_decide.py SHA-256 dc75475a1958e5b7f51d1927625d40f6e7c56c2f68e5a232be1c42c7b6201be4
+program calcs/dr4_wb1_power_full.py SHA-256 cb75d41efcdc0f1e9d5bdf34091ebe20502bfd5c2986c2dbafa9ba46aff92f21
+data data/dr4_wb5_data_all.npz SHA-256 bd78756011c111bdf387808c81f77175492b6c44cf07d64d1a56529169635a8a
+record data/dr4_ws_sens.txt SHA-256 4dcc489bccedec743306a45d47ec6f99a7ca0d4930ebba3fdb4a65c4079e9243
+record data/dr4_wb4_tables.sha256 SHA-256 53c57afdc4a731b560b8774274267930d51012a319451ed5c5e5064c1c352588
+nothing below is a result at a share of 0.10; the fixed sentences are printed only to rehearse their choice
+
+PARTS THAT THE STAND-IN TABLES DO NOT REACH
+  tags and file names of the new tables, frozen loader against calcs/dr4_ws_build.py: PASS
+  companion factors by tag, and the frozen function in its place afterwards: PASS
+  grid of the build equal to the grid of the read: PASS
+  the two outcomes of each sentence on made-up numbers, 11 cases: PASS
+
+THE HASHES
+  records of the check that must be refused (ending, no ending, line after it, a file twice, a wrong hash): 5 of 5 refused: PASS
+
+GATE g1: the read's tables (wb4q, share 0.20), full grid, against data/dr4_wb5_read.txt to the four printed decimals
+  H0 674 A->B: T -81.0950 S -79.8910 G -80.3047; record T -81.0950 S -79.8910 G -80.3047: equal
+  H0 674 B->A: T -85.5616 S -85.4398 G -86.6205; record T -85.5616 S -85.4398 G -86.6205: equal
+  H0 730 A->B: T -91.9379 S -90.9601 G -90.6277; record T -91.9379 S -90.9601 G -90.6277: equal
+  H0 730 B->A: T -100.3940 S -100.5623 G -101.5983; record T -100.3940 S -100.5623 G -101.5983: equal
+GATE g1: PASS
+
+GATE g2: the tables wb4q at a share of 0.20 cut to the shared grid, against the outcome of 05:26 UTC
+  24 files of the twelve tables wb4q at a share of 0.20: sizes and SHA-256 as recorded; stored noise factors, companion factors, widths and share as planned
+  T, S, G and both ln Z against values recomputed by the path of calcs/dr4_ws_sens.py from the tables wb1q (line 1e-06), and the recomputed
+  values against data/dr4_ws_sens.txt, which has four decimals (line: half a unit of the last, plus 1e-06)
+  H0 674 A->B: T -81.0950 S -79.8999 G -80.3654; largest difference from the recomputed values 0.0e+00; of those from the record 4.5e-05
+  H0 674 B->A: T -85.5616 S -85.4325 G -86.6206; largest difference from the recomputed values 0.0e+00; of those from the record 4.6e-05
+  H0 730 A->B: T -91.9379 S -90.9202 G -90.6884; largest difference from the recomputed values 0.0e+00; of those from the record 4.5e-05
+  H0 730 B->A: T -100.3940 S -100.5252 G -101.5985; largest difference from the recomputed values 0.0e+00; of those from the record 4.4e-05
+GATE g2: PASS (largest differences 0.00e+00 and 4.62e-05)
+
+HOW TO READ THE LINES. Newton = amplitude 0, law = amplitude 1; T = ln Z law - ln Z Newton, so negative favours Newton.
+Best nodes (largest likelihood over all four bins, clean strata, flat): fc_c, fc_w companion fraction of close and wide pairs; ff far-field share;
+kw companion motion factor; ws second width (km/s); per stratum fpm noise factor and sq spread. * = an end of its grid (ff, and the share in F3,
+have two nodes only, so they always carry the mark; 0 is a natural lower end of fc, ws and sq). ln Z is an unnormalised sum over the grid nodes.
+Full grid: fpm 0.9 1.2 1.5 1.8 2.1 2.4 3 4.2 6 8.4 11.8 16.5 23.1 32.3; kw 0.5 0.7 1 1.4 2 2.8 4; ws 0 0.045 0.1 0.2 0.3 0.45
+d uses the values of data/dr4_ws_sens.txt, which have four decimals
+
+F1 share 0.20 in every bin, full grid
+  H0 674 A->B: T -81.0950; S -79.8910; G (two nodes) -80.3047; ln Z Newton -76637.1902, law -76718.2851
+    best Newton: share close 0.2 wide 0.2; fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0*; Q1 fpm 3 sq 0*; Q2 fpm 6 sq 0.1
+    best law: share close 0.2 wide 0.2; fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0*; Q1 fpm 0.9* sq 0*; Q2 fpm 4.2 sq 0.1
+    d = +0.0000 (T on the full grid minus -81.0950 on the shorter grid)
+  H0 674 B->A: T -85.5616; S -85.4398; G (two nodes) -86.6205; ln Z Newton -76632.3528, law -76717.9144
+    best Newton: share close 0.2 wide 0.2; fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0*; Q1 fpm 3 sq 0*; Q2 fpm 4.2 sq 0.1
+    best law: share close 0.2 wide 0.2; fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0*; Q1 fpm 1.2 sq 0*; Q2 fpm 4.2 sq 0.1
+    d = +0.0000 (T on the full grid minus -85.5616 on the shorter grid)
+  H0 730 A->B: T -91.9379; S -90.9601; G (two nodes) -90.6277; ln Z Newton -76637.1902, law -76729.1281
+    best Newton: share close 0.2 wide 0.2; fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0*; Q1 fpm 3 sq 0*; Q2 fpm 6 sq 0.1
+    best law: share close 0.2 wide 0.2; fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0*; Q1 fpm 0.9* sq 0*; Q2 fpm 4.2 sq 0.1
+    d = -0.0000 (T on the full grid minus -91.9379 on the shorter grid)
+  H0 730 B->A: T -100.3940; S -100.5623; G (two nodes) -101.5983; ln Z Newton -76632.3528, law -76732.7468
+    best Newton: share close 0.2 wide 0.2; fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0*; Q1 fpm 3 sq 0*; Q2 fpm 4.2 sq 0.1
+    best law: share close 0.2 wide 0.2; fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0*; Q1 fpm 0.9* sq 0*; Q2 fpm 4.2 sq 0.1
+    d = +0.0000 (T on the full grid minus -100.3940 on the shorter grid)
+  thresholds (T <= -10, S < 0, G <= -5, G with two nodes) met in all four readings: yes
+
+F2 share 0.20 in the close bin, 0.20 in the wide bins, full grid
+  H0 674 A->B: T -81.0950; S -79.8910; G (two nodes) -80.3047; ln Z Newton -76637.1902, law -76718.2851
+    best Newton: share close 0.2 wide 0.2; fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0*; Q1 fpm 3 sq 0*; Q2 fpm 6 sq 0.1
+    best law: share close 0.2 wide 0.2; fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0*; Q1 fpm 0.9* sq 0*; Q2 fpm 4.2 sq 0.1
+    d = +0.0000 (T on the full grid minus -81.0950 on the shorter grid)
+  H0 674 B->A: T -85.5616; S -85.4398; G (two nodes) -86.6205; ln Z Newton -76632.3528, law -76717.9144
+    best Newton: share close 0.2 wide 0.2; fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0*; Q1 fpm 3 sq 0*; Q2 fpm 4.2 sq 0.1
+    best law: share close 0.2 wide 0.2; fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0*; Q1 fpm 1.2 sq 0*; Q2 fpm 4.2 sq 0.1
+    d = +0.0000 (T on the full grid minus -85.5616 on the shorter grid)
+  H0 730 A->B: T -91.9379; S -90.9601; G (two nodes) -90.6277; ln Z Newton -76637.1902, law -76729.1281
+    best Newton: share close 0.2 wide 0.2; fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0*; Q1 fpm 3 sq 0*; Q2 fpm 6 sq 0.1
+    best law: share close 0.2 wide 0.2; fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0*; Q1 fpm 0.9* sq 0*; Q2 fpm 4.2 sq 0.1
+    d = -0.0000 (T on the full grid minus -91.9379 on the shorter grid)
+  H0 730 B->A: T -100.3940; S -100.5623; G (two nodes) -101.5983; ln Z Newton -76632.3528, law -76732.7468
+    best Newton: share close 0.2 wide 0.2; fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0*; Q1 fpm 3 sq 0*; Q2 fpm 4.2 sq 0.1
+    best law: share close 0.2 wide 0.2; fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0*; Q1 fpm 0.9* sq 0*; Q2 fpm 4.2 sq 0.1
+    d = +0.0000 (T on the full grid minus -100.3940 on the shorter grid)
+  thresholds (T <= -10, S < 0, G <= -5, G with two nodes) met in all four readings: yes
+
+F2 the reverse: share 0.20 in the close bin, 0.20 in the wide bins, full grid
+  H0 674 A->B: T -81.0950; S -79.8910; G (two nodes) -80.3047; ln Z Newton -76637.1902, law -76718.2851
+    best Newton: share close 0.2 wide 0.2; fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0*; Q1 fpm 3 sq 0*; Q2 fpm 6 sq 0.1
+    best law: share close 0.2 wide 0.2; fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0*; Q1 fpm 0.9* sq 0*; Q2 fpm 4.2 sq 0.1
+    d = +0.0000 (T on the full grid minus -81.0950 on the shorter grid)
+  H0 674 B->A: T -85.5616; S -85.4398; G (two nodes) -86.6205; ln Z Newton -76632.3528, law -76717.9144
+    best Newton: share close 0.2 wide 0.2; fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0*; Q1 fpm 3 sq 0*; Q2 fpm 4.2 sq 0.1
+    best law: share close 0.2 wide 0.2; fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0*; Q1 fpm 1.2 sq 0*; Q2 fpm 4.2 sq 0.1
+    d = +0.0000 (T on the full grid minus -85.5616 on the shorter grid)
+  H0 730 A->B: T -91.9379; S -90.9601; G (two nodes) -90.6277; ln Z Newton -76637.1902, law -76729.1281
+    best Newton: share close 0.2 wide 0.2; fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0*; Q1 fpm 3 sq 0*; Q2 fpm 6 sq 0.1
+    best law: share close 0.2 wide 0.2; fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0*; Q1 fpm 0.9* sq 0*; Q2 fpm 4.2 sq 0.1
+    d = -0.0000 (T on the full grid minus -91.9379 on the shorter grid)
+  H0 730 B->A: T -100.3940; S -100.5623; G (two nodes) -101.5983; ln Z Newton -76632.3528, law -76732.7468
+    best Newton: share close 0.2 wide 0.2; fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0*; Q1 fpm 3 sq 0*; Q2 fpm 4.2 sq 0.1
+    best law: share close 0.2 wide 0.2; fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0*; Q1 fpm 0.9* sq 0*; Q2 fpm 4.2 sq 0.1
+    d = +0.0000 (T on the full grid minus -100.3940 on the shorter grid)
+  thresholds (T <= -10, S < 0, G <= -5, G with two nodes) met in all four readings: yes
+
+F3 flat average of the evidence over the shares 0.20 and 0.20, one share for all bins, full grid (best node: over the two)
+  H0 674 A->B: T -81.0950; S -79.8910; G (two nodes) -80.3047; ln Z Newton -76637.1902, law -76718.2851
+    best Newton: share close 0.2* wide 0.2*; fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0*; Q1 fpm 3 sq 0*; Q2 fpm 6 sq 0.1
+    best law: share close 0.2* wide 0.2*; fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0*; Q1 fpm 0.9* sq 0*; Q2 fpm 4.2 sq 0.1
+  H0 674 B->A: T -85.5616; S -85.4398; G (two nodes) -86.6205; ln Z Newton -76632.3528, law -76717.9144
+    best Newton: share close 0.2* wide 0.2*; fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0*; Q1 fpm 3 sq 0*; Q2 fpm 4.2 sq 0.1
+    best law: share close 0.2* wide 0.2*; fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0*; Q1 fpm 1.2 sq 0*; Q2 fpm 4.2 sq 0.1
+  H0 730 A->B: T -91.9379; S -90.9601; G (two nodes) -90.6277; ln Z Newton -76637.1902, law -76729.1281
+    best Newton: share close 0.2* wide 0.2*; fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0*; Q1 fpm 3 sq 0*; Q2 fpm 6 sq 0.1
+    best law: share close 0.2* wide 0.2*; fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0*; Q1 fpm 0.9* sq 0*; Q2 fpm 4.2 sq 0.1
+  H0 730 B->A: T -100.3940; S -100.5623; G (two nodes) -101.5983; ln Z Newton -76632.3528, law -76732.7468
+    best Newton: share close 0.2* wide 0.2*; fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0*; Q1 fpm 3 sq 0*; Q2 fpm 4.2 sq 0.1
+    best law: share close 0.2* wide 0.2*; fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0*; Q1 fpm 0.9* sq 0*; Q2 fpm 4.2 sq 0.1
+  thresholds (T <= -10, S < 0, G <= -5, G with two nodes) met in all four readings: yes
+
+F3 flat average of the evidence over the four combinations of F1, F2 and the registered setting, full grid (best node: over the four)
+  H0 674 A->B: T -81.0950; S -79.8910; G (two nodes) -80.3047; ln Z Newton -76637.1902, law -76718.2851
+    best Newton: share close 0.2* wide 0.2*; fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0*; Q1 fpm 3 sq 0*; Q2 fpm 6 sq 0.1
+    best law: share close 0.2* wide 0.2*; fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0*; Q1 fpm 0.9* sq 0*; Q2 fpm 4.2 sq 0.1
+  H0 674 B->A: T -85.5616; S -85.4398; G (two nodes) -86.6205; ln Z Newton -76632.3528, law -76717.9144
+    best Newton: share close 0.2* wide 0.2*; fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0*; Q1 fpm 3 sq 0*; Q2 fpm 4.2 sq 0.1
+    best law: share close 0.2* wide 0.2*; fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0*; Q1 fpm 1.2 sq 0*; Q2 fpm 4.2 sq 0.1
+  H0 730 A->B: T -91.9379; S -90.9601; G (two nodes) -90.6277; ln Z Newton -76637.1902, law -76729.1281
+    best Newton: share close 0.2* wide 0.2*; fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0*; Q1 fpm 3 sq 0*; Q2 fpm 6 sq 0.1
+    best law: share close 0.2* wide 0.2*; fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0*; Q1 fpm 0.9* sq 0*; Q2 fpm 4.2 sq 0.1
+  H0 730 B->A: T -100.3940; S -100.5623; G (two nodes) -101.5983; ln Z Newton -76632.3528, law -76732.7468
+    best Newton: share close 0.2* wide 0.2*; fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0*; Q1 fpm 3 sq 0*; Q2 fpm 4.2 sq 0.1
+    best law: share close 0.2* wide 0.2*; fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0*; Q1 fpm 0.9* sq 0*; Q2 fpm 4.2 sq 0.1
+  thresholds (T <= -10, S < 0, G <= -5, G with two nodes) met in all four readings: yes
+
+F4 the tables of F1, the noise factor of the wide pairs entirely free of that of the close pairs (ln Z and best nodes with that freedom)
+  H0 674 A->B: T -81.0950; S -79.8910; G (two nodes) -80.3047; G (all nodes) -74.3451; ln Z Newton -76633.5289, law -76707.8740
+    best Newton: share close 0.2 wide 0.2; fc_c 0.1; fc_w 0.1 (minus fc_c +0.00); ff 0.05*; kw 0.7; ws 0.045; Q1 fpm 8.4 wide 1.2 sq 0*; Q2 fpm 11.8 wide 2.4 sq 0.1
+    best law: share close 0.2 wide 0.2; fc_c 0.1; fc_w 0.1 (minus fc_c +0.00); ff 0.05*; kw 1; ws 0*; Q1 fpm 6 wide 0.9* sq 0*; Q2 fpm 11.8 wide 1.5 sq 0.1
+  H0 674 B->A: T -85.5616; S -85.4398; G (two nodes) -86.6205; G (all nodes) -83.8373; ln Z Newton -76629.5820, law -76713.4194
+    best Newton: share close 0.2 wide 0.2; fc_c 0.1; fc_w 0.1 (minus fc_c +0.00); ff 0.05*; kw 0.7; ws 0*; Q1 fpm 8.4 wide 3 sq 0*; Q2 fpm 11.8 wide 4.2 sq 0.1
+    best law: share close 0.2 wide 0.2; fc_c 0.1; fc_w 0.1 (minus fc_c +0.00); ff 0.05*; kw 0.7; ws 0*; Q1 fpm 8.4 wide 1.2 sq 0*; Q2 fpm 11.8 wide 3 sq 0.1
+  H0 730 A->B: T -91.9379; S -90.9601; G (two nodes) -90.6277; G (all nodes) -89.3034; ln Z Newton -76633.5289, law -76722.8323
+    best Newton: share close 0.2 wide 0.2; fc_c 0.1; fc_w 0.1 (minus fc_c +0.00); ff 0.05*; kw 0.7; ws 0.045; Q1 fpm 8.4 wide 1.2 sq 0*; Q2 fpm 11.8 wide 2.4 sq 0.1
+    best law: share close 0.2 wide 0.2; fc_c 0.1; fc_w 0.1 (minus fc_c +0.00); ff 0.05*; kw 1; ws 0*; Q1 fpm 6 wide 0.9* sq 0*; Q2 fpm 11.8 wide 1.5 sq 0.1
+  H0 730 B->A: T -100.3940; S -100.5623; G (two nodes) -101.5983; G (all nodes) -98.2802; ln Z Newton -76629.5820, law -76727.8623
+    best Newton: share close 0.2 wide 0.2; fc_c 0.1; fc_w 0.1 (minus fc_c +0.00); ff 0.05*; kw 0.7; ws 0*; Q1 fpm 8.4 wide 3 sq 0*; Q2 fpm 11.8 wide 4.2 sq 0.1
+    best law: share close 0.2 wide 0.2; fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0*; Q1 fpm 4.2 wide 0.9* sq 0*; Q2 fpm 8.4 wide 2.1 sq 0.1
+  thresholds (T <= -10, S < 0, G <= -5, G with two nodes) met in all four readings: yes
+  thresholds with G of all nodes in the place of G met in all four readings: yes
+
+THE READING FIXED IN THE PLAN (F1; F2, F3 and F4 stand beside it and have no sentence)
+  with tables built on the grid of the read, the three numbers of the rule stay beyond their thresholds at a share of 0.10
+  the end of the shorter grid at 1.4 is not what carried the numbers at this share
+  best nodes of F1 that sit on an end of the full grid, axis and value:
+    H0 674 A->B: Newton minus fc_c -0.10, ff 0.05, kw 0.5, ws 0, Q1 sq 0; law minus fc_c -0.10, ff 0.05, ws 0, Q1 fpm 0.9, Q1 sq 0
+    H0 674 B->A: Newton minus fc_c -0.10, ff 0.05, kw 0.5, ws 0, Q1 sq 0; law minus fc_c -0.10, ff 0.05, ws 0, Q1 sq 0
+    H0 730 A->B: Newton minus fc_c -0.10, ff 0.05, kw 0.5, ws 0, Q1 sq 0; law minus fc_c -0.10, ff 0.05, ws 0, Q1 fpm 0.9, Q1 sq 0
+    H0 730 B->A: Newton minus fc_c -0.10, ff 0.05, kw 0.5, ws 0, Q1 sq 0; law minus fc_c -0.10, ff 0.05, ws 0, Q1 fpm 0.9, Q1 sq 0
+
+THE STAND-IN RUN AGAINST THE RECORDS (nothing here is a result)
+  F1: T, S, G of the registered read to four decimals, four readings: PASS
+  F2 wide: T, S, G of the registered read to four decimals, four readings: PASS
+  F2 close: T, S, G of the registered read to four decimals, four readings: PASS
+  F3 two: T, S, G of the registered read to four decimals, four readings: PASS
+  F3 four: T, S, G of the registered read to four decimals, four readings: PASS
+  F1: both ln Z to four decimals and the best nodes with their marks, as in data/dr4_ws_sens.txt: PASS
+  F2 wide: both ln Z to four decimals and the best nodes with their marks, as in data/dr4_ws_sens.txt: PASS
+  F2 close: both ln Z to four decimals and the best nodes with their marks, as in data/dr4_ws_sens.txt: PASS
+  F3 two: both ln Z to four decimals and the best nodes with their marks, as in data/dr4_ws_sens.txt: PASS
+  F3 four: both ln Z to four decimals and the best nodes with their marks, as in data/dr4_ws_sens.txt: PASS
+  F4: both ln Z to four decimals and the best nodes with their marks, as in data/dr4_ws_sens.txt: PASS
+  F4: G with all nodes as in data/dr4_ws_sens.txt: PASS
+  cost of the shorter grid, printed there as shorter minus full; here with the sign of d, full minus shorter:
+    H0 674 A->B: d +0.0000, record +0.0000; the same difference for S +0.0089, record +0.0089; for G +0.0607, record +0.0607
+    H0 674 B->A: d +0.0000, record +0.0000; the same difference for S -0.0073, record -0.0073; for G +0.0001, record +0.0001
+    H0 730 A->B: d -0.0000, record +0.0000; the same difference for S -0.0399, record -0.0399; for G +0.0607, record +0.0607
+    H0 730 B->A: d +0.0000, record +0.0000; the same difference for S -0.0371, record -0.0370; for G +0.0002, record +0.0001
+  d of F1 and F2 (and the same for S and G) equal to that cost (largest difference 7.3e-05; both records have four decimals): PASS
+  the two sentences of the stand-in run: PASS
+
+WHICH TABLES GO WHERE: the arrays of F1 to F3 formed on the shorter grid from the stored tables at 0.20 and 0.10,
+T, S, G and both ln Z against data/dr4_ws_sens.txt (F3: ln Z against the flat average of the recorded evidences)
+  F1: close bin 0.10, wide bins 0.10 (largest difference 4.9e-05): PASS
+  F2 wide: close bin 0.20, wide bins 0.10 (largest difference 4.5e-05): PASS
+  F2 close: close bin 0.10, wide bins 0.20 (largest difference 4.8e-05): PASS
+  F3 two: average over 2 (largest difference 4.5e-05): PASS
+  F3 four: average over 4 (largest difference 4.5e-05): PASS
+
+own sums against the frozen evidences and evidences_free on the same arrays: 172 comparisons, largest difference 1.46e-11 (the program stops above 1e-06)
+tables loaded: 36 (72 files); tags (six populations each): wb1q674w10rn, wb1q674w20rn, wb1q730w10rn, wb1q730w20rn, wb4q674w20rn, wb4q730w20rn
+elapsed 496 s; peak memory 11.3 GB; finished 2026-12-24 11:12:38 UTC
+RESULT: PASS
