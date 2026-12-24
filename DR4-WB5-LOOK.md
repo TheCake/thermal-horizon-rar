@@ -432,3 +432,36 @@ Tables built at 0 and 0.05 (about eight hours of machine time) remain the proper
 by either part of this look: a noise factor below 0.9, another form of the eccentricity law,
 another model of the companions, a scatter that follows the orbital speed, the fit of the wide
 pairs, and the rate of wrong outcomes at any setting other than the registered one.
+
+## Dated addition, 2026-12-24, 06:07 UTC: beside the outcomes above (a sentence corrected; a grid end)
+
+Found on a cold reading of the two records, after both outcomes were written. Nothing is rerun.
+
+1. A sentence corrected. The outcome of 05:26 UTC says of the lowest noise nodes that "T does not
+   move toward zero". That is not exact. Without the node 0.9, T changes by -0.55, -0.02, -0.09 and
+   -0.99 in the four readings, away from zero; without 0.9 and 1.2 by -0.08, -3.16, +0.12 and
+   -2.06: in the third reading it moves toward zero, by 0.12 (-91.9379 to -91.8137). Right is:
+   seven of the eight changes are away from zero, by 0.02 to 3.2, and one is toward zero by 0.12.
+   The reading that the law's evidence does not lean on these nodes describes those sizes.
+
+2. A grid end that the outcomes did not report, though the records print it. The plan asked for
+   the best node of each hypothesis with a mark where it sits on an end of its grid. Under the law
+   the best companion motion factor at the registered share is 0.7 in all four readings, inside
+   every grid. At the lower shares it sits on the UPPER end of the grid that exists there: 1.4 in
+   three of the four readings at a share of 0.10 (1.0 in the fourth), in two of four at 0.15 (0.7
+   in the other two), and in three of four at 0.05 by continuation. At a share of 0 by continuation
+   it is 0.5, the lower end, in all four. The longer grid, up to 4.0, exists only for the read's
+   tables at 0.20, and the check that the shorter grid costs nothing in T was made at 0.20 only.
+   At shares of 0.15 and below the law's evidence may therefore be understated, and T may lie
+   nearer to zero than printed. By how much is not known from the tables on disk. The best factor
+   changes between 0.7 or 1.0 and 1.4 from one half of the populations to the other, which suggests
+   that the likelihood is shallow along this axis; that is an indication, not a measurement.
+   Newton's best factor is 0.5 at every stored share (with the grid extended to 0.25 it stays at
+   0.5 at the shares 0.15 to 0.25 and is 0.35 in two readings at 0.10, as the outcome says); at
+   the continued shares it is 0.5 or 0.7.
+
+What follows. The sentences fixed in the two plans were applied as fixed and stand as a record of
+what was computed. They are to be quoted with this limit: at shares other than 0.20 they hold on
+the grid available at those shares, whose upper end the law's best companion motion factor
+reaches. Tables built at lower shares should carry the longer grid of the read. The record of WB5,
+its letter and its cell are unchanged.
