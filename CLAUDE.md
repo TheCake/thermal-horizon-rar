@@ -9,7 +9,7 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-24 01:11 UTC = 02:11 CET; state: private/t3_prep/STATE.md)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-24 06:08 UTC = 07:08 CET; state: private/t3_prep/STATE.md)
 
 - Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8),
   §9B (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions (a3d2a43, 1a235e7).
@@ -18,21 +18,22 @@ are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 - **DR4 tests WB1 to WB4 (§9C to §9F) each STOPPED; 0. WB5 (§9G 445c47d; registration e46d11e; read
   24d6ba7, 12-21 22:57 UTC): LIMIT (full strength vs 0 ONLY), CELL -3, 35 -> 32, mechanism 8. Wide pairs
   are READ. FROZEN: every calcs/dr4_wb1_* to dr4_wb5_* file, their records; nothing of them is rerun.**
-- **OPEN READ (DR4-OPEN-READ.md, forty-two dated additions; DESCRIPTIVE, no letter, no cell, 32
-  and 8 unchanged): clean wide pairs of two disjoint samples, wide over close at 2-6 / 6-20 kAU, both
-  as one: median 0.987 / 0.995, second moments 1.013 / 1.024 (Newton with matched companions 1.025 /
-  1.021), main sequence 1.016 / 1.006. PAPER 1'S OWN PAIRS AT 2-6 kAU 1.063 [1.030, 1.096], the
-  other sample 0.998; not the masses (step W), not the precision cut (step C). LEVELS C, EDR3 sample
-  / DR4 sample: close 1.065 / 1.189, 2-6 kAU 1.181 / 1.168, 6-20 kAU 1.117 / 1.255: WHICH CLOSE PAIRS
-  ARE THE REFERENCE decides both numbers; not known. Hunt STOPPED (12-23). Never run `sky` again.**
-- **REVISED PAPER 1 DRAFTED 12-24 (his word 12-23 night), LOCAL, NOT COMMITTED: papers/
-  paper1_dr4_draft.md (draft 0.30, one DR4-centred paper), figures papers/figs/p1r_*, calcs/
-  paper1r_figures.py; 582 checked facts, checkers and all reports in private/t3_prep/p1rev/. FOUR
-  COLD READS (one fresh Opus, three outside): MAJOR REVISION: the result rests on the fixed share
-  0.20 of very eccentric orbits, best fits at grid ends, the scatter model; the stricter earlier
-  rule gives NO DECISION. FIRST DEMAND: T at other shares / freer noise / companion factor to 0.25:
-  under 10 min from EXISTING tables; plan ready (private/t3_prep/p1rev/ADD_SENS_PLAN.md), NOT
-  published, NOT run. HIS: that look, the title, publication. Old Paper 1 unchanged. NEXT: STATE.md.**
+- **WB5's STATISTIC UNDER OTHER SETTINGS (12-24, DR4-WB5-LOOK.md, 0e9ba27 to eaa9658; descriptive, no
+  letter): share of very eccentric orbits 0.10 / 0.15 / 0.20 / 0.25 from stored tables: thresholds met
+  in every variant, T -34..-54 / -54..-76 / -81..-100 / -108..-127; by CONTINUATION of the tables (not
+  built ones; method error 2.2-3.0 and 8.0) -37..-53 at 0.05, -57..-77 at 0; wide-pair noise fully
+  free: G moves by at most 6; companion factor to 0.25: at most 0.9. LIMIT (eaa9658): at shares up to
+  0.15 the law's best companion factor sits at 1.4, the UPPER end of the grid that exists there, so
+  T may lie nearer zero. NOT DONE: tables BUILT at 0 to 0.15 on the longer grid (hours of GPU; tell
+  him the ETA first), false-decision rates at other shares. Never `run` dr4_ws_sens / dr4_ws_low again.**
+- **OPEN READ (DR4-OPEN-READ.md, forty-two additions; descriptive): both samples as one, wide over
+  close at 2-6 / 6-20 kAU: median 0.987 / 0.995, second moments 1.013 / 1.024. PAPER 1'S OWN PAIRS
+  AT 2-6 kAU 1.063 [1.030, 1.096], the other sample 0.998. Hunt STOPPED 12-23; never run `sky` again.
+  CAUSE, thinking only 12-24 (private/t3_prep/p1rev/CAUSE_NOTES_1224.md, three outside answers): the
+  samples disagree in ONE range; leading reading hidden third stars; a check proposed, NOT run.**
+- **REVISED PAPER 1: papers/paper1_dr4_draft.md, LOCAL, NOT COMMITTED (second draft of 12-24, with
+  the results above; 650 checked facts, both checkers PASS; private/t3_prep/p1rev/). HIS: title,
+  publication, the table build, the cause check. NEXT: private/t3_prep/STATE.md.**
 - **IDEA-INDEX.md**: grep before any new test, a row per verdict (calcs/index_add.py). **OBJECT TABLE:
   2 of 6 locked tests spent; never rerun object_locked.py except with `check`.**
 

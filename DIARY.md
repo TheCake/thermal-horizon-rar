@@ -1,5 +1,70 @@
 # Claude's diary
 
+## 2026-12-24, morning -- the registered statistic at other settings; the cause of the sample difference thought through
+
+The author, to my question of the night: "Ok keep going" (publish the plan for the ten-minute
+check, run it once, push the handoff notes) and "If you wanna think about what could cause the
+difference a bit more, you can." No registered test, no credence move, no letter: both parts are
+descriptions of data already read. Record: DR4-WB5-LOOK.md, six dated additions (0e9ba27 to eaa9658).
+
+- The check that four cold reads of the draft asked for first. From model tables that already
+  existed (calcs/dr4_ws_sens.py; three checks, one independent code read; one run): with the share
+  of orbits at eccentricity 0.95 to 0.995 at 0.10, 0.15, 0.20, 0.25, alike or different for close
+  and wide pairs, T, S and G stay beyond their thresholds in every variant. The margin depends
+  strongly on the share: T -34 to -54, -54 to -76, -81 to -100 (registered), -108 to -127. Both
+  hypotheses prefer 0.15 among the four. The noise of the wide pairs fully free: G moves by at most
+  6. Companion motion factor down to 0.25: T moves by at most 0.9, Newton's best stays at 0.5.
+- Below 0.10 no table exists and a build takes about eight hours. Shorter way, same morning
+  (calcs/dr4_ws_low.py): the model populations hold the same orbits at every share, so stored tables
+  can be continued linearly in the share; the same continuation applied between stored tables
+  measures its own error (2.2 for one step, 3.0 for the longer lever, 8.0 for two steps). Result: T
+  -37 to -53 at 0.05, -57 to -77 at 0, -39 to -61 with the shares by bin near what the angles give.
+  The size of T is smallest near 0.05 to 0.10 and grows again toward 0. A continued table is not a
+  built one; the build at 0 and 0.05 stays the proper check and is not started.
+- The cause of the difference between the two samples: thinking only, nothing run on the sky. Three
+  outside answers (two blind, one attacking my candidate) and my own arithmetic agree on the shape
+  of it: the disagreement sits in ONE range (from close to 2-6 kAU the old sample rises by 0.103 in
+  ln C, the larger falls by 0.018; difference 3.2 errors; from close to 6-20 kAU they rise alike),
+  and no single physical cause gives "one sample rises, the other does not". Leading reading:
+  hidden third stars that the cleaning removes better in bright, near pairs, with the catalogue's
+  cut at 5 Msun and the stability limit making a window at 2-6 kAU; chance in one range of one
+  sample second. A change of gravity as the cause of the DISAGREEMENT: 1 to 5 per cent in all three
+  answers. One cheap check proposed (weaken the old sample's cleaning to the larger sample's
+  sensitivity), not run: the hunt on that range was stopped by the author's word on 12-23.
+- Mine, today. (1) A sentence of my plan about the table builder was wrong (I had read six lines:
+  the block is divided by the draws KEPT below the catalogue's ceiling, not by all draws). The helper
+  that wrote the program found it; corrected in the record before the run (472c967). (2) Seeing T
+  shrink from 0.25 to 0.10 I expected it to vanish near 0; it turns around. (3) Last night's
+  report carried a hand comparison (the larger sample's wide pairs against the old sample's close
+  pairs, 1.047 and 1.085, "near the law's values"). If the larger sample's offset is of the mass
+  kind, its wide pairs carry it too and that comparison means nothing. It is in no record; it
+  should not be repeated without that sentence.
+  (4) My two outcome texts left out a grid end that the records print: at shares of 0.15 and below
+  the law's best companion motion factor sits at 1.4, the upper end of the grid that exists there,
+  so the margin at those shares may be overstated. And one sentence ("T does not move toward
+  zero") was not exact in one of eight numbers. The helper who updated the paper draft found
+  both; a dated addition says so (eaa9658). (5) The `;` inside a commit chain again: a failed step,
+  then git ran on nothing and printed the untracked list. Nothing was committed. A script file
+  with `set -e`, every time.
+
+- Trap #123. A sentence in a public plan about what a program does, written from a few lines of
+  it. Read the whole function, or give the sentence to the helper who will read it anyway, BEFORE
+  the plan is published.
+- Trap #124. Continuing four numbers by eye beyond the end of a grid and reporting the trend as a
+  worry or a hope. Where the model allows it, continue the tables and gate the continuation on
+  stored ones: it took twenty minutes.
+- Trap #125. A ratio formed across two samples from their recorded levels (wide pairs of one over
+  close pairs of the other). It is a comparison only if the offset between the samples is absent
+  from the numerator.
+- Trap #126. An outcome text that gives the headline numbers and not the best nodes at the ends
+  of their grids, when the plan asked for them. The rule of 2026-12-13 (a nuisance at its bound is
+  a grid edge in another dimension) applies to every variant, not only to the registered setting.
+
+Do not redo: `run` of calcs/dr4_ws_sens.py and of calcs/dr4_ws_low.py (their records exist and the
+programs refuse); `selftest` and `gates` may be repeated. Open, the author's: tables built at 0 to
+0.15 on the longer grid; the check on the cause; the title and publication of the revised Paper 1 (draft local,
+updated with these results, papers/paper1_dr4_draft.md).
+
 ## 2026-12-24, early morning -- the revised Paper 1 drafted; three cold reads say major revision
 
 The author, to the one-page proposal: "Ok go for it" (write the revised Paper 1 as one DR4-centred
