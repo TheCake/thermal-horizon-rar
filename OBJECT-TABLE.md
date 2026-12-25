@@ -1265,3 +1265,20 @@ from asking; or a one-function law of this family not holding at these radii. Pa
 the excess follows from how the nine were chosen. Nothing here is about the locked
 half or the class. No candidate is committed; no locked test is spent, four of six
 remain; no paper is edited; moves no credence.
+
+
+2026-12-25, a correction to section 3 (08:09 UTC by the clock). Section 3 keeps, as fixed
+facts that any reading taken from the table must also meet, "the 15 loose outer globular
+clusters of the host-pull check of 2026-12-11 (they show none of the effect ...)". That
+check took the clusters' masses from the catalogue's fitted mass-to-light column. The
+column does not follow the dispersions the same catalogue lists as measured: of the 15
+clusters 2 have no dispersion listed, and 6 of the other 13 lie more than 1.9 of their
+errors above what the catalogue's mass gives (5 at a line of 2), none that far below
+(calcs/seed_hostgate_recheck.py -> data/seed_hostgate_recheck.txt; PAPER4-SEED.md,
+fifteenth dated note to Addendum 4). Until the check is redone on measured dispersions
+the clusters are not a fixed fact, and a reading taken from the table is not required to
+imply that they show none of the effect. This is no evidence that they show it: double
+stars and tides are expected to raise a dispersion too, and few stars carry each value. The wide pairs of
+stars remain a fixed fact as section 3 states them. Nothing here is about the locked half
+or the class. No candidate is committed; no locked test is spent, four of six remain; no
+paper is edited; moves no credence.

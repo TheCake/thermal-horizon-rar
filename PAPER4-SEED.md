@@ -2670,3 +2670,104 @@ inward-concentrated mass of another kind (a halo supplies it; so would a
 mass-to-light ratio rising inward), a difference between gas-dominated
 disks and the star-dominated ones they were compared with, or the law at
 these radii.
+
+
+Fifteenth dated note to Addendum 4 (2026-12-25, 08:51 UTC by the clock;
+a correction; moves no credence and fires nothing). The cluster side of
+the first outcome (2026-12-11, 18:07 UTC: items (b), (c) as far as its
+six far clusters, (d), (e) as far as class C, (f), (g) and (j)) and the
+outcome of the pericentre door are withdrawn as dynamical verdicts until
+they are redone on measured velocity dispersions
+(calcs/seed_hostgate_recheck.py -> data/seed_hostgate_recheck.txt, run
+08:50 UTC, 11 of 11 checks passed; in a first run one check failed on two
+names spelled differently in the two files, neither among the clusters
+used, and no number changed when they were matched).
+
+What was done on 2026-12-11. The observed mass of each star cluster was
+its mass-to-light ratio in H. Baumgardt's catalogue over 1.87, the median
+of the clusters the recipe calls Newtonian. That gave "0.40 to 1.92"
+times the stellar mass, a mean f of -0.154 +- 0.017 over 15 clusters and
+-0.084 +- 0.009 over 26, and -0.125 +- 0.021 over the five clusters of
+the pericentre door (-0.067 +- 0.012 in the angle-averaged form).
+
+What the column is. It belongs to a model fitted to the velocity and the
+surface-density profiles together (item (h) said so and the walls named
+the Newtonian models), and I read it as a measurement of the motions
+without comparing it with them. The catalogue also lists the dispersions
+it measured. The error of its mass is 15 to 23 per cent for all 15
+clusters, whether they have 14 velocities or 183.
+
+What the recheck prints. Against sigma = sqrt(G M/(6 r_hm)) with the
+catalogue's own mass and half-mass radius, and taking the innermost
+listed dispersion:
+- 2 of the 15 clusters, Eridanus and AM 4, have no measured dispersion
+  listed;
+- 6 of the other 13 lie more than 1.9 of their errors above the model:
+  Palomar 5 (3.4), Palomar 3 (3.4), Palomar 13 (3.3), Sagittarius II
+  (2.7), Arp 2 (2.5) and Crater (1.97);
+- none lies more than 1.9 errors below, and all 13 lie above.
+The line of 1.9 is not a standard one and was set after the values had
+been seen. At 2 Crater falls out and the count is 5 of 13.
+The same six stand out against the model's own central dispersion, which
+is the highest the model has (1.92 for Crater to 3.0 errors; again 5 of
+13 at a line of 2). The 11 clusters that
+only the angle-averaged mean used add none on either side. Of the five
+clusters of the pericentre door three are among the six (Crater,
+Palomar 3, Sagittarius II), two at a line of 2. Crater is listed at 1.96
+(+0.99, -0.71) km/s where its catalogue mass gives 0.56, Palomar 3 at
+1.70 (+0.38, -0.30) where it gives 0.69.
+
+The sparse far clusters. With one estimator (mass inside the half-light
+radius from the listed dispersion, Wolf et al. 2010, over half the
+stellar mass at 1.87 Msun/Lsun; errors from the dispersion only) they
+stand two against two, on 16 to 33 stars each: Crater 8.0 (+10.1, -4.7)
+and Palomar 3 4.5 (+2.3, -1.5) read above their stars, by only 1.5 and
+2.4 of their errors; Palomar 4 0.65 (+0.33, -0.23) and Palomar 14 1.23
+(+0.70, -0.44) do not. Two limits: one inner bin stands here for an
+average over the whole cluster, and the ratio 1.87 was itself calibrated
+on the catalogue's column, in the clusters the recipe calls Newtonian;
+over their range of 1.49 to 2.55 Crater reads 5.8 to 10.0 and Palomar 3
+3.3 to 5.7. Of the other two far clusters of item (c), NGC 2419 reads
+1.23 (+0.27, -0.21) on 183 stars and Eridanus has nothing to read.
+
+Withdrawn.
+- The verdict FAIL of class C, its two means and "0.40 to 1.92"; the f
+  of the six far clusters in (c).
+- The two forecasts counted as hits on that ground: class C FAIL in (e)
+  and DOOR CLOSED.
+- By the reading rule, "candidate 1 FAILS as the single reason", which
+  rested on class C being FAIL. Without class C the rule gives UNDECIDED;
+  it does not give HOLDS, since class D is FAIL.
+- "The split runs between kinds of object, not between places". It
+  becomes a hypothesis.
+- DOOR CLOSED for the pericentre door. The door is open again.
+- What was drawn from clusters that show nothing: the setting aside of
+  candidates 2 (time) and 3 (number of bodies) and the weakening of
+  candidate 4 (room) in (f) and (j), the density line of (g) as a line
+  between what shows the effect and what does not, the f of AM 4, and
+  the later remarks of this addendum that clusters show nothing. The
+  clusters' crossing times in (f) came from the catalogue mass too.
+- In (h), that the studies of single objects "agree in direction". The
+  published 2.04 (+2.19, -1.06) km/s of Crater is close to the
+  catalogue's 1.96; the 0.56 of its mass lies 1.4 of its errors below.
+  Its authors find no significant evidence of dark matter. The value
+  does not decide.
+
+What stands, because it did not use this column.
+- Class D, the 46 dwarf galaxies, with its marks and its walls: it rests
+  on their own measured dispersions.
+- The thinness door, computed on rotation curves: a switch on mean
+  density near 0.04 Msun/pc3 fails in galaxy disks. Only the reason for
+  choosing that density came from the clusters, and its closing remark
+  that the line "describes the two kinds" is now part of the hypothesis.
+- The computations of the fourth to the sixth note, on dwarfs and disks.
+- The pericentre distances, and the published values quoted in (h).
+
+What this does not say. It is no evidence that clusters show the effect.
+Unresolved double stars, tides and stars that do not belong are expected
+to raise a dispersion, and few stars carry each value. The
+formula gives a typical dispersion, not one at the radius of the data;
+that is why the central value of the model is set beside it. No new f is
+given. A redo needs its own plan, written before it is computed: the
+estimator, the stellar masses from star counts, the treatment of double
+stars, and what is done with clusters that have no listed dispersion.

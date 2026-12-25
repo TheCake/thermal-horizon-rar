@@ -1,0 +1,82 @@
+Recheck of the cluster input of the host-pull check of 2026-12-11 (calcs/seed_hostgate_recheck.py)
+It checks the input. It gives no new value of f and no new verdict.
+
+Checks
+  CHECK PASS: cluster table is the file of 2026-12-11 (sha256)
+  CHECK PASS: dispersion file is the downloaded file (sha256)
+  CHECK PASS: one-dimensional: list of used clusters equals data/seed_hostgate.txt (15 clusters)
+  CHECK PASS: one-dimensional: the mean of 2026-12-11 is returned from the same input (-0.154 +- 0.017)
+  CHECK PASS: angle-averaged: list of used clusters equals data/seed_hostgate.txt (26 clusters)
+  CHECK PASS: angle-averaged: the mean of 2026-12-11 is returned from the same input (-0.084 +- 0.009)
+  CHECK PASS: every row of the dispersion file is read (2095 rows, 0 not read)
+  CHECK PASS: every name of the dispersion file is in the cluster table, so "none listed" is no spelling matter (155 names; not found: none)
+  CHECK PASS: the quoted dispersion of Crater is in the file (1.96 +0.99 -0.71 km/s)
+  CHECK PASS: the quoted dispersion of Pal_3 is in the file (1.70 +0.38 -0.30 km/s)
+  CHECK PASS: the clusters of the one-dimensional mean are all in the angle-averaged one (15 in 26)
+
+dM/M = relative error of the catalogue mass; sigma in km/s; r of the bin and R_h (projected) in arcsec
+Gamma_W: errors from the dispersion only; at a stellar M/L of 1.49 or 2.55 multiply by 1.26 or 0.73
+mean: 1 = in both means of 2026-12-11, 2 = in the angle-averaged one only
+  cluster        mean   R_GC  N_RV   M/L   err  dM/M    R_h      r type          measured expected  errors  sig0  errors  Gamma_W     up   down
+  Crater            1  147.0    33  1.29  0.29  0.20   27.4   21.4 RV    1.96 +0.99 -0.71     0.56    +2.0   0.6    +1.9     7.97  10.08   4.73
+  Pal_4             1  104.0    23  0.81  0.15  0.18   32.3   26.7 RV    0.88 +0.20 -0.17     0.72    +0.9   0.8    +0.5     0.65   0.33   0.23
+  Pal_3             1   98.2    22  1.45  0.27  0.18   43.8   24.1 RV    1.70 +0.38 -0.30     0.69    +3.4   0.8    +3.0     4.54   2.26   1.46
+  NGC_2419          1   95.9   183  1.61  0.24  0.15   46.1   38.2 RV    5.51 +0.57 -0.49     4.61    +1.8   5.1    +0.8     1.23   0.27   0.21
+  Eridanus          1   89.8    14  0.74  0.15  0.20   33.2                   none listed     0.59           0.7
+  Pal_14            1   68.5    16  1.70  0.32  0.19   77.5   77.1 RV    0.71 +0.18 -0.14     0.60    +0.8   0.7    +0.1     1.23   0.70   0.44
+  Sagittarius_II    1   59.5    23  2.43  0.52  0.18   90.0   85.7 RV    1.40 +0.31 -0.24     0.74    +2.7   0.8    +2.5     4.51   2.22   1.41
+  Pyxis             1   38.6    43  2.41  0.40  0.16   96.3   65.1 RV    1.24 +0.23 -0.18     0.99    +1.4   1.1    +0.8     1.95   0.79   0.53
+  AM_4              1   24.6    14  3.59  0.74  0.20   45.9                   none listed     0.22           0.2
+  Pal_13            1   24.6    20  1.79  0.34  0.19  103.0   44.1 RV    0.99 +0.25 -0.19     0.36    +3.3   0.5    +2.6     7.36   4.18   2.55
+  NGC_7492          1   23.6    25  1.02  0.18  0.17   64.4   39.9 RV    1.32 +0.30 -0.22     1.15    +0.8   1.3    +0.1     0.68   0.35   0.21
+  Arp_2             1   21.4    49  1.89  0.32  0.17  102.0   48.6 RV    1.97 +0.39 -0.31     1.20    +2.5   1.3    +2.2     2.68   1.17   0.78
+  Ter_8             1   20.4    73  2.19  0.48  0.22  113.6   67.1 RV    1.68 +0.26 -0.21     1.60    +0.4   1.8    -0.5     1.23   0.41   0.29
+  NGC_5053          1   18.0    55  2.16  0.50  0.23  145.8   58.8 P22   2.19 +0.75 -0.78     1.63    +0.7   1.8    +0.5     2.03   1.63   1.19
+  Pal_5             1   17.3    46  1.66  0.30  0.18  192.0  129.1 RV    1.30 +0.26 -0.21     0.59    +3.4   0.7    +2.9     4.25   1.87   1.26
+  Rup_106           2   18.0    31  1.38  0.24  0.17   75.9   74.5 RV    1.47 +0.38 -0.29     1.48    -0.0   1.6    -0.3     0.66   0.39   0.24
+  Ter_7             2   16.9    45  2.00  0.35  0.17   53.9   20.5 RV    1.09 +0.24 -0.18     1.15    -0.2   1.3    -0.9     0.67   0.33   0.20
+  NGC_5466          2   16.5    68  1.35  0.19  0.13  122.2   53.6 P22   1.95 +0.26 -0.25     1.71    +1.0   1.9    +0.2     0.87   0.25   0.21
+  IC_4499           2   15.8    68  2.21  0.38  0.17  112.0   67.5 VB21  2.58 +0.55 -0.50     2.68    -0.2   2.9    -0.6     1.00   0.47   0.35
+  Pal_12            2   15.3    24  1.25  0.24  0.19   78.8   78.6 RV    0.88 +0.28 -0.24     0.65    +1.0   0.7    +0.8     1.10   0.81   0.52
+  NGC_6426          2   14.4    33  2.03  0.68  0.33   51.8   39.7 VB21  2.58 +0.76 -0.72     2.58    +0.0   2.8    -0.3     0.96   0.65   0.46
+  ESO_280-SC06      2   13.4    18  5.29  2.39  0.41   69.1   54.9 RV    1.70 +0.40 -0.30     1.72    -0.1   1.8    -0.3     2.66   1.40   0.86
+  NGC_288           2   12.2   549  2.22  0.12  0.04  134.0   13.9 LI22  3.15 +0.30 -0.30     2.84    +1.0   3.1    +0.2     1.33   0.27   0.24
+  NGC_6101          2   10.4    71  2.50  0.45  0.18  136.9   14.5 LI22  3.49 +0.27 -0.27     3.00    +1.8   3.3    +0.7     1.67   0.27   0.25
+  E_3               2    9.1    15  1.13  0.21  0.18  114.9   81.0 VB21  1.02 +0.30 -0.26     0.58    +1.7   0.6    +1.6     2.01   1.35   0.89
+  Pal_11            2    8.7    13  1.50  0.61  0.40   89.7   64.2 VB21  1.31 +0.84 -1.13     1.02    +0.3   1.1    +0.2     1.10   1.86   1.08
+
+Counts (lines: 1.9 and 2 errors of the measured value)
+  one-dimensional mean, 15 clusters: 2 with no measured dispersion (AM_4, Eridanus)
+    against the value expected by the formula: 6 of 13 more than 1.9 errors above (Pal_5 3.38, Pal_3 3.36, Pal_13 3.33, Sagittarius_II 2.73, Arp_2 2.49, Crater 1.97); 0 more than 1.9 errors below
+    against the value expected by the formula: 5 of 13 more than 2.0 errors above (Pal_5 3.38, Pal_3 3.36, Pal_13 3.33, Sagittarius_II 2.73, Arp_2 2.49); 0 more than 2.0 errors below
+      on either side at any distance: 13 above, 0 below
+    against the central value of the catalogue model: 6 of 13 more than 1.9 errors above (Pal_5 2.86, Pal_3 3.00, Pal_13 2.58, Sagittarius_II 2.50, Arp_2 2.16, Crater 1.92); 0 more than 1.9 errors below
+    against the central value of the catalogue model: 5 of 13 more than 2.0 errors above (Pal_5 2.86, Pal_3 3.00, Pal_13 2.58, Sagittarius_II 2.50, Arp_2 2.16); 0 more than 2.0 errors below
+      on either side at any distance: 12 above, 1 below
+  angle-averaged mean, 26 clusters: 2 with no measured dispersion (AM_4, Eridanus)
+    against the value expected by the formula: 6 of 24 more than 1.9 errors above (Pal_5 3.38, Pal_3 3.36, Pal_13 3.33, Sagittarius_II 2.73, Arp_2 2.49, Crater 1.97); 0 more than 1.9 errors below
+    against the value expected by the formula: 5 of 24 more than 2.0 errors above (Pal_5 3.38, Pal_3 3.36, Pal_13 3.33, Sagittarius_II 2.73, Arp_2 2.49); 0 more than 2.0 errors below
+      on either side at any distance: 20 above, 4 below
+    against the central value of the catalogue model: 6 of 24 more than 1.9 errors above (Pal_5 2.86, Pal_3 3.00, Pal_13 2.58, Sagittarius_II 2.50, Arp_2 2.16, Crater 1.92); 0 more than 1.9 errors below
+    against the central value of the catalogue model: 5 of 24 more than 2.0 errors above (Pal_5 2.86, Pal_3 3.00, Pal_13 2.58, Sagittarius_II 2.50, Arp_2 2.16); 0 more than 2.0 errors below
+      on either side at any distance: 18 above, 6 below
+  five clusters of the pericentre door, 5 clusters: 0 with no measured dispersion
+    against the value expected by the formula: 3 of 5 more than 1.9 errors above (Pal_3 3.36, Sagittarius_II 2.73, Crater 1.97); 0 more than 1.9 errors below
+    against the value expected by the formula: 2 of 5 more than 2.0 errors above (Pal_3 3.36, Sagittarius_II 2.73); 0 more than 2.0 errors below
+      on either side at any distance: 5 above, 0 below
+    against the central value of the catalogue model: 3 of 5 more than 1.9 errors above (Pal_3 3.00, Sagittarius_II 2.50, Crater 1.92); 0 more than 1.9 errors below
+    against the central value of the catalogue model: 2 of 5 more than 2.0 errors above (Pal_3 3.00, Sagittarius_II 2.50); 0 more than 2.0 errors below
+      on either side at any distance: 5 above, 0 below
+
+The six far clusters of the outcome of 2026-12-11, by the dispersion the catalogue lists
+  Crater     N_RV  33: Gamma_W 7.97 +10.08 -4.73; (Gamma_W - 1)/error +1.5; 5.84 to 10.00 over the range of stellar M/L; catalogue M/L over 1.87: 0.69
+  Pal_3      N_RV  22: Gamma_W 4.54 +2.26 -1.46; (Gamma_W - 1)/error +2.4; 3.33 to 5.70 over the range of stellar M/L; catalogue M/L over 1.87: 0.78
+  Pal_4      N_RV  23: Gamma_W 0.65 +0.33 -0.23; (Gamma_W - 1)/error -1.1; 0.47 to 0.81 over the range of stellar M/L; catalogue M/L over 1.87: 0.43
+  Pal_14     N_RV  16: Gamma_W 1.23 +0.70 -0.44; (Gamma_W - 1)/error +0.5; 0.90 to 1.55 over the range of stellar M/L; catalogue M/L over 1.87: 0.91
+  Eridanus   N_RV  14: none listed
+  NGC_2419   N_RV 183: Gamma_W 1.23 +0.27 -0.21; (Gamma_W - 1)/error +1.1; 0.90 to 1.54 over the range of stellar M/L; catalogue M/L over 1.87: 0.86
+  Crater, published dispersion 2.04 +2.19 -1.06 km/s: 1.4 of its errors above the 0.56 of the catalogue mass
+
+Relative error of the catalogue mass over the 15 clusters: 0.15 to 0.23, with 14 to 183 velocities
+
+Checks: 11 of 11 passed
