@@ -4,18 +4,34 @@
 of the universe's own horizon? A research program that tests that idea hard, run as
 an open human + AI collaboration.**
 
-*(Updated 2026-12-23. The citable versions of the results are the three papers:
-[papers/paper1_wide_binaries.md](papers/paper1_wide_binaries.md) and
-[papers/paper2_rar_coefficients.md](papers/paper2_rar_coefficients.md), archived
-at DOI [10.5281/zenodo.22050990](https://doi.org/10.5281/zenodo.22050990), and
-[papers/paperF_hubble_meter.md](papers/paperF_hubble_meter.md) (a Hubble-constant
-meter built from the a0 = cH0/2pi inversion), archived at DOI
-[10.5281/zenodo.22923373](https://doi.org/10.5281/zenodo.22923373).
-The archived copies of the first two are drafts of September 2026 and predate
-corrections 22 to 27; the files in this repository are the current drafts.
-[PAPER.md](PAPER.md) is the frozen internal record the first two grew from, kept
-with a running errata block. This is an active research program, not a settled
-result, and none of it has yet been peer-reviewed.)*
+Updated 2026-12-25. The papers and their states:
+
+- [Paper 1](papers/paper1_wide_binaries.md), wide binaries (version 0.23): its limit
+  is withdrawn and its excess is not established; two photometric results stand; a
+  later Gaia DR4 test prefers Newtonian gravity to the law at full strength and does
+  not constrain weaker strengths.
+- [Paper 2](papers/paper2_rar_coefficients.md), galaxy coefficients (version 0.17,
+  new title): the fitted coefficient, screening index and scale stand; the scale as a
+  derived value and the reversal in gas-dominated galaxies do not; whether the scale
+  changes with redshift is open.
+- [Paper 3](papers/paper3_mechanism.md), a thermal-horizon mechanism: archived, not
+  maintained; its mathematics stands as statements about a model, but the exchange it
+  proposes falls short of the required rate by a factor of about 40.
+- [Paper F](papers/paperF_hubble_meter.md), a Hubble-constant meter from galaxy
+  rotation curves: archived, not maintained; the fitted scale stands, its conversion
+  to H₀ depends on which expansion rate sets the scale.
+- [PAPER.md](PAPER.md), the internal record that Papers 1 and 2 grew from: archived
+  with its errata.
+- [PAPER4-SEED.md](PAPER4-SEED.md), an essay of ideas: archived as a dated
+  speculation.
+
+Papers 1 and 2 are deposited at DOI
+[10.5281/zenodo.22050990](https://doi.org/10.5281/zenodo.22050990) and Paper F at DOI
+[10.5281/zenodo.22923373](https://doi.org/10.5281/zenodo.22923373). The deposited
+copies of Papers 1 and 2 are drafts of September 2026: they predate corrections 22 to
+27 and the later notices of corrections 28 to 30, and they still state claims that
+are withdrawn here. This is an active research program, not a settled result, and
+none of it has yet been peer-reviewed.
 
 ---
 
@@ -114,10 +130,12 @@ Highlights (each number has a script, an output file, and a row in the audited
   contain the predicted ½), the screening index is consistent with ½, and hierarchical fits return
   a₀ = (1.04–1.13)×10⁻¹⁰ m s⁻², consistent with the horizon temperature scale cH₀/2π.
 - **A mechanism candidate exists but carries low credence.** A thermal-horizon
-  mechanism is developed in a third, unpublished paper; after our own tests struck
-  down its strongest form we carry it at roughly 8%. None of the measurements above
-  depend on it. (Its core lending process is even buildable on a superconducting
-  circuit bench, which would validate the mechanism class, not gravity itself.)
+  mechanism is developed in a third, unpublished paper (archived on 2026-12-25). By
+  our own calculation the exchange it proposes falls short of the required rate by a
+  factor of about 40. We give the mechanism roughly 8 per cent, conditional on the
+  low-acceleration anomaly being real. None of the measurements above depend on it.
+  (Its core lending process is even buildable on a superconducting circuit bench,
+  which would validate the mechanism class, not gravity itself.)
 
 ## Where this sits in the wide-binary debate
 
@@ -272,8 +290,8 @@ This program's identity is its discipline:
   mass-to-light ratio of the stellar disk. A clearly negative value is obtained only
   with stellar disks 2.5 to 3.5 times heavier than the population value; at the
   population value the coefficient is consistent with zero. Paper 2 (Section 8) withdraws the
-  reversal as an established result and states what stays open. The latest is
-  correction 27: Paper 1 had formed each pair's relative velocity by differencing the
+  reversal as an established result and states what stays open. Correction 27:
+  Paper 1 had formed each pair's relative velocity by differencing the
   two stars' catalogued proper-motion components directly, without removing the turn of
   the east and north axes between the two positions on the sky. With that term removed
   and the paper's numbers recomputed on the same 14,071 pairs, the median ratio falls from
@@ -285,7 +303,8 @@ This program's identity is its discipline:
   in the same correction: they had been made a day before the noise term of the model's
   selection window took its present value and had not been run again. That limit was
   withdrawn on 2026-12-16 (the notice of that date in Paper 1).
-  Wrong things die fast and publicly here.
+  Corrections 28 to 30 came after correction 27; they are in the dated notices, the
+  abstracts and the errata of the papers. Wrong things die fast and publicly here.
 - **Signed falsifiers.** [PREDICTIONS.md](PREDICTIONS.md) lists the predictions with
   numeric kill conditions, including the parameter-free ones (example: the tail
   exponent can never exceed ¾; one clean void galaxy beyond that kills the
@@ -331,9 +350,8 @@ whole galaxy side, including the Hubble-meter stages, is plain CPU, and
 the binary fits' posterior cubes are committed so downstream analyses
 re-run without refitting.
 
-Start reading with the three papers in [papers/](papers/) (or the archived PDFs
-at [10.5281/zenodo.22050990](https://doi.org/10.5281/zenodo.22050990) and
-[10.5281/zenodo.22923373](https://doi.org/10.5281/zenodo.22923373)), then
+Start reading with the abstracts of Papers 1 and 2 ([papers/](papers/); the
+deposited PDFs are older drafts with the earlier abstracts), then
 [NOTES-horizon-inertia.md](NOTES-horizon-inertia.md) (the chronological lab
 notebook, retractions included) and [LOG.md](LOG.md) (the one-line-per-stage
 program log).

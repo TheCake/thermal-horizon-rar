@@ -4582,3 +4582,14 @@ here from printed digits.
    those numbers, of other statistics and cuts, point the same way). The difference between the
    two samples at 2 to 6 kAU stays unexplained, and chance is not excluded. No letter, no cell,
    no probability moves.
+
+## Dated addition, 2026-12-25, 16:25 UTC: a word corrected, the form of the law that WB5 tested
+
+The section "Status and terms" of this file (line 11) calls the law that WB5 tested against
+Newton "the modified-inertia law". That is wrong. The law was tested in its quasi-linear field
+form, with the Sun's observed field (2.1456e-10 m/s^2) read as the total field and averaged over
+angle. PREREG-DR4-WB1.md says so in its section 4 (line 137), and WB5 used the tables of that
+form.
+
+No number of this file depends on the word: the factors it quotes for the law come from those
+tables. Nothing was run for this addition. No letter, no cell, no probability moves.

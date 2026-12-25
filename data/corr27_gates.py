@@ -96,7 +96,10 @@ assert len(_dr) == 1 and len(_p25) <= 1, ("draft line / paragraph of correction 
 DRAFT, APPA = PL[_dr[0]], "\n".join(PL[_a0:_a1])
 BODY = "\n".join(l for i, l in enumerate(PL) if i != _dr[0] and not _a0 <= i < _a1)
 ZONE = set(_dr) | set(_p25) | set(range(_a0, _a1))          # where the values of draft 0.21 may stand (G27-8)
-ABSTRACT = P1.split("## Abstract")[1].split("## 1.")[0].strip()
+# advanced 2026-12-25 (correction 30): the abstract of draft 0.22, whose numbers are looked up below, stands in
+# an appendix at the end; G27-10 counts the words of both abstracts
+ABSTRACT = P1.split("## Appendix: abstract of version 0.22 (superseded; kept for the record)\n")[1].strip()
+ABSTRACT_NOW = P1.split("## Abstract\n")[1].split("## 1.")[0].strip()
 P2DRAFT = next(l for l in P2.split("\n") if l.startswith("*Draft "))
 P2BODY = "\n".join(l for l in P2.split("\n") if not l.startswith("*Draft "))
 _pred = re.sub(r"\s+", " ", rd(ROOT, "PREDICTIONS.md"))     # wrapped; the annotation of 2026-12-14 only
@@ -892,13 +895,15 @@ got = {k: (m.group(1).lower() if m else None) for k, m in word.items()}
 last = max(int(x) for x in re.findall(r"\(correction (\d+)[),]", APPA))
 ok = set(got.values()) == {W(CORRECTION)} and last == CORRECTION
 ok &= f"corrections 22 to {CORRECTION}" in README and f"correction {CORRECTION}" in README
-ok &= DRAFT.startswith(f"*Draft 0.22 (2026-12-14): correction {CORRECTION}.") and P2DRAFT.startswith("*Draft 0.16 (")
+# advanced 2026-12-25 (correction 30): the heads are 0.23 and 0.17; the 0.22 and 0.16 entries persist unstarred
+ok &= DRAFT.startswith("*Draft 0.23 (2026-12-25): correction 30.") and P2DRAFT.startswith("*Draft 0.17 (")
+ok &= f" Draft 0.22 (2026-12-14): correction {CORRECTION}." in DRAFT and " Draft 0.16 (2026-12-14" in P2DRAFT
 ok &= f"**E9 (correction #{CORRECTION}, 2026-12-14" in _ERR and "See Paper 1 draft ≥ 0.22" in E9
 gate("G27-9", ok, "(" + "; ".join(f"{k}: {v}" for k, v in got.items()) + f"; last correction of Appendix A: {last})")
 
 # ============================================================================================== G27-10
-nw = len(ABSTRACT.split())
-gate("G27-10", nw <= 250, f"({nw} words)")
+nw, nw0 = len(ABSTRACT_NOW.split()), len(ABSTRACT.split())
+gate("G27-10", 0 < nw <= 250 and 0 < nw0 <= 250, f"({nw} words; that of draft 0.22 {nw0})")
 
 # ============================================================================================== G27-11
 longest, in_refs = (0, 0, ""), False

@@ -25,9 +25,12 @@ def gate(name, ok, detail=""):
 
 
 # ---------------------------------------------------------------- structure --
-abstract = TXT.split("## Abstract")[1].split("## 1.")[0].strip()
+# advanced 2026-12-25 (correction 30): G1 counts the abstract; the alpha-sector needles below (G26) read the
+# abstract of draft 0.22, which stands in an appendix at the end
+abstract = TXT.split("## Abstract\n")[1].split("## 1.")[0].strip()
 n_abs = len(abstract.split())
-gate("G1 abstract <= 250 words", n_abs <= 250, f"{n_abs} words")
+gate("G1 abstract <= 250 words", 0 < n_abs <= 250, f"{n_abs} words")
+abstract = TXT.split("## Appendix: abstract of version 0.22 (superseded; kept for the record)\n")[1].strip()
 
 
 def prose_lines():

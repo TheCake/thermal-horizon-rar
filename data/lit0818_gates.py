@@ -156,12 +156,12 @@ gate("G3c no comparison numeric in new text absent from the computation output",
 gate("G4a paper2 draft advanced to 0.7 dated 2026-08-18",
      "Draft 0.7 (2026-08-18)" in p2)
 gate("G4b paper2 draft line carries the engagement note",
-     "a₀(z) measurement engaged (MIGHTEE-HI/LADUMA)" in p2.split("\n")[4])
+     "a₀(z) measurement engaged (MIGHTEE-HI/LADUMA)" in next(l for l in p2.split("\n") if l.startswith("*Draft ")))  # advanced 2026-12-25 (correction 30): lines were added above it
 # 2026-09-01: draft 0.11 now heads the line; presence check like G4a.
 gate("G4c paper3 draft advanced to 0.10 dated 2026-08-18",
      "Draft 0.10 (2026-08-18)" in p3)
 gate("G4d paper3 draft line carries the engagement note",
-     "a₀(z) measurement engaged (MIGHTEE-HI/LADUMA)" in p3.split("\n")[4])
+     "a₀(z) measurement engaged (MIGHTEE-HI/LADUMA)" in next(l for l in p3.split("\n") if l.startswith("*Draft ")))  # advanced 2026-12-25 (correction 30): a line was added above it
 
 # --------------------------------------------------------------------- G5
 

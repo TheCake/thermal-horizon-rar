@@ -575,7 +575,9 @@ ok8 &= (f"had expected a result outside them with probability {1 - Decimal(win)}
 # line persists unstarred
 ok8 &= "twenty-seven are on record" in P1 and "twenty-five are on record" not in P1 \
     and "twenty-four are on record" not in P1
-ok8 &= "*Draft 0.22 (" in P1 and "*Draft 0.21 (" not in P1 and "Draft 0.21 (2026-12-03)" in P1 \
+# advanced 2026-12-25 (correction 30): the head is 0.23; the 0.22 entry persists unstarred
+ok8 &= "*Draft 0.23 (" in P1 and "*Draft 0.22 (" not in P1 and "Draft 0.22 (2026-12-14)" in P1
+ok8 &= "*Draft 0.21 (" not in P1 and "Draft 0.21 (2026-12-03)" in P1 \
     and "correction 25" in P1 and "PREREG-P1-TRANSFER.md" in P1
 # the August measurement of the same difference (stage 8L-b): the two family means as its read printed them
 aug =[re.search(r"^SIGN \[" + fam + r"\]: d_alpha = ([+-][0-9.]+) -> WITHIN-SYSTEMATIC", A8, re.M).group(1)
@@ -672,7 +674,9 @@ ok9 &= has("the full-sample amplitudes rose from {e} and {f} to {a} and {b}, out
 # 2026-12-03) and keeps "twenty-five are on record" (G25-8 above); the README needles follow with their own comment.
 # advanced 2026-12-14 (correction #27; P1 0.22, P2 0.16): the head of Paper 2's draft line is 0.16 and the 0.15
 # line persists unstarred; both papers and the README carry twenty-seven; the README reads "corrections 22 to 27".
-ok9 &= "*Draft 0.16 (" in P2 and "*Draft 0.15 (" not in P2 and "Draft 0.15 (2026-12-14)" in P2 \
+# advanced 2026-12-25 (correction 30): the head is 0.17; the 0.16 entry persists unstarred
+ok9 &= "*Draft 0.17 (" in P2 and "*Draft 0.16 (" not in P2 and "Draft 0.16 (2026-12-14" in P2
+ok9 &= "*Draft 0.15 (" not in P2 and "Draft 0.15 (2026-12-14)" in P2 \
     and "Draft 0.14 (2026-12-03)" in P2 and "Draft 0.13 (2026-12-02)" in P2 and "twenty-four" not in P2.lower()
 ok9 &= "Twenty-seven corrections logged during the program" in P2 \
     and "The program logged twenty-seven corrections" in P2

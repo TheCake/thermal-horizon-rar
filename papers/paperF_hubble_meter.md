@@ -1,5 +1,7 @@
 # A Hubble meter from galaxy rotation curves: a first execution of the a0-to-H0 inversion
 
+*Archived on 2026-12-25. This draft is not maintained and does not state the program's present view. The acceleration scale fitted to the 78 galaxies and the division of distances by their origin stand. The reading H0 = 65.4 +- 5.0 (statistical) +- 0.5 (convergence) km/s/Mpc, 65.4-70.4 across functions, holds only if the scale follows today's expansion rate; with the constant de Sitter rate the same data read 79.0, outside the range the method was tested on (to about 75). The statement that a rising scale is supported at both measured epochs no longer summarizes the evidence, because a later fit to 100 galaxies at redshift 0.6 to 2.5 was undecided and prefers a constant scale.*
+
 **Draft 0.5 — post-referee + PDF-level cold read (2026-09-23; the
 outward-artifact rule applied to the rendered PDF by a fresh
 reader, FIX-THEN-SEND adopted in full: three leaked verification
@@ -976,7 +978,7 @@ instrument:
 earlier papers of this program. The (v) tags and this note are
 stripped from the rendered PDF.]
 
-- Cadoni M., Tuveri M., 2019, Phys. Rev. D 99, 084042
+- Cadoni M., Tuveri M., 2019, Phys. Rev. D 100, 024029
   (arXiv:1904.11835). (v)
 - Ciocan B. I., et al., 2026, MUSE-DARK III (arXiv:2604.22613). (v)
 - Gillot J., 2026, Eur. Phys. J. C, accepted (arXiv:2507.11524). (v)

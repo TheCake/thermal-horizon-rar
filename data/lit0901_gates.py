@@ -82,7 +82,9 @@ gate("G5", "Rostami, Rezazadeh & Rostampour" in P3 and "arXiv:2511.05632" in P3
 # between the two stars removed; Paper 2 follows in the numbers it quotes
 # from Paper 1, its head reading "Draft 0.16 (2026-12-14, same day)"; the
 # 0.21 and 0.15 lines persist unstarred; P3 head unchanged).
-gate("G6", "*Draft 0.22 (2026-12-14)" in P1 and "*Draft 0.21 (" not in P1
+# advanced 2026-12-25 (correction 30): the heads are 0.23 and 0.17; 0.22 and 0.16 persist unstarred
+gate("G6", "*Draft 0.23 (2026-12-25)" in P1 and "*Draft 0.22 (" not in P1
+     and "Draft 0.22 (2026-12-14)" in P1 and "*Draft 0.21 (" not in P1
      and "Draft 0.21 (2026-12-03)" in P1 and "Draft 0.20 (2026-12-02)" in P1
      and "Draft 0.19 (2026-10-30)" in P1
      and "Draft 0.18 (2026-10-18)" in P1
@@ -92,7 +94,8 @@ gate("G6", "*Draft 0.22 (2026-12-14)" in P1 and "*Draft 0.21 (" not in P1
      and "Draft 0.13 (2026-09-18)" in P1
      and "Draft 0.12 (2026-09-04)" in P1
      and "Draft 0.9 (2026-09-01)" in P1
-     and "*Draft 0.16 (2026-12-14" in P2 and "*Draft 0.15 (" not in P2
+     and "*Draft 0.17 (2026-12-25)" in P2 and "*Draft 0.16 (" not in P2
+     and "Draft 0.16 (2026-12-14" in P2 and "*Draft 0.15 (" not in P2
      and "Draft 0.15 (2026-12-14)" in P2 and "Draft 0.14 (2026-12-03)" in P2
      and "Draft 0.13 (2026-12-02)" in P2
      and "Draft 0.12 (2026-10-30)" in P2

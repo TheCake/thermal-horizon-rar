@@ -2771,3 +2771,36 @@ that is why the central value of the model is set beside it. No new f is
 given. A redo needs its own plan, written before it is computed: the
 estimator, the stellar masses from star counts, the treatment of double
 stars, and what is done with clusters that have no listed dispersion.
+
+Dated note to this file as a whole (2026-12-25, 16:25 UTC by the clock).
+The essay is archived as a dated speculation. It is not maintained and
+was never evidence. Its text and its notes stay as written.
+
+Premises that the record does not support:
+- Confirmation (Part A). The essay asks what opens if the effect is
+  confirmed, with Gaia DR4 as the first occasion. The one completed DR4
+  test on wide pairs prefers Newtonian gravity to the law at full
+  strength, scaled to today's expansion rate, by 81 to 100 units of
+  log-evidence. It assumes 20 per cent very eccentric orbits and fits
+  close pairs only with errors enlarged 4 to 12 times. Weaker strengths
+  are not constrained (registration and result: DR4.md, section 9G, and
+  data/dr4_wb5_read.txt).
+- "Our measured c₁ = ½" (A.3; also B.1 and B.2). The galaxy fits give
+  0.26 to 0.45 depending on the treatment of the mass-to-light ratio,
+  and galaxy bootstraps exclude neither ½ nor ¼
+  (papers/paper2_rar_coefficients.md).
+- A temperature that runs with H(z) (A.3). The 2019 derivation uses the
+  constant de Sitter rate; today's rate and growth with H(z) are this
+  program's reading. A fit to 100 galaxies at redshift 0.6 to 2.5
+  prefers a constant scale to growth and was undecided by its own rule,
+  which returned "undecided" for nearly any truth in trials
+  (PREDICTIONS.md, P3). Published lensing disfavours the metric printed
+  in the 2019 paper.
+- That the effect acts along a body's path and not through the field, as
+  a measured property ("trajectory-carried"; A.1, B.1). It was read from
+  wide-binary fits that are superseded.
+
+The star-cluster readings of Addendum 4 are withdrawn (its fifteenth
+note), because they used a catalogue's modelled masses and not measured
+star speeds. The predictions that grew from this file keep their own
+entries in PREDICTIONS.md.
