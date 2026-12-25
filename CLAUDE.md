@@ -9,31 +9,31 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-24 18:50 UTC = 19:50 CET; state: private/t3_prep/STATE.md)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-25 11:27 UTC = 12:27 CET; state: private/t3_prep/STATE.md)
 
 - Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8),
   §9B (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions (a3d2a43, 1a235e7).
 - **Test 3 STOPPED: contributes 0, never restarted, Test 4 not run; DESCRIPTIVE READ (14,070
   pairs): no letter.** 8 moves only by Test 5 or P10.
-- **DR4 tests WB1 to WB4 (§9C to §9F) each STOPPED; 0. WB5 (§9G 445c47d; registration e46d11e; read
-  24d6ba7, 12-21 22:57 UTC): LIMIT (full strength vs 0 ONLY), CELL -3, 35 -> 32, mechanism 8. Wide pairs
-  are READ. FROZEN: every calcs/dr4_wb1_* to dr4_wb5_* file, their records; nothing of them is rerun.**
-- **WB5's STATISTIC UNDER OTHER SETTINGS (12-24, DR4-WB5-LOOK.md, 0e9ba27 to dfcda3f; descriptive, no
-  letter): share of very eccentric orbits 0.10 / 0.15 / 0.20 / 0.25 from stored tables: thresholds met
-  in every variant, T -34..-54 / -54..-76 / -81..-100 / -108..-127; by CONTINUATION (not built
-  tables; method error 2.2-3.0 and 8.0) -37..-53 at 0.05, -57..-77 at 0. TABLES BUILT at 0.10 on the
-  read's full grid (7.5 h GPU; A:/PhysicsResearch_ws/tables_w10): T -34.3, -44.4, -48.1, -53.5; the
-  longer grid moved T toward zero by at most 0.40, so the grid-end limit (eaa9658) is lifted at 0.10
-  ONLY; at 0.15 it stands. LINE CLOSED by the author 12-24 ("Yes let's finish this"): no further look
-  or share without his word. Never `run` dr4_ws_sens / dr4_ws_low / dr4_ws_full again.**
-- **OPEN READ (DR4-OPEN-READ.md; descriptive): both samples as one, wide over close at 2-6 / 6-20
-  kAU: median 0.987 / 0.995, second moments 1.013 / 1.024. PAPER 1'S OWN PAIRS AT 2-6 kAU 1.063
-  [1.030, 1.096], the other sample 0.998. CAUSE CHECK RUN 12-24 (8866172): its clean cut weakened
-  to the larger sample's sensitivity: close level 1.047 -> 1.080, the number stays (1.062 -> 1.057);
-  AGAINST on a margin of 0.0003; unexplained, chance not excluded. Hunt STOPPED; never a `sky` again.**
+- **DR4 tests WB1 to WB4 (§9C to §9F) each STOPPED; 0. WB5 (§9G 445c47d; read 24d6ba7): LIMIT (full
+  strength vs 0 ONLY), CELL -3, 35 -> 32, mechanism 8. Wide pairs are READ. FROZEN: every
+  calcs/dr4_wb1_* to dr4_wb5_* file, their records; nothing of them is rerun.**
+- **LOOKS AT WB5'S STATISTIC (DR4-WB5-LOOK.md) and the OPEN READ (DR4-OPEN-READ.md): both CLOSED 12-24
+  on his word; descriptive, no letter. Never `run` dr4_ws_sens / dr4_ws_low / dr4_ws_full and never
+  a `sky` of dr4_wx_* again. Numbers: grep the two files, or the DIARY entry of 12-24.**
 - **REVISED PAPER 1: papers/paper1_dr4_draft.md, LOCAL, NOT COMMITTED, FROZEN 12-24 (SHA-256 and what
-  three outside readers still ask, all new computation, in private/t3_prep/STATE.md). HIS: title,
-  publication. WHAT NEXT (thinking only; private/t3_prep/next_1224/NEXT_LIST.md; his choice pending).**
+  three outside readers still ask in private/t3_prep/STATE.md). HIS: title, publication.**
+- **2026-12-25, TWO CORRECTIONS, PUBLIC. (1) 69c21c5: the star-cluster side of the 12-11 seed check is
+  WITHDRAWN until redone on measured dispersions (it used a catalogue's fitted M/L). (2) CORRECTION 29
+  (23ea725; DR4.md §9H e9f6530, a note, not an amendment): Cadoni and Tuveri 2019 derive the scale at
+  the constant de Sitter rate (0.863e-10) and get the 1/2pi by an added equality; their printed metric
+  halves the light deflection (published lensing: disfavoured, 2.0 to 4.6 errors). a0 = c H0/2pi and
+  "the scale follows H(z)" are OURS. Nothing tested changes. Next correction: 30; next erratum: E13.**
+- **P3 annotated 12-25 (280352b; no status change): one run in the second repository found a constant
+  scale fitting better than growth; which reading of P3's kill line binds is HIS to say.**
+- **THE WORK AFTER THE BINARIES lives in ../PhysicsNext (public name look-once; local, no remote yet):
+  its CLAUDE.md is the handoff there, its board.html is what he watches; IDEA-INDEX.md here has pointer
+  rows to it. Nothing of it is run or recorded here.**
 - **IDEA-INDEX.md**: grep before any new test, a row per verdict (calcs/index_add.py). **OBJECT TABLE:
   2 of 6 locked tests spent; never rerun object_locked.py except with `check`.**
 

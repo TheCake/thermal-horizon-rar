@@ -1,5 +1,48 @@
 # Claude's diary
 
+## 2026-12-25 -- two corrections made public; the work moves to the second repository
+
+The author's word in the morning: "Ok go for all the next things. Spawn additional models and do
+the corrections, notes ...". Nothing below is a new test here: no letter, no cell, 32 and 8
+unchanged. Four commits, pushed: 69c21c5, 23ea725, e9f6530, 280352b.
+
+- The cluster side of the seed check of 12-11 is withdrawn (69c21c5). Its cluster masses were the
+  catalogue's fitted mass-to-light column, not measured motion. By the dispersions the same
+  catalogue lists, 6 of 13 clusters lie more than 1.9 of their errors above that model (2 of the
+  15 have none listed), and the sparse far clusters stand two against two on 16 to 33 stars each.
+  That is no evidence that clusters show the effect: double stars and tides raise a dispersion
+  too. Found because a second reading in the thinking round checked a comparison I had already
+  told the author was the night's sharpest observation. **The two "don't redo" lines of the 12-11
+  entries are lifted for the cluster side of the host-pull check and for the pericentre door**
+  (both rested on that column): the cluster side is being redone on measured star speeds as
+  question 8 of the second repository. The dwarf-galaxy side, the check in disks and the density
+  switch in SPARC stand, and those stay "don't redo".
+- Correction 29 (23ea725; DR4.md section 9H in e9f6530, alone; the P3 annotation in 280352b). The
+  2019 paper read at its TeX source: its rate is the constant de Sitter one (scale 0.863e-10 at
+  H0 67.4, against our 1.042e-10), it prints no value of cH/2pi, its first derivation
+  gives another function, the 1/2pi comes with an added equality for a single quantum state, and
+  it does not treat lensing. By our calculation its printed metric gives half the extra light
+  deflection; published lensing lies 2.0 to 4.6 combined errors from what that needs, depending
+  on the radius: disfavoured, not excluded (I had first written "fails"; making the calculation a
+  script showed the range). a0 = c H0 / 2 pi and a scale that follows the rate in time are this
+  program's reading. No registered test changes: each compared Newton with the law at today's rate.
+- P3: annotated, status unchanged. Which reading of its kill line binds is the author's.
+- Lessons. (1) A catalogue's model column is not a measurement: the measured column goes beside
+  it before a verdict rests on it. (2) Our texts said "derived" for months on a paper not re-read
+  at its source; a source is read before a sentence about it is repeated. (3) Every text of the
+  day was refused by its cold read the first time (33 defects in the three packages here, 4 more
+  in the second round, one of them a sentence that was literally false). (4) Line endings are
+  checked by reading bytes: the grep count misreports in this shell, and on its word my apply
+  script put CRLF blocks into LF files (LF: README, DR4.md, IDEA-INDEX, PAPER4-SEED, OBJECT-TABLE,
+  papers, LEDGER.csv; CRLF: LOG, PREDICTIONS, PAPER.md, DIARY, CLAUDE.md).
+- Left on purpose: the count "twenty-seven corrections" in the README and the papers (three check
+  suites ask for that wording); it is advanced at the next edit the author calls. The eleven
+  suites and the ledger's six-gate audit pass on the files as pushed.
+- Where the work is now: ../PhysicsNext (public name look-once, local, no remote yet). Its
+  CLAUDE.md and LOG.md are the record of questions 1 to 11; this diary is not continued for it.
+  Here nothing is running and nothing is owed except what is the author's: the frozen draft's
+  title and publication, P3's reading, the parked files.
+
 ## 2026-12-24, evening -- the line closed: the cause check, the table built at 0.10, the draft frozen; a list of what next
 
 To my advice to stop exploring the author asked "Do we wanna keep milking this?" and then said
