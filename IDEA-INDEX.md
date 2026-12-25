@@ -22,7 +22,7 @@ Verdict words. HOLDS, FAILS, UNDECIDED, POWER-LIMITED (the data could not decide
 power check said so), RETRACTED, CORRECTED, OPEN, NOT RUN, STOPPED, MEASURED (a number
 with no pass mark), DO NOT REDO (with the reason).
 
-Rows: 792 in 23 groups. Sources: LOG.md lines 1 to 295, the do-not-redo lists of
+Rows: 793 in 23 groups. Sources: LOG.md lines 1 to 295, the do-not-redo lists of
 DIARY.md, PREDICTIONS.md, PAPER4-SEED.md Part B, TODO.md items 27 to 32.
 
 How far to trust it. On the day it was built, 36 rows drawn at random (6 from each of
@@ -113,7 +113,7 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | Does a density switch act only at very low accelerations, or a switch on size alone? | density, separation | none yet | NOT RUN: untouched by SPARC test; size switch has Segue 1 against | 2026-12-11 | PAPER4-SEED.md:823 |
 | Is a mean-density switch near 0.04 Msun/pc3 a rule that also reaches galaxy disks? | density | SPARC dense low-acceleration points | DO NOT REDO: fails; dense places 0.91, dense objects 1.01 of recipe | 2026-12-11 | DIARY.md:164; calcs/seed_thinzone.py |
 
-## ENVIRONMENT-HOST (39)
+## ENVIRONMENT-HOST (40)
 
 | idea | property | data | verdict | date | where |
 |---|---|---|---|---|---|
@@ -156,6 +156,7 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | At equal rotation speed, do less isolated disk galaxies sit lower against the equation (tidal index), on held-out galaxies? | isolation, environment, tides, external field | SPARC x nearby-galaxy catalogue, locked half, 27 galaxies | FAILS: not confirmed; rank correlation -0.014, one-sided p 0.47 (first half -0.51) | 2026-12-12 | OBJECT-TABLE.md outcome of the first locked test; data/object_locked.txt |
 | Do the star-cluster masses behind the host-pull check of 2026-12-11 follow the measured motions? | host distance, external field, data quality | Baumgardt globular clusters, listed dispersions | CORRECTED: no; 6 of 13 measured dispersions over 1.9 errors above the model (5 at a line of 2), 0 below, 2 of 15 not listed; cluster FAIL, pericentre door and kinds-not-places withdrawn until redone | 2026-12-25 | PAPER4-SEED.md fifteenth dated note to Addendum 4; calcs/seed_hostgate_recheck.py; data/seed_hostgate_recheck.txt |
 | Can the law's boosted pull of the Large Magellanic Cloud's visible matter bend the star streams as observed? | external field, Magellanic Cloud, stellar streams, stream model | question 5: published stream measurements; a stream model | STOPPED before any run under the law: under Newton the stream model met 19 of the 21 lines of its check and failed 2, and the check needed all; an estimate on paper leaves a spread of 0.7 to 3.6 that a simulation would inherit; no outcome about the law | 2026-12-25 | look-once, this program's second repository: q5-magellanic-cloud/PLAN.md, last section; q5-magellanic-cloud/stream/gate_newton.txt; LOG.md |
+| The ladder: what share of the law's extra pull does each kind of weakly bound object show, in order of size, and does it go with size, with birth, or with neither? | size, birth, star clusters, dwarf galaxies, tidal dwarfs, diffuse galaxies, disks, clusters of galaxies, spread of iron, host distance, double stars | published speeds only (Local Volume Database v1.1.3; arXiv 2602.10202, 2602.17652, 2405.09104, 1509.05404, 1502.01281; SPARC; X-COP): 353 rows | MEASURED as a description, no word (one run under a plan committed first; nothing blind): by the plan's own trial the list cannot tell size from birth, so no word was written. Share of the extra pull (0 ordinary gravity, 1 the law): 12 to 100 parsec 0.11 (Gran 4) to 974 (Segue 1), 23 of 29 intervals above 1; dwarf galaxies above 100 parsec 0.93 to 285; diffuse galaxies 0.11 to 26, 12 of 20 hold 1; dwarf disks 0.02 to 2.2; six tidal dwarfs -0.04 to 0.18, all hold 0; 153 disks, middle 68 per cent 0.62 to 1.37 (circular); seven galaxy clusters 1.5 to 2.2 (model). NOT TO BE READ: 21 objects, among them every star cluster below 12 parsec (the source misses their inner stars). One dated correction (Leo T 3.04 to 1.54 with its gas). Not evidence for any reading: with ordinary gravity and half of the smallest galaxies falling apart the trial wrote "by birth" in 70 per cent | 2026-12-25 | look-once, this program's second repository: q15-size-ladder/OUTCOME.md; PLAN.md; ladder_real.csv; ladder.png |
 
 ## TIME-EXPANSION (47)
 
