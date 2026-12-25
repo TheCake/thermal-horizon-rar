@@ -58,6 +58,12 @@ are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
   block starts with a short spec file on disk; fresh helper agents do the file-heavy
   editing, drafting and reading from briefs that point at files, and answer in at most
   350 words plus a report file. One code read and one claims read per piece, not more.
+- SEARCH BEFORE YOU SPEAK, not only before you test (author, 2026-12-25, after four things already
+  done were forgotten in one conversation). The history of the whole program, written from the
+  records and checked against them, is in ../PhysicsNext/history/ (README.md first: what stands,
+  what fell, forty things easily forgotten). Before any statement to the author about a topic:
+  `py -X utf8 ../PhysicsNext/tools/ask.py WORD ...` (both repositories). Index rows keep the
+  verdict of their day: follow the later row. The history is a pointer, never a source.
 - Before any new test or idea: grep IDEA-INDEX.md by the property (gas, rotation speed,
   luminosity, environment, ...) and read the place it points to. With every verdict, add
   one row: `py -X utf8 calcs/index_add.py GROUP "idea" "property" "data" "verdict" "date" "where"`.
