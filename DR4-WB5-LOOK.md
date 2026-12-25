@@ -841,3 +841,85 @@ the gates and writes its record as it goes (data/dr4_wr_stored_look.txt). It is 
 not restarted without a dated note here.
 
 SHA-256 of calcs/dr4_wr_stored.py as committed with this plan: 3ec138bdd64c9126221f100f226987ae2423fc00d1e1dd907b5a4a55c150ae7c. It was read once against this plan, before the commit, by a reader who had not written it; the reading asked for no change of the program and for four clarifications of this text, which are in it.
+
+## Dated addition, 2026-12-25, 17:40 UTC: what the stored tables of the read already say; outcome
+
+One run, 2026-12-25 17:26 to 17:30 UTC (data/dr4_wr_stored_look.txt; plan and program of 032ce6a); the gates pass.
+Readings: H0 67.4 A->B, B->A; 73.0 A->B, B->A. Brackets: made-up skies for which the plan says the sentence would be
+false (two readings each; the look has four).
+
+A correction to the plan above, found when this outcome was written: its remark on two and four readings is reversed
+in its first half. A sentence that needs every reading to pass, and the five sentences written below are of that kind,
+is written falsely less often with four readings than with two, not more often; the opposite sentences, which need
+one failure, are written more easily, as the plan says.
+
+**a.** "each of the six stored populations, taken alone, keeps the three numbers of the rule beyond their thresholds
+at both values of H0" (0 of 400 skies in which the law holds). T, populations 31, 202, 404, 101, 303, 505; smallest,
+largest, mean, standard deviation; six averaged:
+
+    67.4   -76.6051 -108.9289  -77.7169  -80.0617  -78.4613  -84.1483    -108.9289  -76.6051  -84.3204  12.3386    -83.6809
+    73.0   -92.1103 -114.9448  -99.1191  -82.5258  -96.9950  -94.0971    -114.9448  -82.5258  -96.6320  10.6540    -95.4398
+
+Not foreseen: population 202 lies 23.4 and 14.6 below its half's reading, and population 101 at 73.0 lies 9.4 above
+its half's. In made-up skies a single population differs from its half's reading by -9.5 to +9.0 (5th to 95th
+percentile, widest kind) and by -18.4 to +20.2 at the extremes of 3,600 values: 23.4 lies outside both, 14.6 and 9.4
+outside the first only.
+
+**b.** "at strength 0.8 the three numbers of the rule stay beyond their thresholds in all four readings" (0 of 400).
+
+    T   -57.2873  -63.9305  -68.0512  -73.6718
+    S   -56.4673  -63.3616  -67.4116  -73.3461
+    G   -57.0373  -64.7858  -67.1115  -74.6263
+
+**c1.** "the smaller of the two hypotheses' losses of log evidence against the registered setting, largest over the
+readings and the nodes 0.9 and 1.2: 10.26 (line 50)"; "with the noise factor held at 0.9 and at 1.2 times the formal
+errors, the spread proportional to speed free up to 0.3 and the second width free, T stays beyond -10 in all four
+readings" (law skies: 12 of 200 first kind, 0 of 200 second). **c2.** The same with 10.87 and "the second width held
+at zero" (0 of 400). T, c1 then c2:
+
+    0.9   -78.4081  -86.1664  -92.4900  -99.4570    -66.7126  -66.6561  -80.8110  -79.9468
+    1.0   -79.38    -85.79    -92.92    -99.06      -67.57    -68.15    -81.13    -81.42
+    1.1   -80.34    -85.35    -93.07    -98.66      -68.42    -69.58    -81.16    -82.88
+    1.2   -81.2979  -84.8415  -92.9808  -98.2457    -69.2490  -70.9393  -80.9356  -84.3435
+
+Losses at 0.9 and 1.2: c1 Newton 6.50 to 10.26, law 4.49 to 10.87; c2 Newton 18.55 to 29.77, law 4.49 to 10.87. 1.0
+and 1.1 are not stored nodes; error of the line, where measured, at most 1.8658. "the spread rests on 0.3 at a best
+node in 0 of the 16 fits that carry the two sentences".
+
+**d.** "with the scatter parameters held for both hypotheses at Newton's best values, and at the law's best values, T
+stays beyond -10 in all four readings: the size of T does not come from the two fits taking different scatter" (0 of
+400). E at Newton's values, the law's, each its own:
+
+    -97.2219   -96.1957  -111.9675  -111.1363
+    -75.7173   -77.0672   -86.8354   -89.1669
+    -81.0410   -85.6493   -92.1591  -100.9417
+
+Reliable in one direction only, by the plan's counts: the opposite sentences are also written for Newtonian made-up
+skies (a 41, b 38, c1 10, d 83 of 100 first kind; c2 18, d 4 second).
+
+Printed in every case: "six stored draws are not a fresh simulation: they are the draws the registered read was made
+with, and a new draw of orbits has not been made"; "strength 0.8 is not the scale of the 2019 paper: far out the two
+give nearly the same speeds, at 2 kAU they do not, and no table was built at that scale".
+
+Best nodes on an end of their range (starred): lower ends only. Every fit: wide companion share 0.10 below the close
+one, lowest of three values; far-field share 0.05 (two nodes); first-stratum spread 0 (natural). Second width 0
+(natural) where free, except Newton in c1 and populations 31, 202, 303. Companion motion factor 0.5: Newton except
+population 31; the law in b at 67.4, in population 303 at 67.4 and twelve fits of c. Noise factor 0.9, first stratum: the law
+in three readings each of the registered setting and c3, two of b, five single populations; Newton in populations
+202, 303.
+
+Beside, no sentence. c3: T -79.8696, -85.4784, -90.7126, -100.3108. Noise factor held at each node: T -78.41 to
+-103.97 up to 3, then -230 to -296 from 11.8; from 16.5 (in the second kind from 8.4) made-up skies in which the law holds are strongly
+negative too, so it is not read.
+Spread held: T -74.21 to -107.08; nodes 0.2 and 0.3 cost 60 to 73 and 275 to 282.
+
+Not shown: a fresh draw of orbits; the 2019 scale; a width proportional to the circular speed (a held setting is part
+of the registered sum; the spread multiplies the whole observed speed, to 0.3); a split of T into scatter and law;
+scatter the model lacks.
+
+For the paper, the plan's words: "Only if c1 is read and stays may the paper say that the comparison holds, as far as
+the stored tables reach, with the noise factor held near one and a spread proportional to speed; it then gives these
+counts with it." That case occurred; c2 does not change it.
+
+Data already read: no letter, no cell, 32 and 8 unchanged. "None of these is a letter. The record of WB5, its letter
+and its cell stand as registered."

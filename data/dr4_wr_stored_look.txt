@@ -1,0 +1,405 @@
+WHAT THE STORED TABLES OF THE READ ALREADY SAY: the statistic of WB5 under four more settings
+plan: DR4-WB5-LOOK.md, dated addition of 2026-12-25; a description of data already read: no letter, no cell
+started 2026-12-25 17:26:54 UTC
+program calcs/dr4_wr_stored.py SHA-256 3ec138bdd64c9126221f100f226987ae2423fc00d1e1dd907b5a4a55c150ae7c
+program calcs/dr4_ws_sens.py SHA-256 39d0f45b943453dfe03fee1ef274f190a3a12b6becf53cbe3404af918a972f49
+program calcs/dr4_wb5_read.py SHA-256 7fe67eb8db1afae1c8bc201186c25f33b17f1ad368b210a76a4c475c0ebdc183
+program calcs/dr4_wb5_free.py SHA-256 4b0d8a983c018b4dc5f51ec652dc9fdf657af3acb29514ead3202eb9b0e59df7
+program calcs/dr4_wb4_decide.py SHA-256 dc75475a1958e5b7f51d1927625d40f6e7c56c2f68e5a232be1c42c7b6201be4
+program calcs/dr4_wb1_power_full.py SHA-256 cb75d41efcdc0f1e9d5bdf34091ebe20502bfd5c2986c2dbafa9ba46aff92f21
+data data/dr4_wb5_data_all.npz SHA-256 bd78756011c111bdf387808c81f77175492b6c44cf07d64d1a56529169635a8a
+no table is built; made-up skies were read with the same code beforehand (data/dr4_wr_stored_mock.txt); "beyond the thresholds" describes numbers and is not the outcome of a test
+
+GATE h: the files of the twelve tables
+  24 files of the twelve tables wb4q at a share of 0.20: SHA-256 as in data/dr4_wb4_tables.sha256 (SHA-256 of that list 53c57afdc4a731b560b8774274267930d51012a319451ed5c5e5064c1c352588); the twelve large files also as in the list of the move (bytes and SHA-256; SHA-256 of that list 19f4f20d325365b6281a614a361067c13690ed4bc7f42829730c47e62ea04e6a)
+GATE h: PASS
+
+GATE i: the arrays of this program against those of the path of calcs/dr4_ws_sens.py (frozen loader, average, per_bin), bit for bit
+  four readings, four strata: equal in every entry; largest difference 0.0e+00
+GATE i: PASS
+
+GATE r: T, S and G of the registered read (data/dr4_wb5_read.txt) to the four printed decimals
+  H0 674 A->B: T -81.0950 S -79.8910 G -80.3047; record T -81.0950 S -79.8910 G -80.3047: equal
+  H0 674 B->A: T -85.5616 S -85.4398 G -86.6205; record T -85.5616 S -85.4398 G -86.6205: equal
+  H0 730 A->B: T -91.9379 S -90.9601 G -90.6277; record T -91.9379 S -90.9601 G -90.6277: equal
+  H0 730 B->A: T -100.3940 S -100.5623 G -101.5983; record T -100.3940 S -100.5623 G -101.5983: equal
+GATE r: PASS
+
+GATE s: every value that the record of the second look (data/dr4_ws_sens.txt) prints for these tables at a share of 0.20, to its four decimals;
+  the nodes picked by this program equal those picked by cut of calcs/dr4_ws_sens.py
+  H0 674 A->B: 27 of 27 printed values equal (registered setting; share 0.20 on the shared grid; wide noise free by 3, 5 and all nodes; lowest noise nodes removed)
+  H0 674 B->A: 27 of 27 printed values equal (registered setting; share 0.20 on the shared grid; wide noise free by 3, 5 and all nodes; lowest noise nodes removed)
+  H0 730 A->B: 27 of 27 printed values equal (registered setting; share 0.20 on the shared grid; wide noise free by 3, 5 and all nodes; lowest noise nodes removed)
+  H0 730 B->A: 27 of 27 printed values equal (registered setting; share 0.20 on the shared grid; wide noise free by 3, 5 and all nodes; lowest noise nodes removed)
+GATE s: PASS
+
+GATE n: the joint best node of each hypothesis, as text with its end marks, against the same record
+  H0 674 A->B best Newton: equal
+  H0 674 A->B best law: equal
+  H0 674 B->A best Newton: equal
+  H0 674 B->A best law: equal
+  H0 730 A->B best Newton: equal
+  H0 730 A->B best law: equal
+  H0 730 B->A best Newton: equal
+  H0 730 B->A best law: equal
+GATE n: PASS
+
+GATE f: the difference of log likelihood between the two joint best nodes, all four bins, against the record of the first look (data/dr4_wb5_look.txt), four decimals
+  H0 674 A->B: -81.0142; record -81.0142: equal
+  H0 674 B->A: -85.6359; record -85.6359: equal
+  H0 730 A->B: -92.1321; record -92.1321: equal
+  H0 730 B->A: -100.9283; record -100.9283: equal
+GATE f: PASS
+
+own sums against stats of calcs/dr4_ws_sens.py on the same arrays: 16 comparisons, largest difference 0.00e+00 (line 1e-09); amplitudes 0 and 1 read with and without the third: largest difference 0.00e+00 (line 1e-09); sums of d against ln Z and the frozen best node: 2.91e-11 (line 1e-07)
+arithmetic, no data: factor on a far pair's speed at strength 0.8, sqrt(1 + 0.8 (f^2 - 1)): 1.1164 and 1.1283 at H0 67.4 and 73.0 (strength 1: 1.144 and 1.158; the 2019 paper's own scale: 1.114 and 1.126, data/corr29_scale.txt)
+
+HOW TO READ THE LINES. Newton = amplitude 0, law = amplitude 1 (0.8 in b); T = ln Z law - ln Z Newton, so negative favours Newton.
+Order of the four readings: H0 67.4 A->B (tables of half B: populations 101, 303, 505), B->A (half A: 31, 202, 404); H0 73.0 A->B, B->A.
+Thresholds of the registered rule, used as a description and not as a letter: T <= -10, S < 0, G <= -5.
+Best nodes (largest likelihood over all four bins, clean strata, flat): fc_c, fc_w companion fraction of close and wide pairs; ff far-field share;
+kw companion motion factor; ws second width (km/s); per stratum fpm noise factor and sq spread (the standard deviation of the natural logarithm of a factor
+on the pair's whole scaled speed). * = an end of the range of the grid of the read (ff has two nodes only; 0 is a natural lower end of fc, ws and sq);
+(held) = fixed in that fit. ln Z is an unnormalised sum over the grid nodes; a fit with a parameter held sums over fewer nodes, so its ln Z minus that
+of the registered setting is the logarithm of the share of the registered sum that lies on the held nodes.
+Grid of the read: fpm 0.9 1.2 1.5 1.8 2.1 2.4 3 4.2 6 8.4 11.8 16.5 23.1 32.3; kw 0.5 0.7 1 1.4 2 2.8 4; sq 0 0.1 0.2 0.3; ws 0 0.045 0.1 0.2 0.3 0.45
+
+THE REGISTERED SETTING (no variant)
+  H0 674 A->B: T -81.0950; S -79.8910; G (two nodes) -80.3047; ln Z Newton -76637.1902, law -76718.2851
+      best Newton: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0*; Q1 fpm 3 sq 0*; Q2 fpm 6 sq 0.1
+      best law: fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0*; Q1 fpm 0.9* sq 0*; Q2 fpm 4.2 sq 0.1
+      share of the summed likelihood on the spread 0, 0.1, 0.2, 0.3: Newton Q1 0.998 0.002 0.000 0.000; Newton Q2 0.006 0.994 0.000 0.000; law Q1 0.991 0.009 0.000 0.000; law Q2 0.004 0.996 0.000 0.000
+  H0 674 B->A: T -85.5616; S -85.4398; G (two nodes) -86.6205; ln Z Newton -76632.3528, law -76717.9144
+      best Newton: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0*; Q1 fpm 3 sq 0*; Q2 fpm 4.2 sq 0.1
+      best law: fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0*; Q1 fpm 1.2 sq 0*; Q2 fpm 4.2 sq 0.1
+      share of the summed likelihood on the spread 0, 0.1, 0.2, 0.3: Newton Q1 1.000 0.000 0.000 0.000; Newton Q2 0.001 0.999 0.000 0.000; law Q1 1.000 0.000 0.000 0.000; law Q2 0.001 0.999 0.000 0.000
+  H0 730 A->B: T -91.9379; S -90.9601; G (two nodes) -90.6277; ln Z Newton -76637.1902, law -76729.1281
+      best Newton: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0*; Q1 fpm 3 sq 0*; Q2 fpm 6 sq 0.1
+      best law: fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0*; Q1 fpm 0.9* sq 0*; Q2 fpm 4.2 sq 0.1
+      share of the summed likelihood on the spread 0, 0.1, 0.2, 0.3: Newton Q1 0.998 0.002 0.000 0.000; Newton Q2 0.006 0.994 0.000 0.000; law Q1 0.986 0.014 0.000 0.000; law Q2 0.000 1.000 0.000 0.000
+  H0 730 B->A: T -100.3940; S -100.5623; G (two nodes) -101.5983; ln Z Newton -76632.3528, law -76732.7468
+      best Newton: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0*; Q1 fpm 3 sq 0*; Q2 fpm 4.2 sq 0.1
+      best law: fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0*; Q1 fpm 0.9* sq 0*; Q2 fpm 4.2 sq 0.1
+      share of the summed likelihood on the spread 0, 0.1, 0.2, 0.3: Newton Q1 1.000 0.000 0.000 0.000; Newton Q2 0.001 0.999 0.000 0.000; law Q1 0.999 0.001 0.000 0.000; law Q2 0.000 1.000 0.000 0.000
+
+a. EACH OF THE SIX POPULATIONS ALONE (the registered setting otherwise)
+  H0 674 population 31 (half A): T -76.6051; S -75.9526; G (two nodes) -75.0802; ln Z Newton -76647.3813, law -76723.9864
+      best Newton: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0.045; Q1 fpm 1.8 sq 0*; Q2 fpm 4.2 sq 0.1
+      best law: fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0*; Q1 fpm 1.2 sq 0*; Q2 fpm 4.2 sq 0.1
+  H0 674 population 202 (half A): T -108.9289; S -109.2437; G (two nodes) -109.6376; ln Z Newton -76626.2731, law -76735.2020
+      best Newton: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0.045; Q1 fpm 0.9* sq 0*; Q2 fpm 3 sq 0.1
+      best law: fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0*; Q1 fpm 0.9* sq 0*; Q2 fpm 4.2 sq 0.1
+  H0 674 population 404 (half A): T -77.7169; S -77.8116; G (two nodes) -75.7795; ln Z Newton -76641.9212, law -76719.6381
+      best Newton: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0*; Q1 fpm 1.2 sq 0*; Q2 fpm 4.2 sq 0.1
+      best law: fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0*; Q1 fpm 1.2 sq 0*; Q2 fpm 3 sq 0.1
+  H0 674 population 101 (half B): T -80.0617; S -78.8806; G (two nodes) -80.4755; ln Z Newton -76642.5573, law -76722.6190
+      best Newton: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0*; Q1 fpm 3 sq 0*; Q2 fpm 6 sq 0.1
+      best law: fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0*; Q1 fpm 0.9* sq 0*; Q2 fpm 3 sq 0.1
+  H0 674 population 303 (half B): T -78.4613; S -76.7371; G (two nodes) -77.2587; ln Z Newton -76644.7126, law -76723.1739
+      best Newton: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0.045; Q1 fpm 0.9* sq 0*; Q2 fpm 2.4 sq 0.1
+      best law: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0*; Q1 fpm 1.2 sq 0*; Q2 fpm 1.8 sq 0.1
+  H0 674 population 505 (half B): T -84.1483; S -83.2130; G (two nodes) -82.3624; ln Z Newton -76644.9285, law -76729.0768
+      best Newton: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0*; Q1 fpm 3 sq 0*; Q2 fpm 6 sq 0.1
+      best law: fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0*; Q1 fpm 0.9* sq 0*; Q2 fpm 4.2 sq 0.1
+  H0 674, the six T: smallest -108.9289, largest -76.6051, mean -84.3204, standard deviation 12.3386; the registered readings (three averaged): half B -81.0950, half A -85.5616; all six averaged: T -83.6809, S -82.9757, G -83.8478
+  H0 730 population 31 (half A): T -92.1103; S -91.8951; G (two nodes) -91.0505; ln Z Newton -76647.3813, law -76739.4916
+      best Newton: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0.045; Q1 fpm 1.8 sq 0*; Q2 fpm 4.2 sq 0.1
+      best law: fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0*; Q1 fpm 1.2 sq 0*; Q2 fpm 3 sq 0.1
+  H0 730 population 202 (half A): T -114.9448; S -115.4938; G (two nodes) -116.2225; ln Z Newton -76626.2731, law -76741.2180
+      best Newton: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0.045; Q1 fpm 0.9* sq 0*; Q2 fpm 3 sq 0.1
+      best law: fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0*; Q1 fpm 0.9* sq 0*; Q2 fpm 4.2 sq 0.1
+  H0 730 population 404 (half A): T -99.1191; S -99.0583; G (two nodes) -97.2616; ln Z Newton -76641.9212, law -76741.0404
+      best Newton: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0*; Q1 fpm 1.2 sq 0*; Q2 fpm 4.2 sq 0.1
+      best law: fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0*; Q1 fpm 2.1 sq 0*; Q2 fpm 4.2 sq 0.1
+  H0 730 population 101 (half B): T -82.5258; S -81.5897; G (two nodes) -84.2011; ln Z Newton -76642.5573, law -76725.0830
+      best Newton: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0*; Q1 fpm 3 sq 0*; Q2 fpm 6 sq 0.1
+      best law: fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0*; Q1 fpm 0.9* sq 0*; Q2 fpm 1.5 sq 0.1
+  H0 730 population 303 (half B): T -96.9950; S -95.6125; G (two nodes) -94.7376; ln Z Newton -76644.7126, law -76741.7076
+      best Newton: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0.045; Q1 fpm 0.9* sq 0*; Q2 fpm 2.4 sq 0.1
+      best law: fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0*; Q1 fpm 1.8 sq 0*; Q2 fpm 3 sq 0.1
+  H0 730 population 505 (half B): T -94.0971; S -92.9921; G (two nodes) -92.2351; ln Z Newton -76644.9285, law -76739.0256
+      best Newton: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0*; Q1 fpm 3 sq 0*; Q2 fpm 6 sq 0.1
+      best law: fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0*; Q1 fpm 1.2 sq 0*; Q2 fpm 4.2 sq 0.1
+  H0 730, the six T: smallest -114.9448, largest -82.5258, mean -96.6320, standard deviation 10.6540; the registered readings (three averaged): half B -91.9379, half A -100.3940; all six averaged: T -95.4398, S -94.9947, G -95.5533
+
+b. THE LAW AT STRENGTH 0.8 IN THE PLACE OF STRENGTH 1 (everything else as registered)
+  H0 674 A->B: T -57.2873; S -56.4673; G (two nodes) -57.0373; ln Z Newton -76637.1902, law -76694.4774
+      best Newton: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0*; Q1 fpm 3 sq 0*; Q2 fpm 6 sq 0.1
+      best law: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0*; Q1 fpm 0.9* sq 0*; Q2 fpm 3 sq 0.1
+      share of the summed likelihood on the spread 0, 0.1, 0.2, 0.3: Newton Q1 0.998 0.002 0.000 0.000; Newton Q2 0.006 0.994 0.000 0.000; law Q1 1.000 0.000 0.000 0.000; law Q2 0.001 0.999 0.000 0.000
+  H0 674 B->A: T -63.9305; S -63.3616; G (two nodes) -64.7858; ln Z Newton -76632.3528, law -76696.2833
+      best Newton: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0*; Q1 fpm 3 sq 0*; Q2 fpm 4.2 sq 0.1
+      best law: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0*; Q1 fpm 0.9* sq 0*; Q2 fpm 3 sq 0.1
+      share of the summed likelihood on the spread 0, 0.1, 0.2, 0.3: Newton Q1 1.000 0.000 0.000 0.000; Newton Q2 0.001 0.999 0.000 0.000; law Q1 0.998 0.002 0.000 0.000; law Q2 0.003 0.997 0.000 0.000
+  H0 730 A->B: T -68.0512; S -67.4116; G (two nodes) -67.1115; ln Z Newton -76637.1902, law -76705.2414
+      best Newton: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0*; Q1 fpm 3 sq 0*; Q2 fpm 6 sq 0.1
+      best law: fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0*; Q1 fpm 2.1 sq 0*; Q2 fpm 4.2 sq 0.1
+      share of the summed likelihood on the spread 0, 0.1, 0.2, 0.3: Newton Q1 0.998 0.002 0.000 0.000; Newton Q2 0.006 0.994 0.000 0.000; law Q1 1.000 0.000 0.000 0.000; law Q2 0.010 0.990 0.000 0.000
+  H0 730 B->A: T -73.6718; S -73.3461; G (two nodes) -74.6263; ln Z Newton -76632.3528, law -76706.0246
+      best Newton: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0*; Q1 fpm 3 sq 0*; Q2 fpm 4.2 sq 0.1
+      best law: fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0*; Q1 fpm 1.5 sq 0*; Q2 fpm 4.2 sq 0.1
+      share of the summed likelihood on the spread 0, 0.1, 0.2, 0.3: Newton Q1 1.000 0.000 0.000 0.000; Newton Q2 0.001 0.999 0.000 0.000; law Q1 0.999 0.001 0.000 0.000; law Q2 0.002 0.998 0.000 0.000
+
+c1. THE NOISE FACTOR HELD AT 0.9 (stored node), the spread free, the second width free
+  H0 674 A->B: T -78.4081; S -76.5349; ln Z Newton -76644.3668, law -76722.7749
+      best Newton: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0.045; Q1 fpm 0.9 (held) sq 0*; Q2 fpm 0.9 (held) sq 0.1
+      best law: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0*; Q1 fpm 0.9 (held) sq 0*; Q2 fpm 0.9 (held) sq 0.1
+      share of the summed likelihood on the spread 0, 0.1, 0.2, 0.3: Newton Q1 0.999 0.001 0.000 0.000; Newton Q2 0.002 0.998 0.000 0.000; law Q1 0.999 0.001 0.000 0.000; law Q2 0.009 0.991 0.000 0.000
+  H0 674 B->A: T -86.1664; S -84.7650; ln Z Newton -76642.6135, law -76728.7799
+      best Newton: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0.045; Q1 fpm 0.9 (held) sq 0*; Q2 fpm 0.9 (held) sq 0.1
+      best law: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0*; Q1 fpm 0.9 (held) sq 0*; Q2 fpm 0.9 (held) sq 0.1
+      share of the summed likelihood on the spread 0, 0.1, 0.2, 0.3: Newton Q1 1.000 0.000 0.000 0.000; Newton Q2 0.000 1.000 0.000 0.000; law Q1 1.000 0.000 0.000 0.000; law Q2 0.034 0.966 0.000 0.000
+  H0 730 A->B: T -92.4900; S -90.2309; ln Z Newton -76644.3668, law -76736.8567
+      best Newton: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0.045; Q1 fpm 0.9 (held) sq 0*; Q2 fpm 0.9 (held) sq 0.1
+      best law: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0*; Q1 fpm 0.9 (held) sq 0*; Q2 fpm 0.9 (held) sq 0.1
+      share of the summed likelihood on the spread 0, 0.1, 0.2, 0.3: Newton Q1 0.999 0.001 0.000 0.000; Newton Q2 0.002 0.998 0.000 0.000; law Q1 0.996 0.004 0.000 0.000; law Q2 0.000 1.000 0.000 0.000
+  H0 730 B->A: T -99.4570; S -98.9761; ln Z Newton -76642.6135, law -76742.0705
+      best Newton: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0.045; Q1 fpm 0.9 (held) sq 0*; Q2 fpm 0.9 (held) sq 0.1
+      best law: fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0*; Q1 fpm 0.9 (held) sq 0*; Q2 fpm 0.9 (held) sq 0.1
+      share of the summed likelihood on the spread 0, 0.1, 0.2, 0.3: Newton Q1 1.000 0.000 0.000 0.000; Newton Q2 0.000 1.000 0.000 0.000; law Q1 1.000 0.000 0.000 0.000; law Q2 0.000 1.000 0.000 0.000
+    H0 674 A->B: ln Z minus that of the registered setting: Newton -7.18, law -4.49
+    H0 674 B->A: ln Z minus that of the registered setting: Newton -10.26, law -10.87
+    H0 730 A->B: ln Z minus that of the registered setting: Newton -7.18, law -7.73
+    H0 730 B->A: ln Z minus that of the registered setting: Newton -10.26, law -9.32
+
+c1. THE NOISE FACTOR HELD AT 1 (between the nodes 0.9 and 1.2), the spread free, the second width free
+  H0 674 A->B: T -79.3801; S -77.4606; ln Z Newton -76644.1481, law -76723.5283
+      best Newton: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0.045; Q1 fpm 1 (held) sq 0*; Q2 fpm 1 (held) sq 0.1
+      best law: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0*; Q1 fpm 1 (held) sq 0*; Q2 fpm 1 (held) sq 0.1
+      share of the summed likelihood on the spread 0, 0.1, 0.2, 0.3: Newton Q1 0.999 0.001 0.000 0.000; Newton Q2 0.002 0.998 0.000 0.000; law Q1 0.999 0.001 0.000 0.000; law Q2 0.005 0.995 0.000 0.000
+  H0 674 B->A: T -85.7909; S -84.4141; ln Z Newton -76642.2443, law -76728.0351
+      best Newton: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0.045; Q1 fpm 1 (held) sq 0*; Q2 fpm 1 (held) sq 0.1
+      best law: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0*; Q1 fpm 1 (held) sq 0*; Q2 fpm 1 (held) sq 0.1
+      share of the summed likelihood on the spread 0, 0.1, 0.2, 0.3: Newton Q1 1.000 0.000 0.000 0.000; Newton Q2 0.000 1.000 0.000 0.000; law Q1 1.000 0.000 0.000 0.000; law Q2 0.055 0.945 0.000 0.000
+  H0 730 A->B: T -92.9175; S -90.6539; ln Z Newton -76644.1481, law -76737.0657
+      best Newton: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0.045; Q1 fpm 1 (held) sq 0*; Q2 fpm 1 (held) sq 0.1
+      best law: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0*; Q1 fpm 1 (held) sq 0*; Q2 fpm 1 (held) sq 0.1
+      share of the summed likelihood on the spread 0, 0.1, 0.2, 0.3: Newton Q1 0.999 0.001 0.000 0.000; Newton Q2 0.002 0.998 0.000 0.000; law Q1 0.992 0.008 0.000 0.000; law Q2 0.000 1.000 0.000 0.000
+  H0 730 B->A: T -99.0596; S -98.5926; ln Z Newton -76642.2443, law -76741.3039
+      best Newton: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0.045; Q1 fpm 1 (held) sq 0*; Q2 fpm 1 (held) sq 0.1
+      best law: fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0*; Q1 fpm 1 (held) sq 0*; Q2 fpm 1 (held) sq 0.1
+      share of the summed likelihood on the spread 0, 0.1, 0.2, 0.3: Newton Q1 1.000 0.000 0.000 0.000; Newton Q2 0.000 1.000 0.000 0.000; law Q1 1.000 0.000 0.000 0.000; law Q2 0.000 1.000 0.000 0.000
+    H0 674 A->B: ln Z minus that of the registered setting: Newton -6.96, law -5.24
+    H0 674 B->A: ln Z minus that of the registered setting: Newton -9.89, law -10.12
+    H0 730 A->B: ln Z minus that of the registered setting: Newton -6.96, law -7.94
+    H0 730 B->A: ln Z minus that of the registered setting: Newton -9.89, law -8.56
+
+c1. THE NOISE FACTOR HELD AT 1.1 (between the nodes 0.9 and 1.2), the spread free, the second width free
+  H0 674 A->B: T -80.3420; S -78.3769; ln Z Newton -76643.9215, law -76724.2634
+      best Newton: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0.045; Q1 fpm 1.1 (held) sq 0*; Q2 fpm 1.1 (held) sq 0.1
+      best law: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0*; Q1 fpm 1.1 (held) sq 0*; Q2 fpm 1.1 (held) sq 0.1
+      share of the summed likelihood on the spread 0, 0.1, 0.2, 0.3: Newton Q1 0.999 0.001 0.000 0.000; Newton Q2 0.002 0.998 0.000 0.000; law Q1 0.999 0.001 0.000 0.000; law Q2 0.003 0.997 0.000 0.000
+  H0 674 B->A: T -85.3529; S -84.0019; ln Z Newton -76641.8742, law -76727.2271
+      best Newton: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0.045; Q1 fpm 1.1 (held) sq 0*; Q2 fpm 1.1 (held) sq 0.1
+      best law: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0*; Q1 fpm 1.1 (held) sq 0*; Q2 fpm 1.1 (held) sq 0.1
+      share of the summed likelihood on the spread 0, 0.1, 0.2, 0.3: Newton Q1 1.000 0.000 0.000 0.000; Newton Q2 0.000 1.000 0.000 0.000; law Q1 1.000 0.000 0.000 0.000; law Q2 0.085 0.915 0.000 0.000
+  H0 730 A->B: T -93.0725; S -90.8043; ln Z Newton -76643.9215, law -76736.9939
+      best Newton: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0.045; Q1 fpm 1.1 (held) sq 0*; Q2 fpm 1.1 (held) sq 0.1
+      best law: fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0*; Q1 fpm 1.1 (held) sq 0*; Q2 fpm 1.1 (held) sq 0.1
+      share of the summed likelihood on the spread 0, 0.1, 0.2, 0.3: Newton Q1 0.999 0.001 0.000 0.000; Newton Q2 0.002 0.998 0.000 0.000; law Q1 0.987 0.013 0.000 0.000; law Q2 0.000 1.000 0.000 0.000
+  H0 730 B->A: T -98.6552; S -98.2027; ln Z Newton -76641.8742, law -76740.5293
+      best Newton: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0.045; Q1 fpm 1.1 (held) sq 0*; Q2 fpm 1.1 (held) sq 0.1
+      best law: fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0*; Q1 fpm 1.1 (held) sq 0*; Q2 fpm 1.1 (held) sq 0.1
+      share of the summed likelihood on the spread 0, 0.1, 0.2, 0.3: Newton Q1 1.000 0.000 0.000 0.000; Newton Q2 0.000 1.000 0.000 0.000; law Q1 1.000 0.000 0.000 0.000; law Q2 0.000 1.000 0.000 0.000
+    H0 674 A->B: ln Z minus that of the registered setting: Newton -6.73, law -5.98
+    H0 674 B->A: ln Z minus that of the registered setting: Newton -9.52, law -9.31
+    H0 730 A->B: ln Z minus that of the registered setting: Newton -6.73, law -7.87
+    H0 730 B->A: ln Z minus that of the registered setting: Newton -9.52, law -7.78
+
+c1. THE NOISE FACTOR HELD AT 1.2 (stored node), the spread free, the second width free
+  H0 674 A->B: T -81.2979; S -79.2882; ln Z Newton -76643.6873, law -76724.9852
+      best Newton: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0.045; Q1 fpm 1.2 (held) sq 0*; Q2 fpm 1.2 (held) sq 0.1
+      best law: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0*; Q1 fpm 1.2 (held) sq 0*; Q2 fpm 1.2 (held) sq 0.1
+      share of the summed likelihood on the spread 0, 0.1, 0.2, 0.3: Newton Q1 0.999 0.001 0.000 0.000; Newton Q2 0.002 0.998 0.000 0.000; law Q1 0.999 0.001 0.000 0.000; law Q2 0.001 0.999 0.000 0.000
+  H0 674 B->A: T -84.8415; S -83.5172; ln Z Newton -76641.5034, law -76726.3448
+      best Newton: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0.045; Q1 fpm 1.2 (held) sq 0*; Q2 fpm 1.2 (held) sq 0.1
+      best law: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0*; Q1 fpm 1.2 (held) sq 0*; Q2 fpm 1.2 (held) sq 0.1
+      share of the summed likelihood on the spread 0, 0.1, 0.2, 0.3: Newton Q1 1.000 0.000 0.000 0.000; Newton Q2 0.000 1.000 0.000 0.000; law Q1 1.000 0.000 0.000 0.000; law Q2 0.122 0.878 0.000 0.000
+  H0 730 A->B: T -92.9808; S -90.7082; ln Z Newton -76643.6873, law -76736.6681
+      best Newton: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0.045; Q1 fpm 1.2 (held) sq 0*; Q2 fpm 1.2 (held) sq 0.1
+      best law: fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0*; Q1 fpm 1.2 (held) sq 0*; Q2 fpm 1.2 (held) sq 0.1
+      share of the summed likelihood on the spread 0, 0.1, 0.2, 0.3: Newton Q1 0.999 0.001 0.000 0.000; Newton Q2 0.002 0.998 0.000 0.000; law Q1 0.985 0.015 0.000 0.000; law Q2 0.000 1.000 0.000 0.000
+  H0 730 B->A: T -98.2457; S -97.8082; ln Z Newton -76641.5034, law -76739.7491
+      best Newton: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0.045; Q1 fpm 1.2 (held) sq 0*; Q2 fpm 1.2 (held) sq 0.1
+      best law: fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0*; Q1 fpm 1.2 (held) sq 0*; Q2 fpm 1.2 (held) sq 0.1
+      share of the summed likelihood on the spread 0, 0.1, 0.2, 0.3: Newton Q1 1.000 0.000 0.000 0.000; Newton Q2 0.000 1.000 0.000 0.000; law Q1 0.999 0.001 0.000 0.000; law Q2 0.000 1.000 0.000 0.000
+    H0 674 A->B: ln Z minus that of the registered setting: Newton -6.50, law -6.70
+    H0 674 B->A: ln Z minus that of the registered setting: Newton -9.15, law -8.43
+    H0 730 A->B: ln Z minus that of the registered setting: Newton -6.50, law -7.54
+    H0 730 B->A: ln Z minus that of the registered setting: Newton -9.15, law -7.00
+
+c2. THE NOISE FACTOR HELD AT 0.9 (stored node), the spread free, the second width held at zero
+  H0 674 A->B: T -66.7126; S -64.8588; ln Z Newton -76656.0636, law -76722.7762
+      best Newton: fc_c 0.25; fc_w 0.15 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0 (held); Q1 fpm 0.9 (held) sq 0*; Q2 fpm 0.9 (held) sq 0.1
+      best law: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0 (held); Q1 fpm 0.9 (held) sq 0*; Q2 fpm 0.9 (held) sq 0.1
+      share of the summed likelihood on the spread 0, 0.1, 0.2, 0.3: Newton Q1 1.000 0.000 0.000 0.000; Newton Q2 0.002 0.998 0.000 0.000; law Q1 0.999 0.001 0.000 0.000; law Q2 0.009 0.991 0.000 0.000
+  H0 674 B->A: T -66.6561; S -66.4821; ln Z Newton -76662.1242, law -76728.7803
+      best Newton: fc_c 0.25; fc_w 0.15 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0 (held); Q1 fpm 0.9 (held) sq 0*; Q2 fpm 0.9 (held) sq 0.1
+      best law: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0 (held); Q1 fpm 0.9 (held) sq 0*; Q2 fpm 0.9 (held) sq 0.1
+      share of the summed likelihood on the spread 0, 0.1, 0.2, 0.3: Newton Q1 1.000 0.000 0.000 0.000; Newton Q2 0.001 0.999 0.000 0.000; law Q1 1.000 0.000 0.000 0.000; law Q2 0.034 0.966 0.000 0.000
+  H0 730 A->B: T -80.8110; S -79.9403; ln Z Newton -76656.0636, law -76736.8746
+      best Newton: fc_c 0.25; fc_w 0.15 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0 (held); Q1 fpm 0.9 (held) sq 0*; Q2 fpm 0.9 (held) sq 0.1
+      best law: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0 (held); Q1 fpm 0.9 (held) sq 0*; Q2 fpm 0.9 (held) sq 0.1
+      share of the summed likelihood on the spread 0, 0.1, 0.2, 0.3: Newton Q1 1.000 0.000 0.000 0.000; Newton Q2 0.002 0.998 0.000 0.000; law Q1 0.996 0.004 0.000 0.000; law Q2 0.000 1.000 0.000 0.000
+  H0 730 B->A: T -79.9468; S -80.1217; ln Z Newton -76662.1242, law -76742.0710
+      best Newton: fc_c 0.25; fc_w 0.15 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0 (held); Q1 fpm 0.9 (held) sq 0*; Q2 fpm 0.9 (held) sq 0.1
+      best law: fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0 (held); Q1 fpm 0.9 (held) sq 0*; Q2 fpm 0.9 (held) sq 0.1
+      share of the summed likelihood on the spread 0, 0.1, 0.2, 0.3: Newton Q1 1.000 0.000 0.000 0.000; Newton Q2 0.001 0.999 0.000 0.000; law Q1 1.000 0.000 0.000 0.000; law Q2 0.000 1.000 0.000 0.000
+    H0 674 A->B: ln Z minus that of the registered setting: Newton -18.87, law -4.49
+    H0 674 B->A: ln Z minus that of the registered setting: Newton -29.77, law -10.87
+    H0 730 A->B: ln Z minus that of the registered setting: Newton -18.87, law -7.75
+    H0 730 B->A: ln Z minus that of the registered setting: Newton -29.77, law -9.32
+
+c2. THE NOISE FACTOR HELD AT 1 (between the nodes 0.9 and 1.2), the spread free, the second width held at zero
+  H0 674 A->B: T -67.5746; S -65.8465; ln Z Newton -76655.9554, law -76723.5300
+      best Newton: fc_c 0.25; fc_w 0.15 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0 (held); Q1 fpm 1 (held) sq 0*; Q2 fpm 1 (held) sq 0.1
+      best law: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0 (held); Q1 fpm 1 (held) sq 0*; Q2 fpm 1 (held) sq 0.1
+      share of the summed likelihood on the spread 0, 0.1, 0.2, 0.3: Newton Q1 1.000 0.000 0.000 0.000; Newton Q2 0.002 0.998 0.000 0.000; law Q1 0.999 0.001 0.000 0.000; law Q2 0.005 0.995 0.000 0.000
+  H0 674 B->A: T -68.1506; S -67.9373; ln Z Newton -76659.8848, law -76728.0353
+      best Newton: fc_c 0.25; fc_w 0.15 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0 (held); Q1 fpm 1 (held) sq 0*; Q2 fpm 1 (held) sq 0.1
+      best law: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0 (held); Q1 fpm 1 (held) sq 0*; Q2 fpm 1 (held) sq 0.1
+      share of the summed likelihood on the spread 0, 0.1, 0.2, 0.3: Newton Q1 1.000 0.000 0.000 0.000; Newton Q2 0.001 0.999 0.000 0.000; law Q1 1.000 0.000 0.000 0.000; law Q2 0.055 0.945 0.000 0.000
+  H0 730 A->B: T -81.1268; S -80.2141; ln Z Newton -76655.9554, law -76737.0821
+      best Newton: fc_c 0.25; fc_w 0.15 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0 (held); Q1 fpm 1 (held) sq 0*; Q2 fpm 1 (held) sq 0.1
+      best law: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0 (held); Q1 fpm 1 (held) sq 0*; Q2 fpm 1 (held) sq 0.1
+      share of the summed likelihood on the spread 0, 0.1, 0.2, 0.3: Newton Q1 1.000 0.000 0.000 0.000; Newton Q2 0.002 0.998 0.000 0.000; law Q1 0.992 0.008 0.000 0.000; law Q2 0.000 1.000 0.000 0.000
+  H0 730 B->A: T -81.4192; S -81.3906; ln Z Newton -76659.8848, law -76741.3040
+      best Newton: fc_c 0.25; fc_w 0.15 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0 (held); Q1 fpm 1 (held) sq 0*; Q2 fpm 1 (held) sq 0.1
+      best law: fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0 (held); Q1 fpm 1 (held) sq 0*; Q2 fpm 1 (held) sq 0.1
+      share of the summed likelihood on the spread 0, 0.1, 0.2, 0.3: Newton Q1 1.000 0.000 0.000 0.000; Newton Q2 0.001 0.999 0.000 0.000; law Q1 1.000 0.000 0.000 0.000; law Q2 0.000 1.000 0.000 0.000
+    H0 674 A->B: ln Z minus that of the registered setting: Newton -18.77, law -5.24
+    H0 674 B->A: ln Z minus that of the registered setting: Newton -27.53, law -10.12
+    H0 730 A->B: ln Z minus that of the registered setting: Newton -18.77, law -7.95
+    H0 730 B->A: ln Z minus that of the registered setting: Newton -27.53, law -8.56
+
+c2. THE NOISE FACTOR HELD AT 1.1 (between the nodes 0.9 and 1.2), the spread free, the second width held at zero
+  H0 674 A->B: T -68.4184; S -66.8152; ln Z Newton -76655.8471, law -76724.2655
+      best Newton: fc_c 0.25; fc_w 0.15 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0 (held); Q1 fpm 1.1 (held) sq 0*; Q2 fpm 1.1 (held) sq 0.1
+      best law: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0 (held); Q1 fpm 1.1 (held) sq 0*; Q2 fpm 1.1 (held) sq 0.1
+      share of the summed likelihood on the spread 0, 0.1, 0.2, 0.3: Newton Q1 1.000 0.000 0.000 0.000; Newton Q2 0.003 0.997 0.000 0.000; law Q1 0.999 0.001 0.000 0.000; law Q2 0.003 0.997 0.000 0.000
+  H0 674 B->A: T -69.5820; S -69.3288; ln Z Newton -76657.6452, law -76727.2272
+      best Newton: fc_c 0.25; fc_w 0.15 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0 (held); Q1 fpm 1.1 (held) sq 0*; Q2 fpm 1.1 (held) sq 0.1
+      best law: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0 (held); Q1 fpm 1.1 (held) sq 0*; Q2 fpm 1.1 (held) sq 0.1
+      share of the summed likelihood on the spread 0, 0.1, 0.2, 0.3: Newton Q1 1.000 0.000 0.000 0.000; Newton Q2 0.001 0.999 0.000 0.000; law Q1 1.000 0.000 0.000 0.000; law Q2 0.085 0.915 0.000 0.000
+  H0 730 A->B: T -81.1583; S -80.2038; ln Z Newton -76655.8471, law -76737.0054
+      best Newton: fc_c 0.25; fc_w 0.15 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0 (held); Q1 fpm 1.1 (held) sq 0*; Q2 fpm 1.1 (held) sq 0.1
+      best law: fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0 (held); Q1 fpm 1.1 (held) sq 0*; Q2 fpm 1.1 (held) sq 0.1
+      share of the summed likelihood on the spread 0, 0.1, 0.2, 0.3: Newton Q1 1.000 0.000 0.000 0.000; Newton Q2 0.003 0.997 0.000 0.000; law Q1 0.987 0.013 0.000 0.000; law Q2 0.000 1.000 0.000 0.000
+  H0 730 B->A: T -82.8841; S -82.6543; ln Z Newton -76657.6452, law -76740.5293
+      best Newton: fc_c 0.25; fc_w 0.15 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0 (held); Q1 fpm 1.1 (held) sq 0*; Q2 fpm 1.1 (held) sq 0.1
+      best law: fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0 (held); Q1 fpm 1.1 (held) sq 0*; Q2 fpm 1.1 (held) sq 0.1
+      share of the summed likelihood on the spread 0, 0.1, 0.2, 0.3: Newton Q1 1.000 0.000 0.000 0.000; Newton Q2 0.001 0.999 0.000 0.000; law Q1 1.000 0.000 0.000 0.000; law Q2 0.000 1.000 0.000 0.000
+    H0 674 A->B: ln Z minus that of the registered setting: Newton -18.66, law -5.98
+    H0 674 B->A: ln Z minus that of the registered setting: Newton -25.29, law -9.31
+    H0 730 A->B: ln Z minus that of the registered setting: Newton -18.66, law -7.88
+    H0 730 B->A: ln Z minus that of the registered setting: Newton -25.29, law -7.78
+
+c2. THE NOISE FACTOR HELD AT 1.2 (stored node), the spread free, the second width held at zero
+  H0 674 A->B: T -69.2490; S -67.7697; ln Z Newton -76655.7388, law -76724.9877
+      best Newton: fc_c 0.25; fc_w 0.15 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0 (held); Q1 fpm 1.2 (held) sq 0*; Q2 fpm 1.2 (held) sq 0.1
+      best law: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0 (held); Q1 fpm 1.2 (held) sq 0*; Q2 fpm 1.2 (held) sq 0.1
+      share of the summed likelihood on the spread 0, 0.1, 0.2, 0.3: Newton Q1 1.000 0.000 0.000 0.000; Newton Q2 0.003 0.997 0.000 0.000; law Q1 0.999 0.001 0.000 0.000; law Q2 0.001 0.999 0.000 0.000
+  H0 674 B->A: T -70.9393; S -70.6456; ln Z Newton -76655.4056, law -76726.3449
+      best Newton: fc_c 0.25; fc_w 0.15 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0 (held); Q1 fpm 1.2 (held) sq 0*; Q2 fpm 1.2 (held) sq 0.1
+      best law: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0 (held); Q1 fpm 1.2 (held) sq 0*; Q2 fpm 1.2 (held) sq 0.1
+      share of the summed likelihood on the spread 0, 0.1, 0.2, 0.3: Newton Q1 1.000 0.000 0.000 0.000; Newton Q2 0.001 0.999 0.000 0.000; law Q1 1.000 0.000 0.000 0.000; law Q2 0.122 0.878 0.000 0.000
+  H0 730 A->B: T -80.9356; S -79.9393; ln Z Newton -76655.7388, law -76736.6743
+      best Newton: fc_c 0.25; fc_w 0.15 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0 (held); Q1 fpm 1.2 (held) sq 0*; Q2 fpm 1.2 (held) sq 0.1
+      best law: fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0 (held); Q1 fpm 1.2 (held) sq 0*; Q2 fpm 1.2 (held) sq 0.1
+      share of the summed likelihood on the spread 0, 0.1, 0.2, 0.3: Newton Q1 1.000 0.000 0.000 0.000; Newton Q2 0.003 0.997 0.000 0.000; law Q1 0.984 0.016 0.000 0.000; law Q2 0.000 1.000 0.000 0.000
+  H0 730 B->A: T -84.3435; S -83.9145; ln Z Newton -76655.4056, law -76739.7491
+      best Newton: fc_c 0.25; fc_w 0.15 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0 (held); Q1 fpm 1.2 (held) sq 0*; Q2 fpm 1.2 (held) sq 0.1
+      best law: fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0 (held); Q1 fpm 1.2 (held) sq 0*; Q2 fpm 1.2 (held) sq 0.1
+      share of the summed likelihood on the spread 0, 0.1, 0.2, 0.3: Newton Q1 1.000 0.000 0.000 0.000; Newton Q2 0.001 0.999 0.000 0.000; law Q1 0.999 0.001 0.000 0.000; law Q2 0.000 1.000 0.000 0.000
+    H0 674 A->B: ln Z minus that of the registered setting: Newton -18.55, law -6.70
+    H0 674 B->A: ln Z minus that of the registered setting: Newton -23.05, law -8.43
+    H0 730 A->B: ln Z minus that of the registered setting: Newton -18.55, law -7.55
+    H0 730 B->A: ln Z minus that of the registered setting: Newton -23.05, law -7.00
+
+c. THE ERROR OF THE STRAIGHT LINE BETWEEN NODES, on stored nodes: T from the line minus T at the stored node (second width free; held at zero)
+  node 1.2 from 0.9 and 1.5: H0 674 A->B +1.7775; +1.1717; H0 674 B->A -1.8658; +0.7652; H0 730 A->B +0.4580; -0.1462; H0 730 B->A -1.0807; +1.5505
+  node 1.5 from 1.2 and 1.8: H0 674 A->B -0.3734; -0.9726; H0 674 B->A +0.4853; -1.2701; H0 730 A->B -0.6288; -1.2280; H0 730 B->A +0.8020; -0.9535
+  largest size 1.8658. The values at 1.0 and 1.1 lie one third and two thirds of the way between nodes 0.3 apart; these lines are the middle between nodes 0.6 apart.
+
+c3. THE SECOND WIDTH HELD AT ZERO, the noise factor and the spread free (the stored tables' nearest setting to a spread that replaces the constant width)
+  H0 674 A->B: T -79.8696; S -78.7745; G (two nodes) -79.8891; ln Z Newton -76638.4156, law -76718.2852
+      best Newton: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0 (held); Q1 fpm 3 sq 0*; Q2 fpm 6 sq 0.1
+      best law: fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0 (held); Q1 fpm 0.9* sq 0*; Q2 fpm 4.2 sq 0.1
+      share of the summed likelihood on the spread 0, 0.1, 0.2, 0.3: Newton Q1 0.997 0.003 0.000 0.000; Newton Q2 0.019 0.981 0.000 0.000; law Q1 0.991 0.009 0.000 0.000; law Q2 0.004 0.996 0.000 0.000
+  H0 674 B->A: T -85.4784; S -84.3683; G (two nodes) -86.6074; ln Z Newton -76632.4360, law -76717.9144
+      best Newton: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0 (held); Q1 fpm 3 sq 0*; Q2 fpm 4.2 sq 0.1
+      best law: fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0 (held); Q1 fpm 1.2 sq 0*; Q2 fpm 4.2 sq 0.1
+      share of the summed likelihood on the spread 0, 0.1, 0.2, 0.3: Newton Q1 1.000 0.000 0.000 0.000; Newton Q2 0.001 0.999 0.000 0.000; law Q1 1.000 0.000 0.000 0.000; law Q2 0.001 0.999 0.000 0.000
+  H0 730 A->B: T -90.7126; S -89.6775; G (two nodes) -90.2121; ln Z Newton -76638.4156, law -76729.1282
+      best Newton: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0 (held); Q1 fpm 3 sq 0*; Q2 fpm 6 sq 0.1
+      best law: fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0 (held); Q1 fpm 0.9* sq 0*; Q2 fpm 4.2 sq 0.1
+      share of the summed likelihood on the spread 0, 0.1, 0.2, 0.3: Newton Q1 0.997 0.003 0.000 0.000; Newton Q2 0.019 0.981 0.000 0.000; law Q1 0.986 0.014 0.000 0.000; law Q2 0.000 1.000 0.000 0.000
+  H0 730 B->A: T -100.3108; S -99.2987; G (two nodes) -101.5853; ln Z Newton -76632.4360, law -76732.7468
+      best Newton: fc_c 0.2; fc_w 0.1 (minus fc_c -0.10*); ff 0.05*; kw 0.5*; ws 0 (held); Q1 fpm 3 sq 0*; Q2 fpm 4.2 sq 0.1
+      best law: fc_c 0.15; fc_w 0.05 (minus fc_c -0.10*); ff 0.05*; kw 0.7; ws 0 (held); Q1 fpm 0.9* sq 0*; Q2 fpm 4.2 sq 0.1
+      share of the summed likelihood on the spread 0, 0.1, 0.2, 0.3: Newton Q1 1.000 0.000 0.000 0.000; Newton Q2 0.001 0.999 0.000 0.000; law Q1 0.999 0.001 0.000 0.000; law Q2 0.000 1.000 0.000 0.000
+    H0 674 A->B: ln Z minus that of the registered setting: Newton -1.23, law -0.00
+    H0 674 B->A: ln Z minus that of the registered setting: Newton -0.08, law -0.00
+    H0 730 A->B: ln Z minus that of the registered setting: Newton -1.23, law -0.00
+    H0 730 B->A: ln Z minus that of the registered setting: Newton -0.08, law -0.00
+
+c, beside (no sentence is fixed): T with the noise factor held at each stored node in turn, the spread and the second width free
+  H0 674 A->B: 0.9: -78.41; 1.2: -81.30; 1.5: -80.66; 1.8: -80.59; 2.1: -82.31; 2.4: -79.63; 3: -78.55; 4.2: -98.32; 6: -134.29; 8.4: -160.62; 11.8: -234.19; 16.5: -256.69; 23.1: -269.12; 32.3: -235.51
+  H0 674 B->A: 0.9: -86.17; 1.2: -84.84; 1.5: -86.87; 1.8: -87.37; 2.1: -86.52; 2.4: -87.24; 3: -89.02; 4.2: -103.42; 6: -142.64; 8.4: -168.91; 11.8: -234.96; 16.5: -260.41; 23.1: -255.21; 32.3: -230.21
+  H0 730 A->B: 0.9: -92.49; 1.2: -92.98; 1.5: -91.42; 1.8: -91.03; 2.1: -93.23; 2.4: -89.98; 3: -90.73; 4.2: -105.78; 6: -151.95; 8.4: -182.81; 11.8: -256.21; 16.5: -291.31; 23.1: -296.49; 32.3: -254.86
+  H0 730 B->A: 0.9: -99.46; 1.2: -98.25; 1.5: -99.17; 1.8: -98.46; 2.1: -94.30; 2.4: -99.96; 3: -103.97; 4.2: -115.00; 6: -159.79; 8.4: -186.33; 11.8: -256.89; 16.5: -277.93; 23.1: -286.08; 32.3: -254.03
+c, beside (no sentence is fixed): T, S, G with the spread held at each of its nodes in turn, everything else free; and ln Z minus that of the registered setting
+  H0 674 A->B spread 0: T -81.6265; S -80.1613; G -84.3774; Newton -5.12, law -5.65
+  H0 674 A->B spread 0.1: T -79.4129; S -78.5377; G -81.5510; Newton -6.42, law -4.74
+  H0 674 A->B spread 0.2: T -74.2121; S -72.7641; G -77.7234; Newton -67.34, law -60.45
+  H0 674 A->B spread 0.3: T -85.4271; S -81.7450; G -86.0609; Newton -274.71, law -279.04
+  H0 674 B->A spread 0: T -85.4425; S -84.9933; G -87.4019; Newton -6.68, law -6.56
+  H0 674 B->A spread 0.1: T -84.3386; S -84.5941; G -85.2629; Newton -9.81, law -8.59
+  H0 674 B->A spread 0.2: T -78.7893; S -79.5877; G -82.2688; Newton -72.78, law -66.01
+  H0 674 B->A spread 0.3: T -90.4653; S -88.8856; G -90.9512; Newton -275.45, law -280.35
+  H0 730 A->B spread 0: T -96.2866; S -94.9448; G -97.1658; Newton -5.12, law -9.46
+  H0 730 A->B spread 0.1: T -89.8155; S -89.2404; G -91.4678; Newton -6.42, law -4.30
+  H0 730 A->B spread 0.2: T -84.8249; S -83.4526; G -88.7988; Newton -67.34, law -60.22
+  H0 730 A->B spread 0.3: T -95.6103; S -91.5838; G -97.3442; Newton -274.71, law -278.38
+  H0 730 B->A spread 0: T -104.3646; S -104.0638; G -105.8567; Newton -6.68, law -10.65
+  H0 730 B->A spread 0.1: T -98.1711; S -98.7910; G -98.9168; Newton -9.81, law -7.59
+  H0 730 B->A spread 0.2: T -92.4151; S -93.2404; G -95.5565; Newton -72.78, law -64.80
+  H0 730 B->A spread 0.3: T -107.0830; S -104.8149; G -108.4928; Newton -275.45, law -282.14
+
+d. THE SCATTER PARAMETERS HELD FOR BOTH HYPOTHESES (second width; noise factor and spread of each clean stratum). The other parameters stay free.
+  E = ln of the likelihood summed over the other parameters, law minus Newton (the kind of number T is); P = the same with the largest value in the place of the sum.
+  H0 674 A->B: registered T -81.0950
+    Newton's best scatter values: ws 0; Q1 fpm 3 sq 0; Q2 fpm 6 sq 0.1; the law's: ws 0; Q1 fpm 0.9 sq 0; Q2 fpm 4.2 sq 0.1
+    both at Newton's values: E -97.2219, P -97.1958; both at the law's values: E -75.7173, P -75.7057; each at its own: E -81.0410, P -81.0142
+    what each hypothesis gains from its own scatter values over the other's (E): the law +16.1808, Newton +5.3237; the best scatter values are also those of the largest sum: Newton yes, law yes
+  H0 674 B->A: registered T -85.5616
+    Newton's best scatter values: ws 0; Q1 fpm 3 sq 0; Q2 fpm 4.2 sq 0.1; the law's: ws 0; Q1 fpm 1.2 sq 0; Q2 fpm 4.2 sq 0.1
+    both at Newton's values: E -96.1957, P -96.1822; both at the law's values: E -77.0672, P -76.6009; each at its own: E -85.6493, P -85.6359
+    what each hypothesis gains from its own scatter values over the other's (E): the law +10.5463, Newton +8.5821; the best scatter values are also those of the largest sum: Newton yes, law yes
+  H0 730 A->B: registered T -91.9379
+    Newton's best scatter values: ws 0; Q1 fpm 3 sq 0; Q2 fpm 6 sq 0.1; the law's: ws 0; Q1 fpm 0.9 sq 0; Q2 fpm 4.2 sq 0.1
+    both at Newton's values: E -111.9675, P -111.9409; both at the law's values: E -86.8354, P -86.8236; each at its own: E -92.1591, P -92.1321
+    what each hypothesis gains from its own scatter values over the other's (E): the law +19.8084, Newton +5.3237; the best scatter values are also those of the largest sum: Newton yes, law yes
+  H0 730 B->A: registered T -100.3940
+    Newton's best scatter values: ws 0; Q1 fpm 3 sq 0; Q2 fpm 4.2 sq 0.1; the law's: ws 0; Q1 fpm 0.9 sq 0; Q2 fpm 4.2 sq 0.1
+    both at Newton's values: E -111.1363, P -111.1231; both at the law's values: E -89.1669, P -88.8861; each at its own: E -100.9417, P -100.9283
+    what each hypothesis gains from its own scatter values over the other's (E): the law +10.1946, Newton +11.7748; the best scatter values are also those of the largest sum: Newton yes, law yes
+
+THE SENTENCES FIXED IN THE PLAN
+  a: each of the six stored populations, taken alone, keeps the three numbers of the rule beyond their thresholds at both values of H0
+  a: six stored draws are not a fresh simulation: they are the draws the registered read was made with, and a new draw of orbits has not been made
+  b: at strength 0.8 the three numbers of the rule stay beyond their thresholds in all four readings
+  b: strength 0.8 is not the scale of the 2019 paper: far out the two give nearly the same speeds, at 2 kAU they do not, and no table was built at that scale
+  c1: the smaller of the two hypotheses' losses of log evidence against the registered setting, largest over the readings and the nodes 0.9 and 1.2: 10.26 (line 50)
+  c1: with the noise factor held at 0.9 and at 1.2 times the formal errors, the spread proportional to speed free up to 0.3 and the second width free, T stays beyond -10 in all four readings
+  c2: the smaller of the two hypotheses' losses of log evidence against the registered setting, largest over the readings and the nodes 0.9 and 1.2: 10.87 (line 50)
+  c2: with the noise factor held at 0.9 and at 1.2 times the formal errors, the spread proportional to speed free up to 0.3 and the second width held at zero, T stays beyond -10 in all four readings
+  c: the spread rests on 0.3 at a best node in 0 of the 16 fits that carry the two sentences
+  c: at 1.0 and 1.1 (between nodes; error of the line up to 1.8658 where it could be measured): T H0 674 A->B -79.38, -80.34, -67.57, -68.42; H0 674 B->A -85.79, -85.35, -68.15, -69.58; H0 730 A->B -92.92, -93.07, -81.13, -81.16; H0 730 B->A -99.06, -98.66, -81.42, -82.88 (second width free at 1.0, 1.1; held at zero at 1.0, 1.1)
+  d: with the scatter parameters held for both hypotheses at Newton's best values, and at the law's best values, T stays beyond -10 in all four readings: the size of T does not come from the two fits taking different scatter
+  None of these is a letter. The record of WB5, its letter and its cell stand as registered.
+
+own sums against stats of calcs/dr4_ws_sens.py: 90 comparisons, largest difference 0.00e+00; sums of d: 2.91e-11
+tables loaded: 12 (24 files)
+elapsed 205 s; peak memory 33.6 GB; finished 2026-12-25 17:30:18 UTC
+RESULT: COMPLETE
