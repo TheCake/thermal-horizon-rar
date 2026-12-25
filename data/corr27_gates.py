@@ -985,7 +985,7 @@ def s1():
               "of 0.10; Section 6.3)", a=amp, e=exc, l=lad)                                 # conclusion 5
     ok &= has("draft line", "the marginalized amplitude is {a} ({ao} before) and α ≥ 0.5 is excluded by {e} units ({eo} "
               "before)", a=amp, ao=amp_old, e=exc, eo=exc_old)
-    ok &= has("README", "the upper limit on the cleanest strata stands ({e} units where it was {eo})", e=exc, eo=exc_old)
+    ok &= has("README", "the upper limit on the cleanest strata stood at that time ({e} units where it was {eo})", e=exc, eo=exc_old)
     ok &= has("Paper 2", "(marginalized α of {a}) and exclude half the galactic calibration by {e} units", a=amp, e=exc)
     ok &= has("Paper 2 draft line", "the clean-strata amplitude {a}, and the exclusion of half the galactic calibration "
               "{e} units", a=amp, e=exc)

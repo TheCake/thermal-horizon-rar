@@ -97,38 +97,54 @@ Two datasets, chosen because they can check each other:
 Highlights (each number has a script, an output file, and a row in the audited
 [LEDGER.csv](LEDGER.csv); the papers state each with its full error budget):
 
-- **A raw excess remains; the forward-model test does not decide.** Wide binaries show
-  a median velocity excess of about 6% over Newton (1.060, 68% interval 1.038–1.082).
-  The forward model, with the measured hidden companions and error model, absorbs a
-  sixth to a third of that excess; the rest is an unexplained residual of small
-  statistical weight. The limit Paper 1 stated on the cleanest pairs was withdrawn on
+- **The raw excess is not established, and the forward-model test does not decide.** The
+  scaled velocities of the wide pairs are about 6% above those of the close pairs in the
+  median (1.060, 68% interval 1.038–1.082). Newton itself gives a ratio of 1.02 to 1.09,
+  depending on the eccentricities and hidden companions assumed. The ratio lies above
+  the 1.010 to 1.020 of our forward model, but inside the range of 1.02 to 1.09, so it does
+  not establish an excess; an excess is not shown to be absent either.
+  The limit Paper 1 stated on the cleanest pairs was withdrawn on
   2026-12-16: it rested on a fixed share of very eccentric orbits that the data
   disfavour. With that share fitted or held near its preferred value, half the
   galactic strength is disfavoured by 4.7 to 9.3 log-likelihood units in
   single-population fits and by 4.5 and 9.4 in combined fits whose calibration failed:
-  short of an exclusion, and no boost is established. A defect in how the model
-  samples orbital phase under a boost, found the same day, potentially affects all
-  fitted non-zero amplitudes; see the notice. In the full sample the amplitude trades
-  against the companion fraction: zero at the face-value photometric companion rate,
-  0.8–0.9 of the galactic value one grid step lower. Gaia DR4 can measure companions
+  short of an exclusion, and no boost is established. Every fit of this
+  EDR3 analysis at non-zero boost, these included, read its simulated orbits at wrongly
+  distributed phases, a defect found the same day; the fitted non-zero amplitudes are kept
+  for the record only. (The Gaia DR4 test described below used corrected orbits.)
+  In the full sample the amplitude traded against the companion
+  fraction: zero at the face-value photometric companion rate,
+  0.8–0.9 of the galactic value one grid step lower.
+  Gaia DR4 can measure companions
   directly. See the notice in [Paper 1](papers/paper1_wide_binaries.md).
 - **Direction matters.** Added as a second observable, the velocity–separation
   *angle* caught a defect in our own pipeline: under the original selection window a
   velocity-only fit reported a boost that the angle data vetoed, and an external audit
   then traced the contrast to the window itself (corrections 22 and 23, both repaired).
-  Under the corrected window the two channels agree. Much of the published
-  disagreement in this field traces to sample construction and to the shared
-  companion and error budget; whether a small real boost remains is not settled.
-- **The error model is itself a finding.** The joint fits ask for pair-level velocity
-  errors two to three times the formal Gaia values, with the origin (instrumental or
-  astrophysical) left open for Gaia DR4. We measured this, over-claimed it, and then
+  Under the corrected window the two channels agreed, in fits that have the phase
+  defect named above and are kept for the record. Our earlier conclusion that much of the
+  published disagreement in this field traces to sample construction and to the shared
+  companion and error budget rests partly on such fits and is no longer relied on.
+  Whether a small real boost remains is not settled.
+- **The error model is an open question.** The joint fits of the EDR3 analysis,
+  now kept for the record only, asked for pair-level velocity errors two to three times
+  the formal Gaia values, with the origin (instrumental or astrophysical) left open for
+  Gaia DR4.
+  We measured this, over-claimed it, and then
   re-measured it honestly: our strongest calibration of the factor failed a
   null-injection test and was withdrawn in public as correction #21.
-- **The galaxy side tests a published prediction ladder.** Treating the 2019
-  Cadoni–Tuveri identity as parameter-free predictions: the leading coefficient is
-  measured at c₁ ≈ 0.26–0.45 (zero excluded; the wider bootstrap bands all
-  contain the predicted ½), the screening index is consistent with ½, and hierarchical fits return
-  a₀ = (1.04–1.13)×10⁻¹⁰ m s⁻², consistent with the horizon temperature scale cH₀/2π.
+- **The galaxy side tests a published law.** The law of the 2019
+  Cadoni–Tuveri identity predicts ½ for the leading coefficient and ½ for the screening
+  index. The leading coefficient is measured at 0.45 (0.39–0.52) with one mass-to-light
+  ratio for all galaxies and 0.26 (0.21–0.31) with one per galaxy. Profile likelihoods
+  exclude zero, but bootstraps disfavour it without excluding it; their wider bands
+  contain ½. The screening index is 0.58 ± 0.12, consistent with ½. Hierarchical fits with
+  four functions give scales of 1.054 to 1.134 × 10⁻¹⁰ m s⁻². Together they
+  cover about the range that cH₀/2π spans at today's expansion rate for H₀ between 67.4
+  and 73.0 (1.042 to 1.129), but that rate is our choice, not a derived value: the 2019
+  paper uses the constant de Sitter rate, and the fits lie 22 to 31 per cent above its
+  scale at H₀ = 67.4 (13 to 21 at 73.0). No function is singled out: a rival with
+  coefficient ¼ fits better than that law by 8 in −2 ln L.
 - **A mechanism candidate exists but carries low credence.** A thermal-horizon
   mechanism is developed in a third, unpublished paper (archived on 2026-12-25). By
   our own calculation the exchange it proposes falls short of the required rate by a
@@ -155,15 +171,19 @@ differences are the point:
   those companions' kinematic effect small, closer to Banik's treatment in outcome).
   The two camps' companion choices turn out to be different points on one measured
   axis.
-- **The error model is a result, not an input.** The joint fits demand pair-level
-  velocity errors two to three times the formal Gaia values. We calibrated that demand,
-  withdrew our strongest calibration when it failed a null test (correction #21),
-  and kept the weaker, null-controlled version; the origin of the extra width was
+- **The error model is fitted, not assumed.** The joint fits, now kept for the
+  record only, asked for pair-level velocity errors two to three times the formal Gaia
+  values. We calibrated that demand, withdrew that calibration when it failed a null test
+  (correction #21), and were left with what the joint fits themselves ask for, which no
+  independent calibration supports; the origin of the extra width was
   left open for Gaia DR4 (what DR4 has shown since is in the status paragraph below).
 
-Within that accounting, the published Newtonian preference and the published
-detections are arithmetically compatible: much of the disagreement traces to
-sample construction and the shared error model. Our own upper limit on the
+Version 0.22 of Paper 1 concluded that the published analyses it re-measured (the
+modelling choices of Banik et al. and the selection of Cookson et al.) are compatible
+within that accounting, and that the disagreement lies in sample construction and the
+shared error model. That conclusion rests partly on fits with the phase
+defect named above and is kept for the record only.
+Our own upper limit on the
 cleanest pairs was withdrawn on 2026-12-16 (the notice of that date in Paper 1):
 under the present model those fits neither exclude half the galactic strength
 nor show a boost.
@@ -178,16 +198,23 @@ DOI [10.5281/zenodo.24745744](https://doi.org/10.5281/zenodo.24745744). The
 registration is late and partial, and Section 9A says so (the file's header,
 written in August, predates it).
 
-Status on 2026-12-23. A test registered before the DR4 motions of its wide pairs
+Status on 2026-12-25. A test registered before the DR4 motions of its wide pairs
 were requested ([PREREG-DR4-WB5.md](PREREG-DR4-WB5.md)) compared Newtonian
-gravity with the law ν(y) = 1/(1 − e^(−√y)), a₀ = cH₀/2π, at its full predicted
-strength. Its 38,727 pairs are not in Paper 1 (11,348 of them at 2 to 50 kAU):
+gravity with the law ν(y) = 1/(1 − e^(−√y)), a₀ = cH₀/2π, at full strength and
+scaled to today's expansion rate.
+Its 38,727 pairs are not in Paper 1 (11,348 of them at 2 to 50 kAU):
 they meet the precision cut with forecast DR4 errors where Paper 1 asks it of
 EDR3 errors, or lie at 200 to 250 pc. All four comparisons fixed in advance
 favour Newton, by 81 to 100 log-evidence units against a threshold of 10. This
-holds with a component of very eccentric orbits held at a weight of 0.20 and
-with close pairs that the model fits only with formal velocity errors enlarged 4
-to 12 times, and it says nothing about weaker strengths. The probability moves
+assumes 20 per cent of very eccentric orbits; computed afterwards, the margin is
+34 to 127 units for 10 to 25 per cent. The model fits the close pairs only with
+formal velocity errors enlarged 4 to 12 times. The fits of Newton and of the law
+settle on different scatter, so the margin is not plainly one of speed; in a later
+look at the same data and the same simulated orbits, which is not a test, the
+margin stayed beyond the threshold when both were given the same scatter, set at
+the best values of either fit ([DR4-WB5-LOOK.md](DR4-WB5-LOOK.md)). The test did
+not cover weaker strengths or the lower de Sitter scale.
+The probability moves
 from 35% to 32%; the mechanism figure of 8% does not move. The step of three
 points is the one that the table of 2026-12-02 assigns to an outcome of this
 kind, carried over to the tests on these pairs by an amendment of 2026-12-19
@@ -254,9 +281,11 @@ files with the archive job identifiers and creation times.
 - **Dark matter is not "disproven."** On galaxies alone, dark-matter-plus-feedback
   can mimic a lot. The binaries probe a regime where dark matter cannot act, but
   they establish no boost so far (our EDR3 limit is withdrawn, and a registered Gaia DR4
-  test prefers Newton to the law at full strength), so the cross-system case rests for
-  now on the galaxy side alone: the acceleration scale matching cH₀/2π and the
-  coefficient tests. We say this and no more.
+  test prefers Newton to the law at full strength), so no case that joins galaxies
+  and binaries stands for now. What remains is on the galaxy side alone: the coefficient
+  tests, and a fitted scale that agrees with cH₀/2π at today's expansion rate, which is our choice of rate
+  and not a derived value.
+  We say this and no more.
 - Nothing here has passed peer review yet. Credences are stated with numbers
   throughout the notebook, and they are nowhere near certainty.
 
@@ -277,7 +306,8 @@ This program's identity is its discipline:
   careful read revoked; three hallucinated citations caught by primary-source rules; a
   headline significance that deflated 4× under an honest error model; a headline
   calibration claim withdrawn after it failed a null-injection test; three defects in
-  the binary forward model, two found by an outside AI audit of the public code and one
+  the binary forward model up to correction 27,
+  two found by an outside AI audit of the public code and one
   by a fresh re-derivation, each pre-registered before its repair). Correction 25: two
   sets of fits in Paper 1 had used different rules for how much of a
   hidden companion's orbital motion survives in a Gaia proper motion. Re-measured under
@@ -298,13 +328,16 @@ This program's identity is its discipline:
   1.078 to 1.060, the census of fast perpendicular pairs from nine to eight with a
   third of its members changed, and the full-sample amplitudes move from 0.64 and 0.68
   to 0.57 and 0.77 (0.42 and 0.62 under the older rule of correction 25, where the fit
-  no longer receives a classification); the upper limit on the cleanest strata stands
+  no longer receives a classification); the upper limit on the cleanest strata stood at that time
   (12–31 units where it was 13–34). The stratified fits behind that limit were refitted
   in the same correction: they had been made a day before the noise term of the model's
   selection window took its present value and had not been run again. That limit was
   withdrawn on 2026-12-16 (the notice of that date in Paper 1).
   Corrections 28 to 30 came after correction 27; they are in the dated notices, the
-  abstracts and the errata of the papers. Wrong things die fast and publicly here.
+  abstracts and the errata of the papers. Correction 31 (2026-12-25) brings this page
+  into line with those abstracts; the paragraph on the DR4 test also gives the outcome of
+  one later look that is not yet in them.
+  Wrong things die fast and publicly here.
 - **Signed falsifiers.** [PREDICTIONS.md](PREDICTIONS.md) lists the predictions with
   numeric kill conditions, including the parameter-free ones (example: the tail
   exponent can never exceed ¾; one clean void galaxy beyond that kills the
