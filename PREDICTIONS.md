@@ -157,6 +157,18 @@ against full strength only, with the share of very eccentric orbits fixed at 0.2
 test of the law's predicted histogram on DR4 velocities, and how the two fit together is
 open. Full record: PREREG-DR4-WB5.md, data/dr4_wb5_read.txt (commit 24d6ba7), LOG.md.
 
+**Scale annotation (2026-12-25; rows above not edited, per Rule 2):** correction #29. The row
+"Temperature identity a₀ = cH₀/2π" and the WB5 annotation ("the law at its full predicted strength")
+use today's rate. The derivation of Cadoni & Tuveri (2019) defines H = c/L with L = √(3/Λ), the
+constant de Sitter rate. Evaluated by us at H₀ = 67.4 km/s/Mpc and Ω_Λ = 0.685 that is a₀ =
+0.863e−10 m/s², against 1.042e−10 from today's rate (calcs/corr29_scale.py). Their paper prints no
+value of cH/2π, and its introduction uses the same letter for the current Hubble constant. The
+identity with today's rate, and its run with H(z) (P3), are this program's reading; the annotation
+of this date under P3 and the notice in papers/paper2_rar_coefficients.md give the rest. No fitted
+number changes. The agreement with cH₀/2π printed in that row is with today's rate, not with the de
+Sitter scale, against which the hierarchical galaxy fits are 22 to 31 per cent high. No status
+changes, and no credence moves by this annotation.
+
 ---
 
 ## B. Live — in-sample, executable now
@@ -493,6 +505,50 @@ the apparent horizon with its deceleration term 0.15, so the fit lies 2.0, 5.2 a
 of its error from the three. One survey and one re-fit, resting on mass-to-light ratios
 that do not drift with redshift; Milgrom 2017 (annotation above) stands on the other
 side near z = 2. The lock (the paired p_gal(z) drift) remains unmeasured.*
+
+*Annotation 2026-12-25 (one run in look-once, this program's second repository (not yet
+public on this date), on a published table, and the source paper read again at its text;
+no status change): (1) The first leg, "The temperature identity forces a₀(z) = cH(z)/2π
+(parameter-free leg)", is this program's extension. The derivation of Cadoni & Tuveri
+(2019) defines H = c/L with L = √(3/Λ), the constant de Sitter rate: a constant a₀ =
+0.863e−10 m/s² as evaluated by us at H₀ = 67.4 km/s/Mpc and Ω_Λ = 0.685
+(calcs/corr29_scale.py). Their paper prints no value of cH/2π, uses the same letter for
+the current Hubble constant in its introduction, and discusses no epoch. A flat a₀(z)
+would kill this entry and not that derivation. (2) The run. On the 100 galaxies of RC100
+at redshift 0.6 to 2.5 (Nestor Shachar et al. 2023, the journal's table) the scale was
+fitted as A (H(z)/H₀)^p to the tabulated dark fractions at the effective radius, with A
+free. Lines fixed beforehand: "flat" asks that p = 1 lie at least 9 above the best p in
+−2 ln L and p = 0 at most 4. With the quoted errors and a free extra scatter the two
+numbers are 12.958 and 4.195. With mass shifts of width 0.15 dex (common) and 0.10 dex
+(changing with redshift) they are 6.634 and 3.273. Word of the test: undecided, in both.
+In the trial on made-up tables that word came out in 98.2 to 99.8 per cent of tables in
+all five cases tried, flat or growing, so the word carries little. A constant fits
+better than growth in every budget tried, by 8.8 and by 3.4 in these two and by 2.2 at
+the least. (3) The kill line ("measured a₀(z) flat at z ≳ 1 at 3σ") is NOT met as that
+record reads it: it counts mass errors and asks for the word "flat". That reading
+favours this entry, was chosen with the public results in view, and which reading binds
+is not settled here. By quoted errors alone growth lies 12.958 from the best fit, about
+3.6 sigma, on the 100 galaxies, and the constant misses its line of 4 by 0.195; on the
+74 galaxies at z ≥ 1 growth is 4.409 from the best fit. A truly flat scale would meet
+the line as read in only 1.8 per cent of made-up tables, so not meeting it says next to
+nothing in favour of the prediction. (4) The size was free, so only the shape of the
+growth was tested, where this entry calls the leg parameter-free. Growth takes a scale
+today of 0.27e−10 (0.24e−10 with the mass shifts), about a quarter of cH₀/2π = 1.04e−10.
+With the mass shifts it also takes visible masses at z = 2.24 too large by a factor of
+1.3 (1.4 in wider budgets) against those at z = 0.85. (5) Others on the same table. A
+preprint (Pedram 2026, doi:10.5281/zenodo.25430599, not peer-reviewed) reads 1.40, 1.28
+and 1.11e−10 (1.19 with the journal's table) in three redshift bins. It gives "about 8
+sigma" against the prediction with its size held and about 4 for the shape alone; the
+first figure takes every error as independent and holds no common mass shift. A record
+of tests whose rules were fixed with the table in view (Maggio 2026,
+doi:10.5281/zenodo.23444426) finds H(z) worse than a constant by 37.1 in AIC with a
+local value added, 31.1 without it and 22.6 with a fitted scatter, and labels the
+outcome "no model adequate". Both read dark fractions from fits with a dark halo, as the
+run does. On the other side stands one survey, MUSE-DARK III (annotations of 2026-07-31
+and 2026-12-12): 1.99e−10 at z = 0.50 and 2.71e−10 at z = 1.28, where the RC100 bin at z
+= 1.48 gives 1.28 ± 0.24. At face value the two samples disagree; the lock (the paired
+p_gal(z) drift) remains unmeasured. Record: look-once,
+q2-scale-over-time/stage1/OUTCOME.md and real.txt, rc100/READING.md, DATA_HIGHZ.md.*
 
 ### P4 — the DR4 weak-ambient pair
 Weak-ambient wide binaries sharpen toward p ≈ 0.69, and the source-vs-dressed

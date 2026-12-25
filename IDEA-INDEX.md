@@ -22,7 +22,7 @@ Verdict words. HOLDS, FAILS, UNDECIDED, POWER-LIMITED (the data could not decide
 power check said so), RETRACTED, CORRECTED, OPEN, NOT RUN, STOPPED, MEASURED (a number
 with no pass mark), DO NOT REDO (with the reason).
 
-Rows: 778 in 23 groups. Sources: LOG.md lines 1 to 295, the do-not-redo lists of
+Rows: 784 in 23 groups. Sources: LOG.md lines 1 to 295, the do-not-redo lists of
 DIARY.md, PREDICTIONS.md, PAPER4-SEED.md Part B, TODO.md items 27 to 32.
 
 How far to trust it. On the day it was built, 36 rows drawn at random (6 from each of
@@ -156,7 +156,7 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | At equal rotation speed, do less isolated disk galaxies sit lower against the equation (tidal index), on held-out galaxies? | isolation, environment, tides, external field | SPARC x nearby-galaxy catalogue, locked half, 27 galaxies | FAILS: not confirmed; rank correlation -0.014, one-sided p 0.47 (first half -0.51) | 2026-12-12 | OBJECT-TABLE.md outcome of the first locked test; data/object_locked.txt |
 | Do the star-cluster masses behind the host-pull check of 2026-12-11 follow the measured motions? | host distance, external field, data quality | Baumgardt globular clusters, listed dispersions | CORRECTED: no; 6 of 13 measured dispersions over 1.9 errors above the model (5 at a line of 2), 0 below, 2 of 15 not listed; cluster FAIL, pericentre door and kinds-not-places withdrawn until redone | 2026-12-25 | PAPER4-SEED.md fifteenth dated note to Addendum 4; calcs/seed_hostgate_recheck.py; data/seed_hostgate_recheck.txt |
 
-## TIME-EXPANSION (45)
+## TIME-EXPANSION (46)
 
 | idea | property | data | verdict | date | where |
 |---|---|---|---|---|---|
@@ -205,6 +205,7 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | Does the elevated z ~ 1 a0 level reproduce from the MUSE-DARK release? | redshift, a0 | MUSE-DARK release | HOLDS: level reproduces (2.62/0.220 in band) | 2026-08-09 | 10H; DIARY.md:3047 |
 | Does the lock intercept cH0/2pi sit inside all three MUSE-DARK a0(0) rows? | a0, expansion rate | MUSE-DARK rows | CORRECTED: on MOND (0.7 sigma) and per-galaxy (0.1 sigma) rows, outside DM | 2026-08-09 | 10H, R29; DIARY.md:3081 |
 | Is the per-galaxy a0(z) slope absent in MUSE-DARK? | redshift, a0 | MUSE-DARK release | MEASURED: +0.65 / +0.22, CIs contain 0 and 1.42; not 'absent' | 2026-08-09 | 10H, R29; DIARY.md:3077 |
+| Does a0 follow H(z)? With the uncertainty of the masses in the budget (RC100) | redshift, acceleration scale, stellar and gas mass systematics | RC100, journal table, 100 galaxies at redshift 0.6 to 2.5 | UNDECIDED (one run, lines fixed beforehand): formal D(0) 4.195, D(1) 12.958; default budget 3.273, 6.634; a constant fits better than growth by 8.8 (formal) and 3.4 (default); growth needs masses 1.3 to 1.4 times too large at redshift 2.24 and a scale today of 0.27e-10; only the shape tested | 2026-12-24 | look-once, this program's second repository (not yet public on this date): q2-scale-over-time/stage1/OUTCOME.md; real.txt; PLAN.md |
 
 ## A0-VALUE (34)
 
@@ -681,7 +682,7 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | After WB5's read: does the registered statistic T hold at shares of very eccentric orbits below 0.10 (0.05 and 0), where the angles of the pairs point? | eccentricity, nuisance fit, model tables continued in the share | the 38,727 DR4 pairs read by WB5; stored model tables at shares 0.10 to 0.25 continued linearly in probability to 0.05 and 0 (no table built) | MEASURED (descriptive, no cell; by continuation, not by built tables): thresholds met down to a share of 0; T -37 to -53 at 0.05 (method error 2.2 to 3.0), -57 to -77 at 0 (error 8.0), -39 to -61 with shares by bin 0.10, 0.10, 0, 0; the size of T is smallest near 0.05 to 0.10 (-33.7) and grows on both sides; the proper check (tables built at 0 and 0.05, about 8 h) NOT RUN | 2026-12-24 | DR4-WB5-LOOK.md (additions of 2026-12-24); calcs/dr4_ws_low.py; data/dr4_ws_low.txt; data/dr4_ws_low_gates.txt |
 | After WB5's read: does the registered statistic T at a share of very eccentric orbits of 0.10 hold when the model tables are built on the full grid of the read (the shorter grid ended at a companion motion factor of 1.4, where the law's best fit sat in three of the four readings)? | eccentricity, companion scale, nuisance fit, grid end | the 38,727 DR4 pairs read by WB5; twelve model tables built at a share of 0.10 on the grid of the read (seven and a half hours of GPU) | MEASURED (descriptive, no cell): thresholds met; T -34.3, -44.4, -48.1, -53.5 against -34.3, -44.5, -48.1, -53.9 on the shorter grid (change +0.004 to +0.40, line 5): the grid end did not carry the numbers at 0.10; the law's best factor 1.0 or 1.4, inside the full grid; the cost of the grid end is not measured at 0.15; shares 0 and 0.05 remain continuations (tables NOT BUILT) | 2026-12-24 | DR4-WB5-LOOK.md (additions of 2026-12-24); calcs/dr4_ws_full.py; calcs/dr4_ws_build.py; data/dr4_ws_full.txt; data/dr4_ws_build_check.txt; data/dr4_ws_full_gates.txt |
 
-## CLUSTERS (12)
+## CLUSTERS (13)
 
 | idea | property | data | verdict | date | where |
 |---|---|---|---|---|---|
@@ -697,8 +698,9 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | Does point-level BIC on X-COP decide the CROWD-vs-B contest? | curve shape | X-COP galaxy clusters | DO NOT REDO: SPENT; N_R-degenerate at any thinning | 2026-08-11 | 10P; DIARY.md:2461 |
 | Is the inner LIN02 profile (0.02 R500) usable? | curve shape | X-COP galaxy clusters | DO NOT REDO: numerically invalid as coded | 2026-08-11 | 10P; DIARY.md:2465 |
 | Which H0 convention do the X-COP mass columns use? | distance, expansion rate | X-COP galaxy clusters | MEASURED: Ettori convention H0 = 70; seam under 0.02 dex | 2026-08-11 | 10P; DIARY.md:2466 |
+| Does the reported excess of open clusters on the galaxies' acceleration relation (arXiv 2603.03522) survive when each star's measurement error is taken out? | open clusters, velocity dispersion, measurement errors, binaries, virial | 468 small open clusters inside 1 kpc from the published catalogue (Gaia DR3 members), 21,275 stars | UNDECIDED (one run, lines fixed beforehand): x = -0.432 +- 0.015 against the claim at 0 and clean Newton near -1.4; uncorrected -0.126; Newton with heavy contamination reads -0.39 in the trial; cannot see this law's 14 to 16 per cent | 2026-12-24 | look-once, this program's second repository (not yet public on this date): q7-open-clusters/OUTCOME.md; real.txt; PLAN.md |
 
-## DWARFS (10)
+## DWARFS (11)
 
 | idea | property | data | verdict | date | where |
 |---|---|---|---|---|---|
@@ -712,8 +714,9 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | Is an added mass locked at the last dissipation, followed by baryon loss, behind the dwarf excess? | gas, memory | none yet | NOT RUN: outside reader's idea only | 2026-12-11 | PAPER4-SEED.md:956 |
 | Do tidal dwarf rotation curves split a carried origin of the excess from an acquired one? | memory | tidal dwarf rotation curves | NOT RUN: named as deciding data, not done | 2026-12-11 | PAPER4-SEED.md:958 |
 | At equal luminosity, do dwarfs with closer pericentres need more? | tides, host distance, luminosity | Milky Way dwarfs with orbits (Pace et al. 2022), first half, 16 | MEASURED: no trend, -0.01 to +0.27; 16 objects cannot exclude one | 2026-12-12 | OBJECT-TABLE.md; data/object_table.txt looks 157 to 168 |
+| Do tidal dwarf galaxies rotate as Newton says for their visible matter, or as the law says (field form with the host's pull)? | tidal dwarfs, rotation speed, external field, non-equilibrium | six objects of Lelli et al. 2015 (NGC 5291, NGC 7252, VCC 2062); Arp 72c as a second reading | UNDECIDED (one joint reading of published numbers, lines fixed beforehand; not blind): T -3.63 to -11.13 (Newton favoured), -1.02 and -1.21 in the closest form when the law is granted the largest simulated departure from equilibrium | 2026-12-24 | look-once, this program's second repository (not yet public on this date): q6-tidal-dwarfs/OUTCOME.md; joint_real.txt; PLAN.md |
 
-## SOLAR-SYSTEM (12)
+## SOLAR-SYSTEM (13)
 
 | idea | property | data | verdict | date | where |
 |---|---|---|---|---|---|
@@ -729,8 +732,9 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | Does the measured function keep the Oort-cloud comet 1/a spike intact? | external field | Oort comets (V-N-T 2024) | POWER-LIMITED: profile statistic powerless; prior now adverse; full pipeline needed | 2026-08-11 | 10R; PREDICTIONS.md:670 |
 | Can another profile-grade Oort-cloud statistic test the P14 prediction? | external field, tides | Oort cloud models | DO NOT REDO: SPENT; only a full 4.5-Gyr V-N-T pipeline decides | 2026-08-11 | 10R; DIARY.md:2299 |
 | What are the mu-contrast table and matched-sky ambient values for P14? | external field | Oort cloud models | DO NOT REDO: banked (1.318/1.271); reuse, do not recompute | 2026-08-11 | 10R; DIARY.md:2303 |
+| Does the path-dependent family survive the Sun's own wobble (its answer to Neptune and Uranus)? | Solar System, pulsar timing, planetary masses, kernel, modified inertia | published pulsar-timing masses of Neptune and Uranus (arXiv 1809.10744, 2611.28471) | MEASURED by others, read here: the Sun's answer to Neptune is ordinary to about 1e-3 (one error); step and exponential kernels are out by more than 20 published errors, 2/(1+zeta^2) is not reached. It tests kernels, not the family; the timing model absorbs most of the signal, and one of the two papers calls its result for these planets largely inconclusive. No fit of ours | 2026-12-25 | look-once, this program's second repository (not yet public on this date): LOG.md; q1-vertical-pull/solar_system/ |
 
-## MECHANISM-THEORY (82)
+## MECHANISM-THEORY (84)
 
 | idea | property | data | verdict | date | where |
 |---|---|---|---|---|---|
@@ -816,6 +820,8 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | Does a scalar external-field-effect recipe work? | external field | simulation | DO NOT REDO: dead hypothesis (6W) | 2026-08-06 | 6W; DIARY.md:4324 |
 | Does modified inertia without an external-field effect fit? | external field | simulation | DO NOT REDO: dead hypothesis (4L) | 2026-08-06 | 4L; DIARY.md:4325 |
 | Do rate-based grammar realizations of the mechanism work? | horizon | simulation | DO NOT REDO: dead hypotheses (6K/6M/6N) | 2026-08-06 | 6K, 6M, 6N; DIARY.md:4325 |
+| Can one kernel of the path-dependent (modified inertia) class satisfy the vertical pull at the Sun and the wide pairs at once? | vertical force, wide binary, external field, kernel | 29 entries from 34 published rows of the vertical force near the Sun; the registered wide-pair result and published wide-over-close ratios | UNDECIDED (one run, lines fixed beforehand; not blind): a natural kernel agrees in every setting (least chi-square 14.4 to 15.3 for 29 entries, t_z 1 to 2.5 or 3.5, kernel at zero at least 3 to 3.5), but all entries above 1.1 kpc lie 10 to 38 per cent above the prediction and a halo-like remainder of +1.1 to +1.7 errors is neither established nor excluded | 2026-12-24 | look-once, this program's second repository (not yet public on this date): q1-vertical-pull/compare/OUTCOME.md; real.txt; PLAN.md |
+| Does the derivation paper's own metric pass lensing (light bent by half of the extra pull)? | lensing, light deflection, metric, Cadoni and Tuveri | published lensing and kinematic speeds (arXiv 2406.09685) | MEASURED, disfavoured (corrected later the same day; first entered as FAILS): lensing over kinematic speed 0.99 +- 0.02 +- 0.06 (our ratio from one published table), where the printed metric needs 0.71 in the limit and 0.71 to 0.86 at the radii of the data (our calculation): 4.6 combined errors from the limit, 2.5 from the most it allows at those radii (2.0 to 2.9 by mass bin) [calcs/corr29_lensing.py in this repository: the 2.5 is against the weighted mean of the largest values that the metric allows in each mass bin (0.84)] | 2026-12-25 | look-once, this program's second repository (not yet public on this date): QUESTIONS.md (closed); LOG.md; in this repository calcs/corr29_light.py and calcs/corr29_lensing.py |
 
 ## COSMOLOGY (10)
 
