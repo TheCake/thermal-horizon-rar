@@ -9,33 +9,33 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-25 15:37 UTC = 16:37 CET; state: private/t3_prep/STATE.md)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-25 16:26 UTC = 17:26 CET; state: private/t3_prep/STATE.md)
 
-- Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8),
-  §9B (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions (a3d2a43, 1a235e7).
-- **Test 3 STOPPED: contributes 0, never restarted, Test 4 not run; DESCRIPTIVE READ (14,070
-  pairs): no letter.** 8 moves only by Test 5 or P10.
+- Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8), §9B
+  (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions. **Test 3 STOPPED: contributes 0, never
+  restarted, Test 4 not run; DESCRIPTIVE READ (14,070 pairs): no letter.** 8 moves only by Test 5 or P10.
 - **DR4 tests WB1 to WB4 (§9C to §9F) each STOPPED; 0. WB5 (§9G 445c47d; read 24d6ba7): LIMIT (full
   strength vs 0 ONLY), CELL -3, 35 -> 32, mechanism 8. Wide pairs are READ. FROZEN: every
   calcs/dr4_wb1_* to dr4_wb5_* file, their records; nothing of them is rerun.**
-- **LOOKS AT WB5'S STATISTIC (DR4-WB5-LOOK.md) and the OPEN READ (DR4-OPEN-READ.md): both CLOSED 12-24
-  on his word; descriptive, no letter. Never `run` dr4_ws_sens / dr4_ws_low / dr4_ws_full and never
-  a `sky` of dr4_wx_* again. Numbers: grep the two files, or the DIARY entry of 12-24.**
+- **LOOKS AT WB5'S STATISTIC (DR4-WB5-LOOK.md) and the OPEN READ (DR4-OPEN-READ.md): closed 12-24 on his
+  word; descriptive, no letter. Never `run` dr4_ws_sens / dr4_ws_low / dr4_ws_full, never a `sky` of
+  dr4_wx_* again. The hunt on the old-against-new sample difference stays STOPPED.**
 - **THE STORED TABLES ARE ON DRIVE A: since 12-25 (his word: drive A: for all data). All 681
   data/stage9i_*.npy and stage9j_*.npy are in A:/PhysicsResearch_data, verified by SHA-256; their
   paths in data/ NO LONGER EXIST. Manifest and the tool that copies one back: private/t3_prep/
   (moved_tables_1225.txt, move_tables_1225.py). The check suites do not read them.**
-- **REVISED PAPER 1: papers/paper1_dr4_draft.md, LOCAL, NOT COMMITTED, FROZEN 12-24. Three outside
-  readers of a digest of ALL papers (12-25; private/t3_prep/papers_1225/): only this one is worth
-  finishing; withdraw public Paper 1 plainly. HIS: reopen its computations, the public abstracts,
-  title, publication. Held edits: HELD_EDITS.md there (one wrong word in DR4-OPEN-READ.md line 11).**
-- **2026-12-25, TWO CORRECTIONS, PUBLIC: 69c21c5 (star-cluster side of the 12-11 seed check WITHDRAWN);
-  CORRECTION 29 (23ea725; DR4.md §9H e9f6530): the 2019 paper's scale is the constant de Sitter one,
-  a0 = c H0/2pi and a scale following H(z) are OURS. Next: correction 30, erratum E13. P3's line: HIS.**
+- **REVISED PAPER 1: papers/paper1_dr4_draft.md, LOCAL, NOT COMMITTED, FROZEN 12-24. REOPENED 12-25 on
+  his word: cost estimate private/t3_prep/dr4paper_1225/COST.md (a set of 12 tables = 7.5 h, 31 GB;
+  minimal 31 h); a ten-minute look at the stored tables is prepared there (plan first, one run).
+  Table builds over 12 h WAIT for his go. HIS: title, publication, new Zenodo versions.**
+- **2026-12-25, THREE CORRECTIONS, PUBLIC: 69c21c5 (star-cluster side of the 12-11 seed check WITHDRAWN);
+  29 (23ea725; DR4.md §9H): the 2019 paper's scale is the constant de Sitter one, a0 = c H0/2pi and a
+  scale following H(z) are OURS; 30 (fd2d545): the corrected summary IS the abstract of Papers 1 (0.23)
+  and 2 (0.17, new title), old abstracts in an appendix; Papers 3, F, PAPER.md (E13), the seed essay
+  ARCHIVED; suite data/corr30_gates.py. Next: correction 31, erratum E14. P3's line: HIS.**
 - **THE WORK AFTER THE BINARIES lives in ../PhysicsNext (look-once; a private GitHub repository since
   12-25): its CLAUDE.md is the handoff there; IDEA-INDEX.md here has pointer rows to it.**
-- **IDEA-INDEX.md**: grep before any new test, a row per verdict (calcs/index_add.py). **OBJECT TABLE:
-  2 of 6 locked tests spent; never rerun object_locked.py except with `check`.**
+- **IDEA-INDEX.md**: grep before any new test. **OBJECT TABLE: 2 of 6 locked tests spent; `check` only.**
 
 ## What binds (quote DR4.md, never paraphrase it from memory)
 
