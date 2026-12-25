@@ -9,7 +9,7 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-25 16:26 UTC = 17:26 CET; state: private/t3_prep/STATE.md)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-25 17:41 UTC = 18:41 CET; state: private/t3_prep/STATE.md)
 
 - Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8), §9B
   (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions. **Test 3 STOPPED: contributes 0, never
@@ -24,10 +24,10 @@ are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
   data/stage9i_*.npy and stage9j_*.npy are in A:/PhysicsResearch_data, verified by SHA-256; their
   paths in data/ NO LONGER EXIST. Manifest and the tool that copies one back: private/t3_prep/
   (moved_tables_1225.txt, move_tables_1225.py). The check suites do not read them.**
-- **REVISED PAPER 1: papers/paper1_dr4_draft.md, LOCAL, NOT COMMITTED, FROZEN 12-24. REOPENED 12-25 on
-  his word: cost estimate private/t3_prep/dr4paper_1225/COST.md (a set of 12 tables = 7.5 h, 31 GB;
-  minimal 31 h); a ten-minute look at the stored tables is prepared there (plan first, one run).
-  Table builds over 12 h WAIT for his go. HIS: title, publication, new Zenodo versions.**
+- **REVISED PAPER 1 (papers/paper1_dr4_draft.md, LOCAL, FROZEN 12-24) REOPENED 12-25 on his word. FIRST
+  LOOK DONE (plan 032ce6a, outcome 1a2d6ba; calcs/dr4_wr_stored.py, never `look` again): from stored
+  tables T "stays" per population, at strength 0.8, with the noise factor held near 1, with scatter held
+  for both. Rest: dr4paper_1225/COST.md (minimal 31 h): builds WAIT for his go. HIS: title, Zenodo.**
 - **2026-12-25, THREE CORRECTIONS, PUBLIC: 69c21c5 (star-cluster side of the 12-11 seed check WITHDRAWN);
   29 (23ea725; DR4.md §9H): the 2019 paper's scale is the constant de Sitter one, a0 = c H0/2pi and a
   scale following H(z) are OURS; 30 (fd2d545): the corrected summary IS the abstract of Papers 1 (0.23)
