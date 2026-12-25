@@ -1345,6 +1345,19 @@ page holds; the cells and their amounts are those of this amendment.
    page's section 7), they stay unread and may enter a later test only under a new registration and a new dated amendment. The anomaly-real number
    can move again on DR4 binary kinematics only through a new registered test on pairs not read by then, under a new dated amendment.
 
+## 9H. Note of 2026-12-25: the name and the scale of the law in §9C to §9G
+
+**Status: dated note, not an amendment.** §9A to §9G and the registrations are not edited; no cell, rule, letter or number of §9A changes. Written
+after the read of WB5.
+
+§9C to §9G and the registrations of WB1 to WB5 call the tested law "the Cadoni-Tuveri law at its predicted strength". The tested function is the
+fitting function of McGaugh, Lelli and Schombert (2016), which Cadoni and Tuveri (2019) recover with a0 = c H / 2 pi. Their derivation defines H = c /
+L with L = sqrt(3 / Lambda), the constant de Sitter rate. Evaluated by us at H0 = 67.4 and 73.0 km/s/Mpc with Omega_Lambda = 0.685 that is a0 =
+0.863e-10 and 0.934e-10 m/s^2, against the registered 1.042e-10 and 1.129e-10. Their paper prints no value of c H / 2 pi, and its introduction uses
+the same letter for today's Hubble constant; the choice of today's rate is this program's. What was tested is unchanged, and the letter and the cell
+of WB5 stand for that law. At the de Sitter scale the factor on a wide pair's speed far out is 1.114 and 1.126 against 1.144 and 1.158
+(calcs/corr29_scale.py). No test was made at that scale.
+
 ## 10. Build list (revised)
 
 Blocking items are marked ⛔ — no DR4 sky read until they pass.
