@@ -9,7 +9,7 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-25 11:27 UTC = 12:27 CET; state: private/t3_prep/STATE.md)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-25 15:37 UTC = 16:37 CET; state: private/t3_prep/STATE.md)
 
 - Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8),
   §9B (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions (a3d2a43, 1a235e7).
@@ -21,19 +21,19 @@ are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 - **LOOKS AT WB5'S STATISTIC (DR4-WB5-LOOK.md) and the OPEN READ (DR4-OPEN-READ.md): both CLOSED 12-24
   on his word; descriptive, no letter. Never `run` dr4_ws_sens / dr4_ws_low / dr4_ws_full and never
   a `sky` of dr4_wx_* again. Numbers: grep the two files, or the DIARY entry of 12-24.**
-- **REVISED PAPER 1: papers/paper1_dr4_draft.md, LOCAL, NOT COMMITTED, FROZEN 12-24 (SHA-256 and what
-  three outside readers still ask in private/t3_prep/STATE.md). HIS: title, publication.**
-- **2026-12-25, TWO CORRECTIONS, PUBLIC. (1) 69c21c5: the star-cluster side of the 12-11 seed check is
-  WITHDRAWN until redone on measured dispersions (it used a catalogue's fitted M/L). (2) CORRECTION 29
-  (23ea725; DR4.md §9H e9f6530, a note, not an amendment): Cadoni and Tuveri 2019 derive the scale at
-  the constant de Sitter rate (0.863e-10) and get the 1/2pi by an added equality; their printed metric
-  halves the light deflection (published lensing: disfavoured, 2.0 to 4.6 errors). a0 = c H0/2pi and
-  "the scale follows H(z)" are OURS. Nothing tested changes. Next correction: 30; next erratum: E13.**
-- **P3 annotated 12-25 (280352b; no status change): one run in the second repository found a constant
-  scale fitting better than growth; which reading of P3's kill line binds is HIS to say.**
-- **THE WORK AFTER THE BINARIES lives in ../PhysicsNext (public name look-once; local, no remote yet):
-  its CLAUDE.md is the handoff there, its board.html is what he watches; IDEA-INDEX.md here has pointer
-  rows to it. Nothing of it is run or recorded here.**
+- **THE STORED TABLES ARE ON DRIVE A: since 12-25 (his word: drive A: for all data). All 681
+  data/stage9i_*.npy and stage9j_*.npy are in A:/PhysicsResearch_data, verified by SHA-256; their
+  paths in data/ NO LONGER EXIST. Manifest and the tool that copies one back: private/t3_prep/
+  (moved_tables_1225.txt, move_tables_1225.py). The check suites do not read them.**
+- **REVISED PAPER 1: papers/paper1_dr4_draft.md, LOCAL, NOT COMMITTED, FROZEN 12-24. Three outside
+  readers of a digest of ALL papers (12-25; private/t3_prep/papers_1225/): only this one is worth
+  finishing; withdraw public Paper 1 plainly. HIS: reopen its computations, the public abstracts,
+  title, publication. Held edits: HELD_EDITS.md there (one wrong word in DR4-OPEN-READ.md line 11).**
+- **2026-12-25, TWO CORRECTIONS, PUBLIC: 69c21c5 (star-cluster side of the 12-11 seed check WITHDRAWN);
+  CORRECTION 29 (23ea725; DR4.md §9H e9f6530): the 2019 paper's scale is the constant de Sitter one,
+  a0 = c H0/2pi and a scale following H(z) are OURS. Next: correction 30, erratum E13. P3's line: HIS.**
+- **THE WORK AFTER THE BINARIES lives in ../PhysicsNext (look-once; a private GitHub repository since
+  12-25): its CLAUDE.md is the handoff there; IDEA-INDEX.md here has pointer rows to it.**
 - **IDEA-INDEX.md**: grep before any new test, a row per verdict (calcs/index_add.py). **OBJECT TABLE:
   2 of 6 locked tests spent; never rerun object_locked.py except with `check`.**
 

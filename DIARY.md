@@ -43,6 +43,19 @@ unchanged. Four commits, pushed: 69c21c5, 23ea725, e9f6530, 280352b.
   Here nothing is running and nothing is owed except what is the author's: the frozen draft's
   title and publication, P3's reading, the parked files.
 
+Evening of the same day. On the author's word ("Use drive A for all data ... get most of the data we
+have on C to A") the 681 stored tables (data/stage9i_*.npy, data/stage9j_*.npy, 400.7 GB) were moved to
+A:/PhysicsResearch_data, each copy hashed against its source before the original was removed; their paths
+in data/ no longer exist, and one command copies a table back. He also asked what should become of the
+older papers and proposals. A digest of all of them went to three outside readers, who agree: only the
+revised DR4 paper is worth finishing, with the checks our earlier readers asked for; the public Paper 1
+should be plainly withdrawn; the rest is history; no new fronts. All of it is his to decide. Three small
+errors in public texts turned up while the digest was made and are held, not applied: one wrong word in
+DR4-OPEN-READ.md (line 11 calls the tested law a modified-inertia law; the registration says field form),
+a wrong journal reference in Paper F, and the author order of the 2019 paper, to be checked at the journal.
+Trap of the day, three times: text for a record put inside a shell string, where a backticked name was run
+as a command and left a hole in the sentence. Text for a file goes through the Write tool or a script file.
+
 ## 2026-12-24, evening -- the line closed: the cause check, the table built at 0.10, the draft frozen; a list of what next
 
 To my advice to stop exploring the author asked "Do we wanna keep milking this?" and then said
