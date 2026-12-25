@@ -1,0 +1,57 @@
+CHECK of the program of the look at the stored tables of the read: the gates of the plan; nothing new about the sky is computed or printed
+plan: DR4-WB5-LOOK.md, dated addition of 2026-12-25; a description of data already read: no letter, no cell
+started 2026-12-25 17:15:13 UTC
+program calcs/dr4_wr_stored.py SHA-256 3ec138bdd64c9126221f100f226987ae2423fc00d1e1dd907b5a4a55c150ae7c
+program calcs/dr4_ws_sens.py SHA-256 39d0f45b943453dfe03fee1ef274f190a3a12b6becf53cbe3404af918a972f49
+program calcs/dr4_wb5_read.py SHA-256 7fe67eb8db1afae1c8bc201186c25f33b17f1ad368b210a76a4c475c0ebdc183
+program calcs/dr4_wb5_free.py SHA-256 4b0d8a983c018b4dc5f51ec652dc9fdf657af3acb29514ead3202eb9b0e59df7
+program calcs/dr4_wb4_decide.py SHA-256 dc75475a1958e5b7f51d1927625d40f6e7c56c2f68e5a232be1c42c7b6201be4
+program calcs/dr4_wb1_power_full.py SHA-256 cb75d41efcdc0f1e9d5bdf34091ebe20502bfd5c2986c2dbafa9ba46aff92f21
+data data/dr4_wb5_data_all.npz SHA-256 bd78756011c111bdf387808c81f77175492b6c44cf07d64d1a56529169635a8a
+
+GATE h: the files of the twelve tables
+  24 files of the twelve tables wb4q at a share of 0.20: SHA-256 as in data/dr4_wb4_tables.sha256 (SHA-256 of that list 53c57afdc4a731b560b8774274267930d51012a319451ed5c5e5064c1c352588); the twelve large files also as in the list of the move (bytes and SHA-256; SHA-256 of that list 19f4f20d325365b6281a614a361067c13690ed4bc7f42829730c47e62ea04e6a)
+GATE h: PASS
+
+GATE i: the arrays of this program against those of the path of calcs/dr4_ws_sens.py (frozen loader, average, per_bin), bit for bit
+  four readings, four strata: equal in every entry; largest difference 0.0e+00
+GATE i: PASS
+
+GATE r: T, S and G of the registered read (data/dr4_wb5_read.txt) to the four printed decimals
+  H0 674 A->B: T -81.0950 S -79.8910 G -80.3047; record T -81.0950 S -79.8910 G -80.3047: equal
+  H0 674 B->A: T -85.5616 S -85.4398 G -86.6205; record T -85.5616 S -85.4398 G -86.6205: equal
+  H0 730 A->B: T -91.9379 S -90.9601 G -90.6277; record T -91.9379 S -90.9601 G -90.6277: equal
+  H0 730 B->A: T -100.3940 S -100.5623 G -101.5983; record T -100.3940 S -100.5623 G -101.5983: equal
+GATE r: PASS
+
+GATE s: every value that the record of the second look (data/dr4_ws_sens.txt) prints for these tables at a share of 0.20, to its four decimals;
+  the nodes picked by this program equal those picked by cut of calcs/dr4_ws_sens.py
+  H0 674 A->B: 27 of 27 printed values equal (registered setting; share 0.20 on the shared grid; wide noise free by 3, 5 and all nodes; lowest noise nodes removed)
+  H0 674 B->A: 27 of 27 printed values equal (registered setting; share 0.20 on the shared grid; wide noise free by 3, 5 and all nodes; lowest noise nodes removed)
+  H0 730 A->B: 27 of 27 printed values equal (registered setting; share 0.20 on the shared grid; wide noise free by 3, 5 and all nodes; lowest noise nodes removed)
+  H0 730 B->A: 27 of 27 printed values equal (registered setting; share 0.20 on the shared grid; wide noise free by 3, 5 and all nodes; lowest noise nodes removed)
+GATE s: PASS
+
+GATE n: the joint best node of each hypothesis, as text with its end marks, against the same record
+  H0 674 A->B best Newton: equal
+  H0 674 A->B best law: equal
+  H0 674 B->A best Newton: equal
+  H0 674 B->A best law: equal
+  H0 730 A->B best Newton: equal
+  H0 730 A->B best law: equal
+  H0 730 B->A best Newton: equal
+  H0 730 B->A best law: equal
+GATE n: PASS
+
+GATE f: the difference of log likelihood between the two joint best nodes, all four bins, against the record of the first look (data/dr4_wb5_look.txt), four decimals
+  H0 674 A->B: -81.0142; record -81.0142: equal
+  H0 674 B->A: -85.6359; record -85.6359: equal
+  H0 730 A->B: -92.1321; record -92.1321: equal
+  H0 730 B->A: -100.9283; record -100.9283: equal
+GATE f: PASS
+
+own sums against stats of calcs/dr4_ws_sens.py on the same arrays: 16 comparisons, largest difference 0.00e+00 (line 1e-09); amplitudes 0 and 1 read with and without the third: largest difference 0.00e+00 (line 1e-09); sums of d against ln Z and the frozen best node: 2.91e-11 (line 1e-07)
+arithmetic, no data: factor on a far pair's speed at strength 0.8, sqrt(1 + 0.8 (f^2 - 1)): 1.1164 and 1.1283 at H0 67.4 and 73.0 (strength 1: 1.144 and 1.158; the 2019 paper's own scale: 1.114 and 1.126, data/corr29_scale.txt)
+tables loaded: 12 (24 files)
+elapsed 190 s; peak memory 33.6 GB; finished 2026-12-25 17:18:22 UTC
+RESULT: PASS

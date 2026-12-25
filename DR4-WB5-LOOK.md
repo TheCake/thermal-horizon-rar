@@ -633,3 +633,211 @@ grid moves T toward zero by 0.004 to 0.40. It is not measured at 0.15, where the
 on the same end in two of the four readings and no table on the full grid exists; there the limit
 stands as stated. It stands as well for the values at 0 and 0.05, which remain continuations of
 tables on the shorter grid, not built ones. No table at another share was built in this look.
+
+## Dated addition, 2026-12-25, 17:26 UTC: what the stored tables of the read already say (four more settings); plan
+
+Written before the look is made. Why the line is reopened: on 2026-12-24 the author closed the line of looks at the
+registered statistic, with no further look without his word. On 2026-12-25 he gave it for the computations that
+readings of the draft of the revised paper ask for. This is the first of them and the cheapest: it builds no table. The
+readings ask how the registered comparison changes with a scatter that follows the orbital speed and not the formal
+error, with another draw of the simulated orbits, and at the scale that the 2019 paper itself derives; and how much of
+the evidence is carried by the fitted scatter. The twelve tables of the registered read hold a part of each answer that
+the read did not use.
+
+### What this look is
+
+- A description of data already read, made after T is known. It names no letter, fills no cell and moves neither 32 nor
+  8. The record of WB5, its letter and its cell stand whatever the look shows; nothing registered is recomputed.
+- No program of WB1 to WB5 is changed or run under its own name. A new program, calcs/dr4_wr_stored.py, imports the
+  frozen programs and calcs/dr4_ws_sens.py as libraries. No table is built.
+- Unlike the earlier looks, made-up skies were read with the same code before this plan was written. The sentences
+  fixed below therefore come with counts of how often each would be written when it is false.
+
+### Three facts of the registered model, read in its code, that decide what the settings mean
+
+1. T is not a fit. It is the difference of two log sums of the likelihood over every node of the grid, with equal
+   weights (frozen marg_q: the noise factor and the spread are summed per quality stratum, the other parameters over
+   the strata together). "Best values" below are the nodes of the largest likelihood, printed beside each number with a
+   mark where they sit on an end of their range.
+2. The model already holds a scatter that follows the speed. Each simulated pair's whole scaled speed (orbit, companion
+   motion and noise together) is multiplied by exp(sq g), with g a standard normal number per pair, after the
+   selection and without a change of direction (calcs/stage9i_finealpha.py, the lines that form `vts`); sq, called the
+   spread here, has the nodes 0, 0.1, 0.2 and 0.3 for each stratum and is summed over in the registered T. It is a
+   spread of the whole speed, not of the orbital part alone, and its range ends at 0.3. At the best nodes of the
+   registered setting it is 0 in the first stratum and 0.1 in the second, under both hypotheses, in all four readings.
+   The additions of 2026-12-24 list "a scatter that follows the orbital speed" among what no look had touched. More
+   exactly: no look had held the other scatter terms and left this one free. That is setting c.
+3. A registered reading averages the tables of three of the six simulated populations (31, 202, 404: half A; 101, 303,
+   505: half B), and every table stores the law at three strengths, 0, 1 and 0.8, of which the read used 0 and 1. The
+   strength multiplies the law's extra force.
+
+### What is computed, in the four readings (H0 67.4 and 73.0; tables of half B, "A->B", and of half A, "B->A")
+
+- a. T, S and G with the table of each of the six populations alone, at both values of H0 (twelve fits), beside the
+  registered readings; and with all six averaged.
+- b. T, S and G with the law at strength 0.8 in the place of strength 1.
+- c. T with the noise factor held while the spread stays free. The noise grid is 0.9, 1.2, 1.5, ... : 0.9 and 1.2 are
+  stored nodes, 1.0 and 1.1 are not. They are taken on the straight line between the two nodes in per-bin log
+  likelihood and marked as such; the error of such a line is measured where it can be (the stored node 1.2 from 0.9
+  and 1.5, the node 1.5 from 1.2 and 1.8). Two settings: c1, the second width (a constant width in km/s) free; c2, the
+  second width held at zero, so that beside the companions only the spread is left to take up scatter. Beside them,
+  without a sentence: c3, the second width at zero with the noise factor and the spread free; T with the noise factor
+  held at each of the fourteen nodes in turn; T with the spread held at each of its four nodes.
+- d. The scatter parameters (noise factor and spread of each clean stratum, second width) held for BOTH hypotheses at
+  the values of Newton's best node, and at those of the law's best node; the other parameters (companion shares,
+  far-field share, companion motion factor) summed as registered. E is the resulting difference of log sums, the kind
+  of number T is; P the same with the largest likelihood in the place of the sum.
+
+A held setting sums over a part of the nodes of the registered sum. Its ln Z minus the registered ln Z is therefore
+the logarithm of the share of the registered sum that lies on the held nodes, and is printed as the loss of log
+evidence of each hypothesis. T under a held setting equals the registered T plus Newton's loss minus the law's. At
+the noise factors 1.0 and 1.1, which are not stored nodes, the printed loss is the same difference formed with the
+straight-line values; it is not a share of the registered sum.
+
+### Gates (mode check; made before this plan; they return numbers already in the records)
+
+The 24 files of the twelve tables have the SHA-256 of the list of the read (data/dr4_wb4_tables.sha256); their large
+files were moved to another drive on 2026-12-25 and also agree with the list written at the move. The program reads a
+table's two files from two directories: one name of a frozen module, the function that names the two files, is
+replaced in memory while tables are loaded. Its arrays equal those of the path of the second look bit for bit (four
+readings, four strata). It returns T, S and G of the registered read to the four printed decimals; all 108 values that
+the record of the second look prints for these tables at a share of 0.20 (registered setting, shared grid, noise of the
+wide pairs free by 3, 5 and all nodes, lowest noise nodes removed); the eight best nodes as text; and the four
+differences of log likelihood between the best nodes of the first look (-81.0142, -85.6359, -92.1321, -100.9283).
+Record: data/dr4_wr_stored_check.txt. If a gate fails in the look, nothing of a to d is printed. To be exact about what
+the gates do: to compare with the records they form, in memory, the arrays that a and b use and the difference of log
+likelihood between the two best nodes, which is a part of d. The mode check has done so once already on the sky. It
+printed none of the numbers of a to d, and nobody has seen one.
+
+### Made-up skies (mode mock; made before this plan; no data file of the sky is opened)
+
+Six kinds, 100 skies each, of the registered numbers of pairs, each drawn from one half of the populations and read
+with the other in the two H0 readings of its direction (a made-up sky has two readings, the look four). First kind, as
+the stress skies of the registration: one draw of the close pairs' posterior, under Newton, the law, and the law at
+0.8. Second kind: at the joint best node that the registered setting gave for Newton, and for the law (at strength 1
+and 0.8), taken from the record of the second look. The two kinds differ in their scatter: the first has what the
+close pairs alone prefer (noise factors of about 6 and 12, second width 0.1), the second what all four bins prefer
+(3 and 6 under Newton, second width 0). Registered T, 5th percentile / median / 95th: Newtonian skies -36.6 / -18.6 /
+-7.2 (first kind) and -80.2 / -57.3 / -39.0 (second); the law +6.2 / +20.2 / +35.1 and +30.8 / +48.1 / +64.8. The
+sky's registered T (-81.1 to -100.4) lies beyond the 5th percentile of the Newtonian skies of the second kind and far
+outside those of the first. Record: data/dr4_wr_stored_mock.txt. What they showed, used in the lines below:
+
+- A noise factor held far from the true one moves T by tens to hundreds of units whatever the truth. Held at 16.5 or
+  more, the median T is -84 to -267 in all six kinds, including the four in which the law holds; in the second kind,
+  whose true factors are 0.9 to 6, already at 8.4 (-81 to -158). Held at 0.9 or 1.2 with the second width at zero,
+  Newtonian skies of the first kind give T of +51 to +211 (5th to 95th percentile).
+- A line is therefore needed before c is read. Fixed after a first run of 30 skies per kind and before the run of 100:
+  c1 or c2 is read only if the smaller of the two hypotheses' losses of log evidence is at most 50 in every reading and
+  at both stored nodes. In the second kind that loss is 2 to 35 (c1) and 3 to 49 (c2) and every sky is read; in the
+  first kind its median is 105 to 117 (c1) and 257 to 288 (c2), and 20, 16 and 18 skies of 100 are read under c1,
+  none under c2.
+
+### What was known when this plan was written
+
+- The registered values. T -81.0950, -85.5616, -91.9379, -100.3940; S -79.8910, -85.4398, -90.9601, -100.5623; G
+  -80.3047, -86.6205, -90.6277, -101.5983.
+- For a. No record prints T for one population alone (searched: the records of the read and of the three looks, the
+  registration, DR4.md and the draft). The only split by population in the records is that of the two halves: T
+  differs between them by 4.5 at H0 67.4 and by 8.5 at 73.0. In the made-up skies T from one population differs from T
+  from the three averaged by -8.0 / +0.3 / +7.7 (5th / median / 95th, Newtonian skies of the second kind; between
+  -9.5 and +9.0 in every kind).
+- For b. From H0 67.4 to 73.0 the factor on a far pair's speed rises from 1.144 to 1.158 and T moves away from zero by
+  10.8 and 14.8. At strength 0.8 that factor is 1.116 and 1.128. In Newtonian made-up skies of the second kind T at 0.8
+  is -53.9 / -38.1 / -21.8 where T at strength 1 is -80.2 / -57.3 / -39.0.
+- For c. At the best nodes of the registered setting the second width is 0 and the spread 0 and 0.1 under both
+  hypotheses; the noise factor is 3 and 6 or 4.2 under Newton and 0.9 or 1.2 and 4.2 under the law. Without the node
+  0.9, T is -81.6, -85.6, -92.0, -101.4; without 0.9 and 1.2, -81.2, -88.7, -91.8, -102.5. The close pairs alone ask
+  for noise factors of 6 or 4.2 and 11.8 and a second width of 0.1. No fit of the records sits near a noise factor of 1
+  in both strata.
+- For d. The first look: the two best nodes differ by five or six nodes on the noise factor of the first stratum; the
+  differences of log likelihood between them are those of the gate above.
+
+### How it will be read (fixed now)
+
+The thresholds of the registered rule (T at most -10, S below 0, G at most -5) are used as a description, not as a
+letter. Counts in brackets are of the 100 made-up skies of a kind; "first" and "second" name the two kinds. A made-up
+sky has two readings (six single-population fits) where the look has four (twelve): a sentence that needs every
+reading to pass is therefore written falsely somewhat more often for the look than the counts in brackets say, and a
+sentence that needs one failure somewhat more easily.
+
+- a. If all twelve fits meet the thresholds: "each of the six stored populations, taken alone, keeps the three numbers
+  of the rule beyond their thresholds at both values of H0" (written for 0 of 400 skies in which the law holds). If
+  not: "not every stored population, taken alone, keeps the three numbers of the rule beyond their thresholds", with
+  the fits (Newtonian skies: 41 first, 0 second). If the size of T of any single population is less than half of that
+  of the registered reading of its half and H0, the sentence "the margin depends strongly on the draw of orbits" is
+  added (Newtonian skies: 24 first, 0 second). In every case the smallest, largest and mean T of the six and their
+  standard deviation are given for each H0.
+- b. If T, S and G at strength 0.8 meet the thresholds in all four readings: "at strength 0.8 the three numbers of the
+  rule stay beyond their thresholds in all four readings" (0 of 400 skies in which the law holds, 200 of them drawn
+  at 0.8). If not: "at strength 0.8 the three numbers of the rule do not all stay beyond their thresholds", with the
+  readings (Newtonian skies: 38 first, 0 second).
+- c, for c1 and for c2 apart. If the smaller loss exceeds 50 in at least one of the eight fits (two stored nodes, four
+  readings; one such fit is enough, and the sentence then speaks of that fit, not of all eight): "with the noise factor held at 0.9 and 1.2 times the
+  formal errors, the spread proportional to speed free up to 0.3 and the second width [free / held at zero], both
+  hypotheses lose more than 50 units of log evidence against the registered setting: within the model the pairs reject
+  this description of the scatter. Made-up Newtonian skies of which the same is true gave T on either side of zero
+  (data/dr4_wr_stored_mock.txt), so nothing is read from T under this setting"; T is printed and not read (of the 80
+  Newtonian skies of the first kind that c1 does not read, 14 have T beyond -10 in every fit and 55 above zero in
+  some). Otherwise, if T is at most -10 at 0.9 and at 1.2 in all four readings: "with the noise factor held at 0.9 and
+  at 1.2 times the formal errors, the spread proportional to speed free up to 0.3 and the second width [free / held at
+  zero], T stays beyond -10 in all four readings" (skies in which the law holds: c1 12 of 200 first, 0 of 200 second;
+  c2 0 of 400). Otherwise: "with the noise factor held at 0.9 or 1.2 times the formal errors, the spread proportional
+  to speed free up to 0.3 and the second width [free / held at zero], T does not stay beyond -10", with the fits, the
+  words "in at least one of these fits T is +10 or more" or, short of that, "in at least one of these fits T is above
+  zero" where they apply, and the sentence "under that description of the scatter the stored tables give no evidence
+  against the law at the registered threshold. The registered result stands as registered, for the registered model;
+  it is not shown to hold with the formal errors taken at face value" (Newtonian skies: c1 10 first, 0 second; c2 0
+  first, 18 second, of which 6 above zero and 3 at +10 or more).
+  What follows for the paper, fixed now. Only if c1 is read and stays may the paper say that the comparison holds, as
+  far as the stored tables reach, with the noise factor held near one and a spread proportional to speed; it then
+  gives these counts with it. If c1 is read and does not stay, the paper says so in the words above, makes no statement
+  that the result is independent of the description of the scatter, and names tables built with a width proportional
+  to the circular speed as the computation that is missing. A "does not stay" is not read as support for the law in
+  any case: Newtonian made-up skies give it. If c1 is not read, the paper says that the stored tables cannot answer
+  the question. c2 is reported beside c1 and does not change these three cases.
+  Beside the sentences: every best node with its marks; the number of the 16 fits (c1 and c2, two nodes, four readings)
+  in which the spread rests on 0.3, with the sentence "a fit whose spread rests at 0.3, the end of its range, has not
+  found its best value: a longer range could move T either way" if there is any (0 of 600 made-up skies); and the
+  values at 1.0 and 1.1 with the measured error of the line (in the made-up skies its median is 0.8 to 1.6 and its
+  largest value 9.0, for the middle between nodes 0.6 apart).
+- d. If E is at most -10 at Newton's values and at the law's values in all four readings: "with the scatter parameters
+  held for both hypotheses at Newton's best values, and at the law's best values, T stays beyond -10 in all four
+  readings: the size of T does not come from the two fits taking different scatter" (0 of 400 skies in which the law
+  holds). If E at the law's values is above -10 in some reading: "with the scatter parameters held for both hypotheses
+  at the law's best values T does not stay beyond -10: at that scatter the pairs do not disfavour the law at the
+  registered threshold, and the registered margin rests on Newton's fit taking other scatter values than the law's"
+  (Newtonian skies: 83 first, whose registered T lies near the threshold, 4 second). If E at Newton's values is above
+  -10 in some reading: "with the scatter parameters held for both hypotheses at Newton's best values T does not stay
+  beyond -10" (Newtonian skies: 3 first, 0 second). In Newtonian skies of the second kind E is -102.2 / -74.5 / -52.9
+  at Newton's values and -68.1 / -42.3 / -17.1 at the law's, about 17 below and 15 above the registered T: holding the
+  scatter at one hypothesis's best values favours that hypothesis.
+
+### What none of this can show
+
+- a. Printed with its sentences in every case: "six stored draws are not a fresh simulation: they are the draws the
+  registered read was made with, and a new draw of orbits has not been made". A table from one population is also
+  noisier than the average of three.
+- b. Printed with its sentences in every case: "strength 0.8 is not the scale of the 2019 paper: far out the two give
+  nearly the same speeds, at 2 kAU they do not, and no table was built at that scale". The factors on a far pair's
+  speed are 1.116 and 1.128 against 1.114 and 1.126; at 2 kAU a smaller scale changes how the law depends on the
+  pair's own field, while a strength only multiplies the registered law.
+- c. The spread multiplies the whole observed speed, noise included, not the orbital speed; it is lognormal and ends
+  at 0.3; and a fit that rests on that end has not found its best value. The values at 1.0 and 1.1 are not stored
+  ones. A setting that holds the noise factor is a part of the registered sum, never a new model: it cannot show what
+  a width proportional to the circular speed, added in quadrature in place of the constant width, would give. The
+  made-up skies are of two kinds only, both drawn from the registered model. A sky whose scatter the model does not
+  contain is covered by neither; against the registration's own mock skies, which are of the first kind, the sky read
+  LIKE NEITHER hypothesis (plan of the first look, above).
+- d. The split is made at two nodes, the best ones of the two fits. It is not a decomposition of T into a part of the
+  scatter and a part of the law, which the sums over the grid do not have.
+- All of it: the share of very eccentric orbits stays at 0.20, the eccentricity law and the companion model are the
+  registered ones, and the fit of the wide pairs (k of 500) is not recomputed.
+
+### Program and run
+
+The program is committed with its hash and with the records of its check and of the made-up skies before its run. Its
+mode look writes a marker before it opens the data file, refuses to start if the marker or its record exists, repeats
+the gates and writes its record as it goes (data/dr4_wr_stored_look.txt). It is run once. If it stops at a gate, it is
+not restarted without a dated note here.
+
+SHA-256 of calcs/dr4_wr_stored.py as committed with this plan: 3ec138bdd64c9126221f100f226987ae2423fc00d1e1dd907b5a4a55c150ae7c. It was read once against this plan, before the commit, by a reader who had not written it; the reading asked for no change of the program and for four clarifications of this text, which are in it.
