@@ -22,7 +22,7 @@ Verdict words. HOLDS, FAILS, UNDECIDED, POWER-LIMITED (the data could not decide
 power check said so), RETRACTED, CORRECTED, OPEN, NOT RUN, STOPPED, MEASURED (a number
 with no pass mark), DO NOT REDO (with the reason).
 
-Rows: 785 in 23 groups. Sources: LOG.md lines 1 to 295, the do-not-redo lists of
+Rows: 786 in 23 groups. Sources: LOG.md lines 1 to 295, the do-not-redo lists of
 DIARY.md, PREDICTIONS.md, PAPER4-SEED.md Part B, TODO.md items 27 to 32.
 
 How far to trust it. On the day it was built, 36 rows drawn at random (6 from each of
@@ -156,7 +156,7 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | At equal rotation speed, do less isolated disk galaxies sit lower against the equation (tidal index), on held-out galaxies? | isolation, environment, tides, external field | SPARC x nearby-galaxy catalogue, locked half, 27 galaxies | FAILS: not confirmed; rank correlation -0.014, one-sided p 0.47 (first half -0.51) | 2026-12-12 | OBJECT-TABLE.md outcome of the first locked test; data/object_locked.txt |
 | Do the star-cluster masses behind the host-pull check of 2026-12-11 follow the measured motions? | host distance, external field, data quality | Baumgardt globular clusters, listed dispersions | CORRECTED: no; 6 of 13 measured dispersions over 1.9 errors above the model (5 at a line of 2), 0 below, 2 of 15 not listed; cluster FAIL, pericentre door and kinds-not-places withdrawn until redone | 2026-12-25 | PAPER4-SEED.md fifteenth dated note to Addendum 4; calcs/seed_hostgate_recheck.py; data/seed_hostgate_recheck.txt |
 
-## TIME-EXPANSION (46)
+## TIME-EXPANSION (47)
 
 | idea | property | data | verdict | date | where |
 |---|---|---|---|---|---|
@@ -206,6 +206,7 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | Does the lock intercept cH0/2pi sit inside all three MUSE-DARK a0(0) rows? | a0, expansion rate | MUSE-DARK rows | CORRECTED: on MOND (0.7 sigma) and per-galaxy (0.1 sigma) rows, outside DM | 2026-08-09 | 10H, R29; DIARY.md:3081 |
 | Is the per-galaxy a0(z) slope absent in MUSE-DARK? | redshift, a0 | MUSE-DARK release | MEASURED: +0.65 / +0.22, CIs contain 0 and 1.42; not 'absent' | 2026-08-09 | 10H, R29; DIARY.md:3077 |
 | Does a0 follow H(z)? With the uncertainty of the masses in the budget (RC100) | redshift, acceleration scale, stellar and gas mass systematics | RC100, journal table, 100 galaxies at redshift 0.6 to 2.5 | UNDECIDED (one run, lines fixed beforehand): formal D(0) 4.195, D(1) 12.958; default budget 3.273, 6.634; a constant fits better than growth by 8.8 (formal) and 3.4 (default); growth needs masses 1.3 to 1.4 times too large at redshift 2.24 and a scale today of 0.27e-10; only the shape tested | 2026-12-24 | look-once, this program's second repository (not yet public on this date): q2-scale-over-time/stage1/OUTCOME.md; real.txt; PLAN.md |
+| Does a0 follow H(z)? Read from published disks at redshift 4 to 6 (visible mass against speed) | redshift, acceleration scale, expansion rate, gas mass, stellar mass, pressure support, halos | five disks of arXiv 2611.07064 and seven of arXiv 2507.11600 (sizes of errors only; no measured speed combined with a mass) | POWER-LIMITED: closed at stage 0 by a stated judgement, no look. Growing and constant differ by 0.226 dex for the twelve against an error of 0.144 (0.123 common to all galaxies): 1.57 errors; right word in 24 per cent of made-up tables if the scale grows, 37 if it is constant; one halo recipe gives the same mean as growth within 0.02 dex; given up: a 38 to 43 per cent chance to speak against growth at 2 errors if the scale is constant. Also: the 8.8 and 3.4 of the row on RC100 are differences in -2 ln L, not errors | 2026-12-25 | look-once, this program's second repository: q13-scale-at-redshift-5/CLOSED.md; DESIGN.md; rates.txt |
 
 ## A0-VALUE (34)
 
