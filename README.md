@@ -49,6 +49,22 @@ Two strange facts sit under this program:
   as far as we can find, nobody had ever tested the reading's quantitative structure
   against data before.)
 
+*Notice, 2026-12-25 (correction 29). Strange fact 2 credits Cadoni & Tuveri (2019) with
+more than they show; strange fact 1 ties today's rate to a temperature of the constant
+de Sitter rate. The paper's derivation defines H = c/L with L = √(3/Λ); we evaluate a₀ =
+0.863×10⁻¹⁰ m s⁻² (H₀ = 67.4 km/s/Mpc, Ω_Λ = 0.685), against 1.042×10⁻¹⁰ from today's
+rate. The paper prints no value of cH/2π, and its introduction uses the same letter for
+today's Hubble constant; today's rate, or a scale following it in time, is our reading.
+Its first derivation gives another function; a second, with an added equality, the
+fitted curve. Its authors leave lensing untreated. By our calculation their printed
+metric bends light by half of the extra deflection that mass with the same extra pull
+would give; published lensing shows no such deficit (notices in the papers). Of the five
+DR4 tests registered on new wide pairs (WB1 to WB5) only WB5 was completed; its result
+stands for the law at a₀ = cH₀/2π. No test was made at the de Sitter scale, where a very
+wide pair, on average, would move 1.114 to 1.126 times as fast as under Newton
+(registered: 1.144 to 1.158). Galaxy fits agree with today's rate; against the de Sitter
+scale the occupation fit is 22 per cent high (13 at H₀ = 73.0; calcs/corr29_scale.py).*
+
 ## What we actually did
 
 Two datasets, chosen because they can check each other:

@@ -37,6 +37,8 @@ count, re-measured 2026-09-23). NO REMAINING ASSEMBLY BLOCKERS.
 Guardrails from the stage verdict files are restated in Appendix A
 and are binding on every future edit.**
 
+*Notice, 2026-12-25 (correction 29). Section 1 says that Cadoni & Tuveri (2019) derive the relation's form and "a0 = H/2pi in natural units", Section 4 repeats the first, and this paper reads H as today's rate. Their derivation defines H = c/L with L = sqrt(3/Lambda), the constant de Sitter rate: the asymptotic branch of Section 8. Their paper prints no value of cH/2pi, and its introduction uses the same letter for the current Hubble constant; the instantaneous rate is this program's registered choice. With the de Sitter rate the anchored reading of 65.4 km/s/Mpc becomes 79.0 (our evaluation, Omega_Lambda = 0.685; about 78 in Section 8). Sections 6 and 9 call that branch sign-disfavored, and Section 10 the rising one sign-supported; a later run on another sample is undecided and fits a constant better than growth (PREDICTIONS.md, P3, annotation of this date). The paper's two derivations and what they assume, and the weaker light deflection of its printed metric, which published lensing does not show, are in the notices of this date in papers/paper2_rar_coefficients.md and papers/paper3_mechanism.md. The fitted scale and its budget do not change; its conversion to H0 depends on the branch.*
+
 *Status, 2026-12-22. The probability of about 53 percent quoted under "Conditionality and credence" that the low-acceleration anomaly is real physics is superseded: the program lowered it to 35 percent on 2026-12-02 and to 32 percent on 2026-12-21, after a registered test on Gaia DR4 wide binaries. No result of this paper changes.*
 
 Author: Filip Hájek (independent researcher).

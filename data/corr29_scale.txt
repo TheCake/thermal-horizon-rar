@@ -1,0 +1,79 @@
+The scale at today's expansion rate and the de Sitter scale (no data read, nothing fitted)
+law: written out in this file
+
+Checks against numbers printed in data/dr4_boost_tables.txt (its sections 2 and 3)
+  Sun field V^2/R, 1e-10 m/s2 (printed there: 2.145593)                    got 2.14559    want 2.14559   tol 5e-06  PASS
+  a0 at H0 = 67.4, 1e-10 m/s2 (printed there: 1.042198)                    got 1.0422     want 1.0422    tol 5e-06  PASS
+  a0 at H0 = 73.0, 1e-10 m/s2 (printed there: 1.128790)                    got 1.12879    want 1.12879   tol 5e-06  PASS
+  g / a0 at H0 = 67.4 (printed there: 2.05872)                             got 2.05872    want 2.05872   tol 5e-05  PASS
+  g / a0 at H0 = 73.0 (printed there: 1.90079)                             got 1.90079    want 1.90079   tol 5e-05  PASS
+  Newtonian part e_N / a0 at H0 = 67.4 (printed there: 1.43817)            got 1.43817    want 1.43817   tol 5e-05  PASS
+  Newtonian part e_N / a0 at H0 = 73.0 (printed there: 1.29043)            got 1.29043    want 1.29043   tol 5e-05  PASS
+  far factor on a pair's speed at H0 = 67.4 (printed there, analytic: 1.1437) got 1.14369    want 1.1437    tol 5e-05  PASS
+  far factor on a pair's speed at H0 = 73.0 (printed there, analytic: 1.1581) got 1.15805    want 1.1581    tol 5e-05  PASS
+  the same to three decimals at 67.4 (quoted as 1.144)                     got 1.144      want 1.144     tol 1e-09  PASS
+  the same to three decimals at 73.0 (quoted as 1.158)                     got 1.158      want 1.158     tol 1e-09  PASS
+RESULT of the checks: PASS
+
+sqrt(Omega_Lambda) = 0.8276 for Omega_Lambda = 0.685; 1 / sqrt(Omega_Lambda) = 1.2082
+
+scale                                                                          a0 e-10     g/a0   e_N/a0     nu_e   extra/a0   extra e-10   factor
+today's rate, H0 = 67.4 (registered): c H0 / 2 pi                               1.0422   2.0587   1.4382   1.4315     0.6205       0.6467   1.1437
+today's rate, H0 = 73.0 (registered): c H0 / 2 pi                               1.1288   1.9008   1.2904   1.4730     0.6104       0.6890   1.1581
+de Sitter, H0 = 67.4, Omega_Lambda = 0.685: c H0 sqrt(Omega_Lambda) / 2 pi      0.8626   2.4874   1.8488   1.3454     0.6386       0.5508   1.1136
+de Sitter, the rounded value 0.863e-10                                          0.8630   2.4862   1.8476   1.3456     0.6386       0.5511   1.1137
+de Sitter, H0 = 73.0, Omega_Lambda = 0.685                                      0.9342   2.2966   1.6645   1.3797     0.6321       0.5905   1.1256
+de Sitter, H0 = 73.0, Omega_Lambda = 0.7315 (matter density as at 67.4)         0.9654   2.2225   1.5935   1.3947     0.6289       0.6072   1.1309
+
+Columns: a0 in 1e-10 m/s2; g/a0 the observed (total) field of the Galaxy at the Sun over a0; e_N/a0 its
+Newtonian part; nu_e = boost of that field at the Sun (total over Newtonian); extra = total minus
+Newtonian, in a0 and in 1e-10 m/s2; factor = direction-averaged factor on the circular speed of a wide
+pair far out, sqrt(nu_e (1 + K_e / 3)).
+
+In short (Omega_Lambda = 0.685):
+                                                          H0 = 67.4    H0 = 73.0
+  scale at today's rate (registered), 1e-10 m/s2              1.042        1.129
+  de Sitter scale, 1e-10 m/s2                                 0.863        0.934
+  far factor on a pair's speed, registered                    1.144        1.158
+  far factor on a pair's speed, de Sitter scale               1.114        1.126
+  its excess over 1 in per cent, registered                    14.4         15.8
+  its excess over 1 in per cent, de Sitter scale               11.4         12.6
+  boost of the Galaxy's field at the Sun, registered          1.431        1.473
+  boost of the Galaxy's field at the Sun, de Sitter           1.345        1.380
+  with the rounded value 0.863e-10: factor 1.114, boost 1.346
+  at H0 = 73.0 with the matter density held: scale 0.965e-10, factor 1.131, boost 1.395
+  a Hubble meter that reads 65.4 with today's rate reads 79.0 with the de Sitter rate (factor 1.2082)
+
+The fitted scales printed in Table 3 of papers/paper2_rar_coefficients.md, against both scales
+(ratio of the fitted value to the scale, and the same in dex; the errors are those of the table):
+  fit                                                      value       today, 67.4       today, 73.0   de Sitter, 67.4   de Sitter, 73.0
+  row 1, SPARC screening fit (flat M/L)                    1.050  1.007 (+0.003 dex)  0.930 (-0.031 dex)  1.217 (+0.085 dex)  1.124 (+0.051 dex)   +- 0.10
+  row 2, joint SPARC + lensing                             1.000  0.960 (-0.018 dex)  0.886 (-0.053 dex)  1.159 (+0.064 dex)  1.070 (+0.030 dex)   +- 0.09
+  row 3, hierarchical fit, occupation function             1.054  1.011 (+0.005 dex)  0.934 (-0.030 dex)  1.222 (+0.087 dex)  1.128 (+0.052 dex)   profile error 0.008 to 0.010 dex
+  row 3, hierarchical fit, geometric-mean variant          1.059  1.016 (+0.007 dex)  0.938 (-0.028 dex)  1.228 (+0.089 dex)  1.134 (+0.054 dex)   profile error 0.008 to 0.010 dex
+  row 3, hierarchical fit, quarter-coefficient function    1.081  1.037 (+0.016 dex)  0.958 (-0.019 dex)  1.253 (+0.098 dex)  1.157 (+0.063 dex)   profile error 0.008 to 0.010 dex
+  row 3, hierarchical fit, p = 0.65 tail variant           1.134  1.088 (+0.037 dex)  1.005 (+0.002 dex)  1.315 (+0.119 dex)  1.214 (+0.084 dex)   profile error 0.008 to 0.010 dex
+  the occupation fit, 1.054, against the de Sitter scale at H0 = 67.4: 22.2 per cent high, 0.087 dex,
+  that is 2.9 times the spread across functions (0.03 dex) and 8.7 to 10.9 of its profile errors;
+  against the scale at today's rate (67.4) it is 1.1 per cent high, 0.005 dex.
+  against the de Sitter scale at H0 = 73.0 it is 12.8 per cent high, 0.052 dex, 1.7 times the spread.
+  the four hierarchical fits against the de Sitter scale at H0 = 67.4: 22.19 to 31.47 per cent high.
+  the flat fit, 1.05 +- 0.10: +0.1 errors from today's scale and +1.9 from the de Sitter scale (67.4).
+
+The first expression of the 2019 paper beside the law, both with H = 2 pi a0 (y = a_B / a0):
+  first derivation: extra / a_B = 2 pi / (exp(2 pi sqrt(a_B / H)) - 1) = 2 pi / (exp(sqrt(2 pi y)) - 1)
+  the law:          extra / a_B = 1 / (exp(sqrt(y)) - 1)
+           y first expression      the law      ratio
+         100                1      1.00005     0.0000
+          10          1.00227       1.0442     0.0513
+           1          1.55784      1.58198     0.9585
+         0.1          6.19582      3.68859     1.9325
+        0.01          23.0558      10.5083     2.3196
+      0.0001          248.534      100.501     2.4878
+       1e-08          25064.1      10000.5     2.5064
+  (columns two and three: total over Newtonian pull; ratio: of the two extra pulls. Far below the scale
+  the ratio tends to sqrt(2 pi) = 2.5066: the first expression has the low-acceleration scale 2 pi a0 = c H.
+  No single scale turns one function into the other.)
+
+These are properties of the formula in the quasi-linear form with the Sun's field read as total.
+They are not a result of any test: no registered test was made at the de Sitter scale.
