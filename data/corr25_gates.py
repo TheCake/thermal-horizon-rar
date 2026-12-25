@@ -729,14 +729,17 @@ ok9 &= has("the simple family's mean shift exceeded the tolerance by {a} and the
 # bin-corr-* / bin-fix-fcomptrade stay CO-QUOTED and point at bin-c27-olderrule, itself CO-QUOTED beside
 # bin-c27-operative.  The check follows the ledger as it stands; the texts of the four rows (above) do not change.
 LROW = {r["id"]: r for r in csv.DictReader(io.StringIO(LEDGER))}
+# advanced 2026-12-25 (correction 30; stage 4QK): all fits at non-zero boost made before 2026-12-17 are withdrawn in the
+# ledger. The four rows bin-12a-*, their older-rule partners, bin-c27-olderrule and the four successors on corrected
+# velocities are RETRACTED, with no pointer because no corrected fit replaces them; their values and texts stay as printed.
 for old_id, new_id in (("bin-corr-operative", "bin-12a-operative"), ("bin-corr-extgrid", "bin-12a-extgrid"),
                        ("bin-corr-phys", "bin-12a-phys"), ("bin-fix-fcomptrade", "bin-12a-fcomptrade")):
     succ = new_id.replace("bin-12a-", "bin-c27-")
-    ok9 &= LROW[old_id]["status"] == "CO-QUOTED" and LROW[old_id]["superseded_by"] == "bin-c27-olderrule"
-    ok9 &= LROW[new_id]["status"] == "CO-QUOTED" and LROW[new_id]["superseded_by"] == succ
-    ok9 &= LROW[succ]["status"] == "CURRENT" and f"replaces {new_id}" in LROW[succ]["note"]
-ok9 &= LROW["bin-c27-olderrule"]["status"] == "CO-QUOTED" \
-    and LROW["bin-c27-olderrule"]["superseded_by"] == "bin-c27-operative"
+    for rid in (old_id, new_id, succ):
+        ok9 &= LROW[rid]["status"] == "RETRACTED" and LROW[rid]["superseded_by"] == "" \
+            and "correction #30" in LROW[rid]["note"]
+    ok9 &= f"replaces {new_id}" in LROW[succ]["note"]
+ok9 &= LROW["bin-c27-olderrule"]["status"] == "RETRACTED" and LROW["bin-c27-olderrule"]["superseded_by"] == ""
 gate("G25-9", ok9)
 
 print()
