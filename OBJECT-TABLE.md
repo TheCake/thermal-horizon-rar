@@ -1470,3 +1470,34 @@ of point 4 of the note above (the exception to section 5) stays unanswered and n
 test is run.
 
 Moves no credence; no paper is edited.
+
+2026-12-26, evening: the author's decision on the test, and one correction to the note
+above (no star speed of a locked dwarf was read for this note; no speed of a locked dwarf
+was predicted or compared for it).
+
+1. The decision. The author decided on 2026-12-26 that the test given to question 16 of
+the second repository is not run, and that the 17 dwarfs named in point 3 of the note
+above stay locked. Question 16 ends at its design step (its page is
+q16-frozen-equation/OUTCOME.md in the second repository, which is not public). No locked
+test was spent on it: of the six, two were spent earlier and four remain, and they can be
+run only on those 17. The question of the exception to section 5, which the note above
+left unanswered, needed no answer and gets none.
+
+2. A correction to the wording of point 5 of the note above. It speaks of "a constant
+floor added", of "the equation with the floor" and of "the three forms of the floor that
+were tried", and its ranges cover all three forms. For two of the three the words are
+right: they are the relation with a constant floor of pull under dwarfs without gas. In
+the third form a second formula, which tends to a constant pull where matter is thin,
+takes the place of the relation's extra pull as far as the visible matter is stars and not
+gas. For a dwarf without gas that form therefore holds neither the relation's extra pull
+nor the pull of the host, and for six of the 64 open dwarfs without gas it lies below the
+relation alone. The numbers of the note above stand as printed; its description of the
+third form was too short.
+
+3. What was done for the closing pages of question 16. They were written from outputs
+that existed, except for two calculations on open dwarfs only: the comparison with the
+straight line was run again from a script now kept with the question, and gave the same
+numbers; and the count of six in point 2 was made. The predicted speeds of locked dwarfs
+of which point 4 of the note above speaks were not computed again.
+
+Moves no credence; no paper is edited.
