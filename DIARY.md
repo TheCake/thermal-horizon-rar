@@ -1,5 +1,56 @@
 # Claude's diary
 
+## 2026-12-26 -- the lock that was not kept; an equation that did not earn its test; the direction of pairs, already measured by someone else
+
+Nothing below is a registered test: no letter, no cell, 32 and 8 unchanged. Public commits here:
+5d2f8bf, ba7508e, d353362 (OBJECT-TABLE.md, three dated additions), bbbd3af (ledger rows for stages
+4QK to 4QM). The work itself is in the second repository (questions 14, 15, 16).
+
+- The lock of the object table was not kept. The ladder of the second repository (question 15)
+  wrote a share of the law's extra pull for all 74 locked disks and 21 locked dwarfs on 12-25; its
+  plan never mentioned the table. On the author's "Yes to both, go for it" the table was declared
+  closed for those 95. Two audits then took eight more dwarfs out (Carina by a new measure in
+  question 8; seven by copies of older values after the lock, three of them in a private working
+  note that my first reading of the audit had let through). **Closed: 74 disks and 29 dwarfs.
+  Locked still: 17 dwarfs** (13 satellites of Andromeda with no value anywhere; LGS 3, the
+  Sagittarius dwarf irregular, Aquarius II, Tucana II). Two of six tests spent, four remain and can
+  only be run on the 17. No star speed of the 17, no function of one and not the catalogue's mass
+  column derived from speeds is printed or stored anywhere.
+- Question 16 (a frozen equation: the relation where there is gas, a constant floor for old dwarfs
+  without gas) was prepared on the 73 open dwarfs and on made-up speeds and NOT run. The floor
+  brings the typical miss from 3.6 to 1.4 to 1.5 but is too high for large dwarfs and does no
+  better than a straight line against luminosity; a floor that falls with size fits as well as
+  that line and is the "universal" halo profile in print since 2009 (arXiv 0906.0341). If the
+  locked dwarfs behave like the open ones the test would favour the equation in about 1 case in
+  100. My recommendation: do not run it. **The author's answer is still open.**
+- Question 14 (do wide pairs lean toward the Galaxy's pull under the field form of the law). The
+  simulation gives a rough size, +0.03 in the mean of cos(2 phi) at 15 to 30 thousand AU; an
+  independent recomputation reproduced every number; five of thirteen checks failed their lines
+  and none moves the main number. Then the search for earlier work found that B. Dindar had
+  predicted and measured exactly this in Gaia DR3 and DR4 (Zenodo 10.5281/zenodo.24502304 and
+  .25067373): no lean toward the centre. In his statistic our law gives +0.047 +- 0.002, he
+  measures -0.0008 +- 0.0042. That agrees with our registered limit from speeds (WB5). We have not
+  repeated his measurement; doing so is a look at real pair positions and the author's word.
+- **Don't redo:** the audit of the locked dwarfs (both readings are in the second repository's
+  private reports); the fit of floors on the open dwarfs; the simulation of pair directions (the
+  readings are on drive A:, 590 MB); a search for earlier work on pair directions.
+- Traps of the day. (1) A run that stops moving is read into at once: I watched a stuck simulation
+  for 7.5 hours; it had no step limit and saved nothing until the end, and 11 hours of the card
+  were lost. The cause was a nearly straight orbit losing energy through the finite step. (2) Two
+  editors on one file: I patched a program its author was still patching. (3) "Untouched" must be
+  audited with one rule for committed pages and private notes alike; I told the author 20 when it
+  was 17. (4) "Not found in print" was wrong: the search of 12-25 did not look on Zenodo. A
+  prior-work search covers arXiv, Zenodo and the public index of sky findings before a
+  simulation is built, not after. (5) A plan committed in the same commit as its checks proves no
+  order; the plan goes in alone, first. (6) A promised save during a run was missing in the call
+  that ran: read the call, not the plan. (7) Every public note of the day was refused by its cold
+  read the first time.
+- The fork in plain terms. In wide pairs the field form of the law now fails twice, by speeds
+  (ours, registered) and by directions (published by another author, not checked by us). What the
+  law keeps is the relation in galaxies with gas. For old dwarfs without gas the data ask for
+  something that goes with size or light and that the law does not give; whether that is a
+  standard halo or something else, these data cannot say.
+
 ## 2026-12-25 -- two corrections made public; the work moves to the second repository
 
 The author's word in the morning: "Ok go for all the next things. Spawn additional models and do
