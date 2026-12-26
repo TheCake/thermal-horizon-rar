@@ -1282,3 +1282,47 @@ stars and tides are expected to raise a dispersion too, and few stars carry each
 stars remain a fixed fact as section 3 states them. Nothing here is about the locked half
 or the class. No candidate is committed; no locked test is spent, four of six remain; no
 paper is edited; moves no credence.
+
+2026-12-26, the lock of section 4 was not kept (00:53 UTC by the clock; nothing was run
+for this note except a count by name). Section 4 says that no value of a measure of a
+locked object is printed or written to disk until the sixth test is spent or the table
+is declared closed. On 2026-12-25 a later piece of this program, question 15 of its
+second repository ("the ladder": every kind of weakly bound object in order of size, with
+the share of the law's extra pull that each shows), computed such a value for single
+objects from published lists and wrote it to disk with the object's name. The dwarfs are
+also drawn with their names in its pictures; the disks are drawn as unnamed points, and
+the middle value and the band printed for the disks are taken over both halves together.
+The share is not the level or the log10 s of section 3, but it measures the same thing,
+how far one object departs from the law, which is what section 4 withholds. Two
+preparatory readings made for that question the same evening had written that the lock
+applies; the warning was not carried into the plan, which does not mention this table,
+and the two independent readings of the plan before its run did not raise it. Counted on
+2026-12-26 by name against data/object_table.csv (names and halves only): all 74 disks of
+the locked half have a share in that record, taken at the last measured radius; of the 46
+dwarfs of the locked half, 21 have a value there (19 from the speeds of their stars:
+Willman 1, Tucana V, Horologium I, Pictor II, Bootes II, Leo V, Hydrus I, Canes Venatici
+II, Eridanus IV, Ursa Major II, Tucana IV, Leo IV, Leo II, Ursa Major I, Leo I, Canes
+Venatici I, Sextans, Fornax, Sagittarius; 2 from the rotation of their gas: IC 1613,
+WLM). Two pictures drawn on 2026-12-26 from the same record repeat them. That record is
+in a repository that is not public; this note is. This is the second slip recorded in
+this file; the first, of 2026-12-13, gave a count over the locked half by subtraction.
+
+What was not touched: the other 25 dwarfs of the locked half have no value in that record
+(Andromeda I, II, III, VI, XI, XIII, XV, XVII, XXIII, XXVI, NGC 147, NGC 185, Lacerta I,
+LGS 3, the Pegasus dwarf irregular, NGC 6822, the Sagittarius dwarf irregular, Antlia II,
+Antlia B, Aquarius II, Carina, Cetus, Crater II, Phoenix, Tucana II; two of them, Antlia
+II and the Pegasus dwarf irregular, stand there as rows without a value). Question 15
+computed no statistic of section 6 or 7 on the locked half and named no candidate, and
+the two spent tests stand as they are. Whether another question of the second repository
+did the same was not checked for this note; that check is owed.
+
+What it costs. Section 5 calls the lock a rule of procedure that protects against one
+thing, patterns found by looking at many columns. Whoever has seen that record has seen
+how far each of these 95 locked objects departs from the law, so a candidate named from
+now on for the disks or for these 21 dwarfs cannot be called blind to the locked half.
+How much that weakens the four tests that remain is a judgement and is not made here.
+The record is left as it is; whether the locked objects are masked in it is part of the
+same decision. Until the author decides (to declare the table closed for the disks and
+for these dwarfs, or to keep it with this stated), no locked test is run, no candidate is
+committed, and no further measure of a locked object is computed in either repository.
+Moves no credence; no paper is edited.

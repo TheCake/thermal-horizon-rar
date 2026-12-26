@@ -9,7 +9,7 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-25 21:52 UTC = 22:52 CET; state: private/t3_prep/STATE.md)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-26 00:53 UTC = 01:53 CET; state: private/t3_prep/STATE.md)
 
 - Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8), §9B
   (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions. **Test 3 STOPPED: contributes 0, never
@@ -33,9 +33,9 @@ are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
   SUPERSEDED; audit six gates PASS). Owed: a ledger row for stages 4QK to 4QM.**
 - **SEARCH BEFORE YOU SPEAK: the checked history of the whole program is in ../PhysicsNext/history/
   (README.md first); `py -X utf8 ../PhysicsNext/tools/ask.py WORD` searches both repositories.**
-- **THE WORK AFTER THE BINARIES lives in ../PhysicsNext (look-once; a private GitHub repository): its
-  CLAUDE.md is the handoff there; IDEA-INDEX.md here has pointer rows to it.**
-- **IDEA-INDEX.md**: grep before any new test. **OBJECT TABLE: 2 of 6 locked tests spent; `check` only.**
+- **THE WORK AFTER THE BINARIES: ../PhysicsNext (look-once, private GitHub); handoff in its CLAUDE.md.**
+- **IDEA-INDEX.md**: grep before any test. **OBJECT TABLE: 2 of 6 tests spent; ITS LOCK WAS NOT KEPT on 12-25
+  (look-once q15: 74 locked disks, 21 locked dwarfs; addition 12-26): no locked test until HE decides.**
 
 ## What binds (quote DR4.md, never paraphrase it from memory)
 
