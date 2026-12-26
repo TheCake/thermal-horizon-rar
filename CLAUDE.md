@@ -30,7 +30,7 @@ are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
   erratum E14. P3's line: HIS. New Zenodo versions: HIS.**
 - **RECORDS BROUGHT UP TO DATE 12-25 (his word): IDEA-INDEX.md, 125 rows marked "superseded" or
   "qualified" in front of the old verdict (47c5051); LEDGER.csv, 122 rows (c1170c6: 82 RETRACTED, 19
-  SUPERSEDED; audit six gates PASS). Owed: a ledger row for stages 4QK to 4QM.**
+  SUPERSEDED; audit six gates PASS). Ledger rows for stages 4QK to 4QM added 12-26.**
 - **SEARCH BEFORE YOU SPEAK: the checked history of the whole program is in ../PhysicsNext/history/
   (README.md first); `py -X utf8 ../PhysicsNext/tools/ask.py WORD` searches both repositories.**
 - **THE WORK AFTER THE BINARIES: ../PhysicsNext (look-once, private GitHub); handoff in its CLAUDE.md.**
