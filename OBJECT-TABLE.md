@@ -1326,3 +1326,63 @@ same decision. Until the author decides (to declare the table closed for the dis
 for these dwarfs, or to keep it with this stated), no locked test is run, no candidate is
 committed, and no further measure of a locked object is computed in either repository.
 Moves no credence; no paper is edited.
+
+2026-12-26, the author's decision on the lock (nothing was run for this note except one
+line of arithmetic, named in point 2). Asked today in these words, "Do you want the object
+table declared closed for the 74 disks and the 21 dwarfs whose values were written by
+mistake, and the 25 untouched dwarfs kept?" and "May I open question 16 and spend one
+locked test on those 25 dwarfs with a frozen toy equation?", the author answered "Yes to
+both, go for it". What follows from it:
+
+1. Closed in part. Section 4 speaks only of closing the whole table; the addition above
+foresaw closing part of it. With this note the table is declared closed for the 74 disks of
+the locked half and for the 21 dwarfs of the locked half named there. Measures of these 95
+objects may be computed and printed from now on. By this decision no test of section 7 is
+run on them any more: whatever is found on them is a look, as on the first half. The record
+of question 15 is left as it is, without masking.
+
+2. Kept. The lock stays for the other 25 dwarfs of the locked half (Andromeda I, II, III,
+VI, XI, XIII, XV, XVII, XXIII, XXVI, NGC 147, NGC 185, Lacerta I, LGS 3, the Pegasus dwarf
+irregular, NGC 6822, the Sagittarius dwarf irregular, Antlia II, Antlia B, Aquarius II,
+Carina, Cetus, Crater II, Phoenix, Tucana II). The four tests that remained of the six can
+only be run on these 25 from now on. These 25 are not a random half: they are the dwarfs
+for which question 15 had no value, and the balance of the two halves need not hold for
+them. With 25 objects a rank correlation of section 7 must reach about 0.49 to pass (normal
+approximation, 2.394 / sqrt(n - 1), which gives 0.36 for 45 and 0.28 for 74 as in section 7).
+
+3. One of the four is given to question 16 of the second repository: an equation frozen
+beforehand (the relation between visible matter and pull used in this file, with an
+additional constant term, a floor, for old galaxies without gas) is to predict the spread of
+star speeds of the 25 from their size, light, gas and host; a secondary form may use the
+age of their stars. This departs from section 7, which admits only one measure against one
+property by rank correlation and does not provide for a test of another form. Counting it
+as one of the six is a decision made today, after the lock was not kept. The test has one
+statistic and one p, with the limit 0.05/6, because the six tests share one error budget.
+Its script is written and rehearsed on made-up speeds only; the plan is committed before
+that script is run on the 25. That repository is not public, so the statistic, the limit,
+the equation with its constants and the SHA-256 of the plan are added here and pushed
+before the run. As section 4 requires, the script prints the statistic, p and the verdict,
+and no value for a single dwarf. When the plan is committed, three tests remain; if a value
+for a single dwarf is printed, the table is closed for the 25 as well and none remains. As
+in section 7, a pass is not a result but the reason for a test on a sample not yet looked
+at.
+
+4. What the test can and cannot claim. Section 5 holds for it. The dispersions of these 25
+dwarfs are published and on disk, and the looks since 2026-12-11 on the whole sample
+included them. The list KNOWN of section 5 contains the rise of the need toward faint
+luminosity and the comparison of dwarfs with and without gas, and section 5 does not admit
+a candidate that repeats an entry of that list. The equation of question 16 is close to
+these entries. Whether it is admitted as an exception is put to the author before the run.
+If it is, a pass gives no fresh confirmation of those entries, and the plan asks more of
+the equation than they contain: it must do better than a straight line of the need against
+luminosity fitted on other dwarfs. The form of the equation was chosen with those looks
+known, so it is not blind to the 25. What is fixed without them is narrower: the constants
+are set from other objects, and the form and the constants are committed before the
+prediction is compared with the 25.
+
+5. Owed before that plan is committed: the check whether any other question of the second
+repository computed a measure for one of the 25 (the addition above left it open). Its
+result is added here; a dwarf for which such a value is found is taken out of the 25 and
+closed like the 95.
+
+Moves no credence; no paper is edited.
