@@ -38,6 +38,23 @@ Traps of the evening:
 The fork in plain terms: he picks whether a next question is opened (dwarf orbits against extra
 pull, with a forecast first; or our own look at the gravitational-wave candidate), or none.
 
+Later the same night, on his next questions:
+- He asked whether the horizon looks different from other galaxies, whether expansion is uneven, and whether
+  the scale could be tied to the expansion by another currency. Our own record had most of it (the horizon read
+  back from 78 galaxies, 65.4 +- 5.0; the direction on the sky, undecided; the scale with redshift, contested).
+  New from the literature: the founder of the timescape model noted in 2013 that the relative slowing of walls
+  against voids, 8.6e-11 m/s2 today, coincides with the scale of galaxies (1311.3787), and nobody followed it
+  up. By the printed formula it grows toward the past as (1+z)^1.6 at redshift 0.33 to 1.44; the one sample
+  that measures the growth gives 0.78 +- 0.15. Right size today, too steep a history, on one sample.
+- Question 17 (the scale in voids against crowded regions) was opened at stage 0 on his lead. The forecast,
+  read twice: no look now; one guessed number decides (line width against flat speed, void against wall).
+- A third independent author uses our formula and tested his idea of this night on SPARC in March
+  (Jerrow, Zenodo 19240781). Three so far: Dindar, Zimmerman, Jerrow.
+
+Trap 4: the first forecast passed all 29 of its checks while its own trap table showed a fit fault (-36 per
+cent with five voids). Checks written before a fault is known do not test it; after a mend, add the check
+that would have caught it.
+
 ## 2026-12-26 -- the lock that was not kept; an equation that did not earn its test; the direction of pairs, already measured by someone else
 
 Nothing below is a registered test: no letter, no cell, 32 and 8 unchanged. Public commits here:
