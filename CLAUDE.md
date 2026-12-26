@@ -9,7 +9,7 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-26 09:23 UTC = 10:23 CET; state: private/t3_prep/STATE.md)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-26 12:36 UTC = 13:36 CET; state: private/t3_prep/STATE.md)
 
 - Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8), §9B
   (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions. **Test 3 STOPPED: contributes 0, never
@@ -34,8 +34,8 @@ are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 - **SEARCH BEFORE YOU SPEAK: the checked history of the whole program is in ../PhysicsNext/history/
   (README.md first); `py -X utf8 ../PhysicsNext/tools/ask.py WORD` searches both repositories.**
 - **THE WORK AFTER THE BINARIES: ../PhysicsNext (look-once, private GitHub); handoff in its CLAUDE.md.**
-- **IDEA-INDEX.md**: grep before any test. **OBJECT TABLE (12-26): CLOSED for 74 locked disks + 21 locked dwarfs;
-  25 dwarfs SEALED for look-once q16 (totals only, no single value on disk); admitting it, opening them: HIS word.**
+- **IDEA-INDEX.md**: grep before any test. **OBJECT TABLE (12-26): CLOSED for 74 locked disks + 29 locked dwarfs;
+  17 dwarfs stay LOCKED (names: OBJECT-TABLE.md, end); q16's test NOT RUN, 4 of 6 remain; running it: HIS word.**
 
 ## What binds (quote DR4.md, never paraphrase it from memory)
 

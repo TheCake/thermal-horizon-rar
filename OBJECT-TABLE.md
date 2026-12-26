@@ -1386,3 +1386,87 @@ result is added here; a dwarf for which such a value is found is taken out of th
 closed like the 95.
 
 Moves no credence; no paper is edited.
+
+2026-12-26, later the same day: the check owed in point 5 of the note above, and the state
+of the test of its point 3 (no star speed of a locked dwarf was read for this note; one
+line of arithmetic, named in point 3 of this note).
+
+1. The check. The files of both repositories, the working notes of the second repository
+that are not committed, and its data directory were searched for the names of the 25
+dwarfs and for a value of any measure beside each name. Not searched: text files above
+5 MB, pictures, compressed archives, binary tables, files of the form .jsonl, the private
+folder of this repository, and older commits whose text was later removed. A value printed
+without the object's name would escape such a search. The published star speeds
+themselves are on disk for all 25, as section 5 says; the search was for measures made
+from them.
+
+2. Found for eight of the 25, all written on 2026-12-25, after the lock:
+- Carina. Question 8 of the second repository (the far star clusters of the Milky Way)
+  printed, for eight dwarfs used as comparison objects, the published spread of star
+  speeds beside what Newton and three forms of the relation predict (its output and its
+  outcome page; commit 257d337 of that repository). Five of the eight belong to the locked
+  half: Leo I, Leo II, Sextans and Fornax are among the 21 dwarfs closed above; Carina is
+  one of the 25. This is a new measure made after the lock. The addition "the lock of
+  section 4 was not kept" named only question 15 and left the other questions unchecked.
+- Cetus, Phoenix, Crater II, Antlia II. No new measure was made, but values written in
+  this repository on 2026-12-11 and 12-12, before the plan of the lock existed, were copied
+  with the object's name into the history pages of the second repository (commit 0b54a05).
+- NGC 6822, the Pegasus dwarf irregular, Antlia B. The same, into a working note of the
+  second repository that is not committed (written on 2026-12-25).
+By point 5 of the note above Carina is taken out of the 25. The other seven are taken out
+too, although point 5 speaks only of a value that another question computed: section 4
+withholds any value of a measure that is "printed or written to disk", and these copies
+were written after the lock. All eight are closed like the 95. The table is now closed for
+the 74 disks and for 29 of the 46 dwarfs of the locked half.
+
+3. Still locked: 17 dwarfs. Thirteen satellites of Andromeda for which no value of any
+measure was found in any searched file, before or after the lock (Andromeda I, II, III, VI,
+XI, XIII, XV, XVII, XXIII, XXVI, NGC 147, NGC 185, Lacerta I); and four whose only values
+are older than the plan of the lock (LGS 3 and the Sagittarius dwarf irregular in
+data/seed_gas.txt, commit 958c31b of 2026-12-12 17:43, the plan of the lock being 0592751
+of 19:04 the same day, the second also in data/seed_boundary.txt of 2026-12-11; Aquarius II
+and Tucana II in data/seed_hostgate.txt of 2026-12-11). What point 2 of the note above
+says of the 25 holds for these 17: they are not a random half, and section 5 holds for
+them. With 17 objects a rank correlation of section 7 must reach about 0.60 to pass
+(2.394 / sqrt(16), the normal approximation used above).
+
+4. The test of point 3 of the note above has not been run and no plan for it is committed,
+so no test is counted for it: four of the six remain, and they can only be run on these
+17. No star speed of the 17 was read. Their sizes, light, gas, distances and hosts were,
+and speeds were predicted from them. The program that loads the table for question 16
+drops the measured star speeds of the locked dwarfs unless it is told otherwise, no output
+of a run that told it otherwise exists, and it reads the catalogue's mass derived from the
+speeds for no dwarf.
+
+5. What the preparation of that test found, on open dwarfs only. It worked on made-up
+speeds and on the 73 dwarfs that were open at the time: the first half, the 21 closed
+above, and the five named first in point 2. These are looks and nothing of section 7.
+They stand in the record of question 16 of the second repository, which is not public,
+and not in the family of looks of section 6. "The relation alone" means the relation of
+this file with the host's pull taken into account; "the need" is how much more pull than
+that of the visible matter a dwarf's star speeds ask for.
+- For the 64 dwarfs without gas the relation alone predicts star speeds too low by a
+  factor of 3.6 at the middle of the sample. With a constant floor added the typical miss
+  is a factor of 1.4 to 1.5, but for the ten of these larger than 500 pc the speeds come
+  out too high, by a factor of 1.6 to 1.7 at their middle (1.4 to 1.6 for the seven that
+  remain without Cetus, Crater II and Antlia II).
+- A straight line of the need against luminosity, fitted each time on the other dwarfs,
+  comes at least as close as the equation with the floor (typical miss a factor of 1.3).
+  Its lead is not established: one-sided p 0.12 to 0.18 on the 73 dwarfs together and 0.04
+  to 0.10 on the 64 without gas, for the three forms of the floor that were tried, and 0.27
+  to 0.40 on the 68 that remain without the five named first in point 2.
+- For the 9 dwarfs with gas the relation alone has a typical miss of a factor of 1.25
+  (largest 1.9).
+- If the departures of the open dwarfs are drawn again at random for a sample of 20, the
+  size the test was designed for, the test favours the equation in about 1 case in 100 or
+  fewer; on made-up speeds for which the equation is exactly true, in 20 to 25 cases in
+  100.
+These findings say how open dwarfs behave and give no value for a locked one. A candidate
+drawn from them would be named after them, and the dependence on luminosity is already in
+the list KNOWN of section 5, which admits no candidate that repeats it.
+The recommendation put to the author is therefore not to run the test in this form and to
+leave the 17 locked. Whether it is run is the author's decision; until then the question
+of point 4 of the note above (the exception to section 5) stays unanswered and no locked
+test is run.
+
+Moves no credence; no paper is edited.

@@ -22,7 +22,7 @@ Verdict words. HOLDS, FAILS, UNDECIDED, POWER-LIMITED (the data could not decide
 power check said so), RETRACTED, CORRECTED, OPEN, NOT RUN, STOPPED, MEASURED (a number
 with no pass mark), DO NOT REDO (with the reason).
 
-Rows: 793 in 23 groups. Sources: LOG.md lines 1 to 295, the do-not-redo lists of
+Rows: 795 in 23 groups. Sources: LOG.md lines 1 to 295, the do-not-redo lists of
 DIARY.md, PREDICTIONS.md, PAPER4-SEED.md Part B, TODO.md items 27 to 32.
 
 How far to trust it. On the day it was built, 36 rows drawn at random (6 from each of
@@ -708,7 +708,7 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | Does the reported excess of open clusters on the galaxies' acceleration relation (arXiv 2603.03522) survive when each star's measurement error is taken out? | open clusters, velocity dispersion, measurement errors, binaries, virial | 468 small open clusters inside 1 kpc from the published catalogue (Gaia DR3 members), 21,275 stars | UNDECIDED (one run, lines fixed beforehand): x = -0.432 +- 0.015 against the claim at 0 and clean Newton near -1.4; uncorrected -0.126; Newton with heavy contamination reads -0.39 in the trial; cannot see this law's 14 to 16 per cent | 2026-12-24 | look-once, this program's second repository (not yet public on this date): q7-open-clusters/OUTCOME.md; real.txt; PLAN.md |
 | Do the far star clusters of the Milky Way show, in measured star speeds, the excess that the law predicts and dwarf galaxies at the same pulls show? | star clusters, velocity dispersion, external field, host distance, double stars | question 8: published speeds of 126 stars in Palomar 4, Palomar 3, Pyxis and Sagittarius II | UNDECIDED (its registered word: CANNOT TELL; one run, lines fixed beforehand; not blind; one-sided by design): ln evidence of the law's field form over Newton -5.80 with the share of hidden double stars free, +1.47 with none, -9.58 with a share of 0.6 of the severe population; Palomar 4 leans toward Newton and Sagittarius II toward the law in every reading | 2026-12-25 | look-once, this program's second repository: q8-far-clusters/OUTCOME.md; joint_real.txt; ADDITION.md |
 
-## DWARFS (11)
+## DWARFS (12)
 
 | idea | property | data | verdict | date | where |
 |---|---|---|---|---|---|
@@ -723,6 +723,7 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | Do tidal dwarf rotation curves split a carried origin of the excess from an acquired one? | memory | tidal dwarf rotation curves | superseded 2026-12-24 (read jointly in the second repository: UNDECIDED, look-once question 6, LOG.md 2026-12-25): NOT RUN: named as deciding data, not done | 2026-12-11 | PAPER4-SEED.md:958 |
 | At equal luminosity, do dwarfs with closer pericentres need more? | tides, host distance, luminosity | Milky Way dwarfs with orbits (Pace et al. 2022), first half, 16 | MEASURED: no trend, -0.01 to +0.27; 16 objects cannot exclude one | 2026-12-12 | OBJECT-TABLE.md; data/object_table.txt looks 157 to 168 |
 | Do tidal dwarf galaxies rotate as Newton says for their visible matter, or as the law says (field form with the host's pull)? | tidal dwarfs, rotation speed, external field, non-equilibrium | six objects of Lelli et al. 2015 (NGC 5291, NGC 7252, VCC 2062); Arp 72c as a second reading | UNDECIDED (one joint reading of published numbers, lines fixed beforehand; not blind): T -3.63 to -11.13 (Newton favoured), -1.02 and -1.21 in the closest form when the law is granted the largest simulated departure from equilibrium | 2026-12-24 | look-once, this program's second repository (not yet public on this date): q6-tidal-dwarfs/OUTCOME.md; joint_real.txt; PLAN.md |
+| Does the relation with a constant floor for dwarfs without gas predict the star speeds of dwarfs, and is a locked test of it worth running? | luminosity, size, gas, host | 73 open Local Group dwarfs of the object table; 17 kept locked, their star speeds not read | NOT RUN: preparation only. On the open dwarfs the floor brings the typical miss in star speed from a factor of 3.6 to 1.4 to 1.5 (64 without gas) but is too high by 1.6 to 1.7 above 500 pc and does no better than a straight line of the need against luminosity (one-sided p 0.12 to 0.18; 0.04 to 0.10 without gas); with gas (9) the relation alone has a typical miss of 1.25; departures of the open dwarfs drawn again favour the equation in about 1 case in 100; recommendation to the author not to run it in this form; four of six locked tests remain | 2026-12-26 | OBJECT-TABLE.md, dated additions of 2026-12-26; question 16 of the second repository (not public) |
 
 ## SOLAR-SYSTEM (14)
 
@@ -921,7 +922,7 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | Does correlation resampling produce the signal? | data quality | SPARC | DO NOT REDO: dead hypothesis (8V, 0/300) | 2026-08-06 | 8V; DIARY.md:4323 |
 | Can HyperLEDA or SIMBAD be queried for names, positions and PGC numbers? | data quality | name services | DO NOT REDO: HyperLEDA closed to the outside (HTTP 403), CDS down on 2026-12-12; NED's name service works | 2026-12-12 | OBJECT-TABLE.md change of route; calcs/object_match.py |
 
-## OTHER (14)
+## OTHER (15)
 
 | idea | property | data | verdict | date | where |
 |---|---|---|---|---|---|
@@ -939,3 +940,4 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | Do categorical hemisphere bars show a sky-direction (dipole) difference in the radial acceleration relation? | a0, selection | SPARC 78/149 galaxies | DO NOT REDO: bars SPENT at N = 78/149; needs BIG-SPARC | 2026-09-28 | 10Z; DIARY.md:1423 |
 | Do tonight's two hemisphere cells survive a polar-enhancement shape gate? | a0 | SPARC 78/149 galaxies | DO NOT REDO: both cells collapse under /mu/ > 0.3 | 2026-09-28 | 10Z; DIARY.md:1430 |
 | Do the odd objects share a property when all properties are looked at together, with half the objects locked away? | luminosity, rotation speed, gas, isolation, data quality | SPARC 149 disks, 93 Local Group dwarfs | superseded 2026-12-12 (two candidates tested on the locked half, both NOT CONFIRMED, OBJECT-TABLE.md, LOG.md 2026-12-12): OPEN: first look on the first half, 116 looks, no candidate yet | 2026-12-12 | OBJECT-TABLE.md; calcs/object_table.py; data/object_table.txt |
+| Was the lock of the object table kept, and which objects are still locked? | luminosity, rotation speed, gas, isolation, data quality | object table: 74 locked disks, 46 locked dwarfs | CORRECTED: not kept. Closed on 2026-12-26 for the 74 disks and 29 dwarfs of the locked half (95 by the record of the ladder, Carina by a new measure in question 8, seven by copies of older values after the lock); 17 dwarfs stay locked (13 satellites of Andromeda, LGS 3, the Sagittarius dwarf irregular, Aquarius II, Tucana II); two of six tests spent, four remain and can only be run on the 17 | 2026-12-26 | OBJECT-TABLE.md, the three dated additions of 2026-12-26 |
