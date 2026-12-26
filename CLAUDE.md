@@ -9,7 +9,7 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-26 19:35 UTC = 20:35 CET; state: private/t3_prep/STATE.md)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-26 19:46 UTC = 20:46 CET; state: private/t3_prep/STATE.md)
 
 - Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8), §9B
   (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions. **Test 3 STOPPED: contributes 0, never

@@ -1,5 +1,43 @@
 # Claude's diary
 
+## 2026-12-26, evening -- both questions closed on his word; what could be tested on dark particles
+
+No registered test, no letter, no cell; 32 and 8 unchanged. Public commit here: 11fc99e
+(OBJECT-TABLE.md, fourth dated addition of the day). Second repository: 87c1181, a2cd6fc.
+
+- His word ("Yeah lets do as you recommend"): the 17 dwarfs stay locked, question 16 ends at its
+  design step, the pair-direction measurement is not repeated. Both are closed in the second
+  repository; the decision stands in OBJECT-TABLE.md. Four of six locked tests remain.
+- The cold reading of the closing pages found what three earlier readings and I had missed: the
+  third form of the toy equation is not "the relation plus a floor". For a dwarf without gas it
+  drops the relation's extra pull and the host altogether, and for six of the 64 it lies below the
+  relation. The numbers stood; the description was wrong in the plan draft, in the head of the
+  code and in the public note. Corrected by a dated addition.
+- His question: what to test next on dark particles (gravitational waves, unevenness, black
+  holes). Three literature searches, three outside models asked blind, every identifier I used
+  read at its source. What stands in print: dark clumps without stars in lens images (a million
+  suns, 2510.07382; 12,000 suns, 2612.31505), by their authors too dense for plain cold particles
+  and read as particles that collide with one another; no confirmed merger lighter than the Sun
+  (2610.20276), one open candidate S251112cm with public data; the bar of the Milky Way reported
+  to slow, not settled by DR4. Two candidates went on the bench of the second repository.
+
+Do not redo: Renzo's rule (question 9 closed it at stage 0; 2508.03569 is the published test);
+the satellite plane with DR4 (question 4); a stream model (question 5 failed its own check).
+
+Traps of the evening:
+1. Nearly every quick DR4 test the outside models proposed had been run by someone within weeks
+   of the release (Draco in 3D: 2612.13680; stream audits, a star-wake test and a pole count on
+   Zenodo and the public index; the candidate's strain twice). Search before proposing, and
+   expect to be late on anything obvious. What nobody else will run is a test of our own equation.
+2. A Zenodo search for prior work turned up a chain of deposits by another author on inertia as a
+   response to the cosmic horizon, with tests on dwarfs registered beforehand
+   (10.5281/zenodo.21249302, 21421829). Not in our records until today; only descriptions read.
+3. A description of a formula is checked against the code line by line, also when the numbers
+   are right.
+
+The fork in plain terms: he picks whether a next question is opened (dwarf orbits against extra
+pull, with a forecast first; or our own look at the gravitational-wave candidate), or none.
+
 ## 2026-12-26 -- the lock that was not kept; an equation that did not earn its test; the direction of pairs, already measured by someone else
 
 Nothing below is a registered test: no letter, no cell, 32 and 8 unchanged. Public commits here:
