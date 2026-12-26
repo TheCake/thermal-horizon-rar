@@ -1,0 +1,60 @@
+Gates before the build of the tables at shares 0.05, 0.00, 0.15 (calcs/dr4_wt_build.py smoke)
+program SHA-256 5e889cd5f6c2e064be733402c47aacb4c4f2894f185abff8eb8fce94276c22c7; started 2026-12-26T23:29:09Z; identity line: largest |difference| in log probability <= 1e-06, fixed
+G1 H0 674 population 31: 22 logged variables at shares 0.10, 0.15, 0.20; differing: T3_ETAWR = 1.05,0.10 | 1.05,0.15 | 1.05,0.20; names: wb1q674w10rnp31 | wb1q674w15rnp31 | wb1q674w20rnp31 -> PASS
+G1 H0 674 population 101: 22 logged variables at shares 0.10, 0.15, 0.20; differing: T3_ETAWR = 1.05,0.10 | 1.05,0.15 | 1.05,0.20 -> PASS
+G1 H0 674 population 202: 23 logged variables at shares 0.10, 0.15, 0.20; differing: T3_ETAWR = 1.05,0.10 | 1.05,0.15 | 1.05,0.20 -> PASS
+G1 H0 674 population 303: 23 logged variables at shares 0.10, 0.15, 0.20; differing: T3_ETAWR = 1.05,0.10 | 1.05,0.15 | 1.05,0.20 -> PASS
+G1 H0 674 population 404: 23 logged variables at shares 0.10, 0.15, 0.20; differing: T3_ETAWR = 1.05,0.10 | 1.05,0.15 | 1.05,0.20 -> PASS
+G1 H0 674 population 505: 23 logged variables at shares 0.10, 0.15, 0.20; differing: T3_ETAWR = 1.05,0.10 | 1.05,0.15 | 1.05,0.20 -> PASS
+G1 H0 730 population 31: 22 logged variables at shares 0.10, 0.15, 0.20; differing: T3_ETAWR = 1.05,0.10 | 1.05,0.15 | 1.05,0.20 -> PASS
+G1 H0 730 population 101: 22 logged variables at shares 0.10, 0.15, 0.20; differing: T3_ETAWR = 1.05,0.10 | 1.05,0.15 | 1.05,0.20 -> PASS
+G1 H0 730 population 202: 23 logged variables at shares 0.10, 0.15, 0.20; differing: T3_ETAWR = 1.05,0.10 | 1.05,0.15 | 1.05,0.20 -> PASS
+G1 H0 730 population 303: 23 logged variables at shares 0.10, 0.15, 0.20; differing: T3_ETAWR = 1.05,0.10 | 1.05,0.15 | 1.05,0.20 -> PASS
+G1 H0 730 population 404: 23 logged variables at shares 0.10, 0.15, 0.20; differing: T3_ETAWR = 1.05,0.10 | 1.05,0.15 | 1.05,0.20 -> PASS
+G1 H0 730 population 505: 23 logged variables at shares 0.10, 0.15, 0.20; differing: T3_ETAWR = 1.05,0.10 | 1.05,0.15 | 1.05,0.20 -> PASS
+G2 prepared source of ws4q674w10rnp31, full grid: old program f87ac9460f91b6de6fa002cf1279067350c4ba4449ea9e4ff48545e50ace204c, new program f87ac9460f91b6de6fa002cf1279067350c4ba4449ea9e4ff48545e50ace204c, printed when the table was built f87ac9460f91b6de6fa002cf1279067350c4ba4449ea9e4ff48545e50ace204c -> PASS
+G2 the prepared source is the same at shares 0.05, 0.00, 0.15 (same directory name) -> PASS
+build wt4g2674w10rnp31: share 0.10, noise [1.8, 32.3] x factor [0.7, 4.0] x width [0.045, 0.45] = 8 cells, 6.19 min; card memory 532 MiB above 4344; peak working set 3.66 GiB, peak private 5.14 GiB; array pool on the card 0.05 GiB
+build wt4g3674w15rnp31: share 0.15, noise [0.9, 16.5] x factor [0.5, 1.4] x width [0.2] = 4 cells, 5.27 min; card memory 501 MiB above 4376; peak working set 3.66 GiB, peak private 5.12 GiB; array pool on the card 0.05 GiB
+build wt4g4a674w00rnp31: share 0.00, noise [0.9, 16.5] x factor [0.5, 1.4] x width [0.2] = 4 cells, 2.31 min; card memory 549 MiB above 4323; peak working set 3.66 GiB, peak private 5.13 GiB; array pool on the card 0.05 GiB
+build wt4g4b674w05rnp31: share 0.05, noise [0.9, 16.5] x factor [0.5, 1.4] x width [0.2] = 4 cells, 4.82 min; card memory 551 MiB above 4323; peak working set 3.66 GiB, peak private 5.13 GiB; array pool on the card 0.05 GiB
+G2 share 0.10 against ws4q674w10rnp31: largest |difference| 0.000e+00 over 4423680 finite entries; NaN alike True; other stored arrays that differ: none -> PASS
+G2 the comparison can fail: against wb4q674w20rnp31 the largest |difference| is 3.114e+00 (needs > 0.001) -> PASS
+G3 share 0.15 against wb1q674w15rnp31: largest |difference| 0.000e+00 over 2211840 finite entries; NaN alike True; other stored arrays that differ: none -> PASS
+G3 the comparison can fail: against wb1q674w10rnp31 the largest |difference| is 2.645e+00 (needs > 0.001) -> PASS
+G3 the comparison can fail: against wb1q674w20rnp31 the largest |difference| is 3.148e+00 (needs > 0.001) -> PASS
+G4 every line of the prepared source that names the share (wr):
+    def e_of_x(p, eta, wr):
+    return np.where(p['u_mix'] < wr, e_rad, e_pow)
+    r"wr=([\d.]+), fcomp=([\d.]+), fpm=([\d.]+), "
+    alpha=float(mm.group(3)), wr=float(mm.group(4)))
+    'T3MODE=two off the identity point: T3_ETAWR="eta,wr" required'
+    f"eta,wr={T3['etawr'] or 'legacy MAP'}, identity={T3['ident']}; "
+    wr = WR_GRID[bx[2]]
+    ((al_map, 'alpha'), (wr, 'wr'))), (bx, sh)
+    al_map = None; eta, wr = T3['etawr']
+    e_f = e_of_x(pf, eta, wr)
+    eta=eta, wr=wr,
+G4 the share is used in one comparison only, u_mix < wr with u_mix drawn in [0, 1): at exactly 0 it is never true and every orbit takes the ordinary eccentricity; no branch for zero, no division by it, no logarithm of it, so no build at 0.001 -> PASS
+G4 share 0.00: 2211840 of 2211840 entries finite; largest |sum of probabilities - 1| 4.4e-16 -> PASS
+G4 share 0.05: 2211840 of 2211840 entries finite; largest |sum of probabilities - 1| 4.4e-16 -> PASS
+G4 the four cells side by side (stratum 1, first companion share, first spread, first fly-by share, widest separation bin): probability of the upper half of the velocity bins at amplitude 0 / at amplitude 1
+    noise factor width | share 0.00 | share 0.05 | share 0.10 | share 0.15 | share 0.20
+      0.9    0.5   0.2 | 0.891200 / 0.892557 | 0.891915 / 0.893691 | 0.891276 / 0.893038 | 0.891501 / 0.893958 | 0.890932 / 0.893441
+      0.9    1.4   0.2 | 0.891200 / 0.892557 | 0.891915 / 0.893691 | 0.891276 / 0.893038 | 0.891501 / 0.893958 | 0.890932 / 0.893441
+     16.5    0.5   0.2 | 0.907351 / 0.910233 | 0.907826 / 0.911186 | 0.907194 / 0.911014 | 0.907861 / 0.911297 | 0.908450 / 0.911513
+     16.5    1.4   0.2 | 0.907351 / 0.910233 | 0.907826 / 0.911186 | 0.907194 / 0.911014 | 0.907861 / 0.911297 | 0.908450 / 0.911513
+    shares 0.00 and 0.05: mean |difference| of probability 2.049e-04, largest 2.934e-03
+    shares 0.05 and 0.10: mean |difference| of probability 2.005e-04, largest 2.908e-03
+    shares 0.10 and 0.15: mean |difference| of probability 2.018e-04, largest 3.011e-03
+    shares 0.15 and 0.20: mean |difference| of probability 2.019e-04, largest 2.830e-03
+    shares 0.00 and 0.10: mean |difference| of probability 3.642e-04, largest 5.830e-03
+    share 0.05 against the mean of 0.00 and 0.10: mean |difference| 6.923e-05
+    share 0.10 against the mean of 0.05 and 0.15: mean |difference| 6.884e-05
+    share 0.15 against the mean of 0.10 and 0.20: mean |difference| 6.932e-05
+G5 small build of 8 cells: 6.17 min, the same size on 2026-12-24 6.71 min, ratio 0.920; a full table took 221.7 min on 2026-12-24 (12 tables, six side by side)
+G5 forecast, 36 tables six side by side: 6 x 221.7 min = 22.2 h; times the ratio 20.4 h; each share a third
+G5 memory: peak private 5.14 GiB here (5.14 on 2026-12-24), 7.55 GiB for a full table
+G5 space on A: free 2812 GB, needed 94.0 GB -> PASS
+ended 2026-12-26T23:47:48Z
+RESULT: G1 PASS, G2 PASS, G3 PASS, G4 PASS, G5 PASS
