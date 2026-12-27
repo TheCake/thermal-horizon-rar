@@ -22,7 +22,7 @@ Verdict words. HOLDS, FAILS, UNDECIDED, POWER-LIMITED (the data could not decide
 power check said so), RETRACTED, CORRECTED, OPEN, NOT RUN, STOPPED, MEASURED (a number
 with no pass mark), DO NOT REDO (with the reason).
 
-Rows: 800 in 23 groups. Sources: LOG.md lines 1 to 295, the do-not-redo lists of
+Rows: 801 in 23 groups. Sources: LOG.md lines 1 to 295, the do-not-redo lists of
 DIARY.md, PREDICTIONS.md, PAPER4-SEED.md Part B, TODO.md items 27 to 32.
 
 How far to trust it. On the day it was built, 36 rows drawn at random (6 from each of
@@ -711,7 +711,7 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | Does the reported excess of open clusters on the galaxies' acceleration relation (arXiv 2603.03522) survive when each star's measurement error is taken out? | open clusters, velocity dispersion, measurement errors, binaries, virial | 468 small open clusters inside 1 kpc from the published catalogue (Gaia DR3 members), 21,275 stars | UNDECIDED (one run, lines fixed beforehand): x = -0.432 +- 0.015 against the claim at 0 and clean Newton near -1.4; uncorrected -0.126; Newton with heavy contamination reads -0.39 in the trial; cannot see this law's 14 to 16 per cent | 2026-12-24 | look-once, this program's second repository (not yet public on this date): q7-open-clusters/OUTCOME.md; real.txt; PLAN.md |
 | Do the far star clusters of the Milky Way show, in measured star speeds, the excess that the law predicts and dwarf galaxies at the same pulls show? | star clusters, velocity dispersion, external field, host distance, double stars | question 8: published speeds of 126 stars in Palomar 4, Palomar 3, Pyxis and Sagittarius II | UNDECIDED (its registered word: CANNOT TELL; one run, lines fixed beforehand; not blind; one-sided by design): ln evidence of the law's field form over Newton -5.80 with the share of hidden double stars free, +1.47 with none, -9.58 with a share of 0.6 of the severe population; Palomar 4 leans toward Newton and Sagittarius II toward the law in every reading | 2026-12-25 | look-once, this program's second repository: q8-far-clusters/OUTCOME.md; joint_real.txt; ADDITION.md |
 
-## DWARFS (14)
+## DWARFS (15)
 
 | idea | property | data | verdict | date | where |
 |---|---|---|---|---|---|
@@ -729,6 +729,7 @@ corrected. Expect about one row in twenty to be off in such ways, and read the s
 | Does the relation with a constant floor for dwarfs without gas predict the star speeds of dwarfs, and is a locked test of it worth running? | luminosity, size, gas, host | 73 open Local Group dwarfs of the object table; 17 kept locked, their star speeds not read | NOT RUN: preparation only. On the open dwarfs the floor brings the typical miss in star speed from a factor of 3.6 to 1.4 to 1.5 (64 without gas) but is too high by 1.6 to 1.7 above 500 pc and does no better than a straight line of the need against luminosity (one-sided p 0.12 to 0.18; 0.04 to 0.10 without gas); with gas (9) the relation alone has a typical miss of 1.25; departures of the open dwarfs drawn again favour the equation in about 1 case in 100; recommendation to the author not to run it in this form; four of six locked tests remain | 2026-12-26 | OBJECT-TABLE.md, dated additions of 2026-12-26; question 16 of the second repository (not public) |
 | Is the frozen equation of question 16 (the relation joined to a floor under dwarfs without gas) tested on the locked dwarfs? | dwarf galaxies, size, luminosity, gas, floor, locked objects | none read of the 17 locked dwarfs; 73 open dwarfs at the design step | NOT RUN: by the author's decision of 2026-12-26 the test is not run and the 17 stay locked; question 16 closed at its design step; 2 of 6 locked tests spent, 4 remain; the third form of the equation drops the relation for dwarfs without gas (wording of the earlier note corrected) | 2026-12-26 | OBJECT-TABLE.md, last dated addition; look-once q16-frozen-equation/OUTCOME.md |
 | Do the dwarf satellites with the smallest closest approach to the Milky Way show the most extra pull (Gaia DR4 orbits)? In look-once (question 18) | dwarfs, pericentre, orbit, tides, colliding particles | 34 Milky Way satellites, the 17 locked dwarfs out; nothing computed here | STOPPED: plan committed, its orbit check failed (9 of 13 pericentres in print matched, 11 asked), no look; why the orbits differ is not yet known | 2026-12-27 | look-once q18-dwarf-orbits/PLAN.md, checks.txt; LOG.md |
+| Dwarfs' extra pull against pericentre (look-once question 18): why the orbit check failed, and a second plan | dwarfs, pericentre, orbit, Large Magellanic Cloud, drag, published orbit models | 34 Milky Way satellites, the 17 locked dwarfs out; three published models of the Milky Way with the Large Cloud; nothing computed here | OPEN: the fault was our own model of the Large Cloud (no drag); second plan committed, its six checks pass, the one look waits for the author's word; it tests the published strong trend, not the law | 2026-12-27 | look-once q18-dwarf-orbits/PLAN_2.md, checks2.txt; LOG.md |
 
 ## SOLAR-SYSTEM (14)
 

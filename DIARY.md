@@ -75,6 +75,16 @@ Do not redo: in the second repository never again `run.py real`, `width.py real`
 question 17; never `run.py real` or `checks.py` of question 18 under its plan. Half 2 of
 question 17 and the second HI survey stay sealed.
 
+Later the same night. Why the dwarfs' check failed was found without a star speed: my own Large Cloud, which keeps its
+mass and feels no drag, falls through the Milky Way a second time when run back, and it kicked the dwarfs. The published
+models are public; around the one behind the printed table the program returns 13 of 13. A second plan (4476df7 in the
+second repository): three published models, the word asked in all three, a stop line inside the look. Its fresh reader
+asked the right question: my own handoff said a new plan waits for his word, and a look cannot be undone. So the plan is
+committed, its six checks pass, and the look is not made. It waits for him. Trap 8: the first stop line I wrote (0.20,
+on shuffled data) measured the wrong quantity and, moved onto the right one, would have stopped up to half of the looks
+the forecast calls readable; the writer of the forecast showed both. A line gets counted on mocks before it is written
+into a plan, as the note of 12-14 already says.
+
 ## 2026-12-26, evening -- both questions closed on his word; what could be tested on dark particles
 
 No registered test, no letter, no cell; 32 and 8 unchanged. Public commit here: 11fc99e
