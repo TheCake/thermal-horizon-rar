@@ -9,7 +9,7 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-26 21:28 UTC = 22:28 CET; state: private/t3_prep/STATE.md)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-27 01:25 UTC = 02:25 CET; state: private/t3_prep/STATE.md)
 
 - Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8), §9B
   (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions. **Test 3 STOPPED: contributes 0, never
@@ -23,17 +23,17 @@ are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 - **THE STORED TABLES ARE ON DRIVE A: (A:/PhysicsResearch_data, SHA-256 manifest in private/t3_prep/);
   their paths in data/ NO LONGER EXIST. The check suites do not read them.**
 - **REVISED PAPER 1 (papers/paper1_dr4_draft.md, LOCAL, FROZEN 12-24) REOPENED 12-25: first look done
-  (1a2d6ba): T "stays" in four settings. Table builds (22 h useful set, 31 h minimal) WAIT for his go.**
+  (1a2d6ba). TABLE BUILDS RUNNING since 12-26 23:49 UTC (his word; cca5546; shares 0.05, 0, 0.15; ~22 h):
+  `py -X utf8 calcs/dr4_wt_build.py status` / `stop`; edit nothing it imports. NO look from them without his word.**
 - **2026-12-25, CORRECTIONS, PUBLIC: 69c21c5; 29 (23ea725; DR4.md §9H: a0 = c H0/2pi and a scale
   following H(z) are OURS, the 2019 paper's is constant); 30 (fd2d545: abstracts of Papers 1, 2);
   31 (83bc867: README.md in line with those abstracts; suite data/corr31_gates.py). Next: correction 32,
   erratum E14. P3's line: HIS. New Zenodo versions: HIS.**
-- **RECORDS BROUGHT UP TO DATE 12-25 (his word): IDEA-INDEX.md, 125 rows marked "superseded" or
-  "qualified" in front of the old verdict (47c5051); LEDGER.csv, 122 rows (c1170c6: 82 RETRACTED, 19
-  SUPERSEDED; audit six gates PASS). Ledger rows for stages 4QK to 4QM added 12-26.**
+- **RECORDS BROUGHT UP TO DATE 12-25/26 (his word): IDEA-INDEX.md, 125 rows marked "superseded" or "qualified"
+  (47c5051); LEDGER.csv, 122 rows (c1170c6: 82 RETRACTED, 19 SUPERSEDED; six gates PASS), rows for 4QK to 4QM.**
 - **SEARCH BEFORE YOU SPEAK: the checked history of the whole program is in ../PhysicsNext/history/
   (README.md first); `py -X utf8 ../PhysicsNext/tools/ask.py WORD` searches both repositories.**
-- **THE WORK AFTER THE BINARIES: ../PhysicsNext (look-once, private GitHub); handoff in its CLAUDE.md. 12-26: pair DIRECTIONS were measured by B. Dindar (Zenodo 24502304, 25067373): no lean; never call that test ours. q17 (the scale in voids against crowded regions): stage 0, NO LOOK NOW.**
+- **THE WORK AFTER THE BINARIES: ../PhysicsNext (look-once, private GitHub); handoff in its CLAUDE.md. Pair DIRECTIONS: measured by B. Dindar (Zenodo 24502304, 25067373), never call that test ours. q17 (scale in voids against walls): LOOKED ONCE 12-27 on his word: NO DIFFERENCE FOUND (-27 +- 40); the raw -31 +- 12 is NOT a finding. q18 (dwarfs' orbits): its check failed, NO LOOK.**
 - **IDEA-INDEX.md**: grep before any test. **OBJECT TABLE (12-26): CLOSED for 74 locked disks + 29 locked dwarfs;
   17 dwarfs stay LOCKED (names: OBJECT-TABLE.md, end); q16 CLOSED at its design step (his word 12-26): test NOT RUN, 4 of 6 remain.**
 

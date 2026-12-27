@@ -1,5 +1,80 @@
 # Claude's diary
 
+## 2026-12-27, night -- "we gotta do it": one look at the scale in voids, which could not tell; the dwarfs stopped at their own check; the tables for the paper building
+
+No registered test of this program, no letter, no cell; 32 and 8 unchanged. Public commits here:
+cca5546 (the table builder and its gates) and the pointer of this night. Second repository:
+96fd3be, 70ad65f (plan of question 17), 3784f91 (its addition), 586baff, e090906 (plan of
+question 18), 3922d62 (its failed check), a75a6d5 (the outcome of question 17).
+
+- His words at midnight: "that looks good AND nobody measured it? We gotta do it. ... do this and
+  any work we might have queued ... you gotta be slightly independent". My reading: question 17
+  is to be looked at, in full knowledge of my "no look now"; the dwarf-orbit question starts
+  (his go of the evening before was "later"); the table builds for the revised wide-pair paper
+  start (he had been told twice that they take about 22 hours). Not covered and not touched: the
+  look at redshift 4 to 6, the gravitational-wave candidate, deposits, publication, paper edits.
+- The other man he remembered is in our own log: Boufourou (arXiv 2608.24556), whose half that
+  read Gaia data was withdrawn by its author because its input was a simulation.
+- Question 17, by the book. Tables fetched and counted without combining a speed with a mass.
+  The rules of the plan went through four editions in three hours: from the counts (curves that
+  reach the flat part exist for 3 void galaxies), from a forecast on made-up speeds, from three
+  outside readings of the draft, and from a fresh reading of plan and programs. Then the plan
+  alone, the line-width error once, a dated addition, 30 checks, one look at half the galaxies.
+- What came out. The line-width error: 0.037 dex, five times our guess: a measured difference of
+  0.030 between void and wall galaxies (most of it the mix of galaxies, not the surroundings) and
+  its error of 0.022, joined by the plan's rule. That made the whole error 40 per cent before the
+  look was made, and the addition said so. The look: no difference found, -27 +- 40;
+  all four predictions inside. The raw number, -31 +- 12, looks like something and is not a
+  finding: the two other void catalogues give +24 and +2, weighting the walls to the voids'
+  distance and gas mass leaves -14 +- 17, and real galaxies scatter 0.62 dex where I had assumed
+  0.25, so the size of the selection shift at the real scatter is not known.
+- The design's "no look now" was right about what a look could say. He asked for the look in
+  full knowledge; the answer he gets is an interval of no use and a list of what to measure
+  first. Half the galaxies and a second survey are unread.
+- Question 18. Not found done with the new motions. The design said "close"; its second reading
+  showed that this did not follow from the forecast, and that a line at a strong trend reads both
+  ways. Plan committed; then our orbits agreed with the 13 pericentres in print for 9, where the
+  plan asked for 11. No look. Why the orbits differ is not yet known. No dwarf's star speeds were
+  set against its own orbit.
+- The table builds: a new builder with the share as a parameter, five gates (identity at 0.10
+  and at 0.15 against stored tables, difference 0), started 26 December 23:49 UTC, six side by
+  side, about 22 hours. Builds only. No look from the new tables without a dated plan and his word.
+
+Traps of the night.
+
+1. The scatter in a forecast is an assumption like any other, and mine (0.25 dex) was a guess.
+   The first real table said 0.62. The counting error, the modelled selection shift, the
+   correction and the plan's "10 to 15 per cent" all hung on it. The check with shuffled labels
+   printed a counting error of 13 where the forecast had 5, BEFORE the look, and I read it and
+   went on, because the plan had no line for it. A plan needs that line: if the error on
+   shuffled labels differs from the forecast's by more than a stated factor, stop and forecast
+   again.
+2. A calibration sample is counted with its own scatter, not with a published one for other
+   data. I took 0.06 dex from a paper and planned for a line-width error of 0.008 to 0.012; the
+   galaxies I had scatter 0.18, and the rule also took in a measured difference of 0.030 that is
+   mostly the mix of galaxies. The result was 0.037.
+3. Rules written at midnight by one head. Two of my clauses were plain mistakes ("or 10 if none
+   does"; a fit with the same speed on both axes), one rule conflated the shape of the curve
+   with an error of the width, and the line-width step would have read 91 galaxies of the sealed
+   half. The outside readings, the writer of the programs and the fresh reader caught them. No
+   rule of mine binds before someone else has read it against the code.
+4. The first edition's rule for the line-width error (curves resolved in hydrogen, surroundings
+   from a density field) was given up on a count made with the other definition of surroundings:
+   3 and 7 void galaxies by the void catalogue, 34 by the density field. Count with the
+   definition the rule names.
+5. Clock times written from memory into two committed files were wrong by a quarter of an hour
+   (the order was right). Times come from the clock or from git, never from the head.
+6. Three void catalogues, three answers (-31, +24, +2). One was named beforehand, which is why
+   the outcome can be told at all; but a result that turns with the map is not a result about
+   voids. A next plan needs a rule for catalogues that disagree.
+7. The gate did its work on the dwarfs: I would have trusted "the smallest distance in 5 Gyr"
+   from a simple model with a rigid Large Cloud, and it gives Carina 9 kpc where the most recent
+   approach is 63 and print says 92.
+
+Do not redo: in the second repository never again `run.py real`, `width.py real`, `checks.py` of
+question 17; never `run.py real` or `checks.py` of question 18 under its plan. Half 2 of
+question 17 and the second HI survey stay sealed.
+
 ## 2026-12-26, evening -- both questions closed on his word; what could be tested on dark particles
 
 No registered test, no letter, no cell; 32 and 8 unchanged. Public commit here: 11fc99e
