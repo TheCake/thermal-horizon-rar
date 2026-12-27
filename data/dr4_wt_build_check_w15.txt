@@ -1,0 +1,16 @@
+Tables at a share of 0.15 (calcs/dr4_wt_build.py check 15); program SHA-256 5e889cd5f6c2e064be733402c47aacb4c4f2894f185abff8eb8fce94276c22c7; started 2026-12-27T21:06:41Z
+pass lines, fixed: probabilities of a bin sum to 1 within 1e-06; every entry finite; files as listed; largest |difference| from the stored table wb1q on the shared cells <= 1e-06
+ws4q674w15rnp31: |sum - 1| 5.6e-16; not finite 0; full grid True; share as asked True; files as listed True; against wb1q674w15rnp31 0.000e+00 over 106168320 entries, other arrays that differ: none -> PASS
+ws4q674w15rnp101: |sum - 1| 5.6e-16; not finite 0; full grid True; share as asked True; files as listed True; against wb1q674w15rnp101 0.000e+00 over 106168320 entries, other arrays that differ: none -> PASS
+ws4q674w15rnp202: |sum - 1| 5.6e-16; not finite 0; full grid True; share as asked True; files as listed True; against wb1q674w15rnp202 0.000e+00 over 106168320 entries, other arrays that differ: none -> PASS
+ws4q674w15rnp303: |sum - 1| 5.6e-16; not finite 0; full grid True; share as asked True; files as listed True; against wb1q674w15rnp303 0.000e+00 over 106168320 entries, other arrays that differ: none -> PASS
+ws4q674w15rnp404: |sum - 1| 5.6e-16; not finite 0; full grid True; share as asked True; files as listed True; against wb1q674w15rnp404 0.000e+00 over 106168320 entries, other arrays that differ: none -> PASS
+ws4q674w15rnp505: |sum - 1| 5.6e-16; not finite 0; full grid True; share as asked True; files as listed True; against wb1q674w15rnp505 0.000e+00 over 106168320 entries, other arrays that differ: none -> PASS
+ws4q730w15rnp31: |sum - 1| 5.6e-16; not finite 0; full grid True; share as asked True; files as listed True; against wb1q730w15rnp31 0.000e+00 over 106168320 entries, other arrays that differ: none -> PASS
+ws4q730w15rnp101: |sum - 1| 5.6e-16; not finite 0; full grid True; share as asked True; files as listed True; against wb1q730w15rnp101 0.000e+00 over 106168320 entries, other arrays that differ: none -> PASS
+ws4q730w15rnp202: |sum - 1| 5.6e-16; not finite 0; full grid True; share as asked True; files as listed True; against wb1q730w15rnp202 0.000e+00 over 106168320 entries, other arrays that differ: none -> PASS
+ws4q730w15rnp303: |sum - 1| 5.6e-16; not finite 0; full grid True; share as asked True; files as listed True; against wb1q730w15rnp303 0.000e+00 over 106168320 entries, other arrays that differ: none -> PASS
+ws4q730w15rnp404: |sum - 1| 6.7e-16; not finite 0; full grid True; share as asked True; files as listed True; against wb1q730w15rnp404 0.000e+00 over 106168320 entries, other arrays that differ: none -> PASS
+ws4q730w15rnp505: |sum - 1| 6.7e-16; not finite 0; full grid True; share as asked True; files as listed True; against wb1q730w15rnp505 0.000e+00 over 106168320 entries, other arrays that differ: none -> PASS
+ended 2026-12-27T21:08:09Z
+RESULT: PASS

@@ -9,7 +9,7 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-27 02:21 UTC = 03:21 CET; state: private/t3_prep/STATE.md)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-27 21:15 UTC = 22:15 CET; state: private/t3_prep/STATE.md)
 
 - Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8), §9B
   (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions. **Test 3 STOPPED: contributes 0, never
@@ -23,8 +23,8 @@ are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 - **THE STORED TABLES ARE ON DRIVE A: (A:/PhysicsResearch_data, SHA-256 manifest in private/t3_prep/);
   their paths in data/ NO LONGER EXIST. The check suites do not read them.**
 - **REVISED PAPER 1 (papers/paper1_dr4_draft.md, LOCAL, FROZEN 12-24) REOPENED 12-25: first look done
-  (1a2d6ba). TABLE BUILDS RUNNING since 12-26 23:49 UTC (his word; cca5546; shares 0.05, 0, 0.15; ~22 h):
-  `py -X utf8 calcs/dr4_wt_build.py status` / `stop`; edit nothing it imports. NO look from them without his word.**
+  (1a2d6ba). TABLES AT SHARES 0.05, 0, 0.15 BUILT 12-27 21:03 UTC (his word; cca5546; 36 of 36, checks PASS, difference 0
+  at 0.15 against the stored ones; A:/PhysicsResearch_ws/tables_w05, _w00, _w15). NO look from them without a dated plan and his word.**
 - **2026-12-25, CORRECTIONS, PUBLIC: 69c21c5; 29 (23ea725; DR4.md §9H: a0 = c H0/2pi and a scale
   following H(z) are OURS, the 2019 paper's is constant); 30 (fd2d545: abstracts of Papers 1, 2);
   31 (83bc867: README.md in line with those abstracts; suite data/corr31_gates.py). Next: correction 32,

@@ -85,6 +85,14 @@ on shuffled data) measured the wrong quantity and, moved onto the right one, wou
 the forecast calls readable; the writer of the forecast showed both. A line gets counted on mocks before it is written
 into a plan, as the note of 12-14 already says.
 
+The evening of the same day. The tables are built: 36 of 36, from 26 December 23:49 UTC to 27 December 21:03 UTC, every
+one with exit code 0, none started twice. The three checks pass, and the one that can fail in an interesting way, the
+twelve tables at 0.15 against the stored ones, gives a difference of exactly 0 over 106 million entries each. A wait
+ran beside the queue and made each check within minutes of its share being complete. The first six tables took 228 to
+236 minutes where the stored runs had taken 216 to 226; the later ones 201 to 214. The work on questions 17 and 18 ran
+beside the first six, which may be the reason and is not shown to be. He has not written since midnight; the look at
+question 18 and any look from the new tables wait for him.
+
 ## 2026-12-26, evening -- both questions closed on his word; what could be tested on dark particles
 
 No registered test, no letter, no cell; 32 and 8 unchanged. Public commit here: 11fc99e

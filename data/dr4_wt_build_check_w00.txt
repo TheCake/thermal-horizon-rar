@@ -1,0 +1,16 @@
+Tables at a share of 0.00 (calcs/dr4_wt_build.py check 00); program SHA-256 5e889cd5f6c2e064be733402c47aacb4c4f2894f185abff8eb8fce94276c22c7; started 2026-12-27T14:10:02Z
+pass lines, fixed: probabilities of a bin sum to 1 within 1e-06; every entry finite; files as listed; no stored table exists at this share
+ws4q674w00rnp31: |sum - 1| 6.7e-16; not finite 0; full grid True; share as asked True; files as listed True -> PASS
+ws4q674w00rnp101: |sum - 1| 5.6e-16; not finite 0; full grid True; share as asked True; files as listed True -> PASS
+ws4q674w00rnp202: |sum - 1| 5.6e-16; not finite 0; full grid True; share as asked True; files as listed True -> PASS
+ws4q674w00rnp303: |sum - 1| 4.4e-16; not finite 0; full grid True; share as asked True; files as listed True -> PASS
+ws4q674w00rnp404: |sum - 1| 5.6e-16; not finite 0; full grid True; share as asked True; files as listed True -> PASS
+ws4q674w00rnp505: |sum - 1| 4.4e-16; not finite 0; full grid True; share as asked True; files as listed True -> PASS
+ws4q730w00rnp31: |sum - 1| 6.7e-16; not finite 0; full grid True; share as asked True; files as listed True -> PASS
+ws4q730w00rnp101: |sum - 1| 5.6e-16; not finite 0; full grid True; share as asked True; files as listed True -> PASS
+ws4q730w00rnp202: |sum - 1| 5.6e-16; not finite 0; full grid True; share as asked True; files as listed True -> PASS
+ws4q730w00rnp303: |sum - 1| 5.6e-16; not finite 0; full grid True; share as asked True; files as listed True -> PASS
+ws4q730w00rnp404: |sum - 1| 6.7e-16; not finite 0; full grid True; share as asked True; files as listed True -> PASS
+ws4q730w00rnp505: |sum - 1| 5.6e-16; not finite 0; full grid True; share as asked True; files as listed True -> PASS
+ended 2026-12-27T14:11:01Z
+RESULT: PASS
