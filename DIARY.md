@@ -54,6 +54,31 @@ Here never `run` of calcs/dr4_wt_read.py again (its record exists and it refuses
 word only: the factor below 0.5 at shares 0 and 0.05; any edit of the paper draft (list of held
 edits, item 8).
 
+### Addition, 2026-12-29 14:54 UTC: "Ok keep going", and the paper draft edited
+
+My account ended with one question: apply the listed changes to the local draft of the revised
+wide-pair paper. He answered "Ok keep going". Done: papers/paper1_dr4_draft.md is the fifth draft
+(local, not committed; hash in the state file). An editor worked from a written list of fourteen
+rulings; a second reader who had not seen the editor's account read every changed sentence against
+the record (no wrong number; two sentences beyond the record; six smaller points); the same reader
+checked the changed lines once more (two wordings). Both checkers of the paper pass, 821 facts.
+
+Traps of the edit:
+
+1. Two of the sentences the second reader threw out came from MY brief, not from the editor: "the
+   limit that stands, stated once" became "One limit remains" (false: the paper lists several),
+   and "the velocities fit much worse there" (the fit is joint in velocity and angle; nothing
+   separates the two). A ruling is a sentence of the paper in waiting: check it like one.
+2. The list I had prepared carried only the look of 12-29. The draft was frozen on 12-24, and the
+   look of 12-25 (strength 0.8; scatter held equal; single populations) is not in it either. One
+   sentence was false through that ("no intermediate strength was compared with the data") and was
+   made true without adding the result; the rest is his decision, because it touches two sentences
+   of the abstract. When an edit is called: list EVERYTHING public since the freeze first.
+3. A number in the second reader's own list was wrong (-97.2 where the record has -96.2 as the value
+   nearest to zero). It was recomputed before it entered the held list. Readers' numbers too.
+4. The independent check of the table was rehearsed on the frozen copy first, where it had to fail
+   on three rows and pass on two. It did. Only then was it run on the edited draft.
+
 ## 2026-12-27, night -- "we gotta do it": one look at the scale in voids, which could not tell; the dwarfs stopped at their own check; the tables for the paper building
 
 No registered test of this program, no letter, no cell; 32 and 8 unchanged. Public commits here:
