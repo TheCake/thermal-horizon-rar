@@ -1056,3 +1056,178 @@ the program would have to change, nothing is started again before the cause is i
 and, for a changed program, the gates are made again. If the line is there, the record keeps its
 name, no sentence is read from an incomplete record (one without END OF THE RECORD), and nothing
 is repeated without the author's word.
+
+## Dated addition, 2026-12-29, 12:34 UTC: outcome of the look on tables built at shares of 0.05, 0 and 0.15
+
+The identity on which the reading depends holds: the new tables at 0.15, cut to the shorter grid,
+equal the stored ones in T, S, G and both log evidences (largest difference 0.00e+00, line 1e-06).
+The record has its marker line and ends with END OF THE RECORD, so the sentences may be read.
+
+What was done, in order. The plan is the addition of 12:10 UTC above, committed at 12:11:06 UTC
+(9e998e2) and pushed before the run; the note that it was public is of 12:11:17
+(data/dr4_wt_read_plan_public.txt). The run was made once, 12:11:28 to 12:22:06 UTC, with the
+program named in the plan; record data/dr4_wt_read.txt (SHA-256 5c9a1581af60...), committed as
+written (14e01e3). The nine gates made before the plan pass (data/dr4_wt_read_gates.txt), g1 and g2
+again inside the run. The 72 table files read equal the published list in name, size and SHA-256
+(data/dr4_wt_build_hashes.txt).
+
+Order of the four readings throughout: H0 67.4 A->B, B->A; H0 73.0 A->B, B->A (674 and 730 in the
+record). Negative favours Newton. Thresholds as before: T at most -10, S below 0, G at most -5.
+
+### E1, the ones that are read: one share in all bins, on the full grid
+
+    share  reading         T          S          G (two)    d         T short    c1        c2
+    0.15   67.4, A->B   -53.6280   -53.8389   -54.1012   +0.0028
+           67.4, B->A   -67.1763   -67.7473   -66.9349   +0.0019
+           73.0, A->B   -66.5482   -66.9166   -67.0013   +0.0047
+           73.0, B->A   -75.6050   -76.6474   -75.7371   +0.0006
+    0.05   67.4, A->B   -36.7592   -37.2373   -38.7520   +0.0043   -36.7635   -0.1305   +0.6787
+           67.4, B->A   -43.6451   -44.3388   -44.6340   +0.1242   -43.7694   -2.8908   -1.7146
+           73.0, A->B   -50.7744   -51.0518   -52.3307   +0.0145   -50.7889   +0.6832   +1.8736
+           73.0, B->A   -52.1863   -53.5503   -53.3846   +0.5035   -52.6898   -3.3960   -2.5755
+    0      67.4, A->B   -60.4317   -58.8667   -71.9668   +0.0318   -60.4635   -3.8501   -0.8649
+           67.4, B->A   -66.4012   -65.5907   -72.4670   +0.0112   -66.4124   -9.1668   -4.2650
+           73.0, A->B   -72.7599   -71.3494   -84.4077   +0.0064   -72.7663   -1.1935   +4.5482
+           73.0, B->A   -78.7291   -78.0541   -87.3855   +0.0129   -78.7420   -8.4495   -5.6416
+
+d is T on the full grid minus T short, the T of the same tables cut to the shorter grid. c1 and c2
+are T short minus the continued T of 2026-12-24, forms 1 and 2. Negative: the built T is farther
+from zero than the continued one; positive: nearer.
+
+The sentences fixed in the plan, as the record prints them:
+
+1. "with tables built on the grid of the read, the three numbers of the rule stay beyond their
+   thresholds at a share of 0.15"; "with tables built on the grid of the read, the three numbers of
+   the rule stay beyond their thresholds at a share of 0.05"; "with tables built on the grid of the
+   read, the three numbers of the rule stay beyond their thresholds at a share of 0" (the table
+   above). The plan had named this the likely outcome by a wide margin.
+2. "the end of the shorter grid at 1.4 is not what carried the numbers at a share of 0.15"; "the end
+   of the shorter grid at 1.4 is not what carried the numbers at a share of 0.05"; "the end of the
+   shorter grid at 1.4 is not what carried the numbers at a share of 0". The largest d is 0.0047,
+   0.5035 and 0.0318 in size, against the line of 5; all twelve are toward zero. At a share of 0
+   this sentence is about an end that the law's best factor did not touch: it sat at 0.5, the lower
+   end, which both grids share. The sentence says nothing about that end.
+3. Form 1: "the continued tables were off by up to 3.3960 at a share of 0.05 (form 1), more than
+   their stated error of 2.2: H0 674 A->B -0.1305; H0 674 B->A -2.8908; H0 730 A->B +0.6832; H0 730
+   B->A -3.3960"; "the continued tables were off by up to 9.1668 at a share of 0 (form 1), more than
+   their stated error of 8.0: H0 674 A->B -3.8501; H0 674 B->A -9.1668; H0 730 A->B -1.1935; H0 730
+   B->A -8.4495". Form 2: "the continued tables gave T within their stated error at a share of 0.05
+   (form 2)" (largest 2.5755, line 3.0); "the continued tables gave T within their stated error at a
+   share of 0 (form 2)" (largest 5.6416, line 8.0). These two hold for one share in all bins, which
+   is what the plan fixed; they do not say that form 2 was within its error everywhere (see "Beside
+   E1").
+
+What d and c contain. The full grid is longer on three axes at once, so d is not the factor's end
+alone. At 0.15 Newton's log evidence is the same on both grids to four decimals; at 0.05 it gains up
+to 0.0001 and at 0 up to 0.0521, against up to 0.5036 and 0.0649 for the law. Between the grids G at
+a share of 0 moves away from zero by 0.3803 and 0.4649 in the readings A->B.
+
+c is taken on the shorter grid alone. Form 1 at 0.05: the built T is farther from zero in three
+readings and nearer by 0.6832 in H0 73.0, A->B; at 0 it is farther in all four. Form 1 is beyond its
+line in both readings B->A at each share, with the built value farther from zero. c for S and G,
+which the plan asks for beside sentence 3:
+
+    c, S and G      67.4 A->B   67.4 B->A   73.0 A->B   73.0 B->A
+    0.05 form 1 S    -0.0174     -3.0424     +1.1166     -3.2419
+                G    -0.1437     -2.5125     +0.4707     -3.1205
+         form 2 S    +0.7396     -1.9702     +2.2078     -2.5932
+                G    +0.8762     -1.4864     +2.0305     -2.4958
+    0    form 1 S    -4.1317     -8.5488     -0.8268     -7.3448
+                G    -5.6652    -11.0815     -3.1190     -7.5681
+         form 2 S    -1.1882     -4.1057     +4.8507     -5.3742
+                G    -2.2326     -6.6268     +3.0961     -4.2350
+
+S and G of form 1 are beyond the lines of sentence 3 too, at both shares; those of form 2 are not.
+The stated errors, measured at 0.10 and 0.15, were given as no bounds at 0.05 and 0. They were used
+there as the errors of the reading all the same, and for form 1 they were too small.
+
+### Best nodes of E1 on an end of the full grid
+
+- Companion motion factor. The law: 1.4, 0.7, 1.4, 0.7 at 0.15 and 1, 1.4, 1.4, 1.4 at 0.05, inside
+  the full grid; at 0 it is 0.5, the lowest node, in all four. Newton: 0.5 in all four at 0.15 and
+  in the readings B->A at 0.05.
+- Noise factor 0.9, the lowest node, in one stratum. The law: all four readings at 0.15, three at
+  0.05 (not H0 67.4, B->A), one at 0 (H0 67.4, A->B). Newton: A->B at 0.05, B->A at 0.
+- Wide minus close companion fraction at -0.10, the end: Newton in all four and the law in B->A at
+  0.15; the law in all four at 0, where its wide fraction is 0 (a natural end).
+- Far-field share 0.05 (two nodes only) everywhere. Second width 0, a natural end, everywhere but
+  for Newton in B->A at 0; spread 0, also natural, in Q1 for both hypotheses in B->A at 0.15.
+
+### Beside E1 (no sentence is fixed for these)
+
+- No line of E2 to E5 misses a threshold in any reading.
+- E2, twenty pairs of shares: T from -34.2107 to -94.7810. E3, shares 0.10, 0.10, 0, 0: T -43.3397,
+  -51.3331, -55.6286, -62.8596; shares 0.10, 0.10, 0.05, 0: -37.7902, -46.3963, -51.6726, -56.3992.
+  In the last reading the law's best factor is 2, beyond the shorter grid, with the wide bins at 0
+  and the close bin at 0.05, 0.10 or 0.15, in the first line of E3, and in E5 at 0.05; no d is
+  printed for these.
+- E2 and E3 against the continued values of 06:01 UTC, T built minus T continued. No sentence is
+  fixed for these. The built values are on the full grid and the continued ones on the shorter, so
+  the differences contain d, which was not computed for these lines. Form 1, close bin at 0.10,
+  0.15, 0.20 with the wide bins at 0: up to -9.4451, -9.9298, -10.2013, more than the 8.0 stated;
+  close bin at 0.20 with the wide bins at 0.05: up to -2.3018, more than 2.2. Form 2, close bin at
+  0.15 with the wide bins at 0: up to -8.0120, more than 8.0. All five are in the reading H0 73.0,
+  B->A, and in each the built T is farther from zero. The largest miss of the whole look in T is
+  here, -10.2013, not in E1. In T the other lines are within the stated errors (E3: at most 4.2723,
+  against 8.0).
+- T nearest to zero over 27 lines: -34.2107, -42.8987, -48.1217, -51.8728; the third is one share of
+  0.10, the others the close bin at 0.10 with the wide bins at 0.05. The outcome of 06:01 UTC had
+  -33.7, -40.9, -48.4, -49.3 over its 22 lines, which held no line of one share of 0.10. The line
+  behind its -33.7 and -48.4 is the same two-share line; in the third reading it went from -48.4216
+  to -48.4820.
+- E4, the average over five shares: T equals that at 0.15 to 0.0001. The log evidence is largest at
+  0.15 under both hypotheses. Newton lies lower by 408.0 to 412.2 at 0, 183.1 to 188.4 at 0.05, 49.9
+  to 54.8 at 0.10 and 10.3 to 10.7 at 0.20; the law by 411.4 to 415.3, 164.8 to 167.4, 30.6 to 32.7
+  and 29.1 to 37.7. The outcome of 06:01 UTC gave 163 to 190 lower at 0.05 and 396 to 414 lower at 0
+  for the continued tables; the built ones give 164.8 to 188.4 and 408.0 to 415.3. This is not read
+  as a measurement of the share.
+- E5, G with the noise of the wide pairs free: at 0.15 -52.6618, -66.5391, -65.9986, -75.1581; at
+  0.05 -34.4014, -43.3985, -49.6008, -51.8959; at 0 -47.1411, -55.8084, -59.7187, -68.5601, there
+  nearer to zero than G with two nodes by 16.7 to 24.8, the largest effect of the freed noise in any
+  look so far (at most 11.7 before, at a share of 0.25). At 0 the law's best factor is again 0.5 in
+  all four readings, and Newton's in the readings B->A.
+
+T by share, all on built tables of the full grid (0.10 from data/dr4_ws_full.txt, 0.20 registered):
+
+    share              0        0.05       0.10       0.15        0.20
+    67.4, A->B     -60.4317   -36.7592   -34.3168   -53.6280    -81.0950
+    67.4, B->A     -66.4012   -43.6451   -44.4027   -67.1763    -85.5616
+    73.0, A->B     -72.7599   -50.7744   -48.1217   -66.5482    -91.9379
+    73.0, B->A     -78.7291   -52.1863   -53.4704   -75.6050   -100.3940
+
+### What it is and is not
+
+A description of data already read, after T was known: no letter, no cell, 32 and 8 unchanged; the
+record of WB5 stands. No simulated sky, so no rate of wrong outcomes.
+
+What it changes: the limit of 2026-12-24, 06:07 UTC (T may lie nearer to zero than printed at shares
+of 0.15 and below, for the upper end of the shorter grid) is now measured at 0.15, 0.05 and 0 as
+well as at 0.10, and the values at 0.05 and 0 now rest on built tables.
+
+What this changes in the outcome of 2026-12-24, 06:01 UTC. (a) Its errors for form 1, 2.2 at a share
+of 0.05 and 8.0 where a share of 0 enters, were too small; for form 2 the 8.0 was too small in one
+two-share line. The readings "beyond the thresholds", with the error of the form, rested on them.
+Their result does not change: the largest differences found here (T 10.2, S 10.2, G 11.1), put in
+the place of the stated errors, leave every line of that outcome beyond the thresholds, and the
+built tables give the same directly for every line of it that was built (E1, E2, E3; its average
+over six shares was not). (b) Its values at 0.05 and 0 are replaced by those above. (c) Its T
+nearest to zero is replaced by the values above. (d) Its item 4 named cells set to the floor by the
+continuation among the reasons not to read the log evidence. They are not why it is low at 0.05 and
+0: on built tables it lies as low.
+
+What stands, and matters most at a share of 0: the lower end of the companion motion factor, 0.5.
+The law's best factor sits on it there in all four readings, Newton's in none. The law's evidence at
+a share of 0 may therefore be understated and T may lie nearer to zero than printed; by how much is
+not known. The factor was extended down to 0.25 only at shares of 0.10 to 0.25, on the shorter grid
+(outcome of 2026-12-24, 05:26 UTC, item 6), never at 0.05 or 0.
+
+What stands besides: a noise factor below 0.9; another form of the eccentricity law; another model
+of the companions; a scatter that follows the orbital speed; the rate of wrong outcomes at any
+setting other than the registered one. The share of 0.25, and every pair of shares with 0.25, is
+still on the shorter grid only (at one share of 0.25 the law's best factor is 0.7, inside that
+grid).
+
+Numbers of this addition that the record does not print as such (the differences from the continued
+values in the lines with two shares, c for S and G, the comparisons with the earlier outcomes) are
+computed from the records, with no table opened, by calcs/dr4_wt_read_numbers.py (output
+data/dr4_wt_read_numbers.txt).

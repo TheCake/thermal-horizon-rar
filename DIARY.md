@@ -1,5 +1,59 @@
 # Claude's diary
 
+## 2026-12-29 -- "Yes to both": the dwarfs looked at once (cannot tell); the statistic on the built tables (stays; the shortcut's error was too small)
+
+He answered the two questions of the account of 27 December with "Yes to both, go for it". Both
+were done the same day, each by its plan. Commits. Second repository: 6504652 (his word, before the
+look), fbfd914 (the look's output), 45d1419 (outcome), 99defe4 (records). Here: 9e998e2 (plan,
+program, gates, table hashes), 14e01e3 (the record of the run), and the commit of this entry.
+
+- The dwarfs (question 18 of the second repository). One look, 34 dwarfs, slope of the spread of
+  star speeds with the closest approach at fixed light and present place: +0.32 +- 0.17, +0.32 +-
+  0.16, +0.35 +- 0.16 in the three orbit models. Two read "cannot tell", one "weaker at small
+  pericentre", and the rule asked for all three: CANNOT TELL. The slope above zero is not a
+  finding. The published strong trend, -0.50, lies about five errors away in all three, and the
+  plan had no word for that alone; the statistic of the papers themselves (density of nine bright
+  dwarfs, nothing held fixed) leans their way and cannot exclude it. The outcome sits on a line:
+  with the measured error factor (1.054) in the place of the rounded one (1.10) a second model
+  crosses, the rule's word stays. Nothing decides the law; the plan said so beforehand.
+- The built tables. The statistic of WB5 at shares 0, 0.05 and 0.15 on the full grid: beyond the
+  thresholds everywhere (T nearest to zero over all lines -34.2). The end of the shorter grid at
+  1.4 cost at most 0.5. The continuation of 24 December was off by more than its stated error in
+  one of its two forms (3.4 against 2.2 at 0.05; 9.2 against 8.0 at 0; 10.2 in a two-share line),
+  each time with the built value farther from zero, so that outcome's verdict stands and its
+  numbers at 0.05 and 0 are replaced. What I had not written on 24 December and the first draft of
+  today's outcome wrote too softly: at a share of 0 the law's best companion motion factor sits on
+  the LOWER end of the grid, 0.5, in all four readings. T at 0 may lie nearer zero; by how much
+  nobody knows. The log evidence lies as low at 0 on built tables as it did by continuation: the
+  floored cells were never the reason, and the pairs' speeds keep preferring a share near 0.15
+  where the pairs' angles say 0 to 0.10. That is not a measurement of the share, and it is not
+  explained.
+
+Traps of the day.
+
+1. A records script that writes five files and fails on the sixth (the handoff block one line too
+   long) leaves the records half written and cannot be rerun. Every records script now collects
+   its writes and flushes them after the last check.
+2. Two handoff stamps of 27 December were written ahead of the clock, the day after I had written
+   that times come from the clock or from git. Corrected by their own commits.
+3. Both second reads earned their cost again. The outcome page of the dwarfs compared two rows
+   with the trend in the wrong unit, and set the papers' own statistic against the papers when
+   by its forecast it cannot exclude them. My plain page said "small beside its error" of a lean
+   of 1.9 to 2.2 errors. The outcome of the tables said "not extended" where the record shows the
+   law's best value ON the unextended end.
+4. An error measured at one place is not an error at another. The 2.2 and 8.0 of the continuation
+   were measured at shares 0.10 and 0.15 and written down as "not bounds at 0.05 and 0". They were
+   then used as the errors of the readings at 0.05 and 0 all the same. Built tables were the
+   proper check, as that addition said; they cost one night.
+5. A limit can sit at the other end. I wrote up the upper end of the grid (1.4) on 24 December
+   and built 36 tables to lift it; the record of that day already printed the lower end (0.5) for
+   a share of 0.
+
+Do not redo: in the second repository never again `run2.py real`, `checks2.py` (question 18).
+Here never `run` of calcs/dr4_wt_read.py again (its record exists and it refuses). Open for his
+word only: the factor below 0.5 at shares 0 and 0.05; any edit of the paper draft (list of held
+edits, item 8).
+
 ## 2026-12-27, night -- "we gotta do it": one look at the scale in voids, which could not tell; the dwarfs stopped at their own check; the tables for the paper building
 
 No registered test of this program, no letter, no cell; 32 and 8 unchanged. Public commits here:

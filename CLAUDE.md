@@ -9,7 +9,7 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-27 21:10 UTC = 22:10 CET; state: private/t3_prep/STATE.md)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-29 12:34 UTC = 13:34 CET; state: private/t3_prep/STATE.md)
 
 - Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8), §9B
   (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions. **Test 3 STOPPED: contributes 0, never
@@ -19,12 +19,12 @@ are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
   calcs/dr4_wb1_* to dr4_wb5_* file, their records; nothing of them is rerun.**
 - **LOOKS AT WB5'S STATISTIC (DR4-WB5-LOOK.md) and the OPEN READ (DR4-OPEN-READ.md): descriptive, no
   letter. Never `run` dr4_ws_sens / dr4_ws_low / dr4_ws_full, never a `sky` of dr4_wx_*, never `look`
-  of dr4_wr_stored again. The hunt on the old-against-new sample difference stays STOPPED.**
+  of dr4_wr_stored, never `run` of dr4_wt_read again. The hunt on the old-against-new sample difference stays STOPPED.**
 - **THE STORED TABLES ARE ON DRIVE A: (A:/PhysicsResearch_data, SHA-256 manifest in private/t3_prep/);
   their paths in data/ NO LONGER EXIST. The check suites do not read them.**
 - **REVISED PAPER 1 (papers/paper1_dr4_draft.md, LOCAL, FROZEN 12-24) REOPENED 12-25: first look done
-  (1a2d6ba). TABLES AT SHARES 0.05, 0, 0.15 BUILT 12-27 21:03 UTC (his word; cca5546; 36 of 36, checks PASS, difference 0
-  at 0.15 against the stored ones; A:/PhysicsResearch_ws/tables_w05, _w00, _w15). NO look from them without a dated plan and his word.**
+  (1a2d6ba). TABLES AT SHARES 0.05, 0, 0.15 (A:/PhysicsResearch_ws/tables_w*) BUILT 12-27 and READ ONCE 12-29 (his word; plan 9e998e2):
+  T stays beyond -10 at every share 0 to 0.20; continuation was off by more than its error; AT SHARE 0 THE LAW SITS ON THE LOWER GRID END 0.5.**
 - **2026-12-25, CORRECTIONS, PUBLIC: 69c21c5; 29 (23ea725; DR4.md §9H: a0 = c H0/2pi and a scale
   following H(z) are OURS, the 2019 paper's is constant); 30 (fd2d545: abstracts of Papers 1, 2);
   31 (83bc867: README.md in line with those abstracts; suite data/corr31_gates.py). Next: correction 32,
@@ -33,7 +33,7 @@ are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
   (47c5051); LEDGER.csv, 122 rows (c1170c6: 82 RETRACTED, 19 SUPERSEDED; six gates PASS), rows for 4QK to 4QM.**
 - **SEARCH BEFORE YOU SPEAK: the checked history of the whole program is in ../PhysicsNext/history/
   (README.md first); `py -X utf8 ../PhysicsNext/tools/ask.py WORD` searches both repositories.**
-- **THE WORK AFTER THE BINARIES: ../PhysicsNext (look-once, private GitHub); handoff in its CLAUDE.md. Pair DIRECTIONS: measured by B. Dindar (Zenodo 24502304, 25067373), never call that test ours. q17 (scale in voids against walls): LOOKED ONCE 12-27 on his word: NO DIFFERENCE FOUND (-27 +- 40); the raw -31 +- 12 is NOT a finding. q18 (dwarfs' orbits): first plan FAILED its check (our Cloud model); second plan ready, checks pass: THE LOOK WAITS FOR HIS WORD.**
+- **THE WORK AFTER THE BINARIES: ../PhysicsNext (look-once, private GitHub); handoff in its CLAUDE.md. Pair DIRECTIONS: measured by B. Dindar (Zenodo 24502304, 25067373), never call that test ours. q17 (scale in voids against walls): LOOKED ONCE 12-27 on his word: NO DIFFERENCE FOUND (-27 +- 40); the raw -31 +- 12 is NOT a finding. q18 (dwarfs' orbits): LOOKED ONCE 12-29 on his word: CANNOT TELL (the models disagree); slope above 0 is NOT a finding, "-0.50 excluded" has NO word.**
 - **IDEA-INDEX.md**: grep before any test. **OBJECT TABLE (12-26): CLOSED for 74 locked disks + 29 locked dwarfs;
   17 dwarfs stay LOCKED (names: OBJECT-TABLE.md, end); q16 CLOSED at its design step (his word 12-26): test NOT RUN, 4 of 6 remain.**
 

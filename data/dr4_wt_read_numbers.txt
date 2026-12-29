@@ -1,0 +1,428 @@
+NUMBERS OF THE OUTCOME DRAFT, from data/dr4_wt_read.txt unless another file is named
+SHA-256 of the record 5c9a1581af609754196ca5c9eb835f68572cf1d0f1ab01519b0fee1e8ce2c874
+readings, in the order of the record: H0 674 A->B; H0 674 B->A; H0 730 A->B; H0 730 B->A
+
+0. MAY THE RECORD BE READ
+  PASS  marker VALUES COMPUTED ON THE NEW TABLES FOLLOW
+  PASS  the last line (line 716) is END OF THE RECORD
+  PASS  blocks E1 to E5: 3, 20, 2, 1, 3
+  PASS  four readings in every block
+  PASS  identity at 0.15 [line 169]: IDENTITY at 0.15, T, S, G and both ln Z, built and cut against stored: PASS (largest difference 0.00e+00, line 1e-06)
+  identity, largest difference: 0.00e+00   [line 169]
+  PASS  the same identity from printed decimals: short cut at 0.15 against data/dr4_ws_low.txt lines 21 to 24, largest 0.0e+00
+
+1. THE 72 TABLE FILES AGAINST data/dr4_wt_build_hashes.txt
+  PASS  files listed: record 72, published list 72
+  PASS  the same file names in both
+  PASS  bytes and SHA-256 equal: 72 of 72
+
+2. RUN, GATES
+  started: 2026-12-29 12:11:28 UTC   [line 4]
+  finished: 2026-12-29 12:22:06 UTC   [line 677]
+  plan public (data/dr4_wt_read_plan_public.txt): 2026-12-29 12:11:06 UTC / 2026-12-29 12:11:17 UTC
+  PASS  the program of the record is the program named in the plan, by SHA-256
+  PASS  line 33: GATE g1: PASS
+  PASS  line 43: GATE g2: PASS (largest differences 0.00e+00 and 4.86e-05)
+  PASS  data/dr4_wt_read_gates.txt: nine gates PASS
+
+3. E1, THE THREE SHARES THAT ARE READ
+ share 0.15 (T, S, G, d)
+  H0 674 A->B: -53.6280  -53.8389  -54.1012  +0.0028   [lines 135, 138]
+  H0 674 B->A: -67.1763  -67.7473  -66.9349  +0.0019   [lines 139, 142]
+  H0 730 A->B: -66.5482  -66.9166  -67.0013  +0.0047   [lines 143, 146]
+  H0 730 B->A: -75.6050  -76.6474  -75.7371  +0.0006   [lines 147, 150]
+  PASS  share 0.15: d equals T(full) minus T(short) from the printed decimals, largest difference 1.0e-04
+ share 0.05 (T, S, G, d)
+  H0 674 A->B: -36.7592  -37.2373  -38.7520  +0.0043   [lines 172, 175]
+  H0 674 B->A: -43.6451  -44.3388  -44.6340  +0.1242   [lines 176, 179]
+  H0 730 A->B: -50.7744  -51.0518  -52.3307  +0.0145   [lines 180, 183]
+  H0 730 B->A: -52.1863  -53.5503  -53.3846  +0.5035   [lines 184, 187]
+  PASS  share 0.05: d equals T(full) minus T(short) from the printed decimals, largest difference 1.0e-04
+ share 0 (T, S, G, d)
+  H0 674 A->B: -60.4317  -58.8667  -71.9668  +0.0318   [lines 214, 217]
+  H0 674 B->A: -66.4012  -65.5907  -72.4670  +0.0112   [lines 218, 221]
+  H0 730 A->B: -72.7599  -71.3494  -84.4077  +0.0064   [lines 222, 225]
+  H0 730 B->A: -78.7291  -78.0541  -87.3855  +0.0129   [lines 226, 229]
+  PASS  share 0: d equals T(full) minus T(short) from the printed decimals, largest difference 4.0e-15
+ share 0.05, the short cut: T; c1 for T, S, G; c2 for T, S, G
+  H0 674 A->B: -36.7635  -0.1305  -0.0174  -0.1437  +0.6787  +0.7396  +0.8762   [lines 190, 203, 208]
+  H0 674 B->A: -43.7694  -2.8908  -3.0424  -2.5125  -1.7146  -1.9702  -1.4864   [lines 193, 204, 209]
+  H0 730 A->B: -50.7889  +0.6832  +1.1166  +0.4707  +1.8736  +2.2078  +2.0305   [lines 196, 205, 210]
+  H0 730 B->A: -52.6898  -3.3960  -3.2419  -3.1205  -2.5755  -2.5932  -2.4958   [lines 199, 206, 211]
+  PASS  share 0.05: c equals built minus continued from the printed decimals, largest difference 6.7e-15
+  PASS  share 0.05: the continued values are those of data/dr4_ws_low.txt, largest difference 0.0e+00
+ share 0, the short cut: T; c1 for T, S, G; c2 for T, S, G
+  H0 674 A->B: -60.4635  -3.8501  -4.1317  -5.6652  -0.8649  -1.1882  -2.2326   [lines 232, 245, 250]
+  H0 674 B->A: -66.4124  -9.1668  -8.5488  -11.0815  -4.2650  -4.1057  -6.6268   [lines 235, 246, 251]
+  H0 730 A->B: -72.7663  -1.1935  -0.8268  -3.1190  +4.5482  +4.8507  +3.0961   [lines 238, 247, 252]
+  H0 730 B->A: -78.7420  -8.4495  -7.3448  -7.5681  -5.6416  -5.3742  -4.2350   [lines 241, 248, 253]
+  PASS  share 0: c equals built minus continued from the printed decimals, largest difference 1.2e-14
+  PASS  share 0: the continued values are those of data/dr4_ws_low.txt, largest difference 0.0e+00
+
+4. THE FIXED SENTENCES: the rule applied to the parsed numbers, against the sentence printed
+  PASS  10 sentences printed, 10 given by the rules
+  PASS  line 681: 1. with tables built on the grid of the read, the three numbers of the rule stay beyond their thresholds at a share of 0.15
+  PASS  line 683: 1. with tables built on the grid of the read, the three numbers of the rule stay beyond their thresholds at a share of 0.05
+  PASS  line 685: 1. with tables built on the grid of the read, the three numbers of the rule stay beyond their thresholds at a share of 0
+  PASS  line 687: 2. the end of the shorter grid at 1.4 is not what carried the numbers at a share of 0.15
+  PASS  line 689: 2. the end of the shorter grid at 1.4 is not what carried the numbers at a share of 0.05
+  PASS  line 691: 2. the end of the shorter grid at 1.4 is not what carried the numbers at a share of 0
+  PASS  line 693: 3. the continued tables were off by up to 3.3960 at a share of 0.05 (form 1), more than their stated error of 2.2: H0 674 A->B -0.1305; H0 674 B->A -2.8908; H0 730 A->B +0.6832; H0 730 B->A -3.3960
+  PASS  line 695: 3. the continued tables gave T within their stated error at a share of 0.05 (form 2)
+  PASS  line 697: 3. the continued tables were off by up to 9.1668 at a share of 0 (form 1), more than their stated error of 8.0: H0 674 A->B -3.8501; H0 674 B->A -9.1668; H0 730 A->B -1.1935; H0 730 B->A -8.4495
+  PASS  line 699: 3. the continued tables gave T within their stated error at a share of 0 (form 2)
+  PASS  wording in the plan: with tables built on the grid of the read, the three numbers of the rule stay beyond their thresholds at a share of s
+  PASS  wording in the plan: the end of the shorter grid at 1.4 is not what carried the numbers at a share of s
+  PASS  wording in the plan: the continued tables gave T within their stated error at a share of s (form f)
+  PASS  wording in the plan: the continued tables were off by up to [the largest size of c] at a share of s (form f), more than their stated error of [it]
+  PASS  wording in the plan: 2.2 for form 1 and 3.0 for form 2 at 0.05; 8.0 for both at 0
+
+5. LARGEST SIZES OF d AND c
+  share 0.15: d, largest size; readings toward zero (d above 0): 0.0047  4   [lines 138, 142, 146, 150]
+  share 0.15: ln Z Newton, full minus short, by reading: +0.0000  +0.0000  +0.0000  +0.0000   [lines 135, 153, 139, 156, 143, 159, 147, 162]
+  share 0.15: ln Z law, full minus short, by reading: +0.0029  +0.0019  +0.0047  +0.0006   [lines 135, 153, 139, 156, 143, 159, 147, 162]
+  share 0.15: S, full minus short, by reading: +0.0078  -0.0750  +0.0061  -0.0740   [lines 135, 153, 139, 156, 143, 159, 147, 162]
+  share 0.15: G, full minus short, by reading: +0.0044  +0.0023  +0.0067  +0.0007   [lines 135, 153, 139, 156, 143, 159, 147, 162]
+  share 0.05: d, largest size; readings toward zero (d above 0): 0.5035  4   [lines 175, 179, 183, 187]
+  share 0.05: ln Z Newton, full minus short, by reading: +0.0000  +0.0001  +0.0000  +0.0001   [lines 172, 190, 176, 193, 180, 196, 184, 199]
+  share 0.05: ln Z law, full minus short, by reading: +0.0043  +0.1243  +0.0145  +0.5036   [lines 172, 190, 176, 193, 180, 196, 184, 199]
+  share 0.05: S, full minus short, by reading: +0.0184  -0.0692  +0.0371  +0.3837   [lines 172, 190, 176, 193, 180, 196, 184, 199]
+  share 0.05: G, full minus short, by reading: +0.0046  +0.1457  +0.0148  +0.5508   [lines 172, 190, 176, 193, 180, 196, 184, 199]
+  share 0: d, largest size; readings toward zero (d above 0): 0.0318  4   [lines 217, 221, 225, 229]
+  share 0: ln Z Newton, full minus short, by reading: +0.0007  +0.0521  +0.0007  +0.0521   [lines 214, 232, 218, 235, 222, 238, 226, 241]
+  share 0: ln Z law, full minus short, by reading: +0.0325  +0.0633  +0.0072  +0.0649   [lines 214, 232, 218, 235, 222, 238, 226, 241]
+  share 0: S, full minus short, by reading: +0.0304  +0.0122  +0.0070  +0.0128   [lines 214, 232, 218, 235, 222, 238, 226, 241]
+  share 0: G, full minus short, by reading: -0.3803  +0.1480  -0.4649  +0.1774   [lines 214, 232, 218, 235, 222, 238, 226, 241]
+  share 0.05, form 1, c of T: largest size: 3.3960   [lines 203, 204, 205, 206]
+      against 2.2: ABOVE in H0 674 B->A -2.8908; H0 730 B->A -3.3960; below zero in 3 of 4
+  share 0.05, form 1, c of S: largest size: 3.2419   [lines 203, 204, 205, 206]
+      against 2.2: ABOVE in H0 674 B->A -3.0424; H0 730 B->A -3.2419; below zero in 3 of 4
+  share 0.05, form 1, c of G: largest size: 3.1205   [lines 203, 204, 205, 206]
+      against 2.2: ABOVE in H0 674 B->A -2.5125; H0 730 B->A -3.1205; below zero in 3 of 4
+  share 0.05, form 2, c of T: largest size: 2.5755   [lines 208, 209, 210, 211]
+      against 3.0: not above in any reading; below zero in 2 of 4
+  share 0.05, form 2, c of S: largest size: 2.5932   [lines 208, 209, 210, 211]
+      against 3.0: not above in any reading; below zero in 2 of 4
+  share 0.05, form 2, c of G: largest size: 2.4958   [lines 208, 209, 210, 211]
+      against 3.0: not above in any reading; below zero in 2 of 4
+  share 0, form 1, c of T: largest size: 9.1668   [lines 245, 246, 247, 248]
+      against 8.0: ABOVE in H0 674 B->A -9.1668; H0 730 B->A -8.4495; below zero in 4 of 4
+  share 0, form 1, c of S: largest size: 8.5488   [lines 245, 246, 247, 248]
+      against 8.0: ABOVE in H0 674 B->A -8.5488; below zero in 4 of 4
+  share 0, form 1, c of G: largest size: 11.0815   [lines 245, 246, 247, 248]
+      against 8.0: ABOVE in H0 674 B->A -11.0815; below zero in 4 of 4
+  share 0, form 2, c of T: largest size: 5.6416   [lines 250, 251, 252, 253]
+      against 8.0: not above in any reading; below zero in 3 of 4
+  share 0, form 2, c of S: largest size: 5.3742   [lines 250, 251, 252, 253]
+      against 8.0: not above in any reading; below zero in 3 of 4
+  share 0, form 2, c of G: largest size: 6.6268   [lines 250, 251, 252, 253]
+      against 8.0: not above in any reading; below zero in 3 of 4
+  PASS  c for S and for G has the sign of c for T in every reading, share and form
+
+6. BEST NODES
+  share 0.15, law, companion motion factor by reading: 1.4  0.7  1.4  0.7   [lines 137, 141, 145, 149]
+  share 0.15, law, noise factor Q1/Q2 by reading: 0.9*/1.5  1.2/0.9*  0.9*/1.2  0.9*/1.2   [lines 137, 141, 145, 149]
+  share 0.15, law, companion fractions close and wide, difference: 0.05 0.05 +0.00  0.15 0.05 -0.10*  0.05 0.05 +0.00  0.15 0.05 -0.10*   [lines 137, 141, 145, 149]
+  share 0.15, Newton, companion motion factor by reading: 0.5*  0.5*  0.5*  0.5*   [lines 136, 140, 144, 148]
+  share 0.15, Newton, noise factor Q1/Q2 by reading: 1.2/4.2  2.4/4.2  1.2/4.2  2.4/4.2   [lines 136, 140, 144, 148]
+  share 0.15, Newton, companion fractions close and wide, difference: 0.2 0.1 -0.10*  0.2 0.1 -0.10*  0.2 0.1 -0.10*  0.2 0.1 -0.10*   [lines 136, 140, 144, 148]
+  share 0.05, law, companion motion factor by reading: 1  1.4  1.4  1.4   [lines 174, 178, 182, 186]
+  share 0.05, law, noise factor Q1/Q2 by reading: 0.9*/1.2  1.2/1.2  1.5/0.9*  0.9*/1.2   [lines 174, 178, 182, 186]
+  share 0.05, law, companion fractions close and wide, difference: 0.05 0.05 +0.00  0.05 0.05 +0.00  0.05 0.05 +0.00  0.05 0.05 +0.00   [lines 174, 178, 182, 186]
+  share 0.05, Newton, companion motion factor by reading: 0.7  0.5*  0.7  0.5*   [lines 173, 177, 181, 185]
+  share 0.05, Newton, noise factor Q1/Q2 by reading: 0.9*/4.2  2.1/3  0.9*/4.2  2.1/3   [lines 173, 177, 181, 185]
+  share 0.05, Newton, companion fractions close and wide, difference: 0.05 0.05 +0.00  0.1 0.1 +0.00  0.05 0.05 +0.00  0.1 0.1 +0.00   [lines 173, 177, 181, 185]
+  share 0, law, companion motion factor by reading: 0.5*  0.5*  0.5*  0.5*   [lines 216, 220, 224, 228]
+  share 0, law, noise factor Q1/Q2 by reading: 0.9*/2.4  1.2/3  1.2/1.5  1.2/3   [lines 216, 220, 224, 228]
+  share 0, law, companion fractions close and wide, difference: 0.1 0* -0.10*  0.1 0* -0.10*  0.1 0* -0.10*  0.1 0* -0.10*   [lines 216, 220, 224, 228]
+  share 0, Newton, companion motion factor by reading: 1  0.7  1  0.7   [lines 215, 219, 223, 227]
+  share 0, Newton, noise factor Q1/Q2 by reading: 3/4.2  0.9*/4.2  3/4.2  0.9*/4.2   [lines 215, 219, 223, 227]
+  share 0, Newton, companion fractions close and wide, difference: 0.05 0.05 +0.00  0.05 0.05 +0.00  0.05 0.05 +0.00  0.05 0.05 +0.00   [lines 215, 219, 223, 227]
+  PASS  no best node of any block E1 to E5 on the upper end of the full grid in kw (4), ws (0.45) or fpm (32.3): 0 found
+  factor beyond 1.4: E2 share 0.05 in the close bin, 0 in the wide bins, full grid | H0 730 B->A law: 2   [line 327]
+  factor beyond 1.4: E2 share 0.10 in the close bin, 0 in the wide bins, full grid | H0 730 B->A law: 2   [line 387]
+  factor beyond 1.4: E2 share 0.15 in the close bin, 0 in the wide bins, full grid | H0 730 B->A law: 2   [line 447]
+  factor beyond 1.4: E3 shares 0.10, 0.10, 0, 0 from the close bin outward, full grid | H0 730 B->A law: 2   [line 567]
+  factor beyond 1.4: E5 share 0.05 in every bin, full grid, the noise factor of the wide pairs e | H0 730 B->A law: 2   [line 654]
+  [line 702] share 0.15, H0 674 A->B: Newton minus fc_c -0.10, ff 0.05, kw 0.5, ws 0; law ff 0.05, ws 0, Q1 fpm 0.9
+  [line 703] share 0.15, H0 674 B->A: Newton minus fc_c -0.10, ff 0.05, kw 0.5, ws 0, Q1 sq 0; law minus fc_c -0.10, ff 0.05, ws 0, Q1 sq 0, Q2 fpm 0.9
+  [line 704] share 0.15, H0 730 A->B: Newton minus fc_c -0.10, ff 0.05, kw 0.5, ws 0; law ff 0.05, ws 0, Q1 fpm 0.9
+  [line 705] share 0.15, H0 730 B->A: Newton minus fc_c -0.10, ff 0.05, kw 0.5, ws 0, Q1 sq 0; law minus fc_c -0.10, ff 0.05, ws 0, Q1 fpm 0.9, Q1 sq 0
+  [line 706] share 0.05, H0 674 A->B: Newton ff 0.05, ws 0, Q1 fpm 0.9; law ff 0.05, ws 0, Q1 fpm 0.9
+  [line 707] share 0.05, H0 674 B->A: Newton ff 0.05, kw 0.5, ws 0; law ff 0.05, ws 0
+  [line 708] share 0.05, H0 730 A->B: Newton ff 0.05, ws 0, Q1 fpm 0.9; law ff 0.05, ws 0, Q2 fpm 0.9
+  [line 709] share 0.05, H0 730 B->A: Newton ff 0.05, kw 0.5, ws 0; law ff 0.05, ws 0, Q1 fpm 0.9
+  [line 710] share 0, H0 674 A->B: Newton ff 0.05, ws 0; law fc_w 0, minus fc_c -0.10, ff 0.05, kw 0.5, ws 0, Q1 fpm 0.9
+  [line 711] share 0, H0 674 B->A: Newton ff 0.05, Q1 fpm 0.9; law fc_w 0, minus fc_c -0.10, ff 0.05, kw 0.5, ws 0
+  [line 712] share 0, H0 730 A->B: Newton ff 0.05, ws 0; law fc_w 0, minus fc_c -0.10, ff 0.05, kw 0.5, ws 0
+  [line 713] share 0, H0 730 B->A: Newton ff 0.05, Q1 fpm 0.9; law fc_w 0, minus fc_c -0.10, ff 0.05, kw 0.5, ws 0
+
+7. BESIDE E1: E2 TO E5; the thresholds recomputed for every reading of every block
+  PASS  met: E1 share 0.15 in every bin, full grid [line 151]
+  PASS  met: E1 share 0.05 in every bin, full grid [line 188]
+  PASS  met: E1 share 0 in every bin, full grid [line 230]
+  PASS  met: E2 share 0 in the close bin, 0.05 in the wide bins, full grid [line 268]
+  PASS  met: E2 share 0 in the close bin, 0.10 in the wide bins, full grid [line 283]
+  PASS  met: E2 share 0 in the close bin, 0.15 in the wide bins, full grid [line 298]
+  PASS  met: E2 share 0 in the close bin, 0.20 in the wide bins, full grid [line 313]
+  PASS  met: E2 share 0.05 in the close bin, 0 in the wide bins, full grid [line 328]
+  PASS  met: E2 share 0.05 in the close bin, 0.10 in the wide bins, full grid [line 343]
+  PASS  met: E2 share 0.05 in the close bin, 0.15 in the wide bins, full grid [line 358]
+  PASS  met: E2 share 0.05 in the close bin, 0.20 in the wide bins, full grid [line 373]
+  PASS  met: E2 share 0.10 in the close bin, 0 in the wide bins, full grid [line 388]
+  PASS  met: E2 share 0.10 in the close bin, 0.05 in the wide bins, full grid [line 403]
+  PASS  met: E2 share 0.10 in the close bin, 0.15 in the wide bins, full grid [line 418]
+  PASS  met: E2 share 0.10 in the close bin, 0.20 in the wide bins, full grid [line 433]
+  PASS  met: E2 share 0.15 in the close bin, 0 in the wide bins, full grid [line 448]
+  PASS  met: E2 share 0.15 in the close bin, 0.05 in the wide bins, full grid [line 463]
+  PASS  met: E2 share 0.15 in the close bin, 0.10 in the wide bins, full grid [line 478]
+  PASS  met: E2 share 0.15 in the close bin, 0.20 in the wide bins, full grid [line 493]
+  PASS  met: E2 share 0.20 in the close bin, 0 in the wide bins, full grid [line 508]
+  PASS  met: E2 share 0.20 in the close bin, 0.05 in the wide bins, full grid [line 523]
+  PASS  met: E2 share 0.20 in the close bin, 0.10 in the wide bins, full grid [line 538]
+  PASS  met: E2 share 0.20 in the close bin, 0.15 in the wide bins, full grid [line 553]
+  PASS  met: E3 shares 0.10, 0.10, 0, 0 from the close bin outward, full grid [line 568]
+  PASS  met: E3 shares 0.10, 0.10, 0.05, 0 from the close bin outward, full grid [line 583]
+  PASS  met: E4 flat average of the evidence over the five shares 0, 0.05, 0.10, 0.15, 0.20, one shar [line 606]
+  PASS  met; G of all nodes met: E5 share 0.15 in every bin, full grid, the noise factor of the wide pairs entirely free  [line 639]
+  PASS  met; G of all nodes met: E5 share 0.05 in every bin, full grid, the noise factor of the wide pairs entirely free  [line 655]
+  PASS  met; G of all nodes met: E5 share 0 in every bin, full grid, the noise factor of the wide pairs entirely free of  [line 671]
+  met: E1 share 0.15, the short cut
+  met: E1 share 0.05, the short cut
+  met: E1 share 0, the short cut
+  readings that miss a threshold, over all blocks: 0
+  E2, T from smallest to largest size: -34.2107  -94.7810   [lines 490, 391]
+  E2, largest S and largest G: -35.5082  -34.4625   [all E2]
+  E2 0/0.05 T: -48.4791  -55.2265  -61.3169  -63.9994   [lines 256, 259, 262, 265]
+  E2 0/0.10 T: -44.2258  -50.8472  -58.1428  -59.5768   [lines 271, 274, 277, 280]
+  E2 0/0.15 T: -53.0614  -61.0820  -66.5101  -71.4805   [lines 286, 289, 292, 295]
+  E2 0/0.20 T: -73.9298  -81.4024  -84.3143  -94.2653   [lines 301, 304, 307, 310]
+  E2 0.05/0 T: -53.2515  -60.0921  -66.2552  -72.4455   [lines 316, 319, 322, 325]
+  E2 0.05/0.10 T: -35.2132  -44.7824  -48.8641  -53.3627   [lines 331, 334, 337, 340]
+  E2 0.05/0.15 T: -44.3328  -55.3197  -57.3897  -65.2273   [lines 346, 349, 352, 355]
+  E2 0.05/0.20 T: -65.3073  -72.5110  -76.1447  -85.2852   [lines 361, 364, 367, 370]
+  E2 0.10/0 T: -49.0180  -56.6404  -62.1331  -69.4460   [lines 376, 379, 382, 385]
+  E2 0.10/0.05 T: -34.2107  -42.8987  -48.4820  -51.8728   [lines 391, 394, 397, 400]
+  E2 0.10/0.15 T: -42.9560  -54.8266  -56.0703  -65.2141   [lines 406, 409, 412, 415]
+  E2 0.10/0.20 T: -65.1070  -75.0760  -76.0833  -88.3781   [lines 421, 424, 427, 430]
+  E2 0.15/0 T: -51.6454  -59.3174  -64.8352  -72.9350   [lines 436, 439, 442, 445]
+  E2 0.15/0.05 T: -36.8903  -46.3296  -51.2139  -55.9685   [lines 451, 454, 457, 460]
+  E2 0.15/0.10 T: -39.7065  -50.9197  -53.5081  -60.6084   [lines 466, 469, 472, 475]
+  E2 0.15/0.20 T: -75.3618  -80.9962  -86.0174  -94.7810   [lines 481, 484, 487, 490]
+  E2 0.20/0 T: -60.0370  -68.1502  -77.2041  -82.4411   [lines 496, 499, 502, 505]
+  E2 0.20/0.05 T: -49.3859  -61.0615  -64.8502  -71.0694   [lines 511, 514, 517, 520]
+  E2 0.20/0.10 T: -54.1062  -62.9767  -65.1917  -70.9462   [lines 526, 529, 532, 535]
+  E2 0.20/0.15 T: -63.9385  -73.3112  -74.2315  -82.6594   [lines 541, 544, 547, 550]
+  E3 shares 0.10, 0.10, 0, 0 from the clos T: -43.3397  -51.3331  -55.6286  -62.8596   [lines 556, 559, 562, 565]
+  E3 shares 0.10, 0.10, 0.05, 0 from the c T: -37.7902  -46.3963  -51.6726  -56.3992   [lines 571, 574, 577, 580]
+    beside: continued, form 1 (data/dr4_ws_low.txt): -39.0674  -50.0468  -54.9953  -60.6294   [lines of that file 233, 236, 239, 242]
+    beside: continued, form 1 (data/dr4_ws_low.txt): -35.3861  -46.4049  -50.4846  -56.9231   [lines of that file 248, 251, 254, 257]
+  nearest to zero, H0 674 A->B: -34.2107  -35.5082  -34.3973   [line 588: E2 share 0.10 in the close bin, 0.05 in the wide bins]
+  PASS  H0 674 A->B: the largest T over 27 lines, recomputed: -34.2107 (E2 share 0.10 in the close bin, 0.05 in the wide bins, ful)
+  nearest to zero, H0 674 B->A: -42.8987  -43.6102  -43.3794   [line 589: E2 share 0.10 in the close bin, 0.05 in the wide bins]
+  PASS  H0 674 B->A: the largest T over 27 lines, recomputed: -42.8987 (E2 share 0.10 in the close bin, 0.05 in the wide bins, ful)
+  nearest to zero, H0 730 A->B: -48.1217  -49.1415  -48.0174   [line 590: one share 0.10, in the record]
+  PASS  H0 730 A->B: the largest T over 27 lines, recomputed: -48.1217 (one share 0.10)
+  nearest to zero, H0 730 B->A: -51.8728  -53.4731  -52.4771   [line 591: E2 share 0.10 in the close bin, 0.05 in the wide bins]
+  PASS  H0 730 B->A: the largest T over 27 lines, recomputed: -51.8728 (E2 share 0.10 in the close bin, 0.05 in the wide bins, ful)
+  E4 T: -53.6280  -67.1763  -66.5483  -75.6050   [lines 594, 597, 600, 603]
+  E4 T minus E1 T at 0.15: +0.0000  +0.0000  -0.0001  +0.0000   [same lines and E1]
+ log evidence by share
+  PASS  the largest log evidence is at 0.15 for both hypotheses in all four readings
+  Newton, share 0: lower than at 0.15 by: 408.0  412.2   [lines 617, 619, 621, 623]
+  Newton, share 0.05: lower than at 0.15 by: 183.1  188.4   [lines 617, 619, 621, 623]
+  Newton, share 0.10: lower than at 0.15 by: 49.9  54.8   [lines 617, 619, 621, 623]
+  Newton, share 0.20: lower than at 0.15 by: 10.3  10.7   [lines 617, 619, 621, 623]
+  law, share 0: lower than at 0.15 by: 411.4  415.3   [lines 618, 620, 622, 624]
+  law, share 0.05: lower than at 0.15 by: 164.8  167.4   [lines 618, 620, 622, 624]
+  law, share 0.10: lower than at 0.15 by: 30.6  32.7   [lines 618, 620, 622, 624]
+  law, share 0.20: lower than at 0.15 by: 29.1  37.7   [lines 618, 620, 622, 624]
+ which pair of shares (close/wide) has the largest log evidence among the 25 on the full grid (no measurement of the share)
+  H0 674 A->B Newton: largest at 0.20/0.15, next 0.15/0.15 lower by: 3.8   [line 617 and E2]
+  H0 674 A->B law: largest at 0.15/0.10, next 0.15/0.15 lower by: 6.3   [line 618 and E2]
+  H0 674 B->A Newton: largest at 0.20/0.15, next 0.15/0.15 lower by: 3.9   [line 619 and E2]
+  H0 674 B->A law: largest at 0.15/0.10, next 0.15/0.15 lower by: 3.1   [line 620 and E2]
+  H0 730 A->B Newton: largest at 0.20/0.15, next 0.15/0.15 lower by: 3.8   [line 621 and E2]
+  H0 730 A->B law: largest at 0.15/0.10, next 0.15/0.15 lower by: 5.4   [line 622 and E2]
+  H0 730 B->A Newton: largest at 0.20/0.15, next 0.15/0.15 lower by: 3.9   [line 623 and E2]
+  H0 730 B->A law: largest at 0.15/0.10, next 0.15/0.15 lower by: 1.9   [line 624 and E2]
+ E5
+  E5 share 0.15 in G of all nodes: -52.6618  -66.5391  -65.9986  -75.1581   [lines 627, 630, 633, 636]
+     minus G with two nodes: +1.4  +0.4  +1.0  +0.6   [same lines]
+  E5 share 0.05 in G of all nodes: -34.4014  -43.3985  -49.6008  -51.8959   [lines 643, 646, 649, 652]
+     minus G with two nodes: +4.4  +1.2  +2.7  +1.5   [same lines]
+  E5 share 0 in ev G of all nodes: -47.1411  -55.8084  -59.7187  -68.5601   [lines 659, 662, 665, 668]
+     minus G with two nodes: +24.8  +16.7  +24.7  +18.8   [same lines]
+
+8. T BY SHARE, tables built on the full grid
+  0: -60.4317  -66.4012  -72.7599  -78.7291   [E1]
+  0.05: -36.7592  -43.6451  -50.7744  -52.1863   [E1]
+  0.10: -34.3168  -44.4027  -48.1217  -53.4704   [data/dr4_ws_full.txt lines 41, 45, 49, 53]
+  0.15: -53.6280  -67.1763  -66.5482  -75.6050   [E1]
+  0.20: -81.0950  -85.5616  -91.9379  -100.3940   [gate g1, the registered values of data/dr4_wb5_read.txt]
+  PASS  the values at 0.10 and 0.20 recomputed in this run equal the earlier records
+  H0 674 A->B: smallest size among the five shares at 0.10
+  H0 674 B->A: smallest size among the five shares at 0.05
+  H0 730 A->B: smallest size among the five shares at 0.10
+  H0 730 B->A: smallest size among the five shares at 0.05
+
+9. AFTER THE SECOND READING: what the changes M1 to M10 bring into the draft
+ M3: times
+  plan committed and noted as pushed: 12:11:06  12:11:17   [data/dr4_wt_read_plan_public.txt]
+ M1, M2: the companion motion factor at a share of 0
+  law, full grid: 0.5*  0.5*  0.5*  0.5*   [lines 216, 220, 224, 228]
+  Newton, full grid: 1  0.7  1  0.7   [lines 215, 219, 223, 227]
+  PASS  full grid, share 0: the law on 0.5, the lower end, in 4 of 4; Newton on an end in 0 of 4
+  law, short grid: 0.5*  0.5*  0.5*  0.5*   [lines 234, 237, 240, 243]
+  Newton, short grid: 1  0.7  1  0.7   [lines 233, 236, 239, 242]
+  PASS  short grid, share 0: the law on 0.5, the lower end, in 4 of 4; Newton on an end in 0 of 4
+  shares at which the factor was extended to 0.25 (V5, shorter grid): 0.10  0.15  0.20  0.25   [data/dr4_ws_sens.txt lines 484, 499, 514, 529]
+  PASS  the factor was extended at 0.10 to 0.25 only; no such line at 0.05 or 0
+  the law, one share of 0.25 (M10): 0.7  0.7  0.7  0.7   [data/dr4_ws_sens.txt from line 101]
+  PASS  the best factor of the law at one share of 0.25 is 0.7 in all four readings
+ M7, M8: c for S and G, by reading; the direction of c for T
+  share 0.05, form 1, S: -0.0174  -3.0424  +1.1166  -3.2419   [lines 203, 204, 205, 206]
+  share 0.05, form 1, G: -0.1437  -2.5125  +0.4707  -3.1205   [lines 203, 204, 205, 206]
+      T farther from zero in 3, nearer in H0 730 A->B by 0.6832
+  share 0.05, form 2, S: +0.7396  -1.9702  +2.2078  -2.5932   [lines 208, 209, 210, 211]
+  share 0.05, form 2, G: +0.8762  -1.4864  +2.0305  -2.4958   [lines 208, 209, 210, 211]
+      T farther from zero in 2, nearer in H0 674 A->B by 0.6787; H0 730 A->B by 1.8736
+  share 0, form 1, S: -4.1317  -8.5488  -0.8268  -7.3448   [lines 245, 246, 247, 248]
+  share 0, form 1, G: -5.6652  -11.0815  -3.1190  -7.5681   [lines 245, 246, 247, 248]
+      T farther from zero in 4, nearer in none
+  share 0, form 2, S: -1.1882  -4.1057  +4.8507  -5.3742   [lines 250, 251, 252, 253]
+  share 0, form 2, G: -2.2326  -6.6268  +3.0961  -4.2350   [lines 250, 251, 252, 253]
+      T farther from zero in 3, nearer in H0 730 A->B by 4.5482
+ M4: E2 and E3, built (full grid) minus continued (shorter grid), T, S, G; * = more than the error stated for the form
+  PASS  16 lines compared (six of E2 and two of E3, two forms); the outcome of 06:01 UTC had 22
+  0.10/0.05, form 1, T: -0.5489  -1.8504  -0.0604  -1.9284   [lines 391, 394, 397, 400; data/dr4_ws_low.txt 143, 146, 149, 152]
+      largest -1.9284 in H0 730 B->A; stated error 2.2: within
+  0.10/0.05, form 1, S: -0.5526  -1.9067  -0.0630  -1.9783   [lines 391, 394, 397, 400; data/dr4_ws_low.txt 143, 146, 149, 152]
+      largest -1.9783 in H0 730 B->A; stated error 2.2: within
+  0.10/0.05, form 1, G: -0.6292  -1.7294  -0.3135  -1.8984   [lines 391, 394, 397, 400; data/dr4_ws_low.txt 143, 146, 149, 152]
+      largest -1.8984 in H0 730 B->A; stated error 2.2: within
+  0.10/0, form 1, T: -0.6130  -5.8223  -0.2812  -9.4451   [lines 376, 379, 382, 385; data/dr4_ws_low.txt 158, 161, 164, 167]
+      largest -9.4451 in H0 730 B->A; stated error 8.0: * MORE in H0 730 B->A
+  0.10/0, form 1, S: -0.6166  -5.8787  -0.2837  -9.4950   [lines 376, 379, 382, 385; data/dr4_ws_low.txt 158, 161, 164, 167]
+      largest -9.4950 in H0 730 B->A; stated error 8.0: * MORE in H0 730 B->A
+  0.10/0, form 1, G: -0.7400  -5.9652  -0.8010  -9.5760   [lines 376, 379, 382, 385; data/dr4_ws_low.txt 158, 161, 164, 167]
+      largest -9.5760 in H0 730 B->A; stated error 8.0: * MORE in H0 730 B->A
+  0.15/0.05, form 1, T: -0.4325  -1.7105  -0.0447  -1.9243   [lines 451, 454, 457, 460; data/dr4_ws_low.txt 173, 176, 179, 182]
+      largest -1.9243 in H0 730 B->A; stated error 2.2: within
+  0.15/0.05, form 1, S: -0.4275  -1.7874  -0.0433  -1.9989   [lines 451, 454, 457, 460; data/dr4_ws_low.txt 173, 176, 179, 182]
+      largest -1.9989 in H0 730 B->A; stated error 2.2: within
+  0.15/0.05, form 1, G: -0.4115  -1.6856  -0.1450  -1.9853   [lines 451, 454, 457, 460; data/dr4_ws_low.txt 173, 176, 179, 182]
+      largest -1.9853 in H0 730 B->A; stated error 2.2: within
+  0.15/0, form 1, T: -0.8293  -6.3228  -0.6172  -9.9298   [lines 436, 439, 442, 445; data/dr4_ws_low.txt 188, 191, 194, 197]
+      largest -9.9298 in H0 730 B->A; stated error 8.0: * MORE in H0 730 B->A
+  0.15/0, form 1, S: -0.8244  -6.3997  -0.6157  -10.0044   [lines 436, 439, 442, 445; data/dr4_ws_low.txt 188, 191, 194, 197]
+      largest -10.0044 in H0 730 B->A; stated error 8.0: * MORE in H0 730 B->A
+  0.15/0, form 1, G: -0.8437  -6.5429  -0.9754  -9.8253   [lines 436, 439, 442, 445; data/dr4_ws_low.txt 188, 191, 194, 197]
+      largest -9.8253 in H0 730 B->A; stated error 8.0: * MORE in H0 730 B->A
+  0.20/0.05, form 1, T: +0.9241  -1.8754  +0.7429  -2.3018   [lines 511, 514, 517, 520; data/dr4_ws_low.txt 203, 206, 209, 212]
+      largest -2.3018 in H0 730 B->A; stated error 2.2: * MORE in H0 730 B->A
+  0.20/0.05, form 1, S: +0.9331  -1.8827  +0.7031  -2.3388   [lines 511, 514, 517, 520; data/dr4_ws_low.txt 203, 206, 209, 212]
+      largest -2.3388 in H0 730 B->A; stated error 2.2: * MORE in H0 730 B->A
+  0.20/0.05, form 1, G: +0.8205  -1.5041  +0.8238  -2.2813   [lines 511, 514, 517, 520; data/dr4_ws_low.txt 203, 206, 209, 212]
+      largest -2.2813 in H0 730 B->A; stated error 2.2: * MORE in H0 730 B->A
+  0.20/0, form 1, T: -0.0144  -5.8990  -0.1215  -10.2013   [lines 496, 499, 502, 505; data/dr4_ws_low.txt 218, 221, 224, 227]
+      largest -10.2013 in H0 730 B->A; stated error 8.0: * MORE in H0 730 B->A
+  0.20/0, form 1, S: -0.0055  -5.9064  -0.1615  -10.2383   [lines 496, 499, 502, 505; data/dr4_ws_low.txt 218, 221, 224, 227]
+      largest -10.2383 in H0 730 B->A; stated error 8.0: * MORE in H0 730 B->A
+  0.20/0, form 1, G: -0.3269  -6.3392  -0.8048  -10.1374   [lines 496, 499, 502, 505; data/dr4_ws_low.txt 218, 221, 224, 227]
+      largest -10.1374 in H0 730 B->A; stated error 8.0: * MORE in H0 730 B->A
+  0.10, 0.10, 0, 0, form 1, T: -4.2723  -1.2863  -0.6333  -2.2302   [lines 556, 559, 562, 565; data/dr4_ws_low.txt 233, 236, 239, 242]
+      largest -4.2723 in H0 674 A->B; stated error 8.0: within
+  0.10, 0.10, 0, 0, form 1, S: -4.2760  -1.3427  -0.6359  -2.2802   [lines 556, 559, 562, 565; data/dr4_ws_low.txt 233, 236, 239, 242]
+      largest -4.2760 in H0 674 A->B; stated error 8.0: within
+  0.10, 0.10, 0, 0, form 1, G: -4.2565  -1.3835  -1.0787  -2.3189   [lines 556, 559, 562, 565; data/dr4_ws_low.txt 233, 236, 239, 242]
+      largest -4.2565 in H0 674 A->B; stated error 8.0: within
+  0.10, 0.10, 0.05, 0, form 1, T: -2.4041  +0.0086  -1.1880  +0.5239   [lines 571, 574, 577, 580; data/dr4_ws_low.txt 248, 251, 254, 257]
+      largest -2.4041 in H0 674 A->B; stated error 8.0: within
+  0.10, 0.10, 0.05, 0, form 1, S: -2.4077  -0.0477  -1.1905  +0.4740   [lines 571, 574, 577, 580; data/dr4_ws_low.txt 248, 251, 254, 257]
+      largest -2.4077 in H0 674 A->B; stated error 8.0: within
+  0.10, 0.10, 0.05, 0, form 1, G: -2.5507  -0.0697  -1.4820  +0.4304   [lines 571, 574, 577, 580; data/dr4_ws_low.txt 248, 251, 254, 257]
+      largest -2.5507 in H0 674 A->B; stated error 8.0: within
+  0.10/0.05, form 2, T: -0.0060  -0.3902  +0.9015  -0.8076   [lines 391, 394, 397, 400; data/dr4_ws_low.txt 318, 321, 324, 327]
+      largest +0.9015 in H0 730 A->B; stated error 3.0: within
+  0.10/0.05, form 2, S: -0.0097  -0.4465  +0.8989  -0.8574   [lines 391, 394, 397, 400; data/dr4_ws_low.txt 318, 321, 324, 327]
+      largest +0.8989 in H0 730 A->B; stated error 3.0: within
+  0.10/0.05, form 2, G: -0.0185  -0.1955  +0.8510  -0.7426   [lines 391, 394, 397, 400; data/dr4_ws_low.txt 318, 321, 324, 327]
+      largest +0.8510 in H0 730 A->B; stated error 3.0: within
+  0.10/0, form 2, T: -0.0353  -3.3150  +2.0077  -7.9016   [lines 376, 379, 382, 385; data/dr4_ws_low.txt 333, 336, 339, 342]
+      largest -7.9016 in H0 730 B->A; stated error 8.0: within
+  0.10/0, form 2, S: -0.0389  -3.3713  +2.0052  -7.9515   [lines 376, 379, 382, 385; data/dr4_ws_low.txt 333, 336, 339, 342]
+      largest -7.9515 in H0 730 B->A; stated error 8.0: within
+  0.10/0, form 2, G: +0.1019  -3.3257  +1.6752  -7.8936   [lines 376, 379, 382, 385; data/dr4_ws_low.txt 333, 336, 339, 342]
+      largest -7.8936 in H0 730 B->A; stated error 8.0: within
+  0.15/0.05, form 2, T: +0.2166  -0.2447  +1.0619  -0.8132   [lines 451, 454, 457, 460; data/dr4_ws_low.txt 348, 351, 354, 357]
+      largest +1.0619 in H0 730 A->B; stated error 3.0: within
+  0.15/0.05, form 2, S: +0.2217  -0.3216  +1.0633  -0.8879   [lines 451, 454, 457, 460; data/dr4_ws_low.txt 348, 351, 354, 357]
+      largest +1.0633 in H0 730 A->B; stated error 3.0: within
+  0.15/0.05, form 2, G: +0.1846  -0.1059  +1.0341  -0.8183   [lines 451, 454, 457, 460; data/dr4_ws_low.txt 348, 351, 354, 357]
+      largest +1.0341 in H0 730 A->B; stated error 3.0: within
+  0.15/0, form 2, T: +0.4570  -3.3316  +2.4589  -8.0120   [lines 436, 439, 442, 445; data/dr4_ws_low.txt 363, 366, 369, 372]
+      largest -8.0120 in H0 730 B->A; stated error 8.0: * MORE in H0 730 B->A
+  0.15/0, form 2, S: +0.4619  -3.4085  +2.4604  -8.0866   [lines 436, 439, 442, 445; data/dr4_ws_low.txt 363, 366, 369, 372]
+      largest -8.0866 in H0 730 B->A; stated error 8.0: * MORE in H0 730 B->A
+  0.15/0, form 2, G: +0.3684  -3.4237  +1.9593  -7.7751   [lines 436, 439, 442, 445; data/dr4_ws_low.txt 363, 366, 369, 372]
+      largest -7.7751 in H0 730 B->A; stated error 8.0: within
+  0.20/0.05, form 2, T: +1.0928  -0.1512  +0.9590  -1.0586   [lines 511, 514, 517, 520; data/dr4_ws_low.txt 378, 381, 384, 387]
+      largest +1.0928 in H0 674 A->B; stated error 3.0: within
+  0.20/0.05, form 2, S: +1.1017  -0.1586  +0.9192  -1.0956   [lines 511, 514, 517, 520; data/dr4_ws_low.txt 378, 381, 384, 387]
+      largest +1.1017 in H0 674 A->B; stated error 3.0: within
+  0.20/0.05, form 2, G: +0.9638  +0.4148  +1.0639  -0.9773   [lines 511, 514, 517, 520; data/dr4_ws_low.txt 378, 381, 384, 387]
+      largest +1.0639 in H0 730 A->B; stated error 3.0: within
+  0.20/0, form 2, T: +1.0000  -0.8934  +2.5277  -6.0317   [lines 496, 499, 502, 505; data/dr4_ws_low.txt 393, 396, 399, 402]
+      largest -6.0317 in H0 730 B->A; stated error 8.0: within
+  0.20/0, form 2, S: +1.0090  -0.9008  +2.4877  -6.0687   [lines 496, 499, 502, 505; data/dr4_ws_low.txt 393, 396, 399, 402]
+      largest -6.0687 in H0 730 B->A; stated error 8.0: within
+  0.20/0, form 2, G: +0.8199  -1.0392  +1.9198  -5.8000   [lines 496, 499, 502, 505; data/dr4_ws_low.txt 393, 396, 399, 402]
+      largest -5.8000 in H0 730 B->A; stated error 8.0: within
+  0.10, 0.10, 0, 0, form 2, T: -3.6291  -2.0376  -0.1124  -3.6486   [lines 556, 559, 562, 565; data/dr4_ws_low.txt 408, 411, 414, 417]
+      largest -3.6486 in H0 730 B->A; stated error 8.0: within
+  0.10, 0.10, 0, 0, form 2, S: -3.6328  -2.0940  -0.1149  -3.6985   [lines 556, 559, 562, 565; data/dr4_ws_low.txt 408, 411, 414, 417]
+      largest -3.6985 in H0 730 B->A; stated error 8.0: within
+  0.10, 0.10, 0, 0, form 2, G: -3.5058  -1.9837  -0.1499  -3.6645   [lines 556, 559, 562, 565; data/dr4_ws_low.txt 408, 411, 414, 417]
+      largest -3.6645 in H0 730 B->A; stated error 8.0: within
+  0.10, 0.10, 0.05, 0, form 2, T: -1.7509  -0.7985  -0.7450  -0.6743   [lines 571, 574, 577, 580; data/dr4_ws_low.txt 423, 426, 429, 432]
+      largest -1.7509 in H0 674 A->B; stated error 8.0: within
+  0.10, 0.10, 0.05, 0, form 2, S: -1.7545  -0.8549  -0.7475  -0.7242   [lines 571, 574, 577, 580; data/dr4_ws_low.txt 423, 426, 429, 432]
+      largest -1.7545 in H0 674 A->B; stated error 8.0: within
+  0.10, 0.10, 0.05, 0, form 2, G: -1.8695  -0.7873  -0.8308  -0.7396   [lines 571, 574, 577, 580; data/dr4_ws_low.txt 423, 426, 429, 432]
+      largest -1.8695 in H0 674 A->B; stated error 8.0: within
+  PASS  T is over the stated error in 5 lines: 0.10/0 form 1 -9.4451; 0.15/0 form 1 -9.9298; 0.20/0.05 form 1 -2.3018; 0.20/0 form 1 -10.2013; 0.15/0 form 2 -8.0120
+  PASS  each of them in the reading H0 730 B->A only, and there the built T is farther from zero
+      over the stated error in S or G: S 0.10/0 form 1 -9.4950 (H0 730 B->A); G 0.10/0 form 1 -9.5760 (H0 730 B->A); S 0.15/0 form 1 -10.0044 (H0 730 B->A); G 0.15/0 form 1 -9.8253 (H0 730 B->A); S 0.20/0.05 form 1 -2.3388 (H0 730 B->A); G 0.20/0.05 form 1 -2.2813 (H0 730 B->A); S 0.20/0 form 1 -10.2383 (H0 730 B->A); G 0.20/0 form 1 -10.1374 (H0 730 B->A); S 0.15/0 form 2 -8.0866 (H0 730 B->A)
+  E3, largest T in size: 4.2723   [as above]
+ M3 (a): the largest misses of the whole look in the place of the stated errors
+  largest difference built minus continued, T, S, G, over E1, E2, E3 and both forms: 10.2013  10.2383  11.0815   [above]
+    to one decimal: 10.2  10.2  11.1   [above]
+  continued values nearest to zero, T, S, G, over the 22 lines: -33.7  -35.0  -33.8   [data/dr4_ws_low.txt]
+    moved toward zero by the largest misses: -23.5  -24.7  -22.8   [sum of the two]
+  PASS  the verdict of 2026-12-24 06:01 UTC survives: each of its 22 lines, in each reading, stays beyond the thresholds with the largest misses as errors
+  PASS  that verdict stands in data/dr4_ws_low.txt
+ M3 (d), M5: the log evidence at 0.05 and 0 below that at 0.15, built beside continued
+  PASS  16 lines of the continued log evidence (four readings, two hypotheses, two forms), largest at 0.15 in all
+  share 0.05: continued, lowest and highest: 163  190   [data/dr4_ws_low.txt, WHICH OF THE SIX SHARES]
+  share 0.05: built (full grid), lowest and highest: 164.8  188.4   [E1, ln Z]
+  PASS  share 0.05: the built log evidence lies at least about as low as the continued one at the near end (164.8 against 163.2)
+  share 0: continued, lowest and highest: 396  414   [data/dr4_ws_low.txt, WHICH OF THE SIX SHARES]
+  share 0: built (full grid), lowest and highest: 408.0  415.3   [E1, ln Z]
+  PASS  share 0: the built log evidence lies at least about as low as the continued one at the near end (408.0 against 396.4)
+ M6: T nearest to zero, beside the outcome of 06:01 UTC
+  H0 674 A->B: earlier: -33.7   [data/dr4_ws_low.txt: -33.6618, L2 share 0.10 in the close bin (stored), 0.05 in the wide bins; form 1]
+  H0 674 B->A: earlier: -40.9   [data/dr4_ws_low.txt: -40.8786, L1 share 0.05 in every bin; form 1; form 1]
+  H0 730 A->B: earlier: -48.4   [data/dr4_ws_low.txt: -48.4216, L2 share 0.10 in the close bin (stored), 0.05 in the wide bins; form 1]
+  H0 730 B->A: earlier: -49.3   [data/dr4_ws_low.txt: -49.2938, L1 share 0.05 in every bin; form 1; form 1]
+  the line 0.10/0.05 in the third reading, continued form 1 and built: -48.4216  -48.4820   [data/dr4_ws_low.txt line 149; line 397]
+ E5: G of all nodes minus G with two nodes, in every earlier look
+  largest earlier move toward zero: 11.7   [data/dr4_ws_sens.txt, V4 at a share of 0.25]
+  PASS  each move at a share of 0 (16.7 to 24.8) is larger than any earlier one
+  best factor in E5 at a share of 0, law: 0.5*  0.5*  0.5*  0.5*   [lines 661 to 670]
+  best factor in E5 at a share of 0, Newton: 0.7  0.5*  0.7  0.5*   [lines 660 to 669]
+
+10. THE DRAFT AGAINST THE NUMBERS ABOVE
+  no draft yet
+
+RESULT: PASS
