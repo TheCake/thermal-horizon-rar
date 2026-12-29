@@ -79,6 +79,39 @@ Traps of the edit:
 4. The independent check of the table was rehearsed on the frozen copy first, where it had to fail
    on three rows and pass on two. It did. Only then was it run on the edited draft.
 
+### Addition, 2026-12-29 15:56 UTC: a second "Ok keep going": the look of 25 December into the draft, three outside readers
+
+He answered the question of the first edit with "Ok keep going" again. Done: the draft is its sixth
+(local, not committed; hash in the state file). An editor added the look of 12-25 from ten written
+points; a fresh second reader found four places where a count or a wording flattered the result;
+the three outside readers read a copy without his name (all three: major revision, the third time);
+one reviser corrected their text points, each checked at its source; a verification read found
+three more. What the readers want computed is written down for him and not started.
+
+Traps of this edit:
+
+1. A count from simulated samples flatters unless its denominator is the samples that could be
+   read at all: "12 of 200 with the law" was 12 of the 34 that met the plan's condition, and
+   "10 of 100 Newtonian" was 10 of 20. In that kind of sample the statement hardly separates the
+   two hypotheses. The editor saw half of it, the second reader the rest.
+2. The sentence the plan had fixed for an outcome ("the size of T does not come from the two fits
+   taking different scatter") was right for the record and too strong for the paper: two outside
+   readers called it an overclaim beside its own caveat. A paper may say less than the record's
+   fixed sentence; it now says the margin persists and its size depends on the set of values.
+3. "By a criterion fixed beforehand" stood in the abstract since the first draft. The criterion
+   was fixed after the test, before the follow-up analysis. Four cold reads and two rounds of
+   outside readers had passed it; it fell when a reader asked for the criterion to be DEFINED and
+   the reviser went to its source. Asking "define it" finds what "is it true" does not.
+4. Two of my rulings for the correction pass were wrong again ("no close-to-wide change in
+   velocity scale": the second moments at 6 to 20 kAU exclude 1; "fixed beforehand" repeated).
+   The reviser and the verification reader caught both. Second time today: before a brief goes
+   out, each ruling that proposes a sentence gets its own grep at the source.
+5. The draft checker passes any number that is a declared value of SOME fact. A new 9.4 passed
+   because another fact held a 9.4. A pass of the checker is not provenance: add the fact for the
+   statement.
+6. Three outside verdicts in a row are the same, with the same first demands. Text passes do not
+   move them. Only the computations would, and those are his to order.
+
 ## 2026-12-27, night -- "we gotta do it": one look at the scale in voids, which could not tell; the dwarfs stopped at their own check; the tables for the paper building
 
 No registered test of this program, no letter, no cell; 32 and 8 unchanged. Public commits here:

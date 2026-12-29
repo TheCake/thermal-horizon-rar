@@ -9,7 +9,7 @@ State lives in the files named below; look things up with Grep, never load them 
 The addenda that stood here (state of 10-30, DR4 day 12-02, 12-03 morning and evening)
 are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
 
-## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-29 14:54 UTC = 15:54 CET; state: private/t3_prep/STATE.md)
+## NOW (overwrite this block at every handoff; at most 25 lines; last: 2026-12-29 15:56 UTC = 16:56 CET; state: private/t3_prep/STATE.md)
 
 - Gaia DR4 out since 2026-12-02. Public: DR4.md §9A (84f9de6; anomaly-real 35, mechanism 8), §9B
   (5f07a5c), PREREG-DR4-T3T4.md (b0b6f6b) + dated additions. **Test 3 STOPPED: contributes 0, never
@@ -22,9 +22,9 @@ are in CLAUDE-HISTORY.md, verbatim, under "Moved from CLAUDE.md on 2026-12-04".
   of dr4_wr_stored, never `run` of dr4_wt_read again. The hunt on the old-against-new sample difference stays STOPPED.**
 - **THE STORED TABLES ARE ON DRIVE A: (A:/PhysicsResearch_data, SHA-256 manifest in private/t3_prep/);
   their paths in data/ NO LONGER EXIST. The check suites do not read them.**
-- **REVISED PAPER 1 (papers/paper1_dr4_draft.md, LOCAL): frozen 12-24, EDITED 12-29 on his word = FIFTH DRAFT (hash: STATE.md). Its table by share
-  rests on BUILT tables at shares 0 to 0.20 (built 12-27, READ ONCE 12-29, plan 9e998e2: T beyond -10 everywhere); AT SHARE 0 THE LAW SITS ON THE
-  LOWER GRID END 0.5 (stated). NOT IN IT, HIS CALL: the look of 12-25 (1a2d6ba; list: HELD_EDITS.md item 9). No outside read of this draft yet.**
+- **REVISED PAPER 1 (papers/paper1_dr4_draft.md, LOCAL): frozen 12-24, EDITED TWICE 12-29 on his word = SIXTH DRAFT (hash: STATE.md): table by share on
+  BUILT tables 0 to 0.20 (plan 9e998e2); the look of 12-25 in it (1a2d6ba); AT SHARE 0 THE LAW SITS ON THE LOWER GRID END 0.5 (stated). THREE OUTSIDE
+  READERS 12-29: MAJOR REVISION AGAIN; text points corrected; what needs NEW COMPUTATION is HIS CALL: private/t3_prep/p1rev/READERS_1229_HELD.md.**
 - **2026-12-25, CORRECTIONS, PUBLIC: 69c21c5; 29 (23ea725; DR4.md §9H: a0 = c H0/2pi and a scale
   following H(z) are OURS, the 2019 paper's is constant); 30 (fd2d545: abstracts of Papers 1, 2);
   31 (83bc867: README.md in line with those abstracts; suite data/corr31_gates.py). Next: correction 32,
