@@ -923,3 +923,136 @@ counts with it." That case occurred; c2 does not change it.
 
 Data already read: no letter, no cell, 32 and 8 unchanged. "None of these is a letter. The record of WB5, its letter
 and its cell stand as registered."
+
+## Dated addition, 2026-12-29, 12:10 UTC: tables built at shares of 0.05, 0 and 0.15 on the read's grid; plan
+
+Why this look. The addition of 2026-12-24, 06:07 UTC, stated a limit for shares of 0.15 and below:
+on the shorter grid the law's best companion motion factor sat on an end of its axis, so the law's
+evidence may be understated and T may lie nearer zero than printed. The counts, from the records:
+at 0.15 the factor is 1.4, the upper end, in two of the four readings (0.7 in the other two); at
+0.05, by continuation, 1.4 in three of four (1.0 in one); at 0, by continuation, it is 0.5, the
+LOWER end, in all four, and the full grid has the same lower end. The outcome of 18:29 UTC measured
+the limit at 0.10 only; at 0.15, 0.05 and 0 it stands. At 0.05 and 0 the values, which are also in
+the table of the paper draft, rest on continued tables and not on built ones.
+
+The author's word for this look was given on 2026-12-29. The 36 tables (three shares, two H0, six
+populations) were built BEFORE this plan, unlike on 12-24, on the author's word of the night of 26
+to 27 December (queue: 12-26 23:49 to 12-27 21:03 UTC; LOG.md). A build uses stand-in data and
+reads no measured velocity. The builder's gates pass (data/dr4_wt_build_smoke.txt: difference 0 on
+8 cells at 0.10 and 4 at 0.15), and so do the checks of all 36 (data/dr4_wt_build_check_w05.txt,
+_w00.txt, _w15.txt): each bin sums to 1 within 6.7e-16, every entry is finite, and the twelve at
+0.15 equal the stored tables on the shared cells (difference 0). At 0.05 and 0 no stored table
+exists. The names, sizes and SHA-256 of the files of the 36 tables are published with this plan
+(data/dr4_wt_build_hashes.txt, copied by calcs/dr4_wt_hashes.py from the lists the builder wrote
+beside the tables; no table opened); the run prints the 72 it reads, to be compared. Nothing of
+the statistic has been computed on any of the 36.
+
+### What is read, and what was known when this was written
+
+T, S and G on these tables, once, as calcs/dr4_ws_full.py did at 0.10. Known, on the shorter grid:
+T for H0 67.4 A->B, B->A; 73.0 A->B, B->A. (c) = continued, form 1 (form 2 is within 5.7 of it).
+
+    one share    0.15 -53.6 -67.2 -66.6 -75.6
+                 0.05 (c) -36.6 -40.9 -51.5 -49.3    form 2  -37.4 -42.1 -52.7 -50.1
+                 0    (c) -56.6 -57.2 -71.6 -70.3    form 2  -59.6 -62.1 -77.3 -73.1
+    close/wide   0.15/0.10 -39.7 -51.0 -53.5 -60.9     0.10/0.15 -43.0 -54.9 -56.1 -65.4
+                 0.15/0.20 -75.4 -81.0 -86.0 -94.8     0.20/0.15 -63.9 -73.3 -74.2 -82.7
+                 0.10/0.05 (c) -33.7 -41.0 -48.4 -49.9    0.10/0 (c) -48.4 -50.8 -61.9 -60.0
+                 0.15/0.05 (c) -36.5 -44.6 -51.2 -54.0    0.15/0 (c) -50.8 -53.0 -64.2 -63.0
+                 0.20/0.05 (c) -50.3 -59.2 -65.6 -68.8    0.20/0 (c) -60.0 -62.3 -77.1 -72.2
+    by bin (c)   .10 .10 0 0 -39.1 -50.0 -55.0 -60.6    .10 .10 .05 0 -35.4 -46.4 -50.5 -56.9
+
+The list is not complete. Also in the outcomes of 05:26 and 06:01 UTC, and not repeated here:
+form 2 of the lines close/wide and by bin; the pairs with a share of 0.25; the averages of the
+evidence over the stored and over the continued shares (-53.6, -67.2, -66.6, -75.6, the same as
+0.15 alone); and the log evidence by share (on the shorter grid both hypotheses prefer 0.15; 0.20
+lies 10 to 38 lower, 0.05 by continuation 163 to 190 lower, 0 by continuation 396 to 414 lower).
+So E4 below is nearly known: it should lie near E1 at 0.15. Two of the twenty lines of E2
+(0.10/0.20 and 0.20/0.10) are already in data/dr4_ws_full.txt. Known about d: +0.004 to +0.40 at a
+share of 0.10 (18:29 UTC) and 0.0000 at 0.20 (05:26 UTC).
+
+"Stay beyond their thresholds" is thus the likely outcome by a wide margin, and "not what carried
+the numbers" is the likely one for the grid end: 0.15 lies between two shares where d is small,
+and at 0 the law's factor sat on the lower end, which both grids share. Not known: the size of d
+at 0.15 and 0.05, the errors of the continuation at 0.05 and 0, and the best nodes on the full
+grid.
+
+### Gates (mode gates; made before this plan; data/dr4_wt_read_gates.txt, RESULT: PASS)
+
+Only tables read earlier were opened. g1: the registered T, S, G to four decimals. g2: the
+tables at 0.10 cut to the shorter grid return the outcome of 05:26 UTC (difference 0 from recomputed
+values). g3: the paths of E1, E2, E4, E5 return data/dr4_ws_full.txt line by line. g4: the stored
+tables at 0.15 and g5: the continued values return the recorded ones. g6: g3 with tables of another
+share does not pass (difference 47.5). Added: g7, the path of E3 returns the recorded
+bin-by-bin values; g8, names, refusals, made-up numbers; g9, the whole chain on tables already
+read. Two earlier runs of the gates ended in FAIL by faults in the test code of g8 (a wrong call;
+a list compared with a longer one); no pass line of g1 to g6 was changed. No gate runs the mode
+run as a whole: its parts are covered by the gates, the whole only by a reading of the code.
+
+### Variants (mode run, once; each in the four readings)
+- E1, the ones that are read: one share for all bins, full grid, at 0.15, 0.05 and 0. Beside each:
+  the same tables cut to the shorter grid ("short") and d = T(full) - T(short). At 0.15 short must
+  equal the stored tables to 1e-6 in T, S, G and both log evidences. At 0.05 and 0: c1 and c2 =
+  T(short, built) - T(continued), forms 1 and 2, and the same for S and G.
+- E2: the close bin at one share, the wide bins at another, all twenty ordered pairs of 0, 0.05,
+  0.10, 0.15, 0.20; and the T nearest to zero over E1, E2, E3 and the values at 0.10 and 0.20.
+- E3: bin by bin from the close bin outward: 0.10, 0.10, 0, 0 and 0.10, 0.10, 0.05, 0.
+- E4: the evidence averaged flat over the five shares; the log evidence by share. E5: for E1, G with
+  the noise of the wide pairs entirely free of that of the close pairs.
+
+### How it will be read (fixed now)
+
+Thresholds as before: T at most -10, S below 0, G at most -5, in all four readings.
+1. For each share s of 0.15, 0.05, 0: E1 beyond the thresholds in all four readings: "with tables
+   built on the grid of the read, the three numbers of the rule stay beyond their thresholds at a
+   share of s". Otherwise: "with tables built on the grid of the read, the three numbers of the
+   rule do not all stay beyond their thresholds at a share of s", with the readings and values.
+2. The grid end, for each share s of 0.15, 0.05, 0: if d is at most 5 in size in all four
+   readings: "the end of the shorter grid at 1.4 is not what carried the numbers at a share of
+   s". Otherwise: "the end of the shorter grid moved T by up to [the largest size of d] at a
+   share of s", with the sign in each reading (toward zero or away from it).
+3. The continuation, for each share s of 0.05 and 0 and each form: if c is at most the error
+   stated for that form (2.2 for form 1 and 3.0 for form 2 at 0.05; 8.0 for both at 0) in size in
+   all four readings: "the continued tables gave T within their stated error at a share of s
+   (form f)". Otherwise: "the continued tables were off by up to [the largest size of c] at a
+   share of s (form f), more than their stated error of [it]", with the sign in each reading.
+4. If a best node of either hypothesis sits on an end of the full grid in E1, the axis and the
+   value are stated beside the sentences.
+5. E2 to E5 are printed and compared with the same thresholds; no further sentence is fixed for
+   them. The log evidence by share is printed and is NOT read as a measurement of the share.
+
+Beside the sentences. The lines 2.2, 3.0 and 8.0 are the recorded 2.2304, 3.0304 and 7.9556 to
+one decimal, and the rounded values are the lines: a c of 2.21 counts as more than the stated
+error. The stated errors were the largest over T, S and G; sentence 3 tests T, and c for S and G
+is printed and reported beside it, whatever it is. Every line of E2 to E5 that misses a threshold
+is named in the outcome.
+
+If the identity at 0.15 fails (a difference above 1e-6 in T, S, G or either log evidence), the
+failure is reported with its size and no sentence is read at 0.15, 0.05 or 0, although the program
+prints them: the tables at 0.05 and 0 come by the same path and have no such test. The numbers
+stay in the record; nothing is repeated without the author's word.
+
+### What it is and is not
+
+A description of data already read, after T is known: no letter, no cell, 32 and 8 unchanged, the
+record of WB5 stands. No simulated sky, so no rate of wrong outcomes. The full grid is longer on
+three axes at once, so d is not the factor's end alone. Not touched: a noise factor below 0.9,
+another form of the eccentricity law, another model of the companions, a scatter that follows the
+orbital speed. The paper draft is not edited by this look.
+
+### Program and run
+
+calcs/dr4_wt_read.py, SHA-256 b455f64bcbb972993142121c2f6bf11472f5962f18c4ba5178e79c3bec80b63b.
+Its run refuses in each of these cases: the gates' record does not end in PASS or does not name
+this program, and the nine programs it lists beside it, by their present SHA-256; a record of the
+check of the build is not PASS; data/dr4_wt_read_plan_public.txt (written after this plan is
+pushed) is absent; its record data/dr4_wt_read.txt exists.
+
+A stopped run. The line VALUES COMPUTED ON THE NEW TABLES FOLLOW in the record decides. If the
+record stops before it, no value of the new tables was printed: the record is renamed by hand to
+data/dr4_wt_read_stopped_[UTC time].txt, its content unchanged, it is published and reported, and
+run is started again with the same program (same SHA-256). If it stopped at a failed check, or if
+the program would have to change, nothing is started again before the cause is in a dated addition
+and, for a changed program, the gates are made again. If the line is there, the record keeps its
+name, no sentence is read from an incomplete record (one without END OF THE RECORD), and nothing
+is repeated without the author's word.
